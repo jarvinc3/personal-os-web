@@ -50,6 +50,7 @@ export function WipeBranchList({
   onPickInstitution,
 }: WipeBranchListProps) {
   const idPrefix = useId()
+  const selectAllCheckboxId = `${idPrefix}-all`
 
   return (
     <>
@@ -62,7 +63,7 @@ export function WipeBranchList({
           <FieldMedia icon={ListChecks} color={WIPE_ACCENT} />
           <FieldContent className="gap-0.5">
             <FieldLabel
-              htmlFor={`${idPrefix}-all`}
+              htmlFor={selectAllCheckboxId}
               className="text-sm leading-snug font-normal md:text-base"
             >
               Seleccionar todo (excepto cuenta)
@@ -72,7 +73,7 @@ export function WipeBranchList({
             </FieldDescription>
           </FieldContent>
           <Checkbox
-            id={`${idPrefix}-all`}
+            id={selectAllCheckboxId}
             checked={allSelected}
             indeterminate={hasSelection && !allSelected}
             onCheckedChange={(value) => onToggleAll(value === true)}
@@ -95,6 +96,7 @@ export function WipeBranchList({
             const selectedBalance =
               row.branch.id === FINANCE_BALANCES_BRANCH &&
               appliedIds.includes(FINANCE_BALANCES_BRANCH)
+            const checkboxId = `${idPrefix}-${row.branch.id}`
             return (
               <div key={row.branch.id}>
                 {HeadingIcon && headingLabel ? (
@@ -117,7 +119,7 @@ export function WipeBranchList({
                   <FieldContent className="gap-0.5">
                     <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
                       <FieldLabel
-                        htmlFor={`${idPrefix}-${row.branch.id}`}
+                        htmlFor={checkboxId}
                         className="text-sm leading-snug font-normal md:text-base"
                       >
                         {row.label}
@@ -133,7 +135,7 @@ export function WipeBranchList({
                     </FieldDescription>
                   </FieldContent>
                   <Checkbox
-                    id={`${idPrefix}-${row.branch.id}`}
+                    id={checkboxId}
                     checked={row.checked}
                     onCheckedChange={(value) =>
                       onToggleBranch(row.branch.id, value === true)

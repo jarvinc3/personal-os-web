@@ -124,15 +124,7 @@ export function StatementImportButton({
         {upload.isPending ? "Leyendo el PDF..." : label}
       </Button>
       {upload.isPending && upload.variables?.file ? (
-        <Attachment className="w-full" size="sm" state="uploading">
-          <AttachmentMedia>
-            <FileTextIcon aria-hidden="true" />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>{upload.variables.file.name}</AttachmentTitle>
-            <AttachmentDescription>Leyendo el PDF</AttachmentDescription>
-          </AttachmentContent>
-        </Attachment>
+        <ReadingStatementAttachment file={upload.variables.file} />
       ) : null}
       <Drawer open={passwordSheet.open} onOpenChange={handlePasswordOpenChange}>
         <DrawerContent>
@@ -193,5 +185,19 @@ export function StatementImportButton({
         </DrawerContent>
       </Drawer>
     </>
+  )
+}
+
+function ReadingStatementAttachment({ file }: { file: File }) {
+  return (
+    <Attachment className="w-full" size="sm" state="uploading">
+      <AttachmentMedia>
+        <FileTextIcon aria-hidden="true" />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{file.name}</AttachmentTitle>
+        <AttachmentDescription>Leyendo el PDF</AttachmentDescription>
+      </AttachmentContent>
+    </Attachment>
   )
 }
