@@ -24,9 +24,9 @@
 
 ## Variables de entorno y secretos
 
-Infisical es la fuente de verdad: proyecto `personal-os`, entornos `dev` y `prod`, carpetas `/back` y `/web`. Local usa el entorno `dev` (las mismas credenciales que Railway development). Vercel (web) y Railway (back) se llenan con sus Secret Syncs, así que no edites variables directo en esas plataformas y no instales la CLI ahí. Los syncs tienen activado el borrado: cualquier variable de Railway o Vercel que no exista en Infisical se elimina en el siguiente sync, y los cambios manuales se sobrescriben. Las variables nuevas se agregan solo en Infisical.
+Infisical es la fuente de verdad: proyecto `personal-os`, entornos `local`, `dev` y `prod`, carpetas `/back` y `/web`. Local usa el entorno `local`, una copia de `dev` con las URLs de localhost (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL` y `NEXT_PUBLIC_URL`). Vercel preview y production, y Railway development, siguen usando sus entornos (`dev` o `prod`). Vercel (web) y Railway (back) se llenan con sus Secret Syncs, así que no edites variables directo en esas plataformas y no instales la CLI ahí. Los syncs tienen activado el borrado: cualquier variable de Railway o Vercel que no exista en Infisical se elimina en el siguiente sync, y los cambios manuales se sobrescriben. Las variables nuevas se agregan solo en Infisical. Si agregas un secreto nuevo en `dev`, agrégalo también en `local`.
 
-El repo ya trae `.infisical.json` con el `workspaceId` y `defaultEnvironment: dev`. No hace falta volver a correr `infisical init`.
+El repo ya trae `.infisical.json` con el `workspaceId` y `defaultEnvironment: local`. No hace falta volver a correr `infisical init`. Ese valor solo aplica al CLI en esta máquina; el CI, Railway y Vercel no leen este archivo.
 
 ### Instalar la CLI e iniciar sesión
 
@@ -54,7 +54,7 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` envuelve Next con `infisical run --env=dev --path=/web`. Los secretos entran en el proceso; no se escribe un `.env`. `pnpm build`, `pnpm start`, `pnpm test` y el CI de Vercel no usan la CLI: reciben las variables de su propio entorno.
+`pnpm dev` envuelve Next con `infisical run --env=local --path=/web`. Los secretos entran en el proceso; no se escribe un `.env`. `pnpm build`, `pnpm start`, `pnpm test` y el CI de Vercel no usan la CLI: reciben las variables de su propio entorno.
 
 App típica: `http://localhost:3000`. CORS del API debe incluir ese origin.
 

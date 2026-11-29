@@ -6,7 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
-- `pnpm dev` inyecta las variables de Infisical (`--env=dev --path=/web`) con el CLI, sin escribir un `.env`. El build de Vercel y el CI no usan el CLI. La instalación, el login y la nota para agentes quedan en `docs/operations/runbook.md`.
+- `pnpm dev` inyecta las variables de Infisical (`--env=local --path=/web`) con el CLI, sin escribir un `.env`. El entorno `local` de Infisical es una copia de `dev` con las URLs de localhost; si se agrega un secreto nuevo en `dev`, hay que agregarlo también en `local`. El build de Vercel y el CI no usan el CLI. La instalación, el login y la nota para agentes quedan en `docs/operations/runbook.md`.
 - La lista del vaciado de datos compone `Field` con `FieldMedia` y `Checkbox` para cada rama, con su encabezado en mayúsculas. El detalle del movimiento apila sus botones en móvil y las acciones de la suscripción conservan su wrap: ambas barras componen `ButtonGroup`. La evidencia de correo de Inteligencia y el PDF en lectura de la importación de estado de cuenta se muestran con `Attachment`. Los envoltorios de dominio se mantienen como composición delgada. Sin cambio de contrato (#420).
 
 ### Seguridad
