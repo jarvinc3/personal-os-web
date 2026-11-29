@@ -7,7 +7,9 @@
 - Proyecto Supabase Auth (email + Google)
 - CLI de Infisical con sesión iniciada (`infisical login`). El repo ya incluye `.infisical.json`.
 
-## Env (`.env.example`)
+## Variables de entorno
+
+Los valores viven en Infisical (entornos `local` o `dev`, carpeta `/web`). Esta tabla lista los nombres.
 
 | Variable                               | Uso                                                                                |
 | -------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -58,7 +60,7 @@ pnpm dev
 
 App típica: `http://localhost:3000`. CORS del API debe incluir ese origin.
 
-Cuando el arranque con Infisical te funcione, puedes borrar el `.env.local` (y un `.env` si lo tienes). Mientras existan, Next puede leerlos, pero no pisa una variable que Infisical ya inyectó. No los commitees ni pongas valores reales en `.env.example`, documentación o tests.
+Cuando el arranque con Infisical te funcione, puedes borrar el `.env.local` (y un `.env` si lo tienes). Mientras existan, Next puede leerlos, pero no pisa una variable que Infisical ya inyectó. No los commitees ni pongas valores reales en la documentación o en los tests; la fuente de verdad es Infisical.
 
 `pnpm env:pull` sigue disponible si una herramienta necesita un archivo `.env`; no forma parte del arranque diario.
 

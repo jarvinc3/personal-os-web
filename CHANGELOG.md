@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Corregido
 
+- README y el runbook dejan de enlazar a `.env.example` (el archivo ya no existe). Las variables se documentan en Infisical (entornos `local` o `dev`, carpeta `/web`) y en la tabla del runbook.
+
 - El cliente HTTP deja de reintentar un 503 y el resto de 5xx (`MAX_RETRIES` solo aplica a errores de red o timeout). Así un fallo transitorio de FX no dispara más llamadas por ráfaga.
 
 - El disparador del sidebar en el encabezado es un solo botón: el avatar en móvil y el icono en escritorio (`md:hidden` / `hidden md:inline`), sin anidar un botón dentro de otro.

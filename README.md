@@ -59,7 +59,7 @@ pnpm install
 pnpm dev
 ```
 
-El cliente queda en `http://localhost:3000`. `pnpm dev` inyecta las variables desde Infisical (entorno `local`, carpeta `/web`); hace falta la CLI y `infisical login`. El detalle está en [docs/operations/runbook.md](./docs/operations/runbook.md). Los nombres de las variables están en [.env.example](./.env.example). Sin DSN de Sentry, la SDK no se inicializa.
+El cliente queda en `http://localhost:3000`. `pnpm dev` inyecta las variables desde Infisical (entorno `local`, carpeta `/web`); hace falta la CLI y `infisical login`. El detalle está en [docs/operations/runbook.md](./docs/operations/runbook.md). Los nombres de las variables están en Infisical (entornos `local` o `dev`, carpeta `/web`) y en la [tabla del runbook](./docs/operations/runbook.md#variables-de-entorno). Sin DSN de Sentry, la SDK no se inicializa.
 
 ## Scripts
 
