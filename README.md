@@ -55,25 +55,24 @@ La app principal es **Finanzas**, pensada para cuentas en pesos dominicanos y d�
 ## Arranque
 
 ```bash
-cp .env.example .env.local
 pnpm install
 pnpm dev
 ```
 
-El cliente queda en `http://localhost:3000`. Todas las variables están documentadas en [.env.example](./.env.example): Supabase, URL de la API, Web Push (VAPID), Logo.dev y Sentry. Sin DSN de Sentry, la SDK no se inicializa.
+El cliente queda en `http://localhost:3000`. `pnpm dev` inyecta las variables desde Infisical (entorno `dev`, carpeta `/web`); hace falta la CLI y `infisical login`. El detalle está en [docs/operations/runbook.md](./docs/operations/runbook.md). Los nombres de las variables están en [.env.example](./.env.example). Sin DSN de Sentry, la SDK no se inicializa.
 
 ## Scripts
 
-| Script               | Qué hace                                   |
-| -------------------- | ------------------------------------------ |
-| `pnpm dev`           | Next en desarrollo con Turbopack           |
-| `pnpm build`         | Build de producción                        |
-| `pnpm start`         | Sirve el build de producción               |
-| `pnpm lint`          | ESLint                                     |
-| `pnpm format:check`  | Prettier sobre `ts`, `tsx` y `md`          |
-| `pnpm typecheck`     | `tsc --noEmit`                             |
-| `pnpm test`          | Pruebas de reglas con `node --test`        |
-| `pnpm test:coverage` | Las mismas pruebas con umbral de cobertura |
+| Script               | Qué hace                                                     |
+| -------------------- | ------------------------------------------------------------ |
+| `pnpm dev`           | Next en desarrollo con Turbopack e Infisical (`dev`, `/web`) |
+| `pnpm build`         | Build de producción                                          |
+| `pnpm start`         | Sirve el build de producción                                 |
+| `pnpm lint`          | ESLint                                                       |
+| `pnpm format:check`  | Prettier sobre `ts`, `tsx` y `md`                            |
+| `pnpm typecheck`     | `tsc --noEmit`                                               |
+| `pnpm test`          | Pruebas de reglas con `node --test`                          |
+| `pnpm test:coverage` | Las mismas pruebas con umbral de cobertura                   |
 
 ## Arquitectura
 

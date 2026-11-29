@@ -5,6 +5,7 @@
 - Node 20+, pnpm
 - Backend Nest en `personal-os-back`
 - Proyecto Supabase Auth (email + Google)
+- CLI de Infisical con sesión iniciada (`infisical login`). El repo ya incluye `.infisical.json`.
 
 ## Env (`.env.example`)
 
@@ -23,30 +24,49 @@
 
 ## Variables de entorno y secretos
 
-Infisical es la fuente de verdad: proyecto `personal-os`, entornos `dev` y `prod`, carpetas `/back` y `/web`. Vercel (web) y Railway (back) se llenan con sus Secret Syncs, así que no edites variables directo en esas plataformas. Los syncs tienen activado el borrado: cualquier variable de Railway o Vercel que no exista en Infisical se elimina en el siguiente sync, y los cambios manuales se sobrescriben. Las variables nuevas se agregan solo en Infisical.
+Infisical es la fuente de verdad: proyecto `personal-os`, entornos `dev` y `prod`, carpetas `/back` y `/web`. Local usa el entorno `dev` (las mismas credenciales que Railway development). Vercel (web) y Railway (back) se llenan con sus Secret Syncs, así que no edites variables directo en esas plataformas y no instales la CLI ahí. Los syncs tienen activado el borrado: cualquier variable de Railway o Vercel que no exista en Infisical se elimina en el siguiente sync, y los cambios manuales se sobrescriben. Las variables nuevas se agregan solo en Infisical.
 
-El repo trae `.infisical.json` con el `workspaceId`. Con la CLI de Infisical instalada y la sesión iniciada:
+El repo ya trae `.infisical.json` con el `workspaceId` y `defaultEnvironment: dev`. No hace falta volver a correr `infisical init`.
 
-```bash
-infisical export --env=dev --path=/web > .env
-# o el atajo
-pnpm env:pull
+### Instalar la CLI e iniciar sesión
+
+En Windows (PowerShell), el camino más simple es el mismo paquete npm que ya se usa en la PC de casa:
+
+```powershell
+npm install -g @infisical/cli
+infisical login
 ```
 
-`env:pull` reemplaza el `.env` local. No commitees ese archivo ni pongas valores reales en `.env.example`, documentación o tests.
+También puedes instalarla con `winget install infisical` o, si usas Scoop, `scoop install infisical`. En WSL:
 
-## Arranque
+```bash
+npm install -g @infisical/cli
+infisical login
+```
+
+La sesión es personal. Si `infisical profile list` muestra `SESSION expired`, vuelve a correr `infisical login`. No inicies sesión en nombre de otra persona ni guardes tokens en el repo.
+
+### Cómo correr en local
 
 ```bash
 cd personal-os-web
 pnpm install
-pnpm env:pull   # trae las variables de desarrollo desde Infisical
-pnpm dev        # next dev --turbopack
+pnpm dev
 ```
 
-Sin acceso a Infisical, copia `.env.example` a `.env.local` y ajusta los valores.
+`pnpm dev` envuelve Next con `infisical run --env=dev --path=/web`. Los secretos entran en el proceso; no se escribe un `.env`. `pnpm build`, `pnpm start`, `pnpm test` y el CI de Vercel no usan la CLI: reciben las variables de su propio entorno.
 
 App típica: `http://localhost:3000`. CORS del API debe incluir ese origin.
+
+Cuando el arranque con Infisical te funcione, puedes borrar el `.env.local` (y un `.env` si lo tienes). Mientras existan, Next puede leerlos, pero no pisa una variable que Infisical ya inyectó. No los commitees ni pongas valores reales en `.env.example`, documentación o tests.
+
+`pnpm env:pull` sigue disponible si una herramienta necesita un archivo `.env`; no forma parte del arranque diario.
+
+### Nota para agentes (pi)
+
+Los agentes que corran `pnpm dev` necesitan la sesión de Infisical de esa PC. Si la sesión está vencida o no hay login, el comando falla: pídele a Jarvin que corra `infisical login` en esa máquina. No crees machine identities ni exportes tokens.
+
+Las pruebas (`pnpm test` y `pnpm test:coverage`) no usan Infisical: cargan valores de prueba con `scripts/test-env.mjs`.
 
 ## Pruebas
 
@@ -60,3 +80,4 @@ Los estados de una pantalla se prueban afirmando textos, roles y el botón de re
 - Push no registra → permiso denegado o VAPID mismatch; no es Expo Go.
 - OAuth Gmail finance: `CORS_ORIGIN` del API debe incluir `NEXT_PUBLIC_URL`.
 - Sentry no reporta → falta DSN o el token de source maps; el build no falla por eso.
+- `pnpm dev` falla por autenticación de Infisical → la sesión expiró; corre `infisical login`.
