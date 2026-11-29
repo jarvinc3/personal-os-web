@@ -63,7 +63,10 @@ export function isApiEnvelope<T>(
 
 export function isTransientError(error: unknown): boolean {
   if (error instanceof ApiError) {
-    return error.status >= 500
+    return false
+  }
+  if (error instanceof Error && error.name === "AbortError") {
+    return false
   }
   return true
 }
