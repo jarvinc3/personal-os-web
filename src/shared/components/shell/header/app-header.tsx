@@ -58,9 +58,7 @@ export function AppHeader() {
             )
           }
           actions={config.actions}
-          showSidebarTrigger={config.showSidebarTrigger}
           showNotificationBell={config.showNotificationBell}
-          showUserMenu={config.showUserMenu}
         />
       )}
     </header>

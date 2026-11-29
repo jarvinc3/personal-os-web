@@ -14,7 +14,7 @@ import { cn } from "@/src/shared/lib/utils"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { BellRing, Settings, UserIcon } from "lucide-react"
+import { BellRing, Brain, Settings, UserIcon } from "lucide-react"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import Link from "next/link"
 
@@ -51,6 +51,17 @@ function HomeScreenBody() {
           >
             <span className="hidden sm:block">Notificaciones</span>
             <BellRing className="size-4" />
+            <LinkPendingOverlay />
+          </Link>
+
+          <Link
+            href={APP_ROUTES.app.intelligence}
+            className={cn(
+              buttonVariants({ variant: "outline", className: "relative" })
+            )}
+          >
+            <span className="hidden sm:block">Inteligencia</span>
+            <Brain className="size-4" />
             <LinkPendingOverlay />
           </Link>
 
