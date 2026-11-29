@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ## Unreleased — 0.100.0
 
+### Cambiado
+
+- La lista del vaciado de datos compone `Field` con `FieldMedia` y `Checkbox` para cada rama, con su encabezado en mayúsculas. El detalle del movimiento apila sus botones en móvil y las acciones de la suscripción conservan su wrap: ambas barras componen `ButtonGroup`. La evidencia de correo de Inteligencia y el PDF en lectura de la importación de estado de cuenta se muestran con `Attachment`. Los envoltorios de dominio se mantienen como composición delgada. Sin cambio de contrato (#420).
+
 ### Seguridad
 
 - La app autenticada envía una **CSP estricta con nonce por petición** y cabeceras anti-incrustación: `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y HSTS en producción. Los scripts de Next, Sentry y Analytics cargan del propio origen y el script de apariencia recibe el nonce; la única excepción es `style-src 'unsafe-inline'` (framer-motion y los estilos por gráfico) y, en las previews, los orígenes de la barra de Vercel; todo queda en `docs/infrastructure/security-headers.md`. El layout raíz lee `headers()` para el nonce, así que todas las rutas pasan a ser dinámicas. Verificado en la preview sin violaciones en consola (#500).
