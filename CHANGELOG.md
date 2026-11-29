@@ -17,6 +17,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Corregido
 
+- Los hooks de analítica (`useAnalyticsSummary` y `useBudgetStatus`) ya no reintentan un 503 ni el resto de 4xx/5xx. Un fallo transitorio del proveedor FX no vuelve a disparar el resumen del home.
+
 - El botón de volver del encabezado ya no cae en una pantalla que el usuario no espera: en Ajustes vuelve a `/settings` y en galerías, listas y detalles regresa por historial con su padre como respaldo (`useBackTo`). Los controles de volver dejan de empujar una entrada nueva al historial.
 
 ### Cambiado
