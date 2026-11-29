@@ -53,7 +53,11 @@ import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Separator } from "@/src/shared/components/ui/separator"
-import { Avatar, AvatarFallback, AvatarImage } from "@/src/shared/components/ui/avatar"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/src/shared/components/ui/avatar"
 import { useAppStore } from "@/src/shared/store/app-store"
 
 const navItems = {
@@ -127,9 +131,7 @@ export function AppSidebar() {
     <Sidebar variant="floating" collapsible="icon">
       <SidebarHeader className="flex-row items-center gap-2">
         <Avatar>
-          {avatarUrl ? (
-            <AvatarImage src={avatarUrl} alt={displayName} />
-          ) : null}
+          {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
           <AvatarFallback>
             {displayName.slice(0, 2).toUpperCase()}
           </AvatarFallback>
