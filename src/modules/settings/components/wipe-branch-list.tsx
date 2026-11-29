@@ -6,6 +6,13 @@ import { FINANCE_BALANCES_BRANCH } from "@/src/modules/settings/types/wipe.types
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Checkbox } from "@/src/shared/components/ui/checkbox"
 import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldMedia,
+} from "@/src/shared/components/ui/field"
+import {
   Item,
   ItemActions,
   ItemContent,
@@ -15,6 +22,7 @@ import {
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { ChevronRightIcon, Landmark, ListChecks, Layers } from "lucide-react"
+import { useId } from "react"
 
 const WIPE_ACCENT = SETTINGS_REGISTRY.danger.accent
 
@@ -41,38 +49,36 @@ export function WipeBranchList({
   onToggleBranch,
   onPickInstitution,
 }: WipeBranchListProps) {
+  const idPrefix = useId()
+
   return (
     <>
       <SummarySection title="Ramas de datos" icon={Layers}>
-        <Item
-          variant="plain"
+        <Field
+          orientation="horizontal"
           className={cn("min-h-[52px] px-3 py-3", disabled && "opacity-50")}
           aria-disabled={disabled || undefined}
         >
-          <ItemMedia
-            className="size-9 rounded-md"
-            style={{ backgroundColor: `${WIPE_ACCENT}20` }}
-          >
-            <ListChecks className="size-4.5" style={{ color: WIPE_ACCENT }} />
-          </ItemMedia>
-          <ItemContent className="gap-0.5">
-            <ItemTitle className="text-sm font-normal md:text-base">
+          <FieldMedia icon={ListChecks} color={WIPE_ACCENT} />
+          <FieldContent className="gap-0.5">
+            <FieldLabel
+              htmlFor={`${idPrefix}-all`}
+              className="text-sm leading-snug font-normal md:text-base"
+            >
               Seleccionar todo (excepto cuenta)
-            </ItemTitle>
-            <ItemDescription className="text-xs">
+            </FieldLabel>
+            <FieldDescription className="text-xs">
               Marca todas las ramas con datos.
-            </ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Checkbox
-              checked={allSelected}
-              indeterminate={hasSelection && !allSelected}
-              onCheckedChange={(value) => onToggleAll(value === true)}
-              disabled={disabled}
-              aria-label="Seleccionar todo (excepto cuenta)"
-            />
-          </ItemActions>
-        </Item>
+            </FieldDescription>
+          </FieldContent>
+          <Checkbox
+            id={`${idPrefix}-all`}
+            checked={allSelected}
+            indeterminate={hasSelection && !allSelected}
+            onCheckedChange={(value) => onToggleAll(value === true)}
+            disabled={disabled}
+          />
+        </Field>
       </SummarySection>
 
       {sections.map((section) => (
@@ -97,8 +103,8 @@ export function WipeBranchList({
                     {headingLabel}
                   </div>
                 ) : null}
-                <Item
-                  variant="plain"
+                <Field
+                  orientation="horizontal"
                   className={cn(
                     "min-h-[52px] px-3 py-3",
                     !(isLastRow && !selectedBalance) &&
@@ -107,41 +113,34 @@ export function WipeBranchList({
                   )}
                   aria-disabled={disabled || undefined}
                 >
-                  <ItemMedia
-                    className="size-9 rounded-md"
-                    style={{ backgroundColor: `${WIPE_ACCENT}20` }}
-                  >
-                    <RowIcon
-                      className="size-4.5"
-                      style={{ color: WIPE_ACCENT }}
-                    />
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
+                  <FieldMedia icon={RowIcon} color={WIPE_ACCENT} />
+                  <FieldContent className="gap-0.5">
                     <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                      <ItemTitle className="text-sm font-normal md:text-base">
+                      <FieldLabel
+                        htmlFor={`${idPrefix}-${row.branch.id}`}
+                        className="text-sm leading-snug font-normal md:text-base"
+                      >
                         {row.label}
-                      </ItemTitle>
-                      <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
+                      </FieldLabel>
+                      <FieldDescription className="max-w-[90%] truncate text-xs md:text-right">
                         {row.countLabel}
-                      </ItemDescription>
+                      </FieldDescription>
                     </div>
-                    <ItemDescription className="text-xs">
+                    <FieldDescription className="text-xs">
                       {row.draggedByLabel
                         ? `Se vacía junto con ${row.draggedByLabel}.`
                         : row.description}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <Checkbox
-                      checked={row.checked}
-                      onCheckedChange={(value) =>
-                        onToggleBranch(row.branch.id, value === true)
-                      }
-                      disabled={disabled || row.locked || !row.selectable}
-                      aria-label={row.label}
-                    />
-                  </ItemActions>
-                </Item>
+                    </FieldDescription>
+                  </FieldContent>
+                  <Checkbox
+                    id={`${idPrefix}-${row.branch.id}`}
+                    checked={row.checked}
+                    onCheckedChange={(value) =>
+                      onToggleBranch(row.branch.id, value === true)
+                    }
+                    disabled={disabled || row.locked || !row.selectable}
+                  />
+                </Field>
                 {selectedBalance ? (
                   <Item
                     variant="plain"
