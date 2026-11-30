@@ -1,12 +1,19 @@
 "use client"
 
+import { Area, AreaChart, YAxis } from "recharts"
+
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
 import type { SubscriptionPricePoint } from "@/src/modules/finance/subscriptions/lib/subscription-price"
+import {
+  ChartContainer,
+  type ChartConfig,
+} from "@/src/shared/components/ui/chart"
 import { cn } from "@/src/shared/lib/utils"
 
-const CHART_WIDTH = 320
-const CHART_HEIGHT = 80
-const CHART_PADDING = 6
+const PRICE_CHART_CONFIG = {
+  amount: { label: "Precio", color: "var(--primary)" },
+} satisfies ChartConfig
+
 const MONTH_SHORT = [
   "ene",
   "feb",
@@ -36,9 +43,9 @@ type SubscriptionPriceChartProps = {
 }
 
 /**
- * Amount over time: one step per change, filled under the line. The chart is
- * drawn with a fixed viewBox and a non-scaling stroke so it fills its box
- * without distorting the line.
+ * Amount over time: one step per change, filled under the line. The line keeps
+ * two pixels and the box keeps its height, so the sparkline reads the same in
+ * the price tab.
  */
 export function SubscriptionPriceChart({
   series,
@@ -51,47 +58,37 @@ export function SubscriptionPriceChart({
   const amounts = series.map((point) => point.amount)
   const max = Math.max(...amounts)
   const min = Math.min(...amounts)
-  const span = max - min
-  const step =
-    series.length > 1
-      ? (CHART_WIDTH - CHART_PADDING * 2) / (series.length - 1)
-      : 0
-  const points = series.map((point, index) => {
-    const ratio = span === 0 ? 0.5 : (point.amount - min) / span
-    const pointX = CHART_PADDING + step * index
-    const pointY =
-      CHART_HEIGHT - CHART_PADDING - ratio * (CHART_HEIGHT - CHART_PADDING * 2)
-    return { pointX, pointY }
-  })
-  const line = points
-    .map(
-      (point, index) =>
-        `${index === 0 ? "M" : "L"}${point.pointX} ${point.pointY}`
-    )
-    .join(" ")
-  const area = `${line} L${points.at(-1)?.pointX ?? 0} ${CHART_HEIGHT} L${points[0]?.pointX ?? 0} ${CHART_HEIGHT} Z`
+  // A flat series sits in the middle, as the previous fixed viewBox drew it.
+  const domain: [number, number] = min === max ? [min - 1, max + 1] : [min, max]
   const middle = series[Math.floor((series.length - 1) / 2)]
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <svg
-        viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
-        preserveAspectRatio="none"
+      <ChartContainer
+        config={PRICE_CHART_CONFIG}
+        className="aspect-auto h-24 w-full"
         role="img"
         aria-label={`Precio actual ${display.currency}`}
-        className="h-24 w-full text-primary"
       >
-        <path d={area} fill="currentColor" opacity="0.12" />
-        <path
-          d={line}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
+        <AreaChart
+          data={series}
+          margin={{ top: 6, right: 0, bottom: 6, left: 0 }}
+        >
+          <YAxis hide domain={domain} />
+          <Area
+            type="linear"
+            dataKey="amount"
+            stroke="var(--color-amount)"
+            strokeWidth={2}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            fill="var(--color-amount)"
+            fillOpacity={0.12}
+            dot={false}
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </ChartContainer>
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>{monthLabel(series[0]!.date)}</span>
         {middle ? <span>{monthLabel(middle.date)}</span> : null}
