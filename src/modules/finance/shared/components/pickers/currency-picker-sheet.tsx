@@ -79,6 +79,64 @@ function formatQuote(
   })
 }
 
+type CurrencyOptionRowProps = {
+  code: string
+  selected: boolean
+  showNames: boolean
+  /** Texto de la derecha; `null` cuando la hoja no muestra equivalencias. */
+  quoteLabel: string | null
+  onChoose: (code: string) => void
+}
+
+function CurrencyOptionRow({
+  code,
+  selected,
+  showNames,
+  quoteLabel,
+  onChoose,
+}: CurrencyOptionRowProps) {
+  return (
+    <Item
+      render={<button type="button" onClick={() => onChoose(code)} />}
+      className={cn(
+        "bg-card px-4 py-3",
+        PRESSABLE_CLASS,
+        selected && "border-primary"
+      )}
+    >
+      {showNames ? (
+        <>
+          <ItemMedia>
+            <CurrencyFlag code={code} />
+          </ItemMedia>
+          <ItemContent className="min-w-0">
+            <ItemTitle className="w-full">{code}</ItemTitle>
+            <ItemDescription className="text-xs">
+              {currencyDisplayName(code)}
+            </ItemDescription>
+          </ItemContent>
+        </>
+      ) : (
+        <ItemContent className="min-w-0">
+          <ItemTitle className="w-full">
+            <CurrencyTriggerLabel code={code} />
+          </ItemTitle>
+        </ItemContent>
+      )}
+      {quoteLabel !== null || selected ? (
+        <ItemActions className="gap-2">
+          {quoteLabel !== null ? (
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {quoteLabel}
+            </span>
+          ) : null}
+          {selected ? <CheckIcon className="size-4" aria-hidden /> : null}
+        </ItemActions>
+      ) : null}
+    </Item>
+  )
+}
+
 export function CurrencyPickerSheet({
   open,
   onOpenChange,
@@ -131,6 +189,19 @@ export function CurrencyPickerSheet({
   }, [restricted, allowedCodes, currenciesQuery.data, current, excluded])
 
   const showQuotes = Boolean(quoteCurrency)
+
+  function chooseCurrency(code: string) {
+    onSelect(code)
+    onOpenChange(false)
+  }
+
+  function quoteLabelFor(code: string): string {
+    if (code === quoteCurrency) {
+      return "Principal"
+    }
+    return formatQuote(quotes?.get(code), quoteCurrency ?? "", formatLocale)
+  }
+
   const visible = useMemo(() => {
     if (!searchable) {
       return listed
@@ -199,66 +270,16 @@ export function CurrencyPickerSheet({
             </Empty>
           ) : (
             <ItemGroup className="gap-2">
-              {visible.map((code) => {
-                const selected = code === current
-                return (
-                  <Item
-                    key={code}
-                    render={
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSelect(code)
-                          onOpenChange(false)
-                        }}
-                      />
-                    }
-                    className={cn(
-                      "bg-card px-4 py-3",
-                      PRESSABLE_CLASS,
-                      selected && "border-primary"
-                    )}
-                  >
-                    {showNames ? (
-                      <>
-                        <ItemMedia>
-                          <CurrencyFlag code={code} />
-                        </ItemMedia>
-                        <ItemContent className="min-w-0">
-                          <ItemTitle className="w-full">{code}</ItemTitle>
-                          <ItemDescription className="text-xs">
-                            {currencyDisplayName(code)}
-                          </ItemDescription>
-                        </ItemContent>
-                      </>
-                    ) : (
-                      <ItemContent className="min-w-0">
-                        <ItemTitle className="w-full">
-                          <CurrencyTriggerLabel code={code} />
-                        </ItemTitle>
-                      </ItemContent>
-                    )}
-                    {showQuotes || selected ? (
-                      <ItemActions className="gap-2">
-                        {showQuotes ? (
-                          <span className="text-sm text-muted-foreground tabular-nums">
-                            {code === quoteCurrency
-                              ? "Principal"
-                              : formatQuote(
-                                  quotes?.get(code),
-                                  quoteCurrency ?? "",
-                                  formatLocale
-                                )}
-                          </span>
-                        ) : null}
-                        {selected ? (
-                          <CheckIcon className="size-4" aria-hidden />
-                        ) : null}
-                      </ItemActions>
-                    ) : null}
-                  </Item>
-                )
-              })}
+              {visible.map((code) => (
+                <CurrencyOptionRow
+                  key={code}
+                  code={code}
+                  selected={code === current}
+                  showNames={showNames}
+                  quoteLabel={showQuotes ? quoteLabelFor(code) : null}
+                  onChoose={chooseCurrency}
+                />
+              ))}
             </ItemGroup>
           )}
         </SheetBody>

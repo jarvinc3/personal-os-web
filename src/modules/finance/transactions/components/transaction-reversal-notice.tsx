@@ -23,7 +23,7 @@ export function TransactionReversalNotice({
   }
 
   const originalId = transaction.linkedTransactionId
-  const message =
+  const explanation =
     transaction.source === "EMAIL"
       ? "El banco devolvió este movimiento y el saldo volvió a su lugar."
       : "El saldo de este movimiento volvió a su lugar."
@@ -33,7 +33,7 @@ export function TransactionReversalNotice({
       <Alert>
         <RotateCcwIcon className="text-muted-foreground" aria-hidden />
         <AlertTitle>Revertido</AlertTitle>
-        <AlertDescription>{message}</AlertDescription>
+        <AlertDescription>{explanation}</AlertDescription>
         {originalId ? (
           <AlertAction>
             <Button

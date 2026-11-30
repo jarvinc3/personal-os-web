@@ -154,8 +154,7 @@ export function MerchantCard({
       </>
     )
     const compactClassName = cn(
-      "relative flex w-full overflow-hidden rounded-xl border p-2.5 text-left",
-      "items-center gap-2.5",
+      "relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border p-2.5 text-left",
       tint ? "border-transparent" : "border-border bg-card",
       disabled && "cursor-not-allowed opacity-50",
       !disabled && (href || onPress) && PRESSABLE_CLASS,

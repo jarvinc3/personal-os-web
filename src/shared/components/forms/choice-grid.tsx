@@ -81,6 +81,9 @@ export function ChoiceGrid<T extends string>({
         {options.map((option) => {
           const Icon = option.icon
           const selected = option.value === value
+          const selectedStyle = selected
+            ? { ...activeRowStyle(accentColor, true), borderColor: accentColor }
+            : undefined
           return (
             <RadioGroupItem
               key={option.value}
@@ -94,14 +97,7 @@ export function ChoiceGrid<T extends string>({
                   ? "aspect-square min-h-0 overflow-hidden p-0"
                   : "px-2 py-2"
               )}
-              style={
-                selected
-                  ? {
-                      ...activeRowStyle(accentColor, true),
-                      borderColor: accentColor,
-                    }
-                  : undefined
-              }
+              style={selectedStyle}
             >
               {option.media ? (
                 option.media
