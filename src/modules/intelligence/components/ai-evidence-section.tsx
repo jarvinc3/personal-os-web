@@ -58,6 +58,7 @@ import {
 } from "@/src/shared/components/ui/toggle-group"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { InfiniteListErrorFooter } from "@/src/shared/components/feedback/infinite-list-error-footer"
+import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import { Checkbox } from "@/src/shared/components/ui/checkbox"
@@ -317,36 +318,40 @@ export function AiEvidenceSection({
           ) : null}
         </div>
         {compareMutation.data ? (
-          <section aria-live="polite" className="rounded-lg border p-3 text-sm">
-            <h3 className="font-medium">
-              {compareMutation.data.comparable
-                ? "Análisis comparables"
-                : "Comparación no comparable"}
-            </h3>
-            {compareMutation.data.warning ? (
-              <p className="text-muted-foreground">
-                {compareMutation.data.warning}
-              </p>
-            ) : null}
-            {compareMutation.data.deltas ? (
-              <dl className="mt-2 grid grid-cols-2 gap-2">
-                {Object.entries(compareMutation.data.deltas).map(
-                  ([key, value]) => (
-                    <div key={key}>
-                      <dt className="text-muted-foreground">
-                        {metricLabel(key)}
-                      </dt>
-                      <dd>
-                        {typeof value !== "number"
-                          ? "—"
-                          : `${value > 0 ? "+" : ""}${(value * 100).toFixed(1)} pp`}
-                      </dd>
-                    </div>
-                  )
-                )}
-              </dl>
-            ) : null}
-          </section>
+          <div aria-live="polite">
+            <SummarySection
+              title={
+                compareMutation.data.comparable
+                  ? "Análisis comparables"
+                  : "Comparación no comparable"
+              }
+              icon={GitCompareArrows}
+            >
+              {compareMutation.data.warning ? (
+                <p className="px-1 text-sm text-muted-foreground">
+                  {compareMutation.data.warning}
+                </p>
+              ) : null}
+              {compareMutation.data.deltas ? (
+                <dl className="mt-2 grid grid-cols-2 gap-2 px-1 text-sm">
+                  {Object.entries(compareMutation.data.deltas).map(
+                    ([key, value]) => (
+                      <div key={key}>
+                        <dt className="text-muted-foreground">
+                          {metricLabel(key)}
+                        </dt>
+                        <dd>
+                          {typeof value !== "number"
+                            ? "—"
+                            : `${value > 0 ? "+" : ""}${(value * 100).toFixed(1)} pp`}
+                        </dd>
+                      </div>
+                    )
+                  )}
+                </dl>
+              ) : null}
+            </SummarySection>
+          </div>
         ) : null}
         {runsQuery.isPending ? (
           <div className="flex flex-col gap-2 p-2" aria-label="Cargando runs">

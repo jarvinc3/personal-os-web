@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/src/shared/components/ui/button"
+import { FieldGroup } from "@/src/shared/components/ui/field"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import type { LucideIcon } from "lucide-react"
 import { cn } from "@/src/shared/lib/utils"
@@ -46,7 +47,7 @@ export function FormScreen({
       className="-mb-4 flex min-h-[calc(100dvh-var(--header-height)-1rem)] flex-col gap-4 md:-mb-16"
       onSubmit={onSubmit}
     >
-      <div className="flex flex-col gap-4">{children}</div>
+      <FieldGroup className="gap-4">{children}</FieldGroup>
       <div className="sticky bottom-0 -mx-4 mt-auto border-t bg-background px-4 pt-3 pb-4 md:-mx-6 md:px-6">
         <Button
           type="submit"
