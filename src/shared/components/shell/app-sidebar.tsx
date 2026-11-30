@@ -51,9 +51,14 @@ import {
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { AppLogo } from "@/src/shared/components/shell/app-logo"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Separator } from "@/src/shared/components/ui/separator"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/src/shared/components/ui/avatar"
+import { useAppStore } from "@/src/shared/store/app-store"
 
 const navItems = {
   main: [
@@ -91,6 +96,10 @@ export function AppSidebar() {
   const { isMobile, setOpenMobile } = useSidebar()
   const { logoutMutation } = useAuth()
   const { userModules } = useProfile()
+  const user = useAppStore((state) => state.user)
+  const displayName = user?.fullName ?? "Usuario"
+  const avatarUrl = user?.profile?.avatarUrl ?? user?.avatarUrl
+  const email = user?.email ?? "usuario@example.com"
 
   function closeSidebarOnNavigate() {
     if (isMobile) {
@@ -120,26 +129,25 @@ export function AppSidebar() {
 
   return (
     <Sidebar variant="floating" collapsible="icon">
-      <SidebarHeader>
-        <SidebarMenuButton
-          render={
-            <Link
-              href={APP_ROUTES.app.home}
-              className="relative"
-              onClick={closeSidebarOnNavigate}
-            />
-          }
+      <SidebarHeader className="flex-row items-center gap-2">
+        <Avatar>
+          {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
+          <AvatarFallback>
+            {displayName.slice(0, 2).toUpperCase()}
+          </AvatarFallback>
+        </Avatar>
+        <div className="grid flex-1 text-left text-sm leading-tight">
+          <span className="truncate font-medium">{displayName}</span>
+          <span className="truncate text-xs text-muted-foreground">
+            {email}
+          </span>
+        </div>
+        <Badge
+          variant="info"
+          className="ml-auto group-data-[collapsible=icon]:hidden"
         >
-          <AppLogo size="xs" className="rounded" />
-          <span className="text-base font-semibold">Personal OS</span>
-          <Badge
-            variant="info"
-            className="ml-auto group-data-[collapsible=icon]:hidden"
-          >
-            Beta
-          </Badge>
-          <LinkPendingOverlay />
-        </SidebarMenuButton>
+          Beta
+        </Badge>
       </SidebarHeader>
 
       <SidebarContent>

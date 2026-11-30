@@ -14,6 +14,13 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
+import {
+  Attachment,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/src/shared/components/ui/attachment"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Drawer,
@@ -22,7 +29,13 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/app-toast"
-import { ArrowRightIcon, FileUpIcon, KeyRound, XIcon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  FileTextIcon,
+  FileUpIcon,
+  KeyRound,
+  XIcon,
+} from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"
 import { useEventSheet } from "@/src/shared/hooks/use-event-sheet"
@@ -110,6 +123,9 @@ export function StatementImportButton({
         <FileUpIcon className="size-4 shrink-0" />
         {upload.isPending ? "Leyendo el PDF..." : label}
       </Button>
+      {upload.isPending && upload.variables?.file ? (
+        <ReadingStatementAttachment file={upload.variables.file} />
+      ) : null}
       <Drawer open={passwordSheet.open} onOpenChange={handlePasswordOpenChange}>
         <DrawerContent>
           <SheetHeader
@@ -169,5 +185,19 @@ export function StatementImportButton({
         </DrawerContent>
       </Drawer>
     </>
+  )
+}
+
+function ReadingStatementAttachment({ file }: { file: File }) {
+  return (
+    <Attachment className="w-full" size="sm" state="uploading">
+      <AttachmentMedia>
+        <FileTextIcon aria-hidden="true" />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>{file.name}</AttachmentTitle>
+        <AttachmentDescription>Leyendo el PDF</AttachmentDescription>
+      </AttachmentContent>
+    </Attachment>
   )
 }

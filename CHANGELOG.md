@@ -4,6 +4,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ## Unreleased — 0.100.0
 
+### Corregido
+
+- README y el runbook dejan de enlazar a `.env.example` (el archivo ya no existe). Las variables se documentan en Infisical (entornos `local` o `dev`, carpeta `/web`) y en la tabla del runbook.
+
+- El cliente HTTP deja de reintentar un 503 y el resto de 5xx (`MAX_RETRIES` solo aplica a errores de red o timeout). Así un fallo transitorio de FX no dispara más llamadas por ráfaga.
+
+- El disparador del sidebar en el encabezado es un solo botón: el avatar en móvil y el icono en escritorio (`md:hidden` / `hidden md:inline`), sin anidar un botón dentro de otro.
+
+### Cambiado
+
+- El home gana un atajo a Inteligencia. El sidebar muestra al usuario en su encabezado, se retira el menú de usuario del header y, en móvil, el disparador del sidebar pasa a ser el avatar. Se retira `.env.example`; los nombres de las variables siguen documentados en `docs/operations/runbook.md` y viven en Infisical.
+
+- `pnpm dev` inyecta las variables de Infisical (`--env=local --path=/web`) con el CLI, sin escribir un `.env`. El entorno `local` de Infisical es una copia de `dev` con las URLs de localhost; si se agrega un secreto nuevo en `dev`, hay que agregarlo también en `local`. El build de Vercel y el CI no usan el CLI. La instalación, el login y la nota para agentes quedan en `docs/operations/runbook.md`.
+- La lista del vaciado de datos compone `Field` con `FieldMedia` y `Checkbox` para cada rama, con su encabezado en mayúsculas. El detalle del movimiento apila sus botones en móvil y las acciones de la suscripción conservan su wrap: ambas barras componen `ButtonGroup`. La evidencia de correo de Inteligencia y el PDF en lectura de la importación de estado de cuenta se muestran con `Attachment`. Los envoltorios de dominio se mantienen como composición delgada. Sin cambio de contrato (#420).
+
 ### Seguridad
 
 - La app autenticada envía una **CSP estricta con nonce por petición** y cabeceras anti-incrustación: `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y HSTS en producción. Los scripts de Next, Sentry y Analytics cargan del propio origen y el script de apariencia recibe el nonce; la única excepción es `style-src 'unsafe-inline'` (framer-motion y los estilos por gráfico) y, en las previews, los orígenes de la barra de Vercel; todo queda en `docs/infrastructure/security-headers.md`. El layout raíz lee `headers()` para el nonce, así que todas las rutas pasan a ser dinámicas. Verificado en la preview sin violaciones en consola (#500).
@@ -11,6 +26,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - Next.js y `eslint-config-next` se actualizan a 16.4.6 para salir de la versión afectada por el aviso de seguridad publicado (#430).
 
 ### Corregido
+
+- Los hooks de analítica (`useAnalyticsSummary` y `useBudgetStatus`) ya no reintentan un 503 ni el resto de 4xx/5xx. Un fallo transitorio del proveedor FX no vuelve a disparar el resumen del home.
 
 - El botón de volver del encabezado ya no cae en una pantalla que el usuario no espera: en Ajustes vuelve a `/settings` y en galerías, listas y detalles regresa por historial con su padre como respaldo (`useBackTo`). Los controles de volver dejan de empujar una entrada nueva al historial.
 

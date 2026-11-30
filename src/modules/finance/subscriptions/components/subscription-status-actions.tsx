@@ -2,6 +2,7 @@
 
 import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities"
 import { Button } from "@/src/shared/components/ui/button"
+import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { PauseIcon, PlayIcon, XIcon } from "lucide-react"
 
@@ -19,7 +20,7 @@ export function SubscriptionStatusActions({
   const busy = pending.pause || pending.resume
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <ButtonGroup className="flex-wrap">
       {subscription.status === "ACTIVE" ? (
         <Button
           type="button"
@@ -60,6 +61,6 @@ export function SubscriptionStatusActions({
           Cancelar
         </Button>
       ) : null}
-    </div>
+    </ButtonGroup>
   )
 }

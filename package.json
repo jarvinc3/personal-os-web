@@ -8,8 +8,8 @@
   "private": true,
   "packageManager": "pnpm@12.21.0",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "env:pull": "infisical export --env=dev --path=/web > .env",
+    "dev": "infisical run --env=local --path=/web -- next dev --turbopack",
+    "env:pull": "infisical export --env=local --path=/web > .env",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
