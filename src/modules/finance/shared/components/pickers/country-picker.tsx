@@ -11,6 +11,14 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -49,20 +57,23 @@ export function CountryTrigger({
 }: CountryTriggerProps) {
   const label = country.trim() ? countryName(country) : placeholder
   return (
-    <button
-      type="button"
-      className={cn(
-        "flex h-14 w-full items-center gap-3 rounded-2xl border border-border bg-card px-3 text-left",
-        PRESSABLE_CLASS
-      )}
-      onClick={onClick}
+    <Item
+      render={<button type="button" onClick={onClick} />}
+      className={cn("h-14 gap-3 bg-card px-3", PRESSABLE_CLASS)}
     >
-      <GlobeIcon className="size-4 shrink-0 text-muted-foreground" />
-      <span className="min-w-0 flex-1 truncate text-sm font-medium">
-        {label}
-      </span>
-      <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-    </button>
+      <ItemMedia className="text-muted-foreground">
+        <GlobeIcon className="size-4" aria-hidden />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">{label}</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <ChevronDownIcon
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
+      </ItemActions>
+    </Item>
   )
 }
 
@@ -130,31 +141,39 @@ export function CountryPickerSheet({
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="flex flex-col gap-2">
+            <ItemGroup className="gap-2">
               {visible.map((option) => {
                 const selected = option.code === current
                 return (
-                  <button
+                  <Item
                     key={option.code}
-                    type="button"
+                    render={
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelect(option.code)
+                          onOpenChange(false)
+                        }}
+                      />
+                    }
                     className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left",
+                      "bg-card px-4 py-3",
                       PRESSABLE_CLASS,
                       selected && "border-primary"
                     )}
-                    onClick={() => {
-                      onSelect(option.code)
-                      onOpenChange(false)
-                    }}
                   >
-                    <span className="min-w-0 flex-1 truncate text-sm font-medium">
-                      {option.name}
-                    </span>
-                    {selected ? <CheckIcon className="size-4" /> : null}
-                  </button>
+                    <ItemContent className="min-w-0">
+                      <ItemTitle className="w-full">{option.name}</ItemTitle>
+                    </ItemContent>
+                    {selected ? (
+                      <ItemActions>
+                        <CheckIcon className="size-4" aria-hidden />
+                      </ItemActions>
+                    ) : null}
+                  </Item>
                 )
               })}
-            </div>
+            </ItemGroup>
           )}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
