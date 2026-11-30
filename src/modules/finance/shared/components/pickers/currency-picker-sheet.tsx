@@ -30,6 +30,15 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { CheckIcon, SearchIcon, XIcon } from "lucide-react"
@@ -189,54 +198,68 @@ export function CurrencyPickerSheet({
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="flex flex-col gap-2">
+            <ItemGroup className="gap-2">
               {visible.map((code) => {
                 const selected = code === current
                 return (
-                  <button
+                  <Item
                     key={code}
-                    type="button"
+                    render={
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelect(code)
+                          onOpenChange(false)
+                        }}
+                      />
+                    }
                     className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left",
+                      "bg-card px-4 py-3",
                       PRESSABLE_CLASS,
                       selected && "border-primary"
                     )}
-                    onClick={() => {
-                      onSelect(code)
-                      onOpenChange(false)
-                    }}
                   >
                     {showNames ? (
-                      <span className="flex min-w-0 items-center gap-3">
-                        <CurrencyFlag code={code} />
-                        <span className="min-w-0">
-                          <span className="block text-sm">{code}</span>
-                          <span className="block truncate text-xs text-muted-foreground">
+                      <>
+                        <ItemMedia>
+                          <CurrencyFlag code={code} />
+                        </ItemMedia>
+                        <ItemContent className="min-w-0">
+                          <ItemTitle className="w-full">{code}</ItemTitle>
+                          <ItemDescription className="text-xs">
                             {currencyDisplayName(code)}
-                          </span>
-                        </span>
-                      </span>
+                          </ItemDescription>
+                        </ItemContent>
+                      </>
                     ) : (
-                      <CurrencyTriggerLabel code={code} />
+                      <ItemContent className="min-w-0">
+                        <ItemTitle className="w-full">
+                          <CurrencyTriggerLabel code={code} />
+                        </ItemTitle>
+                      </ItemContent>
                     )}
-                    <span className="flex shrink-0 items-center gap-2">
-                      {showQuotes ? (
-                        <span className="text-sm text-muted-foreground tabular-nums">
-                          {code === quoteCurrency
-                            ? "Principal"
-                            : formatQuote(
-                                quotes?.get(code),
-                                quoteCurrency ?? "",
-                                formatLocale
-                              )}
-                        </span>
-                      ) : null}
-                      {selected ? <CheckIcon className="size-4" /> : null}
-                    </span>
-                  </button>
+                    {showQuotes || selected ? (
+                      <ItemActions className="gap-2">
+                        {showQuotes ? (
+                          <span className="text-sm text-muted-foreground tabular-nums">
+                            {code === quoteCurrency
+                              ? "Principal"
+                              : formatQuote(
+                                  quotes?.get(code),
+                                  quoteCurrency ?? "",
+                                  formatLocale
+                                )}
+                          </span>
+                        ) : null}
+                        {selected ? (
+                          <CheckIcon className="size-4" aria-hidden />
+                        ) : null}
+                      </ItemActions>
+                    ) : null}
+                  </Item>
                 )
               })}
-            </div>
+            </ItemGroup>
           )}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>

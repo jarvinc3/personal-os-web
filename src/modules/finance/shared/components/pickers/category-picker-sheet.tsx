@@ -25,6 +25,14 @@ import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import {
   Drawer,
   DrawerContent,
   DrawerFooter,
@@ -185,39 +193,46 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
           </div>
 
           {canCreate ? (
-            <button
-              type="button"
+            <Item
+              render={<button type="button" onClick={createFromSearch} />}
               className={cn(
-                "flex w-full items-center gap-3 rounded-2xl border border-dashed border-border bg-card px-3 py-3 text-left",
+                "gap-3 border-dashed bg-card px-3 py-3",
                 PRESSABLE_CLASS
               )}
-              onClick={createFromSearch}
             >
-              <PlusIcon className="size-5 text-muted-foreground" />
-              <span className="text-sm font-medium">Crear «{typedName}»</span>
-            </button>
+              <ItemMedia className="text-muted-foreground">
+                <PlusIcon className="size-5" aria-hidden />
+              </ItemMedia>
+              <ItemContent className="min-w-0">
+                <ItemTitle className="w-full">Crear «{typedName}»</ItemTitle>
+              </ItemContent>
+            </Item>
           ) : null}
 
           {showNone ? (
-            <button
+            <Item
               key={search}
-              type="button"
+              render={
+                <button type="button" onClick={() => select(CATALOG_NONE)} />
+              }
               className={cn(
-                "flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-3 py-3 text-left",
+                "gap-3 bg-card px-3 py-3",
                 PRESSABLE_CLASS,
                 searching && "animate-search-flash"
               )}
-              onClick={() => select(CATALOG_NONE)}
             >
-              <TagsIcon className="size-5 text-muted-foreground" />
-              <span className="text-sm font-medium">{noneLabel}</span>
+              <ItemMedia className="text-muted-foreground">
+                <TagsIcon className="size-5" aria-hidden />
+              </ItemMedia>
+              <ItemContent className="min-w-0">
+                <ItemTitle className="w-full">{noneLabel}</ItemTitle>
+              </ItemContent>
               {props.multiple && selectedIds.length === 0 ? (
-                <CheckIcon
-                  className="ml-auto size-4 text-primary"
-                  aria-hidden
-                />
+                <ItemActions>
+                  <CheckIcon className="size-4 text-primary" aria-hidden />
+                </ItemActions>
               ) : null}
-            </button>
+            </Item>
           ) : null}
 
           {groups.length === 0 ? (
@@ -233,7 +248,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="flex flex-col gap-2">
+            <ItemGroup className="gap-2">
               {hits.map((hit) => {
                 const parent = hit.category
                 const flash = hit.parentMatches
@@ -311,7 +326,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
                   </Collapsible>
                 )
               })}
-            </div>
+            </ItemGroup>
           )}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
