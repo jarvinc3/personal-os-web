@@ -10,6 +10,14 @@ import { IconBadge } from "@/src/shared/components/data-display/icon-badge"
 import { formatNotificationListTime } from "@/src/shared/lib/date-format"
 import { cn } from "@/src/shared/lib/utils"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 
 type NotificationRowProps = {
   notification: NotificationRecord
@@ -36,47 +44,55 @@ export function NotificationRow({
   }
 
   return (
-    <button
-      type="button"
-      onClick={handlePress}
-      disabled={isPending}
-      aria-busy={isPending || undefined}
+    <Item
+      variant="plain"
+      render={
+        <button
+          type="button"
+          onClick={handlePress}
+          disabled={isPending}
+          aria-busy={isPending || undefined}
+        />
+      }
       className={cn(
-        "relative flex w-full flex-row gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/50",
+        "relative flex-nowrap items-center gap-3 px-4 py-4",
         !notification.isRead && "bg-muted/40"
       )}
     >
-      <IconBadge icon={Icon ?? undefined} color={visual.accent}>
-        {visual.emoji ? (
-          <span className="text-[22px] leading-none" aria-hidden>
-            {visual.emoji}
-          </span>
-        ) : undefined}
-      </IconBadge>
+      <ItemMedia>
+        <IconBadge icon={Icon ?? undefined} color={visual.accent}>
+          {visual.emoji ? (
+            <span className="text-[22px] leading-none" aria-hidden>
+              {visual.emoji}
+            </span>
+          ) : undefined}
+        </IconBadge>
+      </ItemMedia>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1 pr-1">
-        <p
+      <ItemContent className="gap-1 pr-1">
+        <ItemTitle
           className={cn(
-            "truncate text-base text-foreground",
+            "text-base text-foreground",
             !notification.isRead && "font-semibold"
           )}
         >
           {notification.title}
-        </p>
-        <p className="line-clamp-2 text-sm leading-5 text-muted-foreground">
+        </ItemTitle>
+        <ItemDescription className="leading-5">
           {notification.body}
-        </p>
-      </div>
+        </ItemDescription>
+      </ItemContent>
 
-      <div className="flex min-w-[72px] flex-col items-end gap-2">
+      <ItemActions className="min-w-[72px] flex-col items-end gap-2 self-stretch">
         <span className="text-xs text-muted-foreground">{timeLabel}</span>
-        {!notification.isRead ? (
-          <span className="size-2.5 rounded-full bg-primary" />
-        ) : (
-          <span className="size-2.5" />
-        )}
-      </div>
+        <span
+          className={cn(
+            "size-2.5",
+            !notification.isRead && "rounded-full bg-primary"
+          )}
+        />
+      </ItemActions>
       {isPending ? <PendingSurface /> : null}
-    </button>
+    </Item>
   )
 }

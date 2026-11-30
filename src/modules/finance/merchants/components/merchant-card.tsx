@@ -7,6 +7,7 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money"
 import { Badge } from "@/src/shared/components/ui/badge"
+import { Card, CardFooter } from "@/src/shared/components/ui/card"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { CheckIcon, CopyIcon } from "lucide-react"
@@ -153,24 +154,29 @@ export function MerchantCard({
       </>
     )
     const compactClassName = cn(
-      "relative flex w-full overflow-hidden rounded-xl border p-2.5 text-left",
-      footer ? "flex-col" : "items-center gap-2.5",
+      "relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl border p-2.5 text-left",
       tint ? "border-transparent" : "border-border bg-card",
       disabled && "cursor-not-allowed opacity-50",
-      !disabled && !footer && (href || onPress) && PRESSABLE_CLASS,
+      !disabled && (href || onPress) && PRESSABLE_CLASS,
       selected && "ring-2 ring-primary ring-offset-2 ring-offset-background"
     )
 
     if (footer) {
       return (
-        <div className={compactClassName} style={tintStyle}>
+        <Card
+          className={cn(
+            "gap-0 rounded-xl bg-card p-2.5",
+            tint && "border-transparent"
+          )}
+          style={tintStyle}
+        >
           <span className="flex w-full items-center gap-2.5">
             {compactBody}
           </span>
-          <span className="mt-2 flex w-full border-t border-border/60 pt-2">
+          <CardFooter className="mt-2 w-full rounded-b-xl border-t border-border/60 px-0 pt-2">
             {footer}
-          </span>
-        </div>
+          </CardFooter>
+        </Card>
       )
     }
 

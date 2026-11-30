@@ -29,6 +29,12 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { Button } from "@/src/shared/components/ui/button"
 import {
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import {
   Drawer,
   DrawerContent,
   DrawerFooter,
@@ -148,15 +154,17 @@ export function DestinationPickerSheet({
         />
         <SheetBody>
           {noneLabel && !selected ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="justify-start"
-              onClick={() => choose("")}
+            <Item
+              render={<button type="button" onClick={() => choose("")} />}
+              className="gap-3 bg-card px-3 py-3"
             >
-              <WalletIcon className="size-4 shrink-0" aria-hidden="true" />
-              {noneLabel}
-            </Button>
+              <ItemMedia className="text-muted-foreground">
+                <WalletIcon className="size-4" aria-hidden />
+              </ItemMedia>
+              <ItemContent className="min-w-0">
+                <ItemTitle className="w-full">{noneLabel}</ItemTitle>
+              </ItemContent>
+            </Item>
           ) : null}
           {selected?.kind === "institution" ? (
             <Tabs {...tabsBehavior}>

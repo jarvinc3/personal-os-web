@@ -2,6 +2,7 @@
 
 import { getPipActionLabel } from "@/src/modules/keep-awake/lib/session-status"
 import { Button } from "@/src/shared/components/ui/button"
+import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { MonitorPlay, Pause, Play, Square, X } from "lucide-react"
 
@@ -21,7 +22,7 @@ type KeepAwakeActionBarProps = {
 }
 
 const actionClassName = cn(
-  "h-12 min-h-12 flex-1 rounded-none border-0 text-base font-semibold first:rounded-l-2xl last:rounded-r-2xl",
+  "h-12 min-h-12 flex-1 text-base font-semibold",
   PRESSABLE_CLASS
 )
 
@@ -42,10 +43,9 @@ export function KeepAwakeActionBar({
   const pipLabel = getPipActionLabel(pipOpen)
 
   return (
-    <div
-      className="flex overflow-hidden rounded-2xl border border-border"
-      role="group"
+    <ButtonGroup
       aria-label="Acciones"
+      className="w-full overflow-hidden rounded-2xl"
     >
       <Button
         type="button"
@@ -98,16 +98,13 @@ export function KeepAwakeActionBar({
         <Button
           type="button"
           variant="outline"
-          className={cn(
-            "h-12 min-h-12 w-12 shrink-0 rounded-none border-0 first:rounded-l-2xl last:rounded-r-2xl",
-            PRESSABLE_CLASS
-          )}
+          className={cn("h-12 min-h-12 w-12 shrink-0", PRESSABLE_CLASS)}
           aria-label="Cerrar miniplayer"
           onClick={onClosePip}
         >
           <X className="size-5 text-foreground" aria-hidden />
         </Button>
       ) : null}
-    </div>
+    </ButtonGroup>
   )
 }

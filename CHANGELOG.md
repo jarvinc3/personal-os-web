@@ -14,6 +14,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- El recorte medio de la ola 3 de shadcn compone los primitivos: la FAQ de Ayuda usa `Accordion`, el aviso de reversión `Alert` con `AlertAction`, la sparkline del precio `Chart`, la barra de Keep Awake `ButtonGroup`, y la propuesta de producto, el recurrente detectado y la importación en revisión estrenan `Card` en su cáscara. Las hojas de selección, el buscador de marca, las notificaciones y la cola de revisión usan `Item` dentro de `ItemGroup`. `ChoiceGrid` resalta la celda elegida con el fondo del acento al 10 % y `FormScreen` agrupa los campos con `FieldGroup`. `Card` queda para la card de una entidad y el grupo con etiqueta corta, no para un bloque con título. Sin cambio de contrato (#420).
+
 - El home gana un atajo a Inteligencia. El sidebar muestra al usuario en su encabezado, se retira el menú de usuario del header y, en móvil, el disparador del sidebar pasa a ser el avatar. Se retira `.env.example`; los nombres de las variables siguen documentados en `docs/operations/runbook.md` y viven en Infisical.
 
 - `pnpm dev` inyecta las variables de Infisical (`--env=local --path=/web`) con el CLI, sin escribir un `.env`. El entorno `local` de Infisical es una copia de `dev` con las URLs de localhost; si se agrega un secreto nuevo en `dev`, hay que agregarlo también en `local`. El build de Vercel y el CI no usan el CLI. La instalación, el login y la nota para agentes quedan en `docs/operations/runbook.md`.

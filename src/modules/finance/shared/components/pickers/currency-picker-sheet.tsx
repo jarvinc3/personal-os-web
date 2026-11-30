@@ -30,6 +30,15 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { CheckIcon, SearchIcon, XIcon } from "lucide-react"
@@ -68,6 +77,64 @@ function formatQuote(
     compactNumbers: false,
     locale,
   })
+}
+
+type CurrencyOptionRowProps = {
+  code: string
+  selected: boolean
+  showNames: boolean
+  /** Texto de la derecha; `null` cuando la hoja no muestra equivalencias. */
+  quoteLabel: string | null
+  onChoose: (code: string) => void
+}
+
+function CurrencyOptionRow({
+  code,
+  selected,
+  showNames,
+  quoteLabel,
+  onChoose,
+}: CurrencyOptionRowProps) {
+  return (
+    <Item
+      render={<button type="button" onClick={() => onChoose(code)} />}
+      className={cn(
+        "bg-card px-4 py-3",
+        PRESSABLE_CLASS,
+        selected && "border-primary"
+      )}
+    >
+      {showNames ? (
+        <>
+          <ItemMedia>
+            <CurrencyFlag code={code} />
+          </ItemMedia>
+          <ItemContent className="min-w-0">
+            <ItemTitle className="w-full">{code}</ItemTitle>
+            <ItemDescription className="text-xs">
+              {currencyDisplayName(code)}
+            </ItemDescription>
+          </ItemContent>
+        </>
+      ) : (
+        <ItemContent className="min-w-0">
+          <ItemTitle className="w-full">
+            <CurrencyTriggerLabel code={code} />
+          </ItemTitle>
+        </ItemContent>
+      )}
+      {quoteLabel !== null || selected ? (
+        <ItemActions className="gap-2">
+          {quoteLabel !== null ? (
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {quoteLabel}
+            </span>
+          ) : null}
+          {selected ? <CheckIcon className="size-4" aria-hidden /> : null}
+        </ItemActions>
+      ) : null}
+    </Item>
+  )
 }
 
 export function CurrencyPickerSheet({
@@ -122,6 +189,19 @@ export function CurrencyPickerSheet({
   }, [restricted, allowedCodes, currenciesQuery.data, current, excluded])
 
   const showQuotes = Boolean(quoteCurrency)
+
+  function chooseCurrency(code: string) {
+    onSelect(code)
+    onOpenChange(false)
+  }
+
+  function quoteLabelFor(code: string): string {
+    if (code === quoteCurrency) {
+      return "Principal"
+    }
+    return formatQuote(quotes?.get(code), quoteCurrency ?? "", formatLocale)
+  }
+
   const visible = useMemo(() => {
     if (!searchable) {
       return listed
@@ -189,54 +269,18 @@ export function CurrencyPickerSheet({
               </EmptyHeader>
             </Empty>
           ) : (
-            <div className="flex flex-col gap-2">
-              {visible.map((code) => {
-                const selected = code === current
-                return (
-                  <button
-                    key={code}
-                    type="button"
-                    className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-left",
-                      PRESSABLE_CLASS,
-                      selected && "border-primary"
-                    )}
-                    onClick={() => {
-                      onSelect(code)
-                      onOpenChange(false)
-                    }}
-                  >
-                    {showNames ? (
-                      <span className="flex min-w-0 items-center gap-3">
-                        <CurrencyFlag code={code} />
-                        <span className="min-w-0">
-                          <span className="block text-sm">{code}</span>
-                          <span className="block truncate text-xs text-muted-foreground">
-                            {currencyDisplayName(code)}
-                          </span>
-                        </span>
-                      </span>
-                    ) : (
-                      <CurrencyTriggerLabel code={code} />
-                    )}
-                    <span className="flex shrink-0 items-center gap-2">
-                      {showQuotes ? (
-                        <span className="text-sm text-muted-foreground tabular-nums">
-                          {code === quoteCurrency
-                            ? "Principal"
-                            : formatQuote(
-                                quotes?.get(code),
-                                quoteCurrency ?? "",
-                                formatLocale
-                              )}
-                        </span>
-                      ) : null}
-                      {selected ? <CheckIcon className="size-4" /> : null}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+            <ItemGroup className="gap-2">
+              {visible.map((code) => (
+                <CurrencyOptionRow
+                  key={code}
+                  code={code}
+                  selected={code === current}
+                  showNames={showNames}
+                  quoteLabel={showQuotes ? quoteLabelFor(code) : null}
+                  onChoose={chooseCurrency}
+                />
+              ))}
+            </ItemGroup>
           )}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>

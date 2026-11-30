@@ -6,6 +6,20 @@ import {
 } from "@/src/modules/finance/shared/components/brand-logo"
 import { apiGet } from "@/src/config/api-client"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/src/shared/components/ui/input-group"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import { SearchIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 export type BrandHit = { name: string; domain: string }
@@ -54,43 +68,52 @@ export function BrandPicker({ onSelect }: BrandPickerProps) {
 
   return (
     <div className="flex flex-col gap-2">
-      <input
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        placeholder="Buscar banco o marca"
-        className="h-10 w-full rounded-xl border border-border bg-background px-3 text-sm"
-        aria-label="Buscar banco o marca"
-      />
+      <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
+        <InputGroupAddon align="inline-start">
+          <SearchIcon className="text-muted-foreground" aria-hidden />
+        </InputGroupAddon>
+        <InputGroupInput
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Buscar banco o marca"
+          aria-label="Buscar banco o marca"
+          autoComplete="off"
+        />
+      </InputGroup>
       {visible.length > 0 ? (
-        <ul className="flex flex-col overflow-hidden rounded-xl border border-border">
+        <ItemGroup className="gap-0 overflow-hidden rounded-xl border border-border">
           {visible.map((brand) => (
-            <li key={brand.domain}>
-              <button
-                type="button"
-                className="flex w-full items-center gap-2 px-3 py-2 text-left hover:bg-muted/50"
-                onClick={() => {
-                  onSelect(brand)
-                  setQuery("")
-                  setResults({ q: "", rows: [] })
-                }}
-              >
+            <Item
+              key={brand.domain}
+              variant="plain"
+              render={
+                <button
+                  type="button"
+                  onClick={() => {
+                    onSelect(brand)
+                    setQuery("")
+                    setResults({ q: "", rows: [] })
+                  }}
+                />
+              }
+              className="gap-2 px-3 py-2"
+            >
+              <ItemMedia>
                 <BrandLogo
                   name={brand.name}
                   logoUrl={brandPreviewUrl(brand.domain)}
                   size={28}
                 />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-medium">
-                    {brand.name}
-                  </span>
-                  <span className="block truncate text-xs text-muted-foreground">
-                    {brand.domain}
-                  </span>
-                </span>
-              </button>
-            </li>
+              </ItemMedia>
+              <ItemContent className="min-w-0 gap-0">
+                <ItemTitle className="w-full">{brand.name}</ItemTitle>
+                <ItemDescription className="text-xs">
+                  {brand.domain}
+                </ItemDescription>
+              </ItemContent>
+            </Item>
           ))}
-        </ul>
+        </ItemGroup>
       ) : null}
     </div>
   )
