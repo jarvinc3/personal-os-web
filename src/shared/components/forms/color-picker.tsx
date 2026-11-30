@@ -101,7 +101,7 @@ export function ColorPickerSwatch({
             aria-label="Elegir color"
             disabled={disabled}
             className={cn(
-              "h-9 border border-border shadow-sm hover:shadow-md",
+              "h-9 cursor-pointer border border-border shadow-sm hover:shadow-md",
               TRIGGER_SHAPE_CLASS_NAMES[variant]
             )}
             style={{ backgroundColor: color }}

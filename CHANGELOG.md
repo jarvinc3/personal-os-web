@@ -14,6 +14,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- El FAB de categorías compone `Button`; la barra de cobros compone `ButtonGroup` con el pendiente en `ButtonGroupText`; el selector de color compone `Popover`, `ToggleGroup` para los preestablecidos e `InputGroup` para el color propio; y la tira de meses compone `ToggleGroup`, con el mes elegido en el estado primario y el mes en curso en su anillo. La galería estrena las fichas de la tira de meses y de la barra de cobros, y la del color suma sus cuatro formas. Sin cambio de contrato (#420).
+
 - El recorte medio de la ola 3 de shadcn compone los primitivos: la FAQ de Ayuda usa `Accordion`, el aviso de reversión `Alert` con `AlertAction`, la sparkline del precio `Chart`, la barra de Keep Awake `ButtonGroup`, y la propuesta de producto, el recurrente detectado y la importación en revisión estrenan `Card` en su cáscara. Las hojas de selección, el buscador de marca, las notificaciones y la cola de revisión usan `Item` dentro de `ItemGroup`. `ChoiceGrid` resalta la celda elegida con el fondo del acento al 10 % y `FormScreen` agrupa los campos con `FieldGroup`. `Card` queda para la card de una entidad y el grupo con etiqueta corta, no para un bloque con título. Sin cambio de contrato (#420).
 
 - El home gana un atajo a Inteligencia. El sidebar muestra al usuario en su encabezado, se retira el menú de usuario del header y, en móvil, el disparador del sidebar pasa a ser el avatar. Se retira `.env.example`; los nombres de las variables siguen documentados en `docs/operations/runbook.md` y viven en Infisical.

@@ -88,6 +88,57 @@ import { SaveIcon } from "lucide-react"
     ],
   },
   {
+    id: "receivable-share-bar",
+    name: "ReceivableShareBar",
+    category: "acciones",
+    kind: "domain",
+    description:
+      "Pie de la selección de cobros: el pendiente y el botón de compartir, unidos en una sola pieza.",
+    whenToUse:
+      "Compartir una selección de cobros, con el total pendiente a la vista.",
+    whenNotToUse:
+      "Una barra con varias acciones: ButtonGroup con un Button por acción. Un total que solo se lee: Money en una fila.",
+    importPath:
+      "@/src/modules/finance/planning/components/receivable-share-bar",
+    snippet: `import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
+
+<ReceivableShareBar
+  pendingLabel="RD$ 4,250.00"
+  disabled={selectedIds.length === 0}
+  onShare={openShareSheet}
+/>`,
+    subcomponents: [],
+    anatomy: [
+      {
+        name: "ReceivableShareBar",
+        children: [
+          {
+            name: "ButtonGroup",
+            children: [{ name: "ButtonGroupText" }, { name: "Button" }],
+          },
+        ],
+      },
+    ],
+    variants: [{ name: "states", values: "normal, deshabilitado" }],
+    props: [
+      {
+        name: "pendingLabel",
+        type: "string",
+        description: "Total pendiente de la selección, ya formateado.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Sin cobros elegidos, el botón no comparte.",
+      },
+      {
+        name: "onShare",
+        type: "() => void",
+        description: "Abre el compartir de la selección.",
+      },
+    ],
+  },
+  {
     id: "toggle",
     name: "Toggle",
     category: "acciones",

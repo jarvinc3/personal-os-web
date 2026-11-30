@@ -88,7 +88,7 @@ export function FinanceMonthPicker({
       size="sm"
       aria-label="Meses"
       data-sidebar-swipe-ignore=""
-      className="mx-2 w-auto snap-x snap-mandatory justify-start gap-2 overflow-x-auto scrollbar-none md:mx-0"
+      className="mx-2 w-auto snap-x snap-mandatory scrollbar-none justify-start gap-2 overflow-x-auto md:mx-0"
     >
       {months.map((slot) => {
         const key = monthKey(slot.year, slot.month)
