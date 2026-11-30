@@ -1,5 +1,15 @@
 "use client"
 
+import { CheckIcon, PaletteIcon } from "lucide-react"
+import { useCallback, useId, useRef, useState } from "react"
+
+import { Button } from "@/src/shared/components/ui/button"
+import { Field, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/src/shared/components/ui/input-group"
 import {
   Popover,
   PopoverPopup,
@@ -7,10 +17,11 @@ import {
   PopoverPositioner,
   PopoverTrigger,
 } from "@/src/shared/components/ui/popover"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/shared/components/ui/toggle-group"
 import { cn } from "@/src/shared/lib/utils"
-import { Check } from "lucide-react"
-import { useCallback, useId, useRef, useState } from "react"
-import { Button } from "@/src/shared/components/ui/button"
 
 const PRESET_COLORS = [
   "#ef4444",
@@ -33,9 +44,18 @@ const PRESET_COLORS = [
   "#64748b",
 ]
 
+type ColorPickerSwatchVariant = "circle" | "square" | "input" | "button"
+
+const TRIGGER_SHAPE_CLASS_NAMES: Record<ColorPickerSwatchVariant, string> = {
+  circle: "w-9 rounded-full",
+  square: "w-9 rounded-sm",
+  input: "w-full rounded-lg",
+  button: "w-full rounded-lg",
+}
+
 interface ColorPickerSwatchProps {
   id?: string
-  variant?: "circle" | "square" | "input" | "button"
+  variant?: ColorPickerSwatchVariant
   value?: string
   defaultColor?: string
   disabled?: boolean
@@ -69,19 +89,6 @@ export function ColorPickerSwatch({
     onChange?.(newColor)
   }
 
-  const ButonVariant = (variant: string) => {
-    switch (variant) {
-      case "circle":
-        return "w-9 rounded-full"
-      case "square":
-        return "w-9 rounded-sm"
-      case "input":
-        return "w-full rounded-lg"
-      case "button":
-        return "w-full rounded-lg"
-    }
-  }
-
   return (
     <Popover>
       <PopoverTrigger
@@ -91,10 +98,11 @@ export function ColorPickerSwatch({
             ref={setTriggerRef}
             type="button"
             id={triggerId}
+            aria-label="Elegir color"
             disabled={disabled}
             className={cn(
-              ButonVariant(variant),
-              "h-9 cursor-pointer border border-border shadow-sm transition-all hover:shadow-md"
+              "h-9 border border-border shadow-sm hover:shadow-md",
+              TRIGGER_SHAPE_CLASS_NAMES[variant]
             )}
             style={{ backgroundColor: color }}
           />
@@ -102,53 +110,65 @@ export function ColorPickerSwatch({
       />
       <PopoverPortal container={portalContainerRef}>
         <PopoverPositioner side="bottom" align="start">
-          <PopoverPopup className="mb-1 w-60 p-3">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Selecciona un color</span>
-                <div
-                  className="size-6 rounded border"
-                  style={{ backgroundColor: color }}
-                />
-              </div>
+          <PopoverPopup className="w-60">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-medium">Selecciona un color</span>
+              <span
+                aria-hidden
+                className="size-6 rounded-md border"
+                style={{ backgroundColor: color }}
+              />
+            </div>
 
-              <div className="grid grid-cols-6 gap-2">
-                {PRESET_COLORS.map((presetColor) => (
-                  <button
-                    type="button"
-                    disabled={disabled}
-                    key={presetColor}
-                    onClick={() => handleColorChange(presetColor)}
-                    className="relative aspect-square size-8 rounded-md border-2 transition-all hover:scale-110"
-                    style={{
-                      backgroundColor: presetColor,
-                      borderColor:
-                        color === presetColor
-                          ? "hsl(var(--foreground))"
-                          : "transparent",
-                    }}
-                  >
-                    {color === presetColor && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <Check className="h-4 w-4 text-white drop-shadow-md" />
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
+            <ToggleGroup
+              value={[color]}
+              onValueChange={(next) => {
+                if (next.length > 0) {
+                  handleColorChange(next[0])
+                }
+              }}
+              disabled={disabled}
+              variant="outline"
+              size="sm"
+              aria-label="Colores predefinidos"
+              className="grid w-full grid-cols-6 gap-2"
+            >
+              {PRESET_COLORS.map((presetColor) => (
+                <ToggleGroupItem
+                  key={presetColor}
+                  value={presetColor}
+                  aria-label={presetColor}
+                  className="size-7 min-w-7 rounded-md border-transparent p-0 aria-pressed:ring-2 aria-pressed:ring-foreground"
+                  style={{ backgroundColor: presetColor }}
+                >
+                  {color === presetColor ? (
+                    <CheckIcon
+                      className="size-3.5 text-white drop-shadow"
+                      aria-hidden
+                    />
+                  ) : null}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
 
-              <div className="border-t pt-2">
-                <label htmlFor={customInputId}>Color personalizado</label>
-                <input
+            <Field>
+              <FieldLabel htmlFor={customInputId}>
+                Color personalizado
+              </FieldLabel>
+              <InputGroup>
+                <InputGroupAddon>
+                  <PaletteIcon />
+                </InputGroupAddon>
+                <InputGroupInput
                   id={customInputId}
                   type="color"
                   value={color}
                   disabled={disabled}
-                  onChange={(e) => handleColorChange(e.target.value)}
-                  className="h-8 w-full cursor-pointer rounded-md"
+                  onChange={(event) => handleColorChange(event.target.value)}
+                  className="h-6 cursor-pointer p-0"
                 />
-              </div>
-            </div>
+              </InputGroup>
+            </Field>
           </PopoverPopup>
         </PopoverPositioner>
       </PopoverPortal>

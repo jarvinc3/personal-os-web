@@ -12,8 +12,14 @@ import {
   centeredScrollLeft,
   monthPickerScrollBehavior,
 } from "@/src/modules/finance/transactions/lib/month-picker-scroll"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/shared/components/ui/toggle-group"
 import { shortMonthLabel } from "@/src/shared/lib/date-format"
 import { cn } from "@/src/shared/lib/utils"
+
+const SELECTED_CHIP_SELECTOR = '[aria-pressed="true"]'
 
 function formatMonthPickerChip(date: Date, locale: string): string {
   return `${shortMonthLabel(date, locale)} ${format(date, "yy")}`.toUpperCase()
@@ -57,9 +63,7 @@ export function FinanceMonthPicker({
 
   useLayoutEffect(() => {
     const list = listRef.current
-    const chip = list?.querySelector<HTMLElement>(
-      `[data-month-chip="${activeMonthKey}"]`
-    )
+    const chip = list?.querySelector<HTMLElement>(SELECTED_CHIP_SELECTOR)
     if (!list || !chip) {
       return
     }
@@ -72,12 +76,19 @@ export function FinanceMonthPicker({
   }, [activeMonthKey])
 
   return (
-    <div
+    <ToggleGroup
       ref={listRef}
-      role="tablist"
+      value={[activeMonthKey]}
+      onValueChange={(next) => {
+        if (next.length > 0) {
+          onSelect(next[0])
+        }
+      }}
+      variant="outline"
+      size="sm"
       aria-label="Meses"
       data-sidebar-swipe-ignore=""
-      className="mx-2 flex snap-x snap-mandatory scrollbar-none gap-2 overflow-x-auto md:mx-0"
+      className="mx-2 w-auto snap-x snap-mandatory justify-start gap-2 overflow-x-auto scrollbar-none md:mx-0"
     >
       {months.map((slot) => {
         const key = monthKey(slot.year, slot.month)
@@ -85,29 +96,21 @@ export function FinanceMonthPicker({
         const selected = key === activeMonthKey
         const isCurrent = key === currentMonthKey
         return (
-          <button
+          <ToggleGroupItem
             key={key}
-            type="button"
-            role="tab"
-            data-month-chip={key}
-            aria-selected={selected}
+            value={key}
             aria-current={isCurrent ? "date" : undefined}
             title={isCurrent ? "Mes actual" : undefined}
             onMouseDown={(event) => event.preventDefault()}
-            onClick={() => onSelect(key)}
             className={cn(
-              "shrink-0 cursor-pointer snap-center rounded-full px-3 py-1 text-xs font-semibold tracking-wide transition-all duration-300",
-              selected
-                ? "bg-foreground/70 text-background ring-2 ring-success ring-inset"
-                : isCurrent
-                  ? "text-foreground ring-2 ring-primary ring-inset"
-                  : "text-muted-foreground hover:text-foreground"
+              "shrink-0 snap-center rounded-full px-3 text-xs font-semibold tracking-wide",
+              !selected && isCurrent && "ring-2 ring-primary ring-inset"
             )}
           >
             {formatMonthPickerChip(date, locale)}
-          </button>
+          </ToggleGroupItem>
         )
       })}
-    </div>
+    </ToggleGroup>
   )
 }
