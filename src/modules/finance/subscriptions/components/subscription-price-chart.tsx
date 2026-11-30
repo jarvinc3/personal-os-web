@@ -42,7 +42,6 @@ type SubscriptionPriceChartProps = {
   className?: string
 }
 
-/** Precio a lo largo del tiempo: un punto por cambio y el relleno bajo la línea. */
 export function SubscriptionPriceChart({
   series,
   display,
@@ -54,7 +53,7 @@ export function SubscriptionPriceChart({
   const amounts = series.map((point) => point.amount)
   const max = Math.max(...amounts)
   const min = Math.min(...amounts)
-  // Una serie plana queda al centro, como la dibujaba el viewBox fijo anterior.
+  // Una serie plana queda al centro.
   const domain: [number, number] = min === max ? [min - 1, max + 1] : [min, max]
   const middle = series[Math.floor((series.length - 1) / 2)]
 
