@@ -68,67 +68,61 @@ export function ReviewQueueRow({
       ? "Sin dato"
       : `${Math.round(message.confidence * 100)} %`
   return (
-    <div className="flex w-full items-stretch overflow-hidden rounded-2xl">
-      <Item
-        render={
-          <button type="button" onClick={() => onOpenMessage(message.id)} />
-        }
-        className="min-w-0 flex-1"
-      >
-        <ItemMedia variant="icon">
-          <Mail />
-        </ItemMedia>
-        <ItemContent>
-          <ItemTitle className="line-clamp-2 break-words">
-            {message.subject || "(sin asunto)"}
-          </ItemTitle>
-          <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-            <span className="flex flex-col gap-0.5">
-              <span>
-                {message.fromAddress} ·{" "}
-                {formatDateTime(message.receivedAt, formatLocale)} · #
-                {shortMessageId(message.id)}
-              </span>
-              <span>
-                Tipo semántico: {semanticType} · Confianza: {confidence}
-              </span>
-              {verification ? (
-                <span className="text-foreground">
-                  {describeReviewVerification(verification, formatLocale)}
-                </span>
-              ) : null}
+    <Item
+      render={
+        <button type="button" onClick={() => onOpenMessage(message.id)} />
+      }
+      className="min-w-0"
+    >
+      <ItemMedia variant="icon">
+        <Mail />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle className="line-clamp-2 break-words">
+          {message.subject || "(sin asunto)"}
+        </ItemTitle>
+        <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
+          <span className="flex flex-col gap-0.5">
+            <span>
+              {message.fromAddress} ·{" "}
+              {formatDateTime(message.receivedAt, formatLocale)} · #
+              {shortMessageId(message.id)}
             </span>
-          </ItemDescription>
-        </ItemContent>
-        <ItemActions>
-          <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
-        </ItemActions>
-      </Item>
-      <div className="flex shrink-0 items-center pr-2">
-        <div className="flex flex-col items-end gap-2">
-          {reviewed ? (
-            <Badge variant={REVIEW_STATUS_BADGE[message.status]}>
-              {REVIEW_STATUS_LABELS[message.status]}
-            </Badge>
-          ) : null}
-          <Badge
-            variant={message.partition === "HOLDOUT" ? "warning" : "secondary"}
-          >
-            {message.partition}
+            <span>
+              Tipo semántico: {semanticType} · Confianza: {confidence}
+            </span>
+            {verification ? (
+              <span className="text-foreground">
+                {describeReviewVerification(verification, formatLocale)}
+              </span>
+            ) : null}
+          </span>
+        </ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <ChevronRightIcon
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
+      </ItemActions>
+      <ItemActions className="flex-col items-end gap-2">
+        {reviewed ? (
+          <Badge variant={REVIEW_STATUS_BADGE[message.status]}>
+            {REVIEW_STATUS_LABELS[message.status]}
           </Badge>
-          {reviewed ? null : (
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={onReview}
-            >
-              <Pencil data-icon="inline-start" /> Revisar
-            </Button>
-          )}
-        </div>
-      </div>
-    </div>
+        ) : null}
+        <Badge
+          variant={message.partition === "HOLDOUT" ? "warning" : "secondary"}
+        >
+          {message.partition}
+        </Badge>
+        {reviewed ? null : (
+          <Button type="button" size="sm" variant="outline" onClick={onReview}>
+            <Pencil data-icon="inline-start" /> Revisar
+          </Button>
+        )}
+      </ItemActions>
+    </Item>
   )
 }
 
