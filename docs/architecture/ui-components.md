@@ -203,7 +203,8 @@ Si el componente falta, se crea en el módulo dueño, se exporta por su `index.t
 Viven en `src/modules/finance/shared/components/forms/`. No copiarlos a otros módulos; sí reutilizar el patrón:
 
 - `FinanceDateField` → fecha
-- `FinanceMoneyField` → monto con teclado y calculadora; `FinanceCurrencyPickerSheet` → moneda con bandera; `ToggleGroup` → segmentos
+- `FinanceMoneyField` → monto con teclado y calculadora; `variant="compact"` cuando el monto es un campo más del formulario, no su campo principal. `FinanceCurrencyPickerSheet` → moneda con bandera; `ToggleGroup` → segmentos. La etiqueta del campo va ligada al input; no se repite un `Input` de monto a mano.
+- La calculadora del monto cierra con «Usar resultado» y «Cancelar» unidos en un `ButtonGroup`. El `=` del teclado solo evalúa y cerrar por gesto, Esc, clic fuera o Cancelar descarta: la cantidad solo se escribe con «Usar resultado».
 - Cuenta o tarjeta: `DestinationTrigger` + `DestinationPickerSheet`; institución: `InstitutionTrigger` + `InstitutionPickerSheet`; categoría: `CategoryTrigger` + `CategoryPickerSheet`; país: `CountryTrigger` + `CountryPickerSheet`. `DestinationPickerSheet` acepta `noneLabel` cuando la elección puede quedar vacía. No se elige un catálogo largo en un `Select` inline.
 - Cerrar un formulario con cambios sin guardar: `useDiscardChanges` (`src/modules/finance/shared/hooks/use-discard-changes.tsx`).
 - `Field` / `FieldLabel` / `FieldError` (`src/shared/components/ui/field.tsx`) → etiqueta y error en cualquier control con etiqueta, no solo en un formulario que envía

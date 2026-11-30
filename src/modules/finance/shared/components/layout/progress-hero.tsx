@@ -1,4 +1,11 @@
 import { Badge, badgeVariants } from "@/src/shared/components/ui/badge"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import type { VariantProps } from "class-variance-authority"
 import type { ReactNode } from "react"
 
@@ -44,11 +51,11 @@ export function DetailHeader({
   subtitle,
 }: DetailHeaderProps) {
   return (
-    <div className="flex items-start gap-3">
-      {media}
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <h1 className="truncate text-2xl font-bold tracking-tight">
+    <Item variant="plain" className="flex-nowrap items-start gap-3 p-0">
+      <ItemMedia className="translate-y-0">{media}</ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full min-w-0">
+          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">
             {title}
           </h1>
           {badge ? (
@@ -59,12 +66,14 @@ export function DetailHeader({
               {badge.label}
             </Badge>
           ) : null}
-        </div>
+        </ItemTitle>
         {subtitle ? (
-          <div className="mt-1 text-sm text-white/70">{subtitle}</div>
+          <ItemDescription className="text-white/70">
+            {subtitle}
+          </ItemDescription>
         ) : null}
-      </div>
-    </div>
+      </ItemContent>
+    </Item>
   )
 }
 

@@ -469,6 +469,33 @@ export const montosVariantDemos: GalleryVariantDemoMap = {
     ],
   },
   "finance-money-field": {
+    variant: [
+      {
+        label: "hero",
+        node: (
+          <FinanceMoneyField
+            calculatorKey="variant-hero"
+            amount="1850.00"
+            onAmountChange={() => {}}
+            onAmountCommit={() => {}}
+            currency="DOP"
+          />
+        ),
+      },
+      {
+        label: "compact",
+        node: (
+          <FinanceMoneyField
+            variant="compact"
+            calculatorKey="variant-compact"
+            amount="1850.00"
+            onAmountChange={() => {}}
+            onAmountCommit={() => {}}
+            currency="DOP"
+          />
+        ),
+      },
+    ],
     entryMode: [
       {
         label: "keyboard",

@@ -104,8 +104,28 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
   currency="DOP"
 />`,
     subcomponents: [],
-    anatomy: [{ name: "FinanceMoneyField" }],
+    anatomy: [
+      {
+        name: "FinanceMoneyField",
+        children: [
+          {
+            name: "Field",
+            children: [
+              {
+                name: "InputGroup",
+                children: [
+                  { name: "InputGroupAddon" },
+                  { name: "InputGroupInput" },
+                  { name: "InputGroupButton" },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
     variants: [
+      { name: "variant", values: "hero, compact" },
       { name: "entryMode", values: "keyboard, calculator" },
       { name: "states", values: "normal, invalid, disabled" },
     ],
@@ -114,6 +134,12 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
         name: "calculatorKey",
         type: "string",
         description: "Clave única del monto en la URL de la calculadora.",
+      },
+      {
+        name: "variant",
+        type: '"hero" | "compact"',
+        description:
+          "El monto es el campo principal del formulario o uno más entre varios.",
       },
       {
         name: "amount",
