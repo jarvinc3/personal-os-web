@@ -3,7 +3,6 @@
 import {
   AlertCircle,
   Ban,
-  CalendarDays,
   Clock3,
   FileSearch,
   Mail,
@@ -11,7 +10,6 @@ import {
   RotateCcw,
   Route as RouteIcon,
   ShieldCheck,
-  UserRound,
 } from "lucide-react"
 
 import { useEmailSignal } from "@/src/modules/intelligence/hooks/use-email-signal"
@@ -31,6 +29,13 @@ import {
   SummaryGroup,
   SummarySection,
 } from "@/src/shared/components/data-display/summary"
+import {
+  Attachment,
+  AttachmentContent,
+  AttachmentDescription,
+  AttachmentMedia,
+  AttachmentTitle,
+} from "@/src/shared/components/ui/attachment"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   EMPTY_COMPACT_CLASS_NAME,
@@ -208,39 +213,19 @@ function SignalDetail({
       ))}
       {hasEvidence ? (
         <SummaryGroup title="Evidencia usada">
-          <Item variant="plain" className={"border-b border-border/60"}>
-            <ItemMedia variant="icon">
-              <UserRound />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{"Remitente"}</ItemTitle>
-              <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-                {message.fromAddress}
-              </ItemDescription>
-            </ItemContent>
-          </Item>
-          <Item variant="plain" className={"border-b border-border/60"}>
-            <ItemMedia variant="icon">
-              <Mail />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{"Asunto"}</ItemTitle>
-              <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
+          <Attachment className="w-full">
+            <AttachmentMedia>
+              <Mail aria-hidden="true" />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle className="break-words whitespace-normal">
                 {message.subject}
-              </ItemDescription>
-            </ItemContent>
-          </Item>
-          <Item variant="plain" className={"border-b border-border/60"}>
-            <ItemMedia variant="icon">
-              <CalendarDays />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{"Fecha del correo"}</ItemTitle>
-              <ItemDescription className="truncate text-xs">
-                {formatDateTime(message.receivedAt, formatLocale)}
-              </ItemDescription>
-            </ItemContent>
-          </Item>
+              </AttachmentTitle>
+              <AttachmentDescription className="break-words whitespace-normal">
+                {`De ${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)}`}
+              </AttachmentDescription>
+            </AttachmentContent>
+          </Attachment>
           {signal.evidence.map((evidence, index) => (
             <Item
               key={`${evidence.sourceType}-${evidence.sourceId}`}

@@ -7,7 +7,10 @@ import {
   canUnlockConfirmedTransaction,
 } from "@/src/modules/finance/transactions/lib/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
+import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
+import { useIsMobile } from "@/src/shared/hooks/use-mobile"
+import { cn } from "@/src/shared/lib/utils"
 
 type TransactionDetailActionsProps = {
   transaction: FinanceTransaction
@@ -33,13 +36,17 @@ export function TransactionDetailActions({
   const canConfirm = canConfirmTransaction(transaction)
   const canUnlock = canUnlockConfirmedTransaction(transaction)
   const canReverse = canReverseTransaction(transaction)
+  const isMobile = useIsMobile()
 
   if (!canConfirm && !canReverse && !canUnlock) {
     return null
   }
 
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
+    <ButtonGroup
+      orientation={isMobile ? "vertical" : "horizontal"}
+      className={cn(isMobile && "w-full")}
+    >
       {canConfirm ? (
         <Button type="button" disabled={busy} onClick={onConfirm}>
           {confirming ? <Spinner data-icon="inline-start" /> : null}
@@ -68,6 +75,6 @@ export function TransactionDetailActions({
           Reversar
         </Button>
       ) : null}
-    </div>
+    </ButtonGroup>
   )
 }

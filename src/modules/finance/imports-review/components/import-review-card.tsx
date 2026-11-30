@@ -7,6 +7,14 @@ import {
 } from "@/src/modules/finance/imports-review/lib/import-review-view"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
 import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entities"
+import { Card } from "@/src/shared/components/ui/card"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { CircleAlertIcon, MailOpenIcon } from "lucide-react"
 import { Fragment } from "react"
 
@@ -26,23 +34,22 @@ export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
   const received = importReviewReceivedLabel(item.createdAt, display.locale)
 
   return (
-    <div className="flex w-full flex-col gap-3 rounded-2xl border border-border bg-card p-3">
-      <div className="flex items-start gap-3">
-        <MailOpenIcon
-          className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-sm font-semibold">
+    <Card className="w-full gap-3 bg-card p-3">
+      <Item variant="plain" className="items-start gap-3 p-0">
+        <ItemMedia className="text-muted-foreground">
+          <MailOpenIcon className="size-4" aria-hidden />
+        </ItemMedia>
+        <ItemContent className="min-w-0 gap-0.5">
+          <ItemTitle className="w-full text-sm font-semibold">
             {movement ?? "Movimiento del correo"}
-          </span>
+          </ItemTitle>
           {amount ? (
-            <span className="truncate text-xs text-muted-foreground">
+            <ItemDescription className="truncate text-xs">
               {amount}
-            </span>
+            </ItemDescription>
           ) : null}
-        </div>
-      </div>
+        </ItemContent>
+      </Item>
 
       <p className="flex items-start gap-1.5 rounded-xl bg-muted/60 p-2 text-xs">
         <CircleAlertIcon
@@ -68,6 +75,6 @@ export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
       {received ? (
         <span className="text-xs text-muted-foreground">{received}</span>
       ) : null}
-    </div>
+    </Card>
   )
 }

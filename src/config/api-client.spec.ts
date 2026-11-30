@@ -25,17 +25,20 @@ function jsonResponse(
   })
 }
 
-function createFetchStub(responses: readonly Response[]) {
+function createFetchStub(responses: readonly (Response | Error)[]) {
   const calls: RecordedCall[] = []
   const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
     calls.push({ url: String(input), init })
-    const response = responses[Math.min(calls.length - 1, responses.length - 1)]
-    return response.clone()
+    const result = responses[Math.min(calls.length - 1, responses.length - 1)]
+    if (result instanceof Error) {
+      throw result
+    }
+    return result.clone()
   }) as typeof fetch
   return { fetchImpl, calls }
 }
 
-function createClient(responses: readonly Response[]) {
+function createClient(responses: readonly (Response | Error)[]) {
   const { fetchImpl, calls } = createFetchStub(responses)
   return {
     client: createApiClient({
@@ -100,7 +103,7 @@ describe("api client idempotency key", () => {
 
   it("reuses the same key in every retry of one request", async () => {
     const { client, calls } = createClient([
-      jsonResponse({ message: "boom" }, 500),
+      new TypeError("Failed to fetch"),
       jsonResponse({ data: { ok: true } }),
     ])
 
@@ -144,6 +147,48 @@ describe("api client idempotency key", () => {
       }
     )
     assert.equal(calls.length, 1)
+  })
+
+  it("does not retry a 503 or other 5xx", async () => {
+    const { client, calls } = createClient([
+      jsonResponse({ message: "Service Unavailable" }, 503),
+    ])
+
+    await assert.rejects(
+      () => client.apiGet("/finance/analytics/summary"),
+      (error: unknown) => {
+        assert.ok(error instanceof Error)
+        assert.equal((error as { status?: number }).status, 503)
+        assert.match(error.message, /Service Unavailable/)
+        return true
+      }
+    )
+    assert.equal(calls.length, 1)
+
+    const second = createClient([
+      jsonResponse({ message: "Internal Server Error" }, 500),
+    ])
+    await assert.rejects(
+      () => second.client.apiGet("/finance/analytics/summary"),
+      (error: unknown) => {
+        assert.equal((error as { status?: number }).status, 500)
+        return true
+      }
+    )
+    assert.equal(second.calls.length, 1)
+  })
+
+  it("retries a network or timeout error and then succeeds", async () => {
+    const { client, calls } = createClient([
+      new TypeError("Failed to fetch"),
+      jsonResponse({ data: { ok: true } }),
+    ])
+
+    const result = await client.apiGet<{ ok: boolean }>(
+      "/finance/analytics/summary"
+    )
+    assert.deepEqual(result, { ok: true })
+    assert.equal(calls.length, 2)
   })
 
   it("does not retry a 409 and surfaces it as ApiError", async () => {

@@ -1,6 +1,11 @@
 "use client"
 
-import { Field, FieldError } from "@/src/shared/components/ui/field"
+import {
+  activeRowStyle,
+  Field,
+  FieldError,
+  FieldMedia,
+} from "@/src/shared/components/ui/field"
 import {
   RadioGroup,
   RadioGroupItem,
@@ -76,6 +81,9 @@ export function ChoiceGrid<T extends string>({
         {options.map((option) => {
           const Icon = option.icon
           const selected = option.value === value
+          const selectedStyle = selected
+            ? { ...activeRowStyle(accentColor, true), borderColor: accentColor }
+            : undefined
           return (
             <RadioGroupItem
               key={option.value}
@@ -89,7 +97,7 @@ export function ChoiceGrid<T extends string>({
                   ? "aspect-square min-h-0 overflow-hidden p-0"
                   : "px-2 py-2"
               )}
-              style={selected ? { borderColor: accentColor } : undefined}
+              style={selectedStyle}
             >
               {option.media ? (
                 option.media
@@ -101,16 +109,13 @@ export function ChoiceGrid<T extends string>({
                   )}
                 >
                   {Icon ? (
-                    <span
-                      className="flex size-9 shrink-0 items-center justify-center rounded-md"
-                      style={{ backgroundColor: `${accentColor}1a` }}
-                    >
+                    <FieldMedia color={accentColor}>
                       <Icon
                         className="size-4"
                         style={{ color: accentColor }}
                         aria-hidden
                       />
-                    </span>
+                    </FieldMedia>
                   ) : null}
                   <span
                     className={cn(

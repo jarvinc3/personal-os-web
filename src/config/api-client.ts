@@ -176,7 +176,7 @@ export function createApiClient({
 
       logApiError(error, path)
 
-      if (attempt < MAX_RETRIES) {
+      if (isTransientError(error) && attempt < MAX_RETRIES) {
         await sleep(RETRY_BASE_MS * 2 ** attempt)
         return request<T>(path, init, config, attempt + 1, requestKey)
       }

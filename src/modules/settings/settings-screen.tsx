@@ -37,12 +37,12 @@ import {
   ExternalLink,
   Gauge,
   Globe,
-  LayoutGrid,
   LogOut,
   Palette,
   ShieldCheck,
   User,
 } from "lucide-react"
+import { ModuleSettingsRows } from "./components/profile-ui"
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"
 const APP_ENV =
@@ -100,13 +100,6 @@ const SETTINGS_MENU = [
     icon: Gauge,
     accent: SETTINGS_REGISTRY.ai.accent,
     href: APP_ROUTES.app.settingsUsage,
-  },
-  {
-    label: "Apps",
-    description: "Ajustes de cada app.",
-    icon: LayoutGrid,
-    accent: SETTINGS_REGISTRY.account.accent,
-    href: APP_ROUTES.app.settingsModules,
   },
 ] as const
 
@@ -183,7 +176,7 @@ function SettingsScreenBody() {
                   key={href}
                   variant="plain"
                   className={cn(
-                    "min-h-[52px] px-3 py-3",
+                    "min-h-13 px-3 py-3",
                     isPending && "opacity-50"
                   )}
                   aria-disabled={isPending || undefined}
@@ -218,6 +211,8 @@ function SettingsScreenBody() {
           </ItemGroup>
         </Card>
       </section>
+
+      <ModuleSettingsRows />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">

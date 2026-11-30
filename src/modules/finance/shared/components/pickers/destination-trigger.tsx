@@ -10,6 +10,13 @@ import type {
   FinanceAccount,
   FinanceCard,
 } from "@/src/modules/finance/shared/types/entities"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { ChevronDownIcon, WalletIcon } from "lucide-react"
 
@@ -64,20 +71,25 @@ export function DestinationTrigger({
   }
 
   return (
-    <button
-      type="button"
-      disabled={disabled}
+    <Item
+      render={<button type="button" disabled={disabled} onClick={onClick} />}
       className={cn(
-        "flex h-14 w-full items-center gap-3 rounded-2xl border border-border bg-card px-3 text-left disabled:opacity-50",
+        "h-14 gap-3 bg-card px-3 disabled:opacity-50",
         PRESSABLE_CLASS
       )}
-      onClick={onClick}
     >
-      <span className="min-w-0 flex-1 truncate text-sm font-medium">
-        {placeholder}
-      </span>
-      <WalletIcon className="size-4 text-muted-foreground" />
-      <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground" />
-    </button>
+      <ItemMedia className="text-muted-foreground">
+        <WalletIcon className="size-4" aria-hidden />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">{placeholder}</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <ChevronDownIcon
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
+      </ItemActions>
+    </Item>
   )
 }

@@ -1,8 +1,13 @@
 import { ExternalLinkIcon, RotateCcwIcon } from "lucide-react"
 
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/src/shared/components/ui/alert"
 import { Button } from "@/src/shared/components/ui/button"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
 
 type TransactionReversalNoticeProps = {
   transaction: FinanceTransaction
@@ -17,27 +22,33 @@ export function TransactionReversalNotice({
     return null
   }
 
+  const originalId = transaction.linkedTransactionId
+  const explanation =
+    transaction.source === "EMAIL"
+      ? "El banco devolvió este movimiento y el saldo volvió a su lugar."
+      : "El saldo de este movimiento volvió a su lugar."
+
   return (
     <div className="mx-4 mb-3">
-      <SummarySection title="Revertido" icon={RotateCcwIcon}>
-        <p className="px-1 text-sm text-muted-foreground">
-          {transaction.source === "EMAIL"
-            ? "El banco devolvió este movimiento y el saldo volvió a su lugar."
-            : "El saldo de este movimiento volvió a su lugar."}
-        </p>
-        {transaction.linkedTransactionId ? (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            className="self-start"
-            onClick={() => onOpenOriginal(transaction.linkedTransactionId!)}
-          >
-            <ExternalLinkIcon className="size-4 shrink-0" />
-            Ver movimiento original
-          </Button>
+      <Alert>
+        <RotateCcwIcon className="text-muted-foreground" aria-hidden />
+        <AlertTitle>Revertido</AlertTitle>
+        <AlertDescription>{explanation}</AlertDescription>
+        {originalId ? (
+          <AlertAction>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon-sm"
+              aria-label="Ver movimiento original"
+              title="Ver movimiento original"
+              onClick={() => onOpenOriginal(originalId)}
+            >
+              <ExternalLinkIcon className="size-4 shrink-0" aria-hidden />
+            </Button>
+          </AlertAction>
         ) : null}
-      </SummarySection>
+      </Alert>
     </div>
   )
 }

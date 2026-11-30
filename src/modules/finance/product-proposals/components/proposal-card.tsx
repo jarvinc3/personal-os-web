@@ -19,6 +19,15 @@ import type {
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import { buttonVariants } from "@/src/shared/components/ui/button"
+import { Card, CardFooter } from "@/src/shared/components/ui/card"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { cn } from "@/src/shared/lib/utils"
@@ -86,29 +95,33 @@ export function ProposalCard({
   const institutionName = proposal.draft.institution.name.trim()
 
   return (
-    <div className="relative flex w-full flex-col gap-3 overflow-hidden rounded-2xl border border-border bg-card p-3">
-      <div className="flex items-start gap-3">
-        <BrandLogo
-          name={institutionName || proposal.draft.name}
-          size={36}
-          className="shrink-0"
-        />
-        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-sm font-semibold">
+    <Card className="relative w-full gap-3 bg-card p-3">
+      <Item variant="plain" className="items-start gap-3 p-0">
+        <ItemMedia>
+          <BrandLogo
+            name={institutionName || proposal.draft.name}
+            size={36}
+            className="shrink-0"
+          />
+        </ItemMedia>
+        <ItemContent className="min-w-0 gap-0.5">
+          <ItemTitle className="w-full text-sm font-semibold">
             {proposal.draft.name}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
+          </ItemTitle>
+          <ItemDescription className="truncate text-xs">
             {proposalProductDetail(proposal)}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
+          </ItemDescription>
+          <ItemDescription className="truncate text-xs">
             {proposalKindLabel(proposal)}
             {institutionName ? ` · ${institutionName}` : ""}
-          </span>
-        </div>
-        <Badge variant={STATUS_BADGE_VARIANT[proposal.status]}>
-          {PROPOSAL_STATUS_BADGE_LABEL[proposal.status]}
-        </Badge>
-      </div>
+          </ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Badge variant={STATUS_BADGE_VARIANT[proposal.status]}>
+            {PROPOSAL_STATUS_BADGE_LABEL[proposal.status]}
+          </Badge>
+        </ItemActions>
+      </Item>
 
       {proposal.productType === "ACCOUNT" ? (
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -140,7 +153,7 @@ export function ProposalCard({
         </span>
       )}
 
-      <div className="flex flex-col gap-1 border-t border-border/60 pt-2">
+      <CardFooter className="flex-col items-stretch gap-1 border-t border-border/60 px-0 pt-2">
         <span className="text-xs text-muted-foreground">
           {countLabel(proposal.evidence.length, "message")}
         </span>
@@ -163,7 +176,7 @@ export function ProposalCard({
             +{countLabel(hiddenEvidence, "message")} más
           </span>
         ) : null}
-      </div>
+      </CardFooter>
 
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
 
@@ -204,6 +217,6 @@ export function ProposalCard({
           </Button>
         </div>
       ) : null}
-    </div>
+    </Card>
   )
 }
