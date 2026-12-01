@@ -65,7 +65,7 @@ function normalizeHexInput(value: string): string | null {
 }
 
 type ColorHexFieldProps = {
-  id?: string
+  id: string
   value: string
   disabled?: boolean
   className?: string
@@ -94,7 +94,7 @@ export function ColorHexField({
   return (
     <InputGroup className={className}>
       <InputGroupAddon align="inline-start">
-        <PaletteIcon />
+        <PaletteIcon aria-hidden />
       </InputGroupAddon>
       <InputGroupInput
         id={id}
@@ -105,7 +105,6 @@ export function ColorHexField({
         disabled={disabled}
         autoComplete="off"
         spellCheck={false}
-        aria-label="Color en hexadecimal"
         className="px-2 font-mono text-sm uppercase"
       />
       <InputGroupAddon align="inline-end" className="py-0">
