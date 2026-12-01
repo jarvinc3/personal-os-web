@@ -14,6 +14,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- La barra del panel de Keep Awake une el recordatorio con el historial y la ayuda con el aviso de miniplayer en dos `ButtonGroup`. Sin cambio de contrato (#420).
+
 - `BrandLogo` y `CurrencyFlag` componen `Avatar` con `AvatarImage` y `AvatarFallback`: las iniciales vuelven cuando el logo falla y la bandera muestra las letras de su región si la imagen no carga. El `Avatar` suma su anillo de 1 px sobre la marca y la bandera. Sin cambio de contrato (#420).
 
 - El campo de monto agrupa los miles con el separador del perfil mientras se escribe (`1,234.56` en es-DO, `1.234,56` en es-ES) y conserva el valor sin agrupar para el formulario y el API. Sin cambio de contrato (#420).
