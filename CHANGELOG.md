@@ -14,6 +14,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- `BrandLogo` y `CurrencyFlag` componen `Avatar` con `AvatarImage` y `AvatarFallback`: las iniciales vuelven cuando el logo falla y la bandera muestra las letras de su región si la imagen no carga. El `Avatar` suma su anillo de 1 px sobre la marca y la bandera. Sin cambio de contrato (#420).
+
 - El campo de monto agrupa los miles con el separador del perfil mientras se escribe (`1,234.56` en es-DO, `1.234,56` en es-ES) y conserva el valor sin agrupar para el formulario y el API. Sin cambio de contrato (#420).
 
 - La calculadora del monto cierra con «Usar resultado» o «Cancelar», unidos en un `ButtonGroup`: el `=` del teclado solo evalúa y cerrar por gesto ya no escribe en el campo. `DetailHeader` compone `Item` con `ItemMedia`, `ItemTitle` y `ItemDescription` alrededor de su `Badge`. `FinanceMoneyField` gana la variante `compact`, para cuando el monto es un campo más, y su etiqueta queda ligada al input; la revisión de correos de Inteligencia usa esa variante en vez de su input suelto. Todo botón muestra el cursor de puntero. Sin cambio de contrato (#420).
