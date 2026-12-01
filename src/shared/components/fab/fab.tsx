@@ -1,8 +1,9 @@
 import { PlusIcon } from "lucide-react"
 
 import { useAgentChatLauncher } from "@/src/shared/components/agent-chat/agent-chat-launcher"
-import { useRegisterModuleFab } from "@/src/shared/components/fab/module-fab-context"
 import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
+import { useRegisterModuleFab } from "@/src/shared/components/fab/module-fab-context"
+import { Button } from "@/src/shared/components/ui/button"
 import { useHoldProgress } from "@/src/shared/hooks/use-hold-progress"
 
 export function Fab({
@@ -26,8 +27,10 @@ export function Fab({
   })
 
   return (
-    <button
+    <Button
       type="button"
+      aria-label={label}
+      disabled={disabled}
       onClick={() => {
         if (longPress.consumeSuppressedClick()) {
           return
@@ -35,21 +38,19 @@ export function Fab({
         onClick()
       }}
       {...longPress.handlers}
-      disabled={disabled}
-      aria-label={label}
-      className="fixed right-4 bottom-24 z-50 flex h-12 w-12 touch-none items-center justify-center rounded-full bg-primary text-white shadow-xl select-none disabled:opacity-50"
+      className="fixed right-4 bottom-24 z-50 size-12 touch-none rounded-full shadow-xl select-none"
     >
       {longPress.progress > 0 ? (
         <ProgressRing
           value={longPress.progress}
           size={48}
           thickness={2}
-          arcClassName="stroke-white"
+          arcClassName="stroke-primary-foreground"
           trackClassName="stroke-transparent"
           className="pointer-events-none absolute inset-0"
         />
       ) : null}
       <PlusIcon className="size-5" aria-hidden />
-    </button>
+    </Button>
   )
 }

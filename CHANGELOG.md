@@ -14,6 +14,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- La barra del panel de Keep Awake une el recordatorio con el historial y la ayuda con el aviso de miniplayer en dos `ButtonGroup`. Sin cambio de contrato (#420).
+
+- `BrandLogo` y `CurrencyFlag` componen `Avatar` con `AvatarImage` y `AvatarFallback`: las iniciales vuelven cuando el logo falla y la bandera muestra las letras de su región si la imagen no carga. El `Avatar` suma su anillo de 1 px sobre la marca y la bandera. Sin cambio de contrato (#420).
+
+- El campo de monto agrupa los miles con el separador del perfil mientras se escribe (`1,234.56` en es-DO, `1.234,56` en es-ES) y conserva el valor sin agrupar para el formulario y el API. Sin cambio de contrato (#420).
+
+- La calculadora del monto cierra con «Usar resultado» o «Cancelar», unidos en un `ButtonGroup`: el `=` del teclado solo evalúa y cerrar por gesto ya no escribe en el campo. `DetailHeader` compone `Item` con `ItemMedia`, `ItemTitle` y `ItemDescription` alrededor de su `Badge`. `FinanceMoneyField` gana la variante `compact`, para cuando el monto es un campo más, y su etiqueta queda ligada al input; la revisión de correos de Inteligencia usa esa variante en vez de su input suelto. Todo botón muestra el cursor de puntero. Sin cambio de contrato (#420).
+
+- El FAB de categorías compone `Button`; la barra de cobros compone `ButtonGroup` con el pendiente en `ButtonGroupText`; el selector de color compone `Popover`, `ToggleGroup` para los preestablecidos e `InputGroup` para el color propio; y la tira de meses compone `ToggleGroup`, con el mes elegido en el estado primario y el mes en curso en su anillo. La galería estrena las fichas de la tira de meses y de la barra de cobros, y la del color suma sus cuatro formas. Sin cambio de contrato (#420).
+
 - El recorte medio de la ola 3 de shadcn compone los primitivos: la FAQ de Ayuda usa `Accordion`, el aviso de reversión `Alert` con `AlertAction`, la sparkline del precio `Chart`, la barra de Keep Awake `ButtonGroup`, y la propuesta de producto, el recurrente detectado y la importación en revisión estrenan `Card` en su cáscara. Las hojas de selección, el buscador de marca, las notificaciones y la cola de revisión usan `Item` dentro de `ItemGroup`. `ChoiceGrid` resalta la celda elegida con el fondo del acento al 10 % y `FormScreen` agrupa los campos con `FieldGroup`. `Card` queda para la card de una entidad y el grupo con etiqueta corta, no para un bloque con título. Sin cambio de contrato (#420).
 
 - El home gana un atajo a Inteligencia. El sidebar muestra al usuario en su encabezado, se retira el menú de usuario del header y, en móvil, el disparador del sidebar pasa a ser el avatar. Se retira `.env.example`; los nombres de las variables siguen documentados en `docs/operations/runbook.md` y viven en Infisical.

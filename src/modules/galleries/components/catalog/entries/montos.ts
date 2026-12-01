@@ -104,8 +104,28 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
   currency="DOP"
 />`,
     subcomponents: [],
-    anatomy: [{ name: "FinanceMoneyField" }],
+    anatomy: [
+      {
+        name: "FinanceMoneyField",
+        children: [
+          {
+            name: "Field",
+            children: [
+              {
+                name: "InputGroup",
+                children: [
+                  { name: "InputGroupAddon" },
+                  { name: "InputGroupInput" },
+                  { name: "InputGroupButton" },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
     variants: [
+      { name: "variant", values: "hero, compact" },
       { name: "entryMode", values: "keyboard, calculator" },
       { name: "states", values: "normal, invalid, disabled" },
     ],
@@ -114,6 +134,12 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
         name: "calculatorKey",
         type: "string",
         description: "Clave única del monto en la URL de la calculadora.",
+      },
+      {
+        name: "variant",
+        type: '"hero" | "compact"',
+        description:
+          "El monto es el campo principal del formulario o uno más entre varios.",
       },
       {
         name: "amount",
@@ -182,7 +208,8 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
     name: "CurrencyFlag",
     category: "montos",
     kind: "domain",
-    description: "Bandera rasterizada de la región de una moneda ISO.",
+    description:
+      "Bandera rasterizada de la región de una moneda ISO; si la imagen falla, quedan sus dos letras.",
     whenToUse:
       "Junto al código de una moneda en un selector o en una fila de resumen.",
     whenNotToUse:
@@ -195,7 +222,17 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
   DOP
 </span>`,
     subcomponents: [],
-    anatomy: [{ name: "CurrencyFlag" }],
+    anatomy: [
+      {
+        name: "CurrencyFlag",
+        children: [
+          {
+            name: "Avatar",
+            children: [{ name: "AvatarImage" }, { name: "AvatarFallback" }],
+          },
+        ],
+      },
+    ],
     variants: [
       { name: "code", values: "ISO 4217 de cualquier moneda con región" },
     ],
@@ -228,7 +265,17 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
 
 <BrandLogo name={entity.name} logoUrl={entity.logoUrl} size={40} />`,
     subcomponents: [],
-    anatomy: [{ name: "BrandLogo" }],
+    anatomy: [
+      {
+        name: "BrandLogo",
+        children: [
+          {
+            name: "Avatar",
+            children: [{ name: "AvatarImage" }, { name: "AvatarFallback" }],
+          },
+        ],
+      },
+    ],
     variants: [
       { name: "size", values: "24, 36, 40, 48 (px)" },
       { name: "states", values: "con logo, sin logo, logo que falla" },

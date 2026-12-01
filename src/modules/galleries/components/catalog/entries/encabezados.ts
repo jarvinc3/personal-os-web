@@ -112,7 +112,29 @@ import {
   subtitle={subtitle}
 />`,
     subcomponents: [],
-    anatomy: [{ name: "DetailHeader" }],
+    anatomy: [
+      {
+        name: "DetailHeader",
+        children: [
+          {
+            name: "Item",
+            children: [
+              { name: "ItemMedia" },
+              {
+                name: "ItemContent",
+                children: [
+                  {
+                    name: "ItemTitle",
+                    children: [{ name: "Badge" }],
+                  },
+                  { name: "ItemDescription" },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
     variants: [
       { name: "badge", values: "sin insignia, con label y variant" },
       { name: "media", values: "BrandLogo u otro nodo de 48 px" },

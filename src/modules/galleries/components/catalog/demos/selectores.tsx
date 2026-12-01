@@ -14,6 +14,8 @@ import { DayListField } from "@/src/shared/components/forms/day-list-field"
 import { TimePairWheels } from "@/src/shared/components/forms/wheel-picker"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
 import { Button } from "@/src/shared/components/ui/button"
+import { listYearMonths } from "@/src/modules/finance/shared/lib/month-window"
+import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
 import {
   GALLERY_ACCENT,
   GALLERY_TIME,
@@ -25,6 +27,13 @@ import type {
 } from "@/src/modules/galleries/components/catalog/types"
 
 type MovementKind = "expense" | "income" | "transfer"
+
+/** Meses y mes en curso fijos: la galería no depende del día en que se abre. */
+const MONTH_PICKER_MONTHS = listYearMonths(
+  new Date(2026, 3, 1),
+  new Date(2027, 3, 1)
+)
+const MONTH_PICKER_CURRENT = "2026-10"
 
 const AVATAR_SWATCHES = Array.from({ length: 8 }, (_, index) => ({
   value: `avatar-${index}`,
@@ -104,6 +113,20 @@ function ColorPickerDemo() {
   )
 }
 
+function FinanceMonthPickerDemo() {
+  const [month, setMonth] = useState(MONTH_PICKER_CURRENT)
+
+  return (
+    <FinanceMonthPicker
+      months={MONTH_PICKER_MONTHS}
+      activeMonthKey={month}
+      currentMonthKey={MONTH_PICKER_CURRENT}
+      locale="es-DO"
+      onSelect={setMonth}
+    />
+  )
+}
+
 function WheelFieldDemo() {
   const [time, setTime] = useState(GALLERY_TIME)
 
@@ -175,7 +198,7 @@ const MOVEMENT_KINDS = [
   ],
   "color-picker-swatch": [
     {
-      label: "Círculo, cuadrado, entrada y deshabilitado",
+      label: "Círculo, cuadrado y deshabilitado",
       code: `
 const [color, setColor] = useState("#0f766e")
 
@@ -204,6 +227,25 @@ const [color, setColor] = useState("#0f766e")
 </div>
 `,
       node: <ColorPickerDemo />,
+    },
+  ],
+  "finance-month-picker": [
+    {
+      label: "Mes actual elegido entre trece meses",
+      code: `
+const [month, setMonth] = useState("2026-10")
+
+const months = listYearMonths(new Date(2026, 3, 1), new Date(2027, 3, 1))
+
+<FinanceMonthPicker
+  months={months}
+  activeMonthKey={month}
+  currentMonthKey="2026-10"
+  locale="es-DO"
+  onSelect={setMonth}
+/>
+`,
+      node: <FinanceMonthPickerDemo />,
     },
   ],
   "wheel-field": [
@@ -393,6 +435,26 @@ export const selectoresVariantDemos: GalleryVariantDemoMap = {
           />
         ),
       },
+      {
+        label: "input",
+        node: (
+          <ColorPickerSwatch
+            id="variant-color-input"
+            variant="input"
+            defaultColor="#0ea5e9"
+          />
+        ),
+      },
+      {
+        label: "button",
+        node: (
+          <ColorPickerSwatch
+            id="variant-color-button"
+            variant="button"
+            defaultColor="#f43f5e"
+          />
+        ),
+      },
     ],
     states: [
       {
@@ -413,6 +475,34 @@ export const selectoresVariantDemos: GalleryVariantDemoMap = {
             variant="circle"
             defaultColor="#64748b"
             disabled
+          />
+        ),
+      },
+    ],
+  },
+  "finance-month-picker": {
+    states: [
+      {
+        label: "mes actual elegido",
+        node: (
+          <FinanceMonthPicker
+            months={MONTH_PICKER_MONTHS}
+            activeMonthKey={MONTH_PICKER_CURRENT}
+            currentMonthKey={MONTH_PICKER_CURRENT}
+            locale="es-DO"
+            onSelect={() => {}}
+          />
+        ),
+      },
+      {
+        label: "otro mes elegido",
+        node: (
+          <FinanceMonthPicker
+            months={MONTH_PICKER_MONTHS}
+            activeMonthKey="2026-08"
+            currentMonthKey={MONTH_PICKER_CURRENT}
+            locale="es-DO"
+            onSelect={() => {}}
           />
         ),
       },

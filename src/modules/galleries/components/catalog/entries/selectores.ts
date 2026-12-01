@@ -53,7 +53,7 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
     category: "selectores",
     kind: "domain",
     description:
-      "Muestra que abre el selector de color de una categoría o meta.",
+      "Muestra de color que abre la paleta: los predefinidos en celdas y el color propio en un campo.",
     whenToUse: "El color de una categoría, una meta o una etiqueta.",
     whenNotToUse: "El color de una entidad financiera, que viene de su marca.",
     importPath: "@/src/shared/components/forms/color-picker",
@@ -61,10 +61,27 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
 
 <ColorPickerSwatch id="category-color" variant="circle" value={color} onChange={setColor} />`,
     subcomponents: [],
-    anatomy: [{ name: "ColorPickerSwatch" }],
+    anatomy: [
+      {
+        name: "ColorPickerSwatch",
+        children: [
+          {
+            name: "Popover",
+            children: [
+              { name: "ToggleGroup", children: [{ name: "ToggleGroupItem" }] },
+              { name: "Field" },
+              {
+                name: "InputGroup",
+                children: [{ name: "InputGroupInput" }],
+              },
+            ],
+          },
+        ],
+      },
+    ],
     variants: [
-      { name: "variant", values: "circle, square" },
-      { name: "states", values: "normal, selected, disabled" },
+      { name: "variant", values: "circle, square, input, button" },
+      { name: "states", values: "normal, deshabilitado" },
     ],
     props: [
       {
@@ -74,13 +91,78 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
       },
       {
         name: "variant",
-        type: '"circle" | "square"',
-        description: "Forma del muestra.",
+        type: '"circle" | "square" | "input" | "button"',
+        description:
+          "Forma del muestra; `input` y `button` van a ancho completo.",
       },
       {
         name: "defaultColor",
         type: "string",
         description: "Color inicial cuando el control no es controlado.",
+      },
+      {
+        name: "disabled",
+        type: "boolean",
+        description: "Bloquea el disparador y la paleta.",
+      },
+    ],
+  },
+  {
+    id: "finance-month-picker",
+    name: "FinanceMonthPicker",
+    category: "selectores",
+    kind: "domain",
+    description:
+      "Tira de meses que centra el mes elegido y deja el mes en curso con un anillo mientras no está elegido.",
+    whenToUse:
+      "Movimientos y el calendario de suscripciones, donde se cambia de mes sin salir de la vista.",
+    whenNotToUse:
+      "Elegir un mes en un formulario: FinanceDateField con su rueda. Un filtro de dos o tres opciones: ToggleGroup suelto.",
+    importPath: "@/src/modules/finance/transactions/components/month-picker",
+    snippet: `import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
+
+<FinanceMonthPicker
+  months={months}
+  activeMonthKey="2026-10"
+  currentMonthKey="2026-10"
+  locale="es-DO"
+  onSelect={setMonth}
+/>`,
+    subcomponents: [],
+    anatomy: [
+      {
+        name: "FinanceMonthPicker",
+        children: [
+          {
+            name: "ToggleGroup",
+            children: [{ name: "ToggleGroupItem" }],
+          },
+        ],
+      },
+    ],
+    variants: [
+      { name: "states", values: "mes actual elegido, otro mes elegido" },
+    ],
+    props: [
+      {
+        name: "months",
+        type: "YearMonth[]",
+        description: "Meses de la tira, en orden.",
+      },
+      {
+        name: "activeMonthKey",
+        type: "MonthKey",
+        description: "Mes elegido; la tira lo centra.",
+      },
+      {
+        name: "currentMonthKey",
+        type: "MonthKey",
+        description: "Mes de hoy; lleva el anillo cuando no está elegido.",
+      },
+      {
+        name: "onSelect",
+        type: "(key: MonthKey) => void",
+        description: "Cambia de mes.",
       },
     ],
   },

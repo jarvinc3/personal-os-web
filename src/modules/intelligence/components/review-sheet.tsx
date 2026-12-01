@@ -2,7 +2,8 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useEffect, type ReactNode } from "react"
-import { useForm, useWatch } from "react-hook-form"
+import { Controller, useForm, useWatch } from "react-hook-form"
+import { FinanceMoneyField } from "@/src/modules/finance"
 import { ReviewLabelFields } from "@/src/modules/intelligence/components/review-label-fields"
 import { useIntelligenceMessage } from "@/src/modules/intelligence/hooks/use-intelligence"
 import { useReviewShortcutListener } from "@/src/modules/intelligence/hooks/use-review-shortcuts"
@@ -129,6 +130,7 @@ export function ReviewSheet({
     getValues,
     reset,
     resetField,
+    trigger,
     formState: { errors },
   } = useForm<ReviewFormValues>({
     resolver: zodResolver(reviewFormSchema),
@@ -361,26 +363,26 @@ export function ReviewSheet({
                         ) : null}
                       </Field>
                     ) : null}
-                    <Field>
-                      <FieldLabel htmlFor={`amount-${fieldId}`}>
-                        <ReceiptText
-                          data-icon="inline-start"
-                          className="size-4"
-                        />{" "}
-                        Monto (opcional)
-                      </FieldLabel>
-                      <Input
-                        id={`amount-${fieldId}`}
-                        type="number"
-                        min="0"
-                        step="any"
-                        inputMode="decimal"
-                        {...register("amount")}
-                      />
-                      {errors.amount?.message ? (
-                        <FieldError>{errors.amount.message}</FieldError>
-                      ) : null}
-                    </Field>
+                    <Controller
+                      control={control}
+                      name="amount"
+                      render={({ field }) => (
+                        <FinanceMoneyField
+                          variant="compact"
+                          calculatorKey="review-amount"
+                          label="Monto (opcional)"
+                          amount={field.value}
+                          onAmountChange={field.onChange}
+                          onAmountCommit={(next) => {
+                            field.onChange(next)
+                            void trigger("amount")
+                          }}
+                          onAmountBlur={field.onBlur}
+                          amountError={errors.amount?.message}
+                          currency={values.currency ?? ""}
+                        />
+                      )}
+                    />
                     <Field>
                       <FieldLabel htmlFor={`currency-${fieldId}`}>
                         <Coins data-icon="inline-start" className="size-4" />{" "}

@@ -15,6 +15,7 @@ import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
+import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import {
   Drawer,
   DrawerContent,
@@ -51,37 +52,25 @@ export function AmountCalculatorSheet({
   const [state, setState] = useState<CalculatorState>(() =>
     createCalculatorState(amount)
   )
-  const stateRef = useRef(state)
-  const onCommitRef = useRef(onCommit)
   const amountRef = useRef(amount)
-  const wasOpen = useRef(false)
 
   useEffect(() => {
-    stateRef.current = state
-    onCommitRef.current = onCommit
     amountRef.current = amount
-  }, [amount, onCommit, state])
+  }, [amount])
 
   useEffect(() => {
-    if (wasOpen.current && !open) {
-      onCommitRef.current(calculatorCommitValue(stateRef.current))
+    if (!open) {
+      return
     }
-    if (!wasOpen.current && open) {
-      setState(createCalculatorState(amountRef.current))
-    }
-    wasOpen.current = open
+    setState(createCalculatorState(amountRef.current))
   }, [open])
 
   function commitAndClose() {
-    onCommit(calculatorCommitValue(stateRef.current))
+    onCommit(calculatorCommitValue(state))
     onOpenChange(false)
   }
 
   function press(key: CalculatorKey) {
-    if (key === "=" && stateRef.current.justEvaluated) {
-      commitAndClose()
-      return
-    }
     setState((current) => applyCalculatorKey(current, key))
   }
 
@@ -91,18 +80,9 @@ export function AmountCalculatorSheet({
     compactNumbers: false,
     locale,
   })
-  const confirmed = state.justEvaluated
 
   return (
-    <Drawer
-      open={open}
-      onOpenChange={(next) => {
-        if (!next) {
-          onCommit(calculatorCommitValue(stateRef.current))
-        }
-        onOpenChange(next)
-      }}
-    >
+    <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <SheetHeader title="Cantidad" />
         <SheetBody>
@@ -125,11 +105,11 @@ export function AmountCalculatorSheet({
             ))}
             <Button
               type="button"
-              aria-label={confirmed ? "Usar resultado" : "="}
-              className="row-span-2 h-auto rounded-2xl bg-blue-500 text-2xl text-white hover:bg-blue-500/90"
+              aria-label="="
+              className="row-span-2 h-auto rounded-2xl text-2xl"
               onClick={() => press("=")}
             >
-              {confirmed ? <CheckIcon className="size-7" /> : "="}
+              =
             </Button>
             {KEY_ROWS[4]?.map((key) => (
               <CalcKey key={key} calculatorKey={key} onPress={press} />
@@ -137,15 +117,21 @@ export function AmountCalculatorSheet({
           </div>
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cancelar
-          </Button>
+          <ButtonGroup className="w-full">
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => onOpenChange(false)}
+            >
+              <XIcon aria-hidden="true" />
+              Cancelar
+            </Button>
+            <Button type="button" className="flex-1" onClick={commitAndClose}>
+              <CheckIcon aria-hidden="true" />
+              Usar resultado
+            </Button>
+          </ButtonGroup>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

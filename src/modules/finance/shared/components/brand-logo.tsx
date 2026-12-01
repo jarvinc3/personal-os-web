@@ -3,9 +3,13 @@
 import { FINANCE_CARD_NETWORK_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import type { FinanceCardNetwork } from "@/src/modules/finance/shared/constants/catalog"
 import { brandInitials } from "@/src/modules/finance/shared/components/brand-initials"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/src/shared/components/ui/avatar"
 import { cn } from "@/src/shared/lib/utils"
 import Image from "next/image"
-import { useState } from "react"
 
 export { brandInitials } from "@/src/modules/finance/shared/components/brand-initials"
 
@@ -22,34 +26,27 @@ export function BrandLogo({
   size = 40,
   className,
 }: BrandLogoProps) {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null)
-  const failed = Boolean(logoUrl) && failedUrl === logoUrl
-  const dimension = { width: size, height: size }
-
-  if (!logoUrl || failed) {
-    return (
-      <span
-        style={dimension}
-        className={cn(
-          "inline-flex items-center justify-center rounded-full bg-white text-[0.65rem] font-semibold text-neutral-700",
-          className
-        )}
+  return (
+    <Avatar
+      style={{ width: size, height: size }}
+      className={cn("bg-white", className)}
+    >
+      {logoUrl ? (
+        <AvatarImage
+          keepMounted
+          src={logoUrl}
+          alt={name}
+          className="bg-white object-contain"
+          render={<Image src={logoUrl} alt={name} width={size} height={size} />}
+        />
+      ) : null}
+      <AvatarFallback
         aria-label={name}
+        className="bg-white text-[0.65rem] font-semibold text-neutral-700"
       >
         {brandInitials(name)}
-      </span>
-    )
-  }
-
-  return (
-    <Image
-      src={logoUrl}
-      alt={name}
-      width={size}
-      height={size}
-      className={cn("rounded-full bg-white object-contain", className)}
-      onError={() => setFailedUrl(logoUrl)}
-    />
+      </AvatarFallback>
+    </Avatar>
   )
 }
 

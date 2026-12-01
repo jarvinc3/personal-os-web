@@ -61,6 +61,54 @@ function isThousandsSeparated(value: string): boolean {
   return THOUSANDS_SEPARATED.test(value)
 }
 
+/** Separadores del locale: agrupación de miles y decimal. */
+function amountSeparators(locale: string): { group: string; decimal: string } {
+  const parts = new Intl.NumberFormat(locale).formatToParts(1234567.89)
+  return {
+    group: parts.find((part) => part.type === "group")?.value ?? ",",
+    decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
+  }
+}
+
+function groupDigits(digits: string, group: string): string {
+  if (digits.length <= 3 || !/^\d+$/.test(digits)) {
+    return digits
+  }
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, group)
+}
+
+/**
+ * Agrupa los miles mientras se escribe, con los separadores del locale. El
+ * valor guardado sigue siendo el string sin agrupar que espera el API.
+ */
+export function formatAmountInput(value: string, locale: string): string {
+  const trimmed = value.trim()
+  if (!trimmed) {
+    return ""
+  }
+  const { group, decimal } = amountSeparators(locale)
+  const sign = trimmed.startsWith("-") ? "-" : ""
+  const unsigned = sign ? trimmed.slice(1) : trimmed
+  const [integerDigits = "", ...decimalParts] = unsigned.split(".")
+  const integer = groupDigits(
+    integerDigits || (decimalParts.length > 0 ? "0" : ""),
+    group
+  )
+  if (decimalParts.length === 0) {
+    return `${sign}${integer}`
+  }
+  return `${sign}${integer}${decimal}${decimalParts.join("")}`
+}
+
+/** Vuelve al string guardado: sin agrupar y con punto decimal. */
+export function parseAmountInput(value: string, locale: string): string {
+  const { group, decimal } = amountSeparators(locale)
+  const withoutGroups = value.replaceAll(group, "")
+  const normalized =
+    decimal === "." ? withoutGroups : withoutGroups.replaceAll(decimal, ".")
+  return sanitizeAmountInput(normalized)
+}
+
 export function parseFinanceMoney(
   value: string | number | null | undefined
 ): number | null {

@@ -4,9 +4,11 @@ import { describe, it } from "node:test"
 import {
   currencyGlyph,
   financeMoneyDifference,
+  formatAmountInput,
   formatCompactFinanceMoney,
   formatFinanceMoney,
   moneySign,
+  parseAmountInput,
   parseFinanceMoney,
   sanitizeAmountInput,
   signedFinanceMoney,
@@ -29,6 +31,39 @@ describe("sanitizeAmountInput", () => {
     assert.equal(sanitizeAmountInput("1.234,56"), "1234.56")
     assert.equal(sanitizeAmountInput("1,234.56"), "1234.56")
     assert.equal(sanitizeAmountInput("12.345,6"), "12345.6")
+  })
+})
+
+describe("formatAmountInput", () => {
+  it("groups the integer part with the locale separator", () => {
+    assert.equal(formatAmountInput("1234", "es-DO"), "1,234")
+    assert.equal(formatAmountInput("1234567", "en-US"), "1,234,567")
+    assert.equal(formatAmountInput("1234", "es-ES"), "1.234")
+  })
+
+  it("keeps the typed decimals and a trailing decimal separator", () => {
+    assert.equal(formatAmountInput("1234567.8", "es-DO"), "1,234,567.8")
+    assert.equal(formatAmountInput("1234.", "es-DO"), "1,234.")
+    assert.equal(formatAmountInput("1234.56", "es-ES"), "1.234,56")
+    assert.equal(formatAmountInput(".5", "es-DO"), "0.5")
+  })
+
+  it("leaves an empty value and the sign alone", () => {
+    assert.equal(formatAmountInput("", "es-DO"), "")
+    assert.equal(formatAmountInput("-1850", "es-DO"), "-1,850")
+  })
+})
+
+describe("parseAmountInput", () => {
+  it("returns the stored string without grouping and with a dot decimal", () => {
+    assert.equal(parseAmountInput("1,234.56", "es-DO"), "1234.56")
+    assert.equal(parseAmountInput("1.234,56", "es-ES"), "1234.56")
+    assert.equal(parseAmountInput("1,234", "es-DO"), "1234")
+    assert.equal(parseAmountInput("", "es-DO"), "")
+  })
+
+  it("keeps a single decimal point", () => {
+    assert.equal(parseAmountInput("1,234.5.6", "es-DO"), "1234.56")
   })
 })
 

@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/src/shared/components/ui/button"
+import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { PRESSABLE_CLASS, cn } from "@/src/shared/lib/utils"
 import { AlertCircleIcon, Bell, HelpCircleIcon, History } from "lucide-react"
 
@@ -33,7 +34,7 @@ export function KeepAwakePanelToolbar({
 }: KeepAwakePanelToolbarProps) {
   return (
     <div className="flex items-center justify-between gap-1">
-      <div className="flex items-center gap-1">
+      <ButtonGroup>
         <Button
           variant={reminderActive ? "secondary" : "ghost"}
           size="icon-lg"
@@ -64,8 +65,8 @@ export function KeepAwakePanelToolbar({
         >
           <History aria-hidden />
         </Button>
-      </div>
-      <div className="flex items-center gap-1">
+      </ButtonGroup>
+      <ButtonGroup>
         {showPipAlert ? (
           <Button
             variant="ghost"
@@ -90,7 +91,7 @@ export function KeepAwakePanelToolbar({
         >
           <HelpCircleIcon aria-hidden />
         </Button>
-      </div>
+      </ButtonGroup>
     </div>
   )
 }

@@ -12,6 +12,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
+import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
 import { simulatedTap } from "@/src/modules/galleries/components/simulated-tap"
 import { PendingSurface } from "@/src/shared/components/shell/navigation-pending"
 import { Button, buttonVariants } from "@/src/shared/components/ui/button"
@@ -331,6 +332,25 @@ export const accionesDemos: GalleryDemoMap = {
             </Button>
           </ButtonGroup>
         </div>
+      ),
+    },
+  ],
+  "receivable-share-bar": [
+    {
+      label: "Pendiente de la selección y botón de compartir",
+      code: `
+<ReceivableShareBar
+  pendingLabel="RD$ 4,250.00"
+  disabled={false}
+  onShare={() => simulatedTap("Compartir selección")}
+/>
+`,
+      node: (
+        <ReceivableShareBar
+          pendingLabel="RD$ 4,250.00"
+          disabled={false}
+          onShare={() => simulatedTap("Compartir selección")}
+        />
       ),
     },
   ],
@@ -673,6 +693,30 @@ export const accionesVariantDemos: GalleryVariantDemoMap = {
               Bajar
             </Button>
           </ButtonGroup>
+        ),
+      },
+    ],
+  },
+  "receivable-share-bar": {
+    states: [
+      {
+        label: "normal",
+        node: (
+          <ReceivableShareBar
+            pendingLabel="RD$ 4,250.00"
+            disabled={false}
+            onShare={() => {}}
+          />
+        ),
+      },
+      {
+        label: "deshabilitado",
+        node: (
+          <ReceivableShareBar
+            pendingLabel="RD$ 0.00"
+            disabled
+            onShare={() => {}}
+          />
         ),
       },
     ],

@@ -3,9 +3,11 @@
 import { CurrencyTriggerLabel } from "@/src/modules/finance/shared/components/currency-flag"
 import { AmountCalculatorSheet } from "@/src/modules/finance/shared/components/forms/amount-calculator-sheet"
 import {
+  formatAmountInput,
   narrowCurrencySymbol,
-  sanitizeAmountInput,
+  parseAmountInput,
 } from "@/src/modules/finance/shared/lib/money"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Field,
@@ -23,13 +25,44 @@ import {
 import { cn } from "@/src/shared/lib/utils"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { CalculatorIcon, KeyboardIcon } from "lucide-react"
-import { useImperativeHandle, useRef, useState } from "react"
+import { useId, useImperativeHandle, useRef, useState } from "react"
 import type { RefObject } from "react"
 
 type AmountEntryMode = "keyboard" | "calculator"
 
+type FinanceMoneyFieldVariant = "hero" | "compact"
+
+type AmountFieldVariantStyle = {
+  /** Alto y radio del InputGroup. */
+  group: string
+  /** Clases de la etiqueta; sin valor usa la del FieldLabel. */
+  label?: string
+  symbol?: string
+  input?: string
+  /** El botón de la calculadora tiene que caber en el alto del grupo. */
+  buttonSize: "icon-xs" | "icon-sm"
+}
+
 const CALCULATOR_PICKER = "calculator"
 const NO_PICKER = "none"
+
+/** El monto es el campo principal del formulario o uno más entre varios. */
+const AMOUNT_FIELD_VARIANT_STYLES: Record<
+  FinanceMoneyFieldVariant,
+  AmountFieldVariantStyle
+> = {
+  hero: {
+    group: "h-14 rounded-2xl",
+    label: "text-sm text-muted-foreground",
+    symbol: "pl-2 text-3xl",
+    input: "px-4 text-3xl",
+    buttonSize: "icon-sm",
+  },
+  compact: {
+    group: "rounded-2xl",
+    buttonSize: "icon-xs",
+  },
+}
 
 export type FinanceMoneyFieldHandle = {
   focusAmount: () => void
@@ -43,6 +76,8 @@ type FinanceMoneyFieldProps = {
   onAmountBlur?: () => void
   amountError?: string
   label?: string
+  /** Presentación del campo: el monto principal del formulario o uno más. */
+  variant?: FinanceMoneyFieldVariant
   disabled?: boolean
   /** Clave del monto en la ruta de la calculadora; distinta por monto visible. */
   calculatorKey: string
@@ -65,6 +100,7 @@ export function FinanceMoneyField({
   onAmountBlur,
   amountError,
   label = "Cantidad",
+  variant = "hero",
   disabled,
   calculatorKey,
   currency,
@@ -85,6 +121,9 @@ export function FinanceMoneyField({
     ? narrowCurrencySymbol(currency)?.trim() || null
     : null
   const inputRef = useRef<HTMLInputElement>(null)
+  const inputId = useId()
+  const styles = AMOUNT_FIELD_VARIANT_STYLES[variant]
+  const locale = useFormatLocale()
 
   useImperativeHandle(
     fieldRef,
@@ -126,29 +165,33 @@ export function FinanceMoneyField({
           data-invalid={amountError ? true : undefined}
           className="w-auto min-w-0 flex-1 gap-1"
         >
-          <FieldLabel className="text-sm text-muted-foreground">
+          <FieldLabel htmlFor={inputId} className={cn(styles.label)}>
             {label}
           </FieldLabel>
-          <InputGroup className="h-14 rounded-2xl">
+          <InputGroup className={styles.group}>
             {amountSymbol ? (
-              <InputGroupAddon align="inline-start" className="pl-4">
-                <InputGroupText className="text-3xl font-semibold tabular-nums">
+              <InputGroupAddon align="inline-start">
+                <InputGroupText
+                  className={cn("font-semibold tabular-nums", styles.symbol)}
+                >
                   {amountSymbol}
                 </InputGroupText>
               </InputGroupAddon>
             ) : null}
             <InputGroupInput
+              id={inputId}
               inputMode={usingCalculator ? "none" : "decimal"}
               autoComplete="off"
               readOnly={usingCalculator}
               ref={inputRef}
               className={cn(
-                "px-4 text-3xl font-semibold tabular-nums",
+                "font-semibold tabular-nums",
+                styles.input,
                 usingCalculator && "cursor-pointer"
               )}
-              value={amount}
+              value={formatAmountInput(amount, locale)}
               onChange={(event) =>
-                onAmountChange(sanitizeAmountInput(event.target.value))
+                onAmountChange(parseAmountInput(event.target.value, locale))
               }
               onBlur={onAmountBlur}
               onClick={usingCalculator ? openCalculator : undefined}
@@ -158,7 +201,7 @@ export function FinanceMoneyField({
             />
             <InputGroupAddon align="inline-end">
               <InputGroupButton
-                size="icon-sm"
+                size={styles.buttonSize}
                 disabled={disabled}
                 aria-pressed={usingCalculator}
                 aria-label={
