@@ -14,6 +14,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
+- El campo de monto agrupa los miles con el separador del perfil mientras se escribe (`1,234.56` en es-DO, `1.234,56` en es-ES) y conserva el valor sin agrupar para el formulario y el API. Sin cambio de contrato (#420).
+
 - La calculadora del monto cierra con «Usar resultado» o «Cancelar», unidos en un `ButtonGroup`: el `=` del teclado solo evalúa y cerrar por gesto ya no escribe en el campo. `DetailHeader` compone `Item` con `ItemMedia`, `ItemTitle` y `ItemDescription` alrededor de su `Badge`. `FinanceMoneyField` gana la variante `compact`, para cuando el monto es un campo más, y su etiqueta queda ligada al input; la revisión de correos de Inteligencia usa esa variante en vez de su input suelto. Todo botón muestra el cursor de puntero. Sin cambio de contrato (#420).
 
 - El FAB de categorías compone `Button`; la barra de cobros compone `ButtonGroup` con el pendiente en `ButtonGroupText`; el selector de color compone `Popover`, `ToggleGroup` para los preestablecidos e `InputGroup` para el color propio; y la tira de meses compone `ToggleGroup`, con el mes elegido en el estado primario y el mes en curso en su anillo. La galería estrena las fichas de la tira de meses y de la barra de cobros, y la del color suma sus cuatro formas. Sin cambio de contrato (#420).

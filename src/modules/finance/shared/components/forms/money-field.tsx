@@ -3,9 +3,11 @@
 import { CurrencyTriggerLabel } from "@/src/modules/finance/shared/components/currency-flag"
 import { AmountCalculatorSheet } from "@/src/modules/finance/shared/components/forms/amount-calculator-sheet"
 import {
+  formatAmountInput,
   narrowCurrencySymbol,
-  sanitizeAmountInput,
+  parseAmountInput,
 } from "@/src/modules/finance/shared/lib/money"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Field,
@@ -121,6 +123,7 @@ export function FinanceMoneyField({
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
   const styles = AMOUNT_FIELD_VARIANT_STYLES[variant]
+  const locale = useFormatLocale()
 
   useImperativeHandle(
     fieldRef,
@@ -186,9 +189,9 @@ export function FinanceMoneyField({
                 styles.input,
                 usingCalculator && "cursor-pointer"
               )}
-              value={amount}
+              value={formatAmountInput(amount, locale)}
               onChange={(event) =>
-                onAmountChange(sanitizeAmountInput(event.target.value))
+                onAmountChange(parseAmountInput(event.target.value, locale))
               }
               onBlur={onAmountBlur}
               onClick={usingCalculator ? openCalculator : undefined}
