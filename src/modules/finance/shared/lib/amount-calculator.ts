@@ -103,6 +103,33 @@ export function calculatorHeadline(state: CalculatorState): string {
   return chunks.join(" ")
 }
 
+/**
+ * Headline with the thousands grouped in every operand. The calculator keeps
+ * `.` as the decimal separator while typing, so the rendered copy uses the
+ * profile locale only for the grouping and the decimal mark.
+ */
+export function formatCalculatorHeadline(
+  headline: string,
+  locale: string
+): string {
+  const integerFormatter = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 0,
+  })
+  const decimalSeparator =
+    new Intl.NumberFormat(locale)
+      .formatToParts(1.1)
+      .find((part) => part.type === "decimal")?.value ?? "."
+
+  return headline.replace(/\d+(?:\.\d*)?/g, (operand) => {
+    const [integer = "", fraction] = operand.split(".")
+    const grouped = integerFormatter.format(Number(integer))
+    if (fraction === undefined) {
+      return grouped
+    }
+    return `${grouped}${decimalSeparator}${fraction}`
+  })
+}
+
 /** Number written back into the amount field. Trailing operators are ignored. */
 export function calculatorCommitValue(state: CalculatorState): string {
   return formatCalculatorDisplay(evaluate(state))

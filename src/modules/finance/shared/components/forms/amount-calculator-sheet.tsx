@@ -5,6 +5,7 @@ import {
   calculatorCommitValue,
   calculatorHeadline,
   createCalculatorState,
+  formatCalculatorHeadline,
   isCalculatorOp,
   type CalculatorKey,
   type CalculatorState,
@@ -88,7 +89,7 @@ export function AmountCalculatorSheet({
         <SheetBody>
           <div className="flex flex-col items-end gap-1 px-1">
             <p className="max-w-full text-right text-3xl leading-tight font-semibold wrap-break-word tabular-nums">
-              {calculatorHeadline(state)}
+              {formatCalculatorHeadline(calculatorHeadline(state), locale)}
             </p>
             <p className="text-sm text-muted-foreground tabular-nums">
               {preview}

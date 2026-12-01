@@ -78,6 +78,7 @@ function MoneyFieldDemo() {
       <FinanceMoneyField
         calculatorKey="gallery-negative"
         amount="-1850.00"
+        currency="DOP"
         onAmountChange={() => {}}
         onAmountCommit={() => {}}
         amountError="El monto no puede ser negativo"
@@ -85,6 +86,7 @@ function MoneyFieldDemo() {
       <FinanceMoneyField
         calculatorKey="gallery-zero"
         amount="0.00"
+        currency="DOP"
         onAmountChange={() => {}}
         onAmountCommit={() => {}}
         disabled
@@ -266,6 +268,7 @@ const [amount, setAmount] = useState("1850.00")
   <FinanceMoneyField
     calculatorKey="gallery-negative"
     amount="-1850.00"
+    currency="DOP"
     onAmountChange={() => {}}
     onAmountCommit={() => {}}
     amountError="El monto no puede ser negativo"
@@ -273,6 +276,7 @@ const [amount, setAmount] = useState("1850.00")
   <FinanceMoneyField
     calculatorKey="gallery-zero"
     amount="0.00"
+    currency="DOP"
     onAmountChange={() => {}}
     onAmountCommit={() => {}}
     disabled
@@ -541,6 +545,7 @@ export const montosVariantDemos: GalleryVariantDemoMap = {
           <FinanceMoneyField
             calculatorKey="variant-invalid"
             amount="-1850.00"
+            currency="DOP"
             onAmountChange={() => {}}
             onAmountCommit={() => {}}
             amountError="El monto no puede ser negativo"
@@ -553,6 +558,7 @@ export const montosVariantDemos: GalleryVariantDemoMap = {
           <FinanceMoneyField
             calculatorKey="variant-disabled"
             amount="0.00"
+            currency="DOP"
             onAmountChange={() => {}}
             onAmountCommit={() => {}}
             disabled

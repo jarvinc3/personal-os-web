@@ -44,6 +44,8 @@ const PRESET_COLORS = [
   "#64748b",
 ]
 
+const HEX_COLOR_INPUT_PATTERN = /^#?([0-9a-f]{6})$/i
+
 type ColorPickerSwatchVariant = "circle" | "square" | "input" | "button"
 
 const TRIGGER_SHAPE_CLASS_NAMES: Record<ColorPickerSwatchVariant, string> = {
@@ -51,6 +53,76 @@ const TRIGGER_SHAPE_CLASS_NAMES: Record<ColorPickerSwatchVariant, string> = {
   square: "w-9 rounded-sm",
   input: "w-full rounded-lg",
   button: "w-full rounded-lg",
+}
+
+function normalizeHexInput(value: string): string | null {
+  const match = HEX_COLOR_INPUT_PATTERN.exec(value.trim())
+  const hex = match?.[1]
+  if (!hex) {
+    return null
+  }
+  return `#${hex.toLowerCase()}`
+}
+
+type ColorHexFieldProps = {
+  id: string
+  value: string
+  disabled?: boolean
+  className?: string
+  onChange: (color: string) => void
+}
+
+/** Campo de color propio: muestra el hex y deja el selector del sistema en el indicador. */
+export function ColorHexField({
+  id,
+  value,
+  disabled = false,
+  className,
+  onChange,
+}: ColorHexFieldProps) {
+  const [hexDraft, setHexDraft] = useState<string | null>(null)
+  const displayedHex = hexDraft ?? value.toUpperCase()
+
+  function changeHex(next: string) {
+    setHexDraft(next.toUpperCase())
+    const normalized = normalizeHexInput(next)
+    if (normalized !== null) {
+      onChange(normalized)
+    }
+  }
+
+  return (
+    <InputGroup className={className}>
+      <InputGroupAddon align="inline-start">
+        <PaletteIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupInput
+        id={id}
+        value={displayedHex}
+        onChange={(event) => changeHex(event.target.value)}
+        onFocus={() => setHexDraft(value.toUpperCase())}
+        onBlur={() => setHexDraft(null)}
+        disabled={disabled}
+        autoComplete="off"
+        spellCheck={false}
+        className="px-2 font-mono text-sm uppercase"
+      />
+      <InputGroupAddon align="inline-end" className="py-0">
+        <input
+          type="color"
+          aria-label="Elegir un color"
+          value={value}
+          disabled={disabled}
+          onClick={(event) => event.stopPropagation()}
+          onChange={(event) => {
+            setHexDraft(null)
+            onChange(event.target.value)
+          }}
+          className="size-6 shrink-0 cursor-pointer rounded-full border border-border bg-transparent p-0 disabled:cursor-not-allowed"
+        />
+      </InputGroupAddon>
+    </InputGroup>
+  )
 }
 
 interface ColorPickerSwatchProps {
@@ -155,19 +227,12 @@ export function ColorPickerSwatch({
               <FieldLabel htmlFor={customInputId}>
                 Color personalizado
               </FieldLabel>
-              <InputGroup>
-                <InputGroupAddon>
-                  <PaletteIcon />
-                </InputGroupAddon>
-                <InputGroupInput
-                  id={customInputId}
-                  type="color"
-                  value={color}
-                  disabled={disabled}
-                  onChange={(event) => handleColorChange(event.target.value)}
-                  className="h-6 cursor-pointer p-0"
-                />
-              </InputGroup>
+              <ColorHexField
+                id={customInputId}
+                value={color}
+                disabled={disabled}
+                onChange={handleColorChange}
+              />
             </Field>
           </PopoverPopup>
         </PopoverPositioner>

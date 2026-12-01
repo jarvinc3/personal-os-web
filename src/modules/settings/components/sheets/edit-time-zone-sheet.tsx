@@ -19,6 +19,14 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { Field } from "@/src/shared/components/ui/field"
 import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
@@ -87,41 +95,49 @@ export function EditTimeZoneSheet({ open, onOpenChange }: SettingsSheetProps) {
               />
             </InputGroup>
           </Field>
-          <ul className="flex max-h-80 flex-col overflow-y-auto">
+          <ItemGroup className="max-h-80 gap-0 overflow-y-auto">
             {visible.map((zone) => {
               const isCurrent = zone === current
               return (
-                <li key={zone}>
-                  <button
-                    type="button"
-                    onClick={() => choose(zone)}
-                    aria-current={isCurrent ? "true" : undefined}
-                    className={cn(
-                      "flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                      isCurrent ? "text-foreground" : "text-muted-foreground"
-                    )}
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      <GlobeIcon className="size-4 shrink-0" aria-hidden />
-                      <span className="truncate">{zone}</span>
-                    </span>
-                    {isCurrent ? (
-                      <CheckIcon className="size-4 shrink-0" aria-hidden />
-                    ) : null}
-                  </button>
-                </li>
+                <Item
+                  key={zone}
+                  render={
+                    <button
+                      type="button"
+                      onClick={() => choose(zone)}
+                      aria-current={isCurrent ? "true" : undefined}
+                    />
+                  }
+                  variant="plain"
+                  className={cn(
+                    "rounded-xl px-2 py-2.5",
+                    isCurrent ? "text-foreground" : "text-muted-foreground"
+                  )}
+                >
+                  <ItemMedia>
+                    <GlobeIcon className="size-4" aria-hidden />
+                  </ItemMedia>
+                  <ItemContent className="min-w-0">
+                    <ItemTitle className="w-full truncate font-normal">
+                      {zone}
+                    </ItemTitle>
+                  </ItemContent>
+                  {isCurrent ? (
+                    <ItemActions>
+                      <CheckIcon className="size-4" aria-hidden />
+                    </ItemActions>
+                  ) : null}
+                </Item>
               )
             })}
             {visible.length === 0 ? (
-              <li>
-                <Empty className={EMPTY_COMPACT_CLASS_NAME}>
-                  <EmptyHeader>
-                    <EmptyTitle>Ninguna zona coincide</EmptyTitle>
-                  </EmptyHeader>
-                </Empty>
-              </li>
+              <Empty className={EMPTY_COMPACT_CLASS_NAME}>
+                <EmptyHeader>
+                  <EmptyTitle>Ninguna zona coincide</EmptyTitle>
+                </EmptyHeader>
+              </Empty>
             ) : null}
-          </ul>
+          </ItemGroup>
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
           <Button

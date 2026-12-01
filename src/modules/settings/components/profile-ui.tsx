@@ -2,6 +2,12 @@
 
 import type { ModuleSettingsState } from "@/src/modules/settings/lib/module-settings-state"
 import { activeRowStyle } from "@/src/shared/components/ui/field"
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
 import type {
   ConfigurableModuleSlug,
   ModuleSlug,
@@ -51,30 +57,34 @@ function ModuleSheetEnableRow({
 }: ModuleSheetEnableRowProps) {
   const id = useId()
   return (
-    <div
-      className="flex flex-row items-center justify-between rounded-2xl border border-border bg-card px-4 py-3"
+    <Field
+      variant="card"
+      orientation="horizontal"
+      className="rounded-2xl px-4 has-[>[data-slot=field-content]]:items-center"
       style={activeRowStyle(accentColor, isEnabled)}
     >
-      <label htmlFor={id} className="min-w-0 flex-1 cursor-pointer pr-3">
-        <p className="text-base font-medium text-foreground">App activa</p>
+      <FieldContent className="gap-0.5">
+        <FieldLabel htmlFor={id} className="cursor-pointer text-base">
+          App activa
+        </FieldLabel>
         {state === "unconfigured" ? (
-          <p className="text-xs text-muted-foreground">
+          <FieldDescription className="text-xs">
             Se aplicará al guardar la configuración por primera vez.
-          </p>
+          </FieldDescription>
         ) : null}
         {pending ? (
-          <p className="text-xs font-medium text-warning">
+          <FieldDescription className="text-xs font-medium text-warning">
             Falta guardar: la app cambia cuando pulses Guardar.
-          </p>
+          </FieldDescription>
         ) : null}
-      </label>
+      </FieldContent>
       <Switch
         id={id}
         checked={isEnabled}
         onCheckedChange={onEnabledChange}
         disabled={disabled}
       />
-    </div>
+    </Field>
   )
 }
 
