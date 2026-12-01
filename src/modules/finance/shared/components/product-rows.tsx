@@ -168,7 +168,7 @@ export function AccountProductRow({
             {account.name}
           </p>
           {compact ? (
-            <p className="shrink-0 text-[13px] leading-tight font-semibold tabular-nums">
+            <p className="shrink-0 text-[13px] leading-tight font-semibold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
               {formatFinanceMoney(account.balance, {
                 ...display,
                 currency: account.currency,
@@ -197,7 +197,7 @@ export function AccountProductRow({
             {subtitle}
           </p>
         ) : (
-          <p className="font-semibold tabular-nums">
+          <p className="font-semibold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
             {formatFinanceMoney(account.balance, {
               ...display,
               currency: account.currency,

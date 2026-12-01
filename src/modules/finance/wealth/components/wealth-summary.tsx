@@ -9,6 +9,13 @@ import type {
 } from "@/src/modules/finance/shared/types/entities"
 import { TriangleAlertIcon } from "lucide-react"
 
+import {
+  ALERT_SOFT_TONE_CLASS_NAME,
+  Alert,
+  AlertDescription,
+} from "@/src/shared/components/ui/alert"
+import { cn } from "@/src/shared/lib/utils"
+
 type WealthSummaryProps = {
   global: FinanceBalanceSheetSlice
   totals: FinanceBalanceSheetCurrencyTotalsBase | null
@@ -73,11 +80,15 @@ export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
       </p>
 
       {global.status === "INCOMPLETE" ? (
-        <p className="flex items-start gap-2 rounded-2xl bg-destructive/10 px-3 py-2 text-xs text-destructive">
-          <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
-          Falta una tasa de cambio o el límite de una tarjeta. El total queda
-          incompleto hasta completarlos.
-        </p>
+        <Alert
+          className={cn(ALERT_SOFT_TONE_CLASS_NAME.destructive, "px-3 py-2")}
+        >
+          <TriangleAlertIcon aria-hidden />
+          <AlertDescription className="text-xs">
+            Falta una tasa de cambio o el límite de una tarjeta. El total queda
+            incompleto hasta completarlos.
+          </AlertDescription>
+        </Alert>
       ) : null}
     </section>
   )

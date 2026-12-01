@@ -11,6 +11,7 @@ import {
   PRIMARY_COLORS,
   readableTextColor,
 } from "@/src/shared/appearance"
+import { ColorHexField } from "@/src/shared/components/forms/color-picker"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -22,9 +23,12 @@ import {
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/shared/components/ui/toggle-group"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { appToast } from "@/src/shared/lib/app-toast"
-import { cn } from "@/src/shared/lib/utils"
 import {
   CheckIcon,
   EyeIcon,
@@ -85,7 +89,18 @@ export function EditPrimaryColorSheet({
         />
         <SheetBody pending={updateProfileMutation.isPending}>
           <SummarySection title="Paleta" icon={PaletteIcon}>
-            <div className="grid grid-cols-4 gap-3">
+            <ToggleGroup
+              value={[draft.value]}
+              onValueChange={(next) => {
+                if (next.length > 0) {
+                  handleColorChange(next[0])
+                }
+              }}
+              variant="outline"
+              size="sm"
+              aria-label="Paleta de colores primarios"
+              className="grid w-full grid-cols-4 gap-3"
+            >
               {PRIMARY_COLORS.map((option) => {
                 const selected = option.hex === draft.value
 
@@ -94,17 +109,10 @@ export function EditPrimaryColorSheet({
                     key={option.id}
                     className="flex flex-col items-center gap-1.5"
                   >
-                    <button
-                      type="button"
+                    <ToggleGroupItem
+                      value={option.hex}
                       aria-label={option.label}
-                      aria-pressed={selected}
-                      onClick={() => {
-                        handleColorChange(option.hex)
-                      }}
-                      className={cn(
-                        "flex size-12 items-center justify-center rounded-full border-2 transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
-                        selected ? "border-foreground" : "border-transparent"
-                      )}
+                      className="flex size-12 items-center justify-center rounded-full border-2 border-transparent p-0 transition-transform hover:scale-105 focus-visible:ring-ring/50 aria-pressed:border-foreground"
                       style={{ backgroundColor: option.hex }}
                     >
                       {selected ? (
@@ -114,47 +122,37 @@ export function EditPrimaryColorSheet({
                           style={{ color: readableTextColor(option.hex) }}
                         />
                       ) : null}
-                    </button>
+                    </ToggleGroupItem>
                     <span className="text-[11px] text-muted-foreground">
                       {option.label}
                     </span>
                   </div>
                 )
               })}
-            </div>
+            </ToggleGroup>
           </SummarySection>
 
           <SummarySection title="Personalizado" icon={PipetteIcon}>
-            <FieldLabel
-              htmlFor={CUSTOM_COLOR_INPUT_ID}
-              className="flex w-full items-center gap-3 rounded-xl border border-border bg-card p-3"
-            >
+            <div className="flex w-full items-center gap-3 rounded-xl border border-border bg-card p-3">
               <PipetteIcon
                 aria-hidden
                 className="size-4.5 shrink-0 text-muted-foreground"
               />
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-sm">Elige cualquier color</span>
-                <span className="text-xs text-muted-foreground">
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <FieldLabel htmlFor={CUSTOM_COLOR_INPUT_ID} className="text-sm">
+                  Elige cualquier color
+                </FieldLabel>
+                <p className="text-xs text-muted-foreground">
                   El texto encima se ajusta solo.
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="size-8 shrink-0 rounded-full border border-border"
-                style={{ backgroundColor: draft.value }}
-              />
-              <input
+                </p>
+              </div>
+              <ColorHexField
                 id={CUSTOM_COLOR_INPUT_ID}
-                aria-label="Color primario personalizado"
-                type="color"
-                value={draft.value.toLowerCase()}
-                onChange={(event) => {
-                  handleColorChange(event.target.value)
-                }}
-                className="size-9 shrink-0 cursor-pointer rounded-full border border-border bg-transparent p-0"
+                value={draft.value}
+                className="w-32 shrink-0"
+                onChange={handleColorChange}
               />
-            </FieldLabel>
+            </div>
           </SummarySection>
 
           <SummarySection title="Vista previa" icon={EyeIcon}>

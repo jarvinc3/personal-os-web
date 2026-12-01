@@ -53,14 +53,14 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
     category: "selectores",
     kind: "domain",
     description:
-      "Muestra de color que abre la paleta: los predefinidos en celdas y el color propio en un campo.",
+      "Muestra de color que abre la paleta: los predefinidos en celdas y el color propio en un campo con su hex y su muestra.",
     whenToUse: "El color de una categoría, una meta o una etiqueta.",
     whenNotToUse: "El color de una entidad financiera, que viene de su marca.",
     importPath: "@/src/shared/components/forms/color-picker",
     snippet: `import { ColorPickerSwatch } from "@/src/shared/components/forms/color-picker"
 
 <ColorPickerSwatch id="category-color" variant="circle" value={color} onChange={setColor} />`,
-    subcomponents: [],
+    subcomponents: ["ColorHexField"],
     anatomy: [
       {
         name: "ColorPickerSwatch",
@@ -69,11 +69,7 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
             name: "Popover",
             children: [
               { name: "ToggleGroup", children: [{ name: "ToggleGroupItem" }] },
-              { name: "Field" },
-              {
-                name: "InputGroup",
-                children: [{ name: "InputGroupInput" }],
-              },
+              { name: "Field", children: [{ name: "ColorHexField" }] },
             ],
           },
         ],

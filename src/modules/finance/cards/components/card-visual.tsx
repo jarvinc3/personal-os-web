@@ -66,7 +66,9 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
               <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
                 {isCredit ? "Disponible" : "Saldo"}
               </p>
-              <p className="text-3xl font-bold">Sin saldo</p>
+              <p className="text-3xl font-bold [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
+                Sin saldo
+              </p>
             </>
           ) : (
             balances.map((balance) => {
@@ -76,7 +78,7 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
                   <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
                     {CARD_HERO_LABEL[hero.kind]}
                   </p>
-                  <p className="text-3xl font-bold tabular-nums">
+                  <p className="text-3xl font-bold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
                     {hero.amount === null
                       ? "Sin saldo"
                       : formatFinanceMoney(hero.amount, {

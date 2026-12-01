@@ -6,6 +6,7 @@ import {
   calculatorCommitValue,
   calculatorHeadline,
   createCalculatorState,
+  formatCalculatorHeadline,
   type CalculatorKey,
   type CalculatorState,
 } from "./amount-calculator.ts"
@@ -82,6 +83,24 @@ describe("applyCalculatorKey", () => {
     const state = press(["2", "+", "×"])
     assert.equal(calculatorHeadline(state), "2 ×")
     assert.equal(calculatorCommitValue(state), "2")
+  })
+})
+
+describe("formatCalculatorHeadline", () => {
+  it("groups the thousands of every operand", () => {
+    assert.equal(
+      formatCalculatorHeadline("589056 × 56 - 89 + 70", "es-DO"),
+      "589,056 × 56 - 89 + 70"
+    )
+    assert.equal(formatCalculatorHeadline("1234567", "es-DO"), "1,234,567")
+  })
+
+  it("keeps the decimals and the trailing separator", () => {
+    assert.equal(formatCalculatorHeadline("1234.", "es-DO"), "1,234.")
+    assert.equal(
+      formatCalculatorHeadline("1234567.89", "es-ES"),
+      "1.234.567,89"
+    )
   })
 })
 

@@ -15,6 +15,19 @@ import {
   type InstitutionCatalogFilter,
 } from "@/src/modules/finance/institutions/lib/institution-catalog"
 import { Button } from "@/src/shared/components/ui/button"
+import { Card } from "@/src/shared/components/ui/card"
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/shared/components/ui/toggle-group"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { PencilIcon } from "lucide-react"
 
@@ -33,7 +46,7 @@ export function InstitutionCatalogPicker({
 }: InstitutionCatalogPickerProps) {
   return (
     <div className="flex flex-col gap-4 pb-4">
-      <div className="rounded-2xl border border-border bg-card p-3">
+      <Card className="bg-card p-3">
         <BrandPicker
           onSelect={(brand) =>
             onSelectEntry({
@@ -45,54 +58,58 @@ export function InstitutionCatalogPicker({
             })
           }
         />
-      </div>
-      <div className="flex flex-wrap gap-2">
+      </Card>
+      <ToggleGroup
+        value={[filter]}
+        onValueChange={(next) => {
+          if (next.length > 0) {
+            onFilterChange(next[0])
+          }
+        }}
+        variant="outline"
+        size="lg"
+        aria-label="Filtrar instituciones"
+        className="w-full flex-wrap"
+      >
         {INSTITUTION_CATALOG_FILTERS.map((item) => (
-          <button
+          <ToggleGroupItem
             key={item.value}
-            type="button"
-            aria-pressed={filter === item.value}
-            onClick={() => onFilterChange(item.value)}
-            className={cn(
-              "h-9 rounded-full border px-4 text-sm",
-              PRESSABLE_CLASS,
-              filter === item.value
-                ? "border-primary bg-primary/15 font-medium"
-                : "border-border bg-card"
-            )}
+            value={item.value}
+            className="h-9 rounded-full border-border bg-card px-4 aria-pressed:border-primary aria-pressed:bg-primary/15 aria-pressed:font-medium aria-pressed:text-foreground aria-pressed:hover:bg-primary/15"
           >
             {item.label}
-          </button>
+          </ToggleGroupItem>
         ))}
-      </div>
-      <div className="flex flex-col gap-2">
+      </ToggleGroup>
+      <ItemGroup className="gap-2">
         {filterCatalog(POPULAR_INSTITUTIONS, filter).map((entry) => (
-          <button
+          <Item
             key={entry.domain}
-            type="button"
-            onClick={() => onSelectEntry(entry)}
+            render={
+              <button type="button" onClick={() => onSelectEntry(entry)} />
+            }
             className={cn(
-              "flex items-center gap-3 rounded-2xl border border-border bg-card px-3 py-3 text-left",
+              "gap-3 rounded-2xl bg-card px-3 py-3 text-left",
               PRESSABLE_CLASS
             )}
           >
-            <BrandLogo
-              name={entry.name}
-              logoUrl={brandPreviewUrl(entry.domain)}
-              size={36}
-            />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium">
-                {entry.name}
-              </span>
-              <span className="block truncate text-xs text-muted-foreground">
+            <ItemMedia>
+              <BrandLogo
+                name={entry.name}
+                logoUrl={brandPreviewUrl(entry.domain)}
+                size={36}
+              />
+            </ItemMedia>
+            <ItemContent className="min-w-0">
+              <ItemTitle className="w-full">{entry.name}</ItemTitle>
+              <ItemDescription className="truncate text-xs">
                 {FINANCE_INSTITUTION_TYPE_LABEL[entry.type]} ·{" "}
                 {countryName(entry.country)}
-              </span>
-            </span>
-          </button>
+              </ItemDescription>
+            </ItemContent>
+          </Item>
         ))}
-      </div>
+      </ItemGroup>
       <Button
         type="button"
         variant="outline"
