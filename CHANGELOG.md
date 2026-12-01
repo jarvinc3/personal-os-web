@@ -2,9 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.0
+## Unreleased — 0.100.1
 
 ### Corregido
+
+- El campo «Color personalizado» del selector de color ya no se ve como una barra sólida: muestra el hex con su padding y el selector del sistema como un indicador redondo. `ColorHexField` compone `InputGroup` y lo comparten el selector y la hoja de color primario.
+
+- La cifra grande de la calculadora del monto agrupa los miles con el separador del perfil, igual que el subtotal; los decimales y el separador se conservan mientras se escribe.
+
+- La galería del campo de monto muestra el símbolo de la moneda también en los estados de error y deshabilitado.
+
+- Los montos de las tarjetas de cuenta verdes y de la cara de la tarjeta llevan una sombra de texto sutil para no perder contraste cuando caen sobre el círculo decorativo claro.
 
 - README y el runbook dejan de enlazar a `.env.example` (el archivo ya no existe). Las variables se documentan en Infisical (entornos `local` o `dev`, carpeta `/web`) y en la tabla del runbook.
 
@@ -13,6 +21,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - El disparador del sidebar en el encabezado es un solo botón: el avatar en móvil y el icono en escritorio (`md:hidden` / `hidden md:inline`), sin anidar un botón dentro de otro.
 
 ### Cambiado
+
+- La hoja de color primario compone `ToggleGroup` para la paleta y `ColorHexField` para el color propio; la fila «App activa» de los ajustes de módulo compone `Field` horizontal con `Switch` y su fondo activo (#420).
+
+- El aviso de patrimonio incompleto compone `Alert` con el tono lavado `destructive`; la hoja de zona horaria lista sus zonas con `Item` dentro de `ItemGroup`; y el catálogo de instituciones compone `Card` para la búsqueda, `ToggleGroup` para los filtros e `Item` para cada institución. Sin cambio de contrato (#420).
 
 - La barra del panel de Keep Awake une el recordatorio con el historial y la ayuda con el aviso de miniplayer en dos `ButtonGroup`. Sin cambio de contrato (#420).
 
