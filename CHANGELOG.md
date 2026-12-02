@@ -2,7 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.3
+## Unreleased — 0.100.4
+
+### Agregado
+
+- Los issues y los PRs nuevos de este repositorio (también los reabiertos o transferidos) se agregan solos al [Project 3](https://github.com/users/jarvinc3/projects/3).
 
 ### Corregido
 
