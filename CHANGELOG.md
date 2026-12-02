@@ -2,9 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.2
+## Unreleased — 0.100.3
 
 ### Corregido
+
+- La hoja de zona horaria centra la zona guardada al abrirse en móvil y en escritorio. La lista entra al DOM con la hoja, así que el centrado se repite cuando ya existe; la comparación sigue usando la zona del perfil.
 
 - El catálogo de instituciones carga los logos de Banco Popular y Banco Santa Cruz: cada entrada apunta al dominio real del banco. Cuando un logo no carga, `Avatar` oculta la imagen rota y deja solo las iniciales.
 
