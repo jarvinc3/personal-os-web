@@ -84,7 +84,7 @@ export function EditAppearanceStyleSheet({
                   key={style.id}
                   value={style.id}
                   aria-label={style.label}
-                  className="relative flex aspect-auto h-auto w-full flex-col items-stretch gap-3 rounded-2xl border border-border bg-card p-3 text-left after:hidden **:data-[slot=radio-group-indicator]:hidden data-checked:border-primary data-checked:bg-card data-checked:text-foreground dark:data-checked:bg-card"
+                  className="relative flex aspect-auto h-auto w-full flex-col items-stretch gap-3 rounded-xl border border-border bg-card p-3 text-left after:hidden **:data-[slot=radio-group-indicator]:hidden data-checked:border-primary data-checked:bg-card data-checked:text-foreground dark:data-checked:bg-card"
                 >
                   <AppearanceStylePreview style={style.id} />
                   <span className="flex flex-col gap-0.5">

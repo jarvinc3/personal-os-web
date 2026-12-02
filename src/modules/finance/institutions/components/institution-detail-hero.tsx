@@ -78,7 +78,7 @@ export function InstitutionDetailHero({
         }
       />
 
-      <div className="mt-8 flex flex-col gap-1 rounded-2xl bg-black/20 px-3 py-2">
+      <div className="mt-8 flex flex-col gap-1 rounded-xl bg-black/20 px-3 py-2">
         <div className="flex items-center gap-1">
           <Label className="text-sm text-white">Patrimonio</Label>
           <GlossaryHelpButton
