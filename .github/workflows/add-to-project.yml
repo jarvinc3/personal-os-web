@@ -1,0 +1,27 @@
+name: Add to Project
+
+# El Project 3 vive en la cuenta de usuario, no en el repo: el GITHUB_TOKEN
+# no puede escribir ahí. ADD_TO_PROJECT_PAT es un PAT con repo y project.
+# pull_request_target corre en el contexto de develop, así el secreto está
+# disponible; este workflow no revisa el código del PR.
+on:
+  issues:
+    types: [opened, reopened, transferred]
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  add-to-project:
+    name: Add to Project 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/add-to-project@v2
+        with:
+          project-url: https://github.com/users/jarvinc3/projects/3
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
