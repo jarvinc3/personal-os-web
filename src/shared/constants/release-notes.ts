@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.3",
+    highlights: [
+      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
+    ],
+  },
+  {
     version: "0.100.2",
     highlights: [
       "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",

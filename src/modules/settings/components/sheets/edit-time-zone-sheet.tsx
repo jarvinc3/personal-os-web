@@ -102,7 +102,7 @@ export function EditTimeZoneSheet({ open, onOpenChange }: SettingsSheetProps) {
   const { profileQuery, updateProfileMutation } = useProfile()
   const current = profileQuery.data?.timezone ?? ""
   const [search, setSearch] = useState("")
-  const listRef = useRef<HTMLDivElement | null>(null)
+  const [listElement, setListElement] = useState<HTMLDivElement | null>(null)
   const centeredForOpenRef = useRef(false)
   const options = useMemo(() => zoneOptions(current), [current])
   const visible = useMemo(() => {
@@ -114,24 +114,25 @@ export function EditTimeZoneSheet({ open, onOpenChange }: SettingsSheetProps) {
   }, [options, search])
 
   // Al abrir, la zona actual queda a la vista aunque la lista empiece por la A.
+  // La lista entra al DOM con la hoja, así que se guarda en estado para repetir
+  // el centrado en cuanto existe.
   useEffect(() => {
     if (!open) {
       centeredForOpenRef.current = false
       return
     }
-    if (!current || centeredForOpenRef.current) {
+    if (!current || centeredForOpenRef.current || !listElement) {
       return
     }
-    const list = listRef.current
-    const currentRow = list?.querySelector<HTMLElement>(
+    const currentRow = listElement.querySelector<HTMLElement>(
       "[data-zone-current=true]"
     )
-    if (!list || !currentRow) {
+    if (!currentRow) {
       return
     }
-    centerRow(list, currentRow)
+    centerRow(listElement, currentRow)
     centeredForOpenRef.current = true
-  }, [open, current])
+  }, [open, current, listElement])
 
   function choose(zone: string) {
     if (zone === current) {
@@ -171,7 +172,7 @@ export function EditTimeZoneSheet({ open, onOpenChange }: SettingsSheetProps) {
             </InputGroup>
           </Field>
           <ItemGroup
-            ref={listRef}
+            ref={setListElement}
             className="scrollbar-hide min-h-0 flex-1 gap-0 overflow-y-auto"
           >
             {visible.map((zone) => (
