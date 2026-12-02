@@ -31,7 +31,11 @@ export function expenseTrend(input: {
   const { currentExpenses, previousExpenses, locale } = input
   const current = parseFinanceMoney(currentExpenses)
   const previous = parseFinanceMoney(previousExpenses)
-  if (current === null || previous === null || previous <= 0) {
+  if (current === null || previous === null) {
+    return null
+  }
+  // Sin gasto en uno de los meses no hay base de comparación: -100 % no dice nada.
+  if (current <= 0 || previous <= 0) {
     return null
   }
 

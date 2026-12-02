@@ -15,6 +15,17 @@ describe("expenseTrend", () => {
     )
   })
 
+  it("returns null when the current month has no expenses yet", () => {
+    assert.equal(
+      expenseTrend({
+        currentExpenses: "0",
+        previousExpenses: "100",
+        locale: "en-US",
+      }),
+      null
+    )
+  })
+
   it("returns null when an amount is not a number", () => {
     assert.equal(
       expenseTrend({

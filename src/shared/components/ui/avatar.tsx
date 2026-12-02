@@ -30,6 +30,9 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
       data-slot="avatar-image"
       className={cn(
         "aspect-square size-full rounded-full object-cover",
+        // Con keepMounted la imagen sigue en el DOM cuando falla: se oculta para
+        // que el fallback quede solo.
+        "data-[error]:hidden",
         className
       )}
       {...props}

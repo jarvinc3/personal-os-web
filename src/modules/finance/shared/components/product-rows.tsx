@@ -20,6 +20,7 @@ import type {
   FinanceAccount,
   FinanceCard,
 } from "@/src/modules/finance/shared/types/entities"
+import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
@@ -69,6 +70,13 @@ export function AccountProductRow({
   const tint = account.color
   const compact = variant === "compact"
   const inline = variant === "inline"
+  // La sombra solo hace falta sobre los tonos claros, donde el blanco pierde contraste.
+  const amountClassName = cn(
+    "font-semibold tabular-nums",
+    tint && needsWhiteTextShadow(tint)
+      ? "[text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]"
+      : null
+  )
 
   if (inline) {
     const mention = (
@@ -168,7 +176,12 @@ export function AccountProductRow({
             {account.name}
           </p>
           {compact ? (
-            <p className="shrink-0 text-[13px] leading-tight font-semibold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
+            <p
+              className={cn(
+                "shrink-0 text-[13px] leading-tight",
+                amountClassName
+              )}
+            >
               {formatFinanceMoney(account.balance, {
                 ...display,
                 currency: account.currency,
@@ -197,7 +210,7 @@ export function AccountProductRow({
             {subtitle}
           </p>
         ) : (
-          <p className="font-semibold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
+          <p className={amountClassName}>
             {formatFinanceMoney(account.balance, {
               ...display,
               currency: account.currency,

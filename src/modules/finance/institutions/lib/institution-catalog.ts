@@ -28,7 +28,7 @@ export const POPULAR_INSTITUTIONS: InstitutionCatalogEntry[] = [
   },
   {
     name: "Banco Popular",
-    domain: "bancopopular.com.do",
+    domain: "popular.com.do",
     type: "bank",
     country: "DO",
     color: "#1B3A8C",
@@ -56,7 +56,7 @@ export const POPULAR_INSTITUTIONS: InstitutionCatalogEntry[] = [
   },
   {
     name: "Banco Santa Cruz",
-    domain: "bancosantacruz.com.do",
+    domain: "bsc.com.do",
     type: "bank",
     country: "DO",
     color: "#B71C1C",
