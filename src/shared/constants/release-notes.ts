@@ -12,6 +12,13 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.4",
+    highlights: [
+      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
+      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
+    ],
+  },
+  {
     version: "0.100.3",
     highlights: [
       "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
