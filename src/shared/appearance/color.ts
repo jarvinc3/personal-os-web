@@ -74,6 +74,17 @@ export function readableTextColor(backgroundHex: string): string {
     : WHITE_TEXT
 }
 
+const MIN_WHITE_TEXT_CONTRAST = 4.5
+
+/** Un tono claro no da contraste AA al texto blanco; ahí hace falta una sombra. */
+export function needsWhiteTextShadow(backgroundHex: string): boolean {
+  if (!normalizeHexColor(backgroundHex)) {
+    return false
+  }
+
+  return contrastRatio(backgroundHex, WHITE_TEXT) < MIN_WHITE_TEXT_CONTRAST
+}
+
 export function getPrimaryColorTokens(hex: string): PrimaryColorTokens {
   const primary = normalizeHexColor(hex)
   if (!primary) {

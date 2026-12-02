@@ -5,6 +5,7 @@ import {
   BLACK_TEXT,
   contrastRatio,
   getPrimaryColorTokens,
+  needsWhiteTextShadow,
   normalizeHexColor,
   readableTextColor,
   WHITE_TEXT,
@@ -70,6 +71,23 @@ describe("readableTextColor", () => {
 
   it("measures the maximum contrast between black and white", () => {
     assert.equal(contrastRatio(BLACK_TEXT, WHITE_TEXT).toFixed(2), "21.00")
+  })
+})
+
+describe("needsWhiteTextShadow", () => {
+  it("asks for a shadow on the light tints white text cannot carry", () => {
+    assert.equal(needsWhiteTextShadow("#22C55E"), true)
+    assert.equal(needsWhiteTextShadow("#0F9D58"), true)
+  })
+
+  it("leaves dark tints without a shadow", () => {
+    assert.equal(needsWhiteTextShadow("#1B3A8C"), false)
+    assert.equal(needsWhiteTextShadow("#B71C1C"), false)
+  })
+
+  it("does not ask for a shadow when the color is not a hex", () => {
+    assert.equal(needsWhiteTextShadow(""), false)
+    assert.equal(needsWhiteTextShadow("green"), false)
   })
 })
 

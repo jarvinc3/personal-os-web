@@ -17,6 +17,7 @@ export {
   BLACK_TEXT,
   contrastRatio,
   getPrimaryColorTokens,
+  needsWhiteTextShadow,
   normalizeHexColor,
   readableTextColor,
   relativeLuminance,

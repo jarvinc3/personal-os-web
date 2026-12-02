@@ -118,7 +118,14 @@ export function ColorHexField({
             setHexDraft(null)
             onChange(event.target.value)
           }}
-          className="size-6 shrink-0 cursor-pointer rounded-full border border-border bg-transparent p-0 disabled:cursor-not-allowed"
+          className={cn(
+            // El control nativo pinta un cuadro interno con su padding; se quita para llenar el círculo.
+            "size-6 shrink-0 cursor-pointer appearance-none rounded-full border border-border bg-transparent p-0",
+            "[&::-webkit-color-swatch-wrapper]:p-0",
+            "[&::-webkit-color-swatch]:rounded-full [&::-webkit-color-swatch]:border-0",
+            "[&::-moz-color-swatch]:rounded-full [&::-moz-color-swatch]:border-0",
+            "disabled:cursor-not-allowed"
+          )}
         />
       </InputGroupAddon>
     </InputGroup>
