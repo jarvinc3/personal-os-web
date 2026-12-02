@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.4",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
+    ],
+  },
+  {
     version: "0.100.3",
     highlights: [
       "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
