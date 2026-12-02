@@ -2,9 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.1
+## Unreleased — 0.100.2
 
 ### Corregido
+
+- El catálogo de instituciones carga los logos de Banco Popular y Banco Santa Cruz: cada entrada apunta al dominio real del banco. Cuando un logo no carga, `Avatar` oculta la imagen rota y deja solo las iniciales.
+
+- La hoja de zona horaria llena la altura de la hoja y desplaza la lista dentro; al abrir, la zona actual queda resaltada y centrada a la vista.
+
+- El indicador del campo de color es un círculo con el color y un borde sutil: se quita la apariencia nativa del `input type="color"`, que pintaba un cuadro dentro del aro.
+
+- El resumen de gastos del mes ya no muestra «-100.0 %»: sin gastos en el mes en curso no hay base de comparación y el badge desaparece.
+
+- La sombra del monto en `AccountProductRow` solo se aplica sobre los tonos claros, donde el blanco pierde contraste; el resto de filas la pierde.
 
 - El campo «Color personalizado» del selector de color ya no se ve como una barra sólida: muestra el hex con su padding y el selector del sistema como un indicador redondo. `ColorHexField` compone `InputGroup` y lo comparten el selector y la hoja de color primario.
 

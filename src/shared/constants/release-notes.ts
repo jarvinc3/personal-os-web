@@ -12,6 +12,15 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.2",
+    highlights: [
+      "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
+      "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
+      "El color propio se elige con un círculo limpio en vez de un cuadro.",
+      "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
+    ],
+  },
+  {
     version: "0.100.1",
     highlights: [
       "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
