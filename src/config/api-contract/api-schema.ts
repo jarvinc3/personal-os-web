@@ -4074,12 +4074,33 @@ export type components = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        AiConversationActionDto: {
+            id: string;
+            actionType: string;
+            targetModule: string;
+            /** @enum {string} */
+            policy: "AUTO_ALLOWED" | "CONFIRM_REQUIRED" | "FORBIDDEN";
+            /** @enum {string} */
+            status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
+            /** @enum {string} */
+            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED";
+            payload: {
+                [key: string]: unknown;
+            };
+            result: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
         AiConversationMessageDto: {
             /** @enum {string} */
             role: "user" | "assistant";
             content: string;
             /** Format: date-time */
             createdAt: string;
+            /** @description Propuestas del agente creadas durante ese turno, con su estado vigente */
+            actions?: components["schemas"]["AiConversationActionDto"][];
         };
         AiConversationDetailDto: {
             id: string;
@@ -4102,25 +4123,6 @@ export type components = {
             /** @description Responde text/event-stream con los eventos del turno */
             stream?: boolean;
             context?: components["schemas"]["AiInvocationContextDto"];
-        };
-        AiConversationActionDto: {
-            id: string;
-            actionType: string;
-            targetModule: string;
-            /** @enum {string} */
-            policy: "AUTO_ALLOWED" | "CONFIRM_REQUIRED" | "FORBIDDEN";
-            /** @enum {string} */
-            status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
-            /** @enum {string} */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED";
-            payload: {
-                [key: string]: unknown;
-            };
-            result: {
-                [key: string]: unknown;
-            } | null;
-            /** Format: date-time */
-            createdAt: string;
         };
         AiConversationAnswerDto: {
             conversationId: string;
@@ -4152,6 +4154,21 @@ export type components = {
             outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED";
             action: components["schemas"]["AiActionDto"];
         };
+        ViewSuggestionBadgeDto: {
+            /**
+             * @description Dato del badge: uso de la categoría o su tope vigente
+             * @enum {string}
+             */
+            kind: "budget_usage" | "budget_limit";
+            /** @example Alimentación */
+            categoryName: string;
+            /** @example 117 */
+            percentUsed: number;
+            /** @example 6500.00 */
+            limit: string;
+            /** @example DOP */
+            currency: string;
+        };
         ViewSuggestionActionDto: {
             id: string;
             actionType: string;
@@ -4166,6 +4183,8 @@ export type components = {
             id: string;
             label: string;
             prompt: string;
+            /** @description Dato real del badge; ausente en las sugerencias generadas por el modelo */
+            badge?: components["schemas"]["ViewSuggestionBadgeDto"] | null;
             action?: components["schemas"]["ViewSuggestionActionDto"] | null;
         };
         ViewSuggestionsListDto: {

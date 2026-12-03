@@ -45,13 +45,10 @@ export type AgentBudgetActionView = {
   budgetId: string | null
   categoryName: string
   currency: string | null
-  spentAmount: string | number | null
-  currentLimit: string | number | null
-  proposedLimit: string | number | null
+  spentAmount: string | null
+  currentLimit: string | null
+  proposedLimit: string | null
   reason: string | null
-  periodLabel: string | null
-  conversationId: string | null
-  messageId: string | null
 }
 
 export type AgentInvocationEntityRef = {

@@ -1,4 +1,33 @@
-import type { AgentConversationDetail } from "@/src/modules/intelligence/types/agent-chat.types"
+import type {
+  AgentChatUiMessage,
+  AgentConversationDetail,
+} from "@/src/modules/intelligence/types/agent-chat.types"
+import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent-actions"
+
+/**
+ * Mensajes del historial listos para el chat. Cada mensaje del asistente trae
+ * sus `actions` con el estado vigente, así que la tarjeta vuelve a su sitio sin
+ * otra consulta.
+ */
+export function toChatUiMessages(
+  messages: AgentConversationDetail["messages"]
+): AgentChatUiMessage[] {
+  return messages.flatMap((message, index) => {
+    if (message.role !== "user" && message.role !== "assistant") {
+      return []
+    }
+    const actions = budgetActionsFromAnswer(message.actions)
+    return [
+      {
+        id: `${message.role}-${index}-${message.createdAt}`,
+        role: message.role,
+        content: message.content,
+        status: "done" as const,
+        ...(actions.length > 0 ? { actions } : {}),
+      },
+    ]
+  })
+}
 
 /**
  * Conversación que pinta el chat. Con «Nuevo chat» activo se ignora el cache de

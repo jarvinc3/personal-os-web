@@ -1,5 +1,4 @@
 import assert from "node:assert/strict"
-import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import { describe, it } from "node:test"
 
@@ -7,6 +6,7 @@ import {
   agentContextLabel,
   agentContextViewLabel,
   agentInvocationContextKey,
+  agentInvocationContextView,
   buildAgentInvocationContext,
   decodeAgentContext,
   encodeAgentContext,
@@ -225,22 +225,98 @@ describe("agent context encoding", () => {
 })
 
 describe("agentInvocationContextKey", () => {
-  it("matches the canonical SHA-256 key used by the back", async () => {
-    const context = {
-      route: "/finance/transactions",
-      sheet: "transaction-options-sheet",
-      entityRef: { type: "transaction" as const, id: TRANSACTION_ID },
-      filters: { month: "2026-11", nested: { b: "2", a: "1" } },
-    }
-    const canonical = JSON.stringify({
-      entityRef: { id: TRANSACTION_ID, type: "transaction" },
-      filters: { month: "2026-11", nested: { a: "1", b: "2" } },
-      route: "/finance/transactions",
-      sheet: "transaction-options-sheet",
-    })
-    const expected = createHash("sha256").update(canonical).digest("hex")
+  /** Valores fijados por `budget-chat.md` en el back y por su prueba. */
+  const CONTRACT_KEY = {
+    planning:
+      "9d832c85c2825db725c3fdc4e57acae1f8566cfec554b69adffbc30d230f4d71",
+    withEntity:
+      "139106c6490bc4badd3e0d106ea12f1ead754e35a4cc2d3f73a9647de708b8ed",
+  }
 
-    assert.equal(await agentInvocationContextKey(context), expected)
+  it("reproduce los dos hashes del contrato", async () => {
+    assert.equal(
+      await agentInvocationContextKey({
+        route: "/finance/planning",
+        view: "planning",
+      }),
+      CONTRACT_KEY.planning
+    )
+    assert.equal(
+      await agentInvocationContextKey({
+        route: "/finance/planning",
+        view: "planning",
+        entityRef: {
+          type: "budget",
+          id: "0f5a1b0c-3c9c-4c58-b0e6-9c4b1e2a7d10",
+        },
+      }),
+      CONTRACT_KEY.withEntity
+    )
+  })
+
+  it("retoma la misma conversación cuando cambian los filtros", async () => {
+    const november = await agentInvocationContextKey({
+      route: "/finance/planning",
+      view: "planning",
+      filters: { month: "2026-11" },
+    })
+    const december = await agentInvocationContextKey({
+      route: "/finance/planning",
+      view: "planning",
+      filters: { month: "2026-12", q: "café" },
+    })
+
+    assert.equal(november, CONTRACT_KEY.planning)
+    assert.equal(december, CONTRACT_KEY.planning)
+  })
+
+  it("usa la misma vista que se envía al crear la conversación", async () => {
+    const context = buildAgentInvocationContext({
+      pathname: "/finance/planning",
+      searchParams: params("tab=planning&month=2026-11"),
+    })
+
+    assert.equal(
+      await agentInvocationContextKey(context),
+      CONTRACT_KEY.planning
+    )
+  })
+
+  it("trata la entidad en mayúsculas como la misma vista", async () => {
+    const lower = await agentInvocationContextKey({
+      route: "/finance/planning",
+      entityRef: { type: "budget", id: "abcdef" },
+    })
+    const upper = await agentInvocationContextKey({
+      route: "/finance/planning",
+      entityRef: { type: "budget", id: "ABCDEF" },
+    })
+
+    assert.equal(lower, upper)
+  })
+})
+
+describe("agentInvocationContextView", () => {
+  it("deja ruta, vista o hoja y entidad, sin filtros", () => {
+    assert.deepEqual(
+      agentInvocationContextView({
+        route: "/finance/transactions",
+        sheet: "transaction-options-sheet",
+        entityRef: { type: "transaction", id: TRANSACTION_ID },
+        filters: { month: "2026-11" },
+      }),
+      {
+        route: "/finance/transactions",
+        sheet: "transaction-options-sheet",
+        entityRef: { type: "transaction", id: TRANSACTION_ID },
+      }
+    )
+  })
+
+  it("omite las claves que no existen", () => {
+    assert.deepEqual(agentInvocationContextView({ route: "/home" }), {
+      route: "/home",
+    })
   })
 })
 

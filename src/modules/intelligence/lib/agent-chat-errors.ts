@@ -29,6 +29,49 @@ function codeFromStream(error: AgentStreamError): string {
   return error.code.toUpperCase()
 }
 
+/** Códigos del evento `error` que publica el back en `budget-chat.md`. */
+type BackStreamErrorCode =
+  | "TURN_TIMEOUT"
+  | "PROVIDER_UNAVAILABLE"
+  | "CONVERSATION_NOT_FOUND"
+  | "INVALID_REQUEST"
+  | "INTERNAL"
+
+/**
+ * Título y reintento de cada código del back. El mensaje lo escribe el back en
+ * español y viaja en el evento; aquí solo se decide qué ofrece la vista.
+ */
+const BACK_STREAM_ERROR_INFO: Record<
+  BackStreamErrorCode,
+  { title: string; isRetryable: boolean }
+> = {
+  TURN_TIMEOUT: { title: "El agente tardó demasiado", isRetryable: true },
+  PROVIDER_UNAVAILABLE: {
+    title: "El agente no está disponible",
+    isRetryable: true,
+  },
+  CONVERSATION_NOT_FOUND: {
+    title: "La conversación ya no está disponible",
+    isRetryable: false,
+  },
+  INVALID_REQUEST: {
+    title: "No se pudo enviar el mensaje",
+    isRetryable: false,
+  },
+  INTERNAL: { title: "El agente falló", isRetryable: true },
+}
+
+const UNEXPECTED_STREAM_MESSAGE =
+  "El agente no pudo completar la respuesta. Reintenta el mismo turno."
+
+function backStreamErrorInfo(
+  code: string
+): { title: string; isRetryable: boolean } | null {
+  return code in BACK_STREAM_ERROR_INFO
+    ? BACK_STREAM_ERROR_INFO[code as BackStreamErrorCode]
+    : null
+}
+
 const STREAM_MESSAGES: Record<string, Omit<AgentChatErrorInfo, "code">> = {
   [AGENT_STREAM_ERROR_CODES.incomplete]: {
     title: "La respuesta se cortó",
@@ -114,6 +157,14 @@ function describeHttpError(error: ApiError): AgentChatErrorInfo {
 export function describeAgentChatError(error: unknown): AgentChatErrorInfo {
   if (error instanceof AgentStreamError) {
     const code = codeFromStream(error)
+    const backInfo = backStreamErrorInfo(code)
+    if (backInfo) {
+      return {
+        code,
+        ...backInfo,
+        message: error.message.trim() || UNEXPECTED_STREAM_MESSAGE,
+      }
+    }
     const known = STREAM_MESSAGES[code]
     if (known) {
       return { code, ...known }

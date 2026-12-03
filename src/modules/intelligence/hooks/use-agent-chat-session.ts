@@ -6,45 +6,19 @@ import {
   useAgentConversation,
   useLatestAgentConversation,
 } from "@/src/modules/intelligence/hooks/use-agent-chat"
-import { useAgentChatHistoryActions } from "@/src/modules/intelligence/hooks/use-agent-chat-history-actions"
 import { useAgentChatSuggestions } from "@/src/modules/intelligence/hooks/use-agent-chat-suggestions"
 import { useAgentChatTurn } from "@/src/modules/intelligence/hooks/use-agent-chat-turn"
 import { agentContextLabel } from "@/src/modules/intelligence/lib/agent-chat-context"
 import {
   resolveActiveConversation,
   shouldHydrateConversation,
+  toChatUiMessages,
 } from "@/src/modules/intelligence/lib/agent-chat-conversation"
 import type {
   AgentChatUiMessage,
-  AgentConversationDetail,
   AgentConversationSummary,
   AgentInvocationContext,
 } from "@/src/modules/intelligence/types/agent-chat.types"
-function lastAssistantMessageId(
-  messages: readonly AgentChatUiMessage[]
-): string | null {
-  return (
-    messages.findLast((message) => message.role === "assistant")?.id ?? null
-  )
-}
-
-function toUiMessages(
-  messages: AgentConversationDetail["messages"]
-): AgentChatUiMessage[] {
-  return messages.flatMap((message, index) => {
-    if (message.role !== "user" && message.role !== "assistant") {
-      return []
-    }
-    return [
-      {
-        id: `${message.role}-${index}-${message.createdAt}`,
-        role: message.role,
-        content: message.content,
-        status: "done" as const,
-      },
-    ]
-  })
-}
 
 export type AgentChatSession = ReturnType<typeof useAgentChatSession>
 
@@ -82,7 +56,6 @@ export function useAgentChatSession({
   const [messages, setMessages] = useState<AgentChatUiMessage[]>([])
   const [draft, setDraft] = useState("")
   const [contextEnabled, setContextEnabled] = useState(true)
-  const [historyAnchorId, setHistoryAnchorId] = useState<string | null>(null)
   const loadedIdRef = useRef<string | null>(null)
   const hasLocalTurnRef = useRef(false)
 
@@ -150,9 +123,8 @@ export function useAgentChatSession({
       return
     }
     loadedIdRef.current = activeConversation.id
-    const loadedMessages = toUiMessages(activeConversation.messages)
+    const loadedMessages = toChatUiMessages(activeConversation.messages)
     setMessages(loadedMessages)
-    setHistoryAnchorId(lastAssistantMessageId(loadedMessages))
     setContextEnabled(Boolean(activeConversation.context))
     setNewChat(false)
   }, [activeConversation, pending])
@@ -198,7 +170,6 @@ export function useAgentChatSession({
     loadedIdRef.current = null
     setPendingConversationId(null)
     setMessages([])
-    setHistoryAnchorId(null)
     setDraft("")
     setContextEnabled(true)
     clearSelection()
@@ -217,19 +188,11 @@ export function useAgentChatSession({
       loadedIdRef.current = null
       setPendingConversationId(null)
       setMessages([])
-      setHistoryAnchorId(null)
       setNewChat(false)
       onSelectConversation(conversation.id)
     },
     [onSelectConversation, reset]
   )
-
-  const messagesWithHistoryActions = useAgentChatHistoryActions({
-    conversationId: activeConversationId,
-    pending,
-    messages,
-    anchorMessageId: historyAnchorId,
-  })
 
   const isLoading =
     messages.length === 0 &&
@@ -243,7 +206,7 @@ export function useAgentChatSession({
     conversationQuery,
     latestQuery,
     isLoading,
-    messages: messagesWithHistoryActions,
+    messages,
     draft,
     setDraft,
     pending,

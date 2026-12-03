@@ -252,11 +252,43 @@ function canonicalize(value: unknown): unknown {
   return value
 }
 
+/**
+ * Vista canónica que comparte con el back: ruta, vista o hoja y entidad. Los
+ * filtros no entran, así que cambiar el mes o una búsqueda no fragmenta el
+ * historial (contrato en `budget-chat.md` del back).
+ */
+export type AgentInvocationContextView = {
+  route: string
+  view?: string
+  sheet?: string
+  entityRef?: AgentInvocationEntityRef
+}
+
+export function agentInvocationContextView(
+  context: AgentInvocationContext
+): AgentInvocationContextView {
+  return {
+    route: context.route,
+    ...(context.view ? { view: context.view } : {}),
+    ...(context.sheet ? { sheet: context.sheet } : {}),
+    ...(context.entityRef
+      ? {
+          entityRef: {
+            type: context.entityRef.type,
+            id: context.entityRef.id.toLowerCase(),
+          },
+        }
+      : {}),
+  }
+}
+
 /** Misma clave SHA-256 canónica que usa el back para `conversations/latest`. */
 export async function agentInvocationContextKey(
   context: AgentInvocationContext
 ): Promise<string> {
-  const canonical = JSON.stringify(canonicalize(context))
+  const canonical = JSON.stringify(
+    canonicalize(agentInvocationContextView(context))
+  )
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(canonical)

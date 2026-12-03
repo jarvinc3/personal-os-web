@@ -9,64 +9,61 @@ import {
 } from "./agent-actions.ts"
 import type { AgentActionLike } from "@/src/modules/intelligence/types/agent-chat.types.ts"
 
+/** Payload exacto que publica `budget-chat.md` para la tarjeta «Aplicar». */
 const ACTION: AgentActionLike = {
   id: "action-1",
   actionType: "finance_budget_update_limit",
   policy: "CONFIRM_REQUIRED",
   status: "PENDING",
   payload: {
-    budgetId: "budget-1",
+    budgetId: "0f5a1b0c-3c9c-4c58-b0e6-9c4b1e2a7d10",
     categoryName: "Alimentación",
     currency: "DOP",
-    spentAmount: "5850.00",
-    currentLimit: "5000.00",
-    proposedLimit: "6500.00",
-    reason: "Con 6,500 quedaría en un 90%.",
-    periodLabel: "Noviembre 2026 · En curso",
-    conversationId: "conversation-1",
+    spentAmount: "7605.00",
+    currentLimit: "6500.00",
+    proposedLimit: "8000.00",
+    periodStart: "2026-12-01",
+    periodEnd: "2026-12-31",
+    reason: "Con 8000.00 quedarías en un 95 % y saldrías de la alerta.",
   },
 }
 
 describe("readAgentBudgetAction", () => {
-  it("reads the budget proposal from the turn payload", () => {
+  it("lee la propuesta del payload del contrato", () => {
     const view = readAgentBudgetAction(ACTION)
 
     assert.ok(view)
     assert.equal(view.categoryName, "Alimentación")
-    assert.equal(view.spentAmount, "5850.00")
-    assert.equal(view.currentLimit, "5000.00")
-    assert.equal(view.proposedLimit, "6500.00")
-    assert.equal(view.conversationId, "conversation-1")
+    assert.equal(view.currency, "DOP")
+    assert.equal(view.spentAmount, "7605.00")
+    assert.equal(view.currentLimit, "6500.00")
+    assert.equal(view.proposedLimit, "8000.00")
+    assert.equal(view.reason, ACTION.payload.reason)
     assert.equal(view.state, "pending")
   })
 
-  it("accepts the snake_case names of an older payload", () => {
-    const view = readAgentBudgetAction({
-      ...ACTION,
-      payload: {
-        budget_id: "budget-1",
-        category_name: "Transporte",
-        spent_amount: 2120,
-        current_limit: "4000.00",
-        new_limit: "4500.00",
-        currency_code: "DOP",
-      },
-    })
+  it("no inventa la propuesta si el payload no trae los montos", () => {
+    const view = readAgentBudgetAction({ ...ACTION, payload: {} })
 
     assert.ok(view)
-    assert.equal(view.categoryName, "Transporte")
-    assert.equal(view.spentAmount, 2120)
-    assert.equal(view.proposedLimit, "4500.00")
+    assert.equal(view.spentAmount, null)
+    assert.equal(view.proposedLimit, null)
+    assert.equal(view.categoryName, "Sin categoría")
   })
 
-  it("ignores an action that is not about a budget", () => {
-    const view = readAgentBudgetAction({
-      ...ACTION,
-      actionType: "finance_summary_read",
-      payload: { month: "2026-11" },
-    })
-
-    assert.equal(view, null)
+  it("ignora una acción que no cambia el tope de un presupuesto", () => {
+    assert.equal(
+      readAgentBudgetAction({
+        ...ACTION,
+        actionType: "finance_monthly_summary",
+        payload: { month: "2026-12" },
+      }),
+      null
+    )
+    assert.equal(
+      readAgentBudgetAction({ ...ACTION, payload: "no-es-un-objeto" }),
+      null
+    )
   })
 })
 
@@ -118,8 +115,8 @@ describe("budgetActionsFromAnswer", () => {
       {
         ...ACTION,
         id: "action-2",
-        actionType: "finance_summary_read",
-        payload: { month: "2026-11" },
+        actionType: "finance_monthly_summary",
+        payload: { month: "2026-12" },
       },
     ])
 

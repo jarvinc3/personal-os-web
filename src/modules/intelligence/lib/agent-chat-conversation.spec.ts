@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import {
   resolveActiveConversation,
   shouldHydrateConversation,
+  toChatUiMessages,
 } from "./agent-chat-conversation.ts"
 import type { AgentConversationDetail } from "@/src/modules/intelligence/types/agent-chat.types.ts"
 
@@ -107,5 +108,66 @@ describe("shouldHydrateConversation", () => {
       }),
       false
     )
+  })
+})
+
+describe("toChatUiMessages", () => {
+  it("cuelga las acciones del mensaje del asistente que las propuso", () => {
+    const messages = toChatUiMessages([
+      {
+        role: "user",
+        content: "¿Cómo voy con Alimentación?",
+        createdAt: "2026-12-02T21:57:10.000Z",
+      },
+      {
+        role: "assistant",
+        content: "Vas al 117 %.",
+        createdAt: "2026-12-02T21:57:20.000Z",
+        actions: [
+          {
+            id: "action-1",
+            actionType: "finance_budget_update_limit",
+            targetModule: "finance",
+            policy: "CONFIRM_REQUIRED",
+            status: "SUCCESS",
+            outcome: "EXECUTED",
+            payload: {
+              budgetId: "budget-1",
+              categoryName: "Alimentación",
+              currency: "DOP",
+              spentAmount: "7605.00",
+              currentLimit: "6500.00",
+              proposedLimit: "8000.00",
+              periodStart: "2026-12-01",
+              periodEnd: "2026-12-31",
+              reason: "Con 8000.00 saldrías de la alerta.",
+            },
+            result: { ok: true, data: { budgetId: "budget-1" } },
+            createdAt: "2026-12-02T21:57:12.000Z",
+          },
+        ],
+      },
+    ])
+
+    assert.equal(messages.length, 2)
+    assert.equal(messages[0]?.actions, undefined)
+    assert.equal(messages[1]?.actions?.length, 1)
+    assert.equal(messages[1]?.actions?.[0]?.categoryName, "Alimentación")
+    assert.equal(messages[1]?.actions?.[0]?.state, "applied")
+    assert.equal(messages[1]?.actions?.[0]?.proposedLimit, "8000.00")
+  })
+
+  it("deja el historial sin acciones cuando el back no las manda", () => {
+    const messages = toChatUiMessages([
+      {
+        role: "assistant",
+        content: "Sin propuestas.",
+        createdAt: "2026-12-02T21:57:20.000Z",
+      },
+    ])
+
+    assert.equal(messages.length, 1)
+    assert.equal(messages[0]?.status, "done")
+    assert.equal(messages[0]?.actions, undefined)
   })
 })
