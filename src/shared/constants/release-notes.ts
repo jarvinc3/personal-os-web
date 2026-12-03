@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.5",
+    highlights: [
+      "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
+    ],
+  },
+  {
     version: "0.100.4",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
