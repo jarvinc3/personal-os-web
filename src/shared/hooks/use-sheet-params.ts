@@ -82,6 +82,23 @@ function navigateSheetUrl({
   }
 }
 
+/**
+ * Las opciones llegan en línea (`{ clearOnOpen: ["tab"] }`): una lista nueva
+ * en cada render cambiaría la identidad de `setOpen` y volvería a disparar los
+ * efectos que la usan como dependencia. Dos listas con el mismo contenido dan
+ * la misma referencia.
+ */
+function useStableParamNames(
+  paramNames: readonly string[] | undefined
+): readonly string[] | undefined {
+  const paramNamesKey = paramNames?.length ? paramNames.join(",") : ""
+
+  return useMemo(
+    () => (paramNamesKey ? paramNamesKey.split(",") : undefined),
+    [paramNamesKey]
+  )
+}
+
 export function useSheetParam(
   key: string,
   {
@@ -104,6 +121,9 @@ export function useSheetParam(
   const [optimistic, setOptimistic] = useState<OptimisticSheetParam | null>(
     null
   )
+
+  const clearParamsNames = useStableParamNames(clearParams)
+  const clearOnOpenNames = useStableParamNames(clearOnOpen)
 
   const url = useMemo(() => readSheetSearch(searchParams), [searchParams])
   const merged = useMemo(
@@ -138,8 +158,8 @@ export function useSheetParam(
         open: value,
         id,
         extraParams,
-        clearParams,
-        clearOnOpen,
+        clearParams: clearParamsNames,
+        clearOnOpen: clearOnOpenNames,
         pushOver,
         closeMode,
       })
@@ -150,8 +170,8 @@ export function useSheetParam(
       router,
       pathname,
       optimistic,
-      clearParams,
-      clearOnOpen,
+      clearParamsNames,
+      clearOnOpenNames,
       pushOver,
       closeMode,
     ]
