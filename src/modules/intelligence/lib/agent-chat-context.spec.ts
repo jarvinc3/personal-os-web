@@ -5,6 +5,7 @@ import { describe, it } from "node:test"
 
 import {
   agentContextLabel,
+  agentContextViewLabel,
   agentInvocationContextKey,
   buildAgentInvocationContext,
   decodeAgentContext,
@@ -224,7 +225,7 @@ describe("agent context encoding", () => {
 })
 
 describe("agentInvocationContextKey", () => {
-  it("matches the canonical SHA-256 key used by the back", async () => {
+  it("hashes route, sheet and entity without the filters", async () => {
     const context = {
       route: "/finance/transactions",
       sheet: "transaction-options-sheet",
@@ -233,12 +234,62 @@ describe("agentInvocationContextKey", () => {
     }
     const canonical = JSON.stringify({
       entityRef: { id: TRANSACTION_ID, type: "transaction" },
-      filters: { month: "2026-11", nested: { a: "1", b: "2" } },
       route: "/finance/transactions",
       sheet: "transaction-options-sheet",
     })
     const expected = createHash("sha256").update(canonical).digest("hex")
 
     assert.equal(await agentInvocationContextKey(context), expected)
+  })
+
+  it("keeps the same key when only the filters change", async () => {
+    const base = {
+      route: "/finance/planning",
+      view: "budgets",
+    }
+    const november = await agentInvocationContextKey({
+      ...base,
+      filters: { month: "2026-11" },
+    })
+    const december = await agentInvocationContextKey({
+      ...base,
+      filters: { month: "2026-12", search: "comida" },
+    })
+
+    assert.equal(november, december)
+  })
+
+  it("changes the key when the entity changes", async () => {
+    const base = { route: "/finance/transactions" }
+    const first = await agentInvocationContextKey({
+      ...base,
+      entityRef: { type: "transaction", id: TRANSACTION_ID },
+    })
+    const second = await agentInvocationContextKey({
+      ...base,
+      entityRef: { type: "account", id: ACCOUNT_ID },
+    })
+
+    assert.notEqual(first, second)
+  })
+})
+
+describe("agentContextViewLabel", () => {
+  it("keeps the short view name for the discard copy", () => {
+    assert.equal(
+      agentContextViewLabel({ route: "/finance/planning" }),
+      "Planificación"
+    )
+    assert.equal(
+      agentContextViewLabel({
+        route: "/finance/transactions",
+        sheet: "transaction-options-sheet",
+      }),
+      "Movimientos"
+    )
+  })
+
+  it("falls back when there is no context", () => {
+    assert.equal(agentContextViewLabel(null), "Sin contexto")
   })
 })

@@ -28,6 +28,8 @@ import {
 } from "@/src/shared/components/forms/wheel-picker"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -116,6 +118,11 @@ function ReviewSettingsSheetForm({
         <SheetHeader
           title="Ajustes de revisión"
           description="Controla cuándo un correo necesita revisión humana."
+          actions={
+            <SheetHelpAction
+              sheetKey={INTELLIGENCE_SHEET_KEYS.reviewSettings}
+            />
+          }
         />
         <SheetBody>
           <SummarySection

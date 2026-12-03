@@ -7,6 +7,7 @@ import type { NotificationPreferenceToggle } from "@/src/modules/notifications/h
 import { EditQuietHoursSheet, useProfile } from "@/src/modules/settings"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { Button, buttonVariants } from "@/src/shared/components/ui/button"
@@ -45,6 +46,9 @@ export function NotificationPreferencesSheet({
           <SheetHeader
             title="Configuración de notificaciones"
             description="Ajusta canales y horario silencioso."
+            actions={
+              <SheetHelpAction sheetKey="notification-preferences-sheet" />
+            }
           />
           <SheetBody>
             <section className="flex flex-col gap-2">

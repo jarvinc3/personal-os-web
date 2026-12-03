@@ -4,10 +4,22 @@ import { describe, it } from "node:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import { AgentChatLauncherProvider } from "@/src/shared/components/agent-chat/agent-chat-launcher"
+import { TabBarVisibilityProvider } from "@/src/shared/context/tab-bar-context"
 import { AgentChatOverlaySkeleton } from "./agent-chat-overlay-skeleton.tsx"
 
 function renderSkeleton() {
-  return renderToStaticMarkup(createElement(AgentChatOverlaySkeleton))
+  return renderToStaticMarkup(
+    createElement(
+      TabBarVisibilityProvider,
+      null,
+      createElement(
+        AgentChatLauncherProvider,
+        null,
+        createElement(AgentChatOverlaySkeleton)
+      )
+    )
+  )
 }
 
 describe("AgentChatOverlaySkeleton", () => {

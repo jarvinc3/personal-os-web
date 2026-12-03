@@ -4,6 +4,8 @@ import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -84,6 +86,9 @@ export function EditQuietHoursSheet({
           title="Horario silencioso"
           description="Fuera de este rango se respetan los canales globales de notificación."
           pending={updateProfileMutation.isPending}
+          actions={
+            <SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.quietHours} />
+          }
         />
         <SheetBody pending={updateProfileMutation.isPending}>
           <SummarySection title="Horario" icon={ClockFadingIcon}>

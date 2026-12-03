@@ -33,6 +33,8 @@ import {
 } from "@/src/shared/components/ui/alert-dialog"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
@@ -118,6 +120,11 @@ function ReviewSelectionSheetBody({
         <SheetHeader
           title="Verificar selección"
           description={`${messageIds.length} correos seleccionados`}
+          actions={
+            <SheetHelpAction
+              sheetKey={INTELLIGENCE_SHEET_KEYS.reviewSelection}
+            />
+          }
         />
         <SheetBody>
           <div className="flex flex-col gap-4">

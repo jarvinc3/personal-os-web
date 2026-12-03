@@ -2,6 +2,7 @@
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { useSyncExternalStore } from "react"
 import {
@@ -91,7 +92,10 @@ export function KeepAwakeReminderSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader title="Recordatorio" />
+        <SheetHeader
+          title="Recordatorio"
+          actions={<SheetHelpAction sheetKey="keep-awake-reminder-sheet" />}
+        />
         <SheetBody>
           {open ? (
             <KeepAwakeReminderForm onSaved={() => onOpenChange(false)} />

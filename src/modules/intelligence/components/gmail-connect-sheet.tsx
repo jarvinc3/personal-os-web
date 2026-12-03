@@ -55,6 +55,8 @@ import {
 } from "@/src/shared/components/ui/toggle-group"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { appToast } from "@/src/shared/lib/app-toast"
 import { Button } from "@/src/shared/components/ui/button"
@@ -190,6 +192,11 @@ function GmailConnectSheetForm({
               reconnect
                 ? "Elige si mantienes el período actual o mueves el inicio de la importación."
                 : "Elige desde cuándo importar tus correos."
+            }
+            actions={
+              <SheetHelpAction
+                sheetKey={INTELLIGENCE_SHEET_KEYS.emailConnect}
+              />
             }
           />
           <SheetBody>

@@ -43,7 +43,11 @@ export { useTransactions } from "./shared/hooks/use-transactions"
 
 export { currencyDisplayName } from "./shared/lib/currency-display-name"
 export { normalizeTrackedCurrencies } from "./shared/lib/finance-currency"
-export { formatFinanceMoney, parseFinanceMoney } from "./shared/lib/money"
+export {
+  formatFinanceAmount,
+  formatFinanceMoney,
+  parseFinanceMoney,
+} from "./shared/lib/money"
 export type { FinanceMoneyDisplay } from "./shared/lib/money"
 export { formatFinanceDateTimeLabel } from "./shared/lib/ledger-form"
 

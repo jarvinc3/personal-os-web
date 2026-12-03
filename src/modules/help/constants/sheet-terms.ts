@@ -42,7 +42,7 @@ export const SHEET_GLOSSARY_TERMS = {
   "subscription-upcoming-sheet": ["suscripcion", "comercio"],
   "subscription-alerts-sheet": ["suscripcion", "movimiento"],
   "subscription-detected-sheet": ["suscripcion", "comercio", "movimiento"],
-  "budget-sheet": ["presupuesto", "categoria", "movimiento"],
+  "budget-sheet": ["presupuesto", "categoria", "tope"],
   "category-sheet": ["categoria", "presupuesto", "movimiento"],
   "merchant-create-sheet": ["comercio", "categoria", "movimiento"],
   "merchant-edit-sheet": ["comercio", "categoria", "movimiento"],

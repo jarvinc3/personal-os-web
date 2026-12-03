@@ -7,50 +7,76 @@ El chat con el agente es una superficie global de la web autenticada. Se abre de
 - Pulsación larga en el `+` del tab bar o del FAB, con un anillo que se llena durante 500 ms. Un toque normal conserva la acción de crear.
 - Clic derecho y pulsación larga con el clic izquierdo en desktop.
 - `Ctrl/Cmd+K`.
-- Si la vista con tab bar no registra acciones para el `+`, el tab bar muestra un botón del agente en su lugar, para que el overlay siga teniendo entrada en móvil.
-- El header de las hojas que ya declaran ayuda muestra `SheetHelpAction`; cuando la clave no tiene términos, cae en `AgentChatTriggerButton`. El resto de las hojas no lleva el botón del agente.
+- El ítem **Agente IA** de la barra lateral de escritorio.
+- Si la vista con tab bar no registra acciones para el `+`, el tab bar muestra un botón del agente en su lugar.
+- El header de las hojas de contenido muestra «?» cuando la hoja declara conceptos en `SHEET_GLOSSARY_TERMS`, y el icono del agente cuando no. Los pickers y las hojas de filtros no llevan ese botón.
 - `AgentChatLauncherProvider` conecta esos controles del shell con `AgentChatHost` sin que `src/shared` importe el feature.
 
-## Aspecto y cierre
+## Aspecto
 
-- El overlay se carga bajo demanda; mientras llega el trozo, se pinta un esqueleto con la misma estructura (cabecera, mensajes y composer) que anuncia «Cargando el chat» y conserva el nombre del diálogo (#571).
-- Fondo desenfocado sobre toda la pantalla, también sobre un sheet. Con `prefers-reduced-motion` se reduce la animación y con `prefers-reduced-transparency` se pinta opaco y sin desenfoque.
-- Panel de altura completa. En una vista con tab bar, el composer ocupa el lugar del tab bar y el `+` se cambia por enviar; en una vista sin tab bar, el composer sube desde abajo con otra animación.
-- Se cierra con la X, Esc, Atrás y un tirón hacia abajo desde el inicio de la lista. No se cierra al tocar el fondo ni al desplazar el chat.
-- El foco entra al campo al abrir, queda atrapado en el panel y vuelve al control que abrió el overlay al cerrar.
+- **Móvil: el tab bar se transforma en el composer.** El panel no tapa el dock: termina justo encima y el dock deja de pintar los atajos y el `+` para montar el campo «Pregúntale al agente…» con adjuntar, micrófono y enviar. La página de detrás queda difuminada y se reconoce.
+- **Escritorio: modal centrado** de 720 px como máximo sobre el fondo difuminado, con la pista «Esc para cerrar · Ctrl/Cmd+K». No ocupa la pantalla completa.
+- **Vistas sin tab bar:** el composer se monta al pie del panel y sube desde abajo.
+- Header, de izquierda a derecha: historial, chip de contexto («Finanzas · Planificación»), chat nuevo y X. Quitar el contexto de un chat nuevo se hace con el control dentro del chip.
+- La burbuja del usuario es neutral oscura, no el color primario. La respuesta del agente lleva su avatar verde, burbuja clara y la card de acción debajo.
+- El composer usa `InputGroup` y `InputGroupTextarea`; adjuntar y micrófono se ven deshabilitados con el tooltip «Próximamente». El envío es el botón oscuro con flecha.
+- Antes del primer token se ven tres puntos en la burbuja del agente. El estado del stream se anuncia por `aria-live`, sin una línea visible extra.
+- El chat vacío usa `Empty` con el contexto actual.
+- Con `prefers-reduced-motion` se reduce la animación y con `prefers-reduced-transparency` el panel se pinta opaco y sin desenfoque.
+
+## Cierre
+
+- X, Esc, Atrás y el tirón hacia abajo al final de la lista.
+- El tirón solo aparece al final de una conversación que de verdad se desplaza. La pista «Suelta para cerrar» va debajo del último mensaje, sobre el composer. En un chat corto no hay zona de tirón, así que no se cierra por accidente; el scroll normal nunca cierra.
+- No se cierra al tocar el fondo.
+- El foco entra al campo al abrir, queda atrapado entre el panel y el dock del composer, y vuelve al control que abrió el overlay al cerrar.
 
 ## Contexto
 
 Al abrir el overlay se guarda en `?agentContext=` el contexto de invocación: ruta, `view` o `sheet`, entidad de una ruta de detalle de Finanzas y filtros de la URL. Viaja al crear la conversación y en cada mensaje. El chip del header muestra la sección actual («Finanzas · Planificación»).
 
-El contexto se serializa en base64url para que recargar la página reabra el mismo chat. `agentInvocationContextKey` calcula la misma clave SHA-256 canónica que usa el back para `GET /intelligence/conversations/latest`; así se retoma la última conversación de esa vista.
+La clave de «la última conversación de esta vista» es **ruta + vista/hoja + entidad, sin filtros**. Cambiar el mes o una búsqueda no fragmenta la conversación; los filtros siguen viajando al agente en el payload. El back calcula la misma clave. `agentInvocationContextKey` implementa la fórmula y `agentContextViewLabel` da el nombre corto que usan los textos de descarte.
 
 ## Conversaciones
 
 - La última conversación del contexto se retoma al abrir. Si no hay, el overlay arranca vacío.
 - El historial abre una hoja (`Drawer`) por URL (`?picker=agent-history`) con las conversaciones del dueño; elegir una cambia `sheetId` y nuevo chat deja el overlay sin conversación.
-- Un chat nuevo usa el contexto actual por defecto y permite quitarlo antes del primer mensaje. Sin contexto, la conversación no se agrupa por la vista.
-- El título sale del primer mensaje; el header lo muestra cuando existe.
-
-## Sugerencias
-
-La fila de sugerencias activas se monta encima del composer. Cada badge lleva su X y pide confirmación antes de descartarlo; la fila exterior, sobre el tab bar, oculta la fila solo para la sesión. Tocar un badge abre o usa la sugerencia con su prompt en el composer. Detalle: [view-suggestions.md](./view-suggestions.md) (#408, back #358).
+- Un chat nuevo usa el contexto actual por defecto y permite quitarlo antes del primer mensaje.
+- El título sale del primer mensaje.
 
 ## Respuesta y estados
 
 - El envío usa `POST /intelligence/conversations/:id/messages` con `stream: true` y un `clientMessageId` UUID por turno. El back responde SSE (`start`, `status`, `chunk`, `reset`, `done`, `error`); el cliente pinta los trozos en el mismo mensaje y limpia el texto parcial cuando llega `reset`.
-- Si el turno falla después de guardar el mensaje, «Reintentar» reenvía el mismo `clientMessageId` y el mismo texto. El back no duplica el mensaje del usuario y retoma la generación; si la respuesta ya existe, la devuelve guardada.
-- Mientras responde se ve el estado pendiente y el composer se bloquea. Sin conexión o con un error, el mensaje del usuario y el botón de reintento se quedan en la conversación.
-- El composer envía texto. Voz y adjuntos quedan fuera hasta que exista su contrato en el back.
+- Si el stream termina sin `done`, la app intenta **una vez** recuperar el turno con el mismo `clientMessageId`: el back reanuda o devuelve la respuesta guardada, sin duplicar el mensaje del usuario. Si vuelve a fallar, deja el error visible.
+- Los fallos se explican en español y conservan el código real para el log: corte del stream, evento `error` del proveedor, 408, 429, 402, 503, red caída y sesión expirada. El texto técnico del proveedor no se pinta.
+- «Reintentar» reenvía el mismo `clientMessageId` y el mismo texto. Mientras responde, el composer se bloquea.
+
+## Acciones y card «Aplicar»
+
+- El `done` puede traer `actions[]`; también una sugerencia puede traer `action`. La app lee del `payload` la propuesta de presupuesto (categoría, moneda, gastado, tope actual, tope propuesto y explicación) y pinta la card «Presupuesto …» con la barra y los dos topes.
+- **Aplicar** llama a `POST /intelligence/actions/:id/confirm`; **Descartar propuesta** llama a `/cancel`. Se muestran los estados pendiente, aplicando, aplicada, en proceso (`ALREADY_CLAIMED`), ya aplicada (`ALREADY_EXECUTED`), descartada y error. Al aplicar se invalida el caché de Finanzas para que el presupuesto y los resúmenes muestren el tope nuevo.
+- La card se reutiliza para las acciones del historial cuando el `payload` trae `conversationId`, y para la acción de una sugerencia seleccionada.
+
+## Patrones de shadcn AI Elements
+
+El chat usa los patrones de AI Elements como código local, no el paquete del AI SDK:
+
+- `message` y `bubble` (en `src/shared/components/ai-elements/`) para los turnos.
+- `message-scroller` para mantener la posición al final durante el stream y para saber si la lista está al final, que es la condición del tirón.
+- `InputGroup` para el composer; `Item` con acciones como base de la card de confirmación; `Empty` para el chat vacío.
+
+No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente del stream. `shimmer` no está en el registry de shadcn para este estilo; el mockup muestra puntos y se usan puntos.
 
 ## Código
 
-- `src/modules/intelligence/components/agent-chat-host.tsx` — estado de URL, registro del launcher y atajo de teclado.
-- `agent-chat-overlay.tsx`, `agent-chat-composer.tsx`, `agent-chat-message.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
-- `src/modules/intelligence/hooks/use-agent-chat.ts` — queries, creación y envío.
-- `src/modules/intelligence/lib/agent-chat-context.ts` y `agent-chat-stream.ts` — reglas puras con sus specs.
-- `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell.
-- `src/shared/context/tab-bar-context.tsx` — visibilidad del tab bar para la animación.
+- `src/modules/intelligence/components/agent-chat-host.tsx` — estado de URL, registro del launcher, atajo de teclado y aviso de apertura al tab bar.
+- `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
+- `src/modules/intelligence/hooks/use-agent-chat-session.ts` — conversación, envío, recuperación y acciones del historial.
+- `use-agent-chat.ts` y `use-agent-actions.ts` — queries, creación, envío, confirmar y cancelar.
+- `src/modules/intelligence/lib/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
+- `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell, hueco del composer y alto del dock.
+- `src/shared/components/shell/module-tab-bar.tsx` — morph del tab bar y medición del dock.
+- `src/shared/components/shell/app-sidebar.tsx` — ítem «Agente IA».
 - `src/config/api-client.ts` — `apiPostEventStream` sin reintento automático.
 
 Implementación del back: [personal-os-back#421](https://github.com/jarvinc3/personal-os-back/issues/421).

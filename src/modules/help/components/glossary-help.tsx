@@ -192,7 +192,7 @@ function SheetGlossaryDialog({
 }
 
 type SheetHelpActionProps = {
-  sheetKey: SheetGlossaryKey
+  sheetKey: string
   className?: string
 }
 

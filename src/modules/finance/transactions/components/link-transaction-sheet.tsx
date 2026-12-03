@@ -19,6 +19,8 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
+import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
@@ -198,6 +200,9 @@ export function LinkTransactionSheet({
         <SheetHeader
           title="Vincular movimiento"
           description="No crea dinero nuevo: registra el efecto en la planificación."
+          actions={
+            <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.linkTransaction} />
+          }
         />
         <SheetBody>
           <Tabs {...tabsBehavior}>

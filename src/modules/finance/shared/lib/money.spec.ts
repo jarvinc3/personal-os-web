@@ -6,6 +6,7 @@ import {
   financeMoneyDifference,
   formatAmountInput,
   formatCompactFinanceMoney,
+  formatFinanceAmount,
   formatFinanceMoney,
   moneySign,
   parseAmountInput,
@@ -107,6 +108,30 @@ describe("parseFinanceMoney", () => {
 })
 
 describe("formatFinanceMoney", () => {
+  it("formats a second amount without repeating the currency", () => {
+    assert.equal(
+      formatFinanceAmount("6500", { showCents: false, locale: "en-US" }),
+      "6,500"
+    )
+  })
+
+  it("omits the sign of a negative amount", () => {
+    assert.equal(
+      formatFinanceAmount("-6500.5", { showCents: true, locale: "en-US" }),
+      "6,500.50"
+    )
+  })
+
+  it("returns a dash when the amount cannot be read", () => {
+    assert.equal(
+      formatFinanceAmount("no disponible", {
+        showCents: false,
+        locale: "en-US",
+      }),
+      "—"
+    )
+  })
+
   it("replaces a repeated currency code with $ and keeps real symbols", () => {
     assert.equal(currencyGlyph("DOP", "DOP"), "$")
     assert.equal(currencyGlyph("DOP", "dop"), "$")

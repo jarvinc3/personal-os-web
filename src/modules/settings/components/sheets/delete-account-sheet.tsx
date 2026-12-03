@@ -11,6 +11,8 @@ import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.type
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import {
   Alert,
@@ -102,6 +104,9 @@ export function DeleteAccountSheet({
           <SheetHeader
             title="Eliminar cuenta"
             description="Esta acción es permanente e irreversible."
+            actions={
+              <SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.deleteAccount} />
+            }
           />
           <SheetBody>
             <SummarySection title="Se eliminará" icon={AlertTriangle}>

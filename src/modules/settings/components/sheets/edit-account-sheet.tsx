@@ -12,6 +12,8 @@ import type { UpdateProfilePayload } from "@/src/modules/settings/types/profile.
 import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -112,6 +114,7 @@ export function EditAccountSheet({
           title="Cuenta"
           description="Nombre y avatar de tu perfil."
           pending={updateProfileMutation.isPending}
+          actions={<SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.account} />}
         />
         <SheetBody pending={updateProfileMutation.isPending}>
           <SummarySection title="Nombre completo" icon={Contact}>

@@ -10,6 +10,15 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     related: ["categoria", "movimiento"],
   },
   {
+    slug: "tope",
+    term: "Tope",
+    category: "planificacion",
+    definition:
+      "El monto máximo que asignas a un [[presupuesto|presupuesto]] en el periodo. Si lo gastado lo supera, el presupuesto queda sobre el tope.",
+    aliases: ["límite del presupuesto"],
+    related: ["presupuesto", "categoria", "movimiento"],
+  },
+  {
     slug: "meta-de-ahorro",
     term: "Meta de ahorro",
     category: "planificacion",

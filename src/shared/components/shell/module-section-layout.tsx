@@ -7,6 +7,7 @@ import {
 import { ModuleTabBar } from "@/src/shared/components/shell/module-tab-bar"
 import { useHeaderContext } from "@/src/shared/context/header-context"
 import { useRegisterTabBarVisible } from "@/src/shared/context/tab-bar-context"
+import { useIsMobile } from "@/src/shared/hooks/use-mobile"
 import { cn } from "@/src/shared/lib/utils"
 import type { ModuleNavItem } from "@/src/shared/types/module-nav"
 import type { ReactNode } from "react"
@@ -25,8 +26,9 @@ export function ModuleSectionLayout({
   onItemPrefetch,
 }: ModuleSectionLayoutProps) {
   const { config } = useHeaderContext()
+  const isMobile = useIsMobile()
   const hideTabBar = config.variant === "secondary"
-  useRegisterTabBarVisible(!hideTabBar)
+  useRegisterTabBarVisible(!hideTabBar && isMobile)
 
   return (
     <ModuleFabProvider tabBarVisible={!hideTabBar}>

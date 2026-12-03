@@ -2,18 +2,21 @@
 
 import { useState } from "react"
 
+import { SuggestionDiscardDialog } from "@/src/modules/intelligence/components/suggestion-discard-dialog"
 import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/view-suggestions-row"
-import { useViewSuggestions } from "@/src/modules/intelligence/hooks/use-view-suggestions"
 import {
-  hideViewSuggestions,
-  isViewSuggestionsHidden,
-  type ViewSuggestionScope,
-} from "@/src/modules/intelligence/lib/view-suggestions"
+  useDismissViewSuggestion,
+  useViewSuggestions,
+} from "@/src/modules/intelligence/hooks/use-view-suggestions"
+import { agentContextViewLabel } from "@/src/modules/intelligence/lib/agent-chat-context"
+import type { ViewSuggestionScope } from "@/src/modules/intelligence/lib/view-suggestions"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 
 /**
- * Fila fuera del overlay, encima del tab bar. La X oculta la fila solo en esta
- * sesión y esta vista; no descarta la sugerencia.
+ * Fila fuera del overlay, encima del tab bar. Cada badge lleva su X y el
+ * descarte persistente con confirmación; ya no hay una X de sesión que oculte
+ * la fila entera.
  */
 export function ViewSuggestionsBar({
   scope,
@@ -22,27 +25,52 @@ export function ViewSuggestionsBar({
   scope: ViewSuggestionScope
   onSelect: (suggestion: ViewSuggestion) => void
 }) {
-  const [hidden, setHidden] = useState(() => isViewSuggestionsHidden(scope))
-  const suggestionsQuery = useViewSuggestions(scope, !hidden)
+  const locale = useFormatLocale()
+  const suggestionsQuery = useViewSuggestions(scope, true)
+  const dismissSuggestion = useDismissViewSuggestion()
+  const [dismissTarget, setDismissTarget] = useState<ViewSuggestion | null>(
+    null
+  )
   const suggestions = suggestionsQuery.data?.suggestions ?? []
+  const viewLabel = agentContextViewLabel({
+    route: scope.route,
+    ...(scope.sheet ? { sheet: scope.sheet } : {}),
+    ...(scope.view ? { view: scope.view } : {}),
+  })
 
-  if (hidden || suggestions.length === 0) {
+  if (suggestions.length === 0) {
     return null
   }
 
+  const confirmDismiss = () => {
+    if (!dismissTarget) {
+      return
+    }
+    dismissSuggestion.mutate(dismissTarget.id, {
+      onSuccess: () => setDismissTarget(null),
+    })
+  }
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-40 px-3">
-      <div className="pointer-events-auto mx-auto w-full max-w-3xl">
-        <ViewSuggestionsRow
-          suggestions={suggestions}
-          variant="bar"
-          onSelect={onSelect}
-          onHide={() => {
-            hideViewSuggestions(scope)
-            setHidden(true)
-          }}
-        />
+    <>
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-40 px-2">
+        <div className="pointer-events-auto mx-auto w-full max-w-3xl">
+          <ViewSuggestionsRow
+            suggestions={suggestions}
+            variant="bar"
+            locale={locale}
+            onSelect={onSelect}
+            onRequestDismiss={setDismissTarget}
+          />
+        </div>
       </div>
-    </div>
+      <SuggestionDiscardDialog
+        suggestion={dismissTarget}
+        viewLabel={viewLabel}
+        pending={dismissSuggestion.isPending}
+        onCancel={() => setDismissTarget(null)}
+        onConfirm={confirmDismiss}
+      />
+    </>
   )
 }
