@@ -2,6 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## Unreleased — 0.100.5
+
+### Agregado
+
+- El overlay del chat sigue el mockup: en móvil el tab bar se transforma en el composer sin taparlo, el panel termina encima del dock, el tirón al final muestra «Suelta para cerrar» y el header queda historial · chip de contexto · chat nuevo · X. La burbuja del usuario es neutral oscura y el escritorio es un modal centrado con la pista «Esc para cerrar · Ctrl/Cmd+K» y el ítem «Agente IA» en la barra lateral.
+- La card de acción lee `actions[]` del turno y `suggestion.action`, muestra gastado, tope actual → nuevo y la explicación, y aplica o descarta con `POST /intelligence/actions/:id/confirm|cancel`. Al aplicar invalida el caché de Finanzas.
+- Las sugerencias usan el `badge` real («Alimentación 117%», «Tope RD$ 6,500») cuando el back lo manda. Cada badge, también en la fila de la página, lleva su X con el diálogo de descarte aprobado.
+- El glosario de presupuesto suma «Tope» y las hojas de contenido de Ajustes, Inteligencia, Keep Awake y Notificaciones muestran el botón «?» o el del agente.
+- El chat usa los patrones de shadcn AI Elements (Message, Bubble, Message Scroller, InputGroup, Item/Confirmation y Empty) sin el AI SDK ni `useChat`.
+
+### Cambiado
+
+- La clave de contexto es ruta + vista/hoja + entidad, sin filtros: cambiar el mes o una búsqueda ya no fragmenta «la última conversación de esta vista». Los filtros siguen viajando al agente.
+- El composer dice «Pregúntale al agente…»; adjuntar y micrófono se ven deshabilitados con el tooltip «Próximamente».
+- La fila de sugerencias ya no se oculta con una X de sesión: cada badge se descarta por separado y con confirmación.
+
+### Corregido
+
+- El chat deja de tragarse el error de respuesta: explica el corte del stream, el evento de error del proveedor, 408, 429, 402, 503 y la red caída. Si el stream se corta, recupera una vez el turno con el mismo `clientMessageId`; «Reintentar» reutiliza ese id.
+- En un chat corto el tirón ya no cierra por accidente: solo aparece al final de una lista que de verdad se desplaza, y el scroll normal nunca cierra.
+- El panel del chat ya no tapa el tab bar ni ocupa una altura que no le corresponde.
+
 ## Unreleased — 0.100.4
 
 ### Agregado
