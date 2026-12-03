@@ -12,13 +12,19 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.100.5",
+    version: "0.100.6",
     highlights: [
       "El chat con el agente se ve como el mockup: el tab bar se convierte en el campo de texto y en escritorio abre como una ventana centrada.",
       "El agente puede proponer un cambio de tope de presupuesto y tú lo aplicas con un botón.",
       "Las sugerencias muestran tus datos reales y cada una se puede descartar.",
       "El chat explica por qué falló una respuesta y permite reintentar el mismo turno.",
       "El glosario de presupuesto explica qué es el tope.",
+    ],
+  },
+  {
+    version: "0.100.5",
+    highlights: [
+      "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
     ],
   },
   {

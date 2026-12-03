@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.5
+## Unreleased — 0.100.6
 
 ### Agregado
 
@@ -23,6 +23,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - El chat deja de tragarse el error de respuesta: explica el corte del stream, el evento de error del proveedor, 408, 429, 402, 503 y la red caída. Si el stream se corta, recupera una vez el turno con el mismo `clientMessageId`; «Reintentar» reutiliza ese id.
 - En un chat corto el tirón ya no cierra por accidente: solo aparece al final de una lista que de verdad se desplaza, y el scroll normal nunca cierra.
 - El panel del chat ya no tapa el tab bar ni ocupa una altura que no le corresponde.
+
+## Unreleased — 0.100.5
+
+### Agregado
+
+- Los issues y los PRs nuevos de este repositorio (también los reabiertos o transferidos) se agregan solos al [Project 3](https://github.com/users/jarvinc3/projects/3).
+
+### Corregido
+
+- El detalle de un movimiento vuelve a abrir en vez de caer en «Algo salió mal». Las opciones en línea de `useSheetParam` cambiaban la identidad de `setOpen` en cada render; como las acciones del encabezado se memorizan con ese callback, `usePageHeader` volvía a escribir el estado del encabezado en cada render y React cortaba la pantalla con «Maximum update depth exceeded». El hook memoriza las listas de opciones por contenido, así que dos listas iguales dan la misma referencia. El caso queda cubierto por `use-sheet-params.spec.ts` (#639).
 
 ## Unreleased — 0.100.4
 
