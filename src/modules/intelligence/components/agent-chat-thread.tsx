@@ -175,6 +175,7 @@ function AgentChatThreadBody({
   footer,
 }: AgentChatThreadProps) {
   const scrollable = useMessageScrollerScrollable()
+  const isScrollable = scrollable.start || scrollable.end
   const showRelease = shouldOfferPullToClose(scrollable)
 
   return (
@@ -221,7 +222,11 @@ function AgentChatThreadBody({
           )}
         </MessageScrollerContent>
       </MessageScrollerViewport>
-      {showRelease && pullToClose ? <ReleaseToClose onClose={onClose} /> : null}
+      {pullToClose && isScrollable ? (
+        <div className="flex h-10 shrink-0 items-start justify-center">
+          {showRelease ? <ReleaseToClose onClose={onClose} /> : null}
+        </div>
+      ) : null}
       {footer}
     </>
   )
