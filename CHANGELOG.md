@@ -2,13 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## Unreleased — 0.100.4
+## Unreleased — 0.100.5
 
 ### Agregado
 
 - Los issues y los PRs nuevos de este repositorio (también los reabiertos o transferidos) se agregan solos al [Project 3](https://github.com/users/jarvinc3/projects/3).
 
 ### Corregido
+
+- El detalle de un movimiento vuelve a abrir en vez de caer en «Algo salió mal». Las opciones en línea de `useSheetParam` cambiaban la identidad de `setOpen` en cada render; como las acciones del encabezado se memorizan con ese callback, `usePageHeader` volvía a escribir el estado del encabezado en cada render y React cortaba la pantalla con «Maximum update depth exceeded». El hook memoriza las listas de opciones por contenido, así que dos listas iguales dan la misma referencia. El caso queda cubierto por `use-sheet-params.spec.ts` (#639).
 
 - La hoja de zona horaria centra la zona guardada al abrirse en móvil y en escritorio. La lista entra al DOM con la hoja, así que el centrado se repite cuando ya existe; la comparación sigue usando la zona del perfil.
 
