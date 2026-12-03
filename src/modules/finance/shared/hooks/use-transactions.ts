@@ -19,8 +19,12 @@ import {
   type FinanceTransactionsQuery,
 } from "@/src/modules/finance/shared/lib/transactions-query"
 import { intersectIsoDateRange } from "@/src/modules/finance/shared/lib/month-window"
+import { transactionDetailQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
-import { invalidateFinancePositions } from "./use-balance-sheet"
+import {
+  invalidateFinancePositionLists,
+  invalidateFinancePositions,
+} from "./use-balance-sheet"
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,
@@ -170,7 +174,7 @@ export function useTransactionSearch(enabled: boolean, search: string) {
 export function useTransaction(enabled: boolean, id: string | null) {
   const timeZone = useUserTimeZone()
   return useQuery({
-    queryKey: [...FINANCE_TRANSACTIONS_QUERY_KEY, "detail", id, timeZone],
+    queryKey: [...transactionDetailQueryKey(id), timeZone],
     queryFn: () =>
       apiGet<FinanceTransaction>(API_ENDPOINTS.FINANCE.TRANSACTION(id!)),
     select: (transaction) => toUserWallClock(transaction, timeZone),
@@ -290,7 +294,7 @@ export function useDeleteTransaction() {
   return useMutation({
     mutationFn: (id: string) =>
       apiDelete(API_ENDPOINTS.FINANCE.TRANSACTION(id)),
-    onSuccess: () => invalidateLedger(queryClient),
+    onSuccess: () => invalidateFinancePositionLists(queryClient),
   })
 }
 

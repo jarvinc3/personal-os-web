@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.8] - 2026-12-03
+
+### Corregido
+
+- Borrar desde una pantalla de detalle ya no la deja en «No se pudieron cargar los datos» ni dispara 404 del registro borrado. Un helper compartido cancela y saca de la caché el detalle y sus hijos, navega al listado con `replace` (sin cerrar la hoja de opciones con `back`) y después refresca solo los listados y agregados. Se aplica a presupuestos, movimientos y transferencias, préstamos, descartar estado de cuenta, cuentas, tarjetas, instituciones, cobros y metas (#645).
+
 ## [0.100.7] - 2026-12-03
 
 ### Cambiado

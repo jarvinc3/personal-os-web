@@ -41,6 +41,11 @@ import {
 } from "@/src/modules/finance/shared/lib/finance-error"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
+import {
+  FINANCE_POSITION_LIST_QUERY_KEYS,
+  cardStatementsQueryKey,
+  instrumentHistoryQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/month-window"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
@@ -72,6 +77,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   ArchiveIcon,
@@ -85,6 +91,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 type CardDetailScreenProps = {
@@ -109,6 +116,7 @@ export function CardDetailScreen({ cardId }: CardDetailScreenProps) {
 function CardDetailScreenBody({ cardId }: CardDetailScreenProps) {
   const router = useRouter()
   const pathname = usePathname()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -191,13 +199,21 @@ function CardDetailScreenBody({ cardId }: CardDetailScreenProps) {
       return
     }
     try {
-      const cardId = card.id
-      await deleteCard.mutateAsync(cardId)
+      const deletedCardId = card.id
+      await deleteCard.mutateAsync(deletedCardId)
       setConfirmOpen(false)
-      setOpenOptionsSheet(false)
-      router.push(APP_ROUTES.app.financeProducts)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          instrumentHistoryQueryKey({ kind: "card", id: deletedCardId }),
+          cardStatementsQueryKey(deletedCardId),
+        ],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
       showUndoToast("Tarjeta eliminada", () =>
-        restoreCard.mutate(cardId, {
+        restoreCard.mutate(deletedCardId, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })

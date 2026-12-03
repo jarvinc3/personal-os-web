@@ -17,6 +17,7 @@ import {
   FINANCE_RECEIVABLES_QUERY_KEY,
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api"
+import { receivablePaymentsQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import type {
   FinanceReceivable,
   FinanceReceivablePayment,
@@ -62,10 +63,8 @@ export function useUpdateReceivable() {
 }
 
 export function useDeleteReceivable() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.RECEIVABLE(id)),
-    onSuccess: () => invalidate(queryClient),
   })
 }
 
@@ -85,7 +84,7 @@ export function useReceivablePayments(
   receivableId: string | null
 ) {
   return useInfiniteFinanceList<FinancePaginated<FinanceReceivablePayment>>({
-    queryKey: [...FINANCE_RECEIVABLE_PAYMENTS_QUERY_KEY, receivableId ?? ""],
+    queryKey: receivablePaymentsQueryKey(receivableId),
     endpoint: API_ENDPOINTS.FINANCE.RECEIVABLE_PAYMENTS(receivableId ?? ""),
     params: { limit: FINANCE_LIST_PAGE_SIZE },
     enabled: enabled && Boolean(receivableId),

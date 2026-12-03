@@ -41,6 +41,7 @@ import {
   financeErrorMessage,
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/finance-error"
+import { INSTITUTION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import {
   buildInstitutionStackItems,
   formatStackItemBalance,
@@ -66,6 +67,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   ArchiveIcon,
@@ -75,6 +77,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useCallback, useMemo, useState } from "react"
 
 const FALLBACK_COLOR = "#1B4332"
@@ -98,6 +101,7 @@ function InstitutionDetailScreenBody({
   institutionId,
 }: InstitutionDetailScreenProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -213,13 +217,18 @@ function InstitutionDetailScreenBody({
       return
     }
     try {
-      const institutionId = institution.id
-      await deleteInstitution.mutateAsync(institutionId)
+      const deletedInstitutionId = institution.id
+      await deleteInstitution.mutateAsync(deletedInstitutionId)
       setConfirmOpen(false)
-      setOpenOptionsSheet(false)
-      router.push(APP_ROUTES.app.financeProducts)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [],
+        listKeys: INSTITUTION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
       showUndoToast("Institución eliminada", () =>
-        restoreInstitution.mutate(institutionId, {
+        restoreInstitution.mutate(deletedInstitutionId, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })
@@ -229,11 +238,11 @@ function InstitutionDetailScreenBody({
     }
   }, [
     deleteInstitution,
+    queryClient,
     restoreInstitution,
     institution,
     router,
     setConfirmOpen,
-    setOpenOptionsSheet,
   ])
 
   const openMenu = useCallback(

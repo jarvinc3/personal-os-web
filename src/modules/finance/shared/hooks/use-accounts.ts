@@ -77,12 +77,8 @@ export function useUnarchiveAccount() {
 }
 
 export function useDeleteAccount() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.ACCOUNT(id)),
-    onSuccess: () => {
-      invalidateFinancePositions(queryClient)
-    },
   })
 }
 

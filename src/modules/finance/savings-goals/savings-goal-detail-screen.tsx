@@ -23,6 +23,10 @@ import {
   financeErrorMessage,
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/finance-error"
+import {
+  SAVINGS_GOAL_LIST_QUERY_KEYS,
+  savingsGoalContributionsQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import {
   formatFinanceMoney,
@@ -69,6 +73,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import {
   BanknoteIcon,
   MoreVerticalIcon,
@@ -80,6 +85,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
 
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
@@ -102,6 +108,7 @@ function SavingsGoalDetailScreenBody({
   goalId,
 }: FinanceSavingsGoalDetailProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -203,13 +210,18 @@ function SavingsGoalDetailScreenBody({
       return
     }
     try {
-      const goalId = goal.id
-      await deleteGoal.mutateAsync(goalId)
+      const deletedGoalId = goal.id
+      await deleteGoal.mutateAsync(deletedGoalId)
       setConfirmGoalOpen(false)
-      setOptionsOpen(false)
-      router.push(APP_ROUTES.app.financePlanning)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [savingsGoalContributionsQueryKey(deletedGoalId)],
+        listKeys: SAVINGS_GOAL_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financePlanning,
+      })
       showUndoToast("Meta eliminada", () =>
-        restoreGoal.mutate(goalId, {
+        restoreGoal.mutate(deletedGoalId, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })

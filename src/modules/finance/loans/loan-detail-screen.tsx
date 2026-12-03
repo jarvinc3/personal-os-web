@@ -32,6 +32,11 @@ import {
   financeErrorMessage,
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/finance-error"
+import {
+  LOAN_LIST_QUERY_KEYS,
+  loanInstallmentsQueryKey,
+  loanScheduleQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
 import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/interest-rate"
@@ -85,6 +90,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   ArchiveIcon,
@@ -98,6 +104,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
 
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
@@ -126,6 +133,7 @@ export function LoanDetailScreen({ loanId }: LoanDetailScreenProps) {
 
 function LoanDetailScreenBody({ loanId }: LoanDetailScreenProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -210,13 +218,21 @@ function LoanDetailScreenBody({ loanId }: LoanDetailScreenProps) {
       return
     }
     try {
-      const loanId = loan.id
-      await deleteLoan.mutateAsync(loanId)
+      const deletedLoanId = loan.id
+      await deleteLoan.mutateAsync(deletedLoanId)
       setConfirmOpen(false)
-      setOpenOptionsSheet(false)
-      router.push(APP_ROUTES.app.financePlanning)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          loanInstallmentsQueryKey(deletedLoanId),
+          loanScheduleQueryKey(deletedLoanId),
+        ],
+        listKeys: LOAN_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financePlanning,
+      })
       showUndoToast("Préstamo eliminado", () =>
-        restoreLoan.mutate(loanId, {
+        restoreLoan.mutate(deletedLoanId, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })

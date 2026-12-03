@@ -107,10 +107,8 @@ export function useUnarchiveLoan() {
 }
 
 export function useDeleteLoan() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.LOAN(id)),
-    onSuccess: () => invalidate(queryClient),
   })
 }
 

@@ -17,6 +17,7 @@ import {
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api"
+import { savingsGoalContributionsQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import type {
   FinanceSavingsGoal,
   FinanceSavingsGoalContribution,
@@ -60,11 +61,9 @@ export function useUpdateSavingsGoal() {
 }
 
 export function useDeleteSavingsGoal() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) =>
       apiDelete(API_ENDPOINTS.FINANCE.SAVINGS_GOAL(id)),
-    onSuccess: () => invalidate(queryClient),
   })
 }
 
@@ -86,7 +85,7 @@ export function useSavingsGoalContributions(
   return useInfiniteFinanceList<
     FinancePaginated<FinanceSavingsGoalContribution>
   >({
-    queryKey: [...FINANCE_SAVINGS_GOAL_CONTRIBUTIONS_QUERY_KEY, goalId ?? ""],
+    queryKey: savingsGoalContributionsQueryKey(goalId),
     endpoint: API_ENDPOINTS.FINANCE.SAVINGS_GOAL_CONTRIBUTIONS(goalId ?? ""),
     params: { limit: FINANCE_LIST_PAGE_SIZE },
     enabled: enabled && Boolean(goalId),

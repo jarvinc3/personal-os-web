@@ -30,6 +30,10 @@ import {
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/finance-error"
 import {
+  FINANCE_POSITION_LIST_QUERY_KEYS,
+  transactionDetailQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
+import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money"
@@ -63,6 +67,7 @@ import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { TAB_QUERY_KEY } from "@/src/shared/hooks/use-tabs-behavior"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { appToast } from "@/src/shared/lib/app-toast"
 import {
   ArrowLeftRightIcon,
@@ -76,6 +81,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
 
 type FinanceTransactionDetailProps = {
@@ -96,6 +102,7 @@ function TransactionDetailScreenBody({
   transactionId,
 }: FinanceTransactionDetailProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display: FinanceMoneyDisplay = {
     currency: config.baseCurrency,
@@ -254,12 +261,17 @@ function TransactionDetailScreenBody({
     if (!tx) {
       return
     }
-    setOpenOptionsSheet(false)
     try {
       const transactionId = tx.id
       await deleteMutation.mutateAsync(transactionId)
       setConfirmOpen(false)
-      router.back()
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [transactionDetailQueryKey(transactionId)],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeTransactions,
+      })
       showUndoToast("Movimiento eliminado", () =>
         restoreMutation.mutate(transactionId, {
           onError: (error) =>

@@ -79,12 +79,8 @@ export function useUnarchiveCard() {
 }
 
 export function useDeleteCard() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.CARD(id)),
-    onSuccess: () => {
-      invalidateFinancePositions(queryClient)
-    },
   })
 }
 
