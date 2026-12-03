@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.7] - 2026-12-03
+
+### Cambiado
+
+- La clave de «la última conversación» se calcula como en el back: ruta + vista o hoja + entidad, sin filtros, sobre JSON canónico y SHA-256. Cambiar el mes, una búsqueda o un orden en la misma vista ya retoma la conversación en vez de empezar otra. Los dos ejemplos de `budget-chat.md` (con y sin entidad) quedan fijados en la prueba, y la caché de la consulta usa la misma vista como clave (#637).
+- El historial del chat lee `actions` de cada mensaje del asistente, como publica el contrato, y la fila de sugerencias usa `ViewSuggestionBadgeDto` directamente. Se retiran la lista global de acciones y la lectura tolerante del payload que esperaban el contrato: la tarjeta del presupuesto lee `budgetId`, `categoryName`, `currency`, `spentAmount`, `currentLimit`, `proposedLimit` y `reason` con los nombres y montos en cadena que ya manda el back.
+- Los códigos de error del stream del back (`TURN_TIMEOUT`, `PROVIDER_UNAVAILABLE`, `CONVERSATION_NOT_FOUND`, `INVALID_REQUEST`, `INTERNAL`) tienen título y reintento propios, y muestran el mensaje en español que envía el back en vez de un texto genérico.
+
+### Corregido
+
+- Confirmar o descartar una propuesta invalida el chat y el caché de Finanzas, así que la tarjeta y el presupuesto muestran el estado nuevo sin recargar.
+
 ## Unreleased — 0.100.6
 
 ### Agregado
