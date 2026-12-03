@@ -55,7 +55,7 @@ export function AgentActionCardHeader({
           Presupuesto {action.categoryName}
         </ItemTitle>
         <ItemDescription className="text-[11.5px]">
-          {action.periodLabel ?? "Propuesta del agente"}
+          Propuesta del agente
         </ItemDescription>
       </ItemContent>
       {state !== "pending" && state !== "applying" ? (

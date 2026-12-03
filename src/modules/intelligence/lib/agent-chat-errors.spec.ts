@@ -57,4 +57,62 @@ describe("describeAgentChatError", () => {
     assert.equal(info.code, "INSUFFICIENT_CREDITS")
     assert.equal(info.isRetryable, true)
   })
+
+  it("muestra el mensaje del back y decide el reintento por código", () => {
+    const timedOut = describeAgentChatError(
+      new AgentStreamError(
+        "La respuesta tardó demasiado. Tu mensaje quedó guardado: vuelve a intentarlo.",
+        { code: "TURN_TIMEOUT", retryable: true }
+      )
+    )
+    const unavailable = describeAgentChatError(
+      new AgentStreamError(
+        "El agente no está disponible en este momento. Inténtalo de nuevo en unos minutos.",
+        { code: "PROVIDER_UNAVAILABLE", retryable: true }
+      )
+    )
+    const missing = describeAgentChatError(
+      new AgentStreamError("Esta conversación ya no está disponible.", {
+        code: "CONVERSATION_NOT_FOUND",
+        retryable: true,
+      })
+    )
+    const invalid = describeAgentChatError(
+      new AgentStreamError(
+        "No se pudo enviar el mensaje. Revísalo y vuelve a intentarlo.",
+        {
+          code: "INVALID_REQUEST",
+          retryable: true,
+        }
+      )
+    )
+    const internal = describeAgentChatError(
+      new AgentStreamError(
+        "No se pudo completar la respuesta. Inténtalo de nuevo.",
+        { code: "INTERNAL", retryable: true }
+      )
+    )
+
+    assert.equal(timedOut.code, "TURN_TIMEOUT")
+    assert.equal(timedOut.title, "El agente tardó demasiado")
+    assert.equal(timedOut.isRetryable, true)
+    assert.equal(
+      timedOut.message,
+      "La respuesta tardó demasiado. Tu mensaje quedó guardado: vuelve a intentarlo."
+    )
+    assert.equal(unavailable.title, "El agente no está disponible")
+    assert.equal(unavailable.isRetryable, true)
+    assert.equal(missing.isRetryable, false)
+    assert.equal(invalid.isRetryable, false)
+    assert.equal(internal.isRetryable, true)
+  })
+
+  it("cae en un mensaje propio si el evento llega sin texto", () => {
+    const errorInfo = describeAgentChatError(
+      new AgentStreamError("   ", { code: "INTERNAL", retryable: true })
+    )
+
+    assert.ok(errorInfo.message.length > 0)
+    assert.equal(errorInfo.code, "INTERNAL")
+  })
 })

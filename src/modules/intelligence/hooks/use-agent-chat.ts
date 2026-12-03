@@ -10,7 +10,10 @@ import {
 import { apiGet, apiPost, apiPostEventStream } from "@/src/config/api-client"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useAppStore } from "@/src/shared/store/app-store"
-import { agentInvocationContextKey } from "@/src/modules/intelligence/lib/agent-chat-context"
+import {
+  agentInvocationContextKey,
+  agentInvocationContextView,
+} from "@/src/modules/intelligence/lib/agent-chat-context"
 import { buildAgentConversationsPath } from "@/src/modules/intelligence/lib/agent-conversations-request"
 import { readAgentStream } from "@/src/modules/intelligence/lib/agent-chat-stream"
 import type {
@@ -43,9 +46,12 @@ export function useLatestAgentConversation(
   enabled: boolean
 ) {
   const session = useAppStore((state) => state.session)
+  // La vista, sin filtros, es la clave de caché: cambiar un filtro de la misma
+  // vista retoma la misma conversación en vez de pedirla de nuevo.
+  const contextView = context ? agentInvocationContextView(context) : null
 
   return useQuery({
-    queryKey: [...AGENT_CHAT_QUERY_KEY, "latest", context],
+    queryKey: [...AGENT_CHAT_QUERY_KEY, "latest", contextView],
     queryFn: async ({ signal }) => {
       const contextKey = await agentInvocationContextKey(context!)
       return apiGet<{ conversation: AgentConversationDetail | null }>(

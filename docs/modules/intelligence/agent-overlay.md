@@ -35,7 +35,7 @@ El chat con el agente es una superficie global de la web autenticada. Se abre de
 
 Al abrir el overlay se guarda en `?agentContext=` el contexto de invocación: ruta, `view` o `sheet`, entidad de una ruta de detalle de Finanzas y filtros de la URL. Viaja al crear la conversación y en cada mensaje. El chip del header muestra la sección actual («Finanzas · Planificación»).
 
-La clave de «la última conversación de esta vista» sigue usando el contexto completo, filtros incluidos, hasta que el back publique #608. La fórmula acordada (ruta + vista/hoja + entidad, sin filtros) se aplicará entonces en #637; los filtros seguirán viajando al agente. `agentInvocationContextKey` implementa la clave vigente y `agentContextViewLabel` da el nombre corto de los textos de descarte.
+La clave de «la última conversación de esta vista» es **ruta + vista/hoja + entidad**, sin filtros, y se calcula igual que en el back: `agentInvocationContextKey` arma esa vista, ordena las claves, serializa en JSON canónico y devuelve su SHA-256 en hexadecimal. Los dos ejemplos de `budget-chat.md` (con y sin entidad) están fijados en `agent-chat-context.spec.ts`. Cambiar el mes, una búsqueda o un orden no cambia la clave, así que retoma la misma conversación; la caché de la consulta usa la misma vista como clave. Los filtros siguen viajando al agente en el contexto, pero no entran en la clave. `agentContextViewLabel` da el nombre corto de los textos de descarte.
 
 ## Conversaciones
 
@@ -55,9 +55,9 @@ La clave de «la última conversación de esta vista» sigue usando el contexto 
 
 ## Acciones y card «Aplicar»
 
-- El `done` puede traer `actions[]`; también una sugerencia puede traer `action`. La app lee del `payload` la propuesta de presupuesto (categoría, moneda, gastado, tope actual, tope propuesto y explicación) y pinta la card «Presupuesto …» con la barra y los dos topes.
-- **Aplicar** llama a `POST /intelligence/actions/:id/confirm`; **Descartar propuesta** llama a `/cancel`. Se muestran los estados pendiente, aplicando, aplicada, en proceso (`ALREADY_CLAIMED`), ya aplicada (`ALREADY_EXECUTED`), descartada y error. Al aplicar se invalida el caché de Finanzas para que el presupuesto y los resúmenes muestren el tope nuevo.
-- La card se reutiliza para las acciones del historial cuando el `payload` trae `conversationId`, y para la acción de una sugerencia seleccionada.
+- El `done` y cada mensaje del asistente del historial traen `actions[]` con el estado vigente de la propuesta; también una sugerencia puede traer `action`. La app lee el `payload` que publica `budget-chat.md` (`budgetId`, `categoryName`, `currency`, `spentAmount`, `currentLimit`, `proposedLimit`, `periodStart`, `periodEnd`, `reason`, montos como cadena decimal) y pinta la card «Presupuesto …» con la barra y los dos topes.
+- **Aplicar** llama a `POST /intelligence/actions/:id/confirm`; **Descartar propuesta** llama a `/cancel`. Se muestran los estados pendiente, aplicando, aplicada, en proceso (`ALREADY_CLAIMED`), ya aplicada (`ALREADY_EXECUTED`), descartada y error. Al aplicar o descartar se invalidan el chat y el caché de Finanzas para que la tarjeta y el presupuesto muestren el estado nuevo.
+- La card del historial sale de las `actions` del propio mensaje, no de una lista aparte: vuelve a su sitio al recargar y conserva el estado que devuelve el back. La misma card pinta la acción de una sugerencia seleccionada, si la trae.
 
 ## Patrones de shadcn AI Elements
 

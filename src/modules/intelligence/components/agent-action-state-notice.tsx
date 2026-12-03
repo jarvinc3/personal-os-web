@@ -13,7 +13,7 @@ type AgentActionStateNoticeProps = {
   state: AgentActionState
   failure: string | null
   display: FinanceMoneyDisplay
-  proposedLimit: string | number | null
+  proposedLimit: string | null
 }
 
 export function AgentActionStateNotice({

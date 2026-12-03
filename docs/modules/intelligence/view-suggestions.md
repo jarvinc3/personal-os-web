@@ -15,10 +15,10 @@ La fila muestra hasta tres sugerencias activas del back para la vista actual. Co
 
 Cada sugerencia conserva `label` y `prompt`. Cuando el back manda un `badge` estructurado, la fila pinta el dato real:
 
-- `kind: "budget_usage"` con `categoryName` y `percentUsed` → «Alimentación 117%».
+- `kind: "budget_usage"` con `categoryName` y `percentUsed` → «Alimentación 117%», con un decimal como máximo (117.5).
 - `kind: "budget_limit"` con `limit` y `currency` → «Tope RD$ 6,500» con `money.ts`.
 
-Si el `badge` falta o no trae el dato, se usa el `label` del modelo. La regla es `viewSuggestionText` y tiene su spec.
+La forma la publica el contrato (`ViewSuggestionBadgeDto`): `percentUsed` es un número y `limit` una cadena decimal, así que no hay campos opcionales que suplir. Si el `badge` falta, la sugerencia la generó el modelo y se usa su `label`. La regla es `viewSuggestionText` y tiene su spec.
 
 ## Descartar
 
