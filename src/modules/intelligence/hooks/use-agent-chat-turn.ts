@@ -106,6 +106,7 @@ type UseAgentChatTurnOptions = {
   activeConversationId: string | null
   pendingConversationId: string | null
   onConversationCreated: (conversationId: string) => void
+  onTurnStarted: () => void
   setMessages: Dispatch<SetStateAction<AgentChatUiMessage[]>>
   updateAssistant: (id: string, update: Partial<AgentChatUiMessage>) => void
 }
@@ -120,6 +121,7 @@ export function useAgentChatTurn({
   activeConversationId,
   pendingConversationId,
   onConversationCreated,
+  onTurnStarted,
   setMessages,
   updateAssistant,
 }: UseAgentChatTurnOptions) {
@@ -136,6 +138,7 @@ export function useAgentChatTurn({
 
   const streamTurn = useCallback(
     async (turn: AgentChatTurnInput) => {
+      onTurnStarted()
       const controller = new AbortController()
       abortRef.current?.abort()
       abortRef.current = controller
@@ -221,6 +224,7 @@ export function useAgentChatTurn({
       activeConversationId,
       createConversation,
       onConversationCreated,
+      onTurnStarted,
       pendingConversationId,
       sendMessage,
       setMessages,

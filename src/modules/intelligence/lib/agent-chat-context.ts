@@ -252,29 +252,11 @@ function canonicalize(value: unknown): unknown {
   return value
 }
 
-/**
- * Clave de la conversación: ruta + vista/hoja + entidad. Los filtros viajan al
- * agente, pero no fragmentan «la última conversación de esta vista» al cambiar
- * el mes o una búsqueda. Es la misma fórmula que usa el back.
- */
-export function agentInvocationContextKeyInput(
-  context: AgentInvocationContext
-): Record<string, unknown> {
-  return {
-    route: context.route,
-    ...(context.view ? { view: context.view } : {}),
-    ...(context.sheet ? { sheet: context.sheet } : {}),
-    ...(context.entityRef ? { entityRef: context.entityRef } : {}),
-  }
-}
-
 /** Misma clave SHA-256 canónica que usa el back para `conversations/latest`. */
 export async function agentInvocationContextKey(
   context: AgentInvocationContext
 ): Promise<string> {
-  const canonical = JSON.stringify(
-    canonicalize(agentInvocationContextKeyInput(context))
-  )
+  const canonical = JSON.stringify(canonicalize(context))
   const digest = await crypto.subtle.digest(
     "SHA-256",
     new TextEncoder().encode(canonical)

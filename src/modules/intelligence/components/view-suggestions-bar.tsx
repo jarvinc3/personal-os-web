@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 import { SuggestionDiscardDialog } from "@/src/modules/intelligence/components/suggestion-discard-dialog"
 import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/view-suggestions-row"
@@ -31,12 +31,37 @@ export function ViewSuggestionsBar({
   const [dismissTarget, setDismissTarget] = useState<ViewSuggestion | null>(
     null
   )
+  const containerRef = useRef<HTMLDivElement>(null)
   const suggestions = suggestionsQuery.data?.suggestions ?? []
   const viewLabel = agentContextViewLabel({
     route: scope.route,
     ...(scope.sheet ? { sheet: scope.sheet } : {}),
     ...(scope.view ? { view: scope.view } : {}),
   })
+
+  useEffect(() => {
+    const element = containerRef.current
+    if (!element || suggestions.length === 0) {
+      document.documentElement.style.removeProperty("--view-suggestions-offset")
+      return
+    }
+    const updateOffset = () => {
+      document.documentElement.style.setProperty(
+        "--view-suggestions-offset",
+        `${element.offsetHeight + 8}px`
+      )
+    }
+    updateOffset()
+    const observer =
+      typeof ResizeObserver === "undefined"
+        ? null
+        : new ResizeObserver(updateOffset)
+    observer?.observe(element)
+    return () => {
+      observer?.disconnect()
+      document.documentElement.style.removeProperty("--view-suggestions-offset")
+    }
+  }, [suggestions.length])
 
   if (suggestions.length === 0) {
     return null
@@ -53,7 +78,10 @@ export function ViewSuggestionsBar({
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-40 px-2">
+      <div
+        ref={containerRef}
+        className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-40 px-2"
+      >
         <div className="pointer-events-auto mx-auto w-full max-w-3xl">
           <ViewSuggestionsRow
             suggestions={suggestions}

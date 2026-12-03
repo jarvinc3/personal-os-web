@@ -14,7 +14,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
-- La clave de contexto es ruta + vista/hoja + entidad, sin filtros: cambiar el mes o una búsqueda ya no fragmenta «la última conversación de esta vista». Los filtros siguen viajando al agente.
 - El composer dice «Pregúntale al agente…»; adjuntar y micrófono se ven deshabilitados con el tooltip «Próximamente».
 - La fila de sugerencias ya no se oculta con una X de sesión: cada badge se descarta por separado y con confirmación.
 
@@ -23,6 +22,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - El chat deja de tragarse el error de respuesta: explica el corte del stream, el evento de error del proveedor, 408, 429, 402, 503 y la red caída. Si el stream se corta, recupera una vez el turno con el mismo `clientMessageId`; «Reintentar» reutiliza ese id.
 - En un chat corto el tirón ya no cierra por accidente: solo aparece al final de una lista que de verdad se desplaza, y el scroll normal nunca cierra.
 - El panel del chat ya no tapa el tab bar ni ocupa una altura que no le corresponde.
+- «Nuevo chat» deja de reutilizar la conversación anterior: el primer mensaje crea una conversación nueva y los mensajes viejos no reaparecen (#641).
+- La respuesta recién transmitida se queda en pantalla cuando el refetch de la conversación llega antes de cerrar el turno (#640).
+- La fila de sugerencias reserva su espacio y ya no tapa la última tarjeta en móvil (#468).
 
 ## Unreleased — 0.100.5
 

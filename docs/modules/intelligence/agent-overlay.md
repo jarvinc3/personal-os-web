@@ -35,12 +35,13 @@ El chat con el agente es una superficie global de la web autenticada. Se abre de
 
 Al abrir el overlay se guarda en `?agentContext=` el contexto de invocación: ruta, `view` o `sheet`, entidad de una ruta de detalle de Finanzas y filtros de la URL. Viaja al crear la conversación y en cada mensaje. El chip del header muestra la sección actual («Finanzas · Planificación»).
 
-La clave de «la última conversación de esta vista» es **ruta + vista/hoja + entidad, sin filtros**. Cambiar el mes o una búsqueda no fragmenta la conversación; los filtros siguen viajando al agente en el payload. El back calcula la misma clave. `agentInvocationContextKey` implementa la fórmula y `agentContextViewLabel` da el nombre corto que usan los textos de descarte.
+La clave de «la última conversación de esta vista» sigue usando el contexto completo, filtros incluidos, hasta que el back publique #608. La fórmula acordada (ruta + vista/hoja + entidad, sin filtros) se aplicará entonces en #637; los filtros seguirán viajando al agente. `agentInvocationContextKey` implementa la clave vigente y `agentContextViewLabel` da el nombre corto de los textos de descarte.
 
 ## Conversaciones
 
 - La última conversación del contexto se retoma al abrir. Si no hay, el overlay arranca vacío.
 - El historial abre una hoja (`Drawer`) por URL (`?picker=agent-history`) con las conversaciones del dueño; elegir una cambia `sheetId` y nuevo chat deja el overlay sin conversación.
+- «Nuevo chat» ignora la última conversación cacheada: el primer mensaje crea una conversación nueva y los mensajes viejos no reaparecen (#641).
 - Un chat nuevo usa el contexto actual por defecto y permite quitarlo antes del primer mensaje.
 - El título sale del primer mensaje.
 
@@ -50,6 +51,7 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - Si el stream termina sin `done`, la app intenta **una vez** recuperar el turno con el mismo `clientMessageId`: el back reanuda o devuelve la respuesta guardada, sin duplicar el mensaje del usuario. Si vuelve a fallar, deja el error visible.
 - Los fallos se explican en español y conservan el código real para el log: corte del stream, evento `error` del proveedor, 408, 429, 402, 503, red caída y sesión expirada. El texto técnico del proveedor no se pinta.
 - «Reintentar» reenvía el mismo `clientMessageId` y el mismo texto. Mientras responde, el composer se bloquea.
+- La vista no se hidrata del refetch de la conversación mientras hay un turno local en curso o recién terminado: la respuesta recién transmitida no desaparece cuando el refetch llega antes de cerrar el envío (#640).
 
 ## Acciones y card «Aplicar»
 

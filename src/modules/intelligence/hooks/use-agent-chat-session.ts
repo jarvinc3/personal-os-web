@@ -10,6 +10,10 @@ import { useAgentChatHistoryActions } from "@/src/modules/intelligence/hooks/use
 import { useAgentChatSuggestions } from "@/src/modules/intelligence/hooks/use-agent-chat-suggestions"
 import { useAgentChatTurn } from "@/src/modules/intelligence/hooks/use-agent-chat-turn"
 import { agentContextLabel } from "@/src/modules/intelligence/lib/agent-chat-context"
+import {
+  resolveActiveConversation,
+  shouldHydrateConversation,
+} from "@/src/modules/intelligence/lib/agent-chat-conversation"
 import type {
   AgentChatUiMessage,
   AgentConversationDetail,
@@ -65,9 +69,12 @@ export function useAgentChatSession({
     initialContext,
     !conversationId && !newChat
   )
-  const activeConversation =
-    conversationQuery.data ??
-    (conversationId ? null : (latestQuery.data?.conversation ?? null))
+  const activeConversation = resolveActiveConversation({
+    conversationId,
+    newChat,
+    detail: conversationQuery.data,
+    latest: latestQuery.data?.conversation,
+  })
   const activeConversationId = activeConversation?.id ?? null
   const [pendingConversationId, setPendingConversationId] = useState<
     string | null
@@ -77,6 +84,7 @@ export function useAgentChatSession({
   const [contextEnabled, setContextEnabled] = useState(true)
   const [historyAnchorId, setHistoryAnchorId] = useState<string | null>(null)
   const loadedIdRef = useRef<string | null>(null)
+  const hasLocalTurnRef = useRef(false)
 
   const {
     suggestions,
@@ -113,20 +121,32 @@ export function useAgentChatSession({
     [onSelectConversation]
   )
 
+  const handleTurnStarted = useCallback(() => {
+    hasLocalTurnRef.current = true
+  }, [])
+
   const { pending, pendingStatus, retry, streamTurn, handleRetry, reset } =
     useAgentChatTurn({
       activeConversationId,
       pendingConversationId,
       onConversationCreated: handleConversationCreated,
+      onTurnStarted: handleTurnStarted,
       setMessages,
       updateAssistant,
     })
 
   useEffect(() => {
-    if (!activeConversation || pending) {
+    if (!activeConversation) {
       return
     }
-    if (loadedIdRef.current === activeConversation.id) {
+    if (
+      !shouldHydrateConversation({
+        activeConversationId: activeConversation.id,
+        loadedConversationId: loadedIdRef.current,
+        pending,
+        hasLocalTurn: hasLocalTurnRef.current,
+      })
+    ) {
       return
     }
     loadedIdRef.current = activeConversation.id
@@ -174,6 +194,7 @@ export function useAgentChatSession({
 
   const resetToNewChat = useCallback(() => {
     reset()
+    hasLocalTurnRef.current = false
     loadedIdRef.current = null
     setPendingConversationId(null)
     setMessages([])
@@ -192,6 +213,7 @@ export function useAgentChatSession({
   const handleSelectConversation = useCallback(
     (conversation: AgentConversationSummary) => {
       reset()
+      hasLocalTurnRef.current = false
       loadedIdRef.current = null
       setPendingConversationId(null)
       setMessages([])

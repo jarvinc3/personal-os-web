@@ -48,7 +48,11 @@ type ModuleSectionContentProps = ModuleSectionLayoutProps & {
   hideTabBar: boolean
 }
 
-/** Relleno inferior del contenido: deja aire para el tab bar y para el botón flotante. */
+/**
+ * Relleno inferior del contenido: deja aire para el tab bar, el botón flotante
+ * y la fila fija de sugerencias, cuyo alto publica `--view-suggestions-offset`.
+ * Así la fila no tapa la última tarjeta en móvil (#468).
+ */
 function contentBottomPadding({
   hideTabBar,
   needsMobileFabSpace,
@@ -60,9 +64,9 @@ function contentBottomPadding({
     return "pb-4"
   }
   if (needsMobileFabSpace) {
-    return "pb-[calc(9rem+env(safe-area-inset-bottom))]"
+    return "pb-[calc(9rem+var(--view-suggestions-offset,0px)+env(safe-area-inset-bottom))]"
   }
-  return "pb-[calc(6rem+env(safe-area-inset-bottom))]"
+  return "pb-[calc(6rem+var(--view-suggestions-offset,0px)+env(safe-area-inset-bottom))]"
 }
 
 function ModuleSectionContent({
