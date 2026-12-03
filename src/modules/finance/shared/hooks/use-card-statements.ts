@@ -7,6 +7,7 @@ import {
   FINANCE_CARD_STATEMENTS_QUERY_KEY,
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api"
+import { cardStatementsQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import type {
   FinanceCardStatement,
   FinanceCardStatementDetail,
@@ -22,7 +23,7 @@ export type UpdateCardStatementBody = {
 
 export function useCardStatements(enabled: boolean, cardId: string | null) {
   return useInfiniteFinanceList<FinancePaginated<FinanceCardStatement>>({
-    queryKey: [...FINANCE_CARD_STATEMENTS_QUERY_KEY, cardId ?? ""],
+    queryKey: cardStatementsQueryKey(cardId),
     endpoint: API_ENDPOINTS.FINANCE.CARD_STATEMENTS(cardId ?? ""),
     params: { limit: FINANCE_LIST_PAGE_SIZE },
     enabled: enabled && Boolean(cardId),

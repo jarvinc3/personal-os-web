@@ -1,10 +1,8 @@
 "use client"
 
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/use-infinite-finance-list"
-import {
-  FINANCE_INSTRUMENT_HISTORY_QUERY_KEY,
-  type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+import { type FinancePaginated } from "@/src/modules/finance/shared/types/api"
+import { instrumentHistoryQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 
@@ -25,11 +23,7 @@ export function useInstrumentHistory(
 ) {
   return useInfiniteFinanceList<FinancePaginated<FinanceInstrumentHistoryItem>>(
     {
-      queryKey: [
-        ...FINANCE_INSTRUMENT_HISTORY_QUERY_KEY,
-        target.kind,
-        target.id,
-      ],
+      queryKey: instrumentHistoryQueryKey(target),
       endpoint: historyPath(target),
       params: { limit: FINANCE_INSTRUMENT_HISTORY_PAGE_SIZE },
       enabled,

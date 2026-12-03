@@ -5,6 +5,10 @@ import type { CreateBudgetBody } from "@/src/modules/finance/shared/lib/budget-p
 import { budgetFromListPages } from "@/src/modules/finance/shared/lib/budget-cache"
 import { type FinanceBudgetsQuery } from "@/src/modules/finance/shared/lib/budgets-query"
 import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/finance-query-options"
+import {
+  budgetDetailQueryKey,
+  budgetTransactionsQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/use-infinite-finance-list"
 import {
   FINANCE_ANALYTICS_QUERY_KEY,
@@ -66,7 +70,7 @@ function budgetFromQueryCache(
 export function useBudget(enabled: boolean, id: string | null) {
   const queryClient = useQueryClient()
   return useQuery({
-    queryKey: [...FINANCE_BUDGETS_QUERY_KEY, "detail", id],
+    queryKey: budgetDetailQueryKey(id),
     queryFn: () => apiGet<FinanceBudget>(API_ENDPOINTS.FINANCE.BUDGET(id!)),
     placeholderData: () => budgetFromQueryCache(queryClient, id),
     enabled: enabled && Boolean(id),
@@ -76,12 +80,7 @@ export function useBudget(enabled: boolean, id: string | null) {
 export function useBudgetTransactions(enabled: boolean, id: string | null) {
   const timeZone = useUserTimeZone()
   return useInfiniteFinanceList<FinancePaginated<FinanceTransaction>>({
-    queryKey: [
-      ...FINANCE_BUDGETS_QUERY_KEY,
-      "transactions",
-      id ?? "",
-      timeZone,
-    ],
+    queryKey: [...budgetTransactionsQueryKey(id), timeZone],
     endpoint: API_ENDPOINTS.FINANCE.BUDGET_TRANSACTIONS(id ?? ""),
     params: { limit: FINANCE_LIST_PAGE_SIZE },
     select: (data) => ({
@@ -114,10 +113,8 @@ export function useUpdateBudget() {
 }
 
 export function useDeleteBudget() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.BUDGET(id)),
-    onSuccess: () => invalidateBudgets(queryClient),
   })
 }
 

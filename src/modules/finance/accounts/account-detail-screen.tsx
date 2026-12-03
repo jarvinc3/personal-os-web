@@ -47,6 +47,10 @@ import {
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
 import {
+  FINANCE_POSITION_LIST_QUERY_KEYS,
+  instrumentHistoryQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
+import {
   isoMonthBounds,
   monthKeyFromDate,
 } from "@/src/modules/finance/shared/lib/month-window"
@@ -79,6 +83,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   ArchiveIcon,
@@ -92,7 +97,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
-import { useQueries } from "@tanstack/react-query"
+import { useQueries, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 import { Label } from "@/src/shared/components/ui/label"
 
@@ -113,6 +118,7 @@ export function AccountDetailScreen({ accountId }: AccountDetailScreenProps) {
 function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
   const router = useRouter()
   const pathname = usePathname()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -211,13 +217,23 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
       return
     }
     try {
-      const accountId = account.id
-      await deleteAccount.mutateAsync(accountId)
+      const deletedAccountId = account.id
+      await deleteAccount.mutateAsync(deletedAccountId)
       setConfirmOpen(false)
-      setOpenOptionsSheet(false)
-      router.push(APP_ROUTES.app.financeProducts)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          instrumentHistoryQueryKey({
+            kind: "account",
+            id: deletedAccountId,
+          }),
+        ],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
       showUndoToast("Cuenta borrada", () =>
-        restoreAccount.mutate(accountId, {
+        restoreAccount.mutate(deletedAccountId, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })

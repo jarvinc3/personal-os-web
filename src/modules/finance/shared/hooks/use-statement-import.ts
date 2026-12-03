@@ -7,10 +7,8 @@ import {
   apiPost,
   apiPostForm,
 } from "@/src/config/api-client"
-import {
-  FINANCE_QUERY_KEY,
-  FINANCE_STATEMENT_IMPORTS_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
+import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { statementImportQueryKey } from "@/src/modules/finance/shared/lib/delete-query-keys"
 import type {
   FinanceStatementImport,
   FinanceStatementLineDecision,
@@ -21,13 +19,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 const PENDING_STATUSES = new Set(["PARSING"])
 const POLL_INTERVAL_MS = 1500
 
-function importQueryKey(importId: string | null) {
-  return [...FINANCE_STATEMENT_IMPORTS_QUERY_KEY, importId] as const
-}
-
 export function useStatementImport(enabled: boolean, importId: string | null) {
   return useQuery({
-    queryKey: importQueryKey(importId),
+    queryKey: statementImportQueryKey(importId),
     queryFn: () =>
       apiGet<FinanceStatementImport>(
         API_ENDPOINTS.FINANCE.STATEMENT_IMPORT(importId!)
@@ -85,7 +79,7 @@ export function useUpdateStatementLine(importId: string) {
         { decision, ...(transactionId ? { transactionId } : {}) }
       ),
     onSuccess: (updated) => {
-      queryClient.setQueryData(importQueryKey(importId), updated)
+      queryClient.setQueryData(statementImportQueryKey(importId), updated)
     },
   })
 }
@@ -99,21 +93,15 @@ export function useApplyStatementImport(importId: string) {
         { adjust }
       ),
     onSuccess: (updated) => {
-      queryClient.setQueryData(importQueryKey(importId), updated)
+      queryClient.setQueryData(statementImportQueryKey(importId), updated)
       void queryClient.invalidateQueries({ queryKey: FINANCE_QUERY_KEY })
     },
   })
 }
 
 export function useDiscardStatementImport(importId: string) {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: () =>
       apiDelete<void>(API_ENDPOINTS.FINANCE.STATEMENT_IMPORT(importId)),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: FINANCE_STATEMENT_IMPORTS_QUERY_KEY,
-      })
-    },
   })
 }

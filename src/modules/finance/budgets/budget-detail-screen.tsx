@@ -17,6 +17,11 @@ import {
 import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { budgetPctUsed } from "@/src/modules/finance/shared/lib/budget-payloads"
+import {
+  BUDGET_LIST_QUERY_KEYS,
+  budgetDetailQueryKey,
+  budgetTransactionsQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
 import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/budgets-query"
 import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/category-tree"
 import {
@@ -64,6 +69,7 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { appToast } from "@/src/shared/lib/app-toast"
 import {
   ChartPieIcon,
@@ -73,6 +79,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useMemo, useState } from "react"
 
 function budgetTone(
@@ -132,6 +139,7 @@ export function BudgetDetailScreen({ budgetId }: FinanceBudgetDetailProps) {
 
 function BudgetDetailScreenBody({ budgetId }: FinanceBudgetDetailProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: config.baseCurrency,
@@ -187,8 +195,16 @@ function BudgetDetailScreenBody({ budgetId }: FinanceBudgetDetailProps) {
       const budgetId = budget.id
       await deleteBudget.mutateAsync(budgetId)
       setConfirmOpen(false)
-      setOptionsOpen(false)
-      router.push(APP_ROUTES.app.financePlanning)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          budgetDetailQueryKey(budgetId),
+          budgetTransactionsQueryKey(budgetId),
+        ],
+        listKeys: BUDGET_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financePlanning,
+      })
       showUndoToast("Presupuesto eliminado", () =>
         restoreBudget.mutate(budgetId, {
           onError: (error) =>

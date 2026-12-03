@@ -94,15 +94,9 @@ export function useUploadInstitutionLogo() {
 }
 
 export function useDeleteInstitution() {
-  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (id: string) =>
       apiDelete(API_ENDPOINTS.FINANCE.INSTITUTION(id)),
-    onSuccess: () => {
-      invalidateCatalog(queryClient)
-      invalidateFinancePositions(queryClient)
-      void queryClient.invalidateQueries({ queryKey: FINANCE_LOANS_QUERY_KEY })
-    },
   })
 }
 

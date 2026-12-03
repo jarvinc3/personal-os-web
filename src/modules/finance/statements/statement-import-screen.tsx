@@ -20,6 +20,10 @@ import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
 import {
+  STATEMENT_IMPORT_LIST_QUERY_KEYS,
+  statementImportQueryKey,
+} from "@/src/modules/finance/shared/lib/delete-query-keys"
+import {
   signedStatementLineAmount,
   statementLineDefaultDecision,
   statementLineGroups,
@@ -52,8 +56,10 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { appToast } from "@/src/shared/lib/app-toast"
+import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { CheckCircleIcon, FileWarningIcon, XIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
 type StatementImportScreenProps = {
@@ -164,6 +170,7 @@ function StatementHeaderCard({
 
 function StatementImportScreenBody({ importId }: StatementImportScreenProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const query = useStatementImport(isEnabled, importId)
   const updateLine = useUpdateStatementLine(importId)
@@ -218,7 +225,13 @@ function StatementImportScreenBody({ importId }: StatementImportScreenProps) {
   async function onDiscard() {
     try {
       await discard.mutateAsync()
-      router.push(APP_ROUTES.app.financeProducts)
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [statementImportQueryKey(importId)],
+        listKeys: STATEMENT_IMPORT_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
     } catch (error) {
       appToast.error({ text1: financeErrorMessage(error) })
     }
