@@ -1,12 +1,12 @@
 "use client"
 
-import { AlertCircleIcon, RotateCcwIcon, SparklesIcon } from "lucide-react"
+import { SparklesIcon } from "lucide-react"
 
 import { AgentActionCard } from "@/src/modules/intelligence/components/agent-action-card"
 import { AgentChatMarkdown } from "@/src/modules/intelligence/components/agent-chat-markdown"
+import { AgentChatMessageError } from "@/src/modules/intelligence/components/agent-chat-message-error"
 import type { AgentChatUiMessage } from "@/src/modules/intelligence/types/agent-chat.types"
 import { Bubble } from "@/src/shared/components/ai-elements/bubble"
-import { Button } from "@/src/shared/components/ui/button"
 import {
   Message,
   MessageAvatar,
@@ -86,31 +86,7 @@ export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
         ))}
 
         {message.status === "error" ? (
-          <div className="flex max-w-[92%] flex-col gap-2 rounded-2xl border border-destructive/30 bg-destructive/5 px-3 py-2.5">
-            <p className="flex items-start gap-1.5 text-xs font-semibold text-destructive">
-              <AlertCircleIcon
-                className="mt-0.5 size-3.5 shrink-0"
-                aria-hidden
-              />
-              {message.error?.title ?? "No se pudo completar la respuesta"}
-            </p>
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              {message.error?.message ??
-                "El agente no terminó de responder. Reintenta este turno."}
-            </p>
-            {onRetry ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="w-fit"
-                onClick={onRetry}
-              >
-                <RotateCcwIcon />
-                Reintentar
-              </Button>
-            ) : null}
-          </div>
+          <AgentChatMessageError error={message.error} onRetry={onRetry} />
         ) : null}
 
         <span className="sr-only">

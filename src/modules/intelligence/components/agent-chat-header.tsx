@@ -9,7 +9,6 @@ import {
 } from "lucide-react"
 
 import { Button } from "@/src/shared/components/ui/button"
-import { Spinner } from "@/src/shared/components/ui/spinner"
 import { cn } from "@/src/shared/lib/utils"
 
 const HEADER_BUTTON_CLASS =

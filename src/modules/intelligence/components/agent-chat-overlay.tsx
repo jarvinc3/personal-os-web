@@ -1,16 +1,18 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
-import { AgentActionCard } from "@/src/modules/intelligence/components/agent-action-card"
 import { AgentChatComposer } from "@/src/modules/intelligence/components/agent-chat-composer"
+import { AgentChatDesktopShell } from "@/src/modules/intelligence/components/agent-chat-desktop-shell"
 import { AgentChatHeader } from "@/src/modules/intelligence/components/agent-chat-header"
 import { AgentChatHistorySheet } from "@/src/modules/intelligence/components/agent-chat-history-sheet"
+import { AgentChatMobileShell } from "@/src/modules/intelligence/components/agent-chat-mobile-shell"
+import { AgentChatSuggestionsArea } from "@/src/modules/intelligence/components/agent-chat-suggestions-area"
 import { AgentChatThread } from "@/src/modules/intelligence/components/agent-chat-thread"
 import { SuggestionDiscardDialog } from "@/src/modules/intelligence/components/suggestion-discard-dialog"
-import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/view-suggestions-row"
 import { AGENT_CHAT_HISTORY_PICKER } from "@/src/modules/intelligence/constants/agent-chat"
+import { useAgentChatFocusTrap } from "@/src/modules/intelligence/hooks/use-agent-chat-focus-trap"
 import { useAgentChatSession } from "@/src/modules/intelligence/hooks/use-agent-chat-session"
 import { readAgentBudgetAction } from "@/src/modules/intelligence/lib/agent-actions"
 import { agentContextViewLabel } from "@/src/modules/intelligence/lib/agent-chat-context"
@@ -21,15 +23,11 @@ import type {
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { useAgentChatLauncher } from "@/src/shared/components/agent-chat/agent-chat-launcher"
-import { Dialog, DialogContent } from "@/src/shared/components/ui/dialog"
 import { useTabBarVisible } from "@/src/shared/context/tab-bar-context"
 import { useIsMobile } from "@/src/shared/hooks/use-mobile"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 
 const DOCK_FALLBACK_HEIGHT = 76
-
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), [href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 type AgentChatOverlayProps = {
   conversationId: string | null
@@ -82,57 +80,14 @@ export function AgentChatOverlay({
   }, [session.selectedSuggestion])
   const viewLabel = agentContextViewLabel(initialContext)
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => inputRef.current?.focus())
-    return () => cancelAnimationFrame(frame)
-  }, [])
-
-  useEffect(() => {
-    const previous = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    return () => {
-      document.body.style.overflow = previous
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!isMobile) {
-      return
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (secondaryModalOpen) {
-        return
-      }
-      if (event.key === "Escape") {
-        event.preventDefault()
-        onClose()
-        return
-      }
-      if (event.key !== "Tab") {
-        return
-      }
-      const containers = [panelRef.current, composerSlot].filter(
-        (element): element is HTMLElement => element !== null
-      )
-      const focusables = containers.flatMap((container) =>
-        Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
-      )
-      if (focusables.length === 0) {
-        return
-      }
-      const first = focusables[0]
-      const last = focusables[focusables.length - 1]
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [composerSlot, isMobile, onClose, secondaryModalOpen])
+  useAgentChatFocusTrap({
+    isMobile,
+    composerSlot,
+    secondaryModalOpen,
+    onClose,
+    panelRef,
+    inputRef,
+  })
 
   const handleSelectConversation = useCallback(
     (conversation: AgentConversationSummary) => {
@@ -179,23 +134,17 @@ export function AgentChatOverlay({
     />
   )
 
-  const footer = (
-    <div className="flex shrink-0 flex-col gap-1.5 px-3 pb-2">
-      {selectedAction ? (
-        <AgentActionCard action={selectedAction} compact />
-      ) : null}
-      <span className="sr-only" aria-live="polite">
-        {session.pending ? (session.pendingStatus ?? "Pensando…") : ""}
-      </span>
-      <ViewSuggestionsRow
-        suggestions={session.suggestions}
-        variant="overlay"
-        locale={locale}
-        selectedId={session.selectedSuggestionId}
-        onSelect={handleSelectSuggestion}
-        onRequestDismiss={setDismissTarget}
-      />
-    </div>
+  const suggestionsArea = (
+    <AgentChatSuggestionsArea
+      selectedAction={selectedAction}
+      pending={session.pending}
+      pendingStatus={session.pendingStatus}
+      suggestions={session.suggestions}
+      selectedSuggestionId={session.selectedSuggestionId}
+      locale={locale}
+      onSelect={handleSelectSuggestion}
+      onRequestDismiss={setDismissTarget}
+    />
   )
 
   const content = (
@@ -232,7 +181,7 @@ export function AgentChatOverlay({
         retryAssistantId={session.retry?.assistantId ?? null}
         onClose={onClose}
         pullToClose={isMobile}
-        footer={footer}
+        footer={suggestionsArea}
       />
       {composerInDock ? null : composer}
     </div>
@@ -241,40 +190,13 @@ export function AgentChatOverlay({
   return (
     <>
       {isMobile ? (
-        <>
-          <div
-            className="agent-chat-backdrop fixed inset-0 z-[70] bg-background/50 backdrop-blur-xl motion-reduce:backdrop-blur-none"
-            aria-hidden
-          />
-          <div
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Chat con el agente"
-            className="agent-chat-panel fixed inset-x-0 top-0 z-[71] flex flex-col overflow-hidden motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-bottom-1"
-            style={{ bottom: dockOffset }}
-          >
-            {content}
-          </div>
-        </>
+        <AgentChatMobileShell panelRef={panelRef} dockOffset={dockOffset}>
+          {content}
+        </AgentChatMobileShell>
       ) : (
-        <Dialog
-          open
-          disablePointerDismissal
-          onOpenChange={(open) => {
-            if (!open) {
-              onClose()
-            }
-          }}
-        >
-          <DialogContent
-            showCloseButton={false}
-            aria-label="Chat con el agente"
-            className="agent-chat-panel h-[calc(100dvh-4.5rem)] w-full max-w-[720px] gap-0 overflow-hidden rounded-3xl border-border bg-popover/80 p-0 shadow-2xl backdrop-blur-xl sm:max-w-[720px]"
-          >
-            {content}
-          </DialogContent>
-        </Dialog>
+        <AgentChatDesktopShell onClose={onClose}>
+          {content}
+        </AgentChatDesktopShell>
       )}
 
       {composerInDock && composerSlot

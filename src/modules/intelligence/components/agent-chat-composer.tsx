@@ -30,7 +30,6 @@ function SoonButton({
         render={
           <span
             tabIndex={0}
-            role="button"
             aria-label={`${label}: próximamente`}
             className="flex size-8 items-center justify-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
           />

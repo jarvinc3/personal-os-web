@@ -5,7 +5,6 @@ import {
   buildViewSuggestionScope,
   viewSuggestionQueryString,
   viewSuggestionScopeFromContext,
-  viewSuggestionScopeKey,
 } from "./view-suggestions.ts"
 
 function params(query = "") {

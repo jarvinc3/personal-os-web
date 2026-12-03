@@ -37,6 +37,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from "@/src/shared/components/ui/alert-dialog"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -162,6 +164,9 @@ function ReviewGroupBatchSheetBody({
               : undefined
           }
           pending={open && group === null && result === null}
+          actions={
+            <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.reviewGroup} />
+          }
         />
         <SheetBody pending={open && group === null && result === null}>
           {result ? (
