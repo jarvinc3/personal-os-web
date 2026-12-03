@@ -49,7 +49,7 @@ export function AgentChatHost() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const tabBarVisible = useTabBarVisible()
-  const { register } = useAgentChatLauncher()
+  const { register, setOpen: setChatOpen } = useAgentChatLauncher()
   const overlay = useSheetParam(AGENT_CHAT_SHEET_KEY, {
     clearParams: CLEAR_OVERLAY_PARAMS,
     pushOver: true,
@@ -116,6 +116,11 @@ export function AgentChatHost() {
   }, [])
 
   useEffect(() => register(open), [open, register])
+
+  useEffect(() => {
+    setChatOpen(overlay.open)
+    return () => setChatOpen(false)
+  }, [overlay.open, setChatOpen])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

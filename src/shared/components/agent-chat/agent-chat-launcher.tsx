@@ -25,6 +25,15 @@ type AgentChatLauncherValue = {
   available: boolean
   launch: AgentChatLaunch
   register: AgentChatRegister
+  /** El host avisa cuando el chat está abierto para que el tab bar se transforme. */
+  isOpen: boolean
+  setOpen: (open: boolean) => void
+  /** Hueco del tab bar donde el overlay monta el composer. */
+  composerSlot: HTMLElement | null
+  registerComposerSlot: (element: HTMLElement | null) => void
+  /** Alto del dock (composer incluido) para que el panel no lo tape. */
+  dockHeight: number
+  setDockHeight: (height: number) => void
 }
 
 const AgentChatLauncherContext = createContext<AgentChatLauncherValue | null>(
@@ -46,6 +55,12 @@ const UNAVAILABLE_LAUNCHER: AgentChatLauncherValue = {
   register: () => {
     throw new Error(MISSING_PROVIDER)
   },
+  isOpen: false,
+  setOpen: () => {},
+  composerSlot: null,
+  registerComposerSlot: () => {},
+  dockHeight: 0,
+  setDockHeight: () => {},
 }
 
 /**
@@ -58,6 +73,9 @@ export function AgentChatLauncherProvider({
   children: ReactNode
 }) {
   const [launcher, setLauncher] = useState<AgentChatLaunch | null>(null)
+  const [isOpen, setIsOpen] = useState(false)
+  const [composerSlot, setComposerSlot] = useState<HTMLElement | null>(null)
+  const [dockHeight, setDockHeightState] = useState(0)
   const pending = useRef<AgentChatLaunchOptions | null>(null)
 
   const register = useCallback<AgentChatRegister>((next) => {
@@ -85,9 +103,31 @@ export function AgentChatLauncherProvider({
     [launcher]
   )
 
+  const setDockHeight = useCallback((height: number) => {
+    setDockHeightState((current) => (current === height ? current : height))
+  }, [])
+
   const value = useMemo(
-    () => ({ available: launcher !== null, launch, register }),
-    [launch, launcher, register]
+    () => ({
+      available: launcher !== null,
+      launch,
+      register,
+      isOpen,
+      setOpen: setIsOpen,
+      composerSlot,
+      registerComposerSlot: setComposerSlot,
+      dockHeight,
+      setDockHeight,
+    }),
+    [
+      launch,
+      launcher,
+      register,
+      isOpen,
+      composerSlot,
+      dockHeight,
+      setDockHeight,
+    ]
   )
 
   return (

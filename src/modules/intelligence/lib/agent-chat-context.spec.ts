@@ -5,6 +5,7 @@ import { describe, it } from "node:test"
 
 import {
   agentContextLabel,
+  agentContextViewLabel,
   agentInvocationContextKey,
   buildAgentInvocationContext,
   decodeAgentContext,
@@ -240,5 +241,25 @@ describe("agentInvocationContextKey", () => {
     const expected = createHash("sha256").update(canonical).digest("hex")
 
     assert.equal(await agentInvocationContextKey(context), expected)
+  })
+})
+
+describe("agentContextViewLabel", () => {
+  it("keeps the short view name for the discard copy", () => {
+    assert.equal(
+      agentContextViewLabel({ route: "/finance/planning" }),
+      "Planificación"
+    )
+    assert.equal(
+      agentContextViewLabel({
+        route: "/finance/transactions",
+        sheet: "transaction-options-sheet",
+      }),
+      "Movimientos"
+    )
+  })
+
+  it("falls back when there is no context", () => {
+    assert.equal(agentContextViewLabel(null), "Sin contexto")
   })
 })

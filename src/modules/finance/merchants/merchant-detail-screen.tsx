@@ -39,6 +39,7 @@ import {
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -396,6 +397,9 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
             title="Unir comercio"
             description="Los movimientos del comercio abierto pasan al que elijas."
             pending={mergeMutation.isPending}
+            actions={
+              <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.merchantMerge} />
+            }
           />
           <SheetBody pending={mergeMutation.isPending}>
             {duplicates.length > 0 ? (

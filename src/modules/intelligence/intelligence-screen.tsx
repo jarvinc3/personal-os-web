@@ -3,6 +3,7 @@
 import { useRouter, useSearchParams } from "next/navigation"
 import { useIntelligenceMessage } from "@/src/modules/intelligence/hooks/use-intelligence"
 import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { MESSAGE_RETURN_TRANSACTION_QUERY_KEY } from "@/src/modules/intelligence/constants"
 import { shouldReturnToTransactionOnMessageClose } from "@/src/modules/intelligence/lib/message-return"
 import { shortMessageId } from "@/src/modules/intelligence/message-id"
@@ -1150,6 +1151,9 @@ function IntelligenceMessageDetail({
           }
           titleRef={titleRef}
           titleTabIndex={-1}
+          actions={
+            <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.message} />
+          }
         />
         <SheetBody>
           {isPending ? (

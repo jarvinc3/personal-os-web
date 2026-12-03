@@ -8,6 +8,8 @@ import type {
 } from "@/src/modules/intelligence/types/intelligence.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -137,7 +139,13 @@ export function ReviewFocusSheet({
       />
       <Drawer open={waitingForMore} onOpenChange={onOpenChange}>
         <DrawerContent>
-          <SheetHeader title="Cargando pendientes" pending />
+          <SheetHeader
+            title="Cargando pendientes"
+            pending
+            actions={
+              <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.focus} />
+            }
+          />
           <SheetBody pending>
             <div />
           </SheetBody>

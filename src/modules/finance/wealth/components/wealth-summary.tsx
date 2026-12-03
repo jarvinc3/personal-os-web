@@ -54,7 +54,7 @@ export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
       </p>
 
       <div className="grid grid-cols-2 gap-2">
-        <div className="rounded-2xl bg-muted/50 px-3 py-2">
+        <div className="rounded-xl bg-muted/50 px-3 py-2">
           <div className="flex items-center gap-1">
             <p className="text-xs text-muted-foreground">Disponible</p>
             <GlossaryHelpButton slug="disponible" />
@@ -63,7 +63,7 @@ export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
             {amountLabel(totals?.available ?? null, display)}
           </p>
         </div>
-        <div className="rounded-2xl bg-muted/50 px-3 py-2">
+        <div className="rounded-xl bg-muted/50 px-3 py-2">
           <div className="flex items-center gap-1">
             <p className="text-xs text-muted-foreground">Por cobrar</p>
             <GlossaryHelpButton slug="por-cobrar" />

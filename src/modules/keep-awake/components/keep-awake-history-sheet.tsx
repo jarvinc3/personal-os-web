@@ -2,6 +2,7 @@
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
@@ -102,6 +103,7 @@ export function KeepAwakeHistorySheet({
         <SheetHeader
           title="Historial"
           description="Sesiones cerradas recientes."
+          actions={<SheetHelpAction sheetKey="keep-awake-history-sheet" />}
         />
         <SheetBody>
           {visible.length === 0 && (

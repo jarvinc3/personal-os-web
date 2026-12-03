@@ -10,11 +10,49 @@ export type AgentConversationMessage = AiSchemas["AiConversationMessageDto"]
 export type AgentConversationCreated = AiSchemas["AiConversationCreatedDto"]
 export type AgentConversationAnswer = AiSchemas["AiConversationAnswerDto"]
 export type AgentConversationAction = AiSchemas["AiConversationActionDto"]
+export type AgentActionResult = AiSchemas["AiActionResultDto"]
 type ContractInvocationContext = AiSchemas["AiInvocationContextDto"]
 type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]
 
 /** Tipo de entidad del contexto que el contrato publica y el API acepta. */
 export type AgentInvocationEntityType = ContractInvocationEntityRef["type"]
+
+/** DTO del turno o de una sugerencia; `outcome` solo viene en el primero. */
+export type AgentActionLike = Pick<
+  AgentConversationAction,
+  "id" | "actionType" | "policy" | "status" | "payload"
+> & {
+  outcome?: AgentConversationAction["outcome"]
+}
+
+export type AgentActionState =
+  | "pending"
+  | "applying"
+  | "applied"
+  | "claimed"
+  | "cancelled"
+  | "failed"
+  | "forbidden"
+
+/** Propuesta de presupuesto ya leída del payload, lista para pintar. */
+export type AgentBudgetActionView = {
+  actionId: string
+  actionType: string
+  policy: AgentActionLike["policy"]
+  status: AgentActionLike["status"]
+  outcome: AgentActionLike["outcome"] | null
+  state: AgentActionState
+  budgetId: string | null
+  categoryName: string
+  currency: string | null
+  spentAmount: string | number | null
+  currentLimit: string | number | null
+  proposedLimit: string | number | null
+  reason: string | null
+  periodLabel: string | null
+  conversationId: string | null
+  messageId: string | null
+}
 
 export type AgentInvocationEntityRef = {
   type: AgentInvocationEntityType
@@ -54,4 +92,11 @@ export type AgentChatUiMessage = {
   clientMessageId?: string
   provider?: string
   model?: string
+  actions?: readonly AgentBudgetActionView[]
+  error?: {
+    code: string
+    title: string
+    message: string
+    isRetryable: boolean
+  }
 }

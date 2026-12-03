@@ -29,4 +29,6 @@ El botón de la derecha del header de una hoja es adaptable:
 
 La decisión sale solo del mapa, no del agente. El mapa no crea términos: cada slug debe existir en `HELP_TERMS`, y `sheet-glossary.spec.ts` falla si un slug no existe o si se repite un término. Para sumar una hoja, se agrega su clave al mapa y se pasa `<SheetHelpAction sheetKey={...} />` en el slot `actions` de su `SheetHeader`.
 
+El botón se usa en **hojas de contenido**, no en pickers ni en hojas que solo filtran u ordenan. La hoja de presupuesto explica Presupuesto, Categoría y Tope; «Tope» es el monto máximo del presupuesto en el periodo.
+
 Estado y trabajo pendiente: GitHub Issues del repo.

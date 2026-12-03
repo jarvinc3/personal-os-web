@@ -39,7 +39,6 @@ import { cn } from "@/src/shared/lib/utils"
 import type { ModuleNavItem, ModuleSlug } from "@/src/shared/types/module-nav"
 import {
   BellIcon,
-  BotIcon,
   BrainCircuit,
   ChevronRight,
   Home,
@@ -47,6 +46,7 @@ import {
   type LucideIcon,
   Monitor,
   Settings,
+  SparklesIcon,
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -58,6 +58,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/src/shared/components/ui/avatar"
+import { useAgentChatLauncher } from "@/src/shared/components/agent-chat/agent-chat-launcher"
 import { useAppStore } from "@/src/shared/store/app-store"
 
 const navItems = {
@@ -95,6 +96,7 @@ const APP_SECTIONS: Partial<Record<ModuleSlug, ModuleNavItem[]>> = {
 export function AppSidebar() {
   const { isMobile, setOpenMobile } = useSidebar()
   const { logoutMutation } = useAuth()
+  const agentChat = useAgentChatLauncher()
   const { userModules } = useProfile()
   const user = useAppStore((state) => state.user)
   const displayName = user?.fullName ?? "Usuario"
@@ -158,12 +160,21 @@ export function AppSidebar() {
 
       <SidebarFooter>
         <SidebarMenu className="flex flex-col gap-2">
-          <SidebarMenuItem>
-            <SidebarMenuButton className="h-9 cursor-pointer bg-primary/10 font-semibold text-primary hover:bg-primary/20 hover:text-primary-foreground">
-              <BotIcon size={16} />
-              <span>Asistente IA</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
+          {agentChat.available ? (
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                data-agent-chat-opener=""
+                className="h-9 cursor-pointer"
+                onClick={() => {
+                  closeSidebarOnNavigate()
+                  agentChat.launch()
+                }}
+              >
+                <SparklesIcon size={16} className="text-primary" />
+                <span>Agente IA</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ) : null}
 
           <Separator />
 

@@ -34,6 +34,8 @@ import type {
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { DateWheels } from "@/src/shared/components/forms/wheel-picker"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
+import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import {
@@ -265,15 +267,18 @@ export function ReviewSheet({
               : undefined
           }
           actions={
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={closeLabel}
-              onClick={() => onOpenChange(false)}
-            >
-              <X aria-hidden="true" />
-            </Button>
+            <>
+              <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.review} />
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                aria-label={closeLabel}
+                onClick={() => onOpenChange(false)}
+              >
+                <X aria-hidden="true" />
+              </Button>
+            </>
           }
         />
         <SheetBody>

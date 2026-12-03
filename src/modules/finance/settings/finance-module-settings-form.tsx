@@ -14,6 +14,7 @@ import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profil
 import { useUserModuleConfig } from "@/src/modules/settings/hooks/use-user-module-config"
 import { findAppBranches } from "@/src/modules/settings/lib/wipe-branches"
 import { DATA_APP } from "@/src/modules/settings/types/wipe.types"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -115,6 +116,15 @@ const FINANCE_SETTINGS_SHEETS = {
 
 type FinanceSettingsSheetId = keyof typeof FINANCE_SETTINGS_SHEETS
 
+const FINANCE_SETTINGS_SHEET_KEYS: Record<FinanceSettingsSheetId, string> = {
+  display: FINANCE_SHEET_KEYS.financeSettingsDisplay,
+  month: FINANCE_SHEET_KEYS.financeSettingsMonth,
+  movements: FINANCE_SHEET_KEYS.financeSettingsMovements,
+  fixedIncome: FINANCE_SHEET_KEYS.financeSettingsFixedIncome,
+  subscriptions: FINANCE_SHEET_KEYS.financeSettingsSubscriptions,
+  notifications: FINANCE_SHEET_KEYS.financeSettingsNotifications,
+}
+
 const ACCESS_ROWS = [
   {
     key: "categories",
@@ -159,7 +169,13 @@ function FinanceSettingsSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader title={sheet.title} description={sheet.description} />
+        <SheetHeader
+          title={sheet.title}
+          description={sheet.description}
+          actions={
+            <SheetHelpAction sheetKey={FINANCE_SETTINGS_SHEET_KEYS[id]} />
+          }
+        />
         <SheetBody>{children}</SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
           <Button

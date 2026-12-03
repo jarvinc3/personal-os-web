@@ -98,7 +98,7 @@ export function DeleteAccountConfirmDialog({
               <FieldError>{password.passwordError}</FieldError>
             ) : null}
           </Field>
-          <div className="rounded-2xl bg-muted px-4 py-3">
+          <div className="rounded-xl bg-muted px-4 py-3">
             <p className="text-xs text-muted-foreground">Cuenta</p>
             <p className="mt-1 text-sm text-muted-foreground">{email}</p>
           </div>

@@ -219,6 +219,25 @@ export function formatCompactFinanceMoney(
   return formatFinanceMoney(value, { ...display, compactNumbers: true })
 }
 
+/**
+ * Amount without the currency, for a second figure that repeats the first
+ * one's currency: `RD$ 5,000 → 6,500`.
+ */
+export function formatFinanceAmount(
+  value: string | number | null | undefined,
+  display: Pick<FinanceMoneyDisplay, "showCents" | "locale">
+): string {
+  const amount = parseFinanceMoney(value)
+  if (amount === null) {
+    return "—"
+  }
+  return new Intl.NumberFormat(display.locale, {
+    style: "decimal",
+    minimumFractionDigits: display.showCents ? 2 : 0,
+    maximumFractionDigits: display.showCents ? 2 : 0,
+  }).format(Math.abs(amount))
+}
+
 /** Sign of an amount: `null` for zero and for an amount that cannot be read. */
 export function moneySign(
   value: string | number | null | undefined

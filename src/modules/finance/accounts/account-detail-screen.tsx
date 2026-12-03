@@ -319,7 +319,7 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
               title={account.name}
               subtitle={`${FINANCE_ACCOUNT_TYPE_LABEL[account.type]} · ${account.currency}`}
             />
-            <div className="mt-8 flex flex-col gap-1 rounded-2xl bg-black/20 px-3 py-2">
+            <div className="mt-8 flex flex-col gap-1 rounded-xl bg-black/20 px-3 py-2">
               <div className="flex items-center gap-1">
                 <Label className="text-sm text-foreground">Saldo</Label>
                 <GlossaryHelpButton
@@ -342,7 +342,7 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
               </div>
             </div>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-black/20 px-3 py-2">
+              <div className="rounded-xl bg-black/20 px-3 py-2">
                 <p className="text-[11px] tracking-wide text-white/70 uppercase">
                   Ingresos -{monthChip}
                 </p>
@@ -350,7 +350,7 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
                   + {formatFinanceMoney(monthTotals.income, accountDisplay)}
                 </p>
               </div>
-              <div className="rounded-2xl bg-black/20 px-3 py-2">
+              <div className="rounded-xl bg-black/20 px-3 py-2">
                 <p className="text-[11px] tracking-wide text-white/70 uppercase">
                   Egresos -{monthChip}
                 </p>

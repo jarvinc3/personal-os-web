@@ -76,7 +76,7 @@ export function CategoryEmojiField({
   const panel = (
     <div
       data-vaul-no-drag=""
-      className="flex flex-col gap-2 overflow-hidden rounded-2xl border border-border p-3"
+      className="flex flex-col gap-2 overflow-hidden rounded-xl border border-border p-3"
     >
       <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">

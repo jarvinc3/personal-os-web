@@ -2,6 +2,7 @@
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import {
   FLOATING_SHEET_CONTENT_CLASS,
   SHEET_FOOTER_CLASS,
@@ -150,6 +151,7 @@ export function ReleaseNotesSheet({
               ? `Cambios desde la versión ${outcome.sinceVersion}`
               : undefined
           }
+          actions={<SheetHelpAction sheetKey={RELEASE_NOTES_SHEET_KEY} />}
         />
         <SheetBody>
           {outcome.action === "show" ? (

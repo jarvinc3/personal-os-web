@@ -3,11 +3,8 @@ import { describe, it } from "node:test"
 
 import {
   buildViewSuggestionScope,
-  hideViewSuggestions,
-  isViewSuggestionsHidden,
   viewSuggestionQueryString,
   viewSuggestionScopeFromContext,
-  viewSuggestionScopeKey,
 } from "./view-suggestions.ts"
 
 function params(query = "") {
@@ -94,39 +91,6 @@ describe("viewSuggestionQueryString", () => {
         sheet: "transaction-options-sheet",
       }),
       "route=%2Ffinance%2Ftransactions&sheet=transaction-options-sheet"
-    )
-  })
-})
-
-describe("session hide", () => {
-  const scope = { route: "/finance/transactions", view: "pending" }
-  const otherScope = { route: "/finance/planning" }
-
-  function memoryStorage() {
-    const values = new Map<string, string>()
-    return {
-      getItem: (key: string) => values.get(key) ?? null,
-      setItem: (key: string, value: string) => values.set(key, value),
-    }
-  }
-
-  it("hides only the requested scope for the session", () => {
-    const storage = memoryStorage()
-
-    assert.equal(isViewSuggestionsHidden(scope, storage), false)
-    hideViewSuggestions(scope, storage)
-    assert.equal(isViewSuggestionsHidden(scope, storage), true)
-    assert.equal(isViewSuggestionsHidden(otherScope, storage), false)
-  })
-
-  it("builds a stable key per route, view and sheet", () => {
-    assert.equal(
-      viewSuggestionScopeKey(scope),
-      viewSuggestionScopeKey({ route: scope.route, view: scope.view })
-    )
-    assert.notEqual(
-      viewSuggestionScopeKey(scope),
-      viewSuggestionScopeKey(otherScope)
     )
   })
 })

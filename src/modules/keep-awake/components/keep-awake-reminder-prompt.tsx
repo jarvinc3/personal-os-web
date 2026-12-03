@@ -11,6 +11,7 @@ import {
 } from "@/src/modules/keep-awake/lib/reminders"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import {
   FLOATING_SHEET_CONTENT_CLASS,
   SHEET_FOOTER_CLASS,
@@ -120,7 +121,10 @@ export function KeepAwakeReminderPrompt({
       onOpenChange={(next) => setPromptOpen(next)}
     >
       <DrawerContent className={FLOATING_SHEET_CONTENT_CLASS}>
-        <SheetHeader title="Llegó la hora" />
+        <SheetHeader
+          title="Llegó la hora"
+          actions={<SheetHelpAction sheetKey="keep-awake-reminder-prompt" />}
+        />
         <SheetBody>
           <div className="flex flex-col items-center gap-5 py-4 text-center">
             <span className="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground motion-safe:animate-pulse [&_svg]:size-7">

@@ -69,6 +69,11 @@ export const API_ENDPOINTS = {
     VIEW_SUGGESTIONS: "/intelligence/view-suggestions",
     VIEW_SUGGESTION: (suggestionId: string) =>
       `/intelligence/view-suggestions/${encodeURIComponent(suggestionId)}`,
+    ACTIONS: "/intelligence/actions",
+    ACTION_CONFIRM: (actionId: string) =>
+      `/intelligence/actions/${encodeURIComponent(actionId)}/confirm`,
+    ACTION_CANCEL: (actionId: string) =>
+      `/intelligence/actions/${encodeURIComponent(actionId)}/cancel`,
     CONSENT: "/intelligence/preferences/consent",
     ROLES: "/intelligence/admin/roles",
     ROLE: (userId: string) =>

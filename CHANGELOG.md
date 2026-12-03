@@ -2,6 +2,30 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## Unreleased — 0.100.6
+
+### Agregado
+
+- El overlay del chat sigue el mockup: en móvil el tab bar se transforma en el composer sin taparlo, el panel termina encima del dock, el tirón al final muestra «Suelta para cerrar» y el header queda historial · chip de contexto · chat nuevo · X. La burbuja del usuario es neutral oscura y el escritorio es un modal centrado con la pista «Esc para cerrar · Ctrl/Cmd+K» y el ítem «Agente IA» en la barra lateral.
+- La card de acción lee `actions[]` del turno y `suggestion.action`, muestra gastado, tope actual → nuevo y la explicación, y aplica o descarta con `POST /intelligence/actions/:id/confirm|cancel`. Al aplicar invalida el caché de Finanzas.
+- Las sugerencias usan el `badge` real («Alimentación 117%», «Tope RD$ 6,500») cuando el back lo manda. Cada badge, también en la fila de la página, lleva su X con el diálogo de descarte aprobado.
+- El glosario de presupuesto suma «Tope» y las hojas de contenido de Ajustes, Inteligencia, Keep Awake y Notificaciones muestran el botón «?» o el del agente.
+- El chat usa los patrones de shadcn AI Elements (Message, Bubble, Message Scroller, InputGroup, Item/Confirmation y Empty) sin el AI SDK ni `useChat`.
+
+### Cambiado
+
+- El composer dice «Pregúntale al agente…»; adjuntar y micrófono se ven deshabilitados con el tooltip «Próximamente».
+- La fila de sugerencias ya no se oculta con una X de sesión: cada badge se descarta por separado y con confirmación.
+
+### Corregido
+
+- El chat deja de tragarse el error de respuesta: explica el corte del stream, el evento de error del proveedor, 408, 429, 402, 503 y la red caída. Si el stream se corta, recupera una vez el turno con el mismo `clientMessageId`; «Reintentar» reutiliza ese id.
+- En un chat corto el tirón ya no cierra por accidente: solo aparece al final de una lista que de verdad se desplaza, y el scroll normal nunca cierra.
+- El panel del chat ya no tapa el tab bar ni ocupa una altura que no le corresponde.
+- «Nuevo chat» deja de reutilizar la conversación anterior: el primer mensaje crea una conversación nueva y los mensajes viejos no reaparecen (#641).
+- La respuesta recién transmitida se queda en pantalla cuando el refetch de la conversación llega antes de cerrar el turno (#640).
+- La fila de sugerencias reserva su espacio y ya no tapa la última tarjeta en móvil (#468).
+
 ## Unreleased — 0.100.5
 
 ### Agregado
@@ -11,6 +35,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 ### Corregido
 
 - El detalle de un movimiento vuelve a abrir en vez de caer en «Algo salió mal». Las opciones en línea de `useSheetParam` cambiaban la identidad de `setOpen` en cada render; como las acciones del encabezado se memorizan con ese callback, `usePageHeader` volvía a escribir el estado del encabezado en cada render y React cortaba la pantalla con «Maximum update depth exceeded». El hook memoriza las listas de opciones por contenido, así que dos listas iguales dan la misma referencia. El caso queda cubierto por `use-sheet-params.spec.ts` (#639).
+
+## Unreleased — 0.100.4
+
+### Agregado
+
+- Los issues y los PRs nuevos de este repositorio (también los reabiertos o transferidos) se agregan solos al [Project 3](https://github.com/users/jarvinc3/projects/3).
+
+### Corregido
+
+- La cara de la tarjeta deja la sombra del monto solo en los colores claros, donde el blanco pierde contraste: usa `needsWhiteTextShadow`, igual que las filas de cuenta. En los colores oscuros y en la tarjeta sin color el monto se lee sin sombra.
+
+### Cambiado
+
+- Los bloques sueltos que corresponden a una fila o a un campo usan el radio del sistema (`rounded-xl`) en vez de `rounded-2xl`: las tarjetas de resumen semanal y patrimonio, las cifras del hero de cuenta e institución, el detalle de la tarjeta, la leyenda del gráfico de anillo, la fila de la app en los ajustes de módulo, la elección de estilo visual y los avisos de la cuenta en las confirmaciones. Las cards, los botones, las pestañas, los campos y los skeletons ya usaban el radio de su primitivo y no cambian.
 
 - La hoja de zona horaria centra la zona guardada al abrirse en móvil y en escritorio. La lista entra al DOM con la hoja, así que el centrado se repite cuando ya existe; la comparación sigue usando la zona del perfil.
 

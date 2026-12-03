@@ -88,6 +88,32 @@ describe("AgentChatHost", () => {
 
     assert.ok(dom.container.querySelector("textarea"))
 
+    const header = dom.container.querySelector("header")
+    const headerLabels = Array.from(
+      header?.querySelectorAll("[aria-label]") ?? []
+    ).map((element) => element.getAttribute("aria-label"))
+    assert.deepEqual(headerLabels, [
+      "Historial de conversaciones",
+      "Quitar contexto",
+      "Nuevo chat",
+      "Cerrar el chat",
+    ])
+
+    assert.ok(
+      dom.container.querySelector(
+        'textarea[placeholder="Pregúntale al agente…"]'
+      ),
+      "el composer no muestra el texto del mockup"
+    )
+    assert.ok(
+      dom.container.querySelector('[aria-label="Adjuntar: próximamente"]'),
+      "falta el botón de adjuntar deshabilitado"
+    )
+    assert.ok(
+      dom.container.querySelector('[aria-label="Micrófono: próximamente"]'),
+      "falta el botón de micrófono deshabilitado"
+    )
+
     const lastNavigation = navigations.at(-1)
     assert.ok(lastNavigation, "la apertura no navegó")
     assert.equal(

@@ -10,6 +10,8 @@ import {
   type CSSProperties,
 } from "react"
 
+import { formatFinanceMoney } from "@/src/modules/finance"
+import { viewSuggestionText } from "@/src/modules/intelligence/lib/view-suggestion-label"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -28,21 +30,23 @@ function maskForEdges(left: boolean, right: boolean): string | undefined {
   return undefined
 }
 
-export function ViewSuggestionsRow({
-  suggestions,
-  variant,
-  selectedId,
-  onSelect,
-  onRequestDismiss,
-  onHide,
-}: {
+type ViewSuggestionsRowProps = {
   suggestions: readonly ViewSuggestion[]
   variant: "bar" | "overlay"
+  locale: string
   selectedId?: string | null
   onSelect: (suggestion: ViewSuggestion) => void
   onRequestDismiss?: (suggestion: ViewSuggestion) => void
-  onHide?: () => void
-}) {
+}
+
+export function ViewSuggestionsRow({
+  suggestions,
+  variant,
+  locale,
+  selectedId,
+  onSelect,
+  onRequestDismiss,
+}: ViewSuggestionsRowProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [edges, setEdges] = useState({ left: false, right: false })
 
@@ -105,57 +109,53 @@ export function ViewSuggestionsRow({
     >
       <div
         ref={scrollRef}
-        className="scrollbar-hide flex min-w-0 flex-1 items-center gap-2 overflow-x-auto overscroll-x-contain py-0.5"
+        className={cn(
+          "scrollbar-hide flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overscroll-x-contain py-0.5",
+          variant === "overlay" && "px-1"
+        )}
         style={maskStyle}
       >
         {suggestions.map((suggestion) => {
           const selected = suggestion.id === selectedId
+          const label = viewSuggestionText(suggestion, (limit, currency) =>
+            formatFinanceMoney(limit, {
+              currency,
+              showCents: false,
+              compactNumbers: false,
+              locale,
+            })
+          )
           return (
             <div
               key={suggestion.id}
               data-suggestion-id={suggestion.id}
               className={cn(
-                "flex shrink-0 items-center rounded-full border bg-card shadow-sm",
-                selected
-                  ? "border-primary ring-2 ring-primary/20"
-                  : "border-border"
+                "flex shrink-0 items-center rounded-full border border-success/30 bg-success/10 text-success shadow-sm",
+                selected && "ring-2 ring-success/40"
               )}
             >
               <button
                 type="button"
                 onClick={() => onSelect(suggestion)}
-                className="flex min-h-8 max-w-[15rem] min-w-0 items-center gap-1.5 rounded-l-full py-1 pr-2 pl-3 text-xs font-medium text-foreground transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                className="flex min-h-8 max-w-[17rem] min-w-0 items-center gap-1.5 rounded-l-full py-1.5 pr-1.5 pl-2.5 text-xs font-semibold transition-colors hover:bg-success/15 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
-                <SparklesIcon
-                  className="size-3.5 shrink-0 text-primary"
-                  aria-hidden
-                />
-                <span className="truncate">{suggestion.label}</span>
+                <SparklesIcon className="size-3.5 shrink-0" aria-hidden />
+                <span className="truncate">{label}</span>
               </button>
-              {variant === "overlay" && onRequestDismiss ? (
+              {onRequestDismiss ? (
                 <button
                   type="button"
-                  aria-label={`Descartar ${suggestion.label}`}
+                  aria-label={`Descartar ${label}`}
                   onClick={() => onRequestDismiss(suggestion)}
-                  className="flex min-h-8 items-center rounded-r-full py-1 pr-2 pl-1.5 text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className="mr-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-background/60 text-success transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
                 >
-                  <XIcon className="size-3.5" aria-hidden />
+                  <XIcon className="size-3" aria-hidden />
                 </button>
               ) : null}
             </div>
           )
         })}
       </div>
-      {variant === "bar" && onHide ? (
-        <button
-          type="button"
-          aria-label="Ocultar sugerencias"
-          onClick={onHide}
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-muted-foreground shadow-sm transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-        >
-          <XIcon className="size-4" aria-hidden />
-        </button>
-      ) : null}
     </div>
   )
 }

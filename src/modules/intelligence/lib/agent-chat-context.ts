@@ -229,6 +229,15 @@ export function agentContextLabel(
   return matched?.[1] ?? route
 }
 
+/** Nombre corto de la vista para el copy de descarte: «No volverá a aparecer en Planificación». */
+export function agentContextViewLabel(
+  context: AgentInvocationContext | null | undefined
+): string {
+  const label = agentContextLabel(context)
+  const separator = label.lastIndexOf(" · ")
+  return separator === -1 ? label : label.slice(separator + 3)
+}
+
 function canonicalize(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(canonicalize)

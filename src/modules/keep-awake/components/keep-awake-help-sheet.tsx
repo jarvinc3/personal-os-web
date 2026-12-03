@@ -2,6 +2,7 @@
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -51,6 +52,7 @@ export function KeepAwakeHelpSheet({
         <SheetHeader
           title="Cómo funciona"
           description="Keep Awake mantiene la pantalla despierta en esta ventana."
+          actions={<SheetHelpAction sheetKey="keep-awake-help-sheet" />}
         />
         <SheetBody>
           {STEPS.map((step, index) => {

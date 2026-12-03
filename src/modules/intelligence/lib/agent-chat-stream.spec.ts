@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  AgentStreamError,
   readAgentStream,
   readSseData,
   splitSseBlocks,
@@ -68,19 +69,24 @@ describe("readAgentStream", () => {
     )
   })
 
-  it("throws the error event message", async () => {
+  it("throws the error event message with its code", async () => {
     await assert.rejects(
       readAgentStream({
         body: streamFrom([
-          'event: error\ndata: {"type":"error","message":"Falló el modelo"}\n\n',
+          'event: error\ndata: {"type":"error","message":"Falló el modelo","code":"PROVIDER_COOLDOWN"}\n\n',
         ]),
         onEvent: () => undefined,
       }),
-      /Falló el modelo/
+      (error: unknown) => {
+        assert.ok(error instanceof AgentStreamError)
+        assert.equal(error.message, "Falló el modelo")
+        assert.equal(error.code, "PROVIDER_COOLDOWN")
+        return true
+      }
     )
   })
 
-  it("fails when the stream ends without done", async () => {
+  it("fails with STREAM_INCOMPLETE when the stream ends without done", async () => {
     await assert.rejects(
       readAgentStream({
         body: streamFrom([
@@ -88,7 +94,12 @@ describe("readAgentStream", () => {
         ]),
         onEvent: () => undefined,
       }),
-      /sin completarse/
+      (error: unknown) => {
+        assert.ok(error instanceof AgentStreamError)
+        assert.equal(error.code, "STREAM_INCOMPLETE")
+        assert.equal(error.retryable, true)
+        return true
+      }
     )
   })
 })

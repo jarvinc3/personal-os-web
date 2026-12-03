@@ -34,6 +34,14 @@ export async function installTestDom(): Promise<TestDom> {
   // jsdom no implementa scroll ni matchMedia; la app los usa al montar.
   window.Element.prototype.scrollIntoView = () => {}
   window.matchMedia = createMediaQueryList
+  // jsdom no mide layout: los observadores del scroll solo necesitan existir.
+  window.ResizeObserver = TestResizeObserver as unknown as typeof ResizeObserver
+  window.IntersectionObserver =
+    TestIntersectionObserver as unknown as typeof IntersectionObserver
+  Object.defineProperty(window, "innerWidth", {
+    configurable: true,
+    value: 390,
+  })
 
   const container = window.document.createElement("div")
   window.document.body.appendChild(container)
@@ -84,6 +92,21 @@ export async function installTestDom(): Promise<TestDom> {
   return { container, render, pressKey, waitForScreen, cleanup }
 }
 
+class TestResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+class TestIntersectionObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return []
+  }
+}
+
 function installBrowserGlobals(window: DOMWindow): void {
   const globalValues = {
     window,
@@ -98,6 +121,8 @@ function installBrowserGlobals(window: DOMWindow): void {
     getComputedStyle: window.getComputedStyle.bind(window),
     requestAnimationFrame: window.requestAnimationFrame.bind(window),
     cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+    ResizeObserver: window.ResizeObserver,
+    IntersectionObserver: window.IntersectionObserver,
   }
 
   for (const [key, value] of Object.entries(globalValues)) {

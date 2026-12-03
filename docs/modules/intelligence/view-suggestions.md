@@ -4,30 +4,46 @@ La fila muestra hasta tres sugerencias activas del back para la vista actual. Co
 
 ## Dónde aparece
 
-- **Fuera del overlay:** una fila horizontal encima del tab bar, en las vistas que tienen tab bar y no tienen un sheet ni un picker abierto. Si no hay sugerencias, no aparece la fila ni la X: solo queda el control que abre el agente (el `+` del tab bar o el botón del agente). La X al final oculta la fila durante el resto de la sesión en esa vista; no descarta nada.
-- **Dentro del overlay:** la misma fila va encima del composer, siempre con las sugerencias activas aunque la fila exterior se haya ocultado. Cada badge lleva su propia X.
+- **Fuera del overlay:** una fila horizontal encima del tab bar, en las vistas de móvil que tienen tab bar y no tienen un sheet ni un picker abierto. En escritorio no se pinta: la entrada es el modal y el ítem «Agente IA».
+- **Dentro del overlay:** la misma fila va encima del composer, siempre con las sugerencias activas.
 - La fila tiene scroll horizontal y un fundido en los bordes cuando el contenido no cabe. No lleva paginación.
-- Tocar un badge en la fila exterior abre el overlay con `?suggestion=<id>` y deja el prompt de esa sugerencia en el composer. Tocar uno dentro del overlay hace lo mismo sin cerrar nada.
+- La fila fija mide su alto y lo publica en `--view-suggestions-offset`; el contenido de la vista suma ese alto a su relleno inferior, así no tapa la última tarjeta en móvil (#468).
+- Tocar un badge precarga su prompt en el composer; **no lo envía**. Tocar uno dentro del overlay hace lo mismo sin cerrar nada.
 - La fila se oculta mientras hay una hoja (`Drawer`) abierta para no quedar detrás de la hoja. La vista con sheet se atiende dentro del overlay, que calcula su alcance con `route + sheet`.
 
-## Ocultar y descartar
+## Datos del badge
 
-- **Ocultar la fila:** la X de la barra guarda una marca por ruta y vista en `sessionStorage` (`personal-os:view-suggestions-hidden:…`). Vale solo para esa pestaña y esa vista. Al abrir el overlay, las sugerencias siguen visibles.
-- **Descartar una sugerencia:** la X de un badge dentro del overlay abre el `AlertDialog` «¿Descartar esta sugerencia?» con Cancelar y Descartar. Cancelar no cambia nada. Descartar llama al `DELETE`, quita la sugerencia de todas las cachés de la fila y el back no la vuelve a generar para esa vista.
+Cada sugerencia conserva `label` y `prompt`. Cuando el back manda un `badge` estructurado, la fila pinta el dato real:
+
+- `kind: "budget_usage"` con `categoryName` y `percentUsed` → «Alimentación 117%».
+- `kind: "budget_limit"` con `limit` y `currency` → «Tope RD$ 6,500» con `money.ts`.
+
+Si el `badge` falta o no trae el dato, se usa el `label` del modelo. La regla es `viewSuggestionText` y tiene su spec.
+
+## Descartar
+
+- **Cada badge lleva su X**, también en la fila de la página. La X abre el `AlertDialog` «¿Descartar esta sugerencia?» con el cuerpo «No volverá a aparecer en <vista>. Esta acción no se puede deshacer.» y los botones Cancelar / Descartar (rojo).
+- Cancelar no cambia nada. Descartar llama al `DELETE`, quita la sugerencia de todas las cachés de la fila y el back no la vuelve a generar para esa vista.
 - Un fallo al descartar deja el diálogo abierto, muestra un toast y permite reintentar.
+- Ya no existe una X de sesión que oculte la fila entera: el descarte es por sugerencia y persistente.
 - Un fallo al cargar sugerencias deja la fila vacía sin bloquear el chat ni el resto de la vista.
 
-## Alcance y datos
+## Acción de una sugerencia
+
+Una sugerencia puede traer `action`. Al seleccionarla, la card de presupuesto aparece encima de la fila y ofrece Aplicar/Descartar con el mismo cliente de `/api/intelligence/actions` que usa el turno. Tocar el badge sigue precargando el prompt; la acción no se ejecuta sola.
+
+## Alcance
 
 `buildViewSuggestionScope` usa `route` más `view` (el tab de la URL) o `sheet`. No incluye filtros ni entidad, igual que el recurso del back. `viewSuggestionScopeFromContext` reutiliza el contexto del overlay para que las sugerencias de un sheet sean las del sheet.
 
 ## Código
 
-- `src/modules/intelligence/components/view-suggestions-bar.tsx` — fila exterior y ocultado por sesión.
+- `src/modules/intelligence/components/view-suggestions-bar.tsx` — fila exterior y descarte con confirmación.
 - `view-suggestions-row.tsx` — fila reutilizable, scroll, fundido, badges y X.
+- `suggestion-discard-dialog.tsx` — diálogo compartido con la fila exterior y el overlay.
 - `src/modules/intelligence/hooks/use-view-suggestions.ts` — consulta, descarte e invalidación de caché.
-- `src/modules/intelligence/lib/view-suggestions.ts` — alcance, query string y `sessionStorage`, con su spec.
-- `agent-chat-overlay.tsx` — fila interior, prefill desde `?suggestion=` y `AlertDialog`.
-- `agent-chat-host.tsx` — decide cuándo se ve la fila exterior y abre el overlay desde un badge.
+- `src/modules/intelligence/lib/view-suggestions.ts` — alcance y query string, con su spec.
+- `src/modules/intelligence/lib/view-suggestion-label.ts` — texto del badge con dato real, con su spec.
+- `agent-chat-overlay.tsx` — fila interior, precarga desde `?suggestion=` y descarte.
 
 Back: [personal-os-back#358](https://github.com/jarvinc3/personal-os-back/issues/358).

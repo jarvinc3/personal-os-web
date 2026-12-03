@@ -1,7 +1,5 @@
 import type { AgentInvocationContext } from "@/src/modules/intelligence/types/agent-chat.types"
 
-const SESSION_PREFIX = "personal-os:view-suggestions-hidden:"
-
 export type ViewSuggestionScope = {
   route: string
   view?: string
@@ -10,11 +8,6 @@ export type ViewSuggestionScope = {
 
 type SearchParamsLike = {
   get(name: string): string | null
-}
-
-type StorageLike = {
-  getItem(key: string): string | null
-  setItem(key: string, value: string): void
 }
 
 /** La vista de sugerencias es ruta más tab o sheet, sin filtros ni entidad. */
@@ -74,37 +67,4 @@ export function viewSuggestionQueryString(scope: ViewSuggestionScope): string {
     params.set("view", scope.view)
   }
   return params.toString()
-}
-
-function resolveSessionStorage(): StorageLike | null {
-  if (typeof window === "undefined") {
-    return null
-  }
-  try {
-    return window.sessionStorage
-  } catch (error) {
-    if (error instanceof DOMException) {
-      return null
-    }
-    throw new Error("No se pudo leer el almacenamiento de la sesión", {
-      cause: error,
-    })
-  }
-}
-
-export function isViewSuggestionsHidden(
-  scope: ViewSuggestionScope,
-  storage: StorageLike | null = resolveSessionStorage()
-): boolean {
-  return (
-    storage?.getItem(`${SESSION_PREFIX}${viewSuggestionScopeKey(scope)}`) ===
-    "1"
-  )
-}
-
-export function hideViewSuggestions(
-  scope: ViewSuggestionScope,
-  storage: StorageLike | null = resolveSessionStorage()
-): void {
-  storage?.setItem(`${SESSION_PREFIX}${viewSuggestionScopeKey(scope)}`, "1")
 }

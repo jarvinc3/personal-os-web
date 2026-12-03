@@ -1,9 +1,42 @@
 import type {
   AgentConversationAnswer,
+  AgentConversationAction,
   AgentStreamEvent,
 } from "@/src/modules/intelligence/types/agent-chat.types"
 
 const EVENT_SEPARATOR = "\n\n"
+
+export const AGENT_STREAM_ERROR_CODES = {
+  incomplete: "STREAM_INCOMPLETE",
+  invalidEvent: "STREAM_INVALID_EVENT",
+  eventError: "STREAM_EVENT_ERROR",
+} as const
+
+export type AgentStreamErrorCode =
+  (typeof AGENT_STREAM_ERROR_CODES)[keyof typeof AGENT_STREAM_ERROR_CODES]
+
+/**
+ * Fallo del turno que conserva el código real. La vista lo usa para explicar
+ * qué pasó y si conviene reintentar; el mensaje del proveedor no se muestra tal
+ * cual porque puede ser técnico o traer detalles internos.
+ */
+export class AgentStreamError extends Error {
+  readonly code: string
+  readonly retryable: boolean
+
+  constructor(
+    message: string,
+    options: { code: string; retryable: boolean; cause?: unknown }
+  ) {
+    super(
+      message,
+      options.cause === undefined ? undefined : { cause: options.cause }
+    )
+    this.name = "AgentStreamError"
+    this.code = options.code
+    this.retryable = options.retryable
+  }
+}
 
 /** Separa bloques SSE completos y deja el resto para el siguiente trozo. */
 export function splitSseBlocks(buffer: string): {
@@ -27,22 +60,38 @@ export function readSseData(block: string): string | null {
 }
 
 function parseEventData(eventPayload: string): AgentStreamEvent {
-  const parsed: unknown = JSON.parse(eventPayload)
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(eventPayload)
+  } catch (error) {
+    throw new AgentStreamError(
+      "El agente envió un evento que no se puede leer",
+      {
+        code: AGENT_STREAM_ERROR_CODES.invalidEvent,
+        retryable: true,
+        cause: error,
+      }
+    )
+  }
   if (
     typeof parsed !== "object" ||
     parsed === null ||
     Array.isArray(parsed) ||
     typeof (parsed as { type?: unknown }).type !== "string"
   ) {
-    throw new Error("El agente devolvió un evento sin tipo")
+    throw new AgentStreamError("El agente devolvió un evento sin tipo", {
+      code: AGENT_STREAM_ERROR_CODES.invalidEvent,
+      retryable: true,
+    })
   }
   return parsed as AgentStreamEvent
 }
 
 /**
  * Lee el cuerpo SSE del agente y devuelve la respuesta del evento `done`.
- * Si el servidor manda `error`, se lanza con su mensaje para que la vista
- * ofrezca reintentar el mismo turno.
+ * Un cuerpo que termina sin `done` es un corte, no una respuesta vacía: se
+ * lanza para que la vista pueda recuperar el turno con el mismo
+ * `clientMessageId` en vez de tragarse el fallo.
  */
 export async function readAgentStream({
   body,
@@ -66,7 +115,10 @@ export async function readAgentStream({
       }
       const event = parseEventData(eventPayload)
       if (event.type === "error") {
-        throw new Error(event.message)
+        throw new AgentStreamError(event.message, {
+          code: event.code ?? AGENT_STREAM_ERROR_CODES.eventError,
+          retryable: true,
+        })
       }
       onEvent(event)
       if (event.type === "done") {
@@ -98,7 +150,20 @@ export async function readAgentStream({
   }
 
   if (!completed) {
-    throw new Error("La respuesta del agente terminó sin completarse")
+    throw new AgentStreamError(
+      "La respuesta del agente terminó sin completarse",
+      {
+        code: AGENT_STREAM_ERROR_CODES.incomplete,
+        retryable: true,
+      }
+    )
   }
   return completed
+}
+
+/** Acciones que llegaron con un `done`; el historial no las repite por mensaje. */
+export function actionsFromAnswer(
+  answer: AgentConversationAnswer
+): readonly AgentConversationAction[] {
+  return answer.actions ?? []
 }
