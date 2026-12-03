@@ -20,6 +20,7 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -40,6 +41,11 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
   const cycleNote = isCredit
     ? nextCycleNote({ card, locale: display.locale })
     : null
+  // La sombra solo hace falta sobre los tonos claros, donde el blanco pierde contraste.
+  const heroShadowClassName =
+    card.color && needsWhiteTextShadow(card.color)
+      ? "[text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]"
+      : null
 
   return (
     <div className="flex flex-col gap-3">
@@ -66,7 +72,7 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
               <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
                 {isCredit ? "Disponible" : "Saldo"}
               </p>
-              <p className="text-3xl font-bold [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
+              <p className={cn("text-3xl font-bold", heroShadowClassName)}>
                 Sin saldo
               </p>
             </>
@@ -78,7 +84,12 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
                   <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
                     {CARD_HERO_LABEL[hero.kind]}
                   </p>
-                  <p className="text-3xl font-bold tabular-nums [text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]">
+                  <p
+                    className={cn(
+                      "text-3xl font-bold tabular-nums",
+                      heroShadowClassName
+                    )}
+                  >
                     {hero.amount === null
                       ? "Sin saldo"
                       : formatFinanceMoney(hero.amount, {
@@ -131,7 +142,7 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
             return (
               <div
                 key={balance.id}
-                className="flex flex-col gap-2 rounded-2xl bg-white/10 p-3 text-white"
+                className="flex flex-col gap-2 rounded-xl bg-white/10 p-3 text-white"
               >
                 <div className="flex items-center justify-between gap-3 text-xs text-white/70">
                   <span>

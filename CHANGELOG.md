@@ -10,6 +10,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Corregido
 
+- La cara de la tarjeta deja la sombra del monto solo en los colores claros, donde el blanco pierde contraste: usa `needsWhiteTextShadow`, igual que las filas de cuenta. En los colores oscuros y en la tarjeta sin color el monto se lee sin sombra.
+
+### Cambiado
+
+- Los bloques sueltos que corresponden a una fila o a un campo usan el radio del sistema (`rounded-xl`) en vez de `rounded-2xl`: las tarjetas de resumen semanal y patrimonio, las cifras del hero de cuenta e institución, el detalle de la tarjeta, la leyenda del gráfico de anillo, la fila de la app en los ajustes de módulo, la elección de estilo visual y los avisos de la cuenta en las confirmaciones. Las cards, los botones, las pestañas, los campos y los skeletons ya usaban el radio de su primitivo y no cambian.
+
 - La hoja de zona horaria centra la zona guardada al abrirse en móvil y en escritorio. La lista entra al DOM con la hoja, así que el centrado se repite cuando ya existe; la comparación sigue usando la zona del perfil.
 
 - El catálogo de instituciones carga los logos de Banco Popular y Banco Santa Cruz: cada entrada apunta al dominio real del banco. Cuando un logo no carga, `Avatar` oculta la imagen rota y deja solo las iniciales.

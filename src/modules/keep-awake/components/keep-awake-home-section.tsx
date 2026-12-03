@@ -181,7 +181,7 @@ function KeepAwakeStatPill({
     <div
       aria-label={`${stat.label}: ${stat.value}`}
       className={cn(
-        "relative flex items-center rounded-2xl bg-card/50 px-3 py-2",
+        "relative flex items-center rounded-xl bg-card/50 px-3 py-2",
         start ? "justify-start" : "justify-end text-right"
       )}
     >

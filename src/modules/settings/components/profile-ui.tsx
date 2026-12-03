@@ -60,7 +60,7 @@ function ModuleSheetEnableRow({
     <Field
       variant="card"
       orientation="horizontal"
-      className="rounded-2xl px-4 has-[>[data-slot=field-content]]:items-center"
+      className="px-4 has-[>[data-slot=field-content]]:items-center"
       style={activeRowStyle(accentColor, isEnabled)}
     >
       <FieldContent className="gap-0.5">

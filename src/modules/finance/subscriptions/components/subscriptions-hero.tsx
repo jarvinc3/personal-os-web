@@ -97,7 +97,7 @@ export function SubscriptionsHero({
             {byCurrency.map((cost) => (
               <div
                 key={cost.currency}
-                className="flex flex-col items-center rounded-2xl bg-muted/50 px-2 py-1.5"
+                className="flex flex-col items-center rounded-xl bg-muted/50 px-2 py-1.5"
               >
                 <span className="text-xs text-muted-foreground">
                   {cost.currency} · {cost.activeCount} activa

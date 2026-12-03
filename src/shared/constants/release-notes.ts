@@ -14,7 +14,9 @@ export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
     version: "0.100.4",
     highlights: [
-      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
+      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
+      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
+      "Los issues y los PRs nuevos se agregan solos al Project 3.",
     ],
   },
   {

@@ -319,7 +319,7 @@ export function FinanceRingLegend({
               aria-pressed={isActive}
               onClick={() => onSelect(slice.key)}
               className={cn(
-                "flex w-full cursor-pointer items-center gap-2 rounded-2xl px-1.5 py-2 text-left transition-colors sm:gap-3 sm:px-2",
+                "flex w-full cursor-pointer items-center gap-2 rounded-xl px-1.5 py-2 text-left transition-colors sm:gap-3 sm:px-2",
                 isActive ? "bg-muted" : "hover:bg-muted/50"
               )}
             >

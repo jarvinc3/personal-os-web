@@ -297,7 +297,7 @@ export function InstitutionWalletCard({
 
         {isPending ? (
           <PendingSurface
-            className="rounded-2xl bg-black/45"
+            className="rounded-xl bg-black/45"
             spinnerClassName="size-6 text-white"
           />
         ) : null}
