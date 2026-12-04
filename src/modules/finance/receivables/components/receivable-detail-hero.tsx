@@ -1,0 +1,61 @@
+"use client"
+
+import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import {
+  FINANCE_RECEIVABLE_STATUS_LABEL,
+  FINANCE_RECEIVABLE_STATUS_VARIANT,
+  type FinanceReceivable,
+} from "@/src/modules/finance/shared/types/entities"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { HandshakeIcon } from "lucide-react"
+
+type ReceivableDetailHeroProps = {
+  receivable: FinanceReceivable
+  money: FinanceMoneyDisplay
+  locale: string
+  progress: number
+  outstanding: number
+}
+
+/** Collected amount and progress of the receivable. */
+export function ReceivableDetailHero({
+  receivable,
+  money,
+  locale,
+  progress,
+  outstanding,
+}: ReceivableDetailHeroProps) {
+  return (
+    <FinanceProgressHero
+      accent={ACCENT_FALLBACK_COLOR}
+      media={
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/20">
+          <HandshakeIcon className="size-6" />
+        </span>
+      }
+      title={receivable.debtorName}
+      badge={{
+        label: FINANCE_RECEIVABLE_STATUS_LABEL[receivable.status],
+        variant: FINANCE_RECEIVABLE_STATUS_VARIANT[receivable.status],
+      }}
+      subtitle={receivable.description ?? undefined}
+      metricLabel="Cobrado"
+      metricValue={formatFinanceMoney(receivable.paidAmount, money)}
+      progress={progress}
+      startCaption={`${Math.round(progress)}% cobrado`}
+      endCaption={`Total ${formatFinanceMoney(receivable.amount, money)}`}
+      footnote={
+        outstanding > 0
+          ? `Queda por cobrar ${formatFinanceMoney(outstanding, money)}${
+              receivable.dueDate
+                ? ` · vence ${formatCalendarDate(receivable.dueDate, locale)}`
+                : ""
+            }`
+          : undefined
+      }
+    />
+  )
+}
