@@ -17,6 +17,7 @@ export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
       "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
       "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
       "Un mes sin movimientos lo dice sobre la imagen del mes.",
+      "Las pestañas de Planificación se anuncian con su nombre aunque en móvil solo se vea el icono.",
     ],
   },
   {

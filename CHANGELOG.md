@@ -8,7 +8,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - El detalle de un movimiento abre con su cabecera: logo o icono, título, categoría, estado, monto con signo, fecha y cuenta o tarjeta. Confirmar, marcar como pendiente y reversar se eligen en el menú ⋮, y el cuerpo queda para los datos y la trazabilidad (#651).
 - La sección **Programados** de cada mes usa la fila de movimiento dentro de su tarjeta, y un mes sin movimientos lo dice sobre la imagen del mes en vez de dejar un bloque vacío debajo (#651).
-- Las pestañas de Planificación muestran solo su icono en móvil, y los ítems de menú y los elementos pulsables usan cursor de mano (#651).
+- Las pestañas de Planificación muestran solo su icono en móvil y conservan su nombre para el lector de pantalla, y los ítems de menú y los elementos pulsables usan cursor de mano (#651).
 
 ### Eliminado
 

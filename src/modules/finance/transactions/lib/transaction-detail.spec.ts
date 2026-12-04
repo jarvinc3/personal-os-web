@@ -6,6 +6,7 @@ import type { FinanceTransaction } from "@/src/modules/finance/shared/types/enti
 import {
   canConfirmTransaction,
   canUnlockConfirmedTransaction,
+  transactionDetailActions,
   transactionTypeLabel,
 } from "./transaction-detail.ts"
 
@@ -71,6 +72,42 @@ describe("transaction detail actions", () => {
         transaction({ status: "PENDING", editable: "FULL" })
       ),
       false
+    )
+  })
+
+  it("offers Confirmar in the menu of a pending movement", () => {
+    assert.deepEqual(
+      transactionDetailActions(
+        transaction({ status: "PENDING", editable: "FULL" })
+      ),
+      ["edit", "confirm", "delete"]
+    )
+  })
+
+  it("drops Confirmar once the movement is confirmed", () => {
+    assert.deepEqual(transactionDetailActions(transaction({})), [
+      "edit",
+      "unconfirm",
+      "reverse",
+      "delete",
+    ])
+  })
+
+  it("offers Confirmar for a pending transfer and edits it as a transfer", () => {
+    assert.deepEqual(
+      transactionDetailActions(
+        transaction({ type: "TRANSFER", status: "PENDING", editable: "NOTES" })
+      ),
+      ["edit", "confirm", "delete"]
+    )
+  })
+
+  it("leaves only Eliminar on a reversed movement", () => {
+    assert.deepEqual(
+      transactionDetailActions(
+        transaction({ status: "REVERSED", editable: "NONE" })
+      ),
+      ["delete"]
     )
   })
 })
