@@ -22,14 +22,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities"
 import { Badge } from "@/src/shared/components/ui/badge"
 import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/src/shared/components/ui/empty"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
-import {
   Item,
   ItemActions,
   ItemContent,
@@ -40,13 +32,7 @@ import {
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { cn } from "@/src/shared/lib/utils"
-import {
-  CalendarClockIcon,
-  CalendarDaysIcon,
-  HandCoinsIcon,
-  RepeatIcon,
-  Undo2Icon,
-} from "lucide-react"
+import { CalendarDaysIcon, Undo2Icon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
@@ -153,53 +139,45 @@ function ScheduledCommitments({
   }
 
   return (
-    <div className="px-2 pb-3 md:px-0">
-      <SummarySection
-        title="Programados"
-        subtitle="No alteran los totales hasta que se pagan"
-        icon={CalendarClockIcon}
-      >
-        {commitments.map((commitment) => {
-          const CommitmentIcon =
-            commitment.kind === "LOAN" ? HandCoinsIcon : RepeatIcon
-          return (
-            <Item
-              key={commitment.id}
-              render={
-                <Link
-                  href={
-                    commitment.kind === "LOAN"
-                      ? APP_ROUTES.app.financeLoan(commitment.referenceId)
-                      : APP_ROUTES.app.financeSubscription(
-                          commitment.referenceId
-                        )
-                  }
+    <div className="flex flex-col gap-2 px-2 py-3 md:px-0">
+      {commitments.map((commitment) => (
+        <div
+          key={commitment.id}
+          className="overflow-hidden rounded-2xl border border-border"
+        >
+          <Item
+            render={
+              <Link
+                href={
+                  commitment.kind === "LOAN"
+                    ? APP_ROUTES.app.financeLoan(commitment.referenceId)
+                    : APP_ROUTES.app.financeSubscription(commitment.referenceId)
+                }
+              />
+            }
+          >
+            <ItemMedia variant="icon">
+              <CalendarDaysIcon />
+            </ItemMedia>
+            <ItemContent>
+              <ItemTitle>{commitment.name}</ItemTitle>
+              <ItemDescription className="wrap-break-words line-clamp-none text-xs whitespace-normal">
+                {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
+              </ItemDescription>
+            </ItemContent>
+            <ItemActions>
+              <span className="flex flex-col items-end gap-1">
+                <Money
+                  value={commitment.amount}
+                  display={{ ...display, currency: commitment.currency }}
                 />
-              }
-            >
-              <ItemMedia variant="icon">
-                <CommitmentIcon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{commitment.name}</ItemTitle>
-                <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-                  {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <span className="flex flex-col items-end gap-1">
-                  <Money
-                    value={commitment.amount}
-                    display={{ ...display, currency: commitment.currency }}
-                  />
-                  <Badge variant="warning">Programado</Badge>
-                </span>
-                <LinkPendingOverlay />
-              </ItemActions>
-            </Item>
-          )
-        })}
-      </SummarySection>
+                <Badge variant="warning">Programado</Badge>
+              </span>
+              <LinkPendingOverlay />
+            </ItemActions>
+          </Item>
+        </div>
+      ))}
     </div>
   )
 }
@@ -243,31 +221,23 @@ export function FinanceMonthSection({
           className="object-cover"
           priority={isActive}
         />
-        <h2
-          id={headingId}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/55 px-4 py-1 text-sm font-medium text-white shadow-sm"
-        >
-          {month.label}
-        </h2>
+        <div className="absolute top-1/2 left-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
+          <h2
+            id={headingId}
+            className="rounded-full bg-black/55 px-4 py-1 text-sm font-medium text-white shadow-sm"
+          >
+            {month.label}
+          </h2>
+          {scheduled.length === 0 &&
+          month.weeks.every((week) => week.days.length === 0) ? (
+            <p className="rounded-full bg-black/40 px-3 py-0.5 text-[11px] text-white/80">
+              Sin movimientos
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <ScheduledCommitments commitments={scheduled} display={display} />
-
-      {isActive &&
-      scheduled.length === 0 &&
-      month.weeks.every((week) => week.days.length === 0) ? (
-        <Empty className="py-10">
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <CalendarDaysIcon />
-            </EmptyMedia>
-            <EmptyTitle>Sin movimientos este mes</EmptyTitle>
-            <EmptyDescription>
-              No hay movimientos ni compromisos programados.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
-      ) : null}
 
       {month.weeks.map((week) => {
         return (

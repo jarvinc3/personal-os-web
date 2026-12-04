@@ -227,21 +227,21 @@ export function FinancePlanningList({
       ) : null}
 
       <Tabs {...tabsBehavior} className="w-full gap-6">
-        <TabsList className="h-auto w-full justify-start overflow-x-auto overflow-y-hidden rounded-2xl p-1">
+        <TabsList className="w-full justify-start overflow-x-auto overflow-y-hidden rounded-2xl">
           {PLANNING_TAB_ITEMS.map(({ value, label, icon: Icon, color }) => {
             const isSelected = tab === value
             return (
               <TabsTrigger
                 key={value}
                 value={value}
-                className="gap-1 rounded-xl px-1 py-1.5 max-sm:h-auto max-sm:flex-col max-sm:gap-0.5"
+                className="gap-1 rounded-full px-1 py-1.5 max-sm:h-auto max-sm:flex-col max-sm:gap-0.5"
               >
                 <Icon
                   data-icon="inline-start"
                   className="size-5 shrink-0"
                   style={{ color: isSelected ? undefined : color }}
                 />
-                <span className="text-xs leading-tight max-sm:text-[11px]">
+                <span className="hidden text-xs leading-tight max-sm:text-[11px] md:block">
                   {label}
                 </span>
               </TabsTrigger>

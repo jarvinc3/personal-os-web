@@ -4,7 +4,6 @@ import { useAuthGuard } from "@/src/modules/auth"
 import {
   FinanceHomeMonthSummary,
   FinanceHomeWeeklySummary,
-  QuickEntryBar,
 } from "@/src/modules/finance"
 import { KeepAwakeHomeSection } from "@/src/modules/keep-awake"
 import { useProfile } from "@/src/modules/settings"
@@ -37,8 +36,6 @@ function HomeScreenBody() {
       <FinanceHomeMonthSummary />
 
       <FinanceHomeWeeklySummary />
-
-      <QuickEntryBar />
 
       <KeepAwakeHomeSection />
     </div>

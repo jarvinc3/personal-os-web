@@ -38,15 +38,21 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money"
 import {
+  canReverseTransaction,
   formatTransactionDate,
   isTransferTransaction,
 } from "@/src/modules/finance/shared/lib/transactions-query"
 import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/link-transaction-sheet"
 import { TransactionDetailActions } from "@/src/modules/finance/transactions/components/transaction-detail-actions"
 import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail-facts"
+import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail-header"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-signal-trace"
-import { TransactionDetailLinks } from "@/src/modules/finance/transactions/components/transaction-detail-links"
+import {
+  TransactionDetailLinks,
+  TransactionDuplicateAlert,
+} from "@/src/modules/finance/transactions/components/transaction-detail-links"
 import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-reversal-notice"
+import { canUnlockConfirmedTransaction } from "@/src/modules/finance/transactions/lib/transaction-detail"
 import { canEditTransaction } from "@/src/modules/finance/transactions/lib/transaction-edit"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -366,6 +372,26 @@ function TransactionDetailScreenBody({
           },
         ]
       : []),
+    ...(canUnlockConfirmedTransaction(tx)
+      ? [
+          {
+            id: "unconfirm",
+            title: "Marcar como pendiente",
+            icon: ClockIcon,
+            onPress: () => setUnconfirmOpen(true),
+          },
+        ]
+      : []),
+    ...(canReverseTransaction(tx)
+      ? [
+          {
+            id: "reverse",
+            title: "Reversar",
+            icon: RotateCcwIcon,
+            onPress: () => setReverseOpen(true),
+          },
+        ]
+      : []),
     {
       id: "delete",
       title: "Eliminar",
@@ -378,7 +404,7 @@ function TransactionDetailScreenBody({
   return (
     <>
       {detailQuery.error ? (
-        <div className="mx-4 mb-3">
+        <div className="mb-3">
           <ErrorState
             message={financeLoadErrorMessage(detailQuery.error)}
             onRetry={() => void detailQuery.refetch()}
@@ -387,28 +413,27 @@ function TransactionDetailScreenBody({
         </div>
       ) : null}
 
-      <TransactionDetailLinks
-        transaction={tx}
-        merging={mergeMutation.isPending}
-        markingNotDuplicate={notDuplicateMutation.isPending}
-        unlinking={unlinkMutation.isPending}
-        onOpenMerge={() => setMergeOpen(true)}
-        onMarkNotDuplicate={() => void onNotDuplicate()}
-        onOpenLink={() => setLinkOpen(true)}
-        onOpenUnlink={() => setUnlinkOpen(true)}
-      />
+      <div className="flex flex-col gap-4">
+        <TransactionDetailHeader
+          transaction={tx}
+          display={display}
+          categories={categories}
+        />
 
-      <TransactionReversalNotice
-        transaction={tx}
-        onOpenOriginal={(id) =>
-          router.push(APP_ROUTES.app.financeTransaction(id))
-        }
-      />
+        <TransactionReversalNotice
+          transaction={tx}
+          onOpenOriginal={(id) =>
+            router.push(APP_ROUTES.app.financeTransaction(id))
+          }
+        />
 
-      <div className="mx-4 flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">
-          {formatTransactionDate(tx.transactionDate, display.locale)}
-        </p>
+        <TransactionDuplicateAlert
+          transaction={tx}
+          merging={mergeMutation.isPending}
+          markingNotDuplicate={notDuplicateMutation.isPending}
+          onOpenMerge={() => setMergeOpen(true)}
+          onMarkNotDuplicate={() => void onNotDuplicate()}
+        />
 
         <TransactionDetailFacts
           transaction={tx}
@@ -421,6 +446,13 @@ function TransactionDetailScreenBody({
           merchant={merchant}
         />
 
+        <TransactionDetailLinks
+          transaction={tx}
+          unlinking={unlinkMutation.isPending}
+          onOpenLink={() => setLinkOpen(true)}
+          onOpenUnlink={() => setUnlinkOpen(true)}
+        />
+
         <TransactionSignalTrace transaction={tx} />
 
         <TransactionDetailActions
@@ -429,15 +461,7 @@ function TransactionDetailScreenBody({
           confirming={
             confirmMutation.isPending || confirmTransferMutation.isPending
           }
-          unconfirming={
-            unconfirmMutation.isPending || unconfirmTransferMutation.isPending
-          }
-          reversing={
-            reverseMutation.isPending || reverseTransferMutation.isPending
-          }
           onConfirm={() => void onConfirm()}
-          onUnconfirm={() => setUnconfirmOpen(true)}
-          onReverse={() => setReverseOpen(true)}
         />
       </div>
 

@@ -4,7 +4,9 @@ Rutas: `/finance/transactions` (lista paginada), `/finance/transactions/new`, `/
 
 GET paginado con filtros del DTO. Detalle GET `:id`. Create DEBIT/CREDIT, transfers `POST /transfers` (nunca `type: TRANSFER` en create), PATCH, confirm, reverse, DELETE. La edición de una transferencia usa `PATCH /transfers/:id`.
 
-Copy “Completado” = `CONFIRMED`. La etiqueta del destino sigue al tipo: “Desde” en un gasto, “Destino” en un ingreso. Las acciones del detalle viven en el ⋮ (`RecordOptionsSheet`): "Editar movimiento" o "Editar transferencia" navega a `/edit`, y "Eliminar" confirma con un `AlertDialog`.
+Copy “Completado” = `CONFIRMED`. La etiqueta del destino sigue al tipo: “Desde” en un gasto, “Destino” en un ingreso. Las acciones del detalle viven en el ⋮ (`RecordOptionsSheet`): "Editar movimiento" o "Editar transferencia" navega a `/edit`, "Marcar como pendiente" y "Reversar" aparecen cuando el movimiento lo permite y cada una confirma en su diálogo, y "Eliminar" confirma con un `AlertDialog`.
+
+El detalle abre con su cabecera: logo del comercio o icono de la categoría, título, categoría como chip, estado, monto con su signo, fecha y cuenta o tarjeta. Debajo quedan los datos, la trazabilidad de la señal y los vínculos.
 
 Alta guiada (solo en crear): la categoría abre primero; al elegirla, el monto toma el foco con el modo guardado en `module_config.finance.amountEntry` (teclado o calculadora persistente); al confirmar el monto abre el selector de cuenta o tarjeta. En una transferencia el orden es origen, destino y monto.
 
@@ -17,6 +19,8 @@ Las fechas se muestran con la abreviatura corta en español de la app (`18 sep 2
 La hora de un movimiento se lee en la zona horaria del perfil, también si el navegador está en otra zona: la lista, el detalle y el formulario muestran la misma hora del día y el mismo día local cerca de la medianoche (`toUserWallClock` sobre el instante que guarda el API).
 
 La lista de Movimientos suma a cada mes una sección **Programados** con la próxima cuota de cada préstamo y los cobros futuros de las suscripciones. Son avisos: no cambian los saldos ni los totales del mes, y desaparecen cuando el pago registra la siguiente fecha. Una suscripción sin método de pago se distingue en la fila.
+
+Cada mes pinta su imagen con el nombre encima; si no hay movimientos ni compromisos programados, la imagen dice «Sin movimientos».
 
 Un movimiento `REVERSED` lleva la etiqueta “Revertido” en la lista y el detalle, sin sumar a los totales; si tiene un movimiento vinculado, el detalle enlaza al original.
 

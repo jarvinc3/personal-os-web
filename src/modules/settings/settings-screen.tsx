@@ -222,10 +222,7 @@ function SettingsScreenBody() {
           <ItemGroup className="gap-0">
             <Item
               variant="plain"
-              className={cn(
-                "min-h-[52px] px-3 py-3",
-                isPending && "opacity-50"
-              )}
+              className={cn("min-h-13 px-3 py-3", isPending && "opacity-50")}
               aria-disabled={isPending || undefined}
               render={
                 <button

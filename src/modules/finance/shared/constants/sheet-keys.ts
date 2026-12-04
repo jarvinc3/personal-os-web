@@ -19,7 +19,6 @@ export const FINANCE_SHEET_KEYS = {
   merchantCreate: "merchant-create-sheet",
   installmentDetail: "installment-detail-sheet",
   statementPassword: "statement-password-sheet",
-  quickEntryPreview: "quick-entry-preview-sheet",
   linkTransaction: "link-transaction-sheet",
   instrumentMovementsFilters: "instrument-movements-filters",
   merchantMerge: "merchant-merge-sheet",
