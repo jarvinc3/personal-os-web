@@ -9,6 +9,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - La pantalla de Inteligencia se parte por bloque visual: la tarjeta de Gmail y su canal en vivo, las pestañas, la lista de correos y el detalle del mensaje viven en sus propios archivos. Mismo comportamiento, textos y rutas (#587).
 - Las pantallas de administración de roles y de la cola de conocimiento separan su estado, su cálculo y sus confirmaciones. Cada rol y cada estado de la cola se ven y se comportan igual; ya no suman avisos de tamaño, complejidad ni ternarios anidados en ESLint (#588).
 
+## [0.100.9] - 2026-12-03
+
+### Cambiado
+
+- El detalle de cuentas, tarjetas, instituciones, estados de cuenta, préstamos, comercios, cobros y metas de ahorro separa sus bloques visuales, su cálculo y sus acciones en piezas propias. Misma pantalla, mismos textos y mismas rutas; ya no suman avisos de tamaño, complejidad ni ternarios anidados en ESLint (#585, #586).
+
 ## [0.100.8] - 2026-12-03
 
 ### Corregido
