@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.10",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
+    ],
+  },
+  {
     version: "0.100.9",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",

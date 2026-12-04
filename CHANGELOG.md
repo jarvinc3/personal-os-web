@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.10] - 2026-12-03
+
+### Cambiado
+
+- La pantalla de Inteligencia se parte por bloque visual: la tarjeta de Gmail y su canal en vivo, las pestañas, la lista de correos y el detalle del mensaje viven en sus propios archivos. Mismo comportamiento, textos y rutas (#587).
+- Las pantallas de administración de roles y de la cola de conocimiento separan su estado, su cálculo y sus confirmaciones. Cada rol y cada estado de la cola se ven y se comportan igual; ya no suman avisos de tamaño, complejidad ni ternarios anidados en ESLint (#588).
+
 ## [0.100.9] - 2026-12-03
 
 ### Cambiado
