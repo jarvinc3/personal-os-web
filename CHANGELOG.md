@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.11] - 2026-12-04
+
+### Cambiado
+
+- El detalle de un movimiento abre con su cabecera: logo o icono, título, categoría, estado, monto con signo, fecha y cuenta o tarjeta. Confirmar, marcar como pendiente y reversar se eligen en el menú ⋮, y el cuerpo queda para los datos y la trazabilidad (#651).
+- La sección **Programados** de cada mes usa la fila de movimiento dentro de su tarjeta, y un mes sin movimientos lo dice sobre la imagen del mes en vez de dejar un bloque vacío debajo (#651).
+- Las pestañas de Planificación muestran solo su icono en móvil, y los ítems de menú y los elementos pulsables usan cursor de mano (#651).
+
+### Eliminado
+
+- La entrada rápida desaparece de Inicio y de Movimientos, con su hoja de vista previa y su hook. El cliente ya no llama a `/finance/quick-entry/parse` (#651).
+
 ## [0.100.10] - 2026-12-03
 
 ### Cambiado

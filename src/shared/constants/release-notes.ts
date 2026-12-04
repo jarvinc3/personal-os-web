@@ -12,6 +12,14 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.11",
+    highlights: [
+      "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
+      "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
+      "Un mes sin movimientos lo dice sobre la imagen del mes.",
+    ],
+  },
+  {
     version: "0.100.10",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
