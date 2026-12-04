@@ -12,7 +12,6 @@ type IntelligenceMessageContentProps = {
   data: AiEmailMessageDetail
 }
 
-/** Loaded message: summary, classification, signal and provenance. */
 export function IntelligenceMessageContent({
   data,
 }: IntelligenceMessageContentProps) {

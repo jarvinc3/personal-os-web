@@ -20,7 +20,6 @@ type KnowledgePromoteDialogProps = {
   admin: KnowledgeAdminState
 }
 
-/** Confirmation of promoting one knowledge item to everyone. */
 export function KnowledgePromoteDialog({ admin }: KnowledgePromoteDialogProps) {
   return (
     <AlertDialog

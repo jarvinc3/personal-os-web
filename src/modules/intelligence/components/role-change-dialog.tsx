@@ -21,7 +21,6 @@ type RoleChangeDialogProps = {
   roles: AdminRolesState
 }
 
-/** Confirmation of a role change, with what the account gains or loses. */
 export function RoleChangeDialog({ roles }: RoleChangeDialogProps) {
   const { request, change } = roles
 

@@ -22,7 +22,6 @@ type IntelligenceMessagesOptions = {
   onStatusChange: (status: MessageStatusFilter) => void
 }
 
-/** Filters, pagination and rate-limit retries of the messages list. */
 export function useIntelligenceMessages({
   intelligence,
   reviewRequiredCount,

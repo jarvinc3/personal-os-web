@@ -15,7 +15,6 @@ type MessagesRateLimitAlertProps = {
   onRetry: () => void
 }
 
-/** Notice that the API is rate-limiting the messages list. */
 export function MessagesRateLimitAlert({
   retrying,
   onRetry,

@@ -23,7 +23,6 @@ type GmailActionsMenuProps = {
   onRequestReset: () => void
 }
 
-/** Sync, reconnect and reset of the connected mailbox. */
 export function GmailActionsMenu({
   syncBusy,
   connectBusy,

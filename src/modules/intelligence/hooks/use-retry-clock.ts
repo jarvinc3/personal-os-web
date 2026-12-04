@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react"
 
-/** Wall clock that ticks once the retry is scheduled; null until it is. */
 export function useRetryClock(retryAt: number | undefined) {
   const [clock, setClock] = useState<{
     retryAt: number | undefined

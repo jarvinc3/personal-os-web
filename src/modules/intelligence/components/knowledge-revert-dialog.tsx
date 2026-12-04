@@ -20,7 +20,6 @@ type KnowledgeRevertDialogProps = {
   admin: KnowledgeAdminState
 }
 
-/** Confirmation of reverting one promoted knowledge item. */
 export function KnowledgeRevertDialog({ admin }: KnowledgeRevertDialogProps) {
   return (
     <AlertDialog

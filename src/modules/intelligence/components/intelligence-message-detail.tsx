@@ -33,7 +33,6 @@ type IntelligenceMessageDetailProps = {
   onOpenChange: (open: boolean) => void
 }
 
-/** Drawer with the message summary, classification and provenance. */
 export function IntelligenceMessageDetail({
   messageId,
   open,

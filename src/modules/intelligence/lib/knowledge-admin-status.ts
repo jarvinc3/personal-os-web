@@ -12,7 +12,6 @@ type KnowledgeAdminStatusInput = {
   groupCount: number
 }
 
-/** Which state the knowledge admin queue shows, in the order it resolves. */
 export function resolveKnowledgeAdminStatus({
   rolePending,
   roleSuccess,

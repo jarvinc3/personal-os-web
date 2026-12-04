@@ -25,7 +25,6 @@ type RoleRowProps = {
   onSelectRole: (role: AiRole) => void
 }
 
-/** One account with its role selector. */
 export function RoleRow({
   account,
   selectedRole,

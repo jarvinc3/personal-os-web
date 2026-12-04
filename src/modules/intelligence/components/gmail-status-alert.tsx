@@ -22,7 +22,6 @@ type GmailStatusAlertProps = {
   onPrimary: () => void
 }
 
-/** Current Gmail state, its retry countdown and the primary action. */
 export function GmailStatusAlert({
   status,
   retryAt,

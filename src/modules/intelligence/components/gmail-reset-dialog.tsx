@@ -19,7 +19,6 @@ type GmailResetDialogProps = {
   onConfirm: () => void
 }
 
-/** Confirmation of wiping the imported mail before syncing again. */
 export function GmailResetDialog({
   open,
   onOpenChange,

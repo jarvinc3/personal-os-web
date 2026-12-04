@@ -22,7 +22,6 @@ type EmailSocketBadgeProps = {
   status: EmailSocketStatus
 }
 
-/** Live channel of the email sync, with its label and icon. */
 export function EmailSocketBadge({ status }: EmailSocketBadgeProps) {
   const StatusIcon = EMAIL_SOCKET_ICONS[status]
 

@@ -17,7 +17,6 @@ type RolesListProps = {
   roles: AdminRolesState
 }
 
-/** Loading, failed and empty states of the roles list, or its rows. */
 export function RolesList({ roles }: RolesListProps) {
   if (roles.query.isPending) {
     return (

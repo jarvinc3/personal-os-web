@@ -10,7 +10,6 @@ import {
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { useState } from "react"
 
-/** Queries, Gmail view model and message list of the intelligence screen. */
 export function useIntelligenceScreen() {
   const formatLocale = useFormatLocale()
   const [messageQuery, setMessageQuery] = useState("")

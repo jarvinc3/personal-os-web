@@ -38,7 +38,6 @@ type KnowledgeAdminQueueProps = {
   admin: KnowledgeAdminState
 }
 
-/** Queue states and the knowledge groups with their promote or revert actions. */
 export function KnowledgeAdminQueue({ admin }: KnowledgeAdminQueueProps) {
   if (admin.status === "loading") {
     return (

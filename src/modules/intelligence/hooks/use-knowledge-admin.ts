@@ -12,7 +12,6 @@ import { resolveKnowledgeAdminStatus } from "@/src/modules/intelligence/lib/know
 import type { KnowledgeItem } from "@/src/modules/intelligence/types/knowledge.types"
 import { useState } from "react"
 
-/** Role check, knowledge queue and its promote or revert confirmations. */
 export function useKnowledgeAdmin() {
   const roleQuery = useIntelligenceRole()
   const isAdmin = roleQuery.data === "ADMIN"

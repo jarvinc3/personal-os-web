@@ -37,7 +37,6 @@ export type IntelligenceGmailView = {
   }
 }
 
-/** Color of the status glyph in the Gmail card. */
 export function gmailStatusToneClass(status: GmailStatus): string {
   if (status.tone === "warning") {
     return "text-amber-600"
@@ -133,7 +132,6 @@ function retryAtFor(connection: IntelligenceConnection) {
   return undefined
 }
 
-/** Gmail card model: connection state, import scope and coverage badges. */
 export function buildIntelligenceGmailView({
   dashboard,
   oauthDiagnostics,

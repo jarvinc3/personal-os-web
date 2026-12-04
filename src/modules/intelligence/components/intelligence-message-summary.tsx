@@ -31,7 +31,6 @@ type IntelligenceMessageSummaryProps = {
   formatLocale: string
 }
 
-/** One-line summary and the three text versions of the message. */
 export function IntelligenceMessageSummary({
   data,
   lastClassification,

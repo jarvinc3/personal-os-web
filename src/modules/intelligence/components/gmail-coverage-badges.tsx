@@ -8,7 +8,6 @@ type GmailCoverageBadgesProps = {
   formatLocale: string
 }
 
-/** Imported, recent and import-window coverage of the mailbox. */
 export function GmailCoverageBadges({
   view,
   formatLocale,

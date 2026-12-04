@@ -27,7 +27,6 @@ type IntelligenceMessagesTabProps = {
   onOpenMessage: (messageId: string) => void
 }
 
-/** Messages tab: rate limit, list states, filters and rows. */
 export function IntelligenceMessagesTab({
   messages,
   formatLocale,

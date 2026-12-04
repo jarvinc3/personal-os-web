@@ -4,11 +4,9 @@ type MessageRepresentationProps = {
   title: string
   description?: string
   value: string | null | undefined
-  /** Cuerpos largos o crudos se leen en su propia caja, sin estirar la hoja. */
   scrolls?: boolean
 }
 
-/** One of the three text versions of the message. */
 export function MessageRepresentation({
   title,
   description,

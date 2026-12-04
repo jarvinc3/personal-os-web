@@ -28,7 +28,6 @@ type IntelligenceGmailSectionProps = {
   onReset: () => Promise<void>
 }
 
-/** Gmail card: connection status, live channel, coverage and actions. */
 export function IntelligenceGmailSection({
   gmail,
   emailSocketStatus,

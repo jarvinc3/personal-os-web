@@ -19,7 +19,6 @@ type IntelligenceMessageProvenanceProps = {
   data: AiEmailMessageDetail
 }
 
-/** Observations and verifications attached to the original email. */
 export function IntelligenceMessageProvenance({
   data,
 }: IntelligenceMessageProvenanceProps) {

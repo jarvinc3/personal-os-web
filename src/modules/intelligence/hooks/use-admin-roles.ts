@@ -13,7 +13,6 @@ type RoleChangeRequest = {
   role: AiRole
 }
 
-/** Role list, pending change and its confirmation. */
 export function useAdminRoles() {
   const { rolesQuery, updateRoleMutation } = useAiRoles()
   const [request, setRequest] = useState<RoleChangeRequest | null>(null)

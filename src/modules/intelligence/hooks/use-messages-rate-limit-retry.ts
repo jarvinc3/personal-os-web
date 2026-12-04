@@ -13,7 +13,6 @@ type MessagesRateLimitRetryOptions = {
   retry: () => void
 }
 
-/** Retries the messages list with a bounded wait while the API rate-limits it. */
 export function useMessagesRateLimitRetry({
   error,
   retryInProgress,

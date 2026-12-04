@@ -21,7 +21,6 @@ type IntelligenceMessageClassificationProps = {
   observations: readonly MessageObservation[]
 }
 
-/** Automatic classifications proposed for the message. */
 export function IntelligenceMessageClassification({
   observations,
 }: IntelligenceMessageClassificationProps) {

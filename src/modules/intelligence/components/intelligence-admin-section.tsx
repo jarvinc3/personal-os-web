@@ -17,7 +17,6 @@ type IntelligenceAdminSectionProps = {
   role: IntelligenceDashboard["role"]
 }
 
-/** Admin-only links to roles and the knowledge queue. */
 export function IntelligenceAdminSection({
   role,
 }: IntelligenceAdminSectionProps) {

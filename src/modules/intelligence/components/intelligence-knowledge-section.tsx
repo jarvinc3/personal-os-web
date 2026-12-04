@@ -12,7 +12,6 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { BrainCircuit, ChevronRightIcon } from "lucide-react"
 import Link from "next/link"
 
-/** Link to the knowledge explorer. */
 export function IntelligenceKnowledgeSection() {
   return (
     <SummarySection title="Conocimiento" icon={BrainCircuit}>

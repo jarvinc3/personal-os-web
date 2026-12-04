@@ -1,4 +1,3 @@
-/** Countdown label of a scheduled retry. */
 export function formatRetryCountdown(retryAt: number, now: number | null) {
   if (now === null) {
     return "calculando la espera"

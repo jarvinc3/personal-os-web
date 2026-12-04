@@ -33,7 +33,6 @@ type MessagesListProps = {
   }
 }
 
-/** Loaded messages, with their pagination and page error. */
 export function MessagesList({
   messages,
   formatLocale,

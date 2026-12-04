@@ -41,7 +41,6 @@ type MessageFilterControlsProps = {
   onStatusChange: (status: MessageStatusFilter) => void
 }
 
-/** Search and status filters of the messages list. */
 export function MessageFilterControls({
   query,
   status,

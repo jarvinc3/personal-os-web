@@ -20,7 +20,6 @@ type IntelligenceTabsProps = {
   onOpenMessage: (messageId: string) => void
 }
 
-/** Messages, review and analysis tabs of the connected mailbox. */
 export function IntelligenceTabs({
   connected,
   messages,

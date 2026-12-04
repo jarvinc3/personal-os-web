@@ -18,7 +18,6 @@ type MessagesListStatesProps = {
   onRetry: () => void
 }
 
-/** Loading, failed and empty states of the messages list. */
 export function MessagesListStates({
   state,
   onRetry,

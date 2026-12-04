@@ -15,7 +15,6 @@ type GmailConnectEmptyProps = {
   onConnect: () => void
 }
 
-/** Empty state of a mailbox that was never connected. */
 export function GmailConnectEmpty({
   connectBusy,
   onConnect,

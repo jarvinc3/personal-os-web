@@ -15,7 +15,6 @@ type IntelligenceScreenErrorProps = {
   onRetry: () => void
 }
 
-/** Failed dashboard load of the intelligence screen. */
 export function IntelligenceScreenError({
   onRetry,
 }: IntelligenceScreenErrorProps) {
