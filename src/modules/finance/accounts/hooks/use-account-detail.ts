@@ -28,7 +28,6 @@ import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone
 import { appToast } from "@/src/shared/lib/app-toast"
 import { useQueries } from "@tanstack/react-query"
 
-/** Everything the account detail reads and derives from the finance queries. */
 export function useAccountDetail(accountId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {

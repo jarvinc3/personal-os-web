@@ -14,7 +14,6 @@ type SavingsGoalDetailHeroProps = {
   footnote: string | undefined
 }
 
-/** Saved amount and progress of the savings goal. */
 export function SavingsGoalDetailHero({
   goal,
   money,

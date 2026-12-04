@@ -73,12 +73,11 @@ function buildGoalOptions({
       icon: Trash2Icon,
       destructive: true,
       disabled: actions.deletePending,
-      onPress: actions.openGoalDelete,
+      onPress: actions.requestGoalDelete,
     },
   ]
 }
 
-/** Options, confirmations and sheets of the savings goal detail. */
 export function SavingsGoalDetailOverlays({
   goal,
   money,

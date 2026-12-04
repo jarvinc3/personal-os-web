@@ -31,10 +31,6 @@ export type RecordRemovalDialogsProps = {
   archiveDialog?: RecordRemovalDialog
 }
 
-/**
- * Confirmation pair of a record detail: deleting it for good, and archiving it
- * when the record supports archiving.
- */
 export function RecordRemovalDialogs({
   name,
   deleteDescription,

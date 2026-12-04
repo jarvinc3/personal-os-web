@@ -28,7 +28,6 @@ type LoanRemovalOptions = {
   closeOptions: () => void
 }
 
-/** Archiving and deleting a loan, with their confirmation state. */
 export function useLoanRemoval({
   loan,
   title,
@@ -108,7 +107,11 @@ export function useLoanRemoval({
   return {
     dialogs: { name: title, deleteDialog, archiveDialog },
     busy: archiveLoan.isPending || deleteLoan.isPending,
-    openDelete: () => setDeleteOpen(true),
-    openArchive: () => setArchiveOpen(true),
+    requestDelete() {
+      setDeleteOpen(true)
+    },
+    requestArchive() {
+      setArchiveOpen(true)
+    },
   }
 }

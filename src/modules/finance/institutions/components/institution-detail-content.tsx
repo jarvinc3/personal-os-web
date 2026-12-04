@@ -52,7 +52,6 @@ type InstitutionDetailContentProps = {
   }
 }
 
-/** Hero, irregularities and product tabs of the institution detail. */
 export function InstitutionDetailContent({
   institution,
   accent,

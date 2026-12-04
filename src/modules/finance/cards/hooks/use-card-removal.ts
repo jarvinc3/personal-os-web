@@ -27,7 +27,6 @@ type CardRemovalOptions = {
   closeOptions: () => void
 }
 
-/** Archiving and deleting a card, with their confirmation state. */
 export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
   const router = useRouter()
   const queryClient = useQueryClient()
@@ -103,7 +102,11 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
   return {
     dialogs: { name: card?.name ?? "", deleteDialog, archiveDialog },
     busy: archiveCard.isPending || deleteCard.isPending,
-    openDelete: () => setDeleteOpen(true),
-    openArchive: () => setArchiveOpen(true),
+    requestDelete() {
+      setDeleteOpen(true)
+    },
+    requestArchive() {
+      setArchiveOpen(true)
+    },
   }
 }

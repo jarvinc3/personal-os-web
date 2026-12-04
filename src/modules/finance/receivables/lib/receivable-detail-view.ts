@@ -19,7 +19,6 @@ export type ReceivableDetailView = {
   backHref: string
 }
 
-/** Derived values of the receivable detail: money, progress and outstanding. */
 export function buildReceivableDetailView({
   receivable,
   display,

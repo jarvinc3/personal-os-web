@@ -21,7 +21,6 @@ import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 
-/** Line decisions and the final apply or discard of a statement import. */
 export function useStatementImportActions(
   importId: string,
   statement: FinanceStatementImport | null

@@ -18,7 +18,6 @@ import type { FinanceTransaction } from "@/src/modules/finance/shared/types/enti
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMemo } from "react"
 
-/** Merchant, its duplicates and its movements, as the detail reads them. */
 export function useMerchantDetail(merchantId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = useMemo(

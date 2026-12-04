@@ -134,8 +134,8 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
           onAdjustBalance: () => sheets.balance.setOpen(true),
           onReconcile: () => sheets.reconciliation.setOpen(true),
           onHistory: () => sheets.history.setOpen(true),
-          onArchive: removal.openArchive,
-          onDelete: removal.openDelete,
+          onArchive: removal.requestArchive,
+          onDelete: removal.requestDelete,
         }}
       />
 

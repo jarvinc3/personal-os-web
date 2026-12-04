@@ -16,7 +16,6 @@ type InstitutionDetailOptionsProps = {
   actions: InstitutionOptionActions
 }
 
-/** Options sheet of the institution detail. */
 export function InstitutionDetailOptions({
   open,
   onOpenChange,

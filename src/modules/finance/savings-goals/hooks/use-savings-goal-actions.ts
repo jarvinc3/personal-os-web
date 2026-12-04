@@ -31,7 +31,6 @@ type SavingsGoalActionsOptions = {
   closeOptions: () => void
 }
 
-/** Deleting the goal or one of its contributions, with their confirmations. */
 export function useSavingsGoalActions({
   goal,
   contributions,
@@ -101,7 +100,9 @@ export function useSavingsGoalActions({
 
   return {
     dialogs: { name: goal?.name ?? "", deleteDialog },
-    openGoalDelete: () => setGoalDeleteOpen(true),
+    requestGoalDelete() {
+      setGoalDeleteOpen(true)
+    },
     contributionMenu: {
       open: contributionMenu.open,
       sheetId: contributionMenu.sheetId,

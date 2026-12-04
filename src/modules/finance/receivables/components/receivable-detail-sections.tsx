@@ -48,7 +48,6 @@ type ReceivableDetailSectionsProps = {
   onRegisterPayment: () => void
 }
 
-/** Payment action and collected installments of the receivable. */
 export function ReceivableDetailSections({
   money,
   locale,

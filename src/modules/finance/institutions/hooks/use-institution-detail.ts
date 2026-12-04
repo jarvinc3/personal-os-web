@@ -23,7 +23,6 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/app-toast"
 import { useMemo } from "react"
 
-/** Everything the institution detail reads and derives from the queries. */
 export function useInstitutionDetail(institutionId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = useMemo(

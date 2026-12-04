@@ -80,7 +80,6 @@ function buildLoanDetailOptions({
   ]
 }
 
-/** Options, confirmations and sheets of the loan detail. */
 export function LoanDetailOverlays({
   loan,
   money,

@@ -21,7 +21,6 @@ type AccountMovementSourcesInput = {
   cards: readonly FinanceCard[]
 }
 
-/** The account itself plus its debit cards, the sources of its movements. */
 export function accountMovementSources({
   accountId,
   cards,
@@ -56,7 +55,6 @@ export type AccountDetailView = {
   backHref: string
 }
 
-/** Derived values of the account detail: money, month totals and alerts. */
 export function buildAccountDetailView({
   accountId,
   account,

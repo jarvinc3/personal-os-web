@@ -12,7 +12,6 @@ type StatementImportStatusProps = {
   statement: FinanceStatementImport
 }
 
-/** Waiting or failed read of the statement, before its lines are reviewed. */
 export function StatementImportStatus({
   statement,
 }: StatementImportStatusProps) {

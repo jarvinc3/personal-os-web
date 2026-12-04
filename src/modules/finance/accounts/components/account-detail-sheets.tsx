@@ -22,7 +22,6 @@ type AccountDetailSheetsProps = {
   sheets: AccountDetailSheetParams
 }
 
-/** Form, balance, history and reconciliation sheets of the account. */
 export function AccountDetailSheets({
   account,
   institutions,

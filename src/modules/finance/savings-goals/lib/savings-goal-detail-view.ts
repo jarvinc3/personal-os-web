@@ -48,7 +48,6 @@ function goalFootnote({
   return undefined
 }
 
-/** Derived values of the savings goal detail: money, progress and footnote. */
 export function buildSavingsGoalDetailView({
   goal,
   display,

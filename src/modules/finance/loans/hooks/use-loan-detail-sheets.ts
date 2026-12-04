@@ -12,7 +12,6 @@ type LoanDetailSheetsOptions = {
   installmentsPending: boolean
 }
 
-/** Sheets opened from the loan detail, with the installment each one shows. */
 export function useLoanDetailSheets({
   loanId,
   installments,

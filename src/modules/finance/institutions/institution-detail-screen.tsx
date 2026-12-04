@@ -147,8 +147,8 @@ function InstitutionDetailScreenBody({
           onNewAccount: openAccountSheet,
           onNewCard: openCardForm,
           onNewLoan: openLoanForm,
-          onArchive: removal.openArchive,
-          onDelete: removal.openDelete,
+          onArchive: removal.requestArchive,
+          onDelete: removal.requestDelete,
         }}
       />
     </>

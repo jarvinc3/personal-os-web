@@ -6,7 +6,6 @@ import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
 import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/use-sheet-entity"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
-/** Sheets opened from the institution detail, with the record each one edits. */
 export function useInstitutionDetailSheets(enabled: boolean) {
   const accountsQuery = useAccounts(enabled)
   const cardsQuery = useCards(enabled)

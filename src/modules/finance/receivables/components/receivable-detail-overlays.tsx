@@ -89,7 +89,6 @@ function buildReceivableOptions({
   ]
 }
 
-/** Options, removal confirmation and sheets of the receivable detail. */
 export function ReceivableDetailOverlays({
   receivable,
   money,

@@ -136,7 +136,7 @@ function ReceivableDetailScreenBody({
           },
           onCancel: actions.onCancel,
           onWriteOff: actions.onWriteOff,
-          onDelete: actions.openDelete,
+          onDelete: actions.requestDelete,
         }}
       />
     </>

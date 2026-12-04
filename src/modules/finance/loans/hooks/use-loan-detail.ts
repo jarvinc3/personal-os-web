@@ -24,7 +24,6 @@ export type LoanDetailInstallments = {
   onLoadMore: () => void
 }
 
-/** Everything the loan detail reads and derives from the finance queries. */
 export function useLoanDetail(loanId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = useMemo(

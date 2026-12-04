@@ -10,7 +10,6 @@ type CardDetailHeroProps = {
   money: FinanceMoneyDisplay
 }
 
-/** Brand surface with the card visual of the card detail. */
 export function CardDetailHero({ card, balances, money }: CardDetailHeroProps) {
   return (
     <div className="-mx-4 -mt-4 overflow-hidden md:-mx-6">

@@ -31,7 +31,6 @@ type CardDetailOptionsProps = {
   actions: CardDetailOptionActions
 }
 
-/** Rows of the card options sheet. */
 function buildCardDetailOptions({
   isCredit,
   busy,
@@ -93,7 +92,6 @@ function buildCardDetailOptions({
   ]
 }
 
-/** Options sheet of the card detail. */
 export function CardDetailOptions({
   open,
   onOpenChange,

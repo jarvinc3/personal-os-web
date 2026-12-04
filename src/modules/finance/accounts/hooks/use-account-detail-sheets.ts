@@ -3,7 +3,6 @@
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
-/** Sheets opened from the account detail. */
 export function useAccountDetailSheets() {
   return {
     account: useSheetParam(FINANCE_SHEET_KEYS.account),

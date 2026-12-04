@@ -22,7 +22,6 @@ type CardDetailSheetsProps = {
   sheets: CardDetailSheetParams
 }
 
-/** Balance, payment, history and reconciliation sheets of the card. */
 export function CardDetailSheets({
   card,
   money,

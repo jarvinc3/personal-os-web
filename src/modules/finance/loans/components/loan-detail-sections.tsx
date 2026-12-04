@@ -25,7 +25,6 @@ type LoanDetailSectionsProps = {
   onOpenAmortization: () => void
 }
 
-/** Party summary and installments of the loan detail. */
 export function LoanDetailSections({
   loan,
   institution,
