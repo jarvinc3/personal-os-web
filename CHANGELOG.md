@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.9] - 2026-12-03
+
+### Cambiado
+
+- El detalle de cuentas, tarjetas, instituciones, estados de cuenta, préstamos, comercios, cobros y metas de ahorro separa sus bloques visuales, su cálculo y sus acciones en piezas propias. Misma pantalla, mismos textos y mismas rutas; ya no suman avisos de tamaño, complejidad ni ternarios anidados en ESLint (#585, #586).
+
 ## [0.100.8] - 2026-12-03
 
 ### Corregido
