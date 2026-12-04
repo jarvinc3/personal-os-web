@@ -1,4 +1,7 @@
-export { FinanceInstrumentMovements } from "@/src/modules/finance/transactions/components/instrument-movements"
+export {
+  FinanceInstrumentMovements,
+  type FinanceMovementsSource,
+} from "@/src/modules/finance/transactions/components/instrument-movements"
 export {
   MovementRow,
   TransactionMovementRow,
