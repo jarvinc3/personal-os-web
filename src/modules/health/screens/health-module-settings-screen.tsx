@@ -2,7 +2,7 @@
 
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { getModule } from "@/src/shared/constants/module-registry"
-import { HealthModuleSettingsForm } from "@/src/modules/health/settings/health-module-settings-form"
+import { HealthModuleSettingsForm } from "@/src/modules/health/components/health-module-settings-form"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import { useRouter } from "next/navigation"

@@ -1,7 +1,7 @@
 "use client"
 
-import { AgendaPreferencesSection } from "@/src/modules/agenda/settings/components/preferences-section"
-import { AgendaViewSection } from "@/src/modules/agenda/settings/components/view-section"
+import { AgendaPreferencesSection } from "@/src/modules/agenda/components/preferences-section"
+import { AgendaViewSection } from "@/src/modules/agenda/components/view-section"
 import { ModuleSheetEnableRow } from "@/src/modules/settings/components/profile-ui"
 import { useModuleSheetEnable } from "@/src/modules/settings/hooks/use-module-sheet-enable"
 import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profile-sheet"
@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form"
 import {
   agendaModuleSchema,
   type AgendaModuleFormValues,
-} from "./lib/agenda-module-form"
+} from "@/src/modules/agenda/lib/agenda-module-form"
 
 const MODULE_ACCENT = getModule("agenda").accent
 

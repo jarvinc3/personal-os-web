@@ -1,7 +1,7 @@
 "use client"
 
-import { HealthPreferencesSection } from "@/src/modules/health/settings/components/preferences-section"
-import { HealthUnitsSection } from "@/src/modules/health/settings/components/units-section"
+import { HealthPreferencesSection } from "@/src/modules/health/components/preferences-section"
+import { HealthUnitsSection } from "@/src/modules/health/components/units-section"
 import { ModuleSheetEnableRow } from "@/src/modules/settings/components/profile-ui"
 import { useModuleSheetEnable } from "@/src/modules/settings/hooks/use-module-sheet-enable"
 import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profile-sheet"
@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form"
 import {
   healthModuleSchema,
   type HealthModuleFormValues,
-} from "./lib/health-module-form"
+} from "@/src/modules/health/lib/health-module-form"
 
 const MODULE_ACCENT = getModule("health").accent
 

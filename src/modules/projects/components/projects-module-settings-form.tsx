@@ -1,7 +1,7 @@
 "use client"
 
-import { ProjectsPreferencesSection } from "@/src/modules/projects/settings/components/preferences-section"
-import { ProjectsViewSection } from "@/src/modules/projects/settings/components/view-section"
+import { ProjectsPreferencesSection } from "@/src/modules/projects/components/preferences-section"
+import { ProjectsViewSection } from "@/src/modules/projects/components/view-section"
 import { ModuleSheetEnableRow } from "@/src/modules/settings/components/profile-ui"
 import { useModuleSheetEnable } from "@/src/modules/settings/hooks/use-module-sheet-enable"
 import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profile-sheet"
@@ -17,7 +17,7 @@ import { useForm } from "react-hook-form"
 import {
   projectsModuleSchema,
   type ProjectsModuleFormValues,
-} from "./lib/projects-module-form"
+} from "@/src/modules/projects/lib/projects-module-form"
 
 const MODULE_ACCENT = getModule("projects").accent
 

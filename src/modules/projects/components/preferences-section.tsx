@@ -1,6 +1,6 @@
 "use client"
 
-import type { HealthModuleFormValues } from "@/src/modules/health/settings/lib/health-module-form"
+import type { ProjectsModuleFormValues } from "@/src/modules/projects/lib/projects-module-form"
 import {
   Field,
   FieldContent,
@@ -11,33 +11,54 @@ import {
 import { Switch } from "@/src/shared/components/ui/switch"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { getModule } from "@/src/shared/constants/module-registry"
-import { CalendarDays, EyeOff, HeartPulse, Target } from "lucide-react"
+import { Archive, ArrowRightLeft, Bell, BriefcaseBusiness } from "lucide-react"
 import { Controller, type Control } from "react-hook-form"
 
-const MODULE_ACCENT = getModule("health").accent
+const MODULE_ACCENT = getModule("projects").accent
 
-type HealthPreferencesSectionProps = {
-  control: Control<HealthModuleFormValues>
+type ProjectsPreferencesSectionProps = {
+  control: Control<ProjectsModuleFormValues>
 }
 
-export function HealthPreferencesSection({
+export function ProjectsPreferencesSection({
   control,
-}: HealthPreferencesSectionProps) {
+}: ProjectsPreferencesSectionProps) {
   return (
-    <SummarySection title="Preferencias" icon={HeartPulse}>
+    <SummarySection title="Preferencias" icon={BriefcaseBusiness}>
       <Controller
         control={control}
-        name="hideSensitiveMetrics"
+        name="showArchived"
         render={({ field }) => (
           <Field
             variant="card"
             orientation="horizontal"
             style={activeRowStyle(MODULE_ACCENT, field.value)}
           >
-            <FieldMedia icon={EyeOff} color={MODULE_ACCENT} />
+            <FieldMedia icon={Archive} color={MODULE_ACCENT} />
+            <FieldContent>
+              <FieldLabel htmlFor={field.name}>Mostrar archivados</FieldLabel>
+            </FieldContent>
+            <Switch
+              id={field.name}
+              checked={field.value}
+              onCheckedChange={field.onChange}
+            />
+          </Field>
+        )}
+      />
+      <Controller
+        control={control}
+        name="dueDateReminders"
+        render={({ field }) => (
+          <Field
+            variant="card"
+            orientation="horizontal"
+            style={activeRowStyle(MODULE_ACCENT, field.value)}
+          >
+            <FieldMedia icon={Bell} color={MODULE_ACCENT} />
             <FieldContent>
               <FieldLabel htmlFor={field.name}>
-                Ocultar métricas sensibles
+                Recordatorios de fecha
               </FieldLabel>
             </FieldContent>
             <Switch
@@ -50,39 +71,16 @@ export function HealthPreferencesSection({
       />
       <Controller
         control={control}
-        name="goalReminders"
+        name="statusChanges"
         render={({ field }) => (
           <Field
             variant="card"
             orientation="horizontal"
             style={activeRowStyle(MODULE_ACCENT, field.value)}
           >
-            <FieldMedia icon={Target} color={MODULE_ACCENT} />
+            <FieldMedia icon={ArrowRightLeft} color={MODULE_ACCENT} />
             <FieldContent>
-              <FieldLabel htmlFor={field.name}>
-                Recordatorios de metas
-              </FieldLabel>
-            </FieldContent>
-            <Switch
-              id={field.name}
-              checked={field.value}
-              onCheckedChange={field.onChange}
-            />
-          </Field>
-        )}
-      />
-      <Controller
-        control={control}
-        name="weeklySummary"
-        render={({ field }) => (
-          <Field
-            variant="card"
-            orientation="horizontal"
-            style={activeRowStyle(MODULE_ACCENT, field.value)}
-          >
-            <FieldMedia icon={CalendarDays} color={MODULE_ACCENT} />
-            <FieldContent>
-              <FieldLabel htmlFor={field.name}>Resumen semanal</FieldLabel>
+              <FieldLabel htmlFor={field.name}>Cambios de estado</FieldLabel>
             </FieldContent>
             <Switch
               id={field.name}

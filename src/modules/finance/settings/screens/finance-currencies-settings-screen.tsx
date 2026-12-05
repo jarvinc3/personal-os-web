@@ -1,6 +1,6 @@
 "use client"
 
-import { FinanceCurrenciesView } from "@/src/modules/finance/settings/finance-currencies-view"
+import { FinanceCurrenciesView } from "@/src/modules/finance/settings/components/finance-currencies-view"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 

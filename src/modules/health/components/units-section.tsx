@@ -1,6 +1,6 @@
 "use client"
 
-import type { HealthModuleFormValues } from "@/src/modules/health/settings/lib/health-module-form"
+import type { HealthModuleFormValues } from "@/src/modules/health/lib/health-module-form"
 import {
   FIELD_CHOICE_CLASS_NAME,
   FieldContent,

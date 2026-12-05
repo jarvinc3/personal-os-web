@@ -69,19 +69,19 @@ import {
 import { useRouter } from "next/navigation"
 import { useEffect, useMemo, type ReactNode } from "react"
 import { useForm } from "react-hook-form"
-import { DisplaySection } from "./components/display-section"
-import { FinancialMonthSection } from "./components/financial-month-section"
-import { FixedIncomeSection } from "./components/fixed-income-section"
-import { MovementDefaultsSection } from "./components/movement-defaults-section"
-import { NotificationsSection } from "./components/notifications-section"
-import { SubscriptionsSection } from "./components/subscriptions-section"
+import { DisplaySection } from "./display-section"
+import { FinancialMonthSection } from "./financial-month-section"
+import { FixedIncomeSection } from "./fixed-income-section"
+import { MovementDefaultsSection } from "./movement-defaults-section"
+import { NotificationsSection } from "./notifications-section"
+import { SubscriptionsSection } from "./subscriptions-section"
 import {
   configToFinanceFormValues,
   financeModuleSchema,
   parsePayDays,
   subscriptionsPatchFromFormValues,
   type FinanceModuleFormValues,
-} from "./lib/finance-module-form"
+} from "@/src/modules/finance/settings/lib/finance-module-form"
 
 const MODULE_ACCENT = getModule("finance").accent
 

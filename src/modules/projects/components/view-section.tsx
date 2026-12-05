@@ -1,6 +1,6 @@
 "use client"
 
-import type { ProjectsModuleFormValues } from "@/src/modules/projects/settings/lib/projects-module-form"
+import type { ProjectsModuleFormValues } from "@/src/modules/projects/lib/projects-module-form"
 import {
   FIELD_CHOICE_CLASS_NAME,
   FieldContent,

@@ -1,6 +1,6 @@
 "use client"
 
-import type { AgendaModuleFormValues } from "@/src/modules/agenda/settings/lib/agenda-module-form"
+import type { AgendaModuleFormValues } from "@/src/modules/agenda/lib/agenda-module-form"
 import {
   FIELD_CHOICE_CLASS_NAME,
   FieldContent,
