@@ -18,6 +18,14 @@ function renderTabsList(): string {
   )
 }
 
+function labelClassOf(html: string, label: string): string {
+  const span = new RegExp(`<span class="([^"]*)">${label}</span>`).exec(html)
+
+  assert.ok(span, `${label} no aparece como texto de su pestaña`)
+
+  return span[1]
+}
+
 describe("PlanningTabsList", () => {
   it("pinta una pestaña por tab", () => {
     const html = renderTabsList()
@@ -31,12 +39,17 @@ describe("PlanningTabsList", () => {
     const html = renderTabsList()
 
     for (const item of PLANNING_TAB_ITEMS) {
+      const labelClass = labelClassOf(html, item.label)
+
       assert.match(
-        html,
-        new RegExp(
-          `<span class="sr-only[^"]*md:not-sr-only[^"]*">${item.label}</span>`
-        ),
+        labelClass,
+        /\bsr-only\b/,
         `${item.label} tiene que seguir en el árbol de accesibilidad`
+      )
+      assert.match(
+        labelClass,
+        /\bmd:not-sr-only\b/,
+        `${item.label} vuelve a verse desde md`
       )
     }
   })

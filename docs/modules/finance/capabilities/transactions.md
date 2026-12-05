@@ -4,7 +4,7 @@ Rutas: `/finance/transactions` (lista paginada), `/finance/transactions/new`, `/
 
 GET paginado con filtros del DTO. Detalle GET `:id`. Create DEBIT/CREDIT, transfers `POST /transfers` (nunca `type: TRANSFER` en create), PATCH, confirm, reverse, DELETE. La edición de una transferencia usa `PATCH /transfers/:id`.
 
-Copy “Completado” = `CONFIRMED`. La etiqueta del destino sigue al tipo: “Desde” en un gasto, “Destino” en un ingreso. Las acciones del detalle viven en el ⋮ (`RecordOptionsSheet`): "Editar movimiento" o "Editar transferencia" navega a `/edit`, "Confirmar", "Marcar como pendiente" y "Reversar" aparecen cuando el movimiento lo permite y cada una confirma en su diálogo, y "Eliminar" confirma con un `AlertDialog`. El cuerpo del detalle no tiene botones de acción.
+Copy “Completado” = `CONFIRMED`. La etiqueta del destino sigue al tipo: “Desde” en un gasto, “Destino” en un ingreso. Las acciones del detalle viven en el ⋮ (`RecordOptionsSheet`): "Editar movimiento" o "Editar transferencia" navega a `/edit`, "Confirmar", "Marcar como pendiente" y "Reversar" aparecen cuando el movimiento lo permite y cada una confirma en su diálogo, y "Eliminar" confirma con un `AlertDialog`.
 
 El detalle abre con su cabecera: logo del comercio o icono de la categoría, título, categoría como chip, estado, monto con su signo, fecha y cuenta o tarjeta. Debajo quedan los datos, la trazabilidad de la señal y los vínculos.
 

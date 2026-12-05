@@ -30,7 +30,7 @@ export function canUnlockConfirmedTransaction(
 }
 
 /** Actions of the detail menu, in the order the sheet paints them. */
-export const TRANSACTION_DETAIL_ACTIONS = [
+const TRANSACTION_DETAIL_ACTIONS = [
   "edit",
   "confirm",
   "unconfirm",
@@ -44,6 +44,7 @@ export type TransactionDetailAction =
 type ActionAvailability = (transaction: FinanceTransaction) => boolean
 
 const ACTION_AVAILABILITY = {
+  // Una transferencia se edita mientras sigue pendiente.
   edit: (transaction: FinanceTransaction) =>
     isTransferTransaction(transaction)
       ? canConfirmTransaction(transaction)
@@ -54,7 +55,6 @@ const ACTION_AVAILABILITY = {
   delete: () => true,
 } satisfies Record<TransactionDetailAction, ActionAvailability>
 
-/** Actions the ⋮ menu of a movement offers today, in menu order. */
 export function transactionDetailActions(
   transaction: FinanceTransaction
 ): readonly TransactionDetailAction[] {
