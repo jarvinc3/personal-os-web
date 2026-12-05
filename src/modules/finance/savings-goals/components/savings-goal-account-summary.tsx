@@ -26,7 +26,6 @@ type SavingsGoalAccountSummaryProps = {
   money: FinanceMoneyDisplay
 }
 
-/** Account and earmarked amount of the savings goal. */
 export function SavingsGoalAccountSummary({
   goal,
   account,

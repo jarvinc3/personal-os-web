@@ -27,7 +27,6 @@ type AccountRemovalOptions = {
   closeOptions: () => void
 }
 
-/** Archiving and deleting an account, with their confirmation state. */
 export function useAccountRemoval({
   account,
   closeOptions,
@@ -108,7 +107,11 @@ export function useAccountRemoval({
   return {
     dialogs: { name: account?.name ?? "", deleteDialog, archiveDialog },
     busy: archiveAccount.isPending || deleteAccount.isPending,
-    openDelete: () => setDeleteOpen(true),
-    openArchive: () => setArchiveOpen(true),
+    requestDelete() {
+      setDeleteOpen(true)
+    },
+    requestArchive() {
+      setArchiveOpen(true)
+    },
   }
 }

@@ -22,7 +22,6 @@ type SavingsGoalContributionDeleteDialogProps = {
   contributionDelete: SavingsGoalActions["contributionDelete"]
 }
 
-/** Confirmation of deleting one contribution of the goal. */
 export function SavingsGoalContributionDeleteDialog({
   money,
   contributionDelete,

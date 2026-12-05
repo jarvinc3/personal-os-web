@@ -195,7 +195,6 @@ function institutionBalances({
   }
 }
 
-/** Derived values of the institution detail: products, balances and alerts. */
 export function buildInstitutionDetailView(
   input: InstitutionDetailViewInput
 ): InstitutionDetailView {

@@ -26,7 +26,6 @@ type ReceivableActionsOptions = {
   closeOptions: () => void
 }
 
-/** Write-off, cancel and delete of a receivable, with their confirmation state. */
 export function useReceivableActions({
   receivable,
   closeOptions,
@@ -103,7 +102,9 @@ export function useReceivableActions({
 
   return {
     dialogs: { name: receivable?.debtorName ?? "", deleteDialog },
-    openDelete: () => setDeleteOpen(true),
+    requestDelete() {
+      setDeleteOpen(true)
+    },
     onWriteOff,
     onCancel,
     writeOffPending: writeOffReceivable.isPending,

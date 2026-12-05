@@ -37,7 +37,6 @@ type MerchantMergeSheetProps = {
   merge: MerchantMergeState
 }
 
-/** Merge sheet of a merchant: suggested and searched candidates, confirmation. */
 export function MerchantMergeSheet({
   merchant,
   duplicates,

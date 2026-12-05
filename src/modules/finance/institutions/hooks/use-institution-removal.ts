@@ -23,7 +23,6 @@ type InstitutionRemovalOptions = {
   closeOptions: () => void
 }
 
-/** Archiving and deleting an institution, with their confirmation state. */
 export function useInstitutionRemoval({
   institution,
   closeOptions,
@@ -99,7 +98,11 @@ export function useInstitutionRemoval({
   return {
     dialogs: { name: institution?.name ?? "", deleteDialog, archiveDialog },
     busy: archiveInstitution.isPending || deleteInstitution.isPending,
-    openDelete: () => setDeleteOpen(true),
-    openArchive: () => setArchiveOpen(true),
+    requestDelete() {
+      setDeleteOpen(true)
+    },
+    requestArchive() {
+      setArchiveOpen(true)
+    },
   }
 }

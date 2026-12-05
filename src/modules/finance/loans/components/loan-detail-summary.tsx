@@ -26,7 +26,6 @@ type LoanDetailSummaryProps = {
   money: FinanceMoneyDisplay
 }
 
-/** Lender, payment account and disbursement account of the loan. */
 export function LoanDetailSummary({
   loan,
   institution,

@@ -21,7 +21,6 @@ type MerchantMergeDialogProps = {
   merge: MerchantMergeState
 }
 
-/** Confirmation of merging the open merchant into the chosen one. */
 export function MerchantMergeDialog({
   merchant,
   merge,

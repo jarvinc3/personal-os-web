@@ -22,7 +22,6 @@ type AccountDetailOptionsInput = {
   actions: AccountDetailOptionActions
 }
 
-/** Rows of the account options sheet. */
 export function buildAccountDetailOptions({
   busy,
   actions,

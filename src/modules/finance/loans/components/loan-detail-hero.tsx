@@ -26,7 +26,6 @@ type LoanDetailHeroProps = {
   installmentCountLabel: string
 }
 
-/** Debt, progress and parties of the loan detail. */
 export function LoanDetailHero({
   loan,
   institution,

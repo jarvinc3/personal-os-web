@@ -10,7 +10,6 @@ type StatementImportDifferenceProps = {
   onAdjustChange: (adjust: boolean) => void
 }
 
-/** Balance difference between the statement and the app, with its adjustment. */
 export function StatementImportDifference({
   difference,
   display,

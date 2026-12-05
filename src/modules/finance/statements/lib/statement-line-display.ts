@@ -8,7 +8,6 @@ type StatementLineAmount = {
   currency: string
 }
 
-/** Signed amount of a statement line, in the line's own currency. */
 export function statementLineDisplay(
   display: FinanceMoneyDisplay,
   line: StatementLineAmount

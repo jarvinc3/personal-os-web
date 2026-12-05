@@ -56,7 +56,6 @@ type LoanDetailInstallmentListProps = {
   onOpenAmortization: () => void
 }
 
-/** Pay action, installment list and amortization link of the loan. */
 export function LoanDetailInstallmentList({
   loan,
   money,

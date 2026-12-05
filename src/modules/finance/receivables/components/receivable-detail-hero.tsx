@@ -20,7 +20,6 @@ type ReceivableDetailHeroProps = {
   outstanding: number
 }
 
-/** Collected amount and progress of the receivable. */
 export function ReceivableDetailHero({
   receivable,
   money,

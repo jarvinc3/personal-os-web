@@ -32,7 +32,6 @@ type StatementImportLinesProps = {
   ) => void | Promise<void>
 }
 
-/** The three reviewed groups of the statement: matched, missing and extra. */
 export function StatementImportLines({
   statement,
   display,

@@ -18,7 +18,6 @@ type InstitutionDetailSheetsProps = {
   sheets: InstitutionDetailSheetParams
 }
 
-/** Account form and card balance sheets of the institution detail. */
 export function InstitutionDetailSheets({
   institutionId,
   institutions,

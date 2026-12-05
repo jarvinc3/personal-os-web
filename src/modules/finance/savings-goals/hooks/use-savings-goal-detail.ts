@@ -11,7 +11,6 @@ import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/financ
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
 import { useMemo } from "react"
 
-/** Everything the savings goal detail reads and derives from the queries. */
 export function useSavingsGoalDetail(goalId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = useMemo(

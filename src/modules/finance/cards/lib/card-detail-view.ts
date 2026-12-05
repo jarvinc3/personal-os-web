@@ -31,7 +31,6 @@ export type CardDetailView = {
   backHref: string
 }
 
-/** Derived values of the card detail: balances, cycle and alerts. */
 export function buildCardDetailView({
   cardId,
   card,

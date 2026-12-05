@@ -36,7 +36,6 @@ type InstitutionDetailOverlaysProps = {
 const DELETE_DESCRIPTION =
   "Se eliminan cuentas, tarjetas, correos ligados y préstamos. No se puede deshacer."
 
-/** Options, removal confirmations and sheets of the institution detail. */
 export function InstitutionDetailOverlays({
   institutionId,
   isCash,

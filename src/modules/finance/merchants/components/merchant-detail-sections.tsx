@@ -47,7 +47,6 @@ type MerchantDetailSectionsProps = {
   onOpenMerge: () => void
 }
 
-/** Card, duplicates and movements of the merchant detail. */
 export function MerchantDetailSections({
   merchant,
   category,

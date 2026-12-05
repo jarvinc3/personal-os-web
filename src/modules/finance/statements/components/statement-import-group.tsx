@@ -7,7 +7,6 @@ type StatementImportGroupProps = {
   children: ReactNode
 }
 
-/** One reviewed group of statement lines. */
 export function StatementImportGroup({
   title,
   description,

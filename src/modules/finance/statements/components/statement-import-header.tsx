@@ -8,7 +8,6 @@ type StatementImportHeaderProps = {
   display: FinanceMoneyDisplay
 }
 
-/** Period and balances read from the statement. */
 export function StatementImportHeader({
   statement,
   display,

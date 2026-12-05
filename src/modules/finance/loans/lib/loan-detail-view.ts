@@ -95,7 +95,6 @@ function loanAccent(institution: FinanceInstitution | null): string {
   return institution.color ?? ACCENT_FALLBACK_COLOR
 }
 
-/** Derived values of the loan detail: parties, money, progress and labels. */
 export function buildLoanDetailView(
   input: LoanDetailViewInput
 ): LoanDetailView {

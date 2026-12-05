@@ -142,8 +142,8 @@ function LoanDetailScreenBody({ loanId }: LoanDetailScreenProps) {
         actions={{
           onPrepay: () => sheets.prepayment.setOpen(true),
           onEdit: () => router.push(APP_ROUTES.app.financeLoanEdit(loan.id)),
-          onArchive: removal.openArchive,
-          onDelete: removal.openDelete,
+          onArchive: removal.requestArchive,
+          onDelete: removal.requestDelete,
         }}
       />
     </>

@@ -36,7 +36,6 @@ export type CardDetailStatements = {
   onLoadMore: () => void
 }
 
-/** Everything the card detail reads and derives from the finance queries. */
 export function useCardDetail(cardId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display = {

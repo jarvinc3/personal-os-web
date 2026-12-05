@@ -27,7 +27,6 @@ type AccountDetailSectionsProps = {
   onRecalculate: (drift: FinanceBalanceDrift) => void
 }
 
-/** Irregularities, movements, import and reconciliations of the account. */
 export function AccountDetailSections({
   accountId,
   enabled,

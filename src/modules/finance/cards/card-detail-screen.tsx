@@ -134,8 +134,8 @@ function CardDetailScreenBody({ cardId }: CardDetailScreenProps) {
           onEdit: () => router.push(APP_ROUTES.app.financeCardEdit(card.id)),
           onAdjustBalance: () => sheets.balance.setOpen(true),
           onHistory: () => sheets.history.setOpen(true),
-          onArchive: removal.openArchive,
-          onDelete: removal.openDelete,
+          onArchive: removal.requestArchive,
+          onDelete: removal.requestDelete,
         }}
       />
       <RecordRemovalDialogs

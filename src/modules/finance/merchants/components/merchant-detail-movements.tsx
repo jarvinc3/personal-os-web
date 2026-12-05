@@ -40,7 +40,6 @@ type MerchantDetailMovementsProps = {
   movementsQuery: MerchantMovementsState
 }
 
-/** Paginated movements of the merchant. */
 export function MerchantDetailMovements({
   movements,
   categories,

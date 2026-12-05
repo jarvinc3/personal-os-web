@@ -15,7 +15,6 @@ type AccountDetailOptionsProps = {
   actions: AccountDetailOptionActions
 }
 
-/** Options sheet of the account detail. */
 export function AccountDetailOptions({
   open,
   onOpenChange,

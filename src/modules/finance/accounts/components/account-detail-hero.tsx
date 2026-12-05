@@ -17,7 +17,6 @@ type AccountDetailHeroProps = {
   monthTotals: { income: number; expenses: number }
 }
 
-/** Brand, balance and month totals of the account detail. */
 export function AccountDetailHero({
   account,
   money,

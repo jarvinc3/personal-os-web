@@ -50,7 +50,6 @@ type CardDetailContentProps = {
   upcomingCycle: { cycleEnd: string; dueDate: string | null } | null
 }
 
-/** Irregularities, statements or movements, and reconciliations of the card. */
 export function CardDetailContent({
   card,
   enabled,

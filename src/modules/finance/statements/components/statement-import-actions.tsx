@@ -9,7 +9,6 @@ type StatementImportActionsProps = {
   onDiscard: () => void | Promise<void>
 }
 
-/** Apply and discard actions of a reviewed statement. */
 export function StatementImportActions({
   applied,
   applyPending,

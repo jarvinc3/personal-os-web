@@ -68,7 +68,6 @@ function accountName(
   return accounts.find((account) => account.id === accountId)?.name ?? null
 }
 
-/** Contributions and withdrawals of the savings goal. */
 export function SavingsGoalContributions({
   money,
   locale,

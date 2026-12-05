@@ -24,7 +24,6 @@ type MerchantMergeOptions = {
   month: { dateFrom: string; dateTo: string }
 }
 
-/** Merge sheet of a merchant and its duplicate dismissal, with their state. */
 export function useMerchantMerge({ merchantId, month }: MerchantMergeOptions) {
   const router = useRouter()
   const sheet = useEventSheet(FINANCE_SHEET_KEYS.merchantMerge)
