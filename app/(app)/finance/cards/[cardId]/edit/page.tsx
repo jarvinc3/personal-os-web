@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { CardEditScreen } from "@/src/modules/finance/cards/card-form-pages"
+import { CardEditScreen } from "@/src/modules/finance/cards/screens/card-edit-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceCardEditPageProps = {

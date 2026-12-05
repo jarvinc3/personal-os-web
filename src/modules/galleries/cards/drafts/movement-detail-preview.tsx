@@ -14,7 +14,7 @@ import type {
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities"
 import { FINANCE_TRANSACTION_STATUS_LABEL } from "@/src/modules/finance/shared/types/entities"
-import { MerchantCard } from "@/src/modules/finance/merchants/components/merchant-card"
+import { MerchantCard } from "@/src/modules/finance/merchants"
 import { Badge } from "@/src/shared/components/ui/badge"
 
 type MovementDetailPreviewProps = {

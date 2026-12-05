@@ -1,7 +1,7 @@
 "use client"
 
-import { MerchantCard } from "@/src/modules/finance/merchants/components/merchant-card"
-import type { MerchantCardCategory } from "@/src/modules/finance/merchants/components/merchant-card"
+import { MerchantCard } from "@/src/modules/finance/merchants"
+import type { MerchantCardCategory } from "@/src/modules/finance/merchants"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

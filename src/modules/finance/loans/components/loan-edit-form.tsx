@@ -19,15 +19,13 @@ import { useEffect } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
-import { FinanceFormScreen } from "@/src/modules/finance/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
-import {
-  InstitutionPickerSheet,
-  InstitutionTrigger,
-} from "@/src/modules/finance/shared/components/pickers/institution-picker"
+import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
+import { InstitutionTrigger } from "@/src/modules/finance/shared/components/pickers/institution-picker"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { useUpdateLoan } from "@/src/modules/finance/shared/hooks/use-loans"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
@@ -180,7 +178,7 @@ export function LoanEditForm({
 
   return (
     <>
-      <FinanceFormScreen
+      <FormShell
         onSubmit={onSubmit}
         submitLabel="Guardar"
         submitIcon={SaveIcon}
@@ -540,7 +538,7 @@ export function LoanEditForm({
             )}
           />
         </SummarySection>
-      </FinanceFormScreen>
+      </FormShell>
 
       <FinanceCurrencyPickerSheet
         open={picker === "currency"}

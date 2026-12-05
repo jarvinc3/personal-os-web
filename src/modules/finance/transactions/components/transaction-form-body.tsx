@@ -1,92 +1,37 @@
 "use client"
 
-import { TransactionForm } from "@/src/modules/finance/transactions/components/transaction-form"
-import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useCallback, useEffect, useState } from "react"
+
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { useTransaction } from "@/src/modules/finance/shared/hooks/use-transactions"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-import {
-  APP_ROUTES,
-  internalReturnPath,
-  parseTransactionFormType,
-} from "@/src/shared/constants/app-routes"
-import { useBackTo } from "@/src/shared/hooks/use-back-to"
-import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { TransactionForm } from "@/src/modules/finance/transactions/components/transaction-form"
 import {
   EMPTY_TRANSACTION_PREFILL,
-  parseTransactionPrefill,
-  readTransactionPrefillQuery,
   type TransactionPrefill,
 } from "@/src/modules/finance/transactions/lib/transaction-prefill"
+import { Spinner } from "@/src/shared/components/ui/spinner"
+import { APP_ROUTES } from "@/src/shared/constants/app-routes"
+import { useBackTo } from "@/src/shared/hooks/use-back-to"
+import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 
-export function TransactionCreateScreen() {
-  return (
-    <FinanceGate>
-      <TransactionCreateScreenBody />
-    </FinanceGate>
-  )
-}
-
-function TransactionCreateScreenBody() {
-  const searchParams = useSearchParams()
-  const initialType = parseTransactionFormType(searchParams.get("type"))
-  const initialDestination = searchParams.get("destination")?.trim() || null
-  const returnTo = internalReturnPath(searchParams.get("returnTo"))
-  const prefillQuery = useMemo(
-    () =>
-      readTransactionPrefillQuery(new URLSearchParams(searchParams.toString())),
-    [searchParams]
-  )
-  const initialPrefill = useMemo(
-    () => parseTransactionPrefill(new URLSearchParams(prefillQuery)),
-    [prefillQuery]
-  )
-
-  return (
-    <TransactionFormScreenBody
-      mode="create"
-      initialType={initialType}
-      initialDestination={initialDestination}
-      initialPrefill={initialPrefill}
-      returnTo={returnTo}
-    />
-  )
-}
-
-/** Only same-origin paths are accepted as the place to return after saving. */
-export function TransactionEditScreen({
-  transactionId,
-}: {
-  transactionId: string
-}) {
-  return (
-    <FinanceGate>
-      <TransactionFormScreenBody
-        mode="edit"
-        transactionId={transactionId}
-        initialType="DEBIT"
-      />
-    </FinanceGate>
-  )
-}
-
-function TransactionFormScreenBody({
-  mode,
-  transactionId,
-  initialType,
-  initialDestination = null,
-  initialPrefill = EMPTY_TRANSACTION_PREFILL,
-  returnTo = null,
-}: {
+type TransactionFormBodyProps = {
   mode: "create" | "edit"
   transactionId?: string
   initialType: "DEBIT" | "CREDIT"
   initialDestination?: string | null
   initialPrefill?: TransactionPrefill
   returnTo?: string | null
-}) {
+}
+
+export function TransactionFormBody({
+  mode,
+  transactionId,
+  initialType,
+  initialDestination = null,
+  initialPrefill = EMPTY_TRANSACTION_PREFILL,
+  returnTo = null,
+}: TransactionFormBodyProps) {
   const router = useRouter()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const [typeOverride, setTypeOverride] = useState<{

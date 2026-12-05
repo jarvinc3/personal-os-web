@@ -1,56 +1,19 @@
 "use client"
 
-import { TransferForm } from "@/src/modules/finance/transactions/components/transfer-form"
+import { ArrowLeftRightIcon } from "lucide-react"
+
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { useTransaction } from "@/src/modules/finance/shared/hooks/use-transactions"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/transactions-query"
+import { TransferForm } from "@/src/modules/finance/transactions/components/transfer-form"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { ArrowLeftRightIcon } from "lucide-react"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-
-export function TransferCreateScreen() {
-  return (
-    <FinanceGate>
-      <TransferCreateScreenBody />
-    </FinanceGate>
-  )
-}
-
-function TransferCreateScreenBody() {
-  const { isEnabled, config, formatLocale } = useFinanceEnabled()
-
-  const handleBack = useBackTo(APP_ROUTES.app.financeTransactions)
-
-  usePageHeader(
-    {
-      variant: "secondary",
-      title: "Nueva transferencia",
-      onBack: handleBack,
-    },
-    [handleBack]
-  )
-
-  return (
-    <TransferForm
-      defaultCurrency={config.baseCurrency}
-      enabled={isEnabled}
-      display={{
-        currency: config.baseCurrency,
-        showCents: config.display.showCents,
-        compactNumbers: config.display.compactNumbers,
-        locale: formatLocale,
-      }}
-      defaultAccountId={config.defaultAccountId}
-      onDone={handleBack}
-    />
-  )
-}
 
 type TransferEditScreenProps = {
   transactionId: string

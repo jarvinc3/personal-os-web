@@ -22,7 +22,7 @@ function FormSubmitIcon({ isSubmitting, icon: Icon }: FormSubmitIconProps) {
   return <Icon data-icon="inline-start" />
 }
 
-export type FormScreenProps = {
+export type FormShellProps = {
   onSubmit: FormEventHandler<HTMLFormElement>
   children: ReactNode
   submitLabel: string
@@ -33,7 +33,7 @@ export type FormScreenProps = {
   submitEmphasis?: boolean
 }
 
-export function FormScreen({
+export function FormShell({
   onSubmit,
   children,
   submitLabel,
@@ -41,7 +41,7 @@ export function FormScreen({
   isSubmitting,
   submitDisabled,
   submitEmphasis = false,
-}: FormScreenProps) {
+}: FormShellProps) {
   return (
     <form
       className="-mb-4 flex min-h-[calc(100dvh-var(--header-height)-1rem)] flex-col gap-4 md:-mb-16"

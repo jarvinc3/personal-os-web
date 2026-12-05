@@ -130,3 +130,5 @@ export function useAuth() {
     logoutMutation,
   }
 }
+
+export type AuthActions = ReturnType<typeof useAuth>

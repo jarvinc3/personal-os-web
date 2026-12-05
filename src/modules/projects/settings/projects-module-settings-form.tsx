@@ -6,7 +6,7 @@ import { ModuleSheetEnableRow } from "@/src/modules/settings/components/profile-
 import { useModuleSheetEnable } from "@/src/modules/settings/hooks/use-module-sheet-enable"
 import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profile-sheet"
 import { useUserModuleConfig } from "@/src/modules/settings/hooks/use-user-module-config"
-import { FormScreen } from "@/src/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import { getModule } from "@/src/shared/constants/module-registry"
 import { appToast } from "@/src/shared/lib/app-toast"
 import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
@@ -88,7 +88,7 @@ export function ProjectsModuleSettingsForm({ onDone }: { onDone: () => void }) {
   })
 
   return (
-    <FormScreen
+    <FormShell
       onSubmit={(event) => {
         event.preventDefault()
         void onSubmit()
@@ -112,6 +112,6 @@ export function ProjectsModuleSettingsForm({ onDone }: { onDone: () => void }) {
 
       <ProjectsViewSection control={control} setValue={setValue} />
       <ProjectsPreferencesSection control={control} />
-    </FormScreen>
+    </FormShell>
   )
 }

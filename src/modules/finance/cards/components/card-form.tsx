@@ -27,7 +27,7 @@ import {
   toCardFormValues,
   type CardFormPrefill,
 } from "@/src/modules/finance/cards/lib/card-form-values"
-import { FinanceFormScreen } from "@/src/modules/finance/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -75,7 +75,7 @@ const TYPE_OPTIONS = FINANCE_CARD_TYPES.map((value) => ({
   label: FINANCE_CARD_TYPE_LABEL[value],
 }))
 
-type CardFormScreenProps = {
+type CardFormProps = {
   card?: FinanceCard | null
   institutions: FinanceInstitution[]
   accounts: FinanceAccount[]
@@ -92,7 +92,7 @@ type CardFormScreenProps = {
   onUpdateBalance?: (card: FinanceCard) => void
 }
 
-export function CardFormScreen({
+export function CardForm({
   card = null,
   institutions,
   accounts,
@@ -104,7 +104,7 @@ export function CardFormScreen({
   onCreated,
   onUpdateBalance,
   selectedInstitutionId: chosenInstitutionId,
-}: CardFormScreenProps) {
+}: CardFormProps) {
   const isEdit = Boolean(card)
   const createMutation = useCreateCard()
   const updateMutation = useUpdateCard()
@@ -298,7 +298,7 @@ export function CardFormScreen({
 
   return (
     <>
-      <FinanceFormScreen
+      <FormShell
         onSubmit={onSubmit}
         submitLabel={isEdit ? "Guardar" : "Crear tarjeta"}
         submitIcon={SaveIcon}
@@ -405,7 +405,7 @@ export function CardFormScreen({
             Crea una institución en Productos antes de agregar una tarjeta.
           </p>
         ) : null}
-      </FinanceFormScreen>
+      </FormShell>
 
       <CardFormSheets
         picker={picker}

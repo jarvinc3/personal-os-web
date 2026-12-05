@@ -123,9 +123,8 @@ export const graficosDocs: readonly GalleryComponentMeta[] = [
       "Anillo que rodea la marca de una suscripción y pinta el avance de su ciclo.",
     whenToUse: "La marca de una suscripción con su ciclo consumido.",
     whenNotToUse: "Un avance sin marca: ProgressRing.",
-    importPath:
-      "@/src/modules/finance/subscriptions/components/subscription-progress-ring",
-    snippet: `import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions/components/subscription-progress-ring"
+    importPath: "@/src/modules/finance/subscriptions",
+    snippet: `import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions"
 
 <SubscriptionProgressRing percent={85} size={40} tone="warning">
   <BrandLogo name={name} size={40} />

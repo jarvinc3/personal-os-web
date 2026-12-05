@@ -4,7 +4,7 @@ import { GmailConnectSheet } from "@/src/modules/intelligence/components/gmail-c
 import { IntelligenceAdminSection } from "@/src/modules/intelligence/components/intelligence-admin-section"
 import { IntelligenceGmailSection } from "@/src/modules/intelligence/components/intelligence-gmail-section"
 import { IntelligenceKnowledgeSection } from "@/src/modules/intelligence/components/intelligence-knowledge-section"
-import { IntelligenceMessageDetail } from "@/src/modules/intelligence/components/intelligence-message-detail"
+import { IntelligenceMessageDetail } from "@/src/modules/intelligence/components/intelligence-message-detail-sheet"
 import { IntelligenceScreenError } from "@/src/modules/intelligence/components/intelligence-screen-error"
 import { IntelligenceScreenLoading } from "@/src/modules/intelligence/components/intelligence-screen-loading"
 import { IntelligenceTabs } from "@/src/modules/intelligence/components/intelligence-tabs"

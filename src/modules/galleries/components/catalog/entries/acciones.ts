@@ -98,9 +98,8 @@ import { SaveIcon } from "lucide-react"
       "Compartir una selección de cobros, con el total pendiente a la vista.",
     whenNotToUse:
       "Una barra con varias acciones: ButtonGroup con un Button por acción. Un total que solo se lee: Money en una fila.",
-    importPath:
-      "@/src/modules/finance/planning/components/receivable-share-bar",
-    snippet: `import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
+    importPath: "@/src/modules/finance/planning",
+    snippet: `import { ReceivableShareBar } from "@/src/modules/finance/planning"
 
 <ReceivableShareBar
   pendingLabel="RD$ 4,250.00"

@@ -7,7 +7,7 @@ import { KeepAwakeGridPattern } from "@/src/modules/keep-awake/components/keep-a
 import { KeepAwakeHelpSheet } from "@/src/modules/keep-awake/components/keep-awake-help-sheet"
 import { KeepAwakeHistorySheet } from "@/src/modules/keep-awake/components/keep-awake-history-sheet"
 import { KeepAwakePanelToolbar } from "@/src/modules/keep-awake/components/keep-awake-panel-toolbar"
-import { KeepAwakeReminderPrompt } from "@/src/modules/keep-awake/components/keep-awake-reminder-prompt"
+import { KeepAwakeReminderPrompt } from "@/src/modules/keep-awake/components/keep-awake-reminder-prompt-sheet"
 import { KeepAwakeReminderSheet } from "@/src/modules/keep-awake/components/keep-awake-reminder-sheet"
 import { KeepAwakeLayout } from "@/src/modules/keep-awake/components/layout/keep-awake-layout"
 import { KeepAwakeGate } from "@/src/modules/keep-awake/layout/keep-awake-gate"

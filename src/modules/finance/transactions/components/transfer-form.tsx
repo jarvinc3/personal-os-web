@@ -1,6 +1,6 @@
 "use client"
 
-import { FinanceFormScreen } from "@/src/modules/finance/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import type { FinanceMoneyFieldHandle } from "@/src/modules/finance/shared/components/forms/money-field"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
 import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
@@ -367,7 +367,7 @@ export function TransferForm({
 
   return (
     <>
-      <FinanceFormScreen
+      <FormShell
         onSubmit={onSubmit}
         submitLabel={isEdit ? "Guardar" : "Transferir"}
         isSubmitting={activeMutation.isPending}
@@ -419,7 +419,7 @@ export function TransferForm({
             Necesitas una cuenta de origen y un destino distinto.
           </p>
         ) : null}
-      </FinanceFormScreen>
+      </FormShell>
 
       <TransferFormSheets
         picker={picker}

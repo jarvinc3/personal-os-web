@@ -226,7 +226,7 @@ Una regla por archivo `.mdc`; se leen todas antes de crear o cambiar un control.
 | [confirm-important-changes.mdc](../../.cursor/rules/confirm-important-changes.mdc) | `AlertDialog`                                                                                                     |
 | [switch-row-icons.mdc](../../.cursor/rules/switch-row-icons.mdc)                   | `Item` con `Switch` en `ItemActions` / `Field` con `variant="card"` + `Switch`                                    |
 | [visual-status-icons.mdc](../../.cursor/rules/visual-status-icons.mdc)             | icono + `aria-label`                                                                                              |
-| [form-shell-page.mdc](../../.cursor/rules/form-shell-page.mdc)                     | `FinanceFormScreen`                                                                                               |
+| [form-shell-page.mdc](../../.cursor/rules/form-shell-page.mdc)                     | `FormShell`                                                                                                       |
 | [form-shell-sheet.mdc](../../.cursor/rules/form-shell-sheet.mdc)                   | Hoja con `Drawer` + `SheetHeader` (acciones del pie) + `useDiscardChanges`                                        |
 | [form-sections.mdc](../../.cursor/rules/form-sections.mdc)                         | agrupado de campos del formulario                                                                                 |
 | [form-field-anatomy.mdc](../../.cursor/rules/form-field-anatomy.mdc)               | `Field` / `FieldLabel` / `FieldError` en cualquier control con etiqueta                                           |

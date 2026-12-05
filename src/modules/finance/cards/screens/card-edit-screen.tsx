@@ -1,11 +1,10 @@
 "use client"
 
 import { CreditCardIcon } from "lucide-react"
-import { useRouter, useSearchParams } from "next/navigation"
+import { useRouter } from "next/navigation"
 
+import { CardForm } from "@/src/modules/finance/cards/components/card-form"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { CardFormScreen } from "@/src/modules/finance/cards/components/card-form-screen"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
@@ -13,48 +12,11 @@ import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-
-export function CardCreateScreen() {
-  return (
-    <FinanceGate>
-      <CardCreateScreenBody />
-    </FinanceGate>
-  )
-}
-
-function CardCreateScreenBody() {
-  const searchParams = useSearchParams()
-  const { isEnabled, config, formatLocale } = useFinanceEnabled()
-  const institutionsQuery = useInstitutions(isEnabled)
-  const accountsQuery = useAccounts(isEnabled)
-
-  const handleBack = useBackTo(APP_ROUTES.app.financeProducts)
-
-  usePageHeader(
-    { variant: "secondary", title: "Nueva tarjeta", onBack: handleBack },
-    [handleBack]
-  )
-
-  return (
-    <CardFormScreen
-      institutions={institutionsQuery.data ?? []}
-      accounts={accountsQuery.data ?? []}
-      defaultCurrency={config.baseCurrency}
-      defaultInstitutionId={searchParams.get("institutionId") ?? undefined}
-      display={{
-        currency: config.baseCurrency,
-        showCents: config.display.showCents,
-        compactNumbers: config.display.compactNumbers,
-        locale: formatLocale,
-      }}
-      onDone={handleBack}
-    />
-  )
-}
 
 type CardEditScreenProps = {
   cardId: string
@@ -115,7 +77,7 @@ function CardEditScreenBody({ cardId }: CardEditScreenProps) {
   }
 
   return (
-    <CardFormScreen
+    <CardForm
       card={card}
       institutions={institutionsQuery.data ?? []}
       accounts={accountsQuery.data ?? []}

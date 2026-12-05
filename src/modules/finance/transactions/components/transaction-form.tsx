@@ -5,7 +5,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
-import { FinanceFormScreen } from "@/src/modules/finance/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import type { FinanceMoneyFieldHandle } from "@/src/modules/finance/shared/components/forms/money-field"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
@@ -537,7 +537,7 @@ export function TransactionForm({
 
   return (
     <>
-      <FinanceFormScreen
+      <FormShell
         onSubmit={onSubmit}
         submitLabel={cta}
         submitIcon={SaveIcon}
@@ -674,7 +674,7 @@ export function TransactionForm({
             Crea una cuenta o tarjeta para poder guardar el movimiento.
           </p>
         ) : null}
-      </FinanceFormScreen>
+      </FormShell>
 
       <TransactionFormSheets
         picker={picker}

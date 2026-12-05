@@ -1,1 +1,2 @@
-export { WealthScreen } from "./screens/wealth-screen"
+/** La capability no expone API fuera de Finanzas. */
+export {}

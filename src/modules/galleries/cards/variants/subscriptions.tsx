@@ -1,4 +1,4 @@
-import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/subscription-card"
+import { SubscriptionCard } from "@/src/modules/finance/subscriptions"
 import { GALLERY_TODAY } from "@/src/modules/galleries/cards/mock/display"
 import {
   galleryCheckingAccount,

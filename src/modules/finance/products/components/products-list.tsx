@@ -4,7 +4,7 @@ import { InstitutionSwapStack } from "@/src/modules/finance/products/components/
 import { ProposalsEntry } from "@/src/modules/finance/product-proposals"
 import { ImportsReviewEntry } from "@/src/modules/finance/imports-review"
 import { CategorySheet } from "@/src/modules/finance/catalog"
-import { MerchantEditSheet } from "@/src/modules/finance/merchants/components/merchant-edit-sheet"
+import { MerchantEditSheet } from "@/src/modules/finance/merchants"
 import { FinanceExpenseTrendBadge } from "@/src/modules/finance/shared/components/expense-trend-badge"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"

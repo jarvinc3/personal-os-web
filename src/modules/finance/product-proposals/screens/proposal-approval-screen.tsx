@@ -2,10 +2,10 @@
 
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
-import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker"
+import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { AccountSheet } from "@/src/modules/finance/catalog"
-import { CardFormScreen } from "@/src/modules/finance/cards"
-import { InstitutionFormScreen } from "@/src/modules/finance/institutions"
+import { CardForm } from "@/src/modules/finance/cards"
+import { InstitutionForm } from "@/src/modules/finance/institutions"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import {
   accountApprovalPrefill,
@@ -245,7 +245,7 @@ function ProposalApprovalScreenBody({
             Elegir una existente
           </Button>
         </SummarySection>
-        <InstitutionFormScreen
+        <InstitutionForm
           prefill={institutionApprovalPrefill(proposal)}
           startAtForm
           onCreated={chooseInstitution}
@@ -330,7 +330,7 @@ function ProposalApprovalScreenBody({
           onCreated={(account) => void approveProduct(account.id)}
         />
       ) : (
-        <CardFormScreen
+        <CardForm
           card={null}
           institutions={formInstitutions}
           accounts={accounts}

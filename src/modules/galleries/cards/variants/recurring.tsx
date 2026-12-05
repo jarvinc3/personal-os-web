@@ -1,4 +1,4 @@
-import { RecurringPatternCard } from "@/src/modules/finance/subscriptions/components/recurring-pattern-card"
+import { RecurringPatternCard } from "@/src/modules/finance/subscriptions"
 import {
   galleryCategories,
   galleryRecurringPattern,

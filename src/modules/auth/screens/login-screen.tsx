@@ -1,14 +1,13 @@
 "use client"
 
-import { useAuth, useAuthGuard } from "@/src/modules/auth"
+import { useAuth, useAuthGuard, type AuthActions } from "@/src/modules/auth"
 import { AuthFormFooter } from "@/src/modules/auth/components/auth-form-footer"
 import { LoginForm } from "@/src/modules/auth/components/login-form"
+import { LoginSheet } from "@/src/modules/auth/components/login-sheet"
 import { RegisterForm } from "@/src/modules/auth/components/register-form"
+import { RegisterSheet } from "@/src/modules/auth/components/register-sheet"
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
-import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
-import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Button } from "@/src/shared/components/ui/button"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { appAssets } from "@/src/shared/constants/app-assets"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -21,12 +20,9 @@ import { useRouter } from "next/navigation"
 import { Suspense, useEffect, useState } from "react"
 
 type AuthMode = "login" | "register"
-type AuthActions = ReturnType<typeof useAuth>
 
 const DESKTOP_LOGIN_FORM_ID = "desktop-login-form"
 const DESKTOP_REGISTER_FORM_ID = "desktop-register-form"
-const SHEET_LOGIN_FORM_ID = "sheet-login-form"
-const SHEET_REGISTER_FORM_ID = "sheet-register-form"
 
 function WelcomePagination() {
   return (
@@ -69,71 +65,19 @@ function MobileAuthEntry({ auth }: { auth: AuthActions }) {
         <ArrowRight className="size-6" strokeWidth={2.25} />
       </Button>
 
-      <Drawer
+      <LoginSheet
         open={openLoginSheet}
-        onOpenChange={(next) => setOpenLoginSheet(next)}
-      >
-        <DrawerContent>
-          <SheetHeader
-            title="Iniciar sesión"
-            description="Accede con email o Google."
-          />
-          <SheetBody>
-            <LoginForm
-              formId={SHEET_LOGIN_FORM_ID}
-              error={loginMutation.error}
-              isPending={loginMutation.isPending}
-              onSubmit={async (payload) => {
-                await loginMutation.mutateAsync(payload)
-              }}
-            />
-            <AuthFormFooter
-              formId={SHEET_LOGIN_FORM_ID}
-              isGooglePending={loginWithGoogleMutation.isPending}
-              isPrimaryPending={loginMutation.isPending}
-              primaryLabel="Iniciar sesión"
-              primaryPendingLabel="Ingresando..."
-              switchAction="Regístrate"
-              switchPrompt="¿No tienes una cuenta?"
-              onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
-              onSwitchPress={() => setOpenRegisterSheet(true)}
-            />
-          </SheetBody>
-        </DrawerContent>
-      </Drawer>
+        onOpenChange={setOpenLoginSheet}
+        auth={auth}
+        onSwitchToRegister={() => setOpenRegisterSheet(true)}
+      />
 
-      <Drawer
+      <RegisterSheet
         open={openRegisterSheet}
-        onOpenChange={(next) => setOpenRegisterSheet(next)}
-      >
-        <DrawerContent>
-          <SheetHeader
-            title="Crear cuenta"
-            description="Regístrate para empezar."
-          />
-          <SheetBody>
-            <RegisterForm
-              formId={SHEET_REGISTER_FORM_ID}
-              error={registerMutation.error}
-              isPending={registerMutation.isPending}
-              onSubmit={async (payload) => {
-                await registerMutation.mutateAsync(payload)
-              }}
-            />
-            <AuthFormFooter
-              formId={SHEET_REGISTER_FORM_ID}
-              isGooglePending={loginWithGoogleMutation.isPending}
-              isPrimaryPending={registerMutation.isPending}
-              primaryLabel="Crear cuenta"
-              primaryPendingLabel="Creando cuenta..."
-              switchAction="Iniciar sesión"
-              switchPrompt="¿Ya tienes una cuenta?"
-              onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
-              onSwitchPress={() => setOpenLoginSheet(true)}
-            />
-          </SheetBody>
-        </DrawerContent>
-      </Drawer>
+        onOpenChange={setOpenRegisterSheet}
+        auth={auth}
+        onSwitchToLogin={() => setOpenLoginSheet(true)}
+      />
     </>
   )
 }

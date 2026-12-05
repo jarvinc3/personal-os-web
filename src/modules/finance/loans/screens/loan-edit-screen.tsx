@@ -1,65 +1,20 @@
 "use client"
 
 import { HandCoinsIcon } from "lucide-react"
-import { useSearchParams } from "next/navigation"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { LoanEditForm } from "@/src/modules/finance/loans/components/loan-edit-form"
-import { LoanWizard } from "@/src/modules/finance/loans/components/loan-wizard"
-import { loanWizardPrefill } from "@/src/modules/finance/loans/lib/loan-form"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
-import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
 import { useLoans } from "@/src/modules/finance/shared/hooks/use-loans"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-
-export function LoanCreateScreen() {
-  return (
-    <FinanceGate>
-      <LoanCreateScreenBody />
-    </FinanceGate>
-  )
-}
-
-function LoanCreateScreenBody() {
-  const searchParams = useSearchParams()
-  const { config, formatLocale } = useFinanceEnabled()
-  const defaultInstitutionId = searchParams.get("institutionId") ?? CATALOG_NONE
-  const prefill = loanWizardPrefill(searchParams)
-
-  const handleBack = useBackTo(APP_ROUTES.app.financePlanning)
-
-  usePageHeader(
-    {
-      variant: "secondary",
-      title: "Nuevo préstamo",
-      onBack: handleBack,
-    },
-    [handleBack]
-  )
-
-  return (
-    <LoanWizard
-      defaultCurrency={config.baseCurrency}
-      defaultInstitutionId={defaultInstitutionId}
-      prefill={prefill}
-      display={{
-        currency: config.baseCurrency,
-        showCents: config.display.showCents,
-        compactNumbers: config.display.compactNumbers,
-        locale: formatLocale,
-      }}
-      onDone={handleBack}
-    />
-  )
-}
 
 type LoanEditScreenProps = {
   loanId: string

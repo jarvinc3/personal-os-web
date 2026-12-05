@@ -1,4 +1,4 @@
-import { MerchantCard } from "@/src/modules/finance/merchants/components/merchant-card"
+import { MerchantCard } from "@/src/modules/finance/merchants"
 import {
   galleryMerchant,
   galleryMerchantWithoutCategory,

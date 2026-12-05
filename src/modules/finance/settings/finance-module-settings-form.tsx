@@ -1,6 +1,12 @@
 "use client"
 
 import { FinanceIntegritySettingsSection } from "@/src/modules/finance/integrity"
+import { FinanceSettingsSheet } from "@/src/modules/finance/settings/components/finance-settings-sheet"
+import {
+  FINANCE_SETTINGS_SHEETS,
+  FINANCE_SETTINGS_SHEET_KEYS,
+  type FinanceSettingsSheetId,
+} from "@/src/modules/finance/settings/lib/finance-settings-sheets"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
@@ -19,7 +25,7 @@ import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import { FormScreen } from "@/src/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import { Button } from "@/src/shared/components/ui/button"
 import { Card } from "@/src/shared/components/ui/card"
 import {
@@ -79,53 +85,6 @@ import {
 
 const MODULE_ACCENT = getModule("finance").accent
 
-const FINANCE_SETTINGS_SHEETS = {
-  display: {
-    title: "Visualización y panel",
-    description: "Período del panel y formato de las cantidades.",
-    icon: ScanEyeIcon,
-  },
-  month: {
-    title: "Mes financiero",
-    description: "Cuándo empieza tu mes financiero.",
-    icon: CalendarRange,
-  },
-  movements: {
-    title: "Movimientos",
-    description: "Cuenta por defecto y entrada de montos.",
-    icon: ArrowLeftRight,
-  },
-  fixedIncome: {
-    title: "Ingreso fijo",
-    description: "Ingreso recurrente para el panel.",
-    icon: HandCoins,
-  },
-  subscriptions: {
-    title: "Suscripciones",
-    description: "Avisos y agrupación de cobros.",
-    icon: Repeat,
-  },
-  notifications: {
-    title: "Alertas",
-    description: "Qué avisos de Finanzas recibes.",
-    icon: Bell,
-  },
-} as const satisfies Record<
-  string,
-  { title: string; description: string; icon: LucideIcon }
->
-
-type FinanceSettingsSheetId = keyof typeof FINANCE_SETTINGS_SHEETS
-
-const FINANCE_SETTINGS_SHEET_KEYS: Record<FinanceSettingsSheetId, string> = {
-  display: FINANCE_SHEET_KEYS.financeSettingsDisplay,
-  month: FINANCE_SHEET_KEYS.financeSettingsMonth,
-  movements: FINANCE_SHEET_KEYS.financeSettingsMovements,
-  fixedIncome: FINANCE_SHEET_KEYS.financeSettingsFixedIncome,
-  subscriptions: FINANCE_SHEET_KEYS.financeSettingsSubscriptions,
-  notifications: FINANCE_SHEET_KEYS.financeSettingsNotifications,
-}
-
 const ACCESS_ROWS = [
   {
     key: "categories",
@@ -151,48 +110,6 @@ const ACCESS_ROWS = [
 ]
 
 type SheetControl = ReturnType<typeof useSheetParam>
-
-type FinanceSettingsSheetProps = {
-  id: FinanceSettingsSheetId
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  children: ReactNode
-}
-
-function FinanceSettingsSheet({
-  id,
-  open,
-  onOpenChange,
-  children,
-}: FinanceSettingsSheetProps) {
-  const sheet = FINANCE_SETTINGS_SHEETS[id]
-
-  return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent>
-        <SheetHeader
-          title={sheet.title}
-          description={sheet.description}
-          actions={
-            <SheetHelpAction sheetKey={FINANCE_SETTINGS_SHEET_KEYS[id]} />
-          }
-        />
-        <SheetBody>{children}</SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-        </DrawerFooter>
-      </DrawerContent>
-    </Drawer>
-  )
-}
 
 export function FinanceModuleSettingsForm({ onDone }: { onDone: () => void }) {
   const router = useRouter()
@@ -345,7 +262,7 @@ export function FinanceModuleSettingsForm({ onDone }: { onDone: () => void }) {
   ) as FinanceSettingsSheetId[]
 
   return (
-    <FormScreen
+    <FormShell
       onSubmit={(event) => {
         event.preventDefault()
         onSubmit()
@@ -593,6 +510,6 @@ export function FinanceModuleSettingsForm({ onDone }: { onDone: () => void }) {
         title="Vaciar datos de Finanzas"
         description="Elige las ramas de Finanzas que quieres vaciar. La cuenta se conserva."
       />
-    </FormScreen>
+    </FormShell>
   )
 }

@@ -12,7 +12,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
+import { ReceivableShareBar } from "@/src/modules/finance/planning"
 import { simulatedTap } from "@/src/modules/galleries/components/simulated-tap"
 import { PendingSurface } from "@/src/shared/components/shell/navigation-pending"
 import { Button, buttonVariants } from "@/src/shared/components/ui/button"

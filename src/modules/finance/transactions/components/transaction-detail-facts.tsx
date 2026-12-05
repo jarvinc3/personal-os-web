@@ -5,7 +5,7 @@ import {
   CardProductRow,
 } from "@/src/modules/finance/shared/components/product-rows"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import { MerchantCard } from "@/src/modules/finance/merchants/components/merchant-card"
+import { MerchantCard } from "@/src/modules/finance/merchants"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

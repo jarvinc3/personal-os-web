@@ -12,7 +12,7 @@ import {
 } from "recharts"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions/components/subscription-progress-ring"
+import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions"
 import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
 import {
   ChartContainer,

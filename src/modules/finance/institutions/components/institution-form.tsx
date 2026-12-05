@@ -6,14 +6,14 @@ import { useEffect, useRef, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 
 import { brandPreviewUrl } from "@/src/modules/finance/shared/components/brand-logo"
-import { FinanceFormScreen } from "@/src/modules/finance/shared/components/forms/form-screen"
+import { FormShell } from "@/src/shared/components/forms/form-shell"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
 import {
   buildInstitutionCardFromCatalog,
   InstitutionWalletCard,
 } from "@/src/modules/finance/products"
-import { CountryPickerSheet } from "@/src/modules/finance/shared/components/pickers/country-picker"
+import { CountryPickerSheet } from "@/src/modules/finance/shared/components/pickers/country-picker-sheet"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
 import {
@@ -42,7 +42,7 @@ import { appToast } from "@/src/shared/lib/app-toast"
 
 type WizardStep = "catalog" | "form" | "next"
 
-type InstitutionFormScreenProps = {
+type InstitutionFormProps = {
   institution?: FinanceInstitution | null
   /** Valores del correo para el alta desde una propuesta. */
   prefill?: Partial<InstitutionFormValues>
@@ -75,14 +75,14 @@ function toFormValues(
   }
 }
 
-export function InstitutionFormScreen({
+export function InstitutionForm({
   institution = null,
   prefill = {},
   startAtForm = false,
   onCreated,
   onDone,
   onAddProduct,
-}: InstitutionFormScreenProps) {
+}: InstitutionFormProps) {
   const isEdit = Boolean(institution)
   const createMutation = useCreateInstitution()
   const updateMutation = useUpdateInstitution()
@@ -248,7 +248,7 @@ export function InstitutionFormScreen({
 
   return (
     <>
-      <FinanceFormScreen
+      <FormShell
         onSubmit={onSubmit}
         submitLabel={isEdit ? "Guardar" : "Crear institución"}
         submitIcon={SaveIcon}
@@ -275,7 +275,7 @@ export function InstitutionFormScreen({
           }}
           onOpenCountry={() => openPicker("country")}
         />
-      </FinanceFormScreen>
+      </FormShell>
 
       <input
         ref={fileInputRef}

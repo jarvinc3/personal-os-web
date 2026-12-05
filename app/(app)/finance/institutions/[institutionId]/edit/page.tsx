@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { InstitutionEditScreen } from "@/src/modules/finance/institutions/institution-form-pages"
+import { InstitutionEditScreen } from "@/src/modules/finance/institutions/screens/institution-edit-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceInstitutionEditPageProps = {

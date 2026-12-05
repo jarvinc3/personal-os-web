@@ -1,65 +1,18 @@
 "use client"
 
 import { Building2Icon } from "lucide-react"
-import { useRouter } from "next/navigation"
 
+import { InstitutionForm } from "@/src/modules/finance/institutions/components/institution-form"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { InstitutionFormScreen } from "@/src/modules/finance/institutions/components/institution-form-screen"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
-import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-
-export function InstitutionCreateScreen() {
-  return (
-    <FinanceGate>
-      <InstitutionCreateScreenBody />
-    </FinanceGate>
-  )
-}
-
-function InstitutionCreateScreenBody() {
-  const router = useRouter()
-  const handleBack = useBackTo(APP_ROUTES.app.financeProducts)
-
-  usePageHeader(
-    {
-      variant: "secondary",
-      title: "Nueva institución",
-      onBack: handleBack,
-    },
-    [handleBack]
-  )
-
-  return (
-    <InstitutionFormScreen
-      onDone={handleBack}
-      onAddProduct={(choice, institutionId) => {
-        if (choice === "loan") {
-          router.push(
-            `${APP_ROUTES.app.financeLoanNew}?institutionId=${institutionId}`
-          )
-          return
-        }
-        if (choice === "card") {
-          router.push(
-            `${APP_ROUTES.app.financeCardNew}?institutionId=${institutionId}`
-          )
-          return
-        }
-        router.push(
-          `${APP_ROUTES.app.financeInstitution(institutionId)}?sheet=${FINANCE_SHEET_KEYS.account}`
-        )
-      }}
-    />
-  )
-}
 
 type InstitutionEditScreenProps = {
   institutionId: string
@@ -125,5 +78,5 @@ function InstitutionEditScreenBody({
     )
   }
 
-  return <InstitutionFormScreen institution={institution} onDone={handleBack} />
+  return <InstitutionForm institution={institution} onDone={handleBack} />
 }
