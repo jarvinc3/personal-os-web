@@ -14,7 +14,7 @@ Equivalente backend: `personal-os-back/docs/architecture/modules.md` (capas Nest
 6. Contratos de dominio/API se enlazan al backend; este repo documenta rutas, UX y consumo.
 7. Un módulo **hoja** sigue el UX de Keep Awake (hero + sheets). Un módulo **con secciones** sigue Finanzas (rutas + tab bar). No mezclar: tabs locales no sustituyen ni a las rutas ni al hero.
 
-## Tipos (`src/shared/types/module-nav.ts`)
+## Tipos (`src/shared/types/module-nav.types.ts`)
 
 ```ts
 ModuleNavItem = {
@@ -214,7 +214,7 @@ Hoja (además):
 
 ## Evidencia
 
-- Tipos: `src/shared/types/module-nav.ts`
+- Tipos: `src/shared/types/module-nav.types.ts`
 - Match: `src/shared/lib/nav/module-nav-active.ts` + `module-nav-active.spec.ts`
 - Layout: `shell/module-section-layout.tsx`, `shell/module-tab-bar.tsx`, `shell/app-sidebar.tsx`, `shell/header/app-header.tsx`
 - Finance: `src/modules/finance/constants/nav.ts`, `components/layout/finance-layout.tsx`

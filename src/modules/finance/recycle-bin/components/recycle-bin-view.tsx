@@ -11,7 +11,7 @@ import type {
   FinanceArchivedType,
   FinanceDeletedRecord,
   FinanceDeletedType,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"

@@ -18,7 +18,7 @@ import type {
   FinanceInstitution,
   FinanceLoan,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { useState } from "react"
 
 type InstitutionProducts = {

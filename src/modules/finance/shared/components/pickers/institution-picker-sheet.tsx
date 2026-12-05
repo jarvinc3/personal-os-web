@@ -7,7 +7,7 @@ import {
 } from "@/src/modules/finance/products/lib/institution-card"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { selectableBankInstitutions } from "@/src/modules/finance/shared/lib/instruments/cash"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import {
   EMPTY_COMPACT_CLASS_NAME,
   Empty,

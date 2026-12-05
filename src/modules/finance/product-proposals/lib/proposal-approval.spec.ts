@@ -21,7 +21,7 @@ import type {
   FinanceAccount,
   FinanceCard,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities.ts"
+} from "@/src/modules/finance/shared/types/entities.types.ts"
 
 function institutionOf(
   overrides: Partial<FinanceInstitution> = {}

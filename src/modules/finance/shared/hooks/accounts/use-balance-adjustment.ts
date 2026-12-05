@@ -2,7 +2,7 @@
 
 import { apiPost } from "@/src/config/api-client"
 import { invalidateFinancePositions } from "./use-balance-sheet"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 

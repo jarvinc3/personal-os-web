@@ -15,7 +15,7 @@ import type {
   EmailProductProposal,
   EmailProductProposalStatus,
   FinanceAccount,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import { buttonVariants } from "@/src/shared/components/ui/button"

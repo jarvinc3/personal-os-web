@@ -18,7 +18,7 @@ import {
 } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window"
-import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useMemo } from "react"

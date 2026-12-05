@@ -16,7 +16,7 @@ import {
 import type {
   FinanceSubscriptionAlert,
   FinanceSubscriptionAlertKind,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"

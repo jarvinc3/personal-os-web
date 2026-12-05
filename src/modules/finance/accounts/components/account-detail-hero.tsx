@@ -5,7 +5,7 @@ import { DetailHeader } from "@/src/modules/finance/shared/components/layout/pro
 import { FINANCE_ACCOUNT_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { GlossaryHelpButton } from "@/src/modules/help"
 import { Label } from "@/src/shared/components/ui/label"
 

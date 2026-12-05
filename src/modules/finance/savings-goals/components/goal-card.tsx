@@ -4,7 +4,7 @@ import { goalCardModel } from "@/src/modules/finance/savings-goals/lib/goal-card
 import { PlanningProgressCard } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { PiggyBankIcon } from "lucide-react"
 
 type GoalCardProps = {

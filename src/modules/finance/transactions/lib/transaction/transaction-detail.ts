@@ -1,8 +1,8 @@
-import { FINANCE_TRANSACTION_TYPE_LABEL } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_TRANSACTION_TYPE_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import type {
   FinanceTransaction,
   FinanceTransactionType,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   canReverseTransaction,
   isTransferTransaction,

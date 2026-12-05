@@ -1,7 +1,7 @@
 "use client"
 
 import { apiDelete, apiPost } from "@/src/config/api-client"
-import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 

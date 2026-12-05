@@ -6,11 +6,11 @@ import type {
   CreateCardBody,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { cardsQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import { FINANCE_CARDS_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_CARDS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceCard,
   FinanceCardBalance,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import {

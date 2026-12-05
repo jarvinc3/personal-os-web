@@ -14,11 +14,11 @@ import {
   FINANCE_ANALYTICS_QUERY_KEY,
   FINANCE_BUDGETS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceBudget,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { toUserWallClock } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"

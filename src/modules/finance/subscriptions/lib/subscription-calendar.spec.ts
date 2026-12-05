@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities.types"
 import {
   subscriptionCalendarWeeks,
   subscriptionMonthLabel,

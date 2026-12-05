@@ -3,7 +3,7 @@ import {
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
 import { transactionInstrumentLabel } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { ReactNode } from "react"
 
 type TransactionInstrumentProps = {

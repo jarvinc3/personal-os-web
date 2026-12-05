@@ -41,7 +41,7 @@ import {
   scrollSectionIntoView,
   shouldFollowScroll,
 } from "@/src/modules/finance/shared/lib/ledger/timeline-scroll"
-import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import { ExpandableFab } from "@/src/shared/components/fab/expandable-fab"
 import {
   APP_ROUTES,

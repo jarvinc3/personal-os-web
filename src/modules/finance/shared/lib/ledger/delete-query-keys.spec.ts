@@ -9,7 +9,7 @@ import {
   budgetDetailQueryKey,
   budgetTransactionsQueryKey,
 } from "./delete-query-keys.ts"
-import { FINANCE_ANALYTICS_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_ANALYTICS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 
 const BUDGET_ID = "budget-1"
 const DETAIL_KEY = budgetDetailQueryKey(BUDGET_ID)

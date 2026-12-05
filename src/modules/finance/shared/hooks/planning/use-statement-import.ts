@@ -7,12 +7,12 @@ import {
   apiPost,
   apiPostForm,
 } from "@/src/config/api-client"
-import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import { statementImportQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import type {
   FinanceStatementImport,
   FinanceStatementLineDecision,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

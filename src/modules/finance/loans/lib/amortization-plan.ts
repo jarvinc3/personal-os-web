@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 import { roundToCents } from "./loan-wizard.ts"
 
 export type AmortizationRow = {

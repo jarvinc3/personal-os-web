@@ -4,7 +4,7 @@ import type {
   FinanceSubscriptionPaymentMethod,
   FinanceSubscriptionStatus,
   FinanceSubscriptionUpcomingCharge,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * What the subscription card paints. `FinanceSubscription` satisfies it, so the

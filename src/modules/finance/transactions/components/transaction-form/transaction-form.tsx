@@ -43,7 +43,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionAmountField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-amount-field"
 import { LedgerDateStatusField } from "@/src/modules/finance/transactions/components/transactions-list/ledger-date-status-field"
 import { TransactionDestinationField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-destination-field"

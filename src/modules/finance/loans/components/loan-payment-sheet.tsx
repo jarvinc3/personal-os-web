@@ -58,7 +58,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useState } from "react"
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 
 type LoanPaymentSheetProps = {
   open: boolean

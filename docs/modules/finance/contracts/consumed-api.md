@@ -1,6 +1,6 @@
 # Finance — contrato (consumo)
 
-Dueño: `personal-os-back/docs/modules/finance/`. Query keys: `src/modules/finance/shared/types/api.ts` (`['finance', ...]`).
+Dueño: `personal-os-back/docs/modules/finance/`. Query keys: `src/modules/finance/shared/types/api.types.ts` (`['finance', ...]`).
 
 | Superficie UI                                    | HTTP (prefijo `/finance`)                                                                                                                                                                                                                                                                                                                                     |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

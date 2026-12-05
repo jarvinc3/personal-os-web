@@ -7,7 +7,7 @@ import {
   FINANCE_RECURRING_QUERY_KEY,
   FINANCE_SUBSCRIPTIONS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceSubscription,
   FinanceSubscriptionAlert,
@@ -17,7 +17,7 @@ import type {
   FinanceSubscriptionPayment,
   FinanceSubscriptionSummary,
   FinanceSubscriptionUpcoming,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

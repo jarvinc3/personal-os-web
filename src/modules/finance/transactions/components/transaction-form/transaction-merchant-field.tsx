@@ -6,7 +6,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
-import type { FinanceMerchantSuggestion } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceMerchantSuggestion } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionFormValues } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
 import type { MovementType } from "@/src/modules/finance/transactions/lib/transaction/transaction-form-values"
 import { HandCoinsIcon, StoreIcon } from "lucide-react"

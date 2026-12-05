@@ -1,4 +1,4 @@
-import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities.types"
 
 export function instrumentHistoryLabel(
   item: FinanceInstrumentHistoryItem

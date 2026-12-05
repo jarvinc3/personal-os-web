@@ -5,7 +5,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceCard,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { ArrowLeftRightIcon } from "lucide-react"

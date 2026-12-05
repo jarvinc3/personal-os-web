@@ -1,7 +1,7 @@
 import type {
   FinanceTransaction,
   FinanceTransactionStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export function canReverseTransaction(
   tx: Pick<FinanceTransaction, "status">

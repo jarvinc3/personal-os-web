@@ -33,13 +33,13 @@ import { visibleTransactionTotals } from "@/src/modules/finance/shared/lib/ledge
 import type {
   FinanceBudget,
   FinanceCategory,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
   FINANCE_BUDGET_PERIODS,
   FINANCE_BUDGET_ROLLOVER_LABEL,
   FINANCE_BUDGET_ROLLOVERS,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"

@@ -1,4 +1,4 @@
-import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 
 export type IntegrityProductRef =
   | { accountId: string; cardId?: never; currency?: never }

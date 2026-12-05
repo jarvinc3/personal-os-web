@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceTransaction } from "../../../shared/types/entities.ts"
+import type { FinanceTransaction } from "../../../shared/types/entities.types.ts"
 import { groupReversals } from "./group-reversals.ts"
 
 type TransactionOverrides = Pick<FinanceTransaction, "id"> &

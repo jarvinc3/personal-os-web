@@ -1,5 +1,5 @@
 import { formatDayMonthYear } from "@/src/shared/lib/format/date-format"
-import { parseDate } from "@/src/shared/types/wheels.type"
+import { parseDate } from "@/src/shared/types/wheels.types"
 
 import type { AiReviewStatus } from "@/src/modules/intelligence/types/intelligence.types"
 

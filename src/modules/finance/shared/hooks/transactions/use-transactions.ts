@@ -28,11 +28,11 @@ import {
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceTransaction,
   FinanceTransferResult,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import {
   useMutation,

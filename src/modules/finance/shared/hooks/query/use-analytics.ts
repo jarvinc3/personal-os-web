@@ -2,11 +2,11 @@
 
 import { ApiError, apiGet } from "@/src/config/api-client"
 import type { FinanceDashboardRange } from "@/src/modules/finance/shared/lib/planning/dashboard-period"
-import { FINANCE_ANALYTICS_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
+import { FINANCE_ANALYTICS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceAnalyticsSummary,
   FinanceBudgetStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useQuery } from "@tanstack/react-query"
 

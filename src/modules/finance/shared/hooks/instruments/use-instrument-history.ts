@@ -1,9 +1,9 @@
 "use client"
 
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
-import { type FinancePaginated } from "@/src/modules/finance/shared/types/api"
+import { type FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
 import { instrumentHistoryQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
-import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 
 export const FINANCE_INSTRUMENT_HISTORY_PAGE_SIZE = 20

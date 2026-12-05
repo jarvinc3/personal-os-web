@@ -11,7 +11,7 @@ import {
   type FinanceDeletedRecord,
   type FinanceDeletedType,
   type FinanceRecycleBinPage,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 

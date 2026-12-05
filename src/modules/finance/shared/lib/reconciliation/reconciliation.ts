@@ -3,7 +3,7 @@ import type {
   FinanceReconciliationKind,
   FinanceReconciliationLineDraft,
   FinanceReconciliationSuggestedAdjustment,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export const EMPTY_RECONCILIATION_LINE: FinanceReconciliationLineDraft = {
   kind: "OTRO",

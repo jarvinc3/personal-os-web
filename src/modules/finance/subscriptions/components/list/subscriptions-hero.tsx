@@ -3,7 +3,7 @@
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import type { SubscriptionShortcutBadges } from "@/src/modules/finance/subscriptions/lib/subscription-display"
-import type { FinanceSubscriptionCurrencyCost } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionCurrencyCost } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"

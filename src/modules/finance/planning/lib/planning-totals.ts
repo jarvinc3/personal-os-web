@@ -13,7 +13,7 @@ import type {
   FinanceLoan,
   FinanceReceivable,
   FinanceSavingsGoal,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { PlanningTab } from "@/src/modules/finance/planning/lib/planning-tabs"
 
 /** Everything the planning hero needs to total the tabs. */

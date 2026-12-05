@@ -24,7 +24,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import type {
   FinanceCategory,
   FinanceCategoryType,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Fab } from "@/src/shared/components/fab/fab"
 import {
   Collapsible,

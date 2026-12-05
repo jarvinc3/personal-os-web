@@ -18,7 +18,7 @@ import {
   useCreateReceivableShare,
   useRevokeReceivableShare,
 } from "@/src/modules/finance/shared/hooks/planning/use-receivable-shares"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"

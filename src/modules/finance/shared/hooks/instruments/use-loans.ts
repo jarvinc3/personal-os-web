@@ -11,8 +11,8 @@ import type {
 import {
   FINANCE_ACCOUNTS_QUERY_KEY,
   FINANCE_LOANS_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
-import type { FinanceLoan } from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceLoan } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { invalidateFinanceBalanceSheet } from "@/src/modules/finance/shared/hooks/accounts/use-balance-sheet"

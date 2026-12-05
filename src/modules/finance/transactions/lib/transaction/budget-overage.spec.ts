@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceBudgetStatus } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBudgetStatus } from "@/src/modules/finance/shared/types/entities.types"
 
 import { budgetOverageForExpense } from "./budget-overage.ts"
 

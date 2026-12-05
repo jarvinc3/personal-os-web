@@ -10,7 +10,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 
 type AccountChoiceListProps = {

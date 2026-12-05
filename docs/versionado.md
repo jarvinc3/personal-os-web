@@ -87,7 +87,7 @@ Incorrecto: `## [2.0.0] - Agenda` o `## [3.0.0] - Proyectos`.
 ## Regla 5: notas de usuario (hoja «Novedades»)
 
 1. Cada release agrega una entrada en `src/shared/constants/release-notes.ts`, arriba del arreglo, con la misma versión que `package.json`. Va en español de usuario (se dice **App**, nunca módulo) y explica qué cambió para quien usa la app, no el detalle técnico.
-2. `LATEST_RELEASE_VERSION` es la versión de la primera entrada y debe coincidir con `package.json`; la prueba `src/shared/lib/release-notes.spec.ts` lo verifica.
+2. `LATEST_RELEASE_VERSION` es la versión de la primera entrada y debe coincidir con `package.json`; la prueba `src/shared/lib/release-notes-format.spec.ts` lo verifica.
 3. La hoja muestra todas las versiones con cambios posteriores a `lastSeenReleaseVersion` del perfil (`GET /users/me`) y hasta la versión actual, de la más nueva a la más vieja, cada una con su número de versión como encabezado. La comparación es por número de versión (semver), no por posición en la lista, así que funciona aunque la versión vista no tenga entrada propia.
    - Las versiones cuya única nota empieza por «Sin cambios visibles» no se listan. Si todas las versiones no vistas son así, la versión actual se marca como vista en silencio y la hoja no aparece.
    - Si hay más de 10 versiones con cambios visibles sin ver, la hoja muestra las 10 más recientes y una línea con cuántas versiones anteriores quedan fuera.

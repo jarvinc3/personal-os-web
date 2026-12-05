@@ -6,7 +6,7 @@ import {
 } from "@/src/modules/finance/shared/constants/catalog"
 import type { CardBalanceInput } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 
 function isOptionalMoneyInput(value: string): boolean {
   return value.trim() === "" || parseFinanceMoney(value) !== null

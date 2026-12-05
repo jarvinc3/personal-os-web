@@ -5,7 +5,7 @@ import {
   differenceInCalendarMonths,
 } from "date-fns"
 
-import type { FinanceInstallmentFreq } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstallmentFreq } from "@/src/modules/finance/shared/types/entities.types"
 
 export const LOAN_PERIODS_PER_YEAR: Record<FinanceInstallmentFreq, number> = {
   WEEKLY: 52,

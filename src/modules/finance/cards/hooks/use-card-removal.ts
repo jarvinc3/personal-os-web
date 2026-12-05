@@ -14,7 +14,7 @@ import {
   instrumentHistoryQueryKey,
 } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"

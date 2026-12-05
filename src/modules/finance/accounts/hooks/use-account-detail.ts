@@ -23,7 +23,7 @@ import {
   monthKeyFromDate,
 } from "@/src/modules/finance/shared/lib/ledger/month-window"
 import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
-import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useQueries } from "@tanstack/react-query"

@@ -8,7 +8,7 @@ import { receivablePending } from "@/src/modules/finance/shared/lib/planning/pla
 import type {
   FinanceReceivable,
   FinanceReceivableStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 /** Same bound as the create DTO of the API, so one link stays manageable. */
 export const MAX_RECEIVABLE_SHARE_ITEMS = 50

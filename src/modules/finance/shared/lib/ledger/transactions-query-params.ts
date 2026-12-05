@@ -2,8 +2,8 @@ import type {
   FinanceTransaction,
   FinanceTransactionStatus,
   FinanceTransactionType,
-} from "@/src/modules/finance/shared/types/entities"
-import type { FinancePaginated } from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/entities.types"
+import type { FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
 import { instantToZonedWallTime } from "@/src/shared/lib/format/zoned-time"
 
 export const FINANCE_TX_FILTER_ALL = "__all__" as const

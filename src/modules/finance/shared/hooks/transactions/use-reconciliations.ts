@@ -8,13 +8,13 @@ import {
   FINANCE_RECONCILIATIONS_QUERY_KEY,
   FINANCE_RECONCILIATION_STATUS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceBankCharges,
   FinanceReconciliation,
   FinanceReconciliationPreview,
   FinanceReconciliationStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

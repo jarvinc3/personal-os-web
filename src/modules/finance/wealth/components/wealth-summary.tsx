@@ -6,7 +6,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type {
   FinanceBalanceSheetCurrencyTotalsBase,
   FinanceBalanceSheetSlice,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { TriangleAlertIcon } from "lucide-react"
 
 import {

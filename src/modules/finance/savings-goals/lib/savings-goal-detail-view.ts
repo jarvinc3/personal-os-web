@@ -5,7 +5,7 @@ import {
   parseFinanceMoney,
 } from "@/src/modules/finance/shared/lib/money/money"
 import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
 type SavingsGoalDetailViewInput = {

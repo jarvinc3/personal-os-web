@@ -31,7 +31,7 @@ import {
   financeErrorMessage,
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"

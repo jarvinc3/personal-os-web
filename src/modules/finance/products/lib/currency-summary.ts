@@ -6,7 +6,7 @@ import {
 import type {
   FinanceBalanceSheetCurrencyGroup,
   FinanceBalanceSheetCurrencyTotals,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * Pending receivables already included in the currency total. They belong to no

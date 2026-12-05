@@ -21,7 +21,7 @@ import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   durationMinutesToHm,
   hmToDurationMinutes,
-} from "@/src/shared/types/wheels.type"
+} from "@/src/shared/types/wheels.types"
 import { CheckIcon, ChevronDown, Timer, XIcon } from "lucide-react"
 import { useState } from "react"
 

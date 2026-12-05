@@ -17,8 +17,8 @@ import {
   FINANCE_CARDS_QUERY_KEY,
   FINANCE_INSTITUTIONS_QUERY_KEY,
   FINANCE_LOANS_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

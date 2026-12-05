@@ -1,7 +1,7 @@
 import {
   EMAIL_PRODUCT_PROPOSAL_STATUSES,
   type EmailProductProposalStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export const PROPOSAL_STATUS_QUERY_PARAM = "status"
 

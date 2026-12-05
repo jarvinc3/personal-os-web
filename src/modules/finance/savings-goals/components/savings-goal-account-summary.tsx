@@ -6,7 +6,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type {
   FinanceAccount,
   FinanceSavingsGoal,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   Item,

@@ -3,11 +3,11 @@
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
 import { LoanSurfaceMark } from "@/src/modules/finance/loans/components/loan-progress-card"
-import { FINANCE_INSTALLMENT_FREQ_LABEL } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_INSTALLMENT_FREQ_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import type {
   FinanceInstitution,
   FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"

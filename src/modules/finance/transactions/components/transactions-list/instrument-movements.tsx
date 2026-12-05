@@ -12,7 +12,7 @@ import {
   mergeTransactionsById,
   movementTouchesInstrument,
 } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
-import type { FinanceTransactionType } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransactionType } from "@/src/modules/finance/shared/types/entities.types"
 import {
   InstrumentMovementsFilterSheet,
   type FlowFilter,

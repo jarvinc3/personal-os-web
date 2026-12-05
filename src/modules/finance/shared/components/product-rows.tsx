@@ -19,7 +19,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type {
   FinanceAccount,
   FinanceCard,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { Badge } from "@/src/shared/components/ui/badge"

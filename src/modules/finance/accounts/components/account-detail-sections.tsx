@@ -11,7 +11,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { financeTransactionNewHref } from "@/src/shared/constants/app-routes"
 import { useRouter } from "next/navigation"
 

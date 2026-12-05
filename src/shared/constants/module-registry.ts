@@ -1,4 +1,4 @@
-import type { ModuleSlug } from "@/src/shared/types/module-nav"
+import type { ModuleSlug } from "@/src/shared/types/module-nav.types"
 import {
   BarChart3,
   BarChart3Icon,

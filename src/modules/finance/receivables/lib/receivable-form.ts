@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { FINANCE_RECEIVABLE_STATUSES } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_RECEIVABLE_STATUSES } from "@/src/modules/finance/shared/types/entities.types"
 
 export const receivableSchema = z.object({
   debtorName: z.string().trim().min(1, "Deudor obligatorio").max(120),

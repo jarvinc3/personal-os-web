@@ -1,5 +1,5 @@
 import { isSingleEmoji } from "@/src/shared/lib/format/single-emoji"
-import type { FinanceCategoryType } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCategoryType } from "@/src/modules/finance/shared/types/entities.types"
 import type { PayloadResult } from "./catalog-fields.ts"
 import { optionalId, optionalTrimmed } from "./catalog-fields.ts"
 

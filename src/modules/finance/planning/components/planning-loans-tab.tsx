@@ -6,7 +6,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceInstitution,
   FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Empty,

@@ -8,7 +8,7 @@ import {
   FINANCE_RECEIVABLES_QUERY_KEY,
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceAccount,
   FinanceBudget,
@@ -18,7 +18,7 @@ import type {
   FinanceLoan,
   FinanceReceivable,
   FinanceSavingsGoal,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type FinanceQueryGet = <T = unknown>(path: string) => Promise<T>
 

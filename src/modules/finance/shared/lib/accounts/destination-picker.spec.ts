@@ -12,7 +12,7 @@ import type {
   FinanceAccount,
   FinanceCard,
   FinanceInstitution,
-} from "../../types/entities.ts"
+} from "../../types/entities.types.ts"
 
 function institution(
   partial: Partial<FinanceInstitution> & Pick<FinanceInstitution, "id" | "name">

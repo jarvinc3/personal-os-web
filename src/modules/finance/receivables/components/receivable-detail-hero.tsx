@@ -8,7 +8,7 @@ import {
   FINANCE_RECEIVABLE_STATUS_LABEL,
   FINANCE_RECEIVABLE_STATUS_VARIANT,
   type FinanceReceivable,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { HandshakeIcon } from "lucide-react"
 

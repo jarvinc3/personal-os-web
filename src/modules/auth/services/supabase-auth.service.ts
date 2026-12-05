@@ -1,6 +1,6 @@
 import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { translateAuthError } from "@/src/modules/auth/lib/auth-error-messages"
-import type { IAuthService } from "@/src/modules/auth/types/auth-provider.interface"
+import type { IAuthService } from "@/src/modules/auth/types/auth-provider.types"
 import type {
   AuthSession,
   AuthUser,

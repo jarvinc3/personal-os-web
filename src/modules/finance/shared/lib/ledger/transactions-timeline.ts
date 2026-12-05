@@ -1,5 +1,5 @@
-import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { parseMonthKey, type MonthKey } from "./month-window.ts"
 import {
   FINANCE_TIMELINE_MAX_PAGES,

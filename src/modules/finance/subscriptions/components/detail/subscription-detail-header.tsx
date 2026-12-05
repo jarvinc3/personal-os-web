@@ -1,7 +1,7 @@
 "use client"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import {
   billingMonthLabel,

@@ -10,7 +10,7 @@ import type {
   FinanceCategory,
   FinanceCategoryType,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type TransactionFormPicker =
   "none" | "category" | "currency" | "destination"

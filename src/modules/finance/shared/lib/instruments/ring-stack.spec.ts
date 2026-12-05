@@ -4,7 +4,7 @@ import { describe, it } from "node:test"
 import type {
   FinanceAccount,
   FinanceInstitution,
-} from "../../types/entities.ts"
+} from "../../types/entities.types.ts"
 import type { InstitutionStackItem } from "../accounts/institution-stack.ts"
 import type { FinanceMoneyDisplay } from "../money/money.ts"
 import {

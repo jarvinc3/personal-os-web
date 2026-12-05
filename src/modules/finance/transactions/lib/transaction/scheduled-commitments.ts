@@ -1,7 +1,7 @@
 import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type ScheduledCommitmentKind = "LOAN" | "SUBSCRIPTION"
 

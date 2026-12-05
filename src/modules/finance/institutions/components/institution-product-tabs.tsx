@@ -12,7 +12,7 @@ import type {
   FinanceCard,
   FinanceInstitution,
   FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   Tabs,
   TabsContent,

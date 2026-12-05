@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 
 /** Row shown in a list: an original, optionally paired with its reversal. */
 export type ReversalGroup = {

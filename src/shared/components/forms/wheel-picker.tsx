@@ -23,7 +23,7 @@ import {
   snapMinute,
   type MinuteStep,
   type Period,
-} from "@/src/shared/types/wheels.type"
+} from "@/src/shared/types/wheels.types"
 
 type WheelPickerValue = WheelPickerPrimitive.WheelPickerValue
 

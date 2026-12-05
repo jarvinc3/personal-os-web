@@ -8,7 +8,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type {
   FinanceAccount,
   FinanceSavingsGoalContribution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { Button } from "@/src/shared/components/ui/button"

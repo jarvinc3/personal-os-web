@@ -1,4 +1,4 @@
-import type { FinanceBalanceSheetLine } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceSheetLine } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
 /** Detail route for a breakdown line, or null when the target is incomplete. */

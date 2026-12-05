@@ -1,7 +1,7 @@
 "use client"
 
 import type { MerchantMergeState } from "@/src/modules/finance/merchants/hooks/use-merchant-merge"
-import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities.types"
 import {
   AlertDialog,
   AlertDialogAction,

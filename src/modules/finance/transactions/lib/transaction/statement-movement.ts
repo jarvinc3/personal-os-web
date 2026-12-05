@@ -2,7 +2,7 @@ import type {
   FinanceCardStatementMovement,
   FinanceStatementImportExtra,
   FinanceTransactionType,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 
 /** Data the statement row paints; a bank line is not an entity of the app. */

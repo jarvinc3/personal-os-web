@@ -28,7 +28,7 @@ import {
 } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { buildSavingsGoalBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"

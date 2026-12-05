@@ -8,7 +8,7 @@ import type {
   ImportReviewCandidate,
   ImportReviewItem,
   ImportReviewItemPayload,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 const NOT_FOUND_STATUS = 404
 

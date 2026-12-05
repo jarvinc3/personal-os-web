@@ -9,7 +9,7 @@ import { useHeaderContext } from "@/src/shared/context/header-context"
 import { useRegisterTabBarVisible } from "@/src/shared/context/tab-bar-context"
 import { useIsMobile } from "@/src/shared/hooks/use-mobile"
 import { cn } from "@/src/shared/lib/utils"
-import type { ModuleNavItem } from "@/src/shared/types/module-nav"
+import type { ModuleNavItem } from "@/src/shared/types/module-nav.types"
 import type { ReactNode } from "react"
 
 type ModuleSectionLayoutProps = {

@@ -9,7 +9,7 @@ import {
   type FinanceAccount,
   type FinanceCard,
   type FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type ProposalApprovalStep = "institution" | "product"
 

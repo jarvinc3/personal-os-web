@@ -4,7 +4,7 @@ import {
   formatDayHeaderLabel,
   formatMonthYearLabel,
 } from "@/src/shared/lib/format/date-format"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 import {
   groupReversals,

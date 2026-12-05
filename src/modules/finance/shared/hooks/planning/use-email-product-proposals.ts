@@ -6,12 +6,12 @@ import { buildFinanceQueryPath } from "@/src/modules/finance/shared/lib/query/fi
 import {
   FINANCE_EMAIL_PRODUCT_PROPOSALS_QUERY_KEY,
   FINANCE_INSTITUTIONS_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import type {
   EmailProductProposal,
   EmailProductProposalDiscovery,
   EmailProductProposalStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import {
   useMutation,

@@ -4,7 +4,7 @@ import type {
   FinanceSubscriptionBreakdownAxis,
   FinanceSubscriptionBreakdownItem,
   FinanceSubscriptionGroupBy,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   decimalAmount,
   decimalPercent,

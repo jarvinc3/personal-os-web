@@ -13,7 +13,7 @@ import {
   useUpdateReceivable,
   useWriteOffReceivable,
 } from "@/src/modules/finance/shared/hooks/planning/use-receivables"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"

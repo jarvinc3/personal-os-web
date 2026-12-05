@@ -1,5 +1,5 @@
-import type { FinancePaginated } from "@/src/modules/finance/shared/types/api"
-import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities"
+import type { FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * Budget already loaded by the list, so the detail can paint its header before

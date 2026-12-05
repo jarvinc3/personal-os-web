@@ -11,7 +11,7 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
 import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
-import type { FinanceReceivableStatus } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivableStatus } from "@/src/modules/finance/shared/types/entities.types"
 import type { ShareCurrencyPending } from "@/src/modules/finance/receivables/lib/receivable-share"
 
 /** `GET /public/receivable-shares/:token`, read-only and without a session. */

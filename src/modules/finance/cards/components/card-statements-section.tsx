@@ -18,7 +18,7 @@ import {
   FINANCE_CARD_STATEMENT_STATUS_LABEL,
   type FinanceCardStatement,
   type FinanceCardStatementStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Badge, badgeVariants } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import {

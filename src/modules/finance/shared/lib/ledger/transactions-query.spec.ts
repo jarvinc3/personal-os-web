@@ -20,8 +20,8 @@ import {
   transferSignFromInstrument,
   visibleTransactionTotals,
 } from "./transactions-query.ts"
-import type { FinanceTransaction } from "../../types/entities.ts"
-import { FINANCE_TRANSACTIONS_QUERY_KEY } from "../../types/api.ts"
+import type { FinanceTransaction } from "../../types/entities.types.ts"
+import { FINANCE_TRANSACTIONS_QUERY_KEY } from "../../types/api.types.ts"
 
 describe("buildTransactionsSearchParams", () => {
   it("sends the cursor and the DTO filters, omitting empty sentinels", () => {

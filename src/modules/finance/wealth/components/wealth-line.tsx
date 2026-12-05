@@ -20,7 +20,7 @@ import type {
   FinanceCard,
   FinanceLoan,
   FinanceReceivable,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   Item,
   ItemActions,

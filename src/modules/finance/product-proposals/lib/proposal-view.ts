@@ -6,7 +6,7 @@ import {
 import type {
   EmailProductProposal,
   EmailProductProposalEvidence,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { formatDate } from "@/src/shared/lib/format/date-format"
 
 /** Correos que la tarjeta de una propuesta enseña antes de resumir el resto. */

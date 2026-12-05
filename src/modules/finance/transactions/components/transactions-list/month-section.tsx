@@ -19,7 +19,7 @@ import {
 import type {
   FinanceCategory,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import {
   Item,

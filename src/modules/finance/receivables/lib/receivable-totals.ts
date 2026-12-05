@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 
 export type ReceivableCurrencyTotals = {
   currency: string

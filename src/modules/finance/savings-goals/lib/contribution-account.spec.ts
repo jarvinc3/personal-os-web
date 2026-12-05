@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.ts"
+import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types.ts"
 import { defaultContributionAccountId } from "./contribution-account.ts"
 
 function account(

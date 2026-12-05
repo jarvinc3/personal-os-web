@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { toCardFormValues } from "./card-form-values.ts"
 
 describe("toCardFormValues", () => {

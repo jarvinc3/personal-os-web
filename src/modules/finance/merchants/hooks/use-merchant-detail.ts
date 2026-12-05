@@ -13,8 +13,8 @@ import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/financ
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMemo } from "react"
 

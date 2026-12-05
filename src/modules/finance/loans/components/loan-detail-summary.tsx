@@ -6,7 +6,7 @@ import type {
   FinanceAccount,
   FinanceInstitution,
   FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   Item,

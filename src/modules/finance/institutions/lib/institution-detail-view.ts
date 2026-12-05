@@ -18,7 +18,7 @@ import type {
   FinanceLoan,
   FinanceReconciliationStatus,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 const FALLBACK_COLOR = "#1B4332"
 const INCOMPLETE_BALANCE_TEXT = "Balance incompleto"

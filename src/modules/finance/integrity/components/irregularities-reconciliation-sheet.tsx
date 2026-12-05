@@ -4,7 +4,7 @@ import { SheetHelpAction } from "@/src/modules/help"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { reconciliationSubtitle } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation-pending"
-import type { FinanceReconciliationStatusItem } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReconciliationStatusItem } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Drawer,

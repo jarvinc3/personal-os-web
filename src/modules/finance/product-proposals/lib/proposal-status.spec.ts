@@ -6,7 +6,7 @@ import {
   proposalStatusFromSearchParams,
   withProposalStatus,
 } from "./proposal-status.ts"
-import type { EmailProductProposalStatus } from "@/src/modules/finance/shared/types/entities"
+import type { EmailProductProposalStatus } from "@/src/modules/finance/shared/types/entities.types"
 
 function paramsOf(search: string) {
   return new URLSearchParams(search)

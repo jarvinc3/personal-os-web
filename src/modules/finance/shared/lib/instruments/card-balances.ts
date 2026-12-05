@@ -3,7 +3,7 @@ import type {
   FinanceAccount,
   FinanceCard,
   FinanceCardBalance,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type FinanceCardDisplayBalance = Pick<
   FinanceCardBalance,

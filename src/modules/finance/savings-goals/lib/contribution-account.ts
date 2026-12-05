@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
-import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 
 function hasFreeBalance(account: FinanceAccount): boolean {
   return (parseFinanceMoney(account.freeBalance) ?? 0) > 0

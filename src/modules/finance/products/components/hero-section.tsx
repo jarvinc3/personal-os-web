@@ -1,7 +1,7 @@
 "use client"
 
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
-import type { FinanceBalanceSheetCurrencyGroup } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceSheetCurrencyGroup } from "@/src/modules/finance/shared/types/entities.types"
 import {
   formatCompactFinanceAmount,
   formatFinanceMoney,

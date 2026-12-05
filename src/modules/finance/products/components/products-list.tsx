@@ -21,7 +21,7 @@ import {
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   bankChargesQuery,
   useReconciliationStatus,

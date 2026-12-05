@@ -9,7 +9,7 @@ import type { PublicReceivableShare } from "@/src/modules/finance/receivables/li
 import {
   FINANCE_RECEIVABLE_SHARES_QUERY_KEY,
   PUBLIC_RECEIVABLE_SHARE_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

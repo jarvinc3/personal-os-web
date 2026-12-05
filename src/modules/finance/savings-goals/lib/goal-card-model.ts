@@ -16,7 +16,7 @@ import {
   amountRatioPct,
   joinPlanningCaption,
 } from "@/src/modules/finance/shared/lib/planning/planning-lists"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 
 export type GoalCardModel = {
   title: string

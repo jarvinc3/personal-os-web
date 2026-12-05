@@ -3,7 +3,7 @@ import { z } from "zod"
 import {
   FINANCE_BUDGET_PERIODS,
   FINANCE_BUDGET_ROLLOVERS,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export const budgetSchema = z.object({
   categoryIds: z

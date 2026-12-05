@@ -13,7 +13,7 @@ import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/p
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
   type FinanceBudget,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type BudgetCardModel = {
   title: string

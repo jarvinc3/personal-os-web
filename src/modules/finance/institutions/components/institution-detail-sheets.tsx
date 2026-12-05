@@ -6,7 +6,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceCashSummary,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 type InstitutionDetailSheetsProps = {
   institutionId: string

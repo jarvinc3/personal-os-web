@@ -10,7 +10,7 @@ import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money.ts"
-import type { FinanceBalanceSheetCurrencySlice } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBalanceSheetCurrencySlice } from "@/src/modules/finance/shared/types/entities.types"
 
 const FALLBACK_COLORS = [
   "var(--chart-1)",

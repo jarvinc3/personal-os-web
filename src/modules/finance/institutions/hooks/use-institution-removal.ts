@@ -10,7 +10,7 @@ import {
 } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import { INSTITUTION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"

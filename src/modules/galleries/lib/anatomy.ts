@@ -1,4 +1,4 @@
-import type { GalleryAnatomyNode } from "@/src/modules/galleries/components/catalog/types"
+import type { GalleryAnatomyNode } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
 const BRANCH = "├── "
 const LAST_BRANCH = "└── "

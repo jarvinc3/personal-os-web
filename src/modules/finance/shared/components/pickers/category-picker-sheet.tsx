@@ -13,7 +13,7 @@ import { foldSearchText } from "@/src/shared/lib/format/search-text"
 import type {
   FinanceCategory,
   FinanceCategoryType,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   EMPTY_COMPACT_CLASS_NAME,
   Empty,

@@ -8,7 +8,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { CardFormValues } from "@/src/modules/finance/cards/lib/card-form"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import {

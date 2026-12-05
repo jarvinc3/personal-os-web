@@ -3,7 +3,7 @@ import {
   MODULE_SLUGS_ORDER,
   getModule,
 } from "@/src/shared/constants/module-registry"
-import type { ModuleSlug } from "@/src/shared/types/module-nav"
+import type { ModuleSlug } from "@/src/shared/types/module-nav.types"
 import type { LucideIcon } from "lucide-react"
 
 type AppModuleSlug = Exclude<ModuleSlug, "keepAwake">

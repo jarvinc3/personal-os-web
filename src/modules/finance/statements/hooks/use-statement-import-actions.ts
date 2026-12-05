@@ -14,7 +14,7 @@ import { statementLineDefaultDecision } from "@/src/modules/finance/shared/lib/r
 import type {
   FinanceStatementImport,
   FinanceStatementImportLine,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"

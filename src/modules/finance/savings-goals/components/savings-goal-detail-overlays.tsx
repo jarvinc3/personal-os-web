@@ -9,7 +9,7 @@ import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/re
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import type { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { BanknoteIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 

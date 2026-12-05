@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import type { FinanceAccount, FinanceCard } from "../../types/entities.ts"
+import type { FinanceAccount, FinanceCard } from "../../types/entities.types.ts"
 import {
   canManageCardBalances,
   cardCreditFacts,

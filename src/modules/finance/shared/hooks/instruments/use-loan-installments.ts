@@ -8,8 +8,8 @@ import {
   loanScheduleQueryKey,
 } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import { asFinanceArray } from "@/src/modules/finance/shared/lib/planning/planning-lists"
-import { type FinancePaginated } from "@/src/modules/finance/shared/types/api"
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import { type FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useQuery } from "@tanstack/react-query"
 

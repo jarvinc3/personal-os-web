@@ -26,7 +26,7 @@ import {
   FINANCE_RECEIVABLE_STATUS_VARIANT,
   type FinanceReceivable,
   type FinanceReceivableStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type ReceivableCardModel = {
   title: string

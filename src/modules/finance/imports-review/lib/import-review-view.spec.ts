@@ -3,7 +3,7 @@ import { describe, it } from "node:test"
 
 import { ApiError } from "@/src/config/api-client.utils.ts"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { ImportReviewCandidate } from "@/src/modules/finance/shared/types/entities"
+import type { ImportReviewCandidate } from "@/src/modules/finance/shared/types/entities.types"
 
 import {
   importReviewAmountLabel,

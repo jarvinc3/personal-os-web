@@ -42,7 +42,7 @@ import {
   type FinanceAccount,
   type FinanceInstitution,
   type FinanceInstallmentFreq,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   LOAN_WIZARD_TERMS,
   type LoanWizardValues,

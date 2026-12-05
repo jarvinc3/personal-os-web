@@ -1,4 +1,4 @@
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 
 /** Query param that keeps the selection mode and the chosen cobros in the URL. */
 export const SHARE_MODE_QUERY_KEY = "compartir"

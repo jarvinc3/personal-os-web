@@ -1,5 +1,8 @@
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import type { ModuleAppNav, ModuleNavItem } from "@/src/shared/types/module-nav"
+import type {
+  ModuleAppNav,
+  ModuleNavItem,
+} from "@/src/shared/types/module-nav.types"
 import { ArrowLeftRight, LandmarkIcon, RepeatIcon, Target } from "lucide-react"
 
 export const FINANCE_NAV_ITEMS: ModuleNavItem[] = [

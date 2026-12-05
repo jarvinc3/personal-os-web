@@ -4,7 +4,7 @@ import { currencyForTarget } from "@/src/modules/finance/shared/lib/ledger/ledge
 import type {
   FinanceAccount,
   FinanceCard,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { useEffect, useRef } from "react"
 
 export function useCurrencyForTarget(

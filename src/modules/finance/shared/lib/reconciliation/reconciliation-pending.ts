@@ -3,7 +3,7 @@ import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money.ts"
-import type { FinanceReconciliationStatusItem } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReconciliationStatusItem } from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * Products this month's reconciliation still has to cover. A product with a

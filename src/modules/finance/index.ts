@@ -50,9 +50,9 @@ export {
 export type { FinanceMoneyDisplay } from "./shared/lib/money/money"
 export { formatFinanceDateTimeLabel } from "./shared/lib/ledger/ledger-form"
 
-export type * from "./shared/types/api"
-export type { FinanceBalanceSheetSlice } from "./shared/types/entities"
-export type * from "./shared/types/entities"
+export type * from "./shared/types/api.types"
+export type { FinanceBalanceSheetSlice } from "./shared/types/entities.types"
+export type * from "./shared/types/entities.types"
 export {
   FINANCE_ACCOUNTS_QUERY_KEY,
   FINANCE_ANALYTICS_QUERY_KEY,
@@ -68,4 +68,4 @@ export {
   FINANCE_RECURRING_QUERY_KEY,
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   FINANCE_TRANSACTIONS_QUERY_KEY,
-} from "./shared/types/api"
+} from "./shared/types/api.types"

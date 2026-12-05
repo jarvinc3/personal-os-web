@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceStatementImportLine } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceStatementImportLine } from "@/src/modules/finance/shared/types/entities.types"
 import {
   signedStatementLineAmount,
   statementLineDefaultDecision,

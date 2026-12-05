@@ -5,7 +5,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceBalanceSheetCurrencyGroup,
   FinanceBalanceSheetCurrencyTotals,
-} from "@/src/modules/finance/shared/types/entities.ts"
+} from "@/src/modules/finance/shared/types/entities.types.ts"
 import {
   currencyGroupFor,
   pendingReceivablesAmount,

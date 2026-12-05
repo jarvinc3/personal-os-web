@@ -1,7 +1,7 @@
 import { subMonths } from "date-fns"
 
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSubscriptionPayment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionPayment } from "@/src/modules/finance/shared/types/entities.types"
 
 export type SubscriptionPricePoint = {
   /** ISO date (`YYYY-MM-DD`) of the first charge at that amount. */

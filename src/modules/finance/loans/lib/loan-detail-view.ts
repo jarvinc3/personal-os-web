@@ -8,7 +8,7 @@ import type {
   FinanceInstitution,
   FinanceLoan,
   FinanceLoanInstallment,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 
 type LoanDetailViewInput = {

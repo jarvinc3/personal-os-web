@@ -5,7 +5,7 @@ import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useTransactionSearch } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Empty,

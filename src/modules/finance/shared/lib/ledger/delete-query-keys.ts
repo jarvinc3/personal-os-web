@@ -17,7 +17,7 @@ import {
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   FINANCE_STATEMENT_IMPORTS_QUERY_KEY,
   FINANCE_TRANSACTIONS_QUERY_KEY,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 
 /** Listados de movimientos; el detalle vive en su propia key. */
 export const FINANCE_TRANSACTION_LIST_QUERY_KEYS: readonly DeletedEntityListQuery[] =

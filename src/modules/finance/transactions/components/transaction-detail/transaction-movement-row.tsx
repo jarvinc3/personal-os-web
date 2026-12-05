@@ -27,7 +27,7 @@ import {
   FINANCE_TRANSACTION_STATUS_LABEL,
   type FinanceCategory,
   type FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import Link from "next/link"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"

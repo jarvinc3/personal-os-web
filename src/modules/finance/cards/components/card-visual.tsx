@@ -19,7 +19,7 @@ import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"

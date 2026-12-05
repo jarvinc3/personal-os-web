@@ -2,8 +2,8 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import { budgetFromListPages } from "./budget-cache.ts"
-import type { FinancePaginated } from "../../types/api.ts"
-import type { FinanceBudget } from "../../types/entities.ts"
+import type { FinancePaginated } from "../../types/api.types.ts"
+import type { FinanceBudget } from "../../types/entities.types.ts"
 
 function budget(id: string): FinanceBudget {
   return { id } as FinanceBudget

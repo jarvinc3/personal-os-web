@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.ts"
+import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.types.ts"
 import { budgetCardModel } from "./budget-card-model.ts"
 
 const DISPLAY = {

@@ -5,7 +5,7 @@ import type {
   FinanceSubscription,
   FinanceSubscriptionAlert,
   FinanceSubscriptionSummary,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   SUBSCRIPTION_DETAIL_TABS,
   billingCycleLabel,

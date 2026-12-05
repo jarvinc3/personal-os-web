@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceInstallmentFreq } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstallmentFreq } from "@/src/modules/finance/shared/types/entities.types"
 import { computeLoanPlan, type LoanPlan } from "./loan-wizard.ts"
 import type { LoanWizardValues } from "./loan-form.ts"
 

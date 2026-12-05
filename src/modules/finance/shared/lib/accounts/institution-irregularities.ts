@@ -3,7 +3,7 @@ import type {
   FinanceBalanceDrift,
   FinanceCard,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 type IrregularitySources = {
   drifts?: readonly FinanceBalanceDrift[]

@@ -3,7 +3,7 @@
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { receivableTotalsByCurrency } from "@/src/modules/finance/receivables/lib/receivable-totals"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import { InfoIcon } from "lucide-react"
 
 type ReceivableTotalsStripProps = {

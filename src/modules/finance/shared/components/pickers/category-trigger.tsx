@@ -1,7 +1,7 @@
 "use client"
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 
 type CategoryTriggerProps = {
   category: FinanceCategory | null

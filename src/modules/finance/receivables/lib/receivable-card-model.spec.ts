@@ -4,7 +4,7 @@ import { describe, it } from "node:test"
 import type {
   FinanceReceivable,
   FinanceReceivableStatus,
-} from "@/src/modules/finance/shared/types/entities.ts"
+} from "@/src/modules/finance/shared/types/entities.types.ts"
 import type { PublicReceivableShareItem } from "@/src/modules/finance/receivables/lib/public-receivable-share.ts"
 import {
   receivableCardModel,

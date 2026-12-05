@@ -19,7 +19,7 @@ import {
   type SubscriptionFilters,
 } from "@/src/modules/finance/subscriptions/lib/subscription-filters"
 import { groupSubscriptions } from "@/src/modules/finance/subscriptions/lib/subscription-view"
-import type { FinanceSubscriptionGroupBy } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionGroupBy } from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"

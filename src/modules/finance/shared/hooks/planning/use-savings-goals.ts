@@ -16,12 +16,12 @@ import {
   FINANCE_SAVINGS_GOAL_CONTRIBUTIONS_QUERY_KEY,
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api"
+} from "@/src/modules/finance/shared/types/api.types"
 import { savingsGoalContributionsQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import type {
   FinanceSavingsGoal,
   FinanceSavingsGoalContribution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { invalidateFinanceBalanceSheet } from "@/src/modules/finance/shared/hooks/accounts/use-balance-sheet"

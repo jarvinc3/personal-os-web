@@ -20,7 +20,7 @@ import {
   FINANCE_RECEIVABLES_QUERY_KEY,
   FINANCE_SAVINGS_GOALS_QUERY_KEY,
   FINANCE_TRANSACTIONS_QUERY_KEY,
-} from "../../types/api.ts"
+} from "../../types/api.types.ts"
 
 const PLANNING_KEYS = [
   FINANCE_ACCOUNTS_QUERY_KEY,

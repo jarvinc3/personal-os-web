@@ -5,7 +5,7 @@ import { reconciliationProductHref } from "./reconciliation-links.ts"
 import type {
   FinanceAccount,
   FinanceCard,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 const account: FinanceAccount = {
   id: "acc-1",

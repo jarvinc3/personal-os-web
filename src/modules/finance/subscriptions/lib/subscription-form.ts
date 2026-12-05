@@ -4,7 +4,7 @@ import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import type {
   FinanceBillingCycle,
   FinanceSubscription,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export const BILLING_CYCLE_OPTIONS: {
   value: FinanceBillingCycle

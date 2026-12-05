@@ -12,7 +12,7 @@ export {
   writeCachedAppearance,
 } from "@/src/shared/appearance/appearance-cache"
 export { APPEARANCE_SCRIPT } from "@/src/shared/appearance/appearance-script"
-export type { AppearancePreference } from "@/src/shared/appearance/appearance.types"
+export type { AppearancePreference } from "@/src/shared/types/appearance.types"
 export {
   BLACK_TEXT,
   contrastRatio,

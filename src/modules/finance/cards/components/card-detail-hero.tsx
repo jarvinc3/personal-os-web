@@ -2,7 +2,7 @@
 
 import { CardVisual } from "@/src/modules/finance/cards/components/card-visual"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 
 type CardDetailHeroProps = {
   card: FinanceCard

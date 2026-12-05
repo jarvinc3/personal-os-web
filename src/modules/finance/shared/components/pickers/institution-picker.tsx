@@ -1,7 +1,7 @@
 "use client"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import {
   Item,
   ItemActions,

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { ComponentSectionGalleryScreen } from "@/src/modules/galleries/components/screens/component-section-gallery-screen"
-import { isComponentGallerySectionId } from "@/src/modules/galleries/components/sections"
+import { ComponentSectionGalleryScreen } from "@/src/modules/galleries/ui-gallery/screens/component-section-gallery-screen"
+import { isComponentGallerySectionId } from "@/src/modules/galleries/ui-gallery/sections"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type ComponentGallerySectionPageProps = {

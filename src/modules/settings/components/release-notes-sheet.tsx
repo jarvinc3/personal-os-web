@@ -26,7 +26,7 @@ import {
   resolveReleaseNotesOutcome,
   subscribeSeenVersion,
   writeCachedSeenVersion,
-} from "@/src/shared/lib/release-notes"
+} from "@/src/shared/lib/release-notes-format"
 import { CheckIcon, SparklesIcon, XIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 import { useCallback, useEffect, useRef, useSyncExternalStore } from "react"

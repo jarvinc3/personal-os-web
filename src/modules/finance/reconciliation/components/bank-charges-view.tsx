@@ -10,7 +10,7 @@ import {
   bankChargesRange,
   moneyMagnitude,
 } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
-import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import {
   Empty,
   EmptyDescription,

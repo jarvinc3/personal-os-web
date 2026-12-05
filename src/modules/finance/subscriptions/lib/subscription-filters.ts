@@ -1,7 +1,7 @@
 import type {
   FinanceSubscriptionListQuery,
   FinanceSubscriptionStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 
 export const SUBSCRIPTION_SORTS = ["NEXT_DATE", "AMOUNT", "NAME"] as const

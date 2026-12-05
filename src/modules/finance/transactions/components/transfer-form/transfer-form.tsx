@@ -27,7 +27,7 @@ import {
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { buildSavingsGoalContributionBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { TransferDetailsSection } from "@/src/modules/finance/transactions/components/transfer-form/transfer-details-section"
 import {
   TransferFormSheets,

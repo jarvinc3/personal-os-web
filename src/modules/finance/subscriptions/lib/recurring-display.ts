@@ -2,7 +2,7 @@ import type {
   FinanceRecurringFrequency,
   FinanceRecurringKind,
   FinanceRecurringStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export const RECURRING_FREQUENCY_LABEL: Record<
   FinanceRecurringFrequency,

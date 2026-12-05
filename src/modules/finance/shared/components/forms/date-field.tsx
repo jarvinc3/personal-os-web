@@ -17,7 +17,7 @@ import {
   TimePairWheels,
 } from "@/src/shared/components/forms/wheel-picker"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
-import { parseDate } from "@/src/shared/types/wheels.type"
+import { parseDate } from "@/src/shared/types/wheels.types"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   CalendarIcon,

@@ -36,7 +36,10 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { enabledAppEntries } from "@/src/shared/lib/nav/enabled-app-nav"
 import { isModuleSectionActive } from "@/src/shared/lib/nav/module-nav-active"
 import { cn } from "@/src/shared/lib/utils"
-import type { ModuleNavItem, ModuleSlug } from "@/src/shared/types/module-nav"
+import type {
+  ModuleNavItem,
+  ModuleSlug,
+} from "@/src/shared/types/module-nav.types"
 import {
   BellIcon,
   BrainCircuit,

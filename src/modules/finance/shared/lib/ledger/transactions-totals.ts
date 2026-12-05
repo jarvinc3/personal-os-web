@@ -1,4 +1,4 @@
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
 import {
   isInactiveTransactionStatus,

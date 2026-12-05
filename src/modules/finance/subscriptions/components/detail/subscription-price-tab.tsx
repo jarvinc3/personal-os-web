@@ -8,7 +8,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { billingCycleLabel } from "@/src/modules/finance/subscriptions/lib/subscription-display"
 import {
   priceChangeOverMonths,

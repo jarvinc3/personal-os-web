@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { EntityGalleryScreen } from "@/src/modules/galleries/cards/screens/entity-gallery-screen"
-import { isCardGalleryEntitySlug } from "@/src/modules/galleries/cards/entities"
+import { EntityGalleryScreen } from "@/src/modules/galleries/card-gallery/screens/entity-gallery-screen"
+import { isCardGalleryEntitySlug } from "@/src/modules/galleries/card-gallery/entities"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type CardGalleryEntityPageProps = {

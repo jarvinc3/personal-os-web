@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import type { FinanceReceivableStatus } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivableStatus } from "@/src/modules/finance/shared/types/entities.types"
 
 const CLOSED_RECEIVABLE_STATUSES: readonly FinanceReceivableStatus[] = [
   "CANCELLED",

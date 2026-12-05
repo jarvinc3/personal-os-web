@@ -1,7 +1,7 @@
 import type {
   FinanceCashSummary,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 /** A cash institution: the system "Efectivo" or a legacy one of the same type. */
 export function isCashInstitution(institution: FinanceInstitution): boolean {

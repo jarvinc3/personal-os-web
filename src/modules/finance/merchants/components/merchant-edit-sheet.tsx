@@ -27,7 +27,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import type {
   FinanceCategoryType,
   FinanceMerchant,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { hasSuggestedCategory } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"

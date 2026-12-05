@@ -1,5 +1,5 @@
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import type { CardFormValues } from "@/src/modules/finance/cards/lib/card-form"
 
 export function emptyBalanceRow(currency: string) {

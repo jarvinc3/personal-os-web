@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import type { FinanceTransaction } from "../../types/entities.ts"
+import type { FinanceTransaction } from "../../types/entities.types.ts"
 import { groupTransactionsByMonth } from "./group-transactions-by-month.ts"
 
 function transaction(

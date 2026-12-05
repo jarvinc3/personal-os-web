@@ -15,7 +15,7 @@ import {
   sourceEmailDetailHref,
   transactionSignalTrace,
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-signal-trace"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 
 export function TransactionSignalTrace({
   transaction,

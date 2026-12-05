@@ -5,7 +5,7 @@ import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceReceivablePayment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivablePayment } from "@/src/modules/finance/shared/types/entities.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { Badge } from "@/src/shared/components/ui/badge"

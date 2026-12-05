@@ -2,7 +2,7 @@ import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.
 import type {
   FinanceAccount,
   FinanceLoanInstallment,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 function roundMoney(value: number): number {
   return Math.round(value * 100) / 100

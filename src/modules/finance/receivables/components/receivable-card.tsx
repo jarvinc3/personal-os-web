@@ -8,7 +8,7 @@ import type { PublicReceivableShareItem } from "@/src/modules/finance/receivable
 import { PlanningProgressCard } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import { HandshakeIcon } from "lucide-react"
 
 export type ReceivableCardSource =

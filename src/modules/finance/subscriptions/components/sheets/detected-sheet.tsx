@@ -12,7 +12,7 @@ import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/financ
 import { subscriptionPayloadFromPattern } from "@/src/modules/finance/subscriptions/lib/subscription-view"
 import { RecurringArchiveSheet } from "@/src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet"
 import { RecurringPatternCard } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-card"
-import type { FinanceRecurringPattern } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceRecurringPattern } from "@/src/modules/finance/shared/types/entities.types"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"

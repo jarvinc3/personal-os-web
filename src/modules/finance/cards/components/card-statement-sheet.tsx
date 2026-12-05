@@ -21,7 +21,7 @@ import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/p
 import {
   FINANCE_CARD_STATEMENT_STATUS_LABEL,
   type FinanceCardStatementMovement,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"

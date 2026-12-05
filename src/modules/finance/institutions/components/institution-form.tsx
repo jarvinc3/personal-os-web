@@ -23,7 +23,7 @@ import {
 } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import { buildCreateInstitutionBody } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { InstitutionCatalogPicker } from "@/src/modules/finance/institutions/components/institution-catalog-picker"
 import { InstitutionFormSections } from "@/src/modules/finance/institutions/components/institution-form-sections"
 import {

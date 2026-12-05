@@ -8,7 +8,7 @@ import { statementLineGroups } from "@/src/modules/finance/shared/lib/reconcilia
 import type {
   FinanceStatementImport,
   FinanceStatementImportLine,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   fromStatementImportExtra,
   StatementMovementRow,

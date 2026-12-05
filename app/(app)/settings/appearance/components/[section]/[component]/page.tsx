@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { galleryMetaInCategory } from "@/src/modules/galleries/components/catalog/manifest"
-import { ComponentDocScreen } from "@/src/modules/galleries/components/screens/component-doc-screen"
-import { isComponentGallerySectionId } from "@/src/modules/galleries/components/sections"
+import { galleryMetaInCategory } from "@/src/modules/galleries/ui-gallery/catalog/manifest"
+import { ComponentDocScreen } from "@/src/modules/galleries/ui-gallery/screens/component-doc-screen"
+import { isComponentGallerySectionId } from "@/src/modules/galleries/ui-gallery/sections"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type ComponentDocPageProps = {

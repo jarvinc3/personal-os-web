@@ -43,11 +43,11 @@ import type {
   FinanceInstallmentFreq,
   FinanceInstitution,
   FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   FINANCE_INSTALLMENT_FREQ_LABEL,
   FINANCE_INSTALLMENT_FREQS,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   loanSchema,
   type LoanFormValues,

@@ -4,7 +4,7 @@ import { describe, it } from "node:test"
 import type {
   FinanceCardStatementMovement,
   FinanceStatementImportExtra,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   fromStatementImportExtra,
   fromStatementLine,

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import { discoveryLimitNote, discoverySummary } from "./discovery-summary.ts"
-import type { EmailProductProposalDiscovery } from "@/src/modules/finance/shared/types/entities.ts"
+import type { EmailProductProposalDiscovery } from "@/src/modules/finance/shared/types/entities.types.ts"
 
 function discoveryOf(
   overrides: Partial<EmailProductProposalDiscovery> = {}

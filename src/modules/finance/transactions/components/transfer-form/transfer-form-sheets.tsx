@@ -7,7 +7,7 @@ import type {
   FinanceAccount,
   FinanceCard,
   FinanceInstitution,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type TransferFormPicker = "none" | "from" | "to" | "currency"
 

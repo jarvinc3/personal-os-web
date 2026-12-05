@@ -12,7 +12,7 @@ import type {
   FinanceCard,
   FinanceReconciliationStatusItem,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 const FALLBACK_COLOR = "#334155"
 

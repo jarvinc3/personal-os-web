@@ -1,5 +1,5 @@
 import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
-import type { EmailProductProposalDiscovery } from "@/src/modules/finance/shared/types/entities"
+import type { EmailProductProposalDiscovery } from "@/src/modules/finance/shared/types/entities.types"
 
 function proposalsFound(count: number): string {
   return `${countLabel(count, "proposal")} ${count === 1 ? "nueva" : "nuevas"}`

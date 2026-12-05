@@ -1,6 +1,6 @@
 "use client"
 
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import {
   ALERT_SOFT_TONE_CLASS_NAME,

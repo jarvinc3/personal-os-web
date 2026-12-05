@@ -7,7 +7,7 @@ import {
 } from "date-fns"
 
 import { shortMonthLabel } from "@/src/shared/lib/format/date-format"
-import type { FinanceBillingCycle } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBillingCycle } from "@/src/modules/finance/shared/types/entities.types"
 import type { SubscriptionCardSource } from "./subscription-card-source.ts"
 
 /** `mar 2023`, the month and year a subscription started. */

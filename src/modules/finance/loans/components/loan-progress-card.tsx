@@ -15,7 +15,7 @@ import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning/p
 import {
   FINANCE_INSTALLMENT_FREQ_LABEL,
   type FinanceLoan,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"
 import { CalendarDaysIcon } from "lucide-react"

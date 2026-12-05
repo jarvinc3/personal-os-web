@@ -12,7 +12,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type {
   FinanceBalanceDrift,
   FinanceBalanceSheetCurrencyGroup,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   BanknoteIcon,
   CreditCardIcon,

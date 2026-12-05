@@ -12,7 +12,7 @@ import type {
   FinanceCard,
   FinanceInstitution,
   FinanceLoan,
-} from "../../types/entities.ts"
+} from "../../types/entities.types.ts"
 
 const display = {
   currency: "DOP",

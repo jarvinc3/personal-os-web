@@ -1,4 +1,4 @@
-import type { ModuleSlug } from "@/src/shared/types/module-nav"
+import type { ModuleSlug } from "@/src/shared/types/module-nav.types"
 
 export type { ModuleSlug }
 

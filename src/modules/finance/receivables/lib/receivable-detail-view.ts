@@ -2,7 +2,7 @@ import { canRegisterReceivablePayment } from "@/src/modules/finance/receivables/
 import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
 type ReceivableDetailViewInput = {

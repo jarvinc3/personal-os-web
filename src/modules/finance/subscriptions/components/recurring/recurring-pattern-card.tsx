@@ -9,7 +9,7 @@ import {
 import type {
   FinanceCategory,
   FinanceRecurringPattern,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { recurringFrequencyLabel } from "@/src/modules/finance/subscriptions/lib/recurring-display"
 import type { ReactNode } from "react"
 

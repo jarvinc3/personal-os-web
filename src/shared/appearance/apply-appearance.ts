@@ -1,5 +1,5 @@
 import { getPrimaryColorTokens } from "@/src/shared/appearance/color"
-import type { AppearancePreference } from "@/src/shared/appearance/appearance.types"
+import type { AppearancePreference } from "@/src/shared/types/appearance.types"
 import type { AppearanceStyleId } from "@/src/shared/appearance/style-registry"
 
 export function applyStyleToDocument(style: AppearanceStyleId): void {

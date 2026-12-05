@@ -14,7 +14,7 @@ import type {
   FinanceSubscriptionAlertKind,
   FinanceSubscriptionStatus,
   FinanceSubscriptionSummary,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { SubscriptionCardSource } from "./subscription-card-source.ts"
 import {
   billingLabel,

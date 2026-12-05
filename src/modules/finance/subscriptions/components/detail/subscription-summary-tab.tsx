@@ -4,7 +4,7 @@ import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledg
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { nextChargeLabel } from "@/src/modules/finance/subscriptions/lib/recurring-display"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {

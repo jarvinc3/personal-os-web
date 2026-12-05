@@ -8,7 +8,7 @@ import type { RecordRemovalDialogsProps } from "@/src/modules/finance/shared/com
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import type { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import {
   ArchiveIcon,

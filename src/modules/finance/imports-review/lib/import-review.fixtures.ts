@@ -1,4 +1,4 @@
-import type { ImportReviewItemPayload } from "@/src/modules/finance/shared/types/entities"
+import type { ImportReviewItemPayload } from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * Respuesta real de `GET /finance/imports/review`: el back guarda la señal

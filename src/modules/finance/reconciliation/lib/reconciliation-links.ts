@@ -3,7 +3,7 @@ import type {
   FinanceAccount,
   FinanceCard,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
 type StatusTarget = Pick<

@@ -38,7 +38,7 @@ import { TransactionMovementRow } from "@/src/modules/finance/transactions"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
   type FinanceBudget,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { Button } from "@/src/shared/components/ui/button"
 import {

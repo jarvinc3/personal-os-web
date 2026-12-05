@@ -9,7 +9,7 @@ import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loa
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 import { useMemo } from "react"
 
 export type LoanDetailInstallments = {

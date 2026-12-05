@@ -17,7 +17,7 @@ import type {
   FinanceCategory,
   FinanceMerchant,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionTransferDetails } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-transfer-details"
 import { transactionTypeLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { SummarySection } from "@/src/shared/components/data-display/summary"

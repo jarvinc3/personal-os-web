@@ -6,8 +6,8 @@ import type {
   UpdateCategoryBody,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { categoriesQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import { FINANCE_CATEGORIES_QUERY_KEY } from "@/src/modules/finance/shared/types/api"
-import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities"
+import { FINANCE_CATEGORIES_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

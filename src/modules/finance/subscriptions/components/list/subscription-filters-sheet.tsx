@@ -31,7 +31,7 @@ import {
   type SubscriptionFilters,
 } from "@/src/modules/finance/subscriptions/lib/subscription-filters"
 import { SubscriptionSortSheet } from "@/src/modules/finance/subscriptions/components/list/subscription-sort-sheet"
-import type { FinanceSubscriptionStatus } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionStatus } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"

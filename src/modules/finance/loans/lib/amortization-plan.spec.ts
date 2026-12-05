@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 import { buildAmortizationPlan } from "./amortization-plan.ts"
 
 function installment(

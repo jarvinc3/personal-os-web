@@ -3,7 +3,7 @@
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useLoanSchedule } from "@/src/modules/finance/shared/hooks/instruments/use-loan-installments"
 import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
-import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
 type LoanDetailSheetsOptions = {

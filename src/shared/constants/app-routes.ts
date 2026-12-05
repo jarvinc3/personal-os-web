@@ -1,4 +1,4 @@
-import type { ModuleSlug } from "@/src/shared/types/module-nav"
+import type { ModuleSlug } from "@/src/shared/types/module-nav.types"
 
 const FINANCE_INSTITUTIONS_PATH = "/finance/institutions"
 const FINANCE_CASH_PATH = "/finance/cash"

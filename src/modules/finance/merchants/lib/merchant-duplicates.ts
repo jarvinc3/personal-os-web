@@ -2,7 +2,7 @@ import type {
   FinanceMerchant,
   FinanceMerchantDuplicate,
   FinanceMerchantDuplicateReason,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 /** Why the back thinks two merchants are the same one, in one short line. */
 export const DUPLICATE_REASON_LABEL: Record<

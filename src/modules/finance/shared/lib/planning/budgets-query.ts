@@ -1,5 +1,5 @@
-import type { FinancePaginated } from "@/src/modules/finance/shared/types/api"
-import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities"
+import type { FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
+import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.types"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form.ts"
 
 export const FINANCE_BUDGET_PAGE_SIZE = 20

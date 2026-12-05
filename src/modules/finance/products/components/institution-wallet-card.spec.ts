@@ -13,7 +13,7 @@ import {
   type InstitutionCardModel,
 } from "@/src/modules/finance/products/lib/institution-card"
 import { buildInstitutionStackItems } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
-import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 
 const institution: FinanceInstitution = {
   id: "inst-1",

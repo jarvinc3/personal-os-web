@@ -1,6 +1,6 @@
 "use client"
 
-import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"

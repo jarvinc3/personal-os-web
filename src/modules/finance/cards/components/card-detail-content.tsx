@@ -12,7 +12,7 @@ import type {
   FinanceBalanceDrift,
   FinanceCard,
   FinanceReconciliationStatusItem,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { FinanceInstrumentMovements } from "@/src/modules/finance/transactions"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {

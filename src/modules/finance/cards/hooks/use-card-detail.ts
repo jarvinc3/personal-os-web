@@ -20,7 +20,7 @@ import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-
 import type {
   FinanceBalanceDrift,
   FinanceCardStatement,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 export type CardDetailStatements = {

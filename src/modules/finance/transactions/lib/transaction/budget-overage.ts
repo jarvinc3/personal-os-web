@@ -3,7 +3,7 @@ import {
   toDecimal,
 } from "@/src/modules/finance/shared/lib/money/decimal"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceBudgetStatus } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceBudgetStatus } from "@/src/modules/finance/shared/types/entities.types"
 
 export type BudgetOverage = {
   budget: FinanceBudgetStatus

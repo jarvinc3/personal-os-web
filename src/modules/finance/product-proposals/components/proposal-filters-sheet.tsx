@@ -18,7 +18,7 @@ import { PROPOSAL_STATUS_LABEL } from "@/src/modules/finance/product-proposals/l
 import {
   EMAIL_PRODUCT_PROPOSAL_STATUSES,
   type EmailProductProposalStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   CheckCircle2Icon,
   ClockIcon,

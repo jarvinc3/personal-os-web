@@ -13,7 +13,7 @@ import type {
   FinanceMerchant,
   FinanceMerchantDuplicate,
   FinanceTransaction,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   Alert,
   AlertDescription,

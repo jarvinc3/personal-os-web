@@ -13,7 +13,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceLoan,
   FinanceLoanInstallment,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   ArchiveIcon,
   HandCoinsIcon,

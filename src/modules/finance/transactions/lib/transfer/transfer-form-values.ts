@@ -1,7 +1,7 @@
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { sliceDateTimeInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransferFormValues } from "@/src/modules/finance/transactions/lib/transfer/transfer-form"
 
 /** Destino del ledger canónico: la cuenta manda y la tarjeta es la alternativa. */

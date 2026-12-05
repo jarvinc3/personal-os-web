@@ -9,7 +9,7 @@ import type {
   FinanceInstitution,
   FinanceLoan,
   FinanceLoanInstallment,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 
 type LoanDetailSectionsProps = {
   loan: FinanceLoan

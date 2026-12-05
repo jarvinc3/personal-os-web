@@ -10,7 +10,7 @@ import {
   sumDecimals,
 } from "@/src/modules/finance/shared/lib/money/decimal"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities"
+import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities.types"
 import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 
 const DAYS_PER_WEEK = 7

@@ -4,7 +4,7 @@ import { describe, it } from "node:test"
 import type {
   FinanceAccount,
   FinanceLoanInstallment,
-} from "@/src/modules/finance/shared/types/entities.ts"
+} from "@/src/modules/finance/shared/types/entities.types.ts"
 import {
   defaultLoanPaymentAccountId,
   installmentDueTotal,

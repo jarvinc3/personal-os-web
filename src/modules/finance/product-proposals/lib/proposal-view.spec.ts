@@ -13,7 +13,7 @@ import {
 import type {
   EmailProductProposal,
   EmailProductProposalEvidence,
-} from "@/src/modules/finance/shared/types/entities.ts"
+} from "@/src/modules/finance/shared/types/entities.types.ts"
 
 function proposalOf(
   overrides: Partial<EmailProductProposal> = {}

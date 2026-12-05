@@ -1,7 +1,7 @@
 import {
   FINANCE_TRANSACTION_STATUS_LABEL,
   type FinanceTransactionStatus,
-} from "@/src/modules/finance/shared/types/entities"
+} from "@/src/modules/finance/shared/types/entities.types"
 import { cn } from "@/src/shared/lib/utils"
 import {
   BanIcon,
