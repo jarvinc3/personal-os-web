@@ -33,7 +33,8 @@ const PROHIBITED_DIRECTORIES = new Set([
 
 const SCREEN_FILE_PATTERN = /^[a-z0-9-]+-screen\.tsx$/
 const SCREEN_SPEC_PATTERN = /^[a-z0-9-]+-screen\.spec\.tsx?$/
-const SCREEN_EXPORT_PATTERN = /export (?:default )?function [A-Za-z0-9_]*Screen\b/g
+const SCREEN_EXPORT_PATTERN =
+  /export (?:default )?function [A-Za-z0-9_]*Screen\b/g
 const SHEET_FILE_PATTERN = /-sheet\.tsx$/
 const SHEET_TAG_PATTERN = /<(?:Sheet|Drawer)(?=[\s>])/g
 const TYPES_FILE_PATTERN = /\.types\.tsx?$/
@@ -79,17 +80,20 @@ function toRepoPath(absolutePath) {
   return relative(process.cwd(), absolutePath).split(sep).join("/")
 }
 
-function collectTree(directory, tree) {
+function collectTree(directory) {
+  const files = []
+  const directories = []
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const fullPath = join(directory, entry.name)
-    if (entry.isDirectory()) {
-      tree.directories.push(fullPath)
-      collectTree(fullPath, tree)
-    } else {
-      tree.files.push(fullPath)
+    if (!entry.isDirectory()) {
+      files.push(fullPath)
+      continue
     }
+    const childTree = collectTree(fullPath)
+    directories.push(fullPath, ...childTree.directories)
+    files.push(...childTree.files)
   }
-  return tree
+  return { files, directories }
 }
 
 function checkScreens(files) {
@@ -107,7 +111,9 @@ function checkScreens(files) {
       continue
     }
     if (!SCREEN_FILE_PATTERN.test(name) && !SCREEN_SPEC_PATTERN.test(name)) {
-      reportProblem(`${repoPath}: screens/ solo contiene *-screen.tsx y su spec`)
+      reportProblem(
+        `${repoPath}: screens/ solo contiene *-screen.tsx y su spec`
+      )
       continue
     }
     if (!SCREEN_FILE_PATTERN.test(name)) {
@@ -165,16 +171,23 @@ function checkCapabilities() {
         moduleEntry.name === "galleries" ? GALLERY_DIRECTORIES : undefined,
     })
   }
-  const capabilities = readdirSync(FINANCE_ROOT, { withFileTypes: true }).filter(
-    (entry) => entry.isDirectory()
-  )
+  const capabilities = readdirSync(FINANCE_ROOT, {
+    withFileTypes: true,
+  }).filter((entry) => entry.isDirectory())
   for (const capabilityEntry of capabilities) {
-    if (capabilityEntry.name === "shared" || capabilityEntry.name === "layout") {
+    if (
+      capabilityEntry.name === "shared" ||
+      capabilityEntry.name === "layout"
+    ) {
       continue
     }
     const capabilityDirectory = join(FINANCE_ROOT, capabilityEntry.name)
     checkModuleRoot(capabilityDirectory, { isFinanceRoot: false })
-    if (!statSync(join(capabilityDirectory, "index.ts"), { throwIfNoEntry: false })) {
+    if (
+      !statSync(join(capabilityDirectory, "index.ts"), {
+        throwIfNoEntry: false,
+      })
+    ) {
       reportProblem(
         `${toRepoPath(capabilityDirectory)}: toda capability de finance necesita index.ts`
       )
@@ -246,7 +259,8 @@ function checkSheets(files) {
     if (isSheetException(repoPath)) {
       continue
     }
-    const tagCount = readFileSync(file, "utf8").match(SHEET_TAG_PATTERN)?.length ?? 0
+    const tagCount =
+      readFileSync(file, "utf8").match(SHEET_TAG_PATTERN)?.length ?? 0
     if (tagCount === 0) {
       continue
     }
@@ -280,7 +294,11 @@ function checkTypes(files) {
   }
 }
 
-const tree = collectTree(SOURCE_ROOT, { files: [], directories: [SOURCE_ROOT] })
+const sourceTree = collectTree(SOURCE_ROOT)
+const tree = {
+  files: sourceTree.files,
+  directories: [SOURCE_ROOT, ...sourceTree.directories],
+}
 checkScreens(tree.files)
 checkCapabilities()
 checkProhibitedDirectories(tree.directories)
