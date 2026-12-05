@@ -28,5 +28,5 @@ export { registerWebPushTokenWithApi } from "@/src/modules/notifications/lib/reg
 export { showInAppNotificationToast } from "@/src/modules/notifications/lib/show-in-app-notification-toast"
 export { isWebPushSupported } from "@/src/modules/notifications/lib/web-push-support"
 export { resolveNotificationsSocketUrl } from "@/src/modules/notifications/lib/notifications-socket-url"
-export { NotificationsGate } from "@/src/modules/notifications/notifications-gate"
+export { NotificationsGate } from "@/src/modules/notifications/layout/notifications-gate"
 export type * from "@/src/modules/notifications/types/notification.types"

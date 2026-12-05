@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { SavingsGoalDetailScreen } from "@/src/modules/finance/savings-goals/savings-goal-detail-screen"
+import { SavingsGoalDetailScreen } from "@/src/modules/finance/savings-goals/screens/savings-goal-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceSavingsGoalDetailPageProps = {

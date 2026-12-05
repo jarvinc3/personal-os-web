@@ -3,7 +3,7 @@
 import { Building2Icon } from "lucide-react"
 import { useRouter } from "next/navigation"
 
-import { FinanceGate } from "@/src/modules/finance/finance-gate"
+import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { InstitutionFormScreen } from "@/src/modules/finance/institutions/components/institution-form-screen"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"

@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { ReceivableDetailScreen } from "@/src/modules/finance/receivables/receivable-detail-screen"
+import { ReceivableDetailScreen } from "@/src/modules/finance/receivables/screens/receivable-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceReceivableDetailPageProps = {

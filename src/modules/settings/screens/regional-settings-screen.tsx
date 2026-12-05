@@ -14,7 +14,7 @@ import {
   localeLabel,
 } from "@/src/modules/settings/lib/locale-options"
 import { weekStartsOnLabel } from "@/src/modules/settings/lib/week-starts-on"
-import { SettingsGate } from "@/src/modules/settings/settings-gate"
+import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import { settingsModuleHref } from "@/src/shared/constants/app-routes"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
 import { Card } from "@/src/shared/components/ui/card"

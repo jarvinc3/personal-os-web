@@ -6,7 +6,7 @@ import { EditAccountSheet } from "@/src/modules/settings/components/sheets/edit-
 import { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-metadata"
 import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
-import { SettingsGate } from "@/src/modules/settings/settings-gate"
+import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import { Card } from "@/src/shared/components/ui/card"
 import {
   Item,

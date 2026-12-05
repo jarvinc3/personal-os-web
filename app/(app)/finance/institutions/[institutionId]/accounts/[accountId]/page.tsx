@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { AccountDetailScreen } from "@/src/modules/finance/accounts/account-detail-screen"
+import { AccountDetailScreen } from "@/src/modules/finance/accounts/screens/account-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceInstitutionAccountPageProps = {

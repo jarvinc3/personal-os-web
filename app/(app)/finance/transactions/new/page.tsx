@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import { redirect } from "next/navigation"
 
-import { TransactionCreateScreen } from "@/src/modules/finance/transactions/transaction-form-screen"
+import { TransactionCreateScreen } from "@/src/modules/finance/transactions/screens/transaction-form-screen"
 import {
   APP_ROUTES,
   isFinanceTransferFormType,

@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { TransferEditScreen } from "@/src/modules/finance/transactions/transfer-form-screen"
+import { TransferEditScreen } from "@/src/modules/finance/transactions/screens/transfer-form-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceTransferEditPageProps = {

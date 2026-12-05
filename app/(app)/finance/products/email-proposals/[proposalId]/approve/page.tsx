@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { ProposalApprovalScreen } from "@/src/modules/finance/product-proposals/proposal-approval-screen"
+import { ProposalApprovalScreen } from "@/src/modules/finance/product-proposals/screens/proposal-approval-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceProductProposalApprovalPageProps = {

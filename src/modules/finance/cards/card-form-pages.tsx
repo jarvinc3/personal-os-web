@@ -3,7 +3,7 @@
 import { CreditCardIcon } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 
-import { FinanceGate } from "@/src/modules/finance/finance-gate"
+import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { CardFormScreen } from "@/src/modules/finance/cards/components/card-form-screen"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"

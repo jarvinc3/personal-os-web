@@ -19,7 +19,7 @@ import {
   resolveUsageChartSeries,
   resolveUsageRangeDays,
 } from "@/src/modules/settings/lib/usage-range"
-import { SettingsGate } from "@/src/modules/settings/settings-gate"
+import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import {
   ToggleGroup,
   ToggleGroupItem,

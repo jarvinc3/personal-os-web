@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { InstitutionDetailScreen } from "@/src/modules/finance/institutions/institution-detail-screen"
+import { InstitutionDetailScreen } from "@/src/modules/finance/institutions/screens/institution-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type InstitutionDetailPageProps = {

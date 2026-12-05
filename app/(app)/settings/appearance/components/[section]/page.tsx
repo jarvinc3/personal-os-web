@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { ComponentSectionGalleryScreen } from "@/src/modules/galleries/components/component-section-gallery-screen"
+import { ComponentSectionGalleryScreen } from "@/src/modules/galleries/components/screens/component-section-gallery-screen"
 import { isComponentGallerySectionId } from "@/src/modules/galleries/components/sections"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 

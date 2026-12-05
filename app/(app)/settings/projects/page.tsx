@@ -1,4 +1,4 @@
-import { ProjectsModuleSettingsScreen } from "@/src/modules/projects/settings/projects-module-settings-screen"
+import { ProjectsModuleSettingsScreen } from "@/src/modules/projects/screens/projects-module-settings-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 import { Suspense } from "react"
 

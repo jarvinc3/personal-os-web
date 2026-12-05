@@ -46,11 +46,11 @@ const SETTINGS_DIRECT_IMPORT_ALLOWED = [
   "@/src/modules/settings/constants",
   "@/src/modules/settings/components/layout",
   "@/src/modules/settings/components/profile-ui",
-  "@/src/modules/settings/settings-gate",
+  "@/src/modules/settings/layout/settings-gate",
 ]
 
 const SETTINGS_BOUNDARY_MESSAGE =
-  "Frontera de módulo: de settings entra por ruta directa solo la configuración genérica (hooks, types, lib, constants, components/layout, components/profile-ui, settings-gate); el resto va por @/src/modules/settings."
+  "Frontera de módulo: de settings entra por ruta directa solo la configuración genérica (hooks, types, lib, constants, components/layout, components/profile-ui, layout/settings-gate); el resto va por @/src/modules/settings."
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]/\\]/g, "\\$&")

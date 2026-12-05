@@ -101,7 +101,7 @@ Usos `secondary`: detalle institución/cash, categorías, Correos, inbox de noti
 
 ## Módulo hoja (UX)
 
-Referencia `VERIFICADO` 2026-09-18: [`keep-awake-screen.tsx`](../../src/modules/keep-awake/keep-awake-screen.tsx) + [capabilities/session.md](../modules/keep-awake/capabilities/session.md). Controles: [ui-components.md](./ui-components.md).
+Referencia `VERIFICADO` 2026-09-18: [`keep-awake-screen.tsx`](../../src/modules/keep-awake/screens/keep-awake-screen.tsx) + [capabilities/session.md](../modules/keep-awake/capabilities/session.md). Controles: [ui-components.md](./ui-components.md).
 
 La pantalla **es** la acción (Keep Awake, un timer, un recorder). No es un contenedor de mini-apps. Finanzas (`/finance/movimientos`) no usa este molde.
 
@@ -218,6 +218,6 @@ Hoja (además):
 - Match: `src/shared/lib/module-nav-active.ts` + `module-nav-active.spec.ts`
 - Layout: `shell/module-section-layout.tsx`, `shell/module-tab-bar.tsx`, `shell/app-sidebar.tsx`, `shell/header/app-header.tsx`
 - Finance: `src/modules/finance/constants/nav.ts`, `components/layout/finance-layout.tsx`
-- Keep Awake (hoja): `KeepAwakeLayout`, `src/modules/keep-awake/keep-awake-screen.tsx`
+- Keep Awake (hoja): `KeepAwakeLayout`, `src/modules/keep-awake/screens/keep-awake-screen.tsx`
 - Shell autenticado: `app/(app)/layout.tsx`
 - Placeholder: `app/(app)/agenda/page.tsx`, `app/(app)/projects/page.tsx` y `app/(app)/health/page.tsx`

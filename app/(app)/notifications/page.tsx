@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { NotificationsScreen } from "@/src/modules/notifications/notifications-screen"
+import { NotificationsScreen } from "@/src/modules/notifications/screens/notifications-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 export default function NotificationsPage() {

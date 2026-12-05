@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { SubscriptionDetailScreen } from "@/src/modules/finance/subscriptions/subscription-detail-screen"
+import { SubscriptionDetailScreen } from "@/src/modules/finance/subscriptions/screens/subscription-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceSubscriptionDetailPageProps = {

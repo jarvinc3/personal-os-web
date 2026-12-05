@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { SubscriptionsScreen } from "@/src/modules/finance/subscriptions/subscriptions-screen"
+import { SubscriptionsScreen } from "@/src/modules/finance/subscriptions/screens/subscriptions-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 export default function FinanceSubscriptionsPage() {

@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { StatementImportScreen } from "@/src/modules/finance/statements/statement-import-screen"
+import { StatementImportScreen } from "@/src/modules/finance/statements/screens/statement-import-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceStatementImportPageProps = {

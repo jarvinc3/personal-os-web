@@ -1,1 +1,1 @@
-export { WealthScreen } from "./wealth-screen"
+export { WealthScreen } from "./screens/wealth-screen"

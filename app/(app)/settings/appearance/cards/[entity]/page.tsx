@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
-import { EntityGalleryScreen } from "@/src/modules/galleries/cards/entity-gallery-screen"
+import { EntityGalleryScreen } from "@/src/modules/galleries/cards/screens/entity-gallery-screen"
 import { isCardGalleryEntitySlug } from "@/src/modules/galleries/cards/entities"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 

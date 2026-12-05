@@ -34,6 +34,6 @@ Página de inicio post-login: saludo con nombre de perfil, atajos a notificacion
 
 ## Evidencia
 
-`src/modules/home/home-screen.tsx`, `src/modules/home/lib/display-name.ts`, `app/(app)/home/page.tsx`.
+`src/modules/home/screens/home-screen.tsx`, `src/modules/home/lib/display-name.ts`, `app/(app)/home/page.tsx`.
 
 Estado y trabajo pendiente: GitHub Issues del repo (`roadmap`).

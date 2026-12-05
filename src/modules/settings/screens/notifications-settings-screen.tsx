@@ -14,7 +14,7 @@ import {
   channelPreferenceChange,
   quietHoursPreferenceChange,
 } from "@/src/modules/settings/lib/notification-preference"
-import { SettingsGate } from "@/src/modules/settings/settings-gate"
+import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import { formatTimeRange } from "@/src/shared/lib/date-format"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"

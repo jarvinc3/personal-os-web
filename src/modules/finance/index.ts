@@ -1,4 +1,4 @@
-export { FinanceGate } from "./finance-gate"
+export { FinanceGate } from "./layout/finance-gate"
 export { FinanceLayout } from "./shared/components/layout/layout"
 export { FinanceHomeMonthSummary } from "./dashboard/components/home-month-summary"
 export { FinanceHomeWeeklySummary } from "./dashboard/components/home-weekly-summary"

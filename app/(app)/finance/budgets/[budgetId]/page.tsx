@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import { BudgetDetailScreen } from "@/src/modules/finance/budgets/budget-detail-screen"
+import { BudgetDetailScreen } from "@/src/modules/finance/budgets/screens/budget-detail-screen"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type FinanceBudgetDetailPageProps = {

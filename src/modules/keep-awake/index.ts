@@ -6,5 +6,5 @@ export {
   useKeepAwake,
 } from "@/src/modules/keep-awake/context/keep-awake-context"
 export { useWakeLock } from "@/src/modules/keep-awake/hooks/use-wake-lock"
-export { KeepAwakeGate } from "@/src/modules/keep-awake/keep-awake-gate"
+export { KeepAwakeGate } from "@/src/modules/keep-awake/layout/keep-awake-gate"
 export type * from "@/src/modules/keep-awake/types/wake-lock.types"
