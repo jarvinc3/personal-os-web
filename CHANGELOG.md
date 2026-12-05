@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.13] - 2026-12-05
+
+### Cambiado
+
+- El primitivo `Item` suma `ItemValue` para el dato secundario de una fila: una sola línea junto al valor de la derecha, con corte por ancho en móvil.
+- Las filas de Finanzas, Ajustes, Inteligencia, Notificaciones y Galerías muestran fechas, correos, conteos y descripciones junto al valor de la derecha en vez de debajo del título. El título gana espacio y las filas quedan alineadas.
+- Las pantallas de Cuenta y de Limpieza de datos quitan el alto mínimo fijo de sus filas y lo dejan al contenido.
+
 ## [0.100.12] - 2026-12-05
 
 ### Corregido
