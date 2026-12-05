@@ -22,7 +22,7 @@ import {
 
 function TransferFact({ title, value }: { title: string; value: string }) {
   return (
-    <Item variant="plain" className="border-b border-border/60 px-3 py-2">
+    <Item variant="plain" className="border-b border-border/60">
       <ItemContent>
         <ItemTitle>{title}</ItemTitle>
       </ItemContent>

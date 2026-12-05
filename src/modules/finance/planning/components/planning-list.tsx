@@ -28,6 +28,7 @@ import { PlanningCreateFab } from "@/src/modules/finance/planning/components/pla
 import { PlanningLoansTab } from "@/src/modules/finance/planning/components/planning-loans-tab"
 import { PlanningReceivablesTab } from "@/src/modules/finance/planning/components/planning-receivables-tab"
 import { PlanningSavingsTab } from "@/src/modules/finance/planning/components/planning-savings-tab"
+import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
 import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
 import { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
 import {
@@ -38,16 +39,10 @@ import {
 } from "@/src/modules/finance/planning/lib/receivable-share-mode"
 import {
   isPlanningTab,
-  PLANNING_TAB_ITEMS,
   type PlanningTab,
 } from "@/src/modules/finance/planning/lib/planning-tabs"
 import { Button } from "@/src/shared/components/ui/button"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/src/shared/components/ui/tabs"
+import { Tabs, TabsContent } from "@/src/shared/components/ui/tabs"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
@@ -227,27 +222,7 @@ export function FinancePlanningList({
       ) : null}
 
       <Tabs {...tabsBehavior} className="w-full gap-6">
-        <TabsList className="h-auto w-full justify-start overflow-x-auto overflow-y-hidden rounded-2xl p-1">
-          {PLANNING_TAB_ITEMS.map(({ value, label, icon: Icon, color }) => {
-            const isSelected = tab === value
-            return (
-              <TabsTrigger
-                key={value}
-                value={value}
-                className="gap-1 rounded-xl px-1 py-1.5 max-sm:h-auto max-sm:flex-col max-sm:gap-0.5"
-              >
-                <Icon
-                  data-icon="inline-start"
-                  className="size-5 shrink-0"
-                  style={{ color: isSelected ? undefined : color }}
-                />
-                <span className="text-xs leading-tight max-sm:text-[11px]">
-                  {label}
-                </span>
-              </TabsTrigger>
-            )
-          })}
-        </TabsList>
+        <PlanningTabsList tab={tab} />
 
         <TabsContent value="savings" className="flex flex-col gap-2">
           <PlanningSavingsTab

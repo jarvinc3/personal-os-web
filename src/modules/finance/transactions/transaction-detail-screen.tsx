@@ -3,7 +3,10 @@
 import { FinanceGate } from "@/src/modules/finance/finance-gate"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
-import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
+import {
+  RecordOptionsSheet,
+  type RecordOption,
+} from "@/src/modules/finance/shared/components/record-options-sheet"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
@@ -42,12 +45,18 @@ import {
   isTransferTransaction,
 } from "@/src/modules/finance/shared/lib/transactions-query"
 import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/link-transaction-sheet"
-import { TransactionDetailActions } from "@/src/modules/finance/transactions/components/transaction-detail-actions"
 import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail-facts"
+import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail-header"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-signal-trace"
-import { TransactionDetailLinks } from "@/src/modules/finance/transactions/components/transaction-detail-links"
+import {
+  TransactionDetailLinks,
+  TransactionDuplicateAlert,
+} from "@/src/modules/finance/transactions/components/transaction-detail-links"
 import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-reversal-notice"
-import { canEditTransaction } from "@/src/modules/finance/transactions/lib/transaction-edit"
+import {
+  transactionDetailActions,
+  type TransactionDetailAction,
+} from "@/src/modules/finance/transactions/lib/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   AlertDialog,
@@ -71,6 +80,7 @@ import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { appToast } from "@/src/shared/lib/app-toast"
 import {
   ArrowLeftRightIcon,
+  CheckIcon,
   ClockIcon,
   GitMergeIcon,
   MoreVerticalIcon,
@@ -144,23 +154,15 @@ function TransactionDetailScreenBody({
     : null
   const merchant = merchantQuery.data ?? null
 
-  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const { open: linkOpen, setOpen: setLinkOpen } = useSheetParam(
     FINANCE_SHEET_KEYS.linkTransaction
   )
   const [mergeOpen, setMergeOpen] = useState(false)
   const [unlinkOpen, setUnlinkOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [unconfirmOpen, setUnconfirmOpen] = useState(false)
   const [reverseOpen, setReverseOpen] = useState(false)
-
-  const isMutating =
-    confirmMutation.isPending ||
-    confirmTransferMutation.isPending ||
-    unconfirmMutation.isPending ||
-    unconfirmTransferMutation.isPending ||
-    reverseMutation.isPending ||
-    reverseTransferMutation.isPending ||
-    deleteMutation.isPending
 
   async function onMerge() {
     if (!tx?.possibleDuplicateOfId) {
@@ -264,7 +266,7 @@ function TransactionDetailScreenBody({
     try {
       const transactionId = tx.id
       await deleteMutation.mutateAsync(transactionId)
-      setConfirmOpen(false)
+      setDeleteOpen(false)
       await afterEntityDeleted({
         queryClient,
         replace: (href) => router.replace(href),
@@ -342,43 +344,53 @@ function TransactionDetailScreenBody({
     ...display,
     currency: tx.currency,
   })
+  const isTransfer = isTransferTransaction(tx)
+  const isConfirming =
+    confirmMutation.isPending || confirmTransferMutation.isPending
 
-  const options = [
-    ...(canEditTransaction(tx) && !isTransferTransaction(tx)
-      ? [
-          {
-            id: "edit",
-            title: "Editar movimiento",
-            icon: PencilIcon,
-            onPress: () =>
-              router.push(APP_ROUTES.app.financeTransactionEdit(tx.id)),
-          },
-        ]
-      : []),
-    ...(isTransferTransaction(tx) && tx.status === "PENDING"
-      ? [
-          {
-            id: "edit-transfer",
-            title: "Editar transferencia",
-            icon: PencilIcon,
-            onPress: () =>
-              router.push(APP_ROUTES.app.financeTransferEdit(tx.id)),
-          },
-        ]
-      : []),
-    {
-      id: "delete",
+  const optionFor: Record<TransactionDetailAction, Omit<RecordOption, "id">> = {
+    edit: {
+      title: isTransfer ? "Editar transferencia" : "Editar movimiento",
+      icon: PencilIcon,
+      onPress: () =>
+        router.push(
+          isTransfer
+            ? APP_ROUTES.app.financeTransferEdit(tx.id)
+            : APP_ROUTES.app.financeTransactionEdit(tx.id)
+        ),
+    },
+    confirm: {
+      title: "Confirmar",
+      icon: CheckIcon,
+      onPress: () => setConfirmOpen(true),
+    },
+    unconfirm: {
+      title: "Marcar como pendiente",
+      icon: ClockIcon,
+      onPress: () => setUnconfirmOpen(true),
+    },
+    reverse: {
+      title: "Reversar",
+      icon: RotateCcwIcon,
+      onPress: () => setReverseOpen(true),
+    },
+    delete: {
       title: "Eliminar",
       icon: Trash2Icon,
       destructive: true,
-      onPress: () => setConfirmOpen(true),
+      onPress: () => setDeleteOpen(true),
     },
-  ]
+  }
+
+  const options = transactionDetailActions(tx).map((action) => ({
+    ...optionFor[action],
+    id: action,
+  }))
 
   return (
     <>
       {detailQuery.error ? (
-        <div className="mx-4 mb-3">
+        <div className="mb-3">
           <ErrorState
             message={financeLoadErrorMessage(detailQuery.error)}
             onRetry={() => void detailQuery.refetch()}
@@ -387,28 +399,27 @@ function TransactionDetailScreenBody({
         </div>
       ) : null}
 
-      <TransactionDetailLinks
-        transaction={tx}
-        merging={mergeMutation.isPending}
-        markingNotDuplicate={notDuplicateMutation.isPending}
-        unlinking={unlinkMutation.isPending}
-        onOpenMerge={() => setMergeOpen(true)}
-        onMarkNotDuplicate={() => void onNotDuplicate()}
-        onOpenLink={() => setLinkOpen(true)}
-        onOpenUnlink={() => setUnlinkOpen(true)}
-      />
+      <div className="flex flex-col gap-4">
+        <TransactionDetailHeader
+          transaction={tx}
+          display={display}
+          categories={categories}
+        />
 
-      <TransactionReversalNotice
-        transaction={tx}
-        onOpenOriginal={(id) =>
-          router.push(APP_ROUTES.app.financeTransaction(id))
-        }
-      />
+        <TransactionReversalNotice
+          transaction={tx}
+          onOpenOriginal={(id) =>
+            router.push(APP_ROUTES.app.financeTransaction(id))
+          }
+        />
 
-      <div className="mx-4 flex flex-col gap-3">
-        <p className="text-sm text-muted-foreground">
-          {formatTransactionDate(tx.transactionDate, display.locale)}
-        </p>
+        <TransactionDuplicateAlert
+          transaction={tx}
+          merging={mergeMutation.isPending}
+          markingNotDuplicate={notDuplicateMutation.isPending}
+          onOpenMerge={() => setMergeOpen(true)}
+          onMarkNotDuplicate={() => void onNotDuplicate()}
+        />
 
         <TransactionDetailFacts
           transaction={tx}
@@ -421,24 +432,14 @@ function TransactionDetailScreenBody({
           merchant={merchant}
         />
 
-        <TransactionSignalTrace transaction={tx} />
-
-        <TransactionDetailActions
+        <TransactionDetailLinks
           transaction={tx}
-          busy={isMutating}
-          confirming={
-            confirmMutation.isPending || confirmTransferMutation.isPending
-          }
-          unconfirming={
-            unconfirmMutation.isPending || unconfirmTransferMutation.isPending
-          }
-          reversing={
-            reverseMutation.isPending || reverseTransferMutation.isPending
-          }
-          onConfirm={() => void onConfirm()}
-          onUnconfirm={() => setUnconfirmOpen(true)}
-          onReverse={() => setReverseOpen(true)}
+          unlinking={unlinkMutation.isPending}
+          onOpenLink={() => setLinkOpen(true)}
+          onOpenUnlink={() => setUnlinkOpen(true)}
         />
+
+        <TransactionSignalTrace transaction={tx} />
       </div>
 
       <RecordOptionsSheet
@@ -451,8 +452,55 @@ function TransactionDetailScreenBody({
       <AlertDialog
         open={confirmOpen}
         onOpenChange={(open) => {
+          if (!isConfirming) {
+            setConfirmOpen(open)
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogMedia className="bg-muted text-muted-foreground">
+              <CheckIcon aria-hidden="true" />
+            </AlertDialogMedia>
+            <AlertDialogTitle>
+              {isTransfer
+                ? "¿Confirmar la transferencia?"
+                : "¿Confirmar el movimiento?"}
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              {isTransfer
+                ? `${formattedAmount} pasa a contar en el saldo de las dos cuentas.`
+                : `${formattedAmount} pasa a contar en el saldo de ${affectedAccountLabel}.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isConfirming}>
+              <XIcon className="size-4 shrink-0" aria-hidden="true" />
+              Cancelar
+            </AlertDialogCancel>
+            <AlertDialogAction
+              disabled={isConfirming}
+              onClick={() => {
+                setConfirmOpen(false)
+                void onConfirm()
+              }}
+            >
+              {isConfirming ? (
+                <Spinner data-icon="inline-start" />
+              ) : (
+                <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+              )}
+              {isConfirming ? "Confirmando..." : "Confirmar"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog
+        open={deleteOpen}
+        onOpenChange={(open) => {
           if (!open && !deleteMutation.isPending) {
-            setConfirmOpen(false)
+            setDeleteOpen(false)
           }
         }}
       >

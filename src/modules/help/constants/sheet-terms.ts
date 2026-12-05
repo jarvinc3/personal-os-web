@@ -53,7 +53,6 @@ export const SHEET_GLOSSARY_TERMS = {
     "estado-de-cuenta",
     "conciliar",
   ],
-  "quick-entry-preview-sheet": ["movimiento", "categoria", "comercio"],
 } as const satisfies Record<string, readonly string[]>
 
 export type SheetGlossaryKey = keyof typeof SHEET_GLOSSARY_TERMS

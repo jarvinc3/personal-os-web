@@ -1,6 +1,5 @@
 "use client"
 
-import { QuickEntryBar } from "@/src/modules/finance/quick-entry"
 import { MonthFlowSummary } from "@/src/modules/finance/shared/components/month-flow-summary"
 import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
 import { FinanceMonthSection } from "@/src/modules/finance/transactions/components/month-section"
@@ -419,7 +418,6 @@ export function FinanceTransactionsList({
           categories={categories}
           onSelect={(id) => router.push(APP_ROUTES.app.financeTransaction(id))}
         />
-        <QuickEntryBar />
         <FinanceMonthPicker
           months={months}
           activeMonthKey={activeMonthKey}
