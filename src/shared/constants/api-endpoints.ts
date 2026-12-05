@@ -174,7 +174,6 @@ export const API_ENDPOINTS = {
     ANALYTICS_SPENDING_OVER_TIME: "/finance/analytics/spending-over-time",
     BANK_CHARGES: "/finance/bank-charges",
     BALANCE_SHEET: "/finance/balance-sheet",
-    QUICK_ENTRY_PARSE: "/finance/quick-entry/parse",
     EXCHANGE_RATES: "/finance/exchange-rates",
     BASE_CURRENCY: "/finance/base-currency",
     MERCHANTS: "/finance/merchants",
