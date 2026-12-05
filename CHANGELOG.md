@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.12] - 2026-12-05
+
+### Corregido
+
+- El carrusel de instituciones de Finanzas → Productos mide lo mismo que la tarjeta, sin el hueco vacío entre la tarjeta y los puntos de navegación (#470).
+- En «Patrimonio por moneda» de la tarjeta de institución, cada cifra va pegada a su moneda y el código ya no se repite en una etiqueta aparte (#470).
+
 ## [0.100.11] - 2026-12-04
 
 ### Cambiado
