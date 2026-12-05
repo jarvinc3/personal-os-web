@@ -1,6 +1,9 @@
 "use client"
 
-import { InstitutionWalletCard } from "@/src/modules/finance/products/components/institution-wallet-card"
+import {
+  INSTITUTION_CARD_HEIGHT_CLASS,
+  InstitutionWalletCard,
+} from "@/src/modules/finance/products/components/institution-wallet-card"
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/institution-stack"
@@ -11,6 +14,7 @@ import {
   walletFrontIndex,
   walletPositionLabel,
 } from "@/src/modules/finance/shared/lib/wallet-stack"
+import { cn } from "@/src/shared/lib/utils"
 import { motion, useReducedMotion } from "framer-motion"
 import {
   type KeyboardEvent,
@@ -20,6 +24,9 @@ import {
   useState,
   useTransition,
 } from "react"
+
+/** Room for the cards that peek below the front one while stacked. */
+const STACKED_DECK_HEIGHT_CLASS = "h-80"
 
 type InstitutionDeckProps = {
   items: InstitutionStackItem[]
@@ -106,7 +113,10 @@ export function InstitutionDeck({
   return (
     <div
       ref={measureDeck}
-      className="relative h-80 overflow-hidden"
+      className={cn(
+        "relative overflow-hidden",
+        deployed ? INSTITUTION_CARD_HEIGHT_CLASS : STACKED_DECK_HEIGHT_CLASS
+      )}
       data-sidebar-swipe-ignore=""
       tabIndex={showCycleChrome ? 0 : undefined}
       role={showCycleChrome ? "group" : undefined}
