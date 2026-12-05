@@ -12,7 +12,7 @@
     "env:pull": "infisical export --env=local --path=/web > .env",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint && node scripts/check-structure.mjs",
     "api:contract": "node --experimental-strip-types src/config/api-contract/sync-contract-cli.ts",
     "api:contract:check": "node --experimental-strip-types src/config/api-contract/check-contract-cli.ts",
     "api:generate": "node --experimental-strip-types src/config/api-contract/generate-cli.ts",

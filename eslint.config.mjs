@@ -1,4 +1,5 @@
 import { defineConfig, globalIgnores } from "eslint/config"
+import { readdirSync } from "node:fs"
 import { createRequire } from "node:module"
 import nextVitals from "eslint-config-next/core-web-vitals"
 import nextTs from "eslint-config-next/typescript"
@@ -27,15 +28,23 @@ const FORM_VALIDITY_MESSAGE =
 
 // Frontera de módulo: otro módulo importa solo el index.ts del feature.
 const MODULE_SLUGS = [
+  "agenda",
   "auth",
-  "settings",
-  "notifications",
-  "ai",
   "finance",
-  "keep-awake",
-  "home",
+  "galleries",
+  "health",
   "help",
+  "home",
+  "intelligence",
+  "keep-awake",
+  "notifications",
+  "projects",
+  "settings",
 ]
+
+// La galería monta los componentes reales de Finanzas y Notificaciones en sus
+// demos: esos imports profundos son su trabajo, no acoplamiento accidental.
+const GALLERY_DEEP_IMPORT_MODULES = ["finance", "notifications"]
 
 // Settings expone configuración genérica: estos son los únicos caminos que otro
 // módulo puede importar por ruta directa (issue #159).
@@ -96,7 +105,14 @@ const moduleBoundaryBlocks = [
         "error",
         {
           patterns: moduleBoundaryPatterns(
-            MODULE_SLUGS.filter((otherSlug) => otherSlug !== moduleSlug)
+            MODULE_SLUGS.filter(
+              (otherSlug) =>
+                otherSlug !== moduleSlug &&
+                !(
+                  moduleSlug === "galleries" &&
+                  GALLERY_DEEP_IMPORT_MODULES.includes(otherSlug)
+                )
+            )
           ),
         },
       ],
@@ -104,22 +120,19 @@ const moduleBoundaryBlocks = [
   })),
 ]
 
-const FINANCE_CAPABILITIES = [
-  "accounts",
-  "cards",
-  "catalog",
-  "dashboard",
-  "budgets",
-  "institutions",
-  "loans",
-  "planning",
-  "product-proposals",
-  "products",
-  "receivables",
-  "savings-goals",
-  "sync",
-  "transactions",
-]
+// Las capabilities se leen del disco: agregar una carpeta en finance/ activa su
+// frontera sin tocar este archivo. layout/ y shared/ son infraestructura común.
+const FINANCE_CAPABILITIES = readdirSync(
+  new URL("./src/modules/finance/", import.meta.url),
+  { withFileTypes: true }
+)
+  .filter(
+    (entry) =>
+      entry.isDirectory() &&
+      entry.name !== "shared" &&
+      entry.name !== "layout"
+  )
+  .map((entry) => entry.name)
 
 // Frontera de capability: dentro de finance, un hermano se importa por su index.ts.
 const financeCapabilityBlocks = FINANCE_CAPABILITIES.map((capability) => ({
@@ -239,6 +252,18 @@ const eslintConfig = defineConfig([
       "max-params": ["warn", 3],
       "@typescript-eslint/no-floating-promises": "warn",
       "@typescript-eslint/no-misused-promises": "warn",
+    },
+  },
+  {
+    // shadcn y los datos de la galería (demos, fichas y fixtures) quedan fuera
+    // del límite de líneas por decisión de la Entrega A.
+    files: [
+      "src/shared/components/ui/**/*.{ts,tsx}",
+      "src/modules/galleries/**/{demos,entries,fixtures}/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "max-lines": "off",
+      "max-lines-per-function": "off",
     },
   },
   {

@@ -2,7 +2,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import {
   INTELLIGENCE_SHEET_KEYS,
   MESSAGE_RETURN_TRANSACTION_QUERY_KEY,
-} from "@/src/modules/intelligence/constants"
+} from "@/src/modules/intelligence"
 
 export type TransactionSignalTrace = {
   signalId: string | null

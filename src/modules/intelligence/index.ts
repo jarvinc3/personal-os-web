@@ -1,5 +1,9 @@
 export { AgentChatHost } from "./components/agent/agent-chat-host"
 export { useAiConsent } from "./hooks/use-ai-consent"
+export {
+  INTELLIGENCE_SHEET_KEYS,
+  MESSAGE_RETURN_TRANSACTION_QUERY_KEY,
+} from "./constants"
 export { useEmailUsage } from "./hooks/use-email-usage"
 export {
   DEFAULT_USAGE_DAYS,

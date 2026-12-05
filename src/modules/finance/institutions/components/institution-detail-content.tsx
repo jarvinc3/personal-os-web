@@ -9,7 +9,7 @@ import { IrregularitiesSection } from "@/src/modules/finance/integrity"
 import {
   productDetailHref,
   reconciliationProductHref,
-} from "@/src/modules/finance/reconciliation/lib/reconciliation-links"
+} from "@/src/modules/finance/reconciliation"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,

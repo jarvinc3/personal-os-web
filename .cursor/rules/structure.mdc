@@ -1,0 +1,19 @@
+---
+description: Enforced folder structure for modules, screens, sheets, specs and types.
+alwaysApply: true
+---
+
+# Estructura de carpetas
+
+La forma de `src/modules/` no es libre: `scripts/check-structure.mjs` la verifica en `pnpm lint` y en CI. Detalle y ejemplos en [docs/architecture/module-conventions.md](mdc:docs/architecture/module-conventions.md).
+
+- La raíz de un módulo o de una capability de Finanzas solo tiene `index.ts` y carpetas: `screens`, `layout`, `components`, `hooks`, `lib`, `types`, `constants`, `context` (más `providers`/`services` donde ya existen).
+- Toda screen de ruta vive en `screens/<nombre>-screen.tsx` y exporta un solo componente `*Screen`. Nada de `*-screen.tsx` fuera de `screens/`.
+- Máximo 25 archivos directos por carpeta. Al pasarse, se agrupa por dominio en subcarpetas; la única excepción es `src/shared/components/ui`.
+- No se crean carpetas `utils/`, `helpers/`, `__tests__/` ni `mock/`. Los datos de prueba van en `fixtures/`.
+- Cada `X.spec.ts(x)` va junto a su `X.ts(x)`. Si la prueba cruza varios archivos, se agrega a la lista documentada del script.
+- Un archivo que renderiza un `Sheet`/`Drawer` se llama `*-sheet.tsx` y renderiza uno solo. Se exceptúan `src/shared/components/ui/**`, los demos y las fichas de la galería.
+- Dentro de una carpeta `types/` todo archivo lleva sufijo `.types.ts`; su prueba, `*.types.spec.ts`.
+- `index.ts` expone la API pública (hooks, tipos, componentes chicos, constantes), nunca screens ni formularios pesados.
+
+Si el check falla, corrige la estructura; no agregues una excepción sin documentarla en el script y en `module-conventions.md`.

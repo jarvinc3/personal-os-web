@@ -17,7 +17,7 @@ import { useMonthExpenseTrend } from "@/src/modules/finance/shared/hooks/query/u
 import {
   productDetailHref,
   reconciliationProductHref,
-} from "@/src/modules/finance/reconciliation/lib/reconciliation-links"
+} from "@/src/modules/finance/reconciliation"
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,

@@ -124,27 +124,48 @@ Copy: labels y estado, no manuales bajo cada control. Ayuda vive en su sheet.
 
 Un módulo es una carpeta de feature, no una mini-app con capas. Sin packages por feature y sin `presentation` / `application` / `infrastructure` / `domain`. Los papeles de abajo valen en todos los módulos.
 
-| Papel  | Archivo                            | Qué contiene                                                                          |
-| ------ | ---------------------------------- | ------------------------------------------------------------------------------------- |
-| Ruta   | `app/.../page.tsx`                 | `Suspense` e importa la screen. Nada de UI, fetching ni reglas.                       |
-| Screen | `<nombre>-screen.tsx`              | Exporta `<Nombre>Screen`. Cero hooks. Monta el cuerpo y, si existe el corte, el gate. |
-| Cuerpo | el mismo archivo, sin exportar     | `<Nombre>ScreenBody`. Header, navegación y datos de esa ruta.                         |
-| UI     | kebab-case del bloque              | Un bloque visual. Recibe datos ya preparados o llama un hook de su feature.           |
-| Regla  | `<nombre>.ts` + `<nombre>.spec.ts` | Zod, payloads, agrupaciones, dinero, fechas. Sin JSX.                                 |
+| Papel  | Archivo                          | Qué contiene                                                                          |
+| ------ | -------------------------------- | ------------------------------------------------------------------------------------- |
+| Ruta   | `app/.../page.tsx`               | `Suspense` e importa la screen. Nada de UI, fetching ni reglas.                       |
+| Screen | `screens/<nombre>-screen.tsx`    | Exporta `<Nombre>Screen`. Cero hooks. Monta el cuerpo y, si existe el corte, el gate. |
+| Cuerpo | el mismo archivo, sin exportar   | `<Nombre>ScreenBody`. Header, navegación y datos de esa ruta.                         |
+| UI     | kebab-case del bloque            | Un bloque visual. Recibe datos ya preparados o llama un hook de su feature.           |
+| Regla  | `lib/<nombre>.ts` + su `spec.ts` | Zod, payloads, agrupaciones, dinero, fechas. Sin JSX.                                 |
 
 El cuerpo existe para que el gate pueda devolver carga o “módulo apagado” sin ejecutar los hooks de la pantalla. No renombrar el papel a `Client`, `View` ni `Catalog`.
 
 ```text
 src/modules/<slug>/
-  index.ts                 # API pública del feature (incluye las screens)
-  <nombre>-screen.tsx      # ruta montada desde app/; cero hooks
-  components/              # bloques visuales (kebab-case)
+  index.ts                  # API pública: hooks, tipos, componentes chicos y constantes
+  layout/<slug>-gate.tsx    # corte de sesión o módulo apagado, si existe
+  screens/                  # una ruta por archivo *-screen.tsx, un solo *Screen por archivo
+  components/               # bloques visuales; subcarpeta por bloque o dominio
   hooks/
-  <nombre>.ts + .spec.ts   # reglas, schemas, dinero, fechas
-  constants/               # nav, sheet keys, routes locales
-  types/
-  context/                 # solo si el estado es de shell (keep-awake)
+  lib/                      # reglas puras + su .spec.ts al lado; subcarpeta por dominio si pasa de 25
+  constants/                # nav, sheet keys, routes locales
+  types/                    # solo *.types.ts (y su *.types.spec.ts)
+  context/                  # solo si el estado es de shell (keep-awake)
 ```
+
+Finanzas conserva la misma forma por capability:
+
+```text
+src/modules/finance/
+  index.ts  layout/finance-gate.tsx
+  shared/{components,hooks,lib,types,constants}/
+  <capability>/{index.ts,screens,components,hooks,lib,types,constants}/
+```
+
+Reglas que aplica `scripts/check-structure.mjs` (corre dentro de `pnpm lint`, en error, y en CI):
+
+- La raíz de un módulo o capability solo tiene `index.ts` y carpetas. Las carpetas válidas son `screens`, `layout`, `components`, `hooks`, `lib`, `types`, `constants`, `context`, más `providers`/`services` donde ya existen.
+- Toda screen de ruta vive en una carpeta `screens/` y exporta un solo componente `*Screen`.
+- Máximo 25 archivos directos por carpeta. Al pasarse, se agrupa por dominio en subcarpetas. La única excepción es `src/shared/components/ui` (shadcn).
+- Prohibidas las carpetas `utils/`, `helpers/`, `__tests__/` y `mock/`. Los datos de prueba van en `fixtures/`.
+- Cada `.spec.ts(x)` vive junto a su `X.ts(x)`. Las excepciones documentadas (pruebas que cruzan varios archivos) están en el script.
+- Un archivo que renderiza un `Sheet`/`Drawer` se llama `*-sheet.tsx` y renderiza uno solo. Se exceptúan `src/shared/components/ui/**`, los demos y las fichas de la galería.
+- Todo archivo dentro de una carpeta `types/` lleva sufijo `.types.ts`; su prueba, `*.types.spec.ts`.
+- `index.ts` expone la API pública y nunca screens ni formularios pesados. Las páginas de `app/**` importan la screen por ruta directa.
 
 ### Nombres
 
@@ -167,11 +188,13 @@ El cuerpo declara el header con `usePageHeader` (ver [Header](#header)). El layo
 
 ### Capabilities (solo Finanzas)
 
-Cada capability tiene sus components, hooks, reglas, types y screens. La screen de un detalle vive en su capability, no en un cajón `pages/` ni como `*-view.tsx` suelto bajo `components/`: **cuentas, tarjetas, catálogo, movimientos, planificación, préstamos, cobros, metas de ahorro, presupuestos, sync, dashboard**. Cada capability exporta su API en su `index.ts`; otra capability la importa solo desde ahí. Un símbolo agnóstico vive en `finance/shared/` de este módulo, no en `src/shared/`. Auth, settings, notifications, ai, keep-awake y home no se parten en capabilities.
+Cada capability tiene sus components, hooks, reglas, types y screens. La screen de un detalle vive en su capability, no en un cajón `pages/` ni como `*-view.tsx` suelto bajo `components/`: **cuentas, presupuestos, tarjetas, catálogo, dashboard, importaciones por revisar, instituciones, integridad, préstamos, comercios, planificación, propuestas de producto, productos, cobros, conciliación, papelera, metas de ahorro, ajustes, estados de cuenta, suscripciones, movimientos y patrimonio**. Cada capability exporta su API en su `index.ts`; otra capability la importa solo desde ahí. Un símbolo agnóstico vive en `finance/shared/` de este módulo, no en `src/shared/`. Auth, settings, notifications, intelligence, agenda, health, projects y home no se parten en capabilities. `FINANCE_CAPABILITIES` en `eslint.config.mjs` se genera leyendo `src/modules/finance/`: si agregas una carpeta, su frontera queda activa sin editar el config.
 
 ### Frontera
 
-Cada `index.ts` exporta solo la API pública que no es pantalla: hooks, tipos, componentes chicos y constantes. Nunca screens, páginas ni formularios pesados. Las páginas de `app/**` importan las screens por ruta directa —quedan exentas de la frontera— para no compilar las demás rutas del módulo. Dentro de `src/modules`, un módulo importa de otro solo su `index.ts`, salvo los genéricos de settings listados en `eslint.config.mjs` (`hooks`, `types`, `lib`, `constants`, `components/layout`, `components/profile-ui`, `settings-gate`), que se pueden tomar por ruta directa. En Finanzas, cada capability exporta su API en su `index.ts`; dentro de una capability los archivos se importan entre sí y otra capability la importa solo desde su `index.ts`, y puede importar `finance/shared`. ESLint aplica la frontera y la excepción de settings. `src/shared` no importa features; el nav del sidebar se registra desde la composición de la app.
+Cada `index.ts` exporta solo la API pública que no es pantalla: hooks, tipos, componentes chicos y constantes. Nunca screens, páginas ni formularios pesados. Las páginas de `app/**` importan las screens por ruta directa —quedan exentas de la frontera— para no compilar las demás rutas del módulo. Dentro de `src/modules`, un módulo importa de otro solo su `index.ts`, salvo los genéricos de settings listados en `eslint.config.mjs` (`hooks`, `types`, `lib`, `constants`, `components/layout`, `components/profile-ui`, `settings-gate`), que se pueden tomar por ruta directa. En Finanzas, cada capability exporta su API en su `index.ts`; dentro de una capability los archivos se importan entre sí y otra capability la importa solo desde su `index.ts`, y puede importar `finance/shared`. ESLint aplica la frontera y la excepción de settings.
+
+La galería es la única excepción de frontera: sus demos montan los componentes reales de Finanzas y Notificaciones, así que `src/modules/galleries/**` puede importarlos por ruta directa. Está documentado en `eslint.config.mjs`; el resto de módulos no tiene ese permiso. `src/shared` no importa features; el nav del sidebar se registra desde la composición de la app.
 
 Un archivo se borra cuando la screen nueva lo reemplaza y ningún import lo usa.
 

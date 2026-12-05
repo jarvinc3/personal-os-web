@@ -55,6 +55,7 @@ Lo decidido y no implementado se abre como issue con label `roadmap`; no se deja
 | App (interfaz) vs módulo (código)            | [docs/glosario.md](docs/glosario.md)                                                                                                                                                                                               |
 | Defaults de preferencias                     | `src/modules/settings/constants/user-settings-defaults.ts`                                                                                                                                                                         |
 | Chrome de módulo                             | [docs/architecture/module-conventions.md](docs/architecture/module-conventions.md) — hoja (Keep Awake: hero + sheets) vs secciones (Finanzas: rutas + tab bar)                                                                     |
+| Estructura de carpetas                       | [docs/architecture/module-conventions.md](docs/architecture/module-conventions.md) — `screens/`, máximo 25 archivos directos, `types/*.types.ts`; lo verifica `scripts/check-structure.mjs` dentro de `pnpm lint`                  |
 | Fecha/hora y UI compartida                   | [docs/architecture/ui-components.md](docs/architecture/ui-components.md) — `TimePairWheels` / `DurationWheels` / `DateWheels`, no inputs nativos; composición de hoja (`Drawer` + `SheetHeader`) vs `FLOATING_SHEET_CONTENT_CLASS` |
 | Reglas de UI obligatorias                    | [`.cursor/rules/`](.cursor/rules) — una regla por archivo `.mdc`; se leen antes de crear o cambiar un control                                                                                                                      |
 | Sesión / 401 / proxy                         | [docs/modules/auth/](docs/modules/auth/README.md) + [docs/infrastructure/auth-session.md](docs/infrastructure/auth-session.md)                                                                                                     |
@@ -111,7 +112,7 @@ Viven en [`.agents/skills/`](.agents/skills). Abre solo el `SKILL.md` cuyo dispa
 Todo cambio corre, antes de darlo por terminado:
 
 1. `pnpm format:check`
-2. `pnpm lint`
+2. `pnpm lint` — incluye `scripts/check-structure.mjs` (estructura de carpetas, en error)
 3. `pnpm typecheck`
 4. `pnpm test`
 

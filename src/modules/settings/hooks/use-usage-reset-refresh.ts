@@ -6,7 +6,7 @@ import {
   usageRefreshDelay,
   usageResetReached,
 } from "@/src/modules/intelligence"
-import type { EmailUsageSummary } from "@/src/modules/intelligence/types/intelligence.types"
+import type { EmailUsageSummary } from "@/src/modules/intelligence"
 import { useEffect } from "react"
 
 type UseUsageResetRefreshInput = {

@@ -2,13 +2,11 @@ import {
   fillDailyUsage,
   fillHourlyUsage,
   isUsageDays,
+  type EmailUsageDay,
+  type EmailUsageHour,
+  type EmailUsageSummary,
   type UsageDays,
 } from "@/src/modules/intelligence"
-import type {
-  EmailUsageDay,
-  EmailUsageHour,
-  EmailUsageSummary,
-} from "@/src/modules/intelligence/types/intelligence.types"
 
 export type UsageChartSeries = {
   daily: EmailUsageDay[]

@@ -19,7 +19,7 @@ import {
   parseMonthKey,
   type MonthKey,
 } from "@/src/modules/finance/shared/lib/ledger/month-window"
-import { FinanceRingChart } from "@/src/modules/finance/products/components/ring-chart"
+import { FinanceRingChart } from "@/src/modules/finance/products"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
 import { buildSubscriptionSlices } from "@/src/modules/finance/subscriptions/lib/subscription-view"
@@ -30,7 +30,7 @@ import {
   subscriptionChargeSummaryLabel,
   subscriptionRestOfMonth,
 } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
-import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
+import { FinanceMonthPicker } from "@/src/modules/finance/transactions"
 import { useWeekStartsOn } from "@/src/modules/settings/hooks/use-week-starts-on"
 import {
   Empty,
