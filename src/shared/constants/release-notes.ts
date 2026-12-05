@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.14",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
+    ],
+  },
+  {
     version: "0.100.13",
     highlights: [
       "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",

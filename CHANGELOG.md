@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.14] - 2026-12-05
+
+### Cambiado
+
+- Las pantallas de ruta viven en `screens/` y los gates en `layout/`, en cada módulo y en cada capability de Finanzas.
+- Los formularios de crear y editar ocupan un archivo y una screen por ruta; `CardForm` e `InstitutionForm` quedan como bloques reutilizables y `FormShell` sustituye a `FormScreen`.
+- Cada hoja de filtros, importación de estado de cuenta, glosario, login, descuadres, conciliación y ajustes de Finanzas vive en su propio `*-sheet.tsx`.
+- Los ajustes de Agenda, Salud, Proyectos y Finanzas usan la forma estándar `screens/ components/ lib/`, sin carpeta `settings/` intermedia.
+
 ## [0.100.13] - 2026-12-05
 
 ### Cambiado
