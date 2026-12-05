@@ -12,6 +12,12 @@ export type ReleaseNotesEntry = {
 
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.15",
+    highlights: [
+      "Sin cambios visibles: esta versión agrupa por tema la lógica y los componentes de Inteligencia, Finanzas, Ajustes y Galerías, y ordena los tipos y las pruebas.",
+    ],
+  },
+  {
     version: "0.100.14",
     highlights: [
       "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",

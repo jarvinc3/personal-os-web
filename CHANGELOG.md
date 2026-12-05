@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.15] - 2026-12-05
+
+### Cambiado
+
+- Inteligencia, la lógica y los bloques compartidos de Finanzas, los ajustes y las utilidades compartidas se agrupan en subcarpetas por dominio; ninguna carpeta pasa de 25 archivos directos (salvo `src/shared/components/ui`).
+- Las galerías pasan a `card-gallery/` y `ui-gallery/`, con los datos de ejemplo en `fixtures/`; su README vive en `docs/modules/galleries/`.
+- Todo archivo dentro de una carpeta `types/` usa el sufijo `.types.ts`, incluido el de su spec.
+- `shared/lib/tsx-loader.spec.ts` pasa a `scripts/` y `shared/lib/release-notes.ts` a `release-notes-format.ts`; el glob de pruebas incluye `scripts/**/*.spec.ts`.
+- `pnpm lint` ejecuta `scripts/check-structure.mjs`: screens, raíz de módulo, carpetas prohibidas, tope de 25 archivos, specs junto a su fuente, una hoja por archivo y sufijo de tipos, en modo error.
+- Las fronteras de ESLint cubren Inteligencia, Galerías, Agenda, Salud y Proyectos, y las capabilities de Finanzas se leen del disco. La galería queda exceptuada de las fronteras de Finanzas y Notificaciones porque sus demos montan los componentes reales.
+
 ## [0.100.14] - 2026-12-05
 
 ### Cambiado
