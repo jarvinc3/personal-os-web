@@ -34,6 +34,9 @@ import {
 import Link from "next/link"
 import { useRef } from "react"
 
+/** Alto de la tarjeta completa; el carrusel lo iguala para no dejar hueco (#470). */
+export const INSTITUTION_CARD_HEIGHT_CLASS = "h-60"
+
 export type InstitutionWalletDetail = "none" | "counts" | "balance"
 
 type InstitutionWalletCardProps = {
@@ -209,6 +212,7 @@ export function InstitutionWalletCard({
 }: InstitutionWalletCardProps) {
   const dropClickRef = useRef(false)
   const isCash = card.isCash
+  const hasMultipleCurrencies = card.balanceLines.length > 1
   const KindIcon = card.kind === "institution" ? Building2Icon : CreditCardIcon
   const canDrag = variant === "full" && isFront && !isPending
 
@@ -356,7 +360,8 @@ export function InstitutionWalletCard({
       whileTap={isPending ? undefined : { scale: 0.985 }}
       onClick={onClick}
       className={cn(
-        "relative flex h-60 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl p-6 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "relative flex w-full cursor-pointer flex-col justify-between overflow-hidden rounded-3xl p-6 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        INSTITUTION_CARD_HEIGHT_CLASS,
         isPending && "pointer-events-none"
       )}
       style={{ backgroundColor: card.color }}
@@ -428,19 +433,12 @@ export function InstitutionWalletCard({
           card.balanceLines.map((line) => (
             <span
               key={line.currency}
-              className="flex items-baseline justify-between gap-2"
+              className={cn(
+                "font-mono font-semibold text-white tabular-nums",
+                hasMultipleCurrencies ? "text-lg" : "text-right text-2xl"
+              )}
             >
-              {card.balanceLines.length > 1 ? (
-                <span className="text-xs text-white/60">{line.currency}</span>
-              ) : null}
-              <span
-                className={cn(
-                  "flex-1 text-right font-mono font-semibold text-white tabular-nums",
-                  card.balanceLines.length > 1 ? "text-lg" : "text-2xl"
-                )}
-              >
-                {line.amount}
-              </span>
+              {line.amount}
             </span>
           ))
         )}
