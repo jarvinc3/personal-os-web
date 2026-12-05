@@ -5,9 +5,9 @@ import type { CardDetailStatements } from "@/src/modules/finance/cards/hooks/use
 import { IrregularitiesSection } from "@/src/modules/finance/integrity"
 import { ReconciliationsSection } from "@/src/modules/finance/reconciliation"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceDrift,
   FinanceCard,

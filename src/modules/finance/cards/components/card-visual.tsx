@@ -12,13 +12,13 @@ import {
   cardUtilization,
   type CardHeroBalance,
   type FinanceCardDisplayBalance,
-} from "@/src/modules/finance/shared/lib/card-balances"
-import { nextCycleNote } from "@/src/modules/finance/shared/lib/card-credit"
+} from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import { nextCycleNote } from "@/src/modules/finance/shared/lib/instruments/card-credit"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { Badge } from "@/src/shared/components/ui/badge"

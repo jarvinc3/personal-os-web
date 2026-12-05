@@ -4,11 +4,11 @@ import {
   fetchCurrentAuthIdentities,
   hasEmailPasswordProvider,
   isGoogleOnlyAccount,
-} from "@/src/modules/settings/lib/auth-providers"
+} from "@/src/modules/settings/lib/account/auth-providers"
 import {
   resolveReauthConfirmMode,
   type ReauthConfirmMode,
-} from "@/src/modules/settings/lib/wipe-confirm"
+} from "@/src/modules/settings/lib/wipe/wipe-confirm"
 import { useCallback, useEffect, useState } from "react"
 
 type UseAuthConfirmModeInput = {

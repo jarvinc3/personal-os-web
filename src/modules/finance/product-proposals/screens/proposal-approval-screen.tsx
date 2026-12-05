@@ -19,18 +19,18 @@ import {
   startApproval,
   type ProposalApprovalState,
 } from "@/src/modules/finance/product-proposals/lib/proposal-approval"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
 import {
   useApproveEmailProductProposal,
   useEmailProductProposals,
-} from "@/src/modules/finance/shared/hooks/use-email-product-proposals"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
+} from "@/src/modules/finance/shared/hooks/planning/use-email-product-proposals"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
@@ -41,7 +41,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   ArrowLeftIcon,
   Building2Icon,

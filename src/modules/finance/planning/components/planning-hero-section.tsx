@@ -7,11 +7,11 @@ import {
   type PlanningTab,
 } from "@/src/modules/finance/planning/lib/planning-tabs"
 import { formatPlanningTabTotal } from "@/src/modules/finance/planning/lib/planning-totals"
-import { useBudgetStatus } from "@/src/modules/finance/shared/hooks/use-analytics"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useLoans } from "@/src/modules/finance/shared/hooks/use-loans"
-import { useReceivables } from "@/src/modules/finance/shared/hooks/use-receivables"
-import { useSavingsGoals } from "@/src/modules/finance/shared/hooks/use-savings-goals"
+import { useBudgetStatus } from "@/src/modules/finance/shared/hooks/query/use-analytics"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
+import { useReceivables } from "@/src/modules/finance/shared/hooks/planning/use-receivables"
+import { useSavingsGoals } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
 import {
   APP_ROUTES,
   financeTransactionNewHref,

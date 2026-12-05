@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import {
   readPickerKey,
   resolvePickerNavigation,
-} from "@/src/shared/lib/sheet-navigation"
+} from "@/src/shared/lib/interaction/sheet-navigation"
 
 type PickerState<TPicker extends string> = {
   picker: TPicker

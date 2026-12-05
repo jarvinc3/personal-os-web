@@ -3,7 +3,7 @@
 import { useModuleFabRegistration } from "@/src/shared/components/fab/module-fab-context"
 import { useAgentChatLauncher } from "@/src/shared/components/agent-chat/agent-chat-launcher"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
-import { isModuleSectionActive } from "@/src/shared/lib/module-nav-active"
+import { isModuleSectionActive } from "@/src/shared/lib/nav/module-nav-active"
 import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
 import { useHoldProgress } from "@/src/shared/hooks/use-hold-progress"
 import { cn } from "@/src/shared/lib/utils"

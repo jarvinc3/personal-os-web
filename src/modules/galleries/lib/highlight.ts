@@ -1,4 +1,4 @@
-import { foldSearchText } from "@/src/shared/lib/search-text"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
 
 /** Trozo de un texto: si `isMatch`, se pinta resaltado. */
 export type HighlightSegment = {

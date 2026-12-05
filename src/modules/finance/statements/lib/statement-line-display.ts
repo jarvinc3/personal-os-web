@@ -1,6 +1,6 @@
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { signedStatementLineAmount } from "@/src/modules/finance/shared/lib/statement-import"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { signedStatementLineAmount } from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
 
 type StatementLineAmount = {
   amount: string

@@ -7,18 +7,18 @@ import {
   writeInstitutionView,
   type InstitutionView,
 } from "@/src/modules/finance/products/lib/institution-view"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/institution-stack"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
   cycleOffsetForFrontKey,
   readFrontItemKey,
   stackItemKey,
   writeFrontItemKey,
-} from "@/src/modules/finance/shared/lib/wallet-front-persistence"
+} from "@/src/modules/finance/shared/lib/instruments/wallet-front-persistence"
 import {
   walletFrontIndex,
   walletWrapDirection,
-} from "@/src/modules/finance/shared/lib/wallet-stack"
+} from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
 import {

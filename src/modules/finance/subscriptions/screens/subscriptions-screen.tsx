@@ -2,20 +2,20 @@
 
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useSubscriptionAlerts,
   useSubscriptionSummary,
-} from "@/src/modules/finance/shared/hooks/use-subscriptions"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { AlertsSheet } from "@/src/modules/finance/subscriptions/components/alerts-sheet"
-import { DetectedSheet } from "@/src/modules/finance/subscriptions/components/detected-sheet"
-import { SubscriptionFiltersSheet } from "@/src/modules/finance/subscriptions/components/subscription-filters-sheet"
-import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/subscription-sheet"
-import { SubscriptionsHero } from "@/src/modules/finance/subscriptions/components/subscriptions-hero"
-import { SubscriptionsList } from "@/src/modules/finance/subscriptions/components/subscriptions-list"
-import { UpcomingSheet } from "@/src/modules/finance/subscriptions/components/upcoming-sheet"
+} from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { AlertsSheet } from "@/src/modules/finance/subscriptions/components/sheets/alerts-sheet"
+import { DetectedSheet } from "@/src/modules/finance/subscriptions/components/sheets/detected-sheet"
+import { SubscriptionFiltersSheet } from "@/src/modules/finance/subscriptions/components/list/subscription-filters-sheet"
+import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/sheets/subscription-sheet"
+import { SubscriptionsHero } from "@/src/modules/finance/subscriptions/components/list/subscriptions-hero"
+import { SubscriptionsList } from "@/src/modules/finance/subscriptions/components/list/subscriptions-list"
+import { UpcomingSheet } from "@/src/modules/finance/subscriptions/components/sheets/upcoming-sheet"
 import {
   subscriptionFiltersFromSearchParams,
   withSubscriptionFilters,

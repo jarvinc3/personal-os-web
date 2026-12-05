@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { isSingleEmoji } from "@/src/shared/lib/single-emoji"
+import { isSingleEmoji } from "@/src/shared/lib/format/single-emoji"
 
 export const categorySchema = z.object({
   name: z.string().trim().min(1, "Nombre obligatorio").max(80),

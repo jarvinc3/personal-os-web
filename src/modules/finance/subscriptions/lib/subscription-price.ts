@@ -1,6 +1,6 @@
 import { subMonths } from "date-fns"
 
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscriptionPayment } from "@/src/modules/finance/shared/types/entities"
 
 export type SubscriptionPricePoint = {

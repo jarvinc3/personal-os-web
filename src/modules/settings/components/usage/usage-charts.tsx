@@ -20,7 +20,7 @@ import {
   TabsTrigger,
 } from "@/src/shared/components/ui/tabs"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
-import { formatDayMonth } from "@/src/shared/lib/date-format"
+import { formatDayMonth } from "@/src/shared/lib/format/date-format"
 
 type UsagePeriod = "day" | "hour"
 

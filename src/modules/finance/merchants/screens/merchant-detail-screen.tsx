@@ -8,7 +8,7 @@ import { useMerchantMerge } from "@/src/modules/finance/merchants/hooks/use-merc
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"

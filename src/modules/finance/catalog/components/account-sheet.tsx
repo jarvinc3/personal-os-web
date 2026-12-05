@@ -9,7 +9,7 @@ import {
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import {
@@ -17,19 +17,19 @@ import {
   FINANCE_ACCOUNT_TYPE_LABEL,
   FINANCE_ACCOUNT_TYPES,
 } from "@/src/modules/finance/shared/constants/catalog"
-import { useAdjustBalance } from "@/src/modules/finance/shared/hooks/use-balance-adjustment"
+import { useAdjustBalance } from "@/src/modules/finance/shared/hooks/accounts/use-balance-adjustment"
 import {
   useCreateAccount,
   useUpdateAccount,
-} from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
-import { buildCreateAccountBody } from "@/src/modules/finance/shared/lib/catalog-payloads"
+} from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { buildCreateAccountBody } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import {
   cashAccountNameFor,
   cashCurrencyMissing,
-} from "@/src/modules/finance/shared/lib/cash"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/instruments/cash"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceCashSummary,
@@ -64,8 +64,8 @@ import { Label } from "@/src/shared/components/ui/label"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { getModule } from "@/src/shared/constants/module-registry"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {

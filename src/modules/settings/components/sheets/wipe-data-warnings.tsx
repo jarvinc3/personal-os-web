@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe-confirm"
+import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe/wipe-confirm"
 import {
   Alert,
   AlertDescription,

@@ -7,8 +7,8 @@ import {
   usePromoteKnowledge,
   useRevertKnowledge,
 } from "@/src/modules/intelligence/hooks/use-knowledge"
-import { groupKnowledgeByState } from "@/src/modules/intelligence/knowledge"
-import { resolveKnowledgeAdminStatus } from "@/src/modules/intelligence/lib/knowledge-admin-status"
+import { groupKnowledgeByState } from "@/src/modules/intelligence/lib/knowledge/knowledge"
+import { resolveKnowledgeAdminStatus } from "@/src/modules/intelligence/lib/knowledge/knowledge-admin-status"
 import type { KnowledgeItem } from "@/src/modules/intelligence/types/knowledge.types"
 import { useState } from "react"
 

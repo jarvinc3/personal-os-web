@@ -1,6 +1,6 @@
 "use client"
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
 import { FinanceSuggestionRow } from "@/src/modules/finance/shared/components/forms/form-blocks"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
@@ -11,23 +11,23 @@ import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import {
   useCreateSavingsGoal,
   useUpdateSavingsGoal,
-} from "@/src/modules/finance/shared/hooks/use-savings-goals"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   formatPlanningDate,
   monthlySavingsSuggestion,
-} from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger-form"
-import { buildSavingsGoalBody } from "@/src/modules/finance/shared/lib/planning-payloads"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { buildSavingsGoalBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -53,8 +53,8 @@ import {
 } from "@/src/shared/components/ui/input-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {

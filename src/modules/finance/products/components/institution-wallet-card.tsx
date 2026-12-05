@@ -10,11 +10,11 @@ import {
   classifyWalletGesture,
   isWalletDragOnly,
   walletGestureDelta,
-} from "@/src/modules/finance/shared/lib/wallet-gesture"
+} from "@/src/modules/finance/shared/lib/instruments/wallet-gesture"
 import {
   countLabel,
   type FinanceCountNoun,
-} from "@/src/modules/finance/shared/lib/count-label"
+} from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
 import {
   LinkPendingOverlay,

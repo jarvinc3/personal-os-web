@@ -7,13 +7,13 @@ import {
   useMergeMerchant,
   useMerchants,
   useUndoDismissMerchantDuplicate,
-} from "@/src/modules/finance/shared/hooks/use-merchants"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+} from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import type { FinanceMerchantDuplicate } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useEventSheet } from "@/src/shared/hooks/use-event-sheet"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 

@@ -3,8 +3,8 @@
 import type { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
-import { getTabSwipeDirection } from "@/src/shared/lib/tab-swipe"
-import { withTabQuery } from "@/src/shared/lib/tab-query"
+import { getTabSwipeDirection } from "@/src/shared/lib/interaction/tab-swipe"
+import { withTabQuery } from "@/src/shared/lib/nav/tab-query"
 
 export const TAB_QUERY_KEY = "tab"
 const TAB_MEMORY_PREFIX = "personal-os:tab:"

@@ -12,7 +12,7 @@ import {
   toggleBranchSelection,
   type WipeRow,
   type WipeSection,
-} from "@/src/modules/settings/lib/wipe-branches"
+} from "@/src/modules/settings/lib/wipe/wipe-branches"
 import {
   FINANCE_BALANCES_BRANCH,
   type DataBranch,

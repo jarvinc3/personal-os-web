@@ -11,14 +11,14 @@ import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
-import { useCreateLoan } from "@/src/modules/finance/shared/hooks/use-loans"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger-form"
-import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { buildLoanBody } from "@/src/modules/finance/shared/lib/planning-payloads"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { useCreateLoan } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { buildLoanBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import {
   loanWizardSchema,
   type LoanWizardValues,
@@ -36,7 +36,7 @@ import {
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type WizardStep = "who" | "institution" | "details" | "calculating" | "review"
 

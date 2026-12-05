@@ -1,15 +1,15 @@
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
-import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/interest-rate"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { nextUnpaidInstallment } from "@/src/modules/finance/shared/lib/loan-payment"
-import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning-lists"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
+import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { nextUnpaidInstallment } from "@/src/modules/finance/shared/lib/instruments/loan-payment"
+import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type {
   FinanceAccount,
   FinanceInstitution,
   FinanceLoan,
   FinanceLoanInstallment,
 } from "@/src/modules/finance/shared/types/entities"
-import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 
 type LoanDetailViewInput = {
   loan: FinanceLoan | null

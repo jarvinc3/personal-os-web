@@ -6,7 +6,7 @@ import {
   startOfDay,
 } from "date-fns"
 
-import { shortMonthLabel } from "@/src/shared/lib/date-format"
+import { shortMonthLabel } from "@/src/shared/lib/format/date-format"
 import type { FinanceBillingCycle } from "@/src/modules/finance/shared/types/entities"
 import type { SubscriptionCardSource } from "./subscription-card-source.ts"
 

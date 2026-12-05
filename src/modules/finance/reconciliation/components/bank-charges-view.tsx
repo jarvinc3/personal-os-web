@@ -2,14 +2,14 @@
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import { useBankCharges } from "@/src/modules/finance/shared/hooks/use-reconciliations"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { useBankCharges } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   bankChargesRange,
   moneyMagnitude,
-} from "@/src/modules/finance/shared/lib/reconciliation"
+} from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
 import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities"
 import {
   Empty,

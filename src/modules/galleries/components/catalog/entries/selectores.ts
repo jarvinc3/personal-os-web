@@ -114,8 +114,9 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
       "Movimientos y el calendario de suscripciones, donde se cambia de mes sin salir de la vista.",
     whenNotToUse:
       "Elegir un mes en un formulario: FinanceDateField con su rueda. Un filtro de dos o tres opciones: ToggleGroup suelto.",
-    importPath: "@/src/modules/finance/transactions/components/month-picker",
-    snippet: `import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
+    importPath:
+      "@/src/modules/finance/transactions/components/transactions-list/month-picker",
+    snippet: `import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
 
 <FinanceMonthPicker
   months={months}

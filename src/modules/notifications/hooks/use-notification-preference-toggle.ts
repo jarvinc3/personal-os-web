@@ -1,7 +1,7 @@
 "use client"
 
 import { useProfile } from "@/src/modules/settings"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useCallback } from "react"
 
 type PreferencePatch = Parameters<

@@ -2,7 +2,7 @@ import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money.ts"
+} from "@/src/modules/finance/shared/lib/money/money.ts"
 import type {
   FinanceBalanceSheetCurrencyGroup,
   FinanceBalanceSheetCurrencyTotals,

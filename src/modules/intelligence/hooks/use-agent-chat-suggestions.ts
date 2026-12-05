@@ -6,7 +6,7 @@ import {
   useDismissViewSuggestion,
   useViewSuggestions,
 } from "@/src/modules/intelligence/hooks/use-view-suggestions"
-import { viewSuggestionScopeFromContext } from "@/src/modules/intelligence/lib/view-suggestions"
+import { viewSuggestionScopeFromContext } from "@/src/modules/intelligence/lib/suggestions/view-suggestions"
 import type { AgentInvocationContext } from "@/src/modules/intelligence/types/agent-chat.types"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 

@@ -15,29 +15,29 @@ import {
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
-import { useCreateCardPayment } from "@/src/modules/finance/shared/hooks/use-transactions"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { useCreateCardPayment } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import {
   cardPaymentDuplicateDateLabel,
   cardPaymentDuplicateFromError,
   nextCardPaymentDuplicateDialog,
-} from "@/src/modules/finance/shared/lib/card-payment-duplicate"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/instruments/card-payment-duplicate"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   todayDateInput,
   wallClockToIso,
-} from "@/src/modules/finance/shared/lib/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   buildCreateCardPaymentBody,
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -73,7 +73,7 @@ import {
   ItemTitle,
 } from "@/src/shared/components/ui/item"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   CalendarIcon,
   CoinsIcon,

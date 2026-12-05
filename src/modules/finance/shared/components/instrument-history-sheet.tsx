@@ -5,19 +5,19 @@ import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {
   useInstrumentHistory,
   type InstrumentHistoryTarget,
-} from "@/src/modules/finance/shared/hooks/use-instrument-history"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/hooks/instruments/use-instrument-history"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SheetHelpAction, type SheetGlossaryKey } from "@/src/modules/help"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   instrumentHistoryLabel,
   instrumentHistoryLimitTransition,
-} from "@/src/modules/finance/shared/lib/instrument-history"
-import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger-form"
+} from "@/src/modules/finance/shared/lib/instruments/instrument-history"
+import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -46,7 +46,7 @@ import {
 import { cn } from "@/src/shared/lib/utils"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { HistoryIcon, Settings2Icon, XIcon } from "lucide-react"
-import { instantToZonedWallTime } from "@/src/shared/lib/zoned-time"
+import { instantToZonedWallTime } from "@/src/shared/lib/format/zoned-time"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 
 type InstrumentHistorySheetProps = {

@@ -5,23 +5,23 @@ import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCreateSavingsGoalContribution } from "@/src/modules/finance/shared/hooks/use-savings-goals"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCreateSavingsGoalContribution } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money"
-import { monthlySavingsSuggestion } from "@/src/modules/finance/shared/lib/planning-lists"
-import { buildSavingsGoalContributionBody } from "@/src/modules/finance/shared/lib/planning-payloads"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { monthlySavingsSuggestion } from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { buildSavingsGoalContributionBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import { defaultContributionAccountId } from "@/src/modules/finance/savings-goals/lib/contribution-account"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -48,8 +48,8 @@ import {
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   BanknoteIcon,

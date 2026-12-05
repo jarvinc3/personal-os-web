@@ -3,8 +3,8 @@
 import { InstitutionTrigger } from "@/src/modules/finance/shared/components/pickers/institution-picker"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceInstitution,

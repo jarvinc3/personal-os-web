@@ -1,13 +1,13 @@
 "use client"
 
 import { buildReceivableDetailView } from "@/src/modules/finance/receivables/lib/receivable-detail-view"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useReceivablePayments,
   useReceivables,
-} from "@/src/modules/finance/shared/hooks/use-receivables"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+} from "@/src/modules/finance/shared/hooks/planning/use-receivables"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { useMemo } from "react"
 
 export function useReceivableDetail(receivableId: string) {

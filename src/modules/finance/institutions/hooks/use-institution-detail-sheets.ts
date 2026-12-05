@@ -1,9 +1,9 @@
 "use client"
 
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
-import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/use-sheet-entity"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
 export function useInstitutionDetailSheets(enabled: boolean) {

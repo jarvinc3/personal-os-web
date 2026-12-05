@@ -3,9 +3,9 @@
 import { ApiError, apiGet, apiPatch } from "@/src/config/api-client"
 import { mergeAuthUserWithProfile, PROFILE_QUERY_KEY } from "@/src/modules/auth"
 import { DEFAULT_USER_PREFERENCES } from "@/src/modules/settings/constants/user-settings-defaults"
-import { mergeUserPreferences } from "@/src/modules/settings/lib/merge-user-preferences"
-import { normalizeUserPreferences } from "@/src/modules/settings/lib/normalize-preferences"
-import { applyProfilePatch } from "@/src/modules/settings/lib/profile-optimistic"
+import { mergeUserPreferences } from "@/src/modules/settings/lib/preferences/merge-user-preferences"
+import { normalizeUserPreferences } from "@/src/modules/settings/lib/preferences/normalize-preferences"
+import { applyProfilePatch } from "@/src/modules/settings/lib/account/profile-optimistic"
 import type {
   DeepPartial,
   UpdateProfilePayload,
@@ -13,7 +13,7 @@ import type {
   UserProfile,
 } from "@/src/modules/settings/types/profile.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useCallback, useMemo } from "react"

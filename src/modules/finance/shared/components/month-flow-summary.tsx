@@ -4,7 +4,7 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { BanknoteArrowDownIcon, BanknoteArrowUpIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 

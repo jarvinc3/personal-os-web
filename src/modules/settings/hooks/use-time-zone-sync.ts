@@ -5,7 +5,7 @@ import { DEVICE_TIME_ZONE } from "@/src/modules/settings/hooks/use-user-time-zon
 import {
   readTimeZoneChoice,
   writeTimeZoneChoice,
-} from "@/src/modules/settings/lib/time-zone-choice"
+} from "@/src/modules/settings/lib/preferences/time-zone-choice"
 import { useEffect, useRef } from "react"
 
 /**

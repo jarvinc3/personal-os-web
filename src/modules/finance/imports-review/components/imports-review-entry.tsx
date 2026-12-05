@@ -2,7 +2,7 @@
 
 import { useImportReviewQueue } from "@/src/modules/finance/imports-review/hooks/use-import-review-queue"
 import { isImportReviewEndpointUnavailable } from "@/src/modules/finance/imports-review/lib/import-review-view"
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { ChevronRightIcon, MailWarningIcon } from "lucide-react"
 import {

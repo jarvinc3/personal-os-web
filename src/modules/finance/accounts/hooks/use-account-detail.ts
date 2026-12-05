@@ -4,28 +4,28 @@ import {
   accountMovementSources,
   buildAccountDetailView,
 } from "@/src/modules/finance/accounts/lib/account-detail-view"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import {
   useFinanceIntegrity,
   useRecalculateBalance,
-} from "@/src/modules/finance/shared/hooks/use-integrity"
-import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/use-reconciliations"
-import { allTransactionsQueryOptions } from "@/src/modules/finance/shared/hooks/use-transactions"
+} from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
+import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
+import { allTransactionsQueryOptions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   isoMonthBounds,
   monthKeyFromDate,
-} from "@/src/modules/finance/shared/lib/month-window"
-import { recalculationPayload } from "@/src/modules/finance/shared/lib/integrity"
+} from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useQueries } from "@tanstack/react-query"
 
 export function useAccountDetail(accountId: string) {

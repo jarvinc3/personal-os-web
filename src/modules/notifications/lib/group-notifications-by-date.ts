@@ -3,7 +3,7 @@ import {
   formatNotificationDateSectionLabel,
   getNotificationDateSectionKey,
   type NotificationDateSectionKey,
-} from "@/src/shared/lib/date-format"
+} from "@/src/shared/lib/format/date-format"
 
 export type NotificationListSection = {
   key: NotificationDateSectionKey

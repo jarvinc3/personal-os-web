@@ -1,15 +1,15 @@
 "use client"
 
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_RECEIVABLE_STATUS_LABEL,
   FINANCE_RECEIVABLE_STATUS_VARIANT,
   type FinanceReceivable,
 } from "@/src/modules/finance/shared/types/entities"
-import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { HandshakeIcon } from "lucide-react"
 
 type ReceivableDetailHeroProps = {

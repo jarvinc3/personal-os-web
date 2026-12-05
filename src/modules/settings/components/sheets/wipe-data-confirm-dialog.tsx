@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReauthPasswordControls } from "@/src/modules/settings/hooks/use-reauth-password"
-import type { WipeRow } from "@/src/modules/settings/lib/wipe-branches"
+import type { WipeRow } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import { FINANCE_BALANCES_BRANCH } from "@/src/modules/settings/types/wipe.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {

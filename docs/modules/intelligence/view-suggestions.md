@@ -38,12 +38,12 @@ Una sugerencia puede traer `action`. Al seleccionarla, la card de presupuesto ap
 
 ## Código
 
-- `src/modules/intelligence/components/view-suggestions-bar.tsx` — fila exterior y descarte con confirmación.
+- `src/modules/intelligence/components/suggestions/view-suggestions-bar.tsx` — fila exterior y descarte con confirmación.
 - `view-suggestions-row.tsx` — fila reutilizable, scroll, fundido, badges y X.
 - `suggestion-discard-dialog.tsx` — diálogo compartido con la fila exterior y el overlay.
 - `src/modules/intelligence/hooks/use-view-suggestions.ts` — consulta, descarte e invalidación de caché.
-- `src/modules/intelligence/lib/view-suggestions.ts` — alcance y query string, con su spec.
-- `src/modules/intelligence/lib/view-suggestion-label.ts` — texto del badge con dato real, con su spec.
+- `src/modules/intelligence/lib/suggestions/view-suggestions.ts` — alcance y query string, con su spec.
+- `src/modules/intelligence/lib/suggestions/view-suggestion-label.ts` — texto del badge con dato real, con su spec.
 - `agent-chat-overlay.tsx` — fila interior, precarga desde `?suggestion=` y descarte.
 
 Back: [personal-os-back#358](https://github.com/jarvinc3/personal-os-back/issues/358).

@@ -6,7 +6,7 @@ import { DeleteAccountConfirmDialog } from "@/src/modules/settings/components/sh
 import { useAuthConfirmMode } from "@/src/modules/settings/hooks/use-auth-confirm-mode"
 import { useDeleteAccount } from "@/src/modules/settings/hooks/use-delete-account"
 import { useReauthPassword } from "@/src/modules/settings/hooks/use-reauth-password"
-import { setPendingAccountDeletion } from "@/src/modules/settings/lib/pending-account-deletion"
+import { setPendingAccountDeletion } from "@/src/modules/settings/lib/account/pending-account-deletion"
 import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"

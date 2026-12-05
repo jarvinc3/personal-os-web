@@ -1,7 +1,7 @@
 "use client"
 
-import { currencyFlagRegion } from "@/src/modules/finance/shared/lib/finance-currency"
-import { narrowCurrencySymbol } from "@/src/modules/finance/shared/lib/money"
+import { currencyFlagRegion } from "@/src/modules/finance/shared/lib/currency/finance-currency"
+import { narrowCurrencySymbol } from "@/src/modules/finance/shared/lib/money/money"
 import {
   Avatar,
   AvatarFallback,

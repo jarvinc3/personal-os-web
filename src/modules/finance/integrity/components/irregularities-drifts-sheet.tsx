@@ -2,8 +2,8 @@
 
 import { SheetHelpAction } from "@/src/modules/help"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
 import { Button, buttonVariants } from "@/src/shared/components/ui/button"
 import {

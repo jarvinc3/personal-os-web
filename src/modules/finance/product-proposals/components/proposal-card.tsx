@@ -2,8 +2,8 @@
 
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { proposalReviewHint } from "@/src/modules/finance/product-proposals/lib/proposal-approval"
 import { PROPOSAL_STATUS_BADGE_LABEL } from "@/src/modules/finance/product-proposals/lib/proposal-status"
 import {

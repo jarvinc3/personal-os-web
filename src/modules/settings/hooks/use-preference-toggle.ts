@@ -5,7 +5,7 @@ import type {
   DeepPartial,
   UserPreferences,
 } from "@/src/modules/settings/types/profile.types"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useCallback } from "react"
 
 export function usePreferenceToggle() {

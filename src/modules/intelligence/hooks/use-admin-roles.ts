@@ -1,7 +1,7 @@
 "use client"
 
 import { useAiRoles } from "@/src/modules/intelligence/hooks/use-ai-roles"
-import { roleChange } from "@/src/modules/intelligence/role-change"
+import { roleChange } from "@/src/modules/intelligence/lib/roles/role-change"
 import type {
   AiRole,
   AiRoleRow,

@@ -1,6 +1,6 @@
-import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-movement-row"
-import { StatementMovementRow } from "@/src/modules/finance/transactions/components/statement-movement-row"
-import { fromStatementLine } from "@/src/modules/finance/transactions/lib/statement-movement"
+import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
+import { StatementMovementRow } from "@/src/modules/finance/transactions/components/transactions-list/statement-movement-row"
+import { fromStatementLine } from "@/src/modules/finance/transactions/lib/transaction/statement-movement"
 import { MovementDetailPreview } from "@/src/modules/galleries/cards/drafts/movement-detail-preview"
 import {
   galleryCategories,

@@ -9,13 +9,13 @@ import {
   decimalAmount,
   decimalPercent,
   sumDecimals,
-} from "@/src/modules/finance/shared/lib/decimal"
+} from "@/src/modules/finance/shared/lib/money/decimal"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { brandInitials } from "@/src/modules/finance/shared/components/brand-initials"
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
 
 export const SUBSCRIPTION_BREAKDOWN_LABEL: Record<
   FinanceSubscriptionBreakdownAxis,

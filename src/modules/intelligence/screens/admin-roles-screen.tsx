@@ -1,7 +1,7 @@
 "use client"
 
-import { RoleChangeDialog } from "@/src/modules/intelligence/components/role-change-dialog"
-import { RolesList } from "@/src/modules/intelligence/components/roles-list"
+import { RoleChangeDialog } from "@/src/modules/intelligence/components/roles/role-change-dialog"
+import { RolesList } from "@/src/modules/intelligence/components/roles/roles-list"
 import { useAdminRoles } from "@/src/modules/intelligence/hooks/use-admin-roles"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"

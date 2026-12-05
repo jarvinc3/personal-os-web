@@ -1,7 +1,7 @@
 "use client"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { TransactionFormBody } from "@/src/modules/finance/transactions/components/transaction-form-body"
+import { TransactionFormBody } from "@/src/modules/finance/transactions/components/transaction-form/transaction-form-body"
 
 export function TransactionEditScreen({
   transactionId,

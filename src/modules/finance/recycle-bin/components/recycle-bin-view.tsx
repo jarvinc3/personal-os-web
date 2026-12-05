@@ -4,8 +4,8 @@ import {
   useRecycleBin,
   useRecycleBinRestore,
   type RecycleBinRestoreInput,
-} from "@/src/modules/finance/shared/hooks/use-recycle-bin"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+} from "@/src/modules/finance/shared/hooks/accounts/use-recycle-bin"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import type {
   FinanceArchivedRecord,
   FinanceArchivedType,
@@ -16,8 +16,8 @@ import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/asyn
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListErrorFooter } from "@/src/shared/components/feedback/infinite-list-error-footer"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Empty,
@@ -37,15 +37,15 @@ import {
 import { cn } from "@/src/shared/lib/utils"
 import { Card } from "@/src/shared/components/ui/card"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
-import { resolveInfiniteListErrorState } from "@/src/shared/lib/infinite-list-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import { resolveInfiniteListErrorState } from "@/src/shared/lib/feedback/infinite-list-error"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
 } from "@/src/shared/components/ui/tabs"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
 import {
   ArchiveIcon,

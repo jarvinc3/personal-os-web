@@ -7,7 +7,7 @@ import {
   buildProfilePatch,
   editAccountSchema,
   type EditAccountFormValues,
-} from "@/src/modules/settings/lib/edit-account-form"
+} from "@/src/modules/settings/lib/account/edit-account-form"
 import type { UpdateProfilePayload } from "@/src/modules/settings/types/profile.types"
 import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
@@ -29,8 +29,8 @@ import {
 } from "@/src/shared/components/ui/input-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Contact, UserIcon, XIcon } from "lucide-react"
 import { useMemo, useState } from "react"

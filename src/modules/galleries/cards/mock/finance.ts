@@ -1,5 +1,5 @@
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
-import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/institution-stack"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type {
   EmailProductProposal,
   FinanceAccount,

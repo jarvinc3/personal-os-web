@@ -4,8 +4,8 @@ import { GlossaryHelpButton } from "@/src/modules/help"
 import { IrregularitiesDriftsSheet } from "@/src/modules/finance/integrity/components/irregularities-drifts-sheet"
 import { IrregularitiesReconciliationSheet } from "@/src/modules/finance/integrity/components/irregularities-reconciliation-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { pendingReconciliationItems } from "@/src/modules/finance/shared/lib/reconciliation-pending"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { pendingReconciliationItems } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation-pending"
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,

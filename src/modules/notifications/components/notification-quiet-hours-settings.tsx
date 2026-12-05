@@ -12,7 +12,7 @@ import {
   ItemTitle,
 } from "@/src/shared/components/ui/item"
 import { Switch } from "@/src/shared/components/ui/switch"
-import { formatTimeRange } from "@/src/shared/lib/date-format"
+import { formatTimeRange } from "@/src/shared/lib/format/date-format"
 import { ChevronRightIcon } from "lucide-react"
 
 type QuietHours = ReturnType<

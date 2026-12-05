@@ -71,11 +71,11 @@ No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente d
 
 ## Código
 
-- `src/modules/intelligence/components/agent-chat-host.tsx` — estado de URL, registro del launcher, atajo de teclado y aviso de apertura al tab bar.
+- `src/modules/intelligence/components/agent/agent-chat-host.tsx` — estado de URL, registro del launcher, atajo de teclado y aviso de apertura al tab bar.
 - `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
 - `src/modules/intelligence/hooks/use-agent-chat-session.ts` — conversación, envío, recuperación y acciones del historial.
 - `use-agent-chat.ts` y `use-agent-actions.ts` — queries, creación, envío, confirmar y cancelar.
-- `src/modules/intelligence/lib/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
+- `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
 - `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell, hueco del composer y alto del dock.
 - `src/shared/components/shell/module-tab-bar.tsx` — morph del tab bar y medición del dock.
 - `src/shared/components/shell/app-sidebar.tsx` — ítem «Agente IA».

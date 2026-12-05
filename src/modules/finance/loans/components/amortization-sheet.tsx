@@ -1,12 +1,12 @@
 "use client"
 
 import { buildAmortizationPlan } from "@/src/modules/finance/loans/lib/amortization-plan"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_LOAN_INSTALLMENT_STATUS_LABEL,
   type FinanceLoanInstallment,

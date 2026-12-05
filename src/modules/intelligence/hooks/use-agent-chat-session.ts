@@ -8,12 +8,12 @@ import {
 } from "@/src/modules/intelligence/hooks/use-agent-chat"
 import { useAgentChatSuggestions } from "@/src/modules/intelligence/hooks/use-agent-chat-suggestions"
 import { useAgentChatTurn } from "@/src/modules/intelligence/hooks/use-agent-chat-turn"
-import { agentContextLabel } from "@/src/modules/intelligence/lib/agent-chat-context"
+import { agentContextLabel } from "@/src/modules/intelligence/lib/agent/agent-chat-context"
 import {
   resolveActiveConversation,
   shouldHydrateConversation,
   toChatUiMessages,
-} from "@/src/modules/intelligence/lib/agent-chat-conversation"
+} from "@/src/modules/intelligence/lib/agent/agent-chat-conversation"
 import type {
   AgentChatUiMessage,
   AgentConversationSummary,

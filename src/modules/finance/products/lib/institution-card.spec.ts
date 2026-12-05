@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { buildInstitutionStackItems } from "@/src/modules/finance/shared/lib/institution-stack"
+import { buildInstitutionStackItems } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
 
 import { buildInstitutionCard } from "./institution-card.ts"

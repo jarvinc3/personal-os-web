@@ -1,7 +1,7 @@
 "use client"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
 import { cn } from "@/src/shared/lib/utils"
 import { WalletIcon } from "lucide-react"
 import Link from "next/link"

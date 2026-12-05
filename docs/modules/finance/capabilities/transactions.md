@@ -30,4 +30,4 @@ El detalle muestra `planningLink` y permite vincular el movimiento a una cuota d
 
 Cuando el movimiento se importó desde una señal, el detalle muestra su id de señal y el correo de origen usando `aiMetadata.signalId` y `aiMetadata.sourceEmailMessageId`. El correo abre su detalle por la hoja de Inteligencia en la URL; cerrar la hoja vuelve al movimiento de origen. Si el movimiento no tiene señal, la sección explica que no hay trazabilidad de correo. El id de la señal va debajo de «Señal de correo» y se parte en varias líneas en móvil, así que la etiqueta se lee completa.
 
-Evidencia: `src/modules/finance/transactions/`, `src/modules/finance/shared/hooks/use-transactions.ts`, `src/modules/finance/shared/lib/ledger-form.ts` + specs.
+Evidencia: `src/modules/finance/transactions/`, `src/modules/finance/shared/hooks/transactions/use-transactions.ts`, `src/modules/finance/shared/lib/ledger/ledger-form.ts` + specs.

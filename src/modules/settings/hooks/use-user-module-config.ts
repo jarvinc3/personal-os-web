@@ -3,13 +3,13 @@
 import { apiPatch } from "@/src/config/api-client"
 import { mergeAuthUserWithProfile, PROFILE_QUERY_KEY } from "@/src/modules/auth"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
-import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/locale-options"
+import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 import {
   resolveModuleState,
   type ModuleSettingsState,
-} from "@/src/modules/settings/lib/module-settings-state"
-import { normalizeModuleConfig } from "@/src/modules/settings/lib/normalize-module-config"
-import { mergeWithDefaults } from "@/src/modules/settings/lib/settings-value"
+} from "@/src/modules/settings/lib/module/module-settings-state"
+import { normalizeModuleConfig } from "@/src/modules/settings/lib/module/normalize-module-config"
+import { mergeWithDefaults } from "@/src/modules/settings/lib/module/settings-value"
 import type {
   ModuleConfigSlug,
   DeepPartialModuleConfig,
@@ -17,7 +17,7 @@ import type {
 } from "@/src/modules/settings/types/module-config.types"
 import type { UserProfile } from "@/src/modules/settings/types/profile.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useMemo } from "react"

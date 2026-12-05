@@ -3,12 +3,12 @@
 import { useAuthGuard } from "@/src/modules/auth"
 import { useWipeUserData } from "@/src/modules/settings/hooks/use-wipe-user-data"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-import { formatBranchCount } from "@/src/modules/settings/lib/wipe-branches"
+import { formatBranchCount } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import {
   clearPendingDataWipe,
   readPendingDataWipe,
   type PendingDataWipe,
-} from "@/src/modules/settings/lib/pending-data-wipe"
+} from "@/src/modules/settings/lib/wipe/pending-data-wipe"
 import {
   AlertDialog,
   AlertDialogAction,

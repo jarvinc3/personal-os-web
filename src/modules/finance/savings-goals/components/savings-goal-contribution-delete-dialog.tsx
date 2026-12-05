@@ -1,8 +1,8 @@
 "use client"
 
 import type { SavingsGoalActions } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-actions"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   AlertDialog,
   AlertDialogAction,

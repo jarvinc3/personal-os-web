@@ -4,14 +4,14 @@ import { EntitySurface } from "@/src/modules/finance/shared/components/entity-su
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { PlanningProgressCard } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
-import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/interest-rate"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
+import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
-import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   FINANCE_INSTALLMENT_FREQ_LABEL,
   type FinanceLoan,

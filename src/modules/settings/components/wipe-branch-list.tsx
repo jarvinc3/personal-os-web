@@ -1,7 +1,7 @@
 "use client"
 
 import { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-metadata"
-import type { WipeSection } from "@/src/modules/settings/lib/wipe-branches"
+import type { WipeSection } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import { FINANCE_BALANCES_BRANCH } from "@/src/modules/settings/types/wipe.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Checkbox } from "@/src/shared/components/ui/checkbox"

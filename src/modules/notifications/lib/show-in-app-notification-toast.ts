@@ -1,7 +1,7 @@
 import { getNotificationVisual } from "@/src/modules/notifications/lib/notification-visual"
 import type { NotificationSocketPayload } from "@/src/modules/notifications/types/notification.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 function toNotificationRecord(payload: NotificationSocketPayload) {
   return {

@@ -1,6 +1,6 @@
 "use client"
 
-import { KnowledgeExplorer } from "@/src/modules/intelligence/components/knowledge-explorer"
+import { KnowledgeExplorer } from "@/src/modules/intelligence/components/knowledge/knowledge-explorer"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 
 export function KnowledgeScreen() {

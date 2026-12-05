@@ -2,9 +2,9 @@
 
 import { StatementImportGroup } from "@/src/modules/finance/statements/components/statement-import-group"
 import { statementLineDisplay } from "@/src/modules/finance/statements/lib/statement-line-display"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { statementLineGroups } from "@/src/modules/finance/shared/lib/statement-import"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { statementLineGroups } from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
 import type {
   FinanceStatementImport,
   FinanceStatementImportLine,

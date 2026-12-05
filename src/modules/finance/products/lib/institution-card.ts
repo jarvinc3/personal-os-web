@@ -1,4 +1,4 @@
-import { isCashInstitution } from "@/src/modules/finance/shared/lib/cash"
+import { isCashInstitution } from "@/src/modules/finance/shared/lib/instruments/cash"
 import {
   formatProductCounts,
   formatStackItemBalance,
@@ -7,8 +7,8 @@ import {
   type InstitutionIrregularities,
   type InstitutionStackCounts,
   type InstitutionStackItem,
-} from "@/src/modules/finance/shared/lib/institution-stack"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceInstitution,

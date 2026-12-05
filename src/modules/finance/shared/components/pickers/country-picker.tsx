@@ -1,6 +1,6 @@
 "use client"
 
-import { countryName } from "@/src/modules/finance/shared/lib/countries"
+import { countryName } from "@/src/modules/finance/shared/lib/accounts/countries"
 import {
   Item,
   ItemActions,

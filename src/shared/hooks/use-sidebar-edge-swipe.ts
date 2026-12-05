@@ -6,7 +6,7 @@ import {
   opensSidebarOnRelease,
   resolveSidebarSwipeDecision,
   startsInsideSidebarEdge,
-} from "@/src/shared/lib/sidebar-edge-swipe"
+} from "@/src/shared/lib/interaction/sidebar-edge-swipe"
 import { useEffect, useRef } from "react"
 
 /**

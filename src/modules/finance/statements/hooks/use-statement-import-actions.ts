@@ -4,19 +4,19 @@ import {
   useApplyStatementImport,
   useDiscardStatementImport,
   useUpdateStatementLine,
-} from "@/src/modules/finance/shared/hooks/use-statement-import"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/hooks/planning/use-statement-import"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   statementImportQueryKey,
   STATEMENT_IMPORT_LIST_QUERY_KEYS,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
-import { statementLineDefaultDecision } from "@/src/modules/finance/shared/lib/statement-import"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { statementLineDefaultDecision } from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
 import type {
   FinanceStatementImport,
   FinanceStatementImportLine,
 } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"

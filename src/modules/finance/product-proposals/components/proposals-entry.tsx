@@ -1,7 +1,7 @@
 "use client"
 
-import { useEmailProductProposals } from "@/src/modules/finance/shared/hooks/use-email-product-proposals"
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
+import { useEmailProductProposals } from "@/src/modules/finance/shared/hooks/planning/use-email-product-proposals"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { isProposalEndpointUnavailable } from "@/src/modules/finance/product-proposals/lib/proposal-error"
 import { DEFAULT_PROPOSAL_STATUS } from "@/src/modules/finance/product-proposals/lib/proposal-status"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"

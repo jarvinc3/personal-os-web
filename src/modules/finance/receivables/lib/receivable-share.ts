@@ -3,8 +3,8 @@ import { z } from "zod"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
-import { receivablePending } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { receivablePending } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type {
   FinanceReceivable,
   FinanceReceivableStatus,

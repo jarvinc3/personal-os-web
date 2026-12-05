@@ -3,7 +3,7 @@ import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { resolveRevokeMessages } from "@/src/modules/auth/lib/auth-errors"
 import { PROFILE_QUERY_KEY } from "@/src/modules/auth/lib/hydrate-auth-user"
 import { useAppStore } from "@/src/shared/store/app-store"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type RevokeAuthSessionOptions = {
   message?: string

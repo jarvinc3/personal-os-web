@@ -2,7 +2,7 @@
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { GlossaryHelpButton } from "@/src/modules/help"
-import type { InstitutionStackCounts } from "@/src/modules/finance/shared/lib/institution-stack"
+import type { InstitutionStackCounts } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities"
 import { ProductCountItem } from "@/src/modules/finance/products"
 import { DetailHeader } from "@/src/modules/finance/shared/components/layout/progress-hero"

@@ -21,11 +21,11 @@ import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/compone
 import {
   useCreateReceivable,
   useUpdateReceivable,
-} from "@/src/modules/finance/shared/hooks/use-receivables"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatPlanningDate } from "@/src/modules/finance/shared/lib/planning-lists"
-import { buildReceivableBody } from "@/src/modules/finance/shared/lib/planning-payloads"
+} from "@/src/modules/finance/shared/hooks/planning/use-receivables"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatPlanningDate } from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { buildReceivableBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import type {
   FinanceReceivable,
   FinanceReceivableStatus,
@@ -47,8 +47,8 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {

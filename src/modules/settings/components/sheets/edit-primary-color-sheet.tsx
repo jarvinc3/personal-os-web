@@ -28,7 +28,7 @@ import {
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   CheckIcon,
   EyeIcon,

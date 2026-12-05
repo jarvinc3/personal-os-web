@@ -68,8 +68,8 @@ export const avisosDocs: readonly GalleryComponentMeta[] = [
       "El resultado de guardar, borrar o sincronizar; no mueve el foco.",
     whenNotToUse:
       "Un error de un campo (FieldError) o un estado de sección (ErrorState). Ningún módulo importa sonner directo.",
-    importPath: "@/src/shared/lib/app-toast",
-    snippet: `import { appToast } from "@/src/shared/lib/app-toast"
+    importPath: "@/src/shared/lib/feedback/app-toast",
+    snippet: `import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 appToast.success({ text1: "Movimiento guardado" })`,
     subcomponents: ["showUndoToast"],

@@ -42,24 +42,24 @@ import {
   useCreateCard,
   useUpdateCard,
   useUpdateCardBalance,
-} from "@/src/modules/finance/shared/hooks/use-cards"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+} from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   canManageCardBalances,
   type FinanceCardDisplayBalance,
-} from "@/src/modules/finance/shared/lib/card-balances"
+} from "@/src/modules/finance/shared/lib/instruments/card-balances"
 import {
   buildCardBalanceBodies,
   buildCreateCardBody,
   cardBalanceSaveMessage,
   nextUnusedCurrency,
-} from "@/src/modules/finance/shared/lib/catalog-payloads"
-import { buildFinanceCurrencyOptions } from "@/src/modules/finance/shared/lib/finance-currency"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
+import { buildFinanceCurrencyOptions } from "@/src/modules/finance/shared/lib/currency/finance-currency"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -68,7 +68,7 @@ import type {
 import { Button } from "@/src/shared/components/ui/button"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 const TYPE_OPTIONS = FINANCE_CARD_TYPES.map((value) => ({
   value,

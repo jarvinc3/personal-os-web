@@ -23,7 +23,7 @@ import type {
 import type { ModuleSlug } from "@/src/modules/settings"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { resolveInfiniteListErrorState } from "@/src/shared/lib/infinite-list-error"
+import { resolveInfiniteListErrorState } from "@/src/shared/lib/feedback/infinite-list-error"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { useCallback, useState } from "react"
 

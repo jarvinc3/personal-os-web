@@ -1,10 +1,10 @@
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money"
-import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 

@@ -1,26 +1,26 @@
 "use client"
 
 import { buildInstitutionDetailView } from "@/src/modules/finance/institutions/lib/institution-detail-view"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useBalanceSheet } from "@/src/modules/finance/shared/hooks/use-balance-sheet"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useBalanceSheet } from "@/src/modules/finance/shared/hooks/accounts/use-balance-sheet"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import {
   useFinanceIntegrity,
   useRecalculateBalance,
-} from "@/src/modules/finance/shared/hooks/use-integrity"
-import { useLoans } from "@/src/modules/finance/shared/hooks/use-loans"
-import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/use-reconciliations"
+} from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
+import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
+import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
-import { recalculationPayload } from "@/src/modules/finance/shared/lib/integrity"
-import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/month-window"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
+import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
+import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useMemo } from "react"
 
 export function useInstitutionDetail(institutionId: string) {

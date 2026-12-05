@@ -1,7 +1,7 @@
 "use client"
 
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
-import { getSettingValue } from "@/src/modules/settings/lib/settings-value"
+import { getSettingValue } from "@/src/modules/settings/lib/module/settings-value"
 import type { ThemeValue } from "@/src/modules/settings/types/profile.types"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useTheme } from "next-themes"

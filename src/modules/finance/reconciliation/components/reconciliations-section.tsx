@@ -3,19 +3,19 @@
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
-import type { ReconciliationTarget } from "@/src/modules/finance/shared/hooks/use-reconciliations"
+import type { ReconciliationTarget } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import {
   useDeleteReconciliation,
   useReconciliations,
   useRestoreReconciliation,
-} from "@/src/modules/finance/shared/hooks/use-reconciliations"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+} from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities"
 import {
   Empty,
@@ -34,7 +34,7 @@ import {
   ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { ScaleIcon, Trash2Icon } from "lucide-react"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"

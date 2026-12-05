@@ -6,7 +6,7 @@ import {
   formatAmountInput,
   narrowCurrencySymbol,
   parseAmountInput,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { Button } from "@/src/shared/components/ui/button"
 import {

@@ -8,7 +8,7 @@ import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   GALLERY_AMOUNTS,
   GALLERY_COMPACT_DISPLAY,

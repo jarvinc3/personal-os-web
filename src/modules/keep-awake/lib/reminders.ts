@@ -1,4 +1,4 @@
-import { formatTimeForDisplay } from "@/src/shared/lib/date-format"
+import { formatTimeForDisplay } from "@/src/shared/lib/format/date-format"
 
 export const KEEP_AWAKE_REMINDER_KEY = "keepawake_reminder" as const
 export const REMINDER_CHANGED_EVENT = "keepawake-reminder-changed"

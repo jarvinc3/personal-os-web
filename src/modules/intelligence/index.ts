@@ -1,4 +1,4 @@
-export { AgentChatHost } from "./components/agent-chat-host"
+export { AgentChatHost } from "./components/agent/agent-chat-host"
 export { useAiConsent } from "./hooks/use-ai-consent"
 export { useEmailUsage } from "./hooks/use-email-usage"
 export {
@@ -27,7 +27,7 @@ export {
   type UsageCostTone,
   type UsageDays,
   type UsageProgress,
-} from "./usage-summary"
+} from "./lib/usage/usage-summary"
 export type {
   AiConsent,
   AiEmailMessageDetail,

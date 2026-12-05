@@ -33,8 +33,8 @@ import {
 } from "@/src/shared/components/ui/sidebar"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { enabledAppEntries } from "@/src/shared/lib/enabled-app-nav"
-import { isModuleSectionActive } from "@/src/shared/lib/module-nav-active"
+import { enabledAppEntries } from "@/src/shared/lib/nav/enabled-app-nav"
+import { isModuleSectionActive } from "@/src/shared/lib/nav/module-nav-active"
 import { cn } from "@/src/shared/lib/utils"
 import type { ModuleNavItem, ModuleSlug } from "@/src/shared/types/module-nav"
 import {

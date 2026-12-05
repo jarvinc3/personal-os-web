@@ -2,7 +2,7 @@
 
 import { usePendingModuleActivations } from "@/src/modules/settings/hooks/use-pending-module-activations"
 import { useUserModuleConfig } from "@/src/modules/settings/hooks/use-user-module-config"
-import { pendingActivation } from "@/src/modules/settings/lib/module-activation-status"
+import { pendingActivation } from "@/src/modules/settings/lib/module/module-activation-status"
 import type { ConfigurableModuleSlug } from "@/src/modules/settings/types/module-config.types"
 import { useCallback, useMemo, useState } from "react"
 

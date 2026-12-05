@@ -11,16 +11,16 @@ import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet
 import {
   useCategories,
   useUpdateCategory,
-} from "@/src/modules/finance/shared/hooks/use-categories"
-import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/use-sheet-entity"
+} from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
 import {
   type CategoryGroup,
   applyLocalCategoryOrder,
   filterCategoriesByType,
   groupCategoriesByParent,
   sortCategoriesNewestFirst,
-} from "@/src/modules/finance/shared/lib/category-tree"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/catalog/category-tree"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type {
   FinanceCategory,
   FinanceCategoryType,
@@ -46,7 +46,7 @@ import {
 } from "@/src/shared/components/ui/tabs"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   ChevronDownIcon,
   GripVerticalIcon,

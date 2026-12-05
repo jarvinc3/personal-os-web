@@ -1,5 +1,5 @@
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 
 /** Formato de dinero fijo: la galería no lee el perfil del usuario. */
 export const GALLERY_DISPLAY: FinanceMoneyDisplay = {

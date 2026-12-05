@@ -1,5 +1,5 @@
 import { updateSession } from "@/src/config/supabase/proxy"
-import { resolveRouteRedirect } from "@/src/shared/lib/proxy-routes"
+import { resolveRouteRedirect } from "@/src/shared/lib/nav/proxy-routes"
 import {
   CONTENT_SECURITY_POLICY_HEADER,
   CSP_NONCE_HEADER,

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react"
 import {
   resolveReviewShortcut,
   type ReviewShortcut,
-} from "@/src/modules/intelligence/review-shortcuts"
+} from "@/src/modules/intelligence/lib/review/review-shortcuts"
 
 const TYPING_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT"])
 

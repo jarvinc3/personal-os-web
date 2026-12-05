@@ -1,15 +1,15 @@
 "use client"
 
 import { merchantMonthParams } from "@/src/modules/finance/merchants/lib/merchant-query"
-import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/use-infinite-finance-list"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
 import {
   useMerchant,
   useMerchantDuplicates,
-} from "@/src/modules/finance/shared/hooks/use-merchants"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+} from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,

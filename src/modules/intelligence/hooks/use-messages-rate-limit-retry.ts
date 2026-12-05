@@ -4,7 +4,7 @@ import {
   getMessagesRateLimitError,
   MESSAGES_RATE_LIMIT_MAX_AUTO_RETRIES,
   messagesRateLimitDelayMs,
-} from "@/src/modules/intelligence/messages-rate-limit"
+} from "@/src/modules/intelligence/lib/messages/messages-rate-limit"
 import { useCallback, useEffect, useRef } from "react"
 
 type MessagesRateLimitRetryOptions = {

@@ -1,8 +1,8 @@
 "use client"
 
-import { KnowledgeAdminQueue } from "@/src/modules/intelligence/components/knowledge-admin-queue"
-import { KnowledgePromoteDialog } from "@/src/modules/intelligence/components/knowledge-promote-dialog"
-import { KnowledgeRevertDialog } from "@/src/modules/intelligence/components/knowledge-revert-dialog"
+import { KnowledgeAdminQueue } from "@/src/modules/intelligence/components/knowledge/knowledge-admin-queue"
+import { KnowledgePromoteDialog } from "@/src/modules/intelligence/components/knowledge/knowledge-promote-dialog"
+import { KnowledgeRevertDialog } from "@/src/modules/intelligence/components/knowledge/knowledge-revert-dialog"
 import { useKnowledgeAdmin } from "@/src/modules/intelligence/hooks/use-knowledge-admin"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"

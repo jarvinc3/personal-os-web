@@ -1,13 +1,13 @@
-import { sumDecimals } from "@/src/modules/finance/shared/lib/decimal"
+import { sumDecimals } from "@/src/modules/finance/shared/lib/money/decimal"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   receivablePending,
   visibleReceivables,
-} from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type {
   FinanceBudgetStatus,
   FinanceLoan,

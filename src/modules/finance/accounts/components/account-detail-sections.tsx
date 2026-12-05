@@ -4,10 +4,10 @@ import { IrregularitiesSection } from "@/src/modules/finance/integrity"
 import { ReconciliationsSection } from "@/src/modules/finance/reconciliation"
 import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { FinanceInstrumentMovements } from "@/src/modules/finance/transactions"
 import type { FinanceMovementsSource } from "@/src/modules/finance/transactions"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,

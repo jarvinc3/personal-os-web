@@ -1,4 +1,4 @@
-import { foldSearchText } from "@/src/shared/lib/search-text"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
 import {
   GALLERY_COMPONENT_METAS,
   galleryMetasInCategory,

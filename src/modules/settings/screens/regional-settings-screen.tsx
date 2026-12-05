@@ -12,8 +12,8 @@ import { useWeekStartsOn } from "@/src/modules/settings/hooks/use-week-starts-on
 import {
   DEFAULT_LOCALE,
   localeLabel,
-} from "@/src/modules/settings/lib/locale-options"
-import { weekStartsOnLabel } from "@/src/modules/settings/lib/week-starts-on"
+} from "@/src/modules/settings/lib/preferences/locale-options"
+import { weekStartsOnLabel } from "@/src/modules/settings/lib/preferences/week-starts-on"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import { settingsModuleHref } from "@/src/shared/constants/app-routes"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"

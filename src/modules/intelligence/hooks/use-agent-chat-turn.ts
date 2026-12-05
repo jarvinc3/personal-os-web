@@ -13,15 +13,15 @@ import {
   useCreateAgentConversation,
   useSendAgentMessage,
 } from "@/src/modules/intelligence/hooks/use-agent-chat"
-import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent-actions"
+import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import {
   agentChatErrorLogLine,
   describeAgentChatError,
-} from "@/src/modules/intelligence/lib/agent-chat-errors"
+} from "@/src/modules/intelligence/lib/agent/agent-chat-errors"
 import {
   actionsFromAnswer,
   AgentStreamError,
-} from "@/src/modules/intelligence/lib/agent-chat-stream"
+} from "@/src/modules/intelligence/lib/agent/agent-chat-stream"
 import type {
   AgentChatUiMessage,
   AgentInvocationContext,

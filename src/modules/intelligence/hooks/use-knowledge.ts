@@ -6,8 +6,8 @@ import {
   apiGet,
   apiPost,
 } from "@/src/config/api-client"
-import { downloadJson } from "@/src/modules/intelligence/knowledge-download"
-import { knowledgeExportFilename } from "@/src/modules/intelligence/knowledge"
+import { downloadJson } from "@/src/modules/intelligence/lib/knowledge/knowledge-download"
+import { knowledgeExportFilename } from "@/src/modules/intelligence/lib/knowledge/knowledge"
 import type {
   KnowledgeDeletion,
   KnowledgeExplorer,
@@ -15,7 +15,7 @@ import type {
   KnowledgeItem,
 } from "@/src/modules/intelligence/types/knowledge.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 

@@ -1,6 +1,6 @@
 "use client"
 
-import type { ModuleSettingsState } from "@/src/modules/settings/lib/module-settings-state"
+import type { ModuleSettingsState } from "@/src/modules/settings/lib/module/module-settings-state"
 import { activeRowStyle } from "@/src/shared/components/ui/field"
 import {
   Field,
@@ -25,12 +25,12 @@ import {
   MODULE_SLUGS_ORDER,
 } from "@/src/shared/constants/module-registry"
 import { settingsModuleHref } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { ChevronLeftIcon, ChevronRightIcon, Settings } from "lucide-react"
 import { useCallback, useId, useLayoutEffect, useRef, useState } from "react"
 import { usePendingModuleActivations } from "@/src/modules/settings/hooks/use-pending-module-activations"
 import { useUserModuleConfig } from "@/src/modules/settings/hooks/use-user-module-config"
-import { moduleActivationLabel } from "@/src/modules/settings/lib/module-activation-status"
+import { moduleActivationLabel } from "@/src/modules/settings/lib/module/module-activation-status"
 
 export function isConfigurableModuleSlug(
   slug: ModuleSlug

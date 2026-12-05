@@ -1,6 +1,6 @@
 "use client"
 
-import { resolveWeekStartsOn } from "@/src/modules/settings/lib/week-starts-on"
+import { resolveWeekStartsOn } from "@/src/modules/settings/lib/preferences/week-starts-on"
 
 import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 import { useProfile } from "./use-profile"

@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 
 function isOptionalMoneyInput(value: string): boolean {
   return value.trim() === "" || parseFinanceMoney(value) !== null

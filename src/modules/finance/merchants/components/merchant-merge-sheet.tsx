@@ -4,7 +4,7 @@ import { MerchantCard } from "@/src/modules/finance/merchants/components/merchan
 import { MerchantMergeDialog } from "@/src/modules/finance/merchants/components/merchant-merge-dialog"
 import type { MerchantMergeState } from "@/src/modules/finance/merchants/hooks/use-merchant-merge"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
   FinanceMerchant,

@@ -9,7 +9,7 @@ import {
   type SheetCloseMode,
   type SheetExtraParams,
   SHEET_QUERY_KEY,
-} from "@/src/shared/lib/sheet-navigation"
+} from "@/src/shared/lib/interaction/sheet-navigation"
 
 const sheetPushedByPath = new Map<string, boolean>()
 
@@ -184,4 +184,4 @@ export { navigateSheetUrl }
 export {
   SHEET_ID_QUERY_KEY,
   SHEET_QUERY_KEY,
-} from "@/src/shared/lib/sheet-navigation"
+} from "@/src/shared/lib/interaction/sheet-navigation"

@@ -12,12 +12,12 @@ import {
   type FinanceReceivableShare,
   type ReceivableShareFormValues,
 } from "@/src/modules/finance/receivables/lib/receivable-share"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   useCreateReceivableShare,
   useRevokeReceivableShare,
-} from "@/src/modules/finance/shared/hooks/use-receivable-shares"
+} from "@/src/modules/finance/shared/hooks/planning/use-receivable-shares"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -56,9 +56,9 @@ import {
   ItemContent,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { cn } from "@/src/shared/lib/utils"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   BanIcon,

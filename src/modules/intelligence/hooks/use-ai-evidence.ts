@@ -5,11 +5,11 @@ import {
   EVIDENCE_QUERY_KEY,
   REVIEW_GROUPS_QUERY_KEY,
 } from "@/src/modules/intelligence/constants/query-keys"
-import { removeReviewQueueItem } from "@/src/modules/intelligence/review-queue"
+import { removeReviewQueueItem } from "@/src/modules/intelligence/lib/review/review-queue"
 import {
   reviewQueueApiSearchParams,
   type ReviewQueueApiQuery,
-} from "@/src/modules/intelligence/review-queue-filters"
+} from "@/src/modules/intelligence/lib/review/review-queue-filters"
 import type {
   AiAnalysisRunSummary,
   AiHumanVerificationInput,

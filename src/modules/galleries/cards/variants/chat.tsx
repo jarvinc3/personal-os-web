@@ -1,7 +1,7 @@
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { LoanProgressCard } from "@/src/modules/finance/loans/components/loan-progress-card"
-import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-movement-row"
+import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { BudgetCard } from "@/src/modules/finance/budgets"
 import { ChatEntityBlock } from "@/src/modules/galleries/cards/drafts/chat-entity-block"
 import {

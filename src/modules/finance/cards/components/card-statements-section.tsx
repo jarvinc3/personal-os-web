@@ -1,19 +1,19 @@
 "use client"
 
-import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/card-credit"
+import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/card-credit"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { CardStatementSheet } from "@/src/modules/finance/cards/components/card-statement-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_CARD_STATEMENT_STATUS_LABEL,
   type FinanceCardStatement,

@@ -1,8 +1,8 @@
 "use client"
 
 import { CurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/currency-picker-sheet"
-import { useFinanceCurrencyChoices } from "@/src/modules/finance/shared/hooks/use-finance-currency-choices"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceCurrencyChoices } from "@/src/modules/finance/shared/hooks/money/use-finance-currency-choices"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 
 type FinanceCurrencyPickerSheetProps = {
   open: boolean

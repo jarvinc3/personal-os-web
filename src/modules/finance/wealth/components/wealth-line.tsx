@@ -10,9 +10,9 @@ import {
   AccountProductRow,
   CardProductRow,
 } from "@/src/modules/finance/shared/components/product-rows"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,

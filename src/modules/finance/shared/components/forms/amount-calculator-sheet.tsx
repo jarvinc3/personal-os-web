@@ -9,8 +9,8 @@ import {
   isCalculatorOp,
   type CalculatorKey,
   type CalculatorState,
-} from "@/src/modules/finance/shared/lib/amount-calculator"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/amount-calculator"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"

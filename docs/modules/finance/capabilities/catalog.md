@@ -33,7 +33,7 @@ Cada `ProposalCard` muestra el borrador, la institución, sus últimos 4 dígito
 
 Descartar sigue en la card y pide confirmación. Aprobar invalida propuestas, cuentas, tarjetas, instituciones y balance: el producto aparece en Productos. El formulario propio de propuesta y el `PATCH` desde la web se retiraron en #413; el endpoint sigue en el back por compatibilidad. Si se cierra a mitad, lo creado queda y la propuesta sigue PENDING; al reabrir, la institución compatible ya existe y el paso 1 se salta.
 
-La fila «Detectados en correos» de Productos lleva el conteo de pendientes y se esconde cuando el endpoint responde 404 (producción). Evidencia: `src/modules/finance/product-proposals/`, `AccountSheet` en `catalog`, `CardForm` en `cards` e `InstitutionForm` en `institutions`; hooks en `src/modules/finance/shared/hooks/use-email-product-proposals.ts`.
+La fila «Detectados en correos» de Productos lleva el conteo de pendientes y se esconde cuando el endpoint responde 404 (producción). Evidencia: `src/modules/finance/product-proposals/`, `AccountSheet` en `catalog`, `CardForm` en `cards` e `InstitutionForm` en `institutions`; hooks en `src/modules/finance/shared/hooks/planning/use-email-product-proposals.ts`.
 
 ### Comercios
 
@@ -45,7 +45,7 @@ El mismo sheet tiene un modo «crear» que abre el atajo «Comercio» del botón
 
 `GET /finance/merchants/:id/duplicates` devuelve los candidatos a duplicado con su motivo (código del back traducido en `merchants/lib/merchant-duplicates.ts`). El detalle avisa «Posible duplicado de …» con «Unir» (abre el sheet de unir con ese candidato elegido) y «No es duplicado» (`POST /duplicates/:otherId/dismiss`, con «Deshacer» en el toast, que llama al `DELETE` del mismo par). El sheet de unir muestra primero «Sugeridos» y debajo la búsqueda. La lista marca con «¿Duplicado?» los comercios con `possibleDuplicates > 0`. Un 409 por nombre repetido se muestra con un enlace al comercio que ya lo tiene (`existingMerchantId` de la respuesta).
 
-Evidencia: `src/modules/finance/merchants/`, hooks en `src/modules/finance/shared/hooks/use-merchants.ts`.
+Evidencia: `src/modules/finance/merchants/`, hooks en `src/modules/finance/shared/hooks/accounts/use-merchants.ts`.
 
 ### Cards y variantes
 

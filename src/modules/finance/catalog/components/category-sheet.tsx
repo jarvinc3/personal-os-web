@@ -13,13 +13,13 @@ import {
   useDeleteCategory,
   useRestoreCategory,
   useUpdateCategory,
-} from "@/src/modules/finance/shared/hooks/use-categories"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
+} from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import {
   buildCreateCategoryBody,
   buildUpdateCategoryBody,
-} from "@/src/modules/finance/shared/lib/catalog-payloads"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import type {
   FinanceCategory,
@@ -62,8 +62,8 @@ import { Separator } from "@/src/shared/components/ui/separator"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {

@@ -5,15 +5,15 @@ import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms
 import {
   useCreateReconciliation,
   useReconciliationPreview,
-} from "@/src/modules/finance/shared/hooks/use-reconciliations"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SheetHelpAction, type SheetGlossaryKey } from "@/src/modules/help"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger-form"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   EMPTY_RECONCILIATION_LINE,
   reconciliationDifference,
@@ -21,7 +21,7 @@ import {
   reconciliationLinesFromSuggestion,
   reconciliationLinesMatchDifference,
   reconciliationLinesTotal,
-} from "@/src/modules/finance/shared/lib/reconciliation"
+} from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
 import {
   FINANCE_RECONCILIATION_KIND_LABEL,
   FINANCE_RECONCILIATION_KINDS,
@@ -46,7 +46,7 @@ import {
 } from "@/src/shared/components/ui/select"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   LandmarkIcon,
   PlusIcon,

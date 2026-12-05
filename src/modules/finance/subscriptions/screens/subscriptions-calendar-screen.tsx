@@ -4,23 +4,23 @@ import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/asyn
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useSubscriptionSummary,
   useSubscriptionsBreakdown,
   useSubscriptionsUpcoming,
-} from "@/src/modules/finance/shared/hooks/use-subscriptions"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   isoMonthBounds,
   listYearMonths,
   monthKeyFromDate,
   parseMonthKey,
   type MonthKey,
-} from "@/src/modules/finance/shared/lib/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/month-window"
 import { FinanceRingChart } from "@/src/modules/finance/products/components/ring-chart"
-import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/subscription-card"
+import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
 import { buildSubscriptionSlices } from "@/src/modules/finance/subscriptions/lib/subscription-view"
 import {
@@ -30,7 +30,7 @@ import {
   subscriptionChargeSummaryLabel,
   subscriptionRestOfMonth,
 } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
-import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
+import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
 import { useWeekStartsOn } from "@/src/modules/settings/hooks/use-week-starts-on"
 import {
   Empty,

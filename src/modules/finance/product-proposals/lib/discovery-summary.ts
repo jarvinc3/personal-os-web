@@ -1,4 +1,4 @@
-import { countLabel } from "@/src/modules/finance/shared/lib/count-label"
+import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import type { EmailProductProposalDiscovery } from "@/src/modules/finance/shared/types/entities"
 
 function proposalsFound(count: number): string {

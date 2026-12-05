@@ -1,3 +1,3 @@
-export { RecurringPatternCard } from "./components/recurring-pattern-card"
-export { SubscriptionCard } from "./components/subscription-card"
-export { SubscriptionProgressRing } from "./components/subscription-progress-ring"
+export { RecurringPatternCard } from "./components/recurring/recurring-pattern-card"
+export { SubscriptionCard } from "./components/list/subscription-card"
+export { SubscriptionProgressRing } from "./components/detail/subscription-progress-ring"

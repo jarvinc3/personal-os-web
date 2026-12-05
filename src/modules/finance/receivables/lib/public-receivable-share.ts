@@ -1,16 +1,16 @@
 import { isSameDay, parseISO, subDays } from "date-fns"
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatClockTimeFromDate,
   formatDayMonth,
-} from "@/src/shared/lib/date-format"
+} from "@/src/shared/lib/format/date-format"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
-import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceReceivableStatus } from "@/src/modules/finance/shared/types/entities"
 import type { ShareCurrencyPending } from "@/src/modules/finance/receivables/lib/receivable-share"
 

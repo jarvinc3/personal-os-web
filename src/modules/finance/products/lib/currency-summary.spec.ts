@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money.ts"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money.ts"
 import type {
   FinanceBalanceSheetCurrencyGroup,
   FinanceBalanceSheetCurrencyTotals,

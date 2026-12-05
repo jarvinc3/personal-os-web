@@ -10,7 +10,7 @@ import {
   SETTINGS_REGISTRY,
 } from "@/src/modules/settings/constants/settings-metadata"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
-import { getSettingValue } from "@/src/modules/settings/lib/settings-value"
+import { getSettingValue } from "@/src/modules/settings/lib/module/settings-value"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import type { ThemeValue } from "@/src/modules/settings/types/profile.types"
 import { findAppearanceStyle, findPrimaryColor } from "@/src/shared/appearance"

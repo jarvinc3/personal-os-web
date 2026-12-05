@@ -9,9 +9,9 @@ import {
   buildCashCardFromAccount,
   buildInstitutionCardFromCatalog,
 } from "@/src/modules/finance/products/lib/institution-card"
-import { buildDestinationPickerGroups } from "@/src/modules/finance/shared/lib/destination-picker"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { buildDestinationPickerGroups } from "@/src/modules/finance/shared/lib/accounts/destination-picker"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceCard,

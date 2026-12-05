@@ -5,7 +5,7 @@ import { useDeleteAccount } from "@/src/modules/settings/hooks/use-delete-accoun
 import {
   clearPendingAccountDeletion,
   PENDING_ACCOUNT_DELETION_KEY,
-} from "@/src/modules/settings/lib/pending-account-deletion"
+} from "@/src/modules/settings/lib/account/pending-account-deletion"
 import {
   AlertDialog,
   AlertDialogAction,

@@ -2,7 +2,7 @@ import { z } from "zod"
 
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { FINANCE_INSTALLMENT_FREQS } from "@/src/modules/finance/shared/types/entities"
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 
 export const loanSchema = z
   .object({

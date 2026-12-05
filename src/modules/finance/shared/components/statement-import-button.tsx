@@ -1,8 +1,8 @@
 "use client"
 
 import { ApiError } from "@/src/config/api-client"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { useUploadStatementImport } from "@/src/modules/finance/shared/hooks/use-statement-import"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { useUploadStatementImport } from "@/src/modules/finance/shared/hooks/planning/use-statement-import"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { StatementImportPasswordSheet } from "@/src/modules/finance/shared/components/statement-import-password-sheet"
 import {
@@ -14,7 +14,7 @@ import {
 } from "@/src/shared/components/ui/attachment"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { FileTextIcon, FileUpIcon } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useRef, useState } from "react"

@@ -6,7 +6,7 @@ import {
   GALLERY_DISPLAY,
 } from "@/src/modules/galleries/components/mock/values"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { Badge } from "@/src/shared/components/ui/badge"
 import {
   Tabs,

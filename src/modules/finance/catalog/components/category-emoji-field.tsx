@@ -4,7 +4,10 @@ import { CATEGORY_EMOJI_GROUPS } from "@/src/modules/finance/catalog/components/
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import { Input } from "@/src/shared/components/ui/input"
 import { ScrollArea } from "@/src/shared/components/ui/scroll-area"
-import { isSingleEmoji, takeSingleEmoji } from "@/src/shared/lib/single-emoji"
+import {
+  isSingleEmoji,
+  takeSingleEmoji,
+} from "@/src/shared/lib/format/single-emoji"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { KeyboardIcon, SearchIcon, TagsIcon } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"

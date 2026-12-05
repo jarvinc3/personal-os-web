@@ -1,6 +1,6 @@
 "use client"
 
-import { COUNTRY_OPTIONS } from "@/src/modules/finance/shared/lib/countries"
+import { COUNTRY_OPTIONS } from "@/src/modules/finance/shared/lib/accounts/countries"
 import {
   EMPTY_COMPACT_CLASS_NAME,
   Empty,
@@ -30,7 +30,7 @@ import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
-import { foldSearchText } from "@/src/shared/lib/search-text"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
 import { CheckIcon, SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 

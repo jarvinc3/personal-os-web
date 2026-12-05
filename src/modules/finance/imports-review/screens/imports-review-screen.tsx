@@ -5,8 +5,8 @@ import { useImportReviewQueue } from "@/src/modules/finance/imports-review/hooks
 import { isImportReviewEndpointUnavailable } from "@/src/modules/finance/imports-review/lib/import-review-view"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import {

@@ -10,10 +10,10 @@ import { WipeDataIrreversibleAlert } from "@/src/modules/settings/components/she
 import {
   wipeAppCopy,
   wipeBranchCopy,
-} from "@/src/modules/settings/lib/wipe-branch-texts"
-import type { WipeRow } from "@/src/modules/settings/lib/wipe-branches"
-import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe-confirm"
-import { setPendingDataWipe } from "@/src/modules/settings/lib/pending-data-wipe"
+} from "@/src/modules/settings/lib/wipe/wipe-branch-texts"
+import type { WipeRow } from "@/src/modules/settings/lib/wipe/wipe-branches"
+import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe/wipe-confirm"
+import { setPendingDataWipe } from "@/src/modules/settings/lib/wipe/pending-data-wipe"
 import type { DataBranch } from "@/src/modules/settings/types/wipe.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useState } from "react"

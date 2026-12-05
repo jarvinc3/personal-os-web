@@ -5,19 +5,19 @@ import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {
   useCardStatementDetail,
   useUpdateCardStatement,
-} from "@/src/modules/finance/shared/hooks/use-card-statements"
-import type { UpdateCardStatementBody } from "@/src/modules/finance/shared/hooks/use-card-statements"
+} from "@/src/modules/finance/shared/hooks/instruments/use-card-statements"
+import type { UpdateCardStatementBody } from "@/src/modules/finance/shared/hooks/instruments/use-card-statements"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
-import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   FINANCE_CARD_STATEMENT_STATUS_LABEL,
   type FinanceCardStatementMovement,
@@ -51,7 +51,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   CalendarIcon,
   CoinsIcon,

@@ -5,9 +5,9 @@ import {
   buildInstitutionStackItems,
   type InstitutionStackCounts,
   type InstitutionStackItem,
-} from "@/src/modules/finance/shared/lib/institution-stack"
-import { isCashInstitution } from "@/src/modules/finance/shared/lib/cash"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import { isCashInstitution } from "@/src/modules/finance/shared/lib/instruments/cash"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,

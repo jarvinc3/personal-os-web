@@ -13,9 +13,9 @@ import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import {
   channelPreferenceChange,
   quietHoursPreferenceChange,
-} from "@/src/modules/settings/lib/notification-preference"
+} from "@/src/modules/settings/lib/preferences/notification-preference"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
-import { formatTimeRange } from "@/src/shared/lib/date-format"
+import { formatTimeRange } from "@/src/shared/lib/format/date-format"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { Card } from "@/src/shared/components/ui/card"

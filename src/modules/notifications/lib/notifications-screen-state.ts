@@ -1,4 +1,4 @@
-import type { InfiniteListErrorState } from "@/src/shared/lib/infinite-list-error"
+import type { InfiniteListErrorState } from "@/src/shared/lib/feedback/infinite-list-error"
 
 export type NotificationsScreenState =
   "disabled" | "loading" | "error" | "ready"

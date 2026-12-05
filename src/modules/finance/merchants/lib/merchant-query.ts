@@ -1,4 +1,4 @@
-import { isoMonthBounds } from "@/src/modules/finance/shared/lib/month-window"
+import { isoMonthBounds } from "@/src/modules/finance/shared/lib/ledger/month-window"
 
 /** Calendar window the merchant list labels as "gasto del mes". */
 export function merchantMonthParams(now: Date = new Date()): {

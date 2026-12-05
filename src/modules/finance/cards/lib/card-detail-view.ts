@@ -1,5 +1,5 @@
-import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/card-balances"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,

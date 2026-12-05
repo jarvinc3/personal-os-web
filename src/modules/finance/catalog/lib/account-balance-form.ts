@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 
 export const accountBalanceSchema = z.object({
   balance: z

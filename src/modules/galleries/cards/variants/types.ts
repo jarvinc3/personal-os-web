@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 
 export type GalleryRenderContext = {
   display: FinanceMoneyDisplay

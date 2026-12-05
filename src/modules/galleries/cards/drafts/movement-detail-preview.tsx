@@ -3,9 +3,9 @@
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { signedAmount } from "@/src/modules/finance/shared/lib/transactions-query"
+import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { signedAmount } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import type {
   FinanceAccount,
   FinanceCard,

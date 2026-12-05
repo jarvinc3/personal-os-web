@@ -40,7 +40,7 @@ import {
   sessionElapsedSeconds,
   sessionRemainingSeconds,
 } from "@/src/modules/keep-awake/lib/format-elapsed"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 
 const emptySubscribe = () => () => {}

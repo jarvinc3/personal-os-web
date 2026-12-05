@@ -1,13 +1,13 @@
 "use client"
 
 import { apiGet, apiPost } from "@/src/config/api-client"
-import type { EmailConnectBody } from "@/src/modules/intelligence/email-connect"
-import { resolveEmailSyncRefetchInterval } from "@/src/modules/intelligence/lib/email-sync-polling"
+import type { EmailConnectBody } from "@/src/modules/intelligence/lib/gmail/email-connect"
+import { resolveEmailSyncRefetchInterval } from "@/src/modules/intelligence/lib/gmail/email-sync-polling"
 import {
   buildMessagesPath,
   normalizeMessagesFilter,
   type MessagesFilter,
-} from "@/src/modules/intelligence/lib/messages-request"
+} from "@/src/modules/intelligence/lib/messages/messages-request"
 import type {
   AiEmailMessageDetail,
   AiEmailMessagesPage,
@@ -17,7 +17,7 @@ import type {
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useAiEmailSyncSocket } from "@/src/modules/intelligence/hooks/use-ai-email-sync-socket"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   useInfiniteQuery,
   useMutation,

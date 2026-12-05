@@ -3,7 +3,7 @@
 import type { LoanDetailInstallments } from "@/src/modules/finance/loans/hooks/use-loan-detail"
 import { LoanDetailInstallmentList } from "@/src/modules/finance/loans/components/loan-detail-installments"
 import { LoanDetailSummary } from "@/src/modules/finance/loans/components/loan-detail-summary"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceInstitution,

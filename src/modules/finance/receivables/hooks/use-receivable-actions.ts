@@ -5,17 +5,17 @@ import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toas
 import {
   RECEIVABLE_LIST_QUERY_KEYS,
   receivablePaymentsQueryKey,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   useDeleteReceivable,
   useRestoreReceivable,
   useUpdateReceivable,
   useWriteOffReceivable,
-} from "@/src/modules/finance/shared/hooks/use-receivables"
+} from "@/src/modules/finance/shared/hooks/planning/use-receivables"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"

@@ -2,7 +2,7 @@
 
 import type { InstitutionDetailSheetParams } from "@/src/modules/finance/institutions/hooks/use-institution-detail-sheets"
 import { AccountSheet, CardBalanceSheet } from "@/src/modules/finance/catalog"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCashSummary,
   FinanceInstitution,

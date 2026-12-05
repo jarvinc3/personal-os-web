@@ -2,28 +2,28 @@
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
-import { useAdjustBalance } from "@/src/modules/finance/shared/hooks/use-balance-adjustment"
+import { useAdjustBalance } from "@/src/modules/finance/shared/hooks/accounts/use-balance-adjustment"
 import {
   useDeleteCardBalance,
   useUpdateCardBalance,
   useUpdateCardCreditLimit,
-} from "@/src/modules/finance/shared/hooks/use-cards"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
+} from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import {
   buildCardBalanceBody,
   nextUnusedCurrency,
-} from "@/src/modules/finance/shared/lib/catalog-payloads"
-import { canManageCardBalances } from "@/src/modules/finance/shared/lib/card-balances"
-import { buildFinanceCurrencyOptions } from "@/src/modules/finance/shared/lib/finance-currency"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
+import { canManageCardBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import { buildFinanceCurrencyOptions } from "@/src/modules/finance/shared/lib/currency/finance-currency"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   financeMoneyDifference,
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -47,8 +47,8 @@ import {
 } from "@/src/shared/components/ui/alert-dialog"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { cn } from "@/src/shared/lib/utils"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { PlusIcon, SaveIcon, TrashIcon, WalletIcon, XIcon } from "lucide-react"

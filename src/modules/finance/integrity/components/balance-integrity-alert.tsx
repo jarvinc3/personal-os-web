@@ -3,9 +3,9 @@
 import { RefreshCwIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import { openDriftFrom } from "@/src/modules/finance/shared/lib/integrity"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { openDriftFrom } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities"
 import {
   Alert,

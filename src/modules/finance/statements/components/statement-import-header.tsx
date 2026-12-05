@@ -1,6 +1,6 @@
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceStatementImport } from "@/src/modules/finance/shared/types/entities"
 
 type StatementImportHeaderProps = {

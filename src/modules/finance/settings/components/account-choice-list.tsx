@@ -5,8 +5,8 @@ import { DestinationTrigger } from "@/src/modules/finance/shared/components/pick
 import {
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceInstitution,

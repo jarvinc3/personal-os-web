@@ -14,8 +14,8 @@ import { DayListField } from "@/src/shared/components/forms/day-list-field"
 import { TimePairWheels } from "@/src/shared/components/forms/wheel-picker"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
 import { Button } from "@/src/shared/components/ui/button"
-import { listYearMonths } from "@/src/modules/finance/shared/lib/month-window"
-import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/month-picker"
+import { listYearMonths } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
 import {
   GALLERY_ACCENT,
   GALLERY_TIME,

@@ -3,7 +3,7 @@
 import { useAuthGuard } from "@/src/modules/auth"
 import { FinanceLayout } from "@/src/modules/finance/shared/components/layout/layout"
 import { financeSectionTitle } from "@/src/modules/finance/shared/constants/nav"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   APP_ROUTES,
   settingsModuleHref,

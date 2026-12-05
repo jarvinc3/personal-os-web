@@ -5,29 +5,29 @@ import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/use-institutions"
-import { useLoanPrepayment } from "@/src/modules/finance/shared/hooks/use-loans"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { useLoanPrepayment } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   PREPAYMENT_MODE_EXPLANATION,
   prepaymentPreviewLines,
   type LoanPrepaymentPreview,
-} from "@/src/modules/finance/shared/lib/loan-prepayment"
-import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/loan-payment"
+} from "@/src/modules/finance/shared/lib/instruments/loan-prepayment"
+import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/instruments/loan-payment"
 import {
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   buildLoanPrepaymentBody,
   type LoanPrepaymentMode,
-} from "@/src/modules/finance/shared/lib/planning-payloads"
+} from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -49,7 +49,7 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   CalendarClockIcon,
   CoinsIcon,

@@ -6,7 +6,7 @@ import {
 } from "@/src/modules/finance/shared/components/brand-logo"
 import { BrandPicker } from "@/src/modules/finance/shared/components/brand-picker"
 import { FINANCE_INSTITUTION_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
-import { countryName } from "@/src/modules/finance/shared/lib/countries"
+import { countryName } from "@/src/modules/finance/shared/lib/accounts/countries"
 import {
   INSTITUTION_CATALOG_FILTERS,
   POPULAR_INSTITUTIONS,

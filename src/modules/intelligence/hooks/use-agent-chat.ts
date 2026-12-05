@@ -13,9 +13,9 @@ import { useAppStore } from "@/src/shared/store/app-store"
 import {
   agentInvocationContextKey,
   agentInvocationContextView,
-} from "@/src/modules/intelligence/lib/agent-chat-context"
-import { buildAgentConversationsPath } from "@/src/modules/intelligence/lib/agent-conversations-request"
-import { readAgentStream } from "@/src/modules/intelligence/lib/agent-chat-stream"
+} from "@/src/modules/intelligence/lib/agent/agent-chat-context"
+import { buildAgentConversationsPath } from "@/src/modules/intelligence/lib/agent/agent-conversations-request"
+import { readAgentStream } from "@/src/modules/intelligence/lib/agent/agent-chat-stream"
 import type {
   AgentConversationCreated,
   AgentConversationDetail,

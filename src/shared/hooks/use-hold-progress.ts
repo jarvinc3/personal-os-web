@@ -3,7 +3,7 @@
 import {
   hasMovedBeyondLongPressSlop,
   LONG_PRESS_MS,
-} from "@/src/shared/lib/press-gesture"
+} from "@/src/shared/lib/interaction/press-gesture"
 import {
   useCallback,
   useEffect,

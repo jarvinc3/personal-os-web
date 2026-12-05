@@ -31,7 +31,7 @@ ModuleAppNav = {
 }
 ```
 
-`moduleHasSections(nav)` es true si `items.length >= 1`. Evidencia: `src/shared/lib/module-nav-active.ts` + spec.
+`moduleHasSections(nav)` es true si `items.length >= 1`. Evidencia: `src/shared/lib/nav/module-nav-active.ts` + spec.
 
 ## Cómo registrar un módulo con secciones
 
@@ -58,7 +58,7 @@ En escritorio, `ModuleSectionLayout` reserva 80 px a la derecha cuando la vista 
 
 ### Menú lateral en móvil
 
-Menos de 768 px, `Sidebar` pinta un `Drawer` de `vaul` con dirección izquierda. Se abre con el botón del header, con Ctrl/Cmd + B o con un deslizamiento a la derecha que empieza dentro de los 32 px del borde izquierdo (`useSidebarEdgeSwipe`, montado en `PrimaryHeader` solo cuando el trigger visible). La decisión del gesto y sus constantes viven en `src/shared/lib/sidebar-edge-swipe.ts`, con su `.spec.ts`.
+Menos de 768 px, `Sidebar` pinta un `Drawer` de `vaul` con dirección izquierda. Se abre con el botón del header, con Ctrl/Cmd + B o con un deslizamiento a la derecha que empieza dentro de los 32 px del borde izquierdo (`useSidebarEdgeSwipe`, montado en `PrimaryHeader` solo cuando el trigger visible). La decisión del gesto y sus constantes viven en `src/shared/lib/interaction/sidebar-edge-swipe.ts`, con su `.spec.ts`.
 
 - Solo cuenta como gesto un movimiento horizontal de menos de 30° respecto de la horizontal, hacia la derecha, de 48 px o un lanzamiento de 0,4 px/ms con al menos 24 px. Un retroceso de más de 12 px lo cancela.
 - No actúa con una hoja, un diálogo, un picker o un menú abierto, ni donde el toque empieza dentro de un componente con desplazamiento horizontal ya movido a la derecha de su inicio. Pestañas, pila de instituciones, selector de meses y ruedas de fecha además se marcan con `data-sidebar-swipe-ignore`.
@@ -215,7 +215,7 @@ Hoja (además):
 ## Evidencia
 
 - Tipos: `src/shared/types/module-nav.ts`
-- Match: `src/shared/lib/module-nav-active.ts` + `module-nav-active.spec.ts`
+- Match: `src/shared/lib/nav/module-nav-active.ts` + `module-nav-active.spec.ts`
 - Layout: `shell/module-section-layout.tsx`, `shell/module-tab-bar.tsx`, `shell/app-sidebar.tsx`, `shell/header/app-header.tsx`
 - Finance: `src/modules/finance/constants/nav.ts`, `components/layout/finance-layout.tsx`
 - Keep Awake (hoja): `KeepAwakeLayout`, `src/modules/keep-awake/screens/keep-awake-screen.tsx`

@@ -1,8 +1,8 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceSheetCurrencyTotalsBase,
   FinanceBalanceSheetSlice,

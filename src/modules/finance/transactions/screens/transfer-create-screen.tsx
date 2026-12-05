@@ -1,8 +1,8 @@
 "use client"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { TransferForm } from "@/src/modules/finance/transactions/components/transfer-form"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { TransferForm } from "@/src/modules/finance/transactions/components/transfer-form/transfer-form"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"

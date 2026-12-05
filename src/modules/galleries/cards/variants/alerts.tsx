@@ -8,7 +8,7 @@ import {
   galleryWarningSubscription,
 } from "@/src/modules/galleries/cards/mock/finance"
 import type { GalleryVariant } from "@/src/modules/galleries/cards/variants/types"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   ALERT_SOFT_TONE_CLASS_NAME,
   Alert,

@@ -5,15 +5,15 @@ import {
   InstitutionWalletCard,
 } from "@/src/modules/finance/products/components/institution-wallet-card"
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/institution-stack"
-import { stackItemKey } from "@/src/modules/finance/shared/lib/wallet-front-persistence"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet-front-persistence"
 import {
   WALLET_DRAGGING_Z_INDEX,
   walletCardMotion,
   walletFrontIndex,
   walletPositionLabel,
-} from "@/src/modules/finance/shared/lib/wallet-stack"
+} from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
 import { cn } from "@/src/shared/lib/utils"
 import { motion, useReducedMotion } from "framer-motion"
 import {

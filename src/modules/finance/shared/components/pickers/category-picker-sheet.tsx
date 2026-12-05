@@ -2,14 +2,14 @@
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { toggleCategorySelection } from "@/src/modules/finance/shared/lib/category-selection"
+import { toggleCategorySelection } from "@/src/modules/finance/shared/lib/catalog/category-selection"
 import {
   filterCategoriesByType,
   groupCategoriesByParent,
   searchCategoryGroups,
   sortCategoriesNewestFirst,
-} from "@/src/modules/finance/shared/lib/category-tree"
-import { foldSearchText } from "@/src/shared/lib/search-text"
+} from "@/src/modules/finance/shared/lib/catalog/category-tree"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
 import type {
   FinanceCategory,
   FinanceCategoryType,

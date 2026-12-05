@@ -9,7 +9,7 @@ import type { RecordRemovalDialogsProps } from "@/src/modules/finance/shared/com
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceLoan,
   FinanceLoanInstallment,

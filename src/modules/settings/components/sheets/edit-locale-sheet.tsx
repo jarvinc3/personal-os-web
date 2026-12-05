@@ -15,7 +15,7 @@ import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import {
   DEFAULT_LOCALE,
   LOCALE_OPTIONS,
-} from "@/src/modules/settings/lib/locale-options"
+} from "@/src/modules/settings/lib/preferences/locale-options"
 import type { SettingsSheetProps } from "@/src/modules/settings/types/sheet.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -32,7 +32,7 @@ import {
 } from "@/src/shared/components/ui/radio-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { GlobeIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 

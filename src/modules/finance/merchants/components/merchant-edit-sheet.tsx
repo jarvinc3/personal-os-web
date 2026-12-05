@@ -15,15 +15,15 @@ import {
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import {
   useCreateMerchant,
   useDeleteMerchantLogo,
   useUpdateMerchant,
   useUploadMerchantLogo,
-} from "@/src/modules/finance/shared/hooks/use-merchants"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type {
   FinanceCategoryType,
   FinanceMerchant,
@@ -57,8 +57,8 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   CircleCheckIcon,

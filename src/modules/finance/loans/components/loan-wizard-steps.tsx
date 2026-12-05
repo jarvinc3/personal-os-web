@@ -31,11 +31,11 @@ import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { InstitutionTrigger } from "@/src/modules/finance/shared/components/pickers/institution-picker"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger-payloads"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_INSTALLMENT_FREQ_LABEL,
   FINANCE_INSTALLMENT_FREQS,

@@ -1,16 +1,16 @@
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   remainingCaption,
   withCurrency,
-} from "@/src/modules/finance/shared/lib/planning-captions"
+} from "@/src/modules/finance/shared/lib/planning/planning-captions"
 import {
   amountRatioPct,
   joinPlanningCaption,
-} from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type {
   PlanningProgressBadge,
   PlanningProgressTone,

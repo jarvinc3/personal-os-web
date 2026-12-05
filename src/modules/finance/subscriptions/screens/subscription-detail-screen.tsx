@@ -3,22 +3,22 @@
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useCancelSubscription,
   usePauseSubscription,
   useResumeSubscription,
   useSubscription,
-} from "@/src/modules/finance/shared/hooks/use-subscriptions"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { SubscriptionDetailHeader } from "@/src/modules/finance/subscriptions/components/subscription-detail-header"
-import { SubscriptionPaymentSheet } from "@/src/modules/finance/subscriptions/components/subscription-payment-sheet"
-import { SubscriptionPaymentsTab } from "@/src/modules/finance/subscriptions/components/subscription-payments-tab"
-import { SubscriptionPriceTab } from "@/src/modules/finance/subscriptions/components/subscription-price-tab"
-import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/subscription-sheet"
-import { SubscriptionStatusActions } from "@/src/modules/finance/subscriptions/components/subscription-status-actions"
-import { SubscriptionSummaryTab } from "@/src/modules/finance/subscriptions/components/subscription-summary-tab"
+} from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { SubscriptionDetailHeader } from "@/src/modules/finance/subscriptions/components/detail/subscription-detail-header"
+import { SubscriptionPaymentSheet } from "@/src/modules/finance/subscriptions/components/detail/subscription-payment-sheet"
+import { SubscriptionPaymentsTab } from "@/src/modules/finance/subscriptions/components/detail/subscription-payments-tab"
+import { SubscriptionPriceTab } from "@/src/modules/finance/subscriptions/components/detail/subscription-price-tab"
+import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/sheets/subscription-sheet"
+import { SubscriptionStatusActions } from "@/src/modules/finance/subscriptions/components/detail/subscription-status-actions"
+import { SubscriptionSummaryTab } from "@/src/modules/finance/subscriptions/components/detail/subscription-summary-tab"
 import {
   SUBSCRIPTION_DETAIL_TAB_PARAM,
   SUBSCRIPTION_DETAIL_TABS,
@@ -55,7 +55,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   CircleAlertIcon,
   CircleSlashIcon,

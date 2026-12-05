@@ -27,17 +27,17 @@ import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/compone
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { InstitutionTrigger } from "@/src/modules/finance/shared/components/pickers/institution-picker"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useUpdateLoan } from "@/src/modules/finance/shared/hooks/use-loans"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { rateFractionToPercent } from "@/src/modules/finance/shared/lib/interest-rate"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger-form"
+import { useUpdateLoan } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { rateFractionToPercent } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   encodeLedgerTarget,
   splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger-payloads"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatPlanningDate } from "@/src/modules/finance/shared/lib/planning-lists"
-import { buildLoanBody } from "@/src/modules/finance/shared/lib/planning-payloads"
+} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatPlanningDate } from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { buildLoanBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import type {
   FinanceAccount,
   FinanceInstallmentFreq,
@@ -65,7 +65,7 @@ import {
 } from "@/src/shared/components/ui/input-group"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 const FREQ_OPTIONS = FINANCE_INSTALLMENT_FREQS.map((value) => ({
   value,

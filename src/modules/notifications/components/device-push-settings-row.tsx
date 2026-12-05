@@ -12,7 +12,7 @@ import {
   ItemTitle,
   ItemValue,
 } from "@/src/shared/components/ui/item"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { cn } from "@/src/shared/lib/utils"
 import { ChevronRightIcon } from "lucide-react"
 import { useCallback } from "react"

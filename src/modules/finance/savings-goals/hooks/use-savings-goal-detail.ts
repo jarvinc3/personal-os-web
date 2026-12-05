@@ -1,14 +1,14 @@
 "use client"
 
 import { buildSavingsGoalDetailView } from "@/src/modules/finance/savings-goals/lib/savings-goal-detail-view"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useSavingsGoalContributions,
   useSavingsGoals,
-} from "@/src/modules/finance/shared/hooks/use-savings-goals"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+} from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { useMemo } from "react"
 
 export function useSavingsGoalDetail(goalId: string) {

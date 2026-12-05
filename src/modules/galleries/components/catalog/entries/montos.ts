@@ -12,8 +12,8 @@ export const montosDocs: readonly GalleryComponentMeta[] = [
       "Cualquier importe de producto que se pinta en pantalla, dentro de un nodo tabular-nums.",
     whenNotToUse:
       "Para escribir o editar un monto: ahí va FinanceMoneyField. Tampoco con Intl.NumberFormat ni toLocaleString.",
-    importPath: "@/src/modules/finance/shared/lib/money",
-    snippet: `import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+    importPath: "@/src/modules/finance/shared/lib/money/money",
+    snippet: `import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 
 <span className="tabular-nums">
   {formatFinanceMoney(amount, display)}

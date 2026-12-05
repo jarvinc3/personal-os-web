@@ -5,7 +5,7 @@ import { CategoryCard } from "@/src/modules/finance/shared/components/category-c
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Card, CardFooter } from "@/src/shared/components/ui/card"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"

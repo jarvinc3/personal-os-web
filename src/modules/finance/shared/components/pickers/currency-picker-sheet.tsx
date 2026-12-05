@@ -4,10 +4,10 @@ import {
   CurrencyFlag,
   CurrencyTriggerLabel,
 } from "@/src/modules/finance/shared/components/currency-flag"
-import { useCurrencies } from "@/src/modules/finance/shared/hooks/use-currencies"
-import { currencyDisplayName } from "@/src/modules/finance/shared/lib/currency-display-name"
-import { foldSearchText } from "@/src/shared/lib/search-text"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { useCurrencies } from "@/src/modules/finance/shared/hooks/money/use-currencies"
+import { currencyDisplayName } from "@/src/modules/finance/shared/lib/currency/currency-display-name"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import {
   EMPTY_COMPACT_CLASS_NAME,

@@ -2,11 +2,11 @@
 
 import { useMessagesRateLimitRetry } from "@/src/modules/intelligence/hooks/use-messages-rate-limit-retry"
 import type { useIntelligence } from "@/src/modules/intelligence/hooks/use-intelligence"
-import { resolveMessagesListState } from "@/src/modules/intelligence/lib/messages-list-state"
+import { resolveMessagesListState } from "@/src/modules/intelligence/lib/messages/messages-list-state"
 import {
   ALL_MESSAGE_STATUSES,
   type MessageStatusFilter,
-} from "@/src/modules/intelligence/message-filters"
+} from "@/src/modules/intelligence/lib/messages/message-filters"
 import { useCallback, useMemo } from "react"
 
 type MessageFilterState = {

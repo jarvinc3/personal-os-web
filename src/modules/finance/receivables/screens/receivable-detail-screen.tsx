@@ -15,7 +15,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { HandshakeIcon, MoreVerticalIcon } from "lucide-react"
 
 type FinanceReceivableDetailProps = {

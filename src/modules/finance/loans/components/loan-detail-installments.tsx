@@ -2,10 +2,10 @@
 
 import type { LoanDetailInstallments } from "@/src/modules/finance/loans/hooks/use-loan-detail"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_LOAN_INSTALLMENT_STATUS_LABEL,
   type FinanceLoan,

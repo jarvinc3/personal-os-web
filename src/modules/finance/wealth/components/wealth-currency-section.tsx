@@ -1,14 +1,14 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   ALERT_TONE_CLASS_NAME,
   Alert,
   AlertDescription,
   AlertTitle,
 } from "@/src/shared/components/ui/alert"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceDrift,
   FinanceBalanceSheetCurrencyGroup,

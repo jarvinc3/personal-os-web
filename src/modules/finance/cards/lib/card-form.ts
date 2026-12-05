@@ -4,8 +4,8 @@ import {
   CATALOG_NONE,
   FINANCE_CARD_TYPES,
 } from "@/src/modules/finance/shared/constants/catalog"
-import type { CardBalanceInput } from "@/src/modules/finance/shared/lib/catalog-payloads"
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import type { CardBalanceInput } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities"
 
 function isOptionalMoneyInput(value: string): boolean {

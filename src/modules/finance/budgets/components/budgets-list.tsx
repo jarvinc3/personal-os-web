@@ -6,13 +6,13 @@ import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet
 import {
   useBudget,
   useBudgets,
-} from "@/src/modules/finance/shared/hooks/use-budgets"
-import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
-import { useSheetQueryEntity } from "@/src/modules/finance/shared/hooks/use-sheet-entity"
-import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/category-tree"
-import { FINANCE_BUDGET_PAGE_SIZE } from "@/src/modules/finance/shared/lib/budgets-query"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/hooks/planning/use-budgets"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useSheetQueryEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
+import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
+import { FINANCE_BUDGET_PAGE_SIZE } from "@/src/modules/finance/shared/lib/planning/budgets-query"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import {
   Empty,
@@ -28,7 +28,7 @@ import { ChartPieIcon, PlusIcon } from "lucide-react"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 
 type FinanceBudgetsListProps = {
   enabled: boolean

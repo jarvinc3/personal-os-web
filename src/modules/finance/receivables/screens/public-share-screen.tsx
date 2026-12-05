@@ -12,10 +12,10 @@ import { formatSharePendingTotals } from "@/src/modules/finance/receivables/lib/
 import { ReceivableCard } from "@/src/modules/finance/receivables/components/receivable-card"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/locale-options"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { usePublicReceivableShare } from "@/src/modules/finance/shared/hooks/use-receivable-shares"
+import { usePublicReceivableShare } from "@/src/modules/finance/shared/hooks/planning/use-receivable-shares"
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
 import {
   Empty,
@@ -28,7 +28,7 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
 import {
   ACCENT_FALLBACK_COLOR,
   accentSurfaceGradient,
-} from "@/src/shared/lib/accent-gradient"
+} from "@/src/shared/lib/format/accent-gradient"
 import { HandshakeIcon, LinkIcon } from "lucide-react"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 

@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe-confirm"
+import type { ReauthConfirmMode } from "@/src/modules/settings/lib/wipe/wipe-confirm"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { Trash2 } from "lucide-react"

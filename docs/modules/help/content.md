@@ -22,7 +22,7 @@ Dentro de una definición, un paso o una respuesta se puede enlazar otra entrada
 
 ## Búsqueda y enlace directo
 
-`filterHelpTerms` ignora mayúsculas y acentos con `foldSearchText` (`src/shared/lib/search-text.ts`) y busca en el término, sus sinónimos y la definición. `groupHelpTerms` respeta el orden de `HELP_TERM_CATEGORIES`.
+`filterHelpTerms` ignora mayúsculas y acentos con `foldSearchText` (`src/shared/lib/format/search-text.ts`) y busca en el término, sus sinónimos y la definición. `groupHelpTerms` respeta el orden de `HELP_TERM_CATEGORIES`.
 
 `/help/glossary?term=slug` marca la entrada, la desplaza al centro y mantiene el buscador. Un enlace relacionado limpia la búsqueda antes de navegar para que el destino se vea.
 

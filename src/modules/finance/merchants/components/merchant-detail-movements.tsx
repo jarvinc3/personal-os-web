@@ -1,8 +1,8 @@
 "use client"
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
   FinanceTransaction,

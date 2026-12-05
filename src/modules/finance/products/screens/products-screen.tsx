@@ -2,7 +2,7 @@
 
 import { FinanceProductsList } from "@/src/modules/finance/products/components/products-list"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 
 export function ProductsScreen() {
   return (

@@ -3,7 +3,7 @@
 import { budgetCardModel } from "@/src/modules/finance/budgets/lib/budget-card-model"
 import { PlanningProgressCard } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities"
 import { ChartPieIcon } from "lucide-react"
 

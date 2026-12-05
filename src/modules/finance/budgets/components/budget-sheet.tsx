@@ -12,24 +12,24 @@ import { FinanceSuggestionRow } from "@/src/modules/finance/shared/components/fo
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { CategoryMultiTrigger } from "@/src/modules/finance/shared/components/pickers/category-multi-trigger"
 import { CategoryPickerSheet } from "@/src/modules/finance/shared/components/pickers/category-picker-sheet"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useCreateCategory } from "@/src/modules/finance/shared/hooks/use-categories"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useCreateCategory } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import {
   useCreateBudget,
   useUpdateBudget,
-} from "@/src/modules/finance/shared/hooks/use-budgets"
-import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/use-discard-changes"
-import { useAllTransactions } from "@/src/modules/finance/shared/hooks/use-transactions"
+} from "@/src/modules/finance/shared/hooks/planning/use-budgets"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { useAllTransactions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import {
   boundsForPeriod,
   buildCreateBudgetBody,
-} from "@/src/modules/finance/shared/lib/budget-payloads"
-import { removeCategoryId } from "@/src/modules/finance/shared/lib/category-selection"
-import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/category-tree"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
-import { previousMonthsBounds } from "@/src/modules/finance/shared/lib/month-window"
-import { visibleTransactionTotals } from "@/src/modules/finance/shared/lib/transactions-query"
+} from "@/src/modules/finance/shared/lib/planning/budget-payloads"
+import { removeCategoryId } from "@/src/modules/finance/shared/lib/catalog/category-selection"
+import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { previousMonthsBounds } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { visibleTransactionTotals } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import type {
   FinanceBudget,
   FinanceCategory,
@@ -61,8 +61,8 @@ import {
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Switch } from "@/src/shared/components/ui/switch"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { createSheetSubmit } from "@/src/shared/lib/sheet-form"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CalendarIcon, PiggyBankIcon, XIcon } from "lucide-react"
 import { useEffect, useId, useMemo } from "react"

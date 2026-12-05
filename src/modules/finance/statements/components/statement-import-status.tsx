@@ -1,5 +1,5 @@
 import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
-import { translateFinanceError } from "@/src/modules/finance/shared/lib/finance-error-messages"
+import { translateFinanceError } from "@/src/modules/finance/shared/lib/query/finance-error-messages"
 import type { FinanceStatementImport } from "@/src/modules/finance/shared/types/entities"
 import {
   Alert,

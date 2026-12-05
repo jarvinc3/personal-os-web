@@ -6,7 +6,7 @@ import { CardBalanceSheet } from "@/src/modules/finance/catalog"
 import { ReconciliationSheet } from "@/src/modules/finance/reconciliation"
 import { InstrumentHistorySheet } from "@/src/modules/finance/shared/components/instrument-history-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCard,
   FinanceCardStatement,

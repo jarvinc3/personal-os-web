@@ -10,7 +10,7 @@ import {
   productDetailHref,
   reconciliationProductHref,
 } from "@/src/modules/finance/reconciliation/lib/reconciliation-links"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,

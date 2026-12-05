@@ -1,6 +1,6 @@
 "use client"
 
-import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/locale-options"
+import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 
 import { useProfile } from "./use-profile"
 

@@ -6,7 +6,7 @@ import { useReviewRequiredCount } from "@/src/modules/intelligence/hooks/use-ai-
 import {
   ALL_MESSAGE_STATUSES,
   type MessageStatusFilter,
-} from "@/src/modules/intelligence/message-filters"
+} from "@/src/modules/intelligence/lib/messages/message-filters"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { useState } from "react"
 

@@ -2,7 +2,7 @@
 
 import { WipeBranchList } from "@/src/modules/settings/components/wipe-branch-list"
 import type { DataBranchesQuery } from "@/src/modules/settings/hooks/use-data-branches"
-import type { WipeSection } from "@/src/modules/settings/lib/wipe-branches"
+import type { WipeSection } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import type { DataBranch } from "@/src/modules/settings/types/wipe.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {

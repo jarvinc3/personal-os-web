@@ -5,7 +5,7 @@ import {
   importReviewReceivedLabel,
   importReviewRows,
 } from "@/src/modules/finance/imports-review/lib/import-review-view"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entities"
 import { Card } from "@/src/shared/components/ui/card"
 import {

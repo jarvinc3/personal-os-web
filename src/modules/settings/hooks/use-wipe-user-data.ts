@@ -5,13 +5,13 @@ import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { clearPrefs } from "@/src/modules/keep-awake"
 import { AuthServiceError, translateAuthError } from "@/src/modules/auth"
 import { DATA_BRANCHES_QUERY_KEY } from "@/src/modules/settings/hooks/use-data-branches"
-import { wipeSummary } from "@/src/modules/settings/lib/wipe-summary"
+import { wipeSummary } from "@/src/modules/settings/lib/wipe/wipe-summary"
 import {
   SETTINGS_DEFAULTS_BRANCH,
   type WipeUserDataResult,
 } from "@/src/modules/settings/types/wipe.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 /** Duración del aviso: el cierre de la hoja no debe taparlo. */

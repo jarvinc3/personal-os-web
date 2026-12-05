@@ -6,10 +6,10 @@ import { apiDelete, apiGet } from "@/src/config/api-client"
 import {
   viewSuggestionQueryString,
   type ViewSuggestionScope,
-} from "@/src/modules/intelligence/lib/view-suggestions"
+} from "@/src/modules/intelligence/lib/suggestions/view-suggestions"
 import type { ViewSuggestionsList } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useAppStore } from "@/src/shared/store/app-store"
 
 export const VIEW_SUGGESTIONS_QUERY_KEY = [

@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { InstitutionDeck } from "@/src/modules/finance/products/components/institution-deck"
 import { INSTITUTION_CARD_HEIGHT_CLASS } from "@/src/modules/finance/products/components/institution-wallet-card"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 
 const DISPLAY: FinanceMoneyDisplay = {
   currency: "DOP",

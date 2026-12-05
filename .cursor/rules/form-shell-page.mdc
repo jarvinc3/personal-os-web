@@ -25,6 +25,6 @@ Un formulario que ocupa una ruta se envuelve en `FormShell` (`src/shared/compone
 </FormShell>
 ```
 
-Molde: `src/modules/finance/transactions/components/transaction-form.tsx` y `transfer-form.tsx`.
+Molde: `src/modules/finance/transactions/components/transaction-form/transaction-form.tsx` y `transfer-form.tsx`.
 
 Rompe la regla: `src/modules/settings/components/module-settings/*-module-settings-form.tsx` deja el botón al final del `form`, sin barra fija. Se migra cuando se toque.

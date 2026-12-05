@@ -8,8 +8,8 @@ import {
 import {
   roundDecimal,
   sumDecimals,
-} from "@/src/modules/finance/shared/lib/decimal"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/decimal"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities"
 import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 

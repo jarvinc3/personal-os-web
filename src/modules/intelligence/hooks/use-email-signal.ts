@@ -1,7 +1,7 @@
 "use client"
 
 import { ApiError, apiGet } from "@/src/config/api-client"
-import { emailSignalId } from "@/src/modules/intelligence/signals"
+import { emailSignalId } from "@/src/modules/intelligence/lib/messages/signals"
 import type { EmailSignal } from "@/src/modules/intelligence/types/signal.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useAppStore } from "@/src/shared/store/app-store"

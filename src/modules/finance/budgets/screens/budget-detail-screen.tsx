@@ -13,27 +13,27 @@ import {
   useBudgetTransactions,
   useDeleteBudget,
   useRestoreBudget,
-} from "@/src/modules/finance/shared/hooks/use-budgets"
-import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { budgetPctUsed } from "@/src/modules/finance/shared/lib/budget-payloads"
+} from "@/src/modules/finance/shared/hooks/planning/use-budgets"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { budgetPctUsed } from "@/src/modules/finance/shared/lib/planning/budget-payloads"
 import {
   BUDGET_LIST_QUERY_KEYS,
   budgetDetailQueryKey,
   budgetTransactionsQueryKey,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
-import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/budgets-query"
-import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/category-tree"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/planning/budgets-query"
+import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money"
-import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
@@ -63,14 +63,14 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   ChartPieIcon,
   MoreVerticalIcon,

@@ -2,20 +2,20 @@ import type {
   PlanningProgressBadge,
   PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress-card"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   remainingCaption,
   withCurrency,
-} from "@/src/modules/finance/shared/lib/planning-captions"
+} from "@/src/modules/finance/shared/lib/planning/planning-captions"
 import {
   amountRatioPct,
   joinPlanningCaption,
-} from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
 
 export type GoalCardModel = {

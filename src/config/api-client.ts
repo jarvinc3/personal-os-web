@@ -10,7 +10,10 @@ import type { ApiErrorBody } from "@/src/config/api-client.utils"
 import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { API_BASE_URL } from "@/src/shared/constants/api-endpoints"
 import { authEvents } from "@/src/shared/events/auth-events"
-import { logApiError, logApiRequest } from "@/src/shared/lib/log-api-error"
+import {
+  logApiError,
+  logApiRequest,
+} from "@/src/shared/lib/feedback/log-api-error"
 export { ApiError } from "@/src/config/api-client.utils"
 
 type ApiEnvelope<T> = {

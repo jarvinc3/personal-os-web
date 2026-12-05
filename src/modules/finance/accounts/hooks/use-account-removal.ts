@@ -1,20 +1,20 @@
 "use client"
 
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   FINANCE_POSITION_LIST_QUERY_KEYS,
   instrumentHistoryQueryKey,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import {
   useArchiveAccount,
   useDeleteAccount,
   useRestoreAccount,
   useUnarchiveAccount,
-} from "@/src/modules/finance/shared/hooks/use-accounts"
+} from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"

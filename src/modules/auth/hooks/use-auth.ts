@@ -20,7 +20,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useAppStore } from "@/src/shared/store/app-store"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 export function useAuth() {
   const queryClient = useQueryClient()

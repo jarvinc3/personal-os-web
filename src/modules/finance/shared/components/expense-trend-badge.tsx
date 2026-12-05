@@ -4,7 +4,7 @@ import type {
   FinanceExpenseTrend,
   FinanceExpenseTrendDirection,
   FinanceExpenseTrendTone,
-} from "@/src/modules/finance/shared/lib/finance-home-month"
+} from "@/src/modules/finance/shared/lib/planning/finance-home-month"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Minus, TrendingDown, TrendingUp, type LucideIcon } from "lucide-react"
 

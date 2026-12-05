@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/src/shared/components/ui/button"
-import { ERROR_MESSAGES } from "@/src/shared/lib/error-messages"
+import { ERROR_MESSAGES } from "@/src/shared/lib/feedback/error-messages"
 import { RefreshCwIcon, TriangleAlertIcon } from "lucide-react"
 import {
   Empty,

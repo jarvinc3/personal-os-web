@@ -2,7 +2,7 @@
 
 import { GoalCard } from "@/src/modules/finance/savings-goals"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"

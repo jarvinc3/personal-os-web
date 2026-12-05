@@ -1,5 +1,5 @@
 import { CardVisual } from "@/src/modules/finance/cards/components/card-visual"
-import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/card-balances"
+import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
 import {
   galleryCheckingAccount,

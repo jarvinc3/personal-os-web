@@ -3,8 +3,8 @@ export { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-met
 export { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 export { EditQuietHoursSheet } from "@/src/modules/settings/components/sheets/edit-quiet-hours-sheet"
 export { WipeDataSheet } from "@/src/modules/settings/components/sheets/wipe-data-sheet"
-export { normalizeUserPreferences } from "@/src/modules/settings/lib/normalize-preferences"
-export { isWithinQuietHours } from "@/src/modules/settings/lib/quiet-hours"
+export { normalizeUserPreferences } from "@/src/modules/settings/lib/preferences/normalize-preferences"
+export { isWithinQuietHours } from "@/src/modules/settings/lib/preferences/quiet-hours"
 export type {
   NotificationChannelPreferences,
   NotificationsPreference,
@@ -20,7 +20,7 @@ export { useApplyAppearancePreference } from "@/src/modules/settings/hooks/use-a
 export { useDeleteAccount } from "@/src/modules/settings/hooks/use-delete-account"
 export { useModuleSheetEnable } from "@/src/modules/settings/hooks/use-module-sheet-enable"
 export { useModuleSheetNav } from "@/src/modules/settings/hooks/use-module-sheet-nav"
-export { mergeUserPreferences } from "@/src/modules/settings/lib/merge-user-preferences"
+export { mergeUserPreferences } from "@/src/modules/settings/lib/preferences/merge-user-preferences"
 export { useProfile } from "@/src/modules/settings/hooks/use-profile"
 export { useUserModuleConfig } from "@/src/modules/settings/hooks/use-user-module-config"
 export { useWipeUserData } from "@/src/modules/settings/hooks/use-wipe-user-data"

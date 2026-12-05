@@ -1,16 +1,16 @@
 "use client"
 
-import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/institution-stack"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceBalanceSheetCurrencyGroup } from "@/src/modules/finance/shared/types/entities"
 import {
   formatCompactFinanceAmount,
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   buildRingStackSlices,
   hasDrawableRingBalance,
-} from "@/src/modules/finance/shared/lib/ring-stack"
+} from "@/src/modules/finance/shared/lib/instruments/ring-stack"
 import {
   currencyGroupFor,
   currencyWithBalance,

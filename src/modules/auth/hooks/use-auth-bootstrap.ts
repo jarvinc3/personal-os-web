@@ -11,7 +11,7 @@ import { authEvents } from "@/src/shared/events/auth-events"
 import { useAppStore } from "@/src/shared/store/app-store"
 import type { Session } from "@supabase/supabase-js"
 import { useEffect, useRef } from "react"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 const AUTH_CALLBACK_DEFER_MS = 0
 const BOOTSTRAP_FALLBACK_MS = 3_000

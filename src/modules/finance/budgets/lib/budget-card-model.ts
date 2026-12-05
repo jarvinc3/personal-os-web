@@ -2,14 +2,14 @@ import type {
   PlanningProgressBadge,
   PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress-card"
-import { budgetPctUsed } from "@/src/modules/finance/shared/lib/budget-payloads"
-import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/budgets-query"
+import { budgetPctUsed } from "@/src/modules/finance/shared/lib/planning/budget-payloads"
+import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/planning/budgets-query"
 import {
   formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
-import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning-lists"
+} from "@/src/modules/finance/shared/lib/money/money"
+import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
   type FinanceBudget,

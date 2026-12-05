@@ -17,38 +17,38 @@ export { CurrencyFlag } from "./shared/components/currency-flag"
 export { CurrencyPickerSheet } from "./shared/components/pickers/currency-picker-sheet"
 export { FinanceMoneyField } from "./shared/components/forms/money-field"
 
-export { useAccounts } from "./shared/hooks/use-accounts"
-export { useAnalyticsSummary } from "./shared/hooks/use-analytics"
-export { useBalanceSheet } from "./shared/hooks/use-balance-sheet"
-export { useBudgets } from "./shared/hooks/use-budgets"
-export { useCards } from "./shared/hooks/use-cards"
-export { useCategories } from "./shared/hooks/use-categories"
-export { useExchangeRates } from "./shared/hooks/use-exchange-rates"
-export { useFinanceEnabled } from "./shared/hooks/use-finance-enabled"
-export { useInstitutions } from "./shared/hooks/use-institutions"
+export { useAccounts } from "./shared/hooks/accounts/use-accounts"
+export { useAnalyticsSummary } from "./shared/hooks/query/use-analytics"
+export { useBalanceSheet } from "./shared/hooks/accounts/use-balance-sheet"
+export { useBudgets } from "./shared/hooks/planning/use-budgets"
+export { useCards } from "./shared/hooks/instruments/use-cards"
+export { useCategories } from "./shared/hooks/accounts/use-categories"
+export { useExchangeRates } from "./shared/hooks/money/use-exchange-rates"
+export { useFinanceEnabled } from "./shared/hooks/query/use-finance-enabled"
+export { useInstitutions } from "./shared/hooks/accounts/use-institutions"
 export { InstitutionWalletCard } from "./products/components/institution-wallet-card"
 export {
   MovementRow,
   TransactionMovementRow,
-} from "./transactions/components/transaction-movement-row"
+} from "./transactions/components/transaction-detail/transaction-movement-row"
 export {
   buildInstitutionCardFromCatalog,
   buildPlainInstitutionCard,
 } from "./products/lib/institution-card"
-export { useLoans } from "./shared/hooks/use-loans"
-export { useReceivables } from "./shared/hooks/use-receivables"
-export { useSavingsGoals } from "./shared/hooks/use-savings-goals"
-export { useTransactions } from "./shared/hooks/use-transactions"
+export { useLoans } from "./shared/hooks/instruments/use-loans"
+export { useReceivables } from "./shared/hooks/planning/use-receivables"
+export { useSavingsGoals } from "./shared/hooks/planning/use-savings-goals"
+export { useTransactions } from "./shared/hooks/transactions/use-transactions"
 
-export { currencyDisplayName } from "./shared/lib/currency-display-name"
-export { normalizeTrackedCurrencies } from "./shared/lib/finance-currency"
+export { currencyDisplayName } from "./shared/lib/currency/currency-display-name"
+export { normalizeTrackedCurrencies } from "./shared/lib/currency/finance-currency"
 export {
   formatFinanceAmount,
   formatFinanceMoney,
   parseFinanceMoney,
-} from "./shared/lib/money"
-export type { FinanceMoneyDisplay } from "./shared/lib/money"
-export { formatFinanceDateTimeLabel } from "./shared/lib/ledger-form"
+} from "./shared/lib/money/money"
+export type { FinanceMoneyDisplay } from "./shared/lib/money/money"
+export { formatFinanceDateTimeLabel } from "./shared/lib/ledger/ledger-form"
 
 export type * from "./shared/types/api"
 export type { FinanceBalanceSheetSlice } from "./shared/types/entities"

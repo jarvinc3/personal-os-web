@@ -24,7 +24,7 @@ import {
 } from "@/src/shared/components/ui/radio-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { LayersIcon, SaveIcon, XIcon } from "lucide-react"
 
 export function EditAppearanceStyleSheet({

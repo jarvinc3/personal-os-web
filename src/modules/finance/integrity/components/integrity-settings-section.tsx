@@ -5,15 +5,15 @@ import { RefreshCwIcon } from "lucide-react"
 import {
   useFinanceIntegrity,
   useRecalculateBalance,
-} from "@/src/modules/finance/shared/hooks/use-integrity"
-import { recalculationPayload } from "@/src/modules/finance/shared/lib/integrity"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
+import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { BalanceIntegrityAlert } from "@/src/modules/finance/integrity/components/balance-integrity-alert"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type FinanceIntegritySettingsSectionProps = {
   enabled: boolean

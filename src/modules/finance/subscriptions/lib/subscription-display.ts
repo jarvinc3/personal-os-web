@@ -6,7 +6,7 @@ import {
   moneySign,
   signedFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBillingCycle,
   FinanceSubscription,

@@ -1,13 +1,13 @@
 "use client"
 
 import { FINANCE_NAV_ITEMS } from "@/src/modules/finance/shared/constants/nav"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   prefetchFinanceCategories,
   prefetchFinanceCurrentMonth,
   prefetchFinancePlanning,
   scheduleIdle,
-} from "@/src/modules/finance/shared/lib/finance-prefetch"
+} from "@/src/modules/finance/shared/lib/query/finance-prefetch"
 import { ModuleSectionLayout } from "@/src/shared/components/shell/module-section-layout"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useQueryClient } from "@tanstack/react-query"

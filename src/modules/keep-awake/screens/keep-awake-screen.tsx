@@ -29,7 +29,7 @@ import {
 import { getKeepAwakeCopy } from "@/src/modules/keep-awake/lib/session-status"
 import { Button } from "@/src/shared/components/ui/button"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { formatClockTimeFromDate } from "@/src/shared/lib/date-format"
+import { formatClockTimeFromDate } from "@/src/shared/lib/format/date-format"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { Bell, Copy } from "lucide-react"
 import { useSyncExternalStore } from "react"

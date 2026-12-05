@@ -6,17 +6,17 @@ import {
   LOAN_LIST_QUERY_KEYS,
   loanInstallmentsQueryKey,
   loanScheduleQueryKey,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   useArchiveLoan,
   useDeleteLoan,
   useRestoreLoan,
   useUnarchiveLoan,
-} from "@/src/modules/finance/shared/hooks/use-loans"
+} from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import type { FinanceLoan } from "@/src/modules/finance/shared/types/entities"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"

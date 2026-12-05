@@ -7,7 +7,7 @@ import {
   duplicateReasonLabel,
   hasSuggestedCategory,
 } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
   FinanceMerchant,

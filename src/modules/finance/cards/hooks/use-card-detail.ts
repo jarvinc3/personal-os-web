@@ -1,27 +1,27 @@
 "use client"
 
 import { buildCardDetailView } from "@/src/modules/finance/cards/lib/card-detail-view"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCardStatements } from "@/src/modules/finance/shared/hooks/use-card-statements"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCardStatements } from "@/src/modules/finance/shared/hooks/instruments/use-card-statements"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useFinanceIntegrity,
   useRecalculateBalance,
-} from "@/src/modules/finance/shared/hooks/use-integrity"
-import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/use-reconciliations"
+} from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
+import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/finance-query-options"
-import { recalculationPayload } from "@/src/modules/finance/shared/lib/integrity"
-import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/month-window"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
+import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
+import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window"
 import type {
   FinanceBalanceDrift,
   FinanceCardStatement,
 } from "@/src/modules/finance/shared/types/entities"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 export type CardDetailStatements = {
   items: readonly FinanceCardStatement[]

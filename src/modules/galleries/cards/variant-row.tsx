@@ -1,6 +1,6 @@
 "use client"
 
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { useGalleryTap } from "@/src/modules/galleries/cards/gallery-tap"
 import type { GalleryVariant } from "@/src/modules/galleries/cards/variants/types"
 import { Badge } from "@/src/shared/components/ui/badge"

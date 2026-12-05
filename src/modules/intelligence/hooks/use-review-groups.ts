@@ -5,7 +5,7 @@ import {
   EVIDENCE_QUERY_KEY,
   REVIEW_GROUPS_QUERY_KEY,
 } from "@/src/modules/intelligence/constants/query-keys"
-import { REVIEW_GROUPS_PAGE_SIZE } from "@/src/modules/intelligence/review-groups"
+import { REVIEW_GROUPS_PAGE_SIZE } from "@/src/modules/intelligence/lib/review/review-groups"
 import type {
   AiReviewGroupsPage,
   AiReviewGroupVerificationInput,

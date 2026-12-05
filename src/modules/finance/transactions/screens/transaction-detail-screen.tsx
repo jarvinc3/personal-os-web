@@ -9,12 +9,12 @@ import {
 } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/use-accounts"
-import { useCards } from "@/src/modules/finance/shared/hooks/use-cards"
-import { useCategories } from "@/src/modules/finance/shared/hooks/use-categories"
-import { useMerchant } from "@/src/modules/finance/shared/hooks/use-merchants"
-import { useUnlinkTransaction } from "@/src/modules/finance/shared/hooks/use-transaction-link"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useMerchant } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
+import { useUnlinkTransaction } from "@/src/modules/finance/shared/hooks/transactions/use-transaction-link"
 import {
   useConfirmTransaction,
   useConfirmTransfer,
@@ -27,36 +27,36 @@ import {
   useTransaction,
   useUnconfirmTransaction,
   useUnconfirmTransfer,
-} from "@/src/modules/finance/shared/hooks/use-transactions"
+} from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import {
   financeErrorMessage,
   financeLoadErrorMessage,
-} from "@/src/modules/finance/shared/lib/finance-error"
+} from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   FINANCE_POSITION_LIST_QUERY_KEYS,
   transactionDetailQueryKey,
-} from "@/src/modules/finance/shared/lib/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money"
+} from "@/src/modules/finance/shared/lib/money/money"
 import {
   formatTransactionDate,
   isTransferTransaction,
-} from "@/src/modules/finance/shared/lib/transactions-query"
-import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/link-transaction-sheet"
-import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail-facts"
-import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail-header"
-import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-signal-trace"
+} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/transaction-detail/link-transaction-sheet"
+import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-facts"
+import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-header"
+import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-signal-trace"
 import {
   TransactionDetailLinks,
   TransactionDuplicateAlert,
-} from "@/src/modules/finance/transactions/components/transaction-detail-links"
-import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-reversal-notice"
+} from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
+import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-reversal-notice"
 import {
   transactionDetailActions,
   type TransactionDetailAction,
-} from "@/src/modules/finance/transactions/lib/transaction-detail"
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   AlertDialog,
@@ -75,9 +75,9 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { TAB_QUERY_KEY } from "@/src/shared/hooks/use-tabs-behavior"
-import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/accent-gradient"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
-import { appToast } from "@/src/shared/lib/app-toast"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
   ArrowLeftRightIcon,
   CheckIcon,

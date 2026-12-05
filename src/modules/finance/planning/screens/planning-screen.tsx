@@ -9,7 +9,7 @@ import {
   type PlanningTab,
 } from "@/src/modules/finance/planning/lib/planning-tabs"
 import { readShareMode } from "@/src/modules/finance/planning/lib/receivable-share-mode"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/use-finance-enabled"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useSearchParams } from "next/navigation"
 import { useState } from "react"
 

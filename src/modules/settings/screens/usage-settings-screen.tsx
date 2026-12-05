@@ -18,7 +18,7 @@ import { useUsageResetRefresh } from "@/src/modules/settings/hooks/use-usage-res
 import {
   resolveUsageChartSeries,
   resolveUsageRangeDays,
-} from "@/src/modules/settings/lib/usage-range"
+} from "@/src/modules/settings/lib/preferences/usage-range"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import {
   ToggleGroup,

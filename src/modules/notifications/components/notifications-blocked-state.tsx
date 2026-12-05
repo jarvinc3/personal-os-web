@@ -6,7 +6,7 @@ import type { NotificationsScreenState } from "@/src/modules/notifications/lib/n
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import { ERROR_MESSAGES } from "@/src/shared/lib/error-messages"
+import { ERROR_MESSAGES } from "@/src/shared/lib/feedback/error-messages"
 import { SettingsIcon } from "lucide-react"
 
 const LOADING_SECTIONS = 2

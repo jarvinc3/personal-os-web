@@ -1,4 +1,4 @@
-import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities"
 import { roundToCents } from "./loan-wizard.ts"
 

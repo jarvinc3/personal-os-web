@@ -21,8 +21,8 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { formatElapsed } from "@/src/modules/keep-awake/lib/format-elapsed"
-import { appToast } from "@/src/shared/lib/app-toast"
-import { formatClockTimeFromDate } from "@/src/shared/lib/date-format"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { formatClockTimeFromDate } from "@/src/shared/lib/format/date-format"
 import {
   getHistorySnapshot,
   getServerHistorySnapshot,

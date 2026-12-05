@@ -4,11 +4,11 @@ import { useSearchParams } from "next/navigation"
 import { useMemo } from "react"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { TransactionFormBody } from "@/src/modules/finance/transactions/components/transaction-form-body"
+import { TransactionFormBody } from "@/src/modules/finance/transactions/components/transaction-form/transaction-form-body"
 import {
   parseTransactionPrefill,
   readTransactionPrefillQuery,
-} from "@/src/modules/finance/transactions/lib/transaction-prefill"
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-prefill"
 import {
   internalReturnPath,
   parseTransactionFormType,

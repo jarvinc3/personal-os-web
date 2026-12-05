@@ -601,7 +601,7 @@ Queries independientes se declaran juntas y corren en paralelo. `enabled` espera
 
 Después de una mutación, invalida las keys que esa escritura dejó viejas. No copies la respuesta a un `useState` paralelo “para que la lista se entere”.
 
-El dinero que llega del API es string. Se parsea a number solo para editar o escribir, con `parseFinanceMoney` y el resto de `src/modules/finance/shared/lib/money.ts`. No sumes monedas distintas en el cliente. La decisión está en [docs/decisions/ADR-002-money-strings.md](docs/decisions/ADR-002-money-strings.md).
+El dinero que llega del API es string. Se parsea a number solo para editar o escribir, con `parseFinanceMoney` y el resto de `src/modules/finance/shared/lib/money/money.ts`. No sumes monedas distintas en el cliente. La decisión está en [docs/decisions/ADR-002-money-strings.md](docs/decisions/ADR-002-money-strings.md).
 
 ## Formularios
 
