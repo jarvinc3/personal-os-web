@@ -31,6 +31,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import {
   Marker,
@@ -61,7 +62,7 @@ export const listasDemos: GalleryDemoMap = {
       <ItemDescription>12 movimientos</ItemDescription>
     </ItemContent>
     <ItemActions>
-      <span className="text-sm font-semibold">Hoy</span>
+      <ItemValue>Hoy</ItemValue>
     </ItemActions>
   </Item>
   <Item variant="outline">
@@ -98,7 +99,7 @@ export const listasDemos: GalleryDemoMap = {
               <ItemDescription>12 movimientos</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <span className="text-sm font-semibold">Hoy</span>
+              <ItemValue>Hoy</ItemValue>
             </ItemActions>
           </Item>
           <Item variant="outline">

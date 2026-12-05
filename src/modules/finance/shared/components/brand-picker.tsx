@@ -13,11 +13,12 @@ import {
 } from "@/src/shared/components/ui/input-group"
 import {
   Item,
+  ItemActions,
   ItemContent,
-  ItemDescription,
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { SearchIcon } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -107,10 +108,12 @@ export function BrandPicker({ onSelect }: BrandPickerProps) {
               </ItemMedia>
               <ItemContent className="min-w-0 gap-0">
                 <ItemTitle className="w-full">{brand.name}</ItemTitle>
-                <ItemDescription className="text-xs">
-                  {brand.domain}
-                </ItemDescription>
               </ItemContent>
+              <ItemActions>
+                <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
+                  {brand.domain}
+                </ItemValue>
+              </ItemActions>
             </Item>
           ))}
         </ItemGroup>

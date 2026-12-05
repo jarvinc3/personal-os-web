@@ -28,6 +28,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -102,11 +103,11 @@ function ReversalLeg({ leg, roleLabel, display, isLast }: ReversalLegProps) {
     >
       <ItemContent>
         <ItemTitle>{roleLabel}</ItemTitle>
-        <ItemDescription className="truncate text-xs">
-          {`${detail} · ${formatFinanceDateTimeLabel(leg.transactionDate, display.locale)} · ${reversalSourceLabel(leg.source)}`}
-        </ItemDescription>
       </ItemContent>
       <ItemActions>
+        <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
+          {`${detail} · ${formatFinanceDateTimeLabel(leg.transactionDate, display.locale)} · ${reversalSourceLabel(leg.source)}`}
+        </ItemValue>
         <span className="text-sm font-semibold tabular-nums">
           {
             <span
@@ -161,11 +162,11 @@ function ScheduledCommitments({
             </ItemMedia>
             <ItemContent>
               <ItemTitle>{commitment.name}</ItemTitle>
-              <ItemDescription className="wrap-break-words line-clamp-none text-xs whitespace-normal">
-                {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
-              </ItemDescription>
             </ItemContent>
             <ItemActions>
+              <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
+                {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
+              </ItemValue>
               <span className="flex flex-col items-end gap-1">
                 <Money
                   value={commitment.amount}

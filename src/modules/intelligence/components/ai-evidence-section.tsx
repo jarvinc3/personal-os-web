@@ -78,6 +78,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { appToast } from "@/src/shared/lib/app-toast"
@@ -389,11 +390,11 @@ export function AiEvidenceSection({
                   </ItemMedia>
                   <ItemContent>
                     <ItemTitle>{`${analysisRunModeLabel(run.mode)} · ${analysisRunStatusLabel(run.status)}`}</ItemTitle>
-                    <ItemDescription className="truncate text-xs">
-                      {`Proceso ${run.pipelineVersion} · ${run.observationSequence} observaciones · ${run.verificationSequence} verificaciones`}
-                    </ItemDescription>
                   </ItemContent>
                   <ItemActions>
+                    <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[20rem] md:text-right">
+                      {`Proceso ${run.pipelineVersion} · ${run.observationSequence} observaciones · ${run.verificationSequence} verificaciones`}
+                    </ItemValue>
                     <span className="text-sm font-semibold tabular-nums">
                       {run.completedAt
                         ? formatDateTime(run.completedAt, formatLocale)

@@ -27,6 +27,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Switch } from "@/src/shared/components/ui/switch"
 import { ChevronRightIcon } from "lucide-react"
@@ -191,20 +192,18 @@ function NotificationsSettingsScreenBody() {
                   />
                 </ItemMedia>
                 <ItemContent className="gap-0.5">
-                  <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                    <ItemTitle className="text-sm font-normal md:text-base">
-                      Rango horario
-                    </ItemTitle>
-                    <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                      {formatTimeRange({
-                        start: quietHours.start,
-                        end: quietHours.end,
-                        locale,
-                      })}
-                    </ItemDescription>
-                  </div>
+                  <ItemTitle className="text-sm font-normal md:text-base">
+                    Rango horario
+                  </ItemTitle>
                 </ItemContent>
                 <ItemActions>
+                  <ItemValue className="text-xs">
+                    {formatTimeRange({
+                      start: quietHours.start,
+                      end: quietHours.end,
+                      locale,
+                    })}
+                  </ItemValue>
                   <ChevronRightIcon className="size-4.5 text-muted-foreground" />
                 </ItemActions>
               </Item>

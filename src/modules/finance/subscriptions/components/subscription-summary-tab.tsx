@@ -20,6 +20,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import Link from "next/link"
@@ -77,11 +78,11 @@ export function SubscriptionSummaryTab({
         <Item variant="plain">
           <ItemContent>
             <ItemTitle>{"Próximo cobro"}</ItemTitle>
-            <ItemDescription className="truncate text-xs">
-              {formatCalendarDate(subscription.nextBillingDate, money.locale)}
-            </ItemDescription>
           </ItemContent>
           <ItemActions>
+            <ItemValue className="text-xs">
+              {formatCalendarDate(subscription.nextBillingDate, money.locale)}
+            </ItemValue>
             <span className="text-sm font-semibold tabular-nums">
               {nextChargeLabel(subscription.daysUntil)}
             </span>

@@ -19,6 +19,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
@@ -81,25 +82,16 @@ export function ReviewQueueRow({
         <ItemTitle className="line-clamp-2 break-words">
           {message.subject || "(sin asunto)"}
         </ItemTitle>
-        <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-          <span className="flex flex-col gap-0.5">
-            <span>
-              {message.fromAddress} ·{" "}
-              {formatDateTime(message.receivedAt, formatLocale)} · #
-              {shortMessageId(message.id)}
-            </span>
-            <span>
-              Tipo semántico: {semanticType} · Confianza: {confidence}
-            </span>
-            {verification ? (
-              <span className="text-foreground">
-                {describeReviewVerification(verification, formatLocale)}
-              </span>
-            ) : null}
-          </span>
-        </ItemDescription>
+        {verification ? (
+          <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
+            {describeReviewVerification(verification, formatLocale)}
+          </ItemDescription>
+        ) : null}
       </ItemContent>
       <ItemActions>
+        <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[20rem] md:text-right">
+          {`${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)} · #${shortMessageId(message.id)} · Tipo: ${semanticType} · Confianza: ${confidence}`}
+        </ItemValue>
         <ChevronRightIcon
           className="size-4 shrink-0 text-muted-foreground"
           aria-hidden

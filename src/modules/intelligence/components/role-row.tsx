@@ -10,9 +10,9 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { UserRound } from "lucide-react"
@@ -42,11 +42,11 @@ export function RoleRow({
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{roleAccountName(account)}</ItemTitle>
-        <ItemDescription className="truncate text-xs">
-          {`${account.email} · ${ROLE_LABELS[account.role]}`}
-        </ItemDescription>
       </ItemContent>
       <ItemActions>
+        <ItemValue className="hidden max-w-[16rem] truncate text-xs md:block">
+          {`${account.email} · ${ROLE_LABELS[account.role]}`}
+        </ItemValue>
         <div className="flex flex-col items-end gap-1">
           <label className="sr-only" htmlFor={`role-${account.id}`}>
             Rol para {account.email}

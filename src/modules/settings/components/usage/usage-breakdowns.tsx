@@ -12,10 +12,12 @@ import {
 import { Card } from "@/src/shared/components/ui/card"
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemGroup,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 
 type UsageBreakdownsProps = {
@@ -100,18 +102,18 @@ function UsageBreakdownRow({ label, bucket, locale }: UsageBreakdownRowProps) {
   return (
     <Item variant="plain" className="min-h-[52px] px-3 py-3">
       <ItemContent className="gap-0.5">
-        <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-          <ItemTitle className="text-sm font-normal md:text-base">
-            {label}
-          </ItemTitle>
-          <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-            {bucket.calls === 1 ? "1 llamada" : `${calls} llamadas`}
-          </ItemDescription>
-        </div>
+        <ItemTitle className="text-sm font-normal md:text-base">
+          {label}
+        </ItemTitle>
         <ItemDescription className="text-xs">
           {`${formatUsageCount(usageTotalTokens(bucket), locale)} tokens · ${formatUsageCost(bucket.costUsd, locale)}`}
         </ItemDescription>
       </ItemContent>
+      <ItemActions>
+        <ItemValue className="text-xs">
+          {bucket.calls === 1 ? "1 llamada" : `${calls} llamadas`}
+        </ItemValue>
+      </ItemActions>
     </Item>
   )
 }

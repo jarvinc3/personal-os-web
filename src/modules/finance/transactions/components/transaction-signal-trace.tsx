@@ -3,9 +3,9 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import Link from "next/link"
@@ -43,10 +43,12 @@ export function TransactionSignalTrace({
           <ItemTitle className="line-clamp-2 break-words">
             {"Señal de correo"}
           </ItemTitle>
-          <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-            {`ID ${trace.signalId}`}
-          </ItemDescription>
         </ItemContent>
+        <ItemActions>
+          <ItemValue className="max-w-[50vw] truncate text-xs md:max-w-[18rem] md:text-right">
+            {`ID ${trace.signalId}`}
+          </ItemValue>
+        </ItemActions>
       </Item>
       {trace.sourceEmailMessageId ? (
         <Item
@@ -65,11 +67,11 @@ export function TransactionSignalTrace({
           </ItemMedia>
           <ItemContent>
             <ItemTitle>{"Correo de origen"}</ItemTitle>
-            <ItemDescription className="truncate text-xs">
-              {trace.sourceEmailMessageId}
-            </ItemDescription>
           </ItemContent>
           <ItemActions>
+            <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
+              {trace.sourceEmailMessageId}
+            </ItemValue>
             <span className="text-sm font-semibold tabular-nums">
               {"Ver correo"}
             </span>

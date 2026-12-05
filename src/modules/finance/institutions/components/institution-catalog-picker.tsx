@@ -18,11 +18,12 @@ import { Button } from "@/src/shared/components/ui/button"
 import { Card } from "@/src/shared/components/ui/card"
 import {
   Item,
+  ItemActions,
   ItemContent,
-  ItemDescription,
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import {
   ToggleGroup,
@@ -102,11 +103,13 @@ export function InstitutionCatalogPicker({
             </ItemMedia>
             <ItemContent className="min-w-0">
               <ItemTitle className="w-full">{entry.name}</ItemTitle>
-              <ItemDescription className="truncate text-xs">
+            </ItemContent>
+            <ItemActions>
+              <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
                 {FINANCE_INSTITUTION_TYPE_LABEL[entry.type]} ·{" "}
                 {countryName(entry.country)}
-              </ItemDescription>
-            </ItemContent>
+              </ItemValue>
+            </ItemActions>
           </Item>
         ))}
       </ItemGroup>

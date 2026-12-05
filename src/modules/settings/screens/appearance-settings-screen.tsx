@@ -25,6 +25,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
@@ -150,19 +151,17 @@ function AppearanceSettingsScreenBody() {
                     />
                   </ItemMedia>
                   <ItemContent className="gap-0.5">
-                    <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                      <ItemTitle className="text-sm font-normal md:text-base">
-                        {label}
-                      </ItemTitle>
-                      <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                        {value}
-                      </ItemDescription>
-                    </div>
+                    <ItemTitle className="text-sm font-normal md:text-base">
+                      {label}
+                    </ItemTitle>
                     <ItemDescription className="text-xs">
                       {description}
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions>
+                    <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
+                      {value}
+                    </ItemValue>
                     {trailing}
                     <ChevronRightIcon className="size-4.5 text-muted-foreground" />
                   </ItemActions>

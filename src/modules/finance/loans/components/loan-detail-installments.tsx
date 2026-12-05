@@ -27,8 +27,8 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -134,11 +134,11 @@ export function LoanDetailInstallmentList({
               >
                 <ItemContent>
                   <ItemTitle>{`Cuota ${installment.installmentNo}`}</ItemTitle>
-                  <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-                    {`Vence ${formatCalendarDate(installment.dueDate, locale)} · Capital ${formatFinanceMoney(installment.principal, money)} · Interés ${formatFinanceMoney(installment.interest, money)}`}
-                  </ItemDescription>
                 </ItemContent>
                 <ItemActions>
+                  <ItemValue className="max-w-[50vw] truncate text-xs md:max-w-[24rem] md:text-right">
+                    {`Vence ${formatCalendarDate(installment.dueDate, locale)} · Capital ${formatFinanceMoney(installment.principal, money)} · Interés ${formatFinanceMoney(installment.interest, money)}`}
+                  </ItemValue>
                   <span className="text-sm font-semibold tabular-nums">
                     {formatFinanceMoney(installment.amount, money)}
                   </span>

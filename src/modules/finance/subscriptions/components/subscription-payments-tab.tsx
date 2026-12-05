@@ -24,8 +24,8 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import Link from "next/link"
@@ -125,11 +125,11 @@ export function SubscriptionPaymentsTab({
                   currency: payment.currency,
                 })}
               </ItemTitle>
-              <ItemDescription className="truncate text-xs">
-                {`${formatCalendarDate(payment.paidAt, display.locale)} · ${PAYMENT_SOURCE_LABEL[payment.source]}`}
-              </ItemDescription>
             </ItemContent>
             <ItemActions>
+              <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
+                {`${formatCalendarDate(payment.paidAt, display.locale)} · ${PAYMENT_SOURCE_LABEL[payment.source]}`}
+              </ItemValue>
               <LinkPendingOverlay />
             </ItemActions>
           </Item>

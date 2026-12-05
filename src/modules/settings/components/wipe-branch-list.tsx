@@ -19,6 +19,7 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { ChevronRightIcon, Landmark, ListChecks, Layers } from "lucide-react"
@@ -166,16 +167,14 @@ export function WipeBranchList({
                       />
                     </ItemMedia>
                     <ItemContent className="gap-0.5">
-                      <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                        <ItemTitle className="text-sm font-normal md:text-base">
-                          Institución
-                        </ItemTitle>
-                        <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                          {balanceScopeLabel}
-                        </ItemDescription>
-                      </div>
+                      <ItemTitle className="text-sm font-normal md:text-base">
+                        Institución
+                      </ItemTitle>
                     </ItemContent>
                     <ItemActions>
+                      <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
+                        {balanceScopeLabel}
+                      </ItemValue>
                       <ChevronRightIcon className="size-4.5 text-muted-foreground" />
                     </ItemActions>
                   </Item>

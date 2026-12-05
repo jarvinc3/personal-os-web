@@ -12,9 +12,9 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { formatDateTime } from "@/src/shared/lib/date-format"
@@ -56,11 +56,11 @@ export function MessagesList({
             <ItemTitle className="line-clamp-2 break-words">
               {message.subject}
             </ItemTitle>
-            <ItemDescription className="truncate text-xs">
-              {`${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)}`}
-            </ItemDescription>
           </ItemContent>
           <ItemActions>
+            <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
+              {`${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)}`}
+            </ItemValue>
             <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
           </ItemActions>
         </Item>

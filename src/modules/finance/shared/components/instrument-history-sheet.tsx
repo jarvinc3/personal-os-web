@@ -39,9 +39,9 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
@@ -133,14 +133,14 @@ export function InstrumentHistorySheet({
                     </ItemMedia>
                     <ItemContent>
                       <ItemTitle>{instrumentHistoryLabel(item)}</ItemTitle>
-                      <ItemDescription className="truncate text-xs">
+                    </ItemContent>
+                    <ItemActions>
+                      <ItemValue className="text-xs">
                         {formatFinanceDateTimeLabel(
                           instantToZonedWallTime(item.at, timeZone),
                           display.locale
                         )}
-                      </ItemDescription>
-                    </ItemContent>
-                    <ItemActions>
+                      </ItemValue>
                       <span className="text-sm font-semibold tabular-nums">
                         {transition ?? amount ?? undefined}
                       </span>

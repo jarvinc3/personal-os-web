@@ -155,6 +155,19 @@ function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
   )
 }
 
+function ItemValue({ className, ...props }: React.ComponentProps<"p">) {
+  return (
+    <p
+      data-slot="item-value"
+      className={cn(
+        "line-clamp-1 text-left text-sm font-normal text-muted-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 function ItemActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -199,6 +212,7 @@ export {
   ItemGroup,
   ItemSeparator,
   ItemTitle,
+  ItemValue,
   ItemDescription,
   ItemHeader,
   ItemFooter,

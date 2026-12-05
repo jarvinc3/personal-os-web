@@ -21,8 +21,8 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { cn } from "@/src/shared/lib/utils"
@@ -112,16 +112,16 @@ export function ReceivableDetailSections({
                   <ItemTitle>
                     {formatFinanceMoney(payment.amount, money)}
                   </ItemTitle>
-                  <ItemDescription className="truncate text-xs">
+                </ItemContent>
+                <ItemActions>
+                  <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
                     {[
                       formatCalendarDate(payment.paidAt, locale),
                       payment.account?.name ?? "Cuenta eliminada",
                     ]
                       .filter(Boolean)
                       .join(" · ")}
-                  </ItemDescription>
-                </ItemContent>
-                <ItemActions>
+                  </ItemValue>
                   {payment.transactionId ? (
                     <Badge variant="secondary">Ingreso</Badge>
                   ) : (

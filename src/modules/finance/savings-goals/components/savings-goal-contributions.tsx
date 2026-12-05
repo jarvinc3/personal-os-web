@@ -25,6 +25,7 @@ import {
   ItemContent,
   ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { cn } from "@/src/shared/lib/utils"
@@ -139,7 +140,14 @@ export function SavingsGoalContributions({
                   <ItemTitle>
                     {formatFinanceMoney(contribution.amount, money)}
                   </ItemTitle>
-                  <ItemDescription className="truncate text-xs">
+                  {contribution.notes ? (
+                    <ItemDescription className="truncate text-xs">
+                      {contribution.notes}
+                    </ItemDescription>
+                  ) : null}
+                </ItemContent>
+                <ItemActions>
+                  <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
                     {[
                       contribution.kind === "WITHDRAWAL" ? "Retiro" : "Aporte",
                       formatCalendarDate(contribution.contributedAt, locale),
@@ -149,13 +157,10 @@ export function SavingsGoalContributions({
                             contribution.destinationAccountId
                           )
                         : null,
-                      contribution.notes ?? "",
                     ]
                       .filter(Boolean)
                       .join(" · ")}
-                  </ItemDescription>
-                </ItemContent>
-                <ItemActions>
+                  </ItemValue>
                   <Button
                     variant="ghost"
                     size="icon"

@@ -18,8 +18,8 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 
 type StatementImportLinesProps = {
@@ -57,11 +57,11 @@ export function StatementImportLines({
               >
                 <ItemContent>
                   <ItemTitle>{line.description}</ItemTitle>
-                  <ItemDescription className="truncate text-xs">
-                    {formatCalendarDate(line.date, display.locale)}
-                  </ItemDescription>
                 </ItemContent>
                 <ItemActions>
+                  <ItemValue className="text-xs">
+                    {formatCalendarDate(line.date, display.locale)}
+                  </ItemValue>
                   <span className="text-sm font-semibold tabular-nums">
                     {statementLineDisplay(display, line)}
                   </span>
@@ -96,16 +96,16 @@ export function StatementImportLines({
               >
                 <ItemContent>
                   <ItemTitle>{line.description}</ItemTitle>
-                  <ItemDescription className="truncate text-xs">
+                </ItemContent>
+                <ItemActions>
+                  <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
                     {[
                       formatCalendarDate(line.date, display.locale),
                       line.categoryName,
                     ]
                       .filter(Boolean)
                       .join(" · ")}
-                  </ItemDescription>
-                </ItemContent>
-                <ItemActions>
+                  </ItemValue>
                   <span className="text-sm font-semibold tabular-nums">
                     {statementLineDisplay(display, line)}
                   </span>

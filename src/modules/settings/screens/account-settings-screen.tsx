@@ -16,6 +16,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import {
   Avatar,
@@ -82,7 +83,7 @@ function AccountSettingsScreenBody() {
           <ItemGroup className="gap-0 divide-y divide-border/60">
             <Item
               variant="plain"
-              className="min-h-[52px] px-3 py-3"
+              className="px-3 py-3"
               render={
                 <button
                   type="button"
@@ -102,23 +103,19 @@ function AccountSettingsScreenBody() {
                 />
               </ItemMedia>
               <ItemContent className="gap-0.5">
-                <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                  <ItemTitle className="text-sm font-normal md:text-base">
-                    Perfil
-                  </ItemTitle>
-                  <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                    {displayName}
-                  </ItemDescription>
-                </div>
+                <ItemTitle className="text-sm font-normal md:text-base">
+                  Perfil
+                </ItemTitle>
                 <ItemDescription className="text-xs">
                   Nombre y foto de la cuenta.
                 </ItemDescription>
               </ItemContent>
               <ItemActions>
+                <ItemValue className="text-xs">{displayName}</ItemValue>
                 <ChevronRightIcon className="size-4.5 text-muted-foreground" />
               </ItemActions>
             </Item>
-            <Item variant="plain" className="min-h-[52px] px-3 py-3">
+            <Item variant="plain" className="px-3 py-3">
               <ItemMedia
                 className="size-9 rounded-md"
                 style={{
@@ -131,18 +128,18 @@ function AccountSettingsScreenBody() {
                 />
               </ItemMedia>
               <ItemContent className="gap-0.5">
-                <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                  <ItemTitle className="text-sm font-normal md:text-base">
-                    Correo
-                  </ItemTitle>
-                  <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                    {displayEmail}
-                  </ItemDescription>
-                </div>
+                <ItemTitle className="text-sm font-normal md:text-base">
+                  Correo
+                </ItemTitle>
                 <ItemDescription className="text-xs">
                   El correo de acceso no se cambia desde aquí.
                 </ItemDescription>
               </ItemContent>
+              <ItemActions>
+                <ItemValue className="max-w-[50vw] truncate text-xs md:max-w-[18rem] md:text-right">
+                  {displayEmail}
+                </ItemValue>
+              </ItemActions>
             </Item>
           </ItemGroup>
         </Card>

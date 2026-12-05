@@ -22,8 +22,8 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 
 const MODULE_ACCENT = getModule("finance").accent
@@ -110,11 +110,11 @@ export function FinanceHomeWeeklySummary() {
             >
               <ItemContent>
                 <ItemTitle>{risk.name}</ItemTitle>
-                <ItemDescription className="truncate text-xs">
-                  {`${Math.round(risk.pctUsed)}% del presupuesto`}
-                </ItemDescription>
               </ItemContent>
               <ItemActions>
+                <ItemValue className="text-xs">
+                  {`${Math.round(risk.pctUsed)}% del presupuesto`}
+                </ItemValue>
                 <span className="text-sm font-semibold tabular-nums">
                   {formatFinanceMoney(risk.limit, display)}
                 </span>
@@ -143,11 +143,11 @@ export function FinanceHomeWeeklySummary() {
             >
               <ItemContent>
                 <ItemTitle>{installment.lenderName}</ItemTitle>
-                <ItemDescription className="truncate text-xs">
-                  {`Cuota · ${formatShortDate(installment.dueDate, formatLocale)}`}
-                </ItemDescription>
               </ItemContent>
               <ItemActions>
+                <ItemValue className="text-xs">
+                  {`Cuota · ${formatShortDate(installment.dueDate, formatLocale)}`}
+                </ItemValue>
                 <span className="text-sm font-semibold tabular-nums">
                   {formatFinanceMoney(installment.amount, display)}
                 </span>
@@ -176,11 +176,11 @@ export function FinanceHomeWeeklySummary() {
             >
               <ItemContent>
                 <ItemTitle>{dueCard.name}</ItemTitle>
-                <ItemDescription className="truncate text-xs">
-                  {`Vence el día ${dueCard.dueDay}`}
-                </ItemDescription>
               </ItemContent>
               <ItemActions>
+                <ItemValue className="text-xs">
+                  {`Vence el día ${dueCard.dueDay}`}
+                </ItemValue>
                 <span className="text-sm font-semibold tabular-nums">
                   {dueCard.lastFour ? `…${dueCard.lastFour}` : undefined}
                 </span>
@@ -204,11 +204,11 @@ export function FinanceHomeWeeklySummary() {
         <Item variant="plain" className={"border-b border-border/60"}>
           <ItemContent>
             <ItemTitle>{"Correos por revisar"}</ItemTitle>
-            <ItemDescription className="truncate text-xs">
-              {"Movimientos de banco sin confirmar"}
-            </ItemDescription>
           </ItemContent>
           <ItemActions>
+            <ItemValue className="text-xs">
+              {"Movimientos de banco sin confirmar"}
+            </ItemValue>
             <span className="text-sm font-semibold tabular-nums">
               {String(summary.pendingEmails)}
             </span>

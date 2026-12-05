@@ -30,6 +30,7 @@ import {
   ItemGroup,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import {
   Drawer,
@@ -440,19 +441,17 @@ export function FinanceModuleSettingsForm({ onDone }: { onDone: () => void }) {
                     />
                   </ItemMedia>
                   <ItemContent className="gap-0.5">
-                    <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                      <ItemTitle className="text-sm font-normal md:text-base">
-                        {sheet.title}
-                      </ItemTitle>
-                      <ItemDescription className="max-w-[90%] truncate text-xs md:text-right">
-                        {describeSheet(id)}
-                      </ItemDescription>
-                    </div>
+                    <ItemTitle className="text-sm font-normal md:text-base">
+                      {sheet.title}
+                    </ItemTitle>
                     <ItemDescription className="text-xs">
                       {sheet.description}
                     </ItemDescription>
                   </ItemContent>
                   <ItemActions>
+                    <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
+                      {describeSheet(id)}
+                    </ItemValue>
                     <ChevronRightIcon className="size-4.5 text-muted-foreground" />
                   </ItemActions>
                 </Item>

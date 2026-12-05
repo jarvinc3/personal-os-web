@@ -29,9 +29,9 @@ import {
   Item,
   ItemActions,
   ItemContent,
-  ItemDescription,
   ItemMedia,
   ItemTitle,
+  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { appToast } from "@/src/shared/lib/app-toast"
@@ -126,7 +126,9 @@ export function ReconciliationsSection({
                     currency: item.currency,
                   })}
                 </ItemTitle>
-                <ItemDescription className="truncate text-xs">
+              </ItemContent>
+              <ItemActions>
+                <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
                   {`${formatCalendarDate(item.asOfDate, display.locale)} · ${
                     item.adjustments.length === 0
                       ? "Sin ajustes"
@@ -137,9 +139,7 @@ export function ReconciliationsSection({
                           )
                           .join(", ")
                   }`}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
+                </ItemValue>
                 <span className="text-sm font-semibold tabular-nums">
                   {formatFinanceMoney(item.difference, {
                     ...display,
