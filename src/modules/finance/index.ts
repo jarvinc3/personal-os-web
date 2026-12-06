@@ -27,10 +27,8 @@ export { useExchangeRates } from "./shared/hooks/money/use-exchange-rates"
 export { useFinanceEnabled } from "./shared/hooks/query/use-finance-enabled"
 export { useInstitutions } from "./shared/hooks/accounts/use-institutions"
 export { InstitutionWalletCard } from "./products/components/institution-wallet-card"
-export {
-  MovementRow,
-  TransactionMovementRow,
-} from "./transactions/components/transaction-detail/transaction-movement-row"
+export { MovementRow } from "./transactions/components/transaction-detail/movement-row"
+export { TransactionMovementRow } from "./transactions/components/transaction-detail/transaction-movement-row"
 export {
   buildInstitutionCardFromCatalog,
   buildPlainInstitutionCard,

@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.19] - 2026-12-05
+
+### Cambiado
+
+- El detalle de un movimiento reparte su estado, sus acciones y sus confirmaciones: el modelo de la fila se resuelve aparte, las seis confirmaciones comparten un solo molde y la cabecera y la carga de datos viven en hooks.
+- Las filas de movimiento, la sección del mes y sus días quedan en archivos propios; la agrupación de piernas de una transferencia pasa a `group-reversals.ts` con sus pruebas.
+- El formulario de movimiento usa el mismo diálogo de confirmación que el detalle.
+
 ## [0.100.18] - 2026-12-05
 
 ### Cambiado
