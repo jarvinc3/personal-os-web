@@ -1,4 +1,4 @@
-export { AgentChatHost } from "./components/agent/agent-chat-host"
+export { AgentChatHost } from "./components/agent/overlay/agent-chat-host"
 export { useAiConsent } from "./hooks/use-ai-consent"
 export {
   INTELLIGENCE_SHEET_KEYS,

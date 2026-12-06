@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { AiEvidenceSection } from "@/src/modules/intelligence/components/messages/ai-evidence-section"
-import { ReviewGroupsSection } from "@/src/modules/intelligence/components/review/review-groups-section"
+import { ReviewGroupsSection } from "@/src/modules/intelligence/components/review/groups/review-groups-section"
 import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
 import {
   readReviewView,

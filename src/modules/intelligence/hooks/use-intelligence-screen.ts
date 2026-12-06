@@ -2,7 +2,7 @@
 
 import { useIntelligence } from "@/src/modules/intelligence/hooks/use-intelligence"
 import { useIntelligenceMessages } from "@/src/modules/intelligence/hooks/use-intelligence-messages"
-import { useReviewRequiredCount } from "@/src/modules/intelligence/hooks/use-ai-evidence"
+import { useReviewRequiredCount } from "@/src/modules/intelligence/hooks/review/use-ai-evidence"
 import {
   ALL_MESSAGE_STATUSES,
   type MessageStatusFilter,

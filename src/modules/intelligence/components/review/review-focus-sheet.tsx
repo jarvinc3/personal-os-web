@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { ReviewSheet } from "@/src/modules/intelligence/components/review/review-sheet"
+import { ReviewFocusNav } from "@/src/modules/intelligence/components/review/review-focus-nav"
 import type {
   AiHumanVerificationInput,
   AiReviewQueueItem,
@@ -24,7 +25,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { CheckCircle2, ChevronLeft, ChevronRight, XIcon } from "lucide-react"
+import { CheckCircle2, XIcon } from "lucide-react"
 
 type ReviewFocusPending = {
   messageId: string | undefined
@@ -89,35 +90,12 @@ export function ReviewFocusSheet({
   }
 
   const formHeader = (
-    <div className="flex items-center justify-between gap-2">
-      <span className="text-xs text-muted-foreground">
-        {total === 0
-          ? "Sin pendientes"
-          : `${Math.min(position + 1, total)} de ${total} pendientes`}
-      </span>
-      <div className="flex items-center gap-1">
-        <Button
-          type="button"
-          size="icon-sm"
-          variant="outline"
-          aria-label="Correo anterior"
-          onClick={goToPrevious}
-          disabled={position === 0}
-        >
-          <ChevronLeft aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          size="icon-sm"
-          variant="outline"
-          aria-label="Correo siguiente"
-          onClick={goToNext}
-          disabled={position + 1 >= total}
-        >
-          <ChevronRight aria-hidden="true" />
-        </Button>
-      </div>
-    </div>
+    <ReviewFocusNav
+      position={position}
+      total={total}
+      onPrevious={goToPrevious}
+      onNext={goToNext}
+    />
   )
 
   return (
