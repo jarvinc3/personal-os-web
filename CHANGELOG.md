@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.16] - 2026-12-05
+
+### Cambiado
+
+- El armazón autenticado (sidebar, tab bar y FAB), las ruedas de fecha y hora, las notas de versión y los hooks de pulsación larga y pestañas quedan en archivos de menos de 300 líneas y funciones de menos de 120.
+- Inteligencia se agrupa por dominio: filtros de la cola, grupos, selección, ajustes y evidencia, con chat y overlay en subcarpetas y los hooks del agente separados por tema.
+- Se elimina `custom-charts.tsx`, una galería de gráficos sin uso.
+
 ## [0.100.15] - 2026-12-05
 
 ### Cambiado
