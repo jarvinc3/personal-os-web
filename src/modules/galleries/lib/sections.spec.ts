@@ -24,49 +24,43 @@ const REPO_ROOT = join(COMPONENTS_ROOT, "../../../..")
 const UI_DIR = join(REPO_ROOT, "src/shared/components/ui")
 const DEMOS_DIR = join(COMPONENTS_ROOT, "catalog/demos")
 
-/** Archivo de demos de cada categoría; el id no comparte nombre con el archivo. */
-const DEMO_FILES: Record<ComponentGallerySectionId, string> = {
-  entradas: "entradas.tsx",
-  selectores: "selectores.tsx",
-  acciones: "acciones.tsx",
-  overlays: "overlays.tsx",
-  tabs: "tabs.tsx",
-  listas: "listas.tsx",
-  encabezados: "encabezados.tsx",
-  estados: "estados.tsx",
-  avisos: "avisos.tsx",
-  montos: "montos.tsx",
-  graficos: "graficos.tsx",
-  estructura: "estructura.tsx",
+/** Declaraciones que comparten los demos de una categoría; no son una ficha. */
+const SHARED_DEMOS_FILE = "shared.tsx"
+
+/** Sufijo de las variantes de una ficha que no cabe en un solo archivo. */
+const VARIANT_FILE_SUFFIX = ".variants.tsx"
+
+/** Marcas de cada mapa dentro del archivo de una ficha. */
+const DEMO_MARKER = "Demos: readonly GalleryDemoItem[]"
+const VARIANT_MARKER = "VariantDemos: GalleryVariantGroupDemos"
+
+/** Un archivo por ficha: `<categoría>/<ficha>.tsx`. */
+function demoFiles(category: ComponentGallerySectionId): string[] {
+  return readdirSync(join(DEMOS_DIR, category))
+    .filter(
+      (file) =>
+        file.endsWith(".tsx") &&
+        file !== SHARED_DEMOS_FILE &&
+        !file.endsWith(VARIANT_FILE_SUFFIX)
+    )
+    .sort()
 }
 
-/** Claves de primer nivel del mapa de demos, en el orden del archivo. */
-function demoIdsInFile(file: string): string[] {
-  const source = readFileSync(join(DEMOS_DIR, file), "utf8")
-  const marker = "GalleryDemoMap = {"
-  const start = source.indexOf(marker)
-  assert.ok(start >= 0, `${file} no declara un GalleryDemoMap`)
-  const mapSource = source.slice(start + marker.length)
-  const matches = mapSource.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\[/gm)
-  return [...matches].map((match) => match[1])
+function demoSource(
+  category: ComponentGallerySectionId,
+  ficha: string
+): string {
+  return readFileSync(join(DEMOS_DIR, category, `${ficha}.tsx`), "utf8")
 }
 
-/** Cada bloque de demo con su id, para revisar su código sin cargar React. */
-function demoBlocks(file: string): { id: string; body: string }[] {
-  const source = readFileSync(join(DEMOS_DIR, file), "utf8")
-  const marker = "GalleryDemoMap = {"
-  const start = source.indexOf(marker)
-  assert.ok(start >= 0, `${file} no declara un GalleryDemoMap`)
-  const mapSource = source.slice(start + marker.length)
-  const entries = [...mapSource.matchAll(/^ {2}"?([a-z0-9-]+)"?:\s*\[/gm)]
-
-  return entries.map((entry, index) => {
-    const from = entry.index ?? 0
-    const nextEntry = entries[index + 1]
-    const to = nextEntry?.index ?? mapSource.length
-
-    return { id: entry[1], body: mapSource.slice(from, to) }
-  })
+/** Tramo de vista previa: su lista de demos, antes del mapa de variantes. */
+function demoRegion(source: string): string {
+  const demoStart = source.indexOf(DEMO_MARKER)
+  assert.ok(demoStart >= 0, "el archivo no declara sus demos")
+  const variantStart = source.indexOf(VARIANT_MARKER)
+  return variantStart > demoStart
+    ? source.slice(demoStart, variantStart)
+    : source.slice(demoStart)
 }
 
 function importPathExists(importPath: string): boolean {
@@ -146,12 +140,15 @@ test("cada ficha tiene los metadatos completos y una ruta real", () => {
   }
 })
 
-test("los demos declarados son los de cada categoría", () => {
+test("cada ficha de cada categoría tiene su archivo de demos", () => {
   for (const section of COMPONENT_GALLERY_SECTIONS) {
+    const documented = GALLERY_METAS_BY_CATEGORY[section.id].map(
+      (doc) => `${doc.id}.tsx`
+    )
     assert.deepEqual(
-      demoIdsInFile(DEMO_FILES[section.id]),
-      GALLERY_METAS_BY_CATEGORY[section.id].map((doc) => doc.id),
-      `los demos de ${section.id} no coinciden con ${DEMO_FILES[section.id]}`
+      demoFiles(section.id),
+      [...documented].sort(),
+      `los archivos de ${section.id} no coinciden con sus fichas`
     )
   }
 })
@@ -182,24 +179,22 @@ test("resuelve una categoría por su id y rechaza las demás", () => {
 
 test("cada demo trae el código exacto de lo que pinta", () => {
   for (const section of COMPONENT_GALLERY_SECTIONS) {
-    for (const block of demoBlocks(DEMO_FILES[section.id])) {
-      const codes = [...block.body.matchAll(/code:\s*`([\s\S]*?)`/g)]
+    for (const doc of GALLERY_METAS_BY_CATEGORY[section.id]) {
+      const region = demoRegion(demoSource(section.id, doc.id))
+      const codes = [...region.matchAll(/code:\s*`([\s\S]*?)`/g)]
       assert.ok(
         codes.length > 0,
-        `${section.id}/${block.id} no declara el código de su demo`
+        `${section.id}/${doc.id} no declara el código de su demo`
       )
       for (const [, code] of codes) {
-        assert.ok(
-          code.trim().length > 0,
-          `${section.id}/${block.id} sin código`
-        )
+        assert.ok(code.trim().length > 0, `${section.id}/${doc.id} sin código`)
         assert.ok(
           !/^<[A-Za-z]+Demo\s*\/>$/.test(code.trim()),
-          `${section.id}/${block.id} muestra el ayudante en vez del componente`
+          `${section.id}/${doc.id} muestra el ayudante en vez del componente`
         )
         assert.ok(
           !code.includes("GALLERY_"),
-          `${section.id}/${block.id} usa constantes internas de la galería`
+          `${section.id}/${doc.id} usa constantes internas de la galería`
         )
       }
     }

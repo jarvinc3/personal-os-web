@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { test } from "node:test"
 import { fileURLToPath } from "node:url"
@@ -30,26 +30,42 @@ const COVERED_CATEGORIES: readonly ComponentGallerySectionId[] = [
   "estructura",
 ]
 
-/** Claves de primer nivel del mapa de variantes: el id de cada ficha. */
-const FICHA_KEY = /^ {2}"?([a-z0-9-]+)"?:\s*\{/gm
+/** Marca del mapa de variantes dentro del archivo de una ficha. */
+const VARIANT_MARKER = "VariantDemos: GalleryVariantGroupDemos"
 
-/** Claves de segundo nivel: el nombre del grupo, simple o entre comillas. */
-const GROUP_KEY = /^ {4}(?:"([^"]+)"|([A-Za-z_$][\w$]*)):\s*\[/gm
+/** Sufijo de las variantes de una ficha que no cabe en un solo archivo. */
+const VARIANT_FILE_SUFFIX = ".variants.tsx"
+
+/** Claves de cada grupo de variantes: el nombre del grupo. */
+const GROUP_KEY = /^ {2}(?:"([^"]+)"|([A-Za-z_$][\w$]*)):\s*\[/gm
 
 const LABEL = /label: "([^"]*)"/g
 
 /**
- * Cada ejemplo de variante vive en el mapa paralelo a los demos, en el mismo
- * archivo de su categoría. Se lee el fuente y no el módulo: montar los demos
+ * Cada ficha declara sus ejemplos de variantes en su propio archivo de la
+ * categoría; las fichas que no caben en un archivo dejan las variantes al lado
+ * en `<ficha>.variants.tsx`. Se lee el fuente y no el módulo: montar los demos
  * carga React y no hace falta para revisar la estructura.
  */
-function variantSource(category: ComponentGallerySectionId): string {
-  const file = `${category}.tsx`
-  const source = readFileSync(join(DEMOS_DIR, file), "utf8")
-  const marker = `${category}VariantDemos: GalleryVariantDemoMap = {`
-  const start = source.indexOf(marker)
-  assert.ok(start >= 0, `${file} no declara ${marker}`)
-  return source.slice(start + marker.length)
+function variantSource(
+  category: ComponentGallerySectionId,
+  ficha: string
+): string {
+  const source = readFileSync(join(DEMOS_DIR, category, `${ficha}.tsx`), "utf8")
+  const marker = source.indexOf(VARIANT_MARKER)
+  if (marker >= 0) {
+    return source.slice(marker + VARIANT_MARKER.length)
+  }
+
+  const splitPath = join(DEMOS_DIR, category, `${ficha}${VARIANT_FILE_SUFFIX}`)
+  assert.ok(
+    existsSync(splitPath),
+    `${category}/${ficha} no declara sus variantes`
+  )
+  const splitSource = readFileSync(splitPath, "utf8")
+  const splitMarker = splitSource.indexOf(VARIANT_MARKER)
+  assert.ok(splitMarker >= 0, `${category}/${ficha} sin mapa de variantes`)
+  return splitSource.slice(splitMarker + VARIANT_MARKER.length)
 }
 
 /** Bloques de una clave, desde la clave hasta la siguiente. */
@@ -77,16 +93,12 @@ function coveredFichas(): CoveredFicha[] {
   const covered: CoveredFicha[] = []
 
   for (const category of COVERED_CATEGORIES) {
-    const fichas = keyedBlocks(variantSource(category), FICHA_KEY)
-
     for (const meta of GALLERY_METAS_BY_CATEGORY[category]) {
-      const ficha = fichas.get(meta.id)
-      assert.ok(
-        ficha,
-        `${category}/${meta.id} no declara ejemplos de variantes`
-      )
-
-      covered.push({ category, meta, groups: keyedBlocks(ficha, GROUP_KEY) })
+      covered.push({
+        category,
+        meta,
+        groups: keyedBlocks(variantSource(category, meta.id), GROUP_KEY),
+      })
     }
   }
 

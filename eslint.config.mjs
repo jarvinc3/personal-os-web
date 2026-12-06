@@ -128,9 +128,7 @@ const FINANCE_CAPABILITIES = readdirSync(
 )
   .filter(
     (entry) =>
-      entry.isDirectory() &&
-      entry.name !== "shared" &&
-      entry.name !== "layout"
+      entry.isDirectory() && entry.name !== "shared" && entry.name !== "layout"
   )
   .map((entry) => entry.name)
 
@@ -255,12 +253,8 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // shadcn y los datos de la galería (demos, fichas y fixtures) quedan fuera
-    // del límite de líneas por decisión de la Entrega A.
-    files: [
-      "src/shared/components/ui/**/*.{ts,tsx}",
-      "src/modules/galleries/**/{demos,entries,fixtures}/**/*.{ts,tsx}",
-    ],
+    // shadcn queda fuera del límite de líneas: son primitivas generadas.
+    files: ["src/shared/components/ui/**/*.{ts,tsx}"],
     rules: {
       "max-lines": "off",
       "max-lines-per-function": "off",
