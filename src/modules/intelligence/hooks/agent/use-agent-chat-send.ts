@@ -18,7 +18,6 @@ type AgentChatSendOptions = {
   setMessages: Dispatch<SetStateAction<AgentChatUiMessage[]>>
 }
 
-/** Envía el borrador: pinta el mensaje del usuario y el del asistente vacío. */
 export function useAgentChatSend({
   draft,
   pending,

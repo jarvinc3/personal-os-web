@@ -13,7 +13,6 @@ type AgentChatOverlayActionsOptions = {
   inputRef: RefObject<HTMLTextAreaElement | null>
 }
 
-/** Acciones del overlay: cambiar de conversación, chat nuevo y sugerencias. */
 export function useAgentChatOverlayActions({
   session,
   conversationId,
