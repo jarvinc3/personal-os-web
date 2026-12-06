@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.18] - 2026-12-05
+
+### Cambiado
+
+- Los demos de la galería de componentes pasan a una carpeta por categoría, con un archivo por ficha; lo que comparten varias fichas vive en `shared.tsx` y las que no caben en 300 líneas dejan sus variantes en `<ficha>.variants.tsx`.
+- Las fichas de las categorías largas (`entradas` y `overlays`) se reparten en `catalog/entries/<categoría>/`, y los datos de la galería de cards en `card-gallery/fixtures/finance/`.
+- La ficha de documentación se compone con secciones propias en `ui-gallery/component-doc/`, con una prueba que la renderiza.
+- Las pruebas de la galería recorren la carpeta de demos de cada categoría. Las reglas de tamaño de ESLint ya no exceptúan Galerías y los datos de maqueta quedan fuera de la cobertura.
+
 ## [0.100.17] - 2026-12-05
 
 ### Cambiado
