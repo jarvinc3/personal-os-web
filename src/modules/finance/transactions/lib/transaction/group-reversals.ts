@@ -1,4 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 
 /** Row shown in a list: an original, optionally paired with its reversal. */
@@ -103,4 +104,31 @@ export function groupReversals(
     })
   }
   return groups
+}
+
+/**
+ * Compras y movimientos sueltos van cada uno en su tarjeta; las piernas de una
+ * misma transferencia se quedan juntas.
+ */
+export function clusterDayRows(
+  rows: readonly ReversalGroup[]
+): ReversalGroup[][] {
+  const clusters: ReversalGroup[][] = []
+  for (const row of rows) {
+    const groupId = row.original.transferGroupId
+    const current = clusters[clusters.length - 1]
+    const currentId = current?.[0]?.original.transferGroupId
+    if (
+      groupId &&
+      current &&
+      currentId === groupId &&
+      isTransferTransaction(row.original) &&
+      current.every((item) => isTransferTransaction(item.original))
+    ) {
+      current.push(row)
+      continue
+    }
+    clusters.push([row])
+  }
+  return clusters
 }

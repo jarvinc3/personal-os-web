@@ -44,6 +44,7 @@ import type {
   FinanceAccount,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { TransactionActionDialog } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-action-dialog"
 import { TransactionAmountField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-amount-field"
 import { LedgerDateStatusField } from "@/src/modules/finance/transactions/components/transactions-list/ledger-date-status-field"
 import { TransactionDestinationField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-destination-field"
@@ -74,18 +75,6 @@ import type { TransactionFormValues } from "@/src/modules/finance/transactions/l
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogMedia,
-  AlertDialogTitle,
-} from "@/src/shared/components/ui/alert-dialog"
-import { Spinner } from "@/src/shared/components/ui/spinner"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -96,7 +85,6 @@ import {
   LockIcon,
   SaveIcon,
   TriangleAlertIcon,
-  XIcon,
 } from "lucide-react"
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
@@ -698,108 +686,62 @@ export function TransactionForm({
         }}
       />
 
-      <AlertDialog
+      <TransactionActionDialog
         open={pendingBudgetOverage !== null}
         onOpenChange={(open) => {
-          if (!open && !isPending) {
+          if (!open) {
             setPendingBudgetOverage(null)
           }
         }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogMedia className="bg-muted text-muted-foreground">
-              <CircleAlertIcon aria-hidden="true" />
-            </AlertDialogMedia>
-            <AlertDialogTitle>
-              Este gasto excede el presupuesto
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {pendingBudgetOverage
-                ? `${pendingBudgetOverage.overage.budget.category}: el exceso queda en ${formatFinanceMoney(pendingBudgetOverage.overage.excess, display)}. ¿Registrar el gasto igual?`
-                : null}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isPending}>
-              <XIcon className="size-4 shrink-0" aria-hidden="true" />
-              Cancelar
-            </AlertDialogCancel>
-            <AlertDialogAction
-              disabled={isPending}
-              onClick={() => {
-                const pending = pendingBudgetOverage
-                setPendingBudgetOverage(null)
-                if (pending) {
-                  void submitAfterBudgetWarning({
-                    body: pending.body,
-                    values: pending.values,
-                    account: pending.account,
-                  })
-                }
-              }}
-            >
-              {isPending ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <CircleAlertIcon
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-              {isPending ? "Registrando..." : "Registrar igual"}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        icon={CircleAlertIcon}
+        title="Este gasto excede el presupuesto"
+        description={
+          pendingBudgetOverage
+            ? `${pendingBudgetOverage.overage.budget.category}: el exceso queda en ${formatFinanceMoney(pendingBudgetOverage.overage.excess, display)}. ¿Registrar el gasto igual?`
+            : ""
+        }
+        actionLabel="Registrar igual"
+        pendingLabel="Registrando..."
+        pending={isPending}
+        onConfirm={() => {
+          const pending = pendingBudgetOverage
+          setPendingBudgetOverage(null)
+          if (pending) {
+            void submitAfterBudgetWarning({
+              body: pending.body,
+              values: pending.values,
+              account: pending.account,
+            })
+          }
+        }}
+      />
 
-      <AlertDialog
+      <TransactionActionDialog
         open={pendingOverdraft !== null}
         onOpenChange={(open) => {
-          if (!open && !isPending) {
+          if (!open) {
             setPendingOverdraft(null)
           }
         }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogMedia className="bg-muted text-muted-foreground">
-              <TriangleAlertIcon aria-hidden="true" />
-            </AlertDialogMedia>
-            <AlertDialogTitle>
-              ¿Registrar un gasto mayor que el saldo?
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {pendingOverdraft
-                ? `La cuenta ${pendingOverdraft.accountName} quedaría en ${formatFinanceMoney(pendingOverdraft.projectedBalance, { ...display, currency: pendingOverdraft.accountCurrency })}.`
-                : null}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isPending}>
-              <XIcon className="size-4 shrink-0" aria-hidden="true" />
-              Cancelar
-            </AlertDialogCancel>
-            <AlertDialogAction
-              disabled={isPending}
-              onClick={() => {
-                const pending = pendingOverdraft
-                setPendingOverdraft(null)
-                if (pending) {
-                  void submitTransactionBody(pending.body)
-                }
-              }}
-            >
-              {isPending ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <SaveIcon className="size-4 shrink-0" aria-hidden="true" />
-              )}
-              {isPending ? "Guardando..." : overdraftConfirmLabel}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        icon={TriangleAlertIcon}
+        actionIcon={SaveIcon}
+        title="¿Registrar un gasto mayor que el saldo?"
+        description={
+          pendingOverdraft
+            ? `La cuenta ${pendingOverdraft.accountName} quedaría en ${formatFinanceMoney(pendingOverdraft.projectedBalance, { ...display, currency: pendingOverdraft.accountCurrency })}.`
+            : ""
+        }
+        actionLabel={overdraftConfirmLabel}
+        pendingLabel="Guardando..."
+        pending={isPending}
+        onConfirm={() => {
+          const pending = pendingOverdraft
+          setPendingOverdraft(null)
+          if (pending) {
+            void submitTransactionBody(pending.body)
+          }
+        }}
+      />
     </>
   )
 }

@@ -2,13 +2,18 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import type { FinanceTransaction } from "../../../shared/types/entities.types.ts"
-import { groupReversals } from "./group-reversals.ts"
+import { clusterDayRows, groupReversals } from "./group-reversals.ts"
 
 type TransactionOverrides = Pick<FinanceTransaction, "id"> &
   Partial<
     Pick<
       FinanceTransaction,
-      "type" | "status" | "amount" | "transactionDate" | "linkedTransactionId"
+      | "type"
+      | "status"
+      | "amount"
+      | "transactionDate"
+      | "linkedTransactionId"
+      | "transferGroupId"
     >
   >
 
@@ -236,5 +241,54 @@ describe("groupReversals", () => {
     assert.equal(groups[0]?.isPartial, false)
     assert.equal(groups[1]?.original.id, "partial")
     assert.equal(groups[1]?.isPartial, true)
+  })
+})
+
+function groupOf(original: FinanceTransaction): ReversalGroup {
+  return { original, isPartial: false, isOrphan: false }
+}
+
+describe("agrupación de filas de un día", () => {
+  it("junta las dos piernas de la misma transferencia", () => {
+    const first = groupOf(
+      tx({ id: "t-1", type: "TRANSFER", transferGroupId: "g-1" })
+    )
+    const second = groupOf(
+      tx({ id: "t-2", type: "TRANSFER", transferGroupId: "g-1" })
+    )
+
+    assert.deepEqual(clusterDayRows([first, second]), [[first, second]])
+  })
+
+  it("separa transferencias distintas y compras sueltas", () => {
+    const first = groupOf(
+      tx({ id: "t-1", type: "TRANSFER", transferGroupId: "g-1" })
+    )
+    const second = groupOf(
+      tx({ id: "t-2", type: "TRANSFER", transferGroupId: "g-2" })
+    )
+    const purchase = groupOf(tx({ id: "t-3" }))
+
+    assert.deepEqual(clusterDayRows([first, second, purchase]), [
+      [first],
+      [second],
+      [purchase],
+    ])
+  })
+
+  it("no reengancha piernas separadas por otra fila", () => {
+    const firstLeg = groupOf(
+      tx({ id: "t-1", type: "TRANSFER", transferGroupId: "g-1" })
+    )
+    const purchase = groupOf(tx({ id: "t-2" }))
+    const secondLeg = groupOf(
+      tx({ id: "t-3", type: "TRANSFER", transferGroupId: "g-1" })
+    )
+
+    assert.deepEqual(clusterDayRows([firstLeg, purchase, secondLeg]), [
+      [firstLeg],
+      [purchase],
+      [secondLeg],
+    ])
   })
 })
