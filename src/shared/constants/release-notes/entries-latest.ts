@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.17",
+    highlights: [
+      "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
+    ],
+  },
+  {
     version: "0.100.16",
     highlights: [
       "Sin cambios visibles: esta versión parte en bloques más pequeños los componentes de Inteligencia y los del armazón de la app.",

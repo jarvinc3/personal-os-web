@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.17] - 2026-12-05
+
+### Cambiado
+
+- Se quitan dos comentarios que repetían el nombre de su hook en las acciones del overlay del agente y en el envío del chat.
+
 ## [0.100.16] - 2026-12-05
 
 ### Cambiado
