@@ -89,7 +89,6 @@ function LoanList({ targets }: { targets: LinkInstallmentTargets }) {
   )
 }
 
-/** Pestaña de cuotas: elegir préstamo y luego su cuota pendiente. */
 export function LinkInstallmentsTab({
   targets,
 }: {

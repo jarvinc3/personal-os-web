@@ -20,7 +20,6 @@ type FinanceMonthSectionProps = {
   stickyOffset: number
 }
 
-/** Un mes de la lista: banner, compromisos programados, semanas y días. */
 export function FinanceMonthSection({
   month,
   categories,

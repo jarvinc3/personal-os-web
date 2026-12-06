@@ -22,7 +22,6 @@ type MovementValueProps = {
   isReversed: boolean
 }
 
-/** Monto del movimiento con su tasa, sus avisos de estado y su marca. */
 export function MovementValue({
   transaction,
   display,

@@ -24,7 +24,6 @@ export type TransactionStatusActions = {
   }
 }
 
-/** Confirmar, volver a pendiente y reversar un movimiento o una transferencia. */
 export function useTransactionStatusActions(
   transaction: FinanceTransaction | undefined
 ): TransactionStatusActions {

@@ -17,7 +17,6 @@ type FactRowProps = {
   isLast?: boolean
 }
 
-/** Dato rotulado de un detalle: etiqueta a la izquierda, valor a la derecha. */
 export function FactRow({
   label,
   value,

@@ -4,7 +4,6 @@ import Image from "next/image"
 
 import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/group-transactions-timeline"
 
-/** Banner del mes con su nombre y, si no hay filas, el aviso. */
 export function MonthBanner({
   month,
   headingId,

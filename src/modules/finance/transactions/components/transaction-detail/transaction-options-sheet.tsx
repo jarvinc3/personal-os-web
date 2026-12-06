@@ -17,7 +17,6 @@ type TransactionOptionsSheetProps = {
   onAskConfirmation: (dialog: TransactionDialogName) => void
 }
 
-/** Menú de opciones del movimiento; las acciones abren su confirmación. */
 export function TransactionOptionsSheet({
   transaction,
   display,

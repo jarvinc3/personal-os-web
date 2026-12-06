@@ -39,7 +39,6 @@ function accountLabel(transaction: FinanceTransaction): string {
   return "la cuenta del movimiento"
 }
 
-/** Las seis confirmaciones del detalle, con su texto y su estado pendiente. */
 export function TransactionDetailDialogs({
   transaction,
   display,

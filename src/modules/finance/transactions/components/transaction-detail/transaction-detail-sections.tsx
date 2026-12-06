@@ -36,7 +36,6 @@ type TransactionDetailSectionsProps = {
   onOpenOriginal: (id: string) => void
 }
 
-/** Cuerpo del detalle: cabecera, avisos, datos, vínculos y rastro. */
 export function TransactionDetailSections({
   transaction,
   display,

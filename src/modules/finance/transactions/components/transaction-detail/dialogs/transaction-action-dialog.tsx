@@ -31,7 +31,6 @@ type TransactionActionDialogProps = {
   destructive?: boolean
 }
 
-/** Confirmación de una acción sobre el movimiento: un solo molde para todas. */
 export function TransactionActionDialog({
   open,
   onOpenChange,

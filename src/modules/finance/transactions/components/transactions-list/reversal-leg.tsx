@@ -39,7 +39,6 @@ function reversalSourceLabel(source: string | null): string {
   return "Manual"
 }
 
-/** Una pierna de la transferencia reversada, enlazada a su movimiento. */
 export function ReversalLeg({
   leg,
   roleLabel,

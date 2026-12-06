@@ -39,10 +39,6 @@ export type TransactionResolutionActions = {
   }
 }
 
-/**
- * Resolver el movimiento: unir un duplicado, marcarlo como no duplicado,
- * quitarle el vínculo o eliminarlo con opción de deshacer.
- */
 export function useTransactionResolutionActions({
   transaction,
   onDeleted,

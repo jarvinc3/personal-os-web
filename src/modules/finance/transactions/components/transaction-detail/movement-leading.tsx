@@ -13,7 +13,6 @@ type MovementLeadingProps = {
   size: number
 }
 
-/** Logo del comercio, emoji de la categoría o marca del tipo de movimiento. */
 export function MovementLeading({
   transaction,
   icon,

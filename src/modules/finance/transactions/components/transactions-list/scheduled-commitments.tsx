@@ -19,7 +19,6 @@ import {
   ItemValue,
 } from "@/src/shared/components/ui/item"
 
-/** Cuotas y suscripciones programadas del mes, con su fecha y su monto. */
 export function ScheduledCommitments({
   commitments,
   display,

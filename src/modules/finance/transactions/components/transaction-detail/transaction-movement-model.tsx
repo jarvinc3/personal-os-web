@@ -50,7 +50,6 @@ type TransactionMovementModelInput = {
   instrument?: FinanceInstrumentRef
 }
 
-/** Datos que pinta una fila de movimiento, ya resueltos desde la transacción. */
 export function transactionMovementModel({
   transaction,
   categories,

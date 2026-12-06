@@ -3,7 +3,6 @@
 import { ReceivableCard } from "@/src/modules/finance/receivables"
 import type { LinkReceivableTargets } from "@/src/modules/finance/transactions/components/transaction-detail/use-transaction-link-targets"
 
-/** Pestaña de cobros abiertos para vincular el movimiento. */
 export function LinkReceivablesTab({
   targets,
 }: {

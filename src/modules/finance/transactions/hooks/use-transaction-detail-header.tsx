@@ -16,7 +16,6 @@ type TransactionDetailHeaderOptions = {
   onOpenOptions: () => void
 }
 
-/** Cabecera secundaria del detalle: atrás y el menú del movimiento. */
 export function useTransactionDetailHeader({
   transaction,
   onOpenOptions,

@@ -8,7 +8,6 @@ import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-
 import { useTransaction } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 
-/** Movimiento, catálogos y moneda de presentación del detalle. */
 export function useTransactionDetail(transactionId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const display: FinanceMoneyDisplay = {

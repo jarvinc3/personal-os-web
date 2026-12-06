@@ -110,7 +110,6 @@ function DayCluster({
   )
 }
 
-/** Un día del mes: su neto y las filas de sus movimientos. */
 export function MonthDay({
   day,
   categories,

@@ -17,7 +17,6 @@ type MovementInlineMentionProps = {
   href?: string
 }
 
-/** Mención en línea del movimiento: icono y nombre, sin fila ni monto. */
 export function MovementInlineMention({
   transaction,
   icon,

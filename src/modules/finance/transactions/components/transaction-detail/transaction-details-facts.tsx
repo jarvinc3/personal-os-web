@@ -30,7 +30,6 @@ type TransactionDetailsFactsProps = {
   merchant: FinanceMerchant | null
 }
 
-/** Detalles del movimiento: categoría, cuenta o tarjeta y comercio. */
 export function TransactionDetailsFacts({
   transaction,
   display,

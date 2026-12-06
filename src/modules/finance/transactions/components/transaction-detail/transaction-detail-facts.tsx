@@ -23,7 +23,6 @@ type TransactionDetailFactsProps = {
   merchant: FinanceMerchant | null
 }
 
-/** Datos del detalle de un movimiento: resumen y detalles, o solo el resumen. */
 export function TransactionDetailFacts({
   transaction,
   display,

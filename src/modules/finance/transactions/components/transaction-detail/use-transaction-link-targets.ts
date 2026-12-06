@@ -62,7 +62,6 @@ export type LinkGoalTargets = {
   onSelect: (body: LinkTransactionBody) => void
 }
 
-/** Estado y objetivos vinculables de un movimiento: cuota, cobro o meta. */
 export function useTransactionLinkTargets({
   open,
   transactionId,

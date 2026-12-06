@@ -23,7 +23,6 @@ type TransactionSummaryFactsProps = {
   isTransfer: boolean
 }
 
-/** Resumen del detalle: tipo, montos, la transferencia y la descripción. */
 export function TransactionSummaryFacts({
   transaction,
   display,
