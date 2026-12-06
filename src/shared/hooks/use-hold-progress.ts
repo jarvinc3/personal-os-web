@@ -13,13 +13,76 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react"
 
-type HoldProgressHandlers = {
+export type HoldProgressHandlers = {
   onPointerDown: (event: ReactPointerEvent<HTMLElement>) => void
   onPointerMove: (event: ReactPointerEvent<HTMLElement>) => void
   onPointerUp: () => void
   onPointerLeave: () => void
   onPointerCancel: () => void
   onContextMenu: (event: ReactMouseEvent<HTMLElement>) => void
+}
+
+type HoldRing = {
+  progress: number
+  start: (onComplete: () => void) => void
+  reset: () => void
+}
+
+/** Anillo que se llena durante la pulsación y avanza hasta 100 % al disparar. */
+function useHoldRing(): HoldRing {
+  const [progress, setProgress] = useState(0)
+  const timerRef = useRef<number | null>(null)
+  const frameRef = useRef<number | null>(null)
+  const startedAtRef = useRef<number | null>(null)
+
+  const cancel = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current)
+      timerRef.current = null
+    }
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current)
+      frameRef.current = null
+    }
+  }, [])
+
+  const start = useCallback(
+    (onComplete: () => void) => {
+      cancel()
+      startedAtRef.current = performance.now()
+      const step = () => {
+        const startedAt = startedAtRef.current
+        if (startedAt === null) {
+          return
+        }
+        const next = Math.min(
+          100,
+          Math.round(((performance.now() - startedAt) / LONG_PRESS_MS) * 100)
+        )
+        setProgress(next)
+        if (next < 100) {
+          frameRef.current = requestAnimationFrame(step)
+        }
+      }
+      frameRef.current = requestAnimationFrame(step)
+      timerRef.current = window.setTimeout(() => {
+        cancel()
+        setProgress(100)
+        onComplete()
+      }, LONG_PRESS_MS)
+    },
+    [cancel]
+  )
+
+  const reset = useCallback(() => {
+    cancel()
+    startedAtRef.current = null
+    setProgress(0)
+  }, [cancel])
+
+  useEffect(() => cancel, [cancel])
+
+  return { progress, start, reset }
 }
 
 /**
@@ -37,36 +100,20 @@ export function useHoldProgress({
   progress: number
   consumeSuppressedClick: () => boolean
 } {
-  const [progress, setProgress] = useState(0)
-  const timerRef = useRef<number | null>(null)
-  const frameRef = useRef<number | null>(null)
-  const startRef = useRef<{ x: number; y: number; at: number } | null>(null)
+  const { progress, start: startRing, reset: resetRing } = useHoldRing()
+  const startRef = useRef<{ x: number; y: number } | null>(null)
   const firedRef = useRef(false)
   const suppressClickRef = useRef(false)
 
-  const clearTimers = useCallback(() => {
-    if (timerRef.current !== null) {
-      window.clearTimeout(timerRef.current)
-      timerRef.current = null
-    }
-    if (frameRef.current !== null) {
-      cancelAnimationFrame(frameRef.current)
-      frameRef.current = null
-    }
-  }, [])
-
   const reset = useCallback(() => {
-    clearTimers()
+    resetRing()
     startRef.current = null
-    setProgress(0)
-  }, [clearTimers])
+  }, [resetRing])
 
   const fire = useCallback(() => {
-    clearTimers()
     firedRef.current = true
-    setProgress(100)
     onLongPress()
-  }, [clearTimers, onLongPress])
+  }, [onLongPress])
 
   const onPointerDown = useCallback(
     (event: ReactPointerEvent<HTMLElement>) => {
@@ -76,27 +123,10 @@ export function useHoldProgress({
       reset()
       firedRef.current = false
       suppressClickRef.current = false
-      startRef.current = {
-        x: event.clientX,
-        y: event.clientY,
-        at: performance.now(),
-      }
-      const step = () => {
-        const start = startRef.current
-        if (!start || firedRef.current) {
-          return
-        }
-        const elapsed = performance.now() - start.at
-        const next = Math.min(100, Math.round((elapsed / LONG_PRESS_MS) * 100))
-        setProgress(next)
-        if (next < 100) {
-          frameRef.current = requestAnimationFrame(step)
-        }
-      }
-      frameRef.current = requestAnimationFrame(step)
-      timerRef.current = window.setTimeout(fire, LONG_PRESS_MS)
+      startRef.current = { x: event.clientX, y: event.clientY }
+      startRing(fire)
     },
-    [disabled, fire, reset]
+    [disabled, fire, reset, startRing]
   )
 
   const onPointerMove = useCallback(
@@ -131,11 +161,10 @@ export function useHoldProgress({
       }
       event.preventDefault()
       reset()
-      firedRef.current = true
+      fire()
       suppressClickRef.current = true
-      onLongPress()
     },
-    [disabled, onLongPress, reset]
+    [disabled, fire, reset]
   )
 
   const consumeSuppressedClick = useCallback(() => {
@@ -143,8 +172,6 @@ export function useHoldProgress({
     suppressClickRef.current = false
     return suppressed
   }, [])
-
-  useEffect(() => clearTimers, [clearTimers])
 
   return {
     handlers: {

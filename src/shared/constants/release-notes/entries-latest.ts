@@ -1,0 +1,109 @@
+import type { ReleaseNotesEntry } from "./release-notes-entry"
+
+export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
+  {
+    version: "0.100.15",
+    highlights: [
+      "Sin cambios visibles: esta versión agrupa por tema la lógica y los componentes de Inteligencia, Finanzas, Ajustes y Galerías, y ordena los tipos y las pruebas.",
+    ],
+  },
+  {
+    version: "0.100.14",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
+    ],
+  },
+  {
+    version: "0.100.13",
+    highlights: [
+      "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",
+      "Los textos largos de esas filas se recortan con puntos suspensivos para que la fila no se desarme en el móvil.",
+    ],
+  },
+  {
+    version: "0.100.12",
+    highlights: [
+      "El carrusel de instituciones de Finanzas → Productos ya no deja un hueco vacío antes de los puntos de navegación.",
+      "En la tarjeta de una institución, cada cifra del patrimonio aparece junto a su moneda.",
+    ],
+  },
+  {
+    version: "0.100.11",
+    highlights: [
+      "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
+      "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
+      "Un mes sin movimientos lo dice sobre la imagen del mes.",
+      "Las pestañas de Planificación se anuncian con su nombre aunque en móvil solo se vea el icono.",
+    ],
+  },
+  {
+    version: "0.100.10",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
+    ],
+  },
+  {
+    version: "0.100.9",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
+    ],
+  },
+  {
+    version: "0.100.6",
+    highlights: [
+      "El chat con el agente se ve como el mockup: el tab bar se convierte en el campo de texto y en escritorio abre como una ventana centrada.",
+      "El agente puede proponer un cambio de tope de presupuesto y tú lo aplicas con un botón.",
+      "Las sugerencias muestran tus datos reales y cada una se puede descartar.",
+      "El chat explica por qué falló una respuesta y permite reintentar el mismo turno.",
+      "El glosario de presupuesto explica qué es el tope.",
+    ],
+  },
+  {
+    version: "0.100.5",
+    highlights: [
+      "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
+    ],
+  },
+  {
+    version: "0.100.4",
+    highlights: [
+      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
+      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
+      "Los issues y los PRs nuevos se agregan solos al Project 3.",
+    ],
+  },
+  {
+    version: "0.100.3",
+    highlights: [
+      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
+    ],
+  },
+  {
+    version: "0.100.2",
+    highlights: [
+      "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
+      "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
+      "El color propio se elige con un círculo limpio en vez de un cuadro.",
+      "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
+    ],
+  },
+  {
+    version: "0.100.1",
+    highlights: [
+      "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
+      "La cifra grande de la calculadora agrupa los miles, como el total.",
+      "Las tarjetas de cuenta y de tarjeta mantienen legible el monto sobre su decoración.",
+    ],
+  },
+  {
+    version: "0.61.0",
+    highlights: [
+      "Las suscripciones se ven compactas en los pagos próximos, las alertas y el calendario.",
+      "La categoría se ve como una píldora con su emoji y su color donde se menciona, y con su importe en Inicio.",
+      "El estado de cuenta y los movimientos que sobran al importar usan la misma fila que Movimientos.",
+      "Los recurrentes detectados, las bandejas de correo y el historial de sincronización se ven con su card y su estado.",
+      "Patrimonio muestra cada producto con su card, su color y sus marcas.",
+      "Las vistas previas de institución, tarjeta y cuenta son las cards reales.",
+    ],
+  },
+]
