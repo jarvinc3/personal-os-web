@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.22] - 2026-12-07
+
+### Cambiado
+
+- El catálogo de emojis de categorías queda en un archivo por grupo dentro de `catalog/components/emoji-groups/`; el catálogo arma la lista y conserva la sugerencia.
+- La hoja de suscripción reparte sus campos de cobro, ciclo, cuenta y detalles, y mueve el formulario y el guardado a dos hooks.
+- La hoja de categoría separa el tipo, los datos, la apariencia y el borrado, con el formulario y las acciones en hooks propios.
+
 ## [0.100.21] - 2026-12-07
 
 ### Cambiado
