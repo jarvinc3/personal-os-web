@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.20] - 2026-12-07
+
+### Cambiado
+
+- Préstamos: el asistente de alta y la edición reparten sus pasos y secciones en archivos propios, con el formulario, los campos de importe, ruta, calendario y detalles separados, y los selectores de opción reutilizando una sola pieza.
+- El formulario de movimiento se apoya en hooks por responsabilidad (consultas, campos, valores por defecto, sugerencia de comercio, navegación guiada, guardia de sobregiro y envío); los campos del movimiento y las dos confirmaciones quedan en archivos aparte.
+- Cuentas: la hoja de alta y edición separa identidad, datos del banco, saldo inicial y apariencia, y mueve su preview a `catalog/lib/account-preview.ts` con pruebas.
+- Comercios: la edición queda en secciones de identidad, logo, nombres alternativos y categoría, con sus hooks de formulario, acciones y nombres alternativos.
+- Presupuestos: la hoja separa tope, periodo y opciones, y su armado de valores pasa a `budgets/lib/budget-form-values.ts` con pruebas.
+- Las filas de cuenta y tarjeta viven en `shared/components/product-rows/`, con un marco común para el enlace o botón y una mención breve compartida.
+- El grupo de opciones de un campo (frecuencia, plazo, tipo, arrastre) pasa a `FinanceToggleField`, una sola pieza para los formularios de finance.
+- Se suman pruebas del calculador de importes, de los extremos de la API y de las reglas nuevas; la cobertura de ramas queda en 79,25 % y la de funciones en 48,64 %.
+
 ## [0.100.19] - 2026-12-05
 
 ### Cambiado
