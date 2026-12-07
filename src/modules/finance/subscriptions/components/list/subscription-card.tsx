@@ -18,7 +18,7 @@ import {
 } from "@/src/modules/finance/subscriptions/lib/subscription-timing"
 import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions/components/detail/subscription-progress-ring"
 import type { SubscriptionCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import type {
   FinanceAccount,
   FinanceCard,

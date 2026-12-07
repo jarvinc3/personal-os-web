@@ -3,7 +3,7 @@
 import { useWeeklySummary } from "@/src/modules/finance/dashboard/hooks/use-weekly-summary"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import { LoanProgressCard } from "@/src/modules/finance/loans"
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"

@@ -1,5 +1,5 @@
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { LoanProgressCard } from "@/src/modules/finance/loans/components/loan-progress-card"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { BudgetCard } from "@/src/modules/finance/budgets"

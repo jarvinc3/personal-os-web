@@ -25,14 +25,12 @@ import {
 } from "@/src/modules/finance/loans/lib/loan-form"
 import { roundToCents } from "@/src/modules/finance/loans/lib/loan-wizard"
 import { loanWizardPlan } from "@/src/modules/finance/loans/lib/loan-wizard-plan"
-import {
-  LoanWizardCalculatingStep,
-  LoanWizardDetailsStep,
-  LoanWizardInstitutionStep,
-  LoanWizardProgress,
-  LoanWizardReviewStep,
-  LoanWizardWhoStep,
-} from "@/src/modules/finance/loans/components/loan-wizard-steps"
+import { LoanWizardCalculatingStep } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-calculating-step"
+import { LoanWizardDetailsStep } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-details-step"
+import { LoanWizardInstitutionStep } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-institution-step"
+import { LoanWizardProgress } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-progress"
+import { LoanWizardReviewStep } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-review-step"
+import { LoanWizardWhoStep } from "@/src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-who-step"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { usePicker } from "@/src/shared/hooks/use-picker"

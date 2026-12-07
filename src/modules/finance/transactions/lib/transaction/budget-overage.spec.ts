@@ -98,4 +98,9 @@ describe("budgetOverageForExpense", () => {
     )
     assert.equal(budgetOverageForExpense({ ...input, amount: "" }), null)
   })
+
+  it("returns null without a category or a positive expense", () => {
+    assert.equal(budgetOverageForExpense({ ...input, categoryId: "" }), null)
+    assert.equal(budgetOverageForExpense({ ...input, amount: "0" }), null)
+  })
 })

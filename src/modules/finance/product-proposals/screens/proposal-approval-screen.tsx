@@ -1,7 +1,7 @@
 "use client"
 
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { AccountSheet } from "@/src/modules/finance/catalog"
 import { CardForm } from "@/src/modules/finance/cards"

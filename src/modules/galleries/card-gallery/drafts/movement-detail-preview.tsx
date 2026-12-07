@@ -1,7 +1,7 @@
 "use client"
 
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"

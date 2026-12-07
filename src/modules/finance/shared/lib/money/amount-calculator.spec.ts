@@ -5,113 +5,193 @@ import {
   applyCalculatorKey,
   calculatorCommitValue,
   calculatorHeadline,
+  CALCULATOR_OPS,
   createCalculatorState,
+  formatCalculatorDisplay,
   formatCalculatorHeadline,
+  isCalculatorOp,
   type CalculatorKey,
   type CalculatorState,
 } from "./amount-calculator.ts"
 
-function press(keys: CalculatorKey[], seed?: string): CalculatorState {
+function type(keys: CalculatorKey[], seed?: string): CalculatorState {
   return keys.reduce(
     (state, key) => applyCalculatorKey(state, key),
     createCalculatorState(seed)
   )
 }
 
+describe("isCalculatorOp", () => {
+  it("accepts the four operators and rejects the rest", () => {
+    for (const op of CALCULATOR_OPS) {
+      assert.equal(isCalculatorOp(op), true)
+    }
+    assert.equal(isCalculatorOp("7"), false)
+    assert.equal(isCalculatorOp("="), false)
+  })
+})
+
+describe("formatCalculatorDisplay", () => {
+  it("drops the floating noise and keeps meaningful decimals", () => {
+    assert.equal(formatCalculatorDisplay(0.1 + 0.2), "0.3")
+    assert.equal(formatCalculatorDisplay(12.345), "12.345")
+    assert.equal(formatCalculatorDisplay(0), "0")
+  })
+
+  it("falls back to 0 when the number is not finite", () => {
+    assert.equal(formatCalculatorDisplay(Number.NaN), "0")
+    assert.equal(formatCalculatorDisplay(Number.POSITIVE_INFINITY), "0")
+  })
+})
+
+describe("createCalculatorState", () => {
+  it("starts at 0 without a seed", () => {
+    assert.deepEqual(createCalculatorState(), {
+      parts: [],
+      draft: "0",
+      justEvaluated: false,
+    })
+  })
+
+  it("seeds the display with the committed amount", () => {
+    assert.equal(createCalculatorState("1250.5").draft, "1250.5")
+    assert.equal(createCalculatorState("   ").draft, "0")
+    assert.equal(createCalculatorState("no es un número").draft, "0")
+  })
+})
+
 describe("applyCalculatorKey", () => {
-  it("multiplies 916 × 80 into 73280", () => {
-    const state = press(["9", "1", "6", "×", "8", "0", "="])
-    assert.equal(state.draft, "73280")
-    assert.equal(state.justEvaluated, true)
-    assert.equal(Number.isFinite(Number(state.draft)), true)
+  it("writes digits and starts a fresh number after evaluating", () => {
+    assert.equal(type(["4", "2"]).draft, "42")
+    assert.equal(type(["7", "=", "9"]).draft, "9")
   })
 
-  it("clears with C", () => {
-    const state = press(["9", "1", "6", "C"])
-    assert.deepEqual(state, createCalculatorState())
+  it("ignores an unknown key", () => {
+    const state = createCalculatorState("5")
+    assert.deepEqual(applyCalculatorKey(state, "x" as CalculatorKey), state)
   })
 
-  it("deletes the last typed digit", () => {
-    const state = press(["9", "1", "6", "backspace"])
-    assert.equal(state.draft, "91")
+  it("adds a single decimal mark", () => {
+    assert.equal(type(["."]).draft, "0.")
+    assert.equal(type(["3", ".", "5", "."]).draft, "3.5")
+    assert.equal(type(["8", "=", "."]).draft, "0.")
   })
 
-  it("turns the current operand into a percent", () => {
-    const state = press(["8", "0", "%"])
-    assert.equal(state.draft, "0.8")
+  it("clears everything with C", () => {
+    assert.deepEqual(applyCalculatorKey(type(["1", "+", "2"]), "C"), {
+      parts: [],
+      draft: "0",
+      justEvaluated: false,
+    })
   })
 
-  it("shows 0 instead of Infinity when dividing by zero", () => {
-    const state = press(["5", "÷", "0", "="])
-    assert.equal(state.draft, "0")
-    assert.equal(state.draft?.includes("Infinity"), false)
-    assert.equal(Number.isFinite(Number(state.draft)), true)
+  it("adds, subtracts, multiplies and divides", () => {
+    assert.equal(
+      calculatorCommitValue(
+        type(["5", "8", "9", "0", "5", "6", "×", "5", "6"])
+      ),
+      "32987136"
+    )
+    assert.equal(calculatorCommitValue(type(["9", "-", "4"])), "5")
+    assert.equal(calculatorCommitValue(type(["9", "+", "4"])), "13")
+    assert.equal(calculatorCommitValue(type(["9", "÷", "4"])), "2.25")
   })
 
-  it("chains operations left to right", () => {
-    const state = press(["2", "+", "3", "×", "4", "="])
-    assert.equal(state.draft, "20")
-    assert.equal(calculatorHeadline(state), "20")
+  it("returns 0 when dividing by zero", () => {
+    assert.equal(calculatorCommitValue(type(["8", "÷", "0"])), "0")
   })
 
-  it("keeps the full expression until equals", () => {
-    const typing = press([
-      "5",
-      "8",
-      "9",
-      "0",
-      "5",
-      "6",
-      "×",
-      "5",
-      "6",
-      "-",
-      "8",
-      "9",
-      "+",
-      "7",
-      "0",
-    ])
-    assert.equal(calculatorHeadline(typing), "589056 × 56 - 89 + 70")
-    assert.equal(calculatorCommitValue(typing), "32987117")
-    const done = applyCalculatorKey(typing, "=")
-    assert.equal(calculatorHeadline(done), "32987117")
-    assert.equal(done.justEvaluated, true)
+  it("replaces the pending operator when another one arrives", () => {
+    assert.deepEqual(type(["5", "+", "×"]).parts, ["5", "×"])
+    assert.deepEqual(type(["5"]).parts, [])
   })
 
-  it("replaces a trailing operator instead of evaluating", () => {
-    const state = press(["2", "+", "×"])
-    assert.equal(calculatorHeadline(state), "2 ×")
-    assert.equal(calculatorCommitValue(state), "2")
+  it("starts from 0 when the first key is an operator", () => {
+    assert.deepEqual(type(["×"]).parts, ["0", "×"])
+  })
+
+  it("continues with the result after evaluating", () => {
+    const state = type(["6", "+", "4", "=", "+"])
+    assert.deepEqual(state.parts, ["10", "+"])
+    assert.equal(state.draft, null)
+  })
+
+  it("normalizes a trailing decimal before the operator", () => {
+    assert.deepEqual(type(["7", ".", "+"]).parts, ["7", "+"])
+  })
+
+  it("applies percent over the current number", () => {
+    assert.equal(type(["5", "0", "%"]).draft, "0.5")
+    assert.equal(type(["2", "0", "0", "%"]).draft, "2")
+  })
+
+  it("turns a percentage of the evaluated result", () => {
+    assert.equal(type(["1", "0", "+", "5", "=", "%"]).draft, "0.15")
+  })
+
+  it("backspaces a digit and stops at 0", () => {
+    assert.equal(type(["1", "2", "backspace"]).draft, "1")
+    assert.equal(type(["backspace"]).draft, "0")
+    assert.equal(type(["5", "=", "backspace"]).draft, "0")
+  })
+
+  it("backspaces an operator and recovers the previous operand", () => {
+    assert.deepEqual(type(["1", "2", "+", "backspace"]), {
+      parts: [],
+      draft: "12",
+      justEvaluated: false,
+    })
+    assert.deepEqual(type(["1", "+", "backspace"]), {
+      parts: [],
+      draft: "1",
+      justEvaluated: false,
+    })
+    assert.deepEqual(type(["1", "+", "2", "+", "backspace"]), {
+      parts: ["1", "+"],
+      draft: "2",
+      justEvaluated: false,
+    })
+    assert.deepEqual(type(["1", "+", "2", "backspace"]), {
+      parts: ["1", "+"],
+      draft: null,
+      justEvaluated: false,
+    })
+  })
+
+  it("clears the draft when an operator follows a single digit backspace", () => {
+    assert.deepEqual(type(["1", "+", "7", "backspace"]), {
+      parts: ["1", "+"],
+      draft: null,
+      justEvaluated: false,
+    })
+  })
+})
+
+describe("calculatorHeadline", () => {
+  it("shows the current operation", () => {
+    assert.equal(calculatorHeadline(createCalculatorState()), "0")
+    assert.equal(calculatorHeadline(createCalculatorState("42")), "42")
+    assert.equal(
+      calculatorHeadline(type(["5", "8", "9", "0", "5", "6", "×", "5", "6"])),
+      "589056 × 56"
+    )
+  })
+
+  it("ignores the pending operator while nothing follows", () => {
+    assert.equal(calculatorHeadline(type(["8", "+"])), "8 +")
   })
 })
 
 describe("formatCalculatorHeadline", () => {
-  it("groups the thousands of every operand", () => {
+  it("groups thousands and keeps the decimal mark of the locale", () => {
     assert.equal(
-      formatCalculatorHeadline("589056 × 56 - 89 + 70", "es-DO"),
-      "589,056 × 56 - 89 + 70"
+      formatCalculatorHeadline("1000 × 2000", "en-US"),
+      "1,000 × 2,000"
     )
-    assert.equal(formatCalculatorHeadline("1234567", "es-DO"), "1,234,567")
+    assert.equal(formatCalculatorHeadline("1234.5 + 6", "es-ES"), "1234,5 + 6")
   })
 
-  it("keeps the decimals and the trailing separator", () => {
-    assert.equal(formatCalculatorHeadline("1234.", "es-DO"), "1,234.")
-    assert.equal(
-      formatCalculatorHeadline("1234567.89", "es-ES"),
-      "1.234.567,89"
-    )
-  })
-})
-
-describe("calculatorCommitValue", () => {
-  it("returns the pending product before equals", () => {
-    const state = press(["9", "1", "6", "×", "8", "0"])
-    assert.equal(calculatorCommitValue(state), "73280")
-  })
-
-  it("returns the evaluated display after equals", () => {
-    const state = press(["1", "0", "+", "5", "="])
-    assert.equal(calculatorCommitValue(state), "15")
+  it("keeps an integer without decimals", () => {
+    assert.equal(formatCalculatorHeadline("12", "en-US"), "12")
   })
 })

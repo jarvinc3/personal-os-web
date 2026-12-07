@@ -8,10 +8,8 @@ import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
-import {
-  AccountProductRow,
-  CardProductRow,
-} from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"

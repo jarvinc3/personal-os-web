@@ -1,9 +1,7 @@
 "use client"
 
-import {
-  AccountProductRow,
-  CardProductRow,
-} from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {

@@ -71,6 +71,13 @@ describe("duplicateReasonLabel", () => {
     assert.match(duplicateReasonLabel("ALIAS_MATCH"), /alternativo/)
     assert.match(duplicateReasonLabel("SIMILAR_NAME"), /casi igual/)
   })
+
+  it("falls back to a generic label for an unknown reason", () => {
+    assert.equal(
+      duplicateReasonLabel("INVENTED" as FinanceMerchantDuplicateReason),
+      "Nombre parecido"
+    )
+  })
 })
 
 describe("duplicateNamesLabel", () => {

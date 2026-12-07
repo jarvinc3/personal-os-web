@@ -3,7 +3,7 @@
 import { HandCoinsIcon } from "lucide-react"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
-import { LoanEditForm } from "@/src/modules/finance/loans/components/loan-edit-form"
+import { LoanEditForm } from "@/src/modules/finance/loans/components/loan-edit-form/loan-edit-form"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"

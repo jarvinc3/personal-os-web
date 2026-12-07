@@ -3,6 +3,7 @@ import { describe, it } from "node:test"
 
 import {
   applyLocalCategoryOrder,
+  categoryTypeForTransaction,
   filterCategoriesByType,
   groupCategoriesByParent,
   isFinanceCategoryEditable,
@@ -129,5 +130,13 @@ describe("filterCategoriesByType", () => {
       filterCategoriesByType(items, "EXPENSE").map((item) => item.id),
       ["food", "rent"]
     )
+  })
+})
+
+describe("categoryTypeForTransaction", () => {
+  it("maps expense and income and leaves a transfer without a category", () => {
+    assert.equal(categoryTypeForTransaction("DEBIT"), "EXPENSE")
+    assert.equal(categoryTypeForTransaction("CREDIT"), "INCOME")
+    assert.equal(categoryTypeForTransaction("TRANSFER"), null)
   })
 })

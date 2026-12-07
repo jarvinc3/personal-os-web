@@ -1,0 +1,137 @@
+"use client"
+
+import { PiggyBankIcon } from "lucide-react"
+import {
+  Controller,
+  type Control,
+  type FieldErrors,
+  type UseFormTrigger,
+} from "react-hook-form"
+
+import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import type { FinanceToggleOption } from "@/src/modules/finance/shared/components/forms/toggle-field"
+import { FinanceSuggestionRow } from "@/src/modules/finance/shared/components/forms/form-blocks"
+import { CategoryMultiTrigger } from "@/src/modules/finance/shared/components/pickers/category-multi-trigger"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
+import type { BudgetFormValues } from "@/src/modules/finance/budgets/lib/budget-form"
+import { SummarySection } from "@/src/shared/components/data-display/summary"
+import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/src/shared/components/ui/toggle-group"
+
+const THRESHOLD_OPTIONS: FinanceToggleOption<string>[] = [
+  { value: "50", label: "50 %" },
+  { value: "80", label: "80 %" },
+  { value: "100", label: "100 %" },
+]
+
+export function BudgetSheetLimitFields({
+  control,
+  errors,
+  trigger,
+  categoryIds,
+  selectedCategories,
+  baseCurrency,
+  averageMonthlySpend,
+  display,
+  onPickCategory,
+  onRemoveCategory,
+  onUseSuggestedAmount,
+}: {
+  control: Control<BudgetFormValues>
+  errors: FieldErrors<BudgetFormValues>
+  trigger: UseFormTrigger<BudgetFormValues>
+  categoryIds: string[]
+  selectedCategories: FinanceCategory[]
+  baseCurrency: string
+  averageMonthlySpend: number | null
+  display: FinanceMoneyDisplay
+  onPickCategory: () => void
+  onRemoveCategory: (categoryId: string) => void
+  onUseSuggestedAmount: (amount: number) => void
+}) {
+  return (
+    <SummarySection title="Presupuesto" icon={PiggyBankIcon}>
+      <Field className="gap-1">
+        <FieldLabel className="text-sm text-muted-foreground">
+          Categorías
+        </FieldLabel>
+        <CategoryMultiTrigger
+          categories={selectedCategories}
+          onClick={onPickCategory}
+          onRemove={onRemoveCategory}
+        />
+        {errors.categoryIds?.message ? (
+          <FieldError>{errors.categoryIds.message}</FieldError>
+        ) : null}
+      </Field>
+      <Controller
+        control={control}
+        name="amountLimit"
+        render={({ field }) => (
+          <FinanceMoneyField
+            calculatorKey="budget-amount"
+            label="Tope"
+            amount={field.value}
+            onAmountChange={field.onChange}
+            onAmountCommit={(next) => {
+              field.onChange(next)
+              void trigger("amountLimit")
+            }}
+            onAmountBlur={field.onBlur}
+            amountError={errors.amountLimit?.message}
+            currency={baseCurrency}
+          />
+        )}
+      />
+      {averageMonthlySpend ? (
+        <FinanceSuggestionRow
+          actionLabel="Usar"
+          onAction={() => onUseSuggestedAmount(averageMonthlySpend)}
+        >
+          {`Gastas ~${formatFinanceMoney(averageMonthlySpend, display)}/mes · promedio 3 meses`}
+        </FinanceSuggestionRow>
+      ) : null}
+      <Controller
+        control={control}
+        name="alertThresholdPct"
+        render={({ field }) => (
+          <Field
+            data-invalid={errors.alertThresholdPct ? true : undefined}
+            className="gap-1"
+          >
+            <FieldLabel>Avisarme al</FieldLabel>
+            <ToggleGroup
+              value={[field.value]}
+              onValueChange={(next) => {
+                if (next.length > 0) {
+                  field.onChange(next[0])
+                }
+              }}
+              variant="outline"
+              size="sm"
+              aria-label="Avisarme al"
+            >
+              {THRESHOLD_OPTIONS.map((option) => (
+                <ToggleGroupItem
+                  key={option.value}
+                  value={option.value}
+                  className="rounded-full"
+                >
+                  {option.label}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+            {errors.alertThresholdPct?.message ? (
+              <FieldError>{errors.alertThresholdPct.message}</FieldError>
+            ) : null}
+          </Field>
+        )}
+      />
+    </SummarySection>
+  )
+}

@@ -1,4 +1,4 @@
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows"
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions"
 import { GALLERY_TODAY } from "@/src/modules/galleries/card-gallery/fixtures/display"
 import {
