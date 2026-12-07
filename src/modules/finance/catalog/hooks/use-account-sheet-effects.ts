@@ -1,9 +1,8 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import type { UseFormGetValues, UseFormSetValue } from "react-hook-form"
+import type { UseFormReturn } from "react-hook-form"
 
-import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import {
   cashAccountNameFor,
   cashCurrencyMissing,
@@ -16,11 +15,9 @@ export function useAccountSheetEffects({
   open,
   accountId,
   initialValues,
-  reset,
+  form,
   selectedInstitutionId,
   institutionId,
-  setValue,
-  getValues,
   lockType,
   isEdit,
   accountType,
@@ -31,11 +28,9 @@ export function useAccountSheetEffects({
   open: boolean
   accountId: string | null
   initialValues: AccountFormValues
-  reset: (values: AccountFormValues) => void
+  form: UseFormReturn<AccountFormValues>
   selectedInstitutionId: string | undefined
   institutionId: string
-  setValue: UseFormSetValue<AccountFormValues>
-  getValues: UseFormGetValues<AccountFormValues>
   lockType: boolean
   isEdit: boolean
   accountType: AccountFormValues["type"]
@@ -43,6 +38,7 @@ export function useAccountSheetEffects({
   defaultCurrency: string
   cash: FinanceCashSummary | undefined
 }) {
+  const { reset, setValue, getValues } = form
   const appliedFormSession = useRef<string | null>(null)
   // Reinicia solo al abrir la hoja o al cambiar de cuenta: cambiar de
   // institución conserva lo escrito y solo sincroniza `institutionId`.

@@ -60,13 +60,19 @@ export type AccountSheetProps = {
   excludeCash?: boolean
 }
 
-function toFormValues(
-  account: FinanceAccount | null,
-  defaultCurrency: string,
-  defaultInstitutionId: string,
-  defaultType: AccountFormValues["type"],
+function toFormValues({
+  account,
+  defaultCurrency,
+  defaultInstitutionId,
+  defaultType,
+  prefill,
+}: {
+  account: FinanceAccount | null
+  defaultCurrency: string
+  defaultInstitutionId: string
+  defaultType: AccountFormValues["type"]
   prefill: AccountSheetPrefill
-): AccountFormValues {
+}): AccountFormValues {
   const type = account?.type ?? prefill.type ?? defaultType
   return {
     name: account?.name ?? prefill.name ?? "",
@@ -101,9 +107,7 @@ export function useAccountSheetController({
   defaultType = "CHECKING",
   lockType = false,
   cash,
-  pending = false,
   prefill = {},
-  lastFourOnly = false,
   selectedInstitutionId,
 }: AccountSheetProps) {
   const isEdit = Boolean(account)
@@ -116,13 +120,13 @@ export function useAccountSheetController({
   )
   const initialValues = useMemo(
     () =>
-      toFormValues(
+      toFormValues({
         account,
         defaultCurrency,
-        resolvedDefaultInstitutionId,
+        defaultInstitutionId: resolvedDefaultInstitutionId,
         defaultType,
-        prefill
-      ),
+        prefill,
+      }),
     [
       account,
       defaultCurrency,
@@ -132,18 +136,17 @@ export function useAccountSheetController({
     ]
   )
 
-  const {
-    control,
-    handleSubmit,
-    reset,
-    setValue,
-    getValues,
-    trigger,
-    formState: { errors, isDirty },
-  } = useForm<AccountFormValues>({
+  const form = useForm<AccountFormValues>({
     resolver: accountResolver,
     defaultValues: initialValues,
   })
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    trigger,
+    formState: { errors, isDirty },
+  } = form
 
   const { requestOpenChange, discardChangesDialog } = useDiscardChanges({
     isDirty,
@@ -174,11 +177,9 @@ export function useAccountSheetController({
     open,
     accountId: account?.id ?? null,
     initialValues,
-    reset,
+    form,
     selectedInstitutionId,
     institutionId: preview.institutionId,
-    setValue,
-    getValues,
     lockType,
     isEdit,
     accountType: preview.accountType,

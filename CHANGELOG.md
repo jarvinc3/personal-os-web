@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.21] - 2026-12-07
+
+### Cambiado
+
+- Los ayudantes de la hoja de cuenta reciben un solo objeto de parámetros y el hook de efectos usa el formulario completo; se quitan un import y dos variables sin uso.
+
 ## [0.100.20] - 2026-12-07
 
 ### Cambiado

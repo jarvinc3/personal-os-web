@@ -11,7 +11,6 @@ import type {
 import type { AccountFormValues } from "@/src/modules/finance/catalog/lib/account-form"
 import {
   Field,
-  FieldContent,
   FieldDescription,
   FieldError,
   FieldLabel,
