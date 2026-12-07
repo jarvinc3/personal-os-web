@@ -1,0 +1,30 @@
+import type { CategoryEmojiGroup } from "@/src/modules/finance/catalog/components/emoji-groups/emoji-option"
+
+export const DEPORTES_EMOJIS: CategoryEmojiGroup = {
+  label: "Deportes",
+  emojis: [
+    { emoji: "⚽", keywords: "futbol pelota" },
+    { emoji: "🏀", keywords: "basquet basketball" },
+    { emoji: "🏈", keywords: "futbol americano" },
+    { emoji: "⚾", keywords: "beisbol" },
+    { emoji: "🎾", keywords: "tenis" },
+    { emoji: "🏐", keywords: "voleibol" },
+    { emoji: "🏉", keywords: "rugby" },
+    { emoji: "🎱", keywords: "billar pool" },
+    { emoji: "🏓", keywords: "ping pong tenis de mesa" },
+    { emoji: "🏸", keywords: "badminton" },
+    { emoji: "🥊", keywords: "boxeo" },
+    { emoji: "🥋", keywords: "artes marciales karate" },
+    { emoji: "⛳", keywords: "golf" },
+    { emoji: "🏊", keywords: "natacion piscina" },
+    { emoji: "🚴", keywords: "ciclismo" },
+    { emoji: "🧗", keywords: "escalada" },
+    { emoji: "🏄", keywords: "surf" },
+    { emoji: "🎿", keywords: "esqui nieve" },
+    { emoji: "🏂", keywords: "snowboard" },
+    { emoji: "🏆", keywords: "trofeo premio" },
+    { emoji: "🥇", keywords: "medalla oro" },
+    { emoji: "🥈", keywords: "medalla plata" },
+    { emoji: "🥉", keywords: "medalla bronce" },
+  ],
+}

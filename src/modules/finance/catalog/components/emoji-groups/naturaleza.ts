@@ -1,0 +1,31 @@
+import type { CategoryEmojiGroup } from "@/src/modules/finance/catalog/components/emoji-groups/emoji-option"
+
+export const NATURALEZA_EMOJIS: CategoryEmojiGroup = {
+  label: "Naturaleza",
+  emojis: [
+    { emoji: "🌞", keywords: "sol dia" },
+    { emoji: "🌙", keywords: "luna noche" },
+    { emoji: "⭐", keywords: "estrella" },
+    { emoji: "☁️", keywords: "nube" },
+    { emoji: "🌧️", keywords: "lluvia" },
+    { emoji: "⛈️", keywords: "tormenta" },
+    { emoji: "❄️", keywords: "nieve frio" },
+    { emoji: "🌈", keywords: "arcoiris" },
+    { emoji: "🔥", keywords: "fuego" },
+    { emoji: "🌊", keywords: "ola mar" },
+    { emoji: "🌱", keywords: "planta brote" },
+    { emoji: "🌿", keywords: "hoja hierba" },
+    { emoji: "🍀", keywords: "trebol suerte" },
+    { emoji: "🌸", keywords: "flor cerezo" },
+    { emoji: "🌻", keywords: "girasol" },
+    { emoji: "🌹", keywords: "rosa" },
+    { emoji: "🍂", keywords: "otono hoja" },
+    { emoji: "🌲", keywords: "arbol pino" },
+    { emoji: "🌴", keywords: "palmera playa" },
+    { emoji: "🌵", keywords: "cactus" },
+    { emoji: "⛰️", keywords: "montana" },
+    { emoji: "🏖️", keywords: "playa vacaciones" },
+    { emoji: "🏕️", keywords: "camping" },
+    { emoji: "🌍", keywords: "tierra mundo" },
+  ],
+}

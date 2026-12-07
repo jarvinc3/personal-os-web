@@ -1,0 +1,33 @@
+import type { CategoryEmojiGroup } from "@/src/modules/finance/catalog/components/emoji-groups/emoji-option"
+
+export const OCIO_EMOJIS: CategoryEmojiGroup = {
+  label: "Ocio",
+  emojis: [
+    { emoji: "🎬", keywords: "cine pelicula" },
+    { emoji: "🎉", keywords: "fiesta celebracion" },
+    { emoji: "🎮", keywords: "videojuego juego consola" },
+    { emoji: "🎵", keywords: "musica nota" },
+    { emoji: "📚", keywords: "libros lectura" },
+    { emoji: "🎁", keywords: "regalo" },
+    { emoji: "🎨", keywords: "arte pintura" },
+    { emoji: "🎤", keywords: "karaoke microfono" },
+    { emoji: "🎧", keywords: "audifonos musica" },
+    { emoji: "🎸", keywords: "guitarra" },
+    { emoji: "🎹", keywords: "piano teclado" },
+    { emoji: "🥁", keywords: "bateria tambor" },
+    { emoji: "🎲", keywords: "dados juego" },
+    { emoji: "🧩", keywords: "puzzle rompecabezas" },
+    { emoji: "🎯", keywords: "dardos blanco" },
+    { emoji: "🎳", keywords: "bolos boliche" },
+    { emoji: "🎟️", keywords: "entrada boleto ticket" },
+    { emoji: "🎪", keywords: "circo feria" },
+    { emoji: "🎭", keywords: "teatro mascara" },
+    { emoji: "📸", keywords: "foto flash" },
+    { emoji: "📷", keywords: "camara fotografia" },
+    { emoji: "✏️", keywords: "dibujo lapiz" },
+    { emoji: "📝", keywords: "notas escribir" },
+    { emoji: "🎠", keywords: "carrusel parque" },
+    { emoji: "🎡", keywords: "rueda fortuna" },
+    { emoji: "🎢", keywords: "montana rusa" },
+  ],
+}
