@@ -88,6 +88,24 @@ describe("budgetOverageForExpense", () => {
     assert.equal(overage?.excess, "50.00")
   })
 
+  it("picks the newest budget whatever order the API sends them in", () => {
+    const older = budget({ id: "old", periodStart: "2026-09-15" })
+    const newer = budget({
+      id: "new",
+      periodStart: "2026-10-10",
+      amountSpent: "4950.00",
+    })
+
+    assert.equal(
+      budgetOverageForExpense({ ...input, budgets: [older, newer] })?.budget.id,
+      "new"
+    )
+    assert.equal(
+      budgetOverageForExpense({ ...input, budgets: [newer, older] })?.budget.id,
+      "new"
+    )
+  })
+
   it("returns null with unreadable amounts instead of inventing a budget", () => {
     assert.equal(
       budgetOverageForExpense({

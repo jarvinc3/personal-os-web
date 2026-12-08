@@ -4,8 +4,8 @@ import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledg
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { movementSign } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import { Money } from "@/src/modules/finance/shared/components/money"
-import { MovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/movement-row"
-import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement-type-mark"
+import { MovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-row"
+import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
 import type { StatementMovementRowModel } from "@/src/modules/finance/transactions/lib/transaction/statement-movement"
 
 type StatementMovementRowProps = {

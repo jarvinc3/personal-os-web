@@ -242,6 +242,53 @@ describe("groupReversals", () => {
     assert.equal(groups[1]?.original.id, "partial")
     assert.equal(groups[1]?.isPartial, true)
   })
+
+  it("ignora un vinculo entre dos movimientos que no son reversa", () => {
+    const original = tx({ id: "original", linkedTransactionId: "other" })
+    const other = tx({ id: "other" })
+
+    const groups = groupReversals([original, other])
+
+    assert.equal(groups.length, 2)
+    assert.equal(
+      groups.every((group) => group.reversal === undefined),
+      true
+    )
+    assert.equal(
+      groups.every((group) => !group.isPartial),
+      true
+    )
+  })
+
+  it("compara como texto cuando alguno de los dos montos no se puede leer", () => {
+    const blankPair = groupReversals([
+      tx({ id: "original", amount: "" }),
+      tx({
+        id: "reversal",
+        status: "REVERSED",
+        amount: "",
+        linkedTransactionId: "original",
+      }),
+    ])
+    const mixed = groupReversals([
+      tx({ id: "original", amount: "100.00" }),
+      tx({
+        id: "reversal",
+        status: "REVERSED",
+        amount: "",
+        linkedTransactionId: "original",
+      }),
+    ])
+
+    assert.equal(blankPair.length, 1)
+    assert.equal(blankPair[0]?.reversal?.id, "reversal")
+    assert.equal(blankPair[0]?.isPartial, false)
+    assert.equal(mixed.length, 2)
+    assert.equal(
+      mixed.every((group) => group.isPartial),
+      true
+    )
+  })
 })
 
 function groupOf(original: FinanceTransaction): ReversalGroup {

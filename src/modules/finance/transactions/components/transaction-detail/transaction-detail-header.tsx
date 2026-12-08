@@ -18,7 +18,7 @@ import {
   type FinanceTransaction,
   type FinanceTransactionStatus,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement-type-mark"
+import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
 import { transactionTypeLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Badge, badgeVariants } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"

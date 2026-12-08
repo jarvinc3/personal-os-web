@@ -1,7 +1,7 @@
 "use client"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement-type-mark"
+import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 
 type MovementLeadingProps = {

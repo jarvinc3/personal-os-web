@@ -2,11 +2,11 @@
 
 import type { ReactNode } from "react"
 
-import { MovementInlineMention } from "@/src/modules/finance/transactions/components/transaction-detail/movement-inline-mention"
-import { MovementLeading } from "@/src/modules/finance/transactions/components/transaction-detail/movement-leading"
-import { MovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/movement-row"
-import { MovementValue } from "@/src/modules/finance/transactions/components/transaction-detail/movement-value"
-import { transactionMovementModel } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-model"
+import { MovementInlineMention } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-inline-mention"
+import { MovementLeading } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-leading"
+import { MovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-row"
+import { MovementValue } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-value"
+import { transactionMovementModel } from "@/src/modules/finance/transactions/components/transaction-detail/movement/transaction-movement-model"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceInstrumentRef } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
 import type {

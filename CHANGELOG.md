@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.43] - 2026-12-07
+
+### Cambiado
+
+- El detalle de un movimiento agrupa sus piezas en `transaction-detail/movement/`: la fila, la marca del tipo, el monto, el instrumento y el modelo de la fila quedan en archivos propios.
+- Finanzas suma pruebas de ramas del detalle: el icono y el color heredados de la categoría padre, la tasa de una transferencia entre monedas, el título cuando falta el comercio, la comisión de una operación, la reversa parcial frente a la completa y el vínculo entre dos movimientos que no forman una reversa.
+
 ## [0.100.42] - 2026-12-07
 
 ### Cambiado

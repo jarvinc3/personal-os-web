@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 
-import { MovementLeading } from "@/src/modules/finance/transactions/components/transaction-detail/movement-leading"
+import { MovementLeading } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-leading"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { cn } from "@/src/shared/lib/utils"
 
