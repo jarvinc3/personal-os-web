@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.35] - 2026-12-07
+
+### Cambiado
+
+- El resumen semanal del inicio separa sus cifras, las categorías, la fila de respaldo y la carga de datos; la card de comercio queda en tres piezas, una por variante (mención en línea, compacta y completa), y la tarjeta pasa a ser el selector de variante.
+
 ## [0.100.34] - 2026-12-07
 
 ### Cambiado
