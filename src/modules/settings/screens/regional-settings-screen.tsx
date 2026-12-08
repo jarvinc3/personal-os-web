@@ -1,5 +1,7 @@
 "use client"
 
+import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
+import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { EditLocaleSheet } from "@/src/modules/settings/components/sheets/edit-locale-sheet"
 import { EditTimeZoneSheet } from "@/src/modules/settings/components/sheets/edit-time-zone-sheet"
@@ -15,22 +17,10 @@ import {
 } from "@/src/modules/settings/lib/preferences/locale-options"
 import { weekStartsOnLabel } from "@/src/modules/settings/lib/preferences/week-starts-on"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
-import { settingsModuleHref } from "@/src/shared/constants/app-routes"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
-import { Card } from "@/src/shared/components/ui/card"
-import { cn } from "@/src/shared/lib/utils"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
+import { settingsModuleHref } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ChevronRightIcon, Coins, Globe } from "lucide-react"
+import { Coins, Globe } from "lucide-react"
 
 const REGIONAL_ACCENT = SETTINGS_REGISTRY.account.accent
 const TimeZoneIcon = SETTINGS_REGISTRY.account.rows.timeZone.icon
@@ -95,96 +85,32 @@ function RegionalSettingsScreenBody() {
 
   return (
     <SettingsSecondaryPage title="Preferencias regionales">
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Región
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            {regionRows.map(
-              ({ key, label, description, value, icon: Icon, onPress }) => (
-                <Item
-                  key={key}
-                  variant="plain"
-                  className="min-h-[52px] px-3 py-3"
-                  render={<button type="button" onClick={onPress} />}
-                >
-                  <ItemMedia
-                    className="size-9 rounded-md"
-                    style={{ backgroundColor: `${REGIONAL_ACCENT}20` }}
-                  >
-                    <Icon
-                      className="size-4.5"
-                      style={{ color: REGIONAL_ACCENT }}
-                    />
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
-                    <ItemTitle className="text-sm font-normal md:text-base">
-                      {label}
-                    </ItemTitle>
-                    <ItemDescription className="text-xs">
-                      {description}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
-                      {value}
-                    </ItemValue>
-                    <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-                  </ItemActions>
-                </Item>
-              )
-            )}
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Región">
+        {regionRows.map(({ key, label, description, value, icon, onPress }) => (
+          <SettingsRow
+            key={key}
+            label={label}
+            description={description}
+            icon={icon}
+            accent={REGIONAL_ACCENT}
+            value={value}
+            onPress={onPress}
+          />
+        ))}
+      </SettingsSection>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Moneda
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0">
-            <Item
-              variant="plain"
-              className={cn(
-                "min-h-[52px] px-3 py-3",
-                isPending && "opacity-50"
-              )}
-              aria-disabled={isPending || undefined}
-              render={
-                <button
-                  type="button"
-                  disabled={isPending}
-                  onClick={() => navigate(settingsModuleHref("finance"))}
-                />
-              }
-            >
-              <ItemMedia
-                className="size-9 rounded-md"
-                style={{ backgroundColor: `${REGIONAL_ACCENT}20` }}
-              >
-                <Coins
-                  className="size-4.5"
-                  style={{ color: REGIONAL_ACCENT }}
-                />
-              </ItemMedia>
-              <ItemContent className="gap-0.5">
-                <ItemTitle className="text-sm font-normal md:text-base">
-                  Moneda por defecto
-                </ItemTitle>
-                <ItemDescription className="text-xs">
-                  La moneda principal de Finanzas.
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <ItemValue className="text-xs">{config.baseCurrency}</ItemValue>
-                <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-              </ItemActions>
-            </Item>
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Moneda" divided={false}>
+        <SettingsRow
+          label="Moneda por defecto"
+          description="La moneda principal de Finanzas."
+          icon={Coins}
+          accent={REGIONAL_ACCENT}
+          value={config.baseCurrency}
+          valueClassName="text-xs"
+          disabled={isPending}
+          onPress={() => navigate(settingsModuleHref("finance"))}
+        />
+      </SettingsSection>
 
       <EditTimeZoneSheet
         open={openTimeZoneSheet}

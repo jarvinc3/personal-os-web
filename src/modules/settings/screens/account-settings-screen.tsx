@@ -1,23 +1,15 @@
 "use client"
 
-import { useAuth, useAuthGuard } from "@/src/modules/auth"
+import { useAuthGuard } from "@/src/modules/auth"
+import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
+import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
+import { SettingsSessionSection } from "@/src/modules/settings/components/layout/settings-session-section"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { EditAccountSheet } from "@/src/modules/settings/components/sheets/edit-account-sheet"
 import { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-metadata"
 import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
-import { Card } from "@/src/shared/components/ui/card"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
 import {
   Avatar,
   AvatarFallback,
@@ -25,7 +17,10 @@ import {
 } from "@/src/shared/components/ui/avatar"
 import { Button } from "@/src/shared/components/ui/button"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ChevronRightIcon, Edit, LogOut, Mail } from "lucide-react"
+import { Edit, Mail } from "lucide-react"
+
+const ACCOUNT = SETTINGS_REGISTRY.account
+const ProfileIcon = ACCOUNT.rows.fullName.icon
 
 export function AccountSettingsScreen() {
   return (
@@ -37,10 +32,8 @@ export function AccountSettingsScreen() {
 
 function AccountSettingsScreenBody() {
   const { user } = useAuthGuard()
-  const { logoutMutation } = useAuth()
   const { profileQuery } = useProfile()
   const profile = profileQuery.data
-  const ProfileIcon = SETTINGS_REGISTRY.account.rows.fullName.icon
   const displayName = profile?.fullName ?? user?.fullName ?? "Usuario"
   const displayEmail = profile?.email ?? user?.email ?? ""
   const { open: openAccountSheet, setOpen: setOpenAccountSheet } =
@@ -75,101 +68,27 @@ function AccountSettingsScreenBody() {
         </div>
       </div>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Cuenta
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            <Item
-              variant="plain"
-              className="px-3 py-3"
-              render={
-                <button
-                  type="button"
-                  onClick={() => setOpenAccountSheet(true)}
-                />
-              }
-            >
-              <ItemMedia
-                className="size-9 rounded-md"
-                style={{
-                  backgroundColor: `${SETTINGS_REGISTRY.account.accent}20`,
-                }}
-              >
-                <ProfileIcon
-                  className="size-4.5"
-                  style={{ color: SETTINGS_REGISTRY.account.accent }}
-                />
-              </ItemMedia>
-              <ItemContent className="gap-0.5">
-                <ItemTitle className="text-sm font-normal md:text-base">
-                  Perfil
-                </ItemTitle>
-                <ItemDescription className="text-xs">
-                  Nombre y foto de la cuenta.
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <ItemValue className="text-xs">{displayName}</ItemValue>
-                <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-              </ItemActions>
-            </Item>
-            <Item variant="plain" className="px-3 py-3">
-              <ItemMedia
-                className="size-9 rounded-md"
-                style={{
-                  backgroundColor: `${SETTINGS_REGISTRY.account.accent}20`,
-                }}
-              >
-                <Mail
-                  className="size-4.5"
-                  style={{ color: SETTINGS_REGISTRY.account.accent }}
-                />
-              </ItemMedia>
-              <ItemContent className="gap-0.5">
-                <ItemTitle className="text-sm font-normal md:text-base">
-                  Correo
-                </ItemTitle>
-                <ItemDescription className="text-xs">
-                  El correo de acceso no se cambia desde aquí.
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <ItemValue className="max-w-[50vw] truncate text-xs md:max-w-[18rem] md:text-right">
-                  {displayEmail}
-                </ItemValue>
-              </ItemActions>
-            </Item>
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Cuenta">
+        <SettingsRow
+          label="Perfil"
+          description="Nombre y foto de la cuenta."
+          icon={ProfileIcon}
+          accent={ACCOUNT.accent}
+          value={displayName}
+          valueClassName="text-xs"
+          onPress={() => setOpenAccountSheet(true)}
+        />
+        <SettingsRow
+          label="Correo"
+          description="El correo de acceso no se cambia desde aquí."
+          icon={Mail}
+          accent={ACCOUNT.accent}
+          value={displayEmail}
+          valueClassName="max-w-[50vw] truncate text-xs md:max-w-[18rem] md:text-right"
+        />
+      </SettingsSection>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Sesión
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0">
-            <Item
-              variant="plain"
-              className="min-h-[52px] px-3 py-3"
-              render={
-                <button type="button" onClick={() => logoutMutation.mutate()} />
-              }
-            >
-              <ItemContent className="gap-0.5">
-                <ItemTitle className="text-sm font-normal text-destructive md:text-base">
-                  Cerrar sesión
-                </ItemTitle>
-              </ItemContent>
-              <ItemActions>
-                <LogOut className="size-4 text-destructive" />
-              </ItemActions>
-            </Item>
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSessionSection />
 
       <EditAccountSheet
         open={openAccountSheet}

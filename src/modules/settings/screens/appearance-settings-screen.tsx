@@ -1,39 +1,25 @@
 "use client"
 
+import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
+import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
+import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { EditAppearanceStyleSheet } from "@/src/modules/settings/components/sheets/edit-appearance-style-sheet"
 import { EditPrimaryColorSheet } from "@/src/modules/settings/components/sheets/edit-primary-color-sheet"
-import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { EditThemeSheet } from "@/src/modules/settings/components/sheets/edit-theme-sheet"
-import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import {
   getThemeOptionLabel,
   SETTINGS_REGISTRY,
 } from "@/src/modules/settings/constants/settings-metadata"
+import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import { getSettingValue } from "@/src/modules/settings/lib/module/settings-value"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import type { ThemeValue } from "@/src/modules/settings/types/profile.types"
 import { findAppearanceStyle, findPrimaryColor } from "@/src/shared/appearance"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
-import { Card } from "@/src/shared/components/ui/card"
-import { cn } from "@/src/shared/lib/utils"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import {
-  ChevronRightIcon,
-  ComponentIcon,
-  GalleryVerticalEndIcon,
-} from "lucide-react"
+import { ComponentIcon, GalleryVerticalEndIcon } from "lucide-react"
 
 const APPEARANCE = SETTINGS_REGISTRY.appearance
 const ThemeIcon = APPEARANCE.rows.theme.icon
@@ -81,147 +67,55 @@ function AppearanceSettingsScreenBody() {
   const styleOption = findAppearanceStyle(style)
   const colorOption = findPrimaryColor(primaryColor)
 
-  const appearanceRows = [
-    {
-      key: "theme",
-      label: "Modo",
-      description: "Claro, oscuro o el que use el dispositivo.",
-      value: getThemeOptionLabel(themeValue),
-      icon: ThemeIcon,
-      onPress: () => setOpenThemeSheet(true),
-      trailing: null,
-    },
-    {
-      key: "style",
-      label: "Estilo visual",
-      description: "Formas, bordes y sombras de la interfaz.",
-      value: styleOption?.label ?? style,
-      icon: StyleIcon,
-      onPress: () => setOpenStyleSheet(true),
-      trailing: null,
-    },
-    {
-      key: "primaryColor",
-      label: "Color primario",
-      description: "Botones, enlaces y acentos de la app.",
-      value: colorOption?.label ?? primaryColor,
-      icon: PrimaryColorIcon,
-      onPress: () => setOpenColorSheet(true),
-      trailing: (
-        <span
-          aria-hidden
-          className="size-5 shrink-0 rounded-full border border-border"
-          style={{ backgroundColor: primaryColor }}
-        />
-      ),
-    },
-  ]
-
   return (
     <SettingsSecondaryPage title="Apariencia">
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Apariencia
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            {appearanceRows.map(
-              ({
-                key,
-                label,
-                description,
-                value,
-                icon: Icon,
-                onPress,
-                trailing,
-              }) => (
-                <Item
-                  key={key}
-                  variant="plain"
-                  className="min-h-[52px] px-3 py-3"
-                  render={<button type="button" onClick={onPress} />}
-                >
-                  <ItemMedia
-                    className="size-9 rounded-md"
-                    style={{ backgroundColor: `${APPEARANCE.accent}20` }}
-                  >
-                    <Icon
-                      className="size-4.5"
-                      style={{ color: APPEARANCE.accent }}
-                    />
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
-                    <ItemTitle className="text-sm font-normal md:text-base">
-                      {label}
-                    </ItemTitle>
-                    <ItemDescription className="text-xs">
-                      {description}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
-                      {value}
-                    </ItemValue>
-                    {trailing}
-                    <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-                  </ItemActions>
-                </Item>
-              )
-            )}
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Apariencia">
+        <SettingsRow
+          label="Modo"
+          description="Claro, oscuro o el que use el dispositivo."
+          icon={ThemeIcon}
+          accent={APPEARANCE.accent}
+          value={getThemeOptionLabel(themeValue)}
+          onPress={() => setOpenThemeSheet(true)}
+        />
+        <SettingsRow
+          label="Estilo visual"
+          description="Formas, bordes y sombras de la interfaz."
+          icon={StyleIcon}
+          accent={APPEARANCE.accent}
+          value={styleOption?.label ?? style}
+          onPress={() => setOpenStyleSheet(true)}
+        />
+        <SettingsRow
+          label="Color primario"
+          description="Botones, enlaces y acentos de la app."
+          icon={PrimaryColorIcon}
+          accent={APPEARANCE.accent}
+          value={colorOption?.label ?? primaryColor}
+          onPress={() => setOpenColorSheet(true)}
+          trailing={
+            <span
+              aria-hidden
+              className="size-5 shrink-0 rounded-full border border-border"
+              style={{ backgroundColor: primaryColor }}
+            />
+          }
+        />
+      </SettingsSection>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Referencia
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            {REFERENCE_ROWS.map(
-              ({ key, label, description, icon: Icon, href }) => (
-                <Item
-                  key={key}
-                  variant="plain"
-                  className={cn(
-                    "min-h-[52px] px-3 py-3",
-                    isPending && "opacity-50"
-                  )}
-                  aria-disabled={isPending || undefined}
-                  render={
-                    <button
-                      type="button"
-                      disabled={isPending}
-                      onClick={() => navigate(href)}
-                    />
-                  }
-                >
-                  <ItemMedia
-                    className="size-9 rounded-md"
-                    style={{ backgroundColor: `${APPEARANCE.accent}20` }}
-                  >
-                    <Icon
-                      className="size-4.5"
-                      style={{ color: APPEARANCE.accent }}
-                    />
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
-                    <ItemTitle className="text-sm font-normal md:text-base">
-                      {label}
-                    </ItemTitle>
-                    <ItemDescription className="text-xs">
-                      {description}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-                  </ItemActions>
-                </Item>
-              )
-            )}
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Referencia">
+        {REFERENCE_ROWS.map(({ key, label, description, icon, href }) => (
+          <SettingsRow
+            key={key}
+            label={label}
+            description={description}
+            icon={icon}
+            accent={APPEARANCE.accent}
+            disabled={isPending}
+            onPress={() => navigate(href)}
+          />
+        ))}
+      </SettingsSection>
 
       <EditThemeSheet open={openThemeSheet} onOpenChange={setOpenThemeSheet} />
       <EditAppearanceStyleSheet

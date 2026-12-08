@@ -4,10 +4,13 @@ import {
   deactivatePushTokenIfPresent,
   DevicePushSettingsRow,
 } from "@/src/modules/notifications"
+import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
+import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { EditQuietHoursSheet } from "@/src/modules/settings/components/sheets/edit-quiet-hours-sheet"
 import { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-metadata"
 import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { usePreferenceToggle } from "@/src/modules/settings/hooks/use-preference-toggle"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import {
@@ -15,22 +18,9 @@ import {
   quietHoursPreferenceChange,
 } from "@/src/modules/settings/lib/preferences/notification-preference"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
-import { formatTimeRange } from "@/src/shared/lib/format/date-format"
-import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-import { Card } from "@/src/shared/components/ui/card"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
 import { Switch } from "@/src/shared/components/ui/switch"
-import { ChevronRightIcon } from "lucide-react"
+import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
+import { formatTimeRange } from "@/src/shared/lib/format/date-format"
 
 const NOTIFICATIONS = SETTINGS_REGISTRY.notifications
 const PushIcon = NOTIFICATIONS.rows.push.icon
@@ -97,131 +87,55 @@ function NotificationsSettingsScreenBody() {
 
   return (
     <SettingsSecondaryPage title="Notificaciones">
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Canales
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            {channelRows.map(
-              ({ key, label, description, icon: Icon, enabled, onChange }) => (
-                <Item
-                  key={key}
-                  variant="plain"
-                  className="min-h-[52px] px-3 py-3"
-                >
-                  <ItemMedia
-                    className="size-9 rounded-md"
-                    style={{ backgroundColor: `${NOTIFICATIONS.accent}20` }}
-                  >
-                    <Icon
-                      className="size-4.5"
-                      style={{ color: NOTIFICATIONS.accent }}
-                    />
-                  </ItemMedia>
-                  <ItemContent className="gap-0.5">
-                    <ItemTitle className="text-sm font-normal md:text-base">
-                      {label}
-                    </ItemTitle>
-                    <ItemDescription className="text-xs">
-                      {description}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <Switch checked={enabled} onCheckedChange={onChange} />
-                  </ItemActions>
-                </Item>
-              )
-            )}
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Canales">
+        {channelRows.map(
+          ({ key, label, description, icon, enabled, onChange }) => (
+            <SettingsRow
+              key={key}
+              label={label}
+              description={description}
+              icon={icon}
+              accent={NOTIFICATIONS.accent}
+              trailing={<Switch checked={enabled} onCheckedChange={onChange} />}
+            />
+          )
+        )}
+      </SettingsSection>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Horario silencioso
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0 divide-y divide-border/60">
-            <Item variant="plain" className="min-h-[52px] px-3 py-3">
-              <ItemMedia
-                className="size-9 rounded-md"
-                style={{ backgroundColor: `${NOTIFICATIONS.accent}20` }}
-              >
-                <QuietHoursIcon
-                  className="size-4.5"
-                  style={{ color: NOTIFICATIONS.accent }}
-                />
-              </ItemMedia>
-              <ItemContent className="gap-0.5">
-                <ItemTitle className="text-sm font-normal md:text-base">
-                  Horario silencioso
-                </ItemTitle>
-                <ItemDescription className="text-xs">
-                  Pausa los avisos en el rango elegido.
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Switch
-                  checked={quietHours.enabled}
-                  onCheckedChange={(checked) => {
-                    const change = quietHoursPreferenceChange(checked)
-                    togglePreference(change.patch, change.successMessage)
-                  }}
-                />
-              </ItemActions>
-            </Item>
-            {quietHours.enabled ? (
-              <Item
-                variant="plain"
-                className="min-h-[52px] px-3 py-3"
-                render={
-                  <button
-                    type="button"
-                    onClick={() => setOpenQuietHoursSheet(true)}
-                  />
-                }
-              >
-                <ItemMedia
-                  className="size-9 rounded-md"
-                  style={{ backgroundColor: `${NOTIFICATIONS.accent}20` }}
-                >
-                  <QuietHoursScheduleIcon
-                    className="size-4.5"
-                    style={{ color: NOTIFICATIONS.accent }}
-                  />
-                </ItemMedia>
-                <ItemContent className="gap-0.5">
-                  <ItemTitle className="text-sm font-normal md:text-base">
-                    Rango horario
-                  </ItemTitle>
-                </ItemContent>
-                <ItemActions>
-                  <ItemValue className="text-xs">
-                    {formatTimeRange({
-                      start: quietHours.start,
-                      end: quietHours.end,
-                      locale,
-                    })}
-                  </ItemValue>
-                  <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-                </ItemActions>
-              </Item>
-            ) : null}
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Horario silencioso">
+        <SettingsRow
+          label="Horario silencioso"
+          description="Pausa los avisos en el rango elegido."
+          icon={QuietHoursIcon}
+          accent={NOTIFICATIONS.accent}
+          trailing={
+            <Switch
+              checked={quietHours.enabled}
+              onCheckedChange={(checked) => {
+                const change = quietHoursPreferenceChange(checked)
+                togglePreference(change.patch, change.successMessage)
+              }}
+            />
+          }
+        />
+        {quietHours.enabled ? (
+          <SettingsRow
+            label="Rango horario"
+            icon={QuietHoursScheduleIcon}
+            accent={NOTIFICATIONS.accent}
+            value={formatTimeRange({
+              start: quietHours.start,
+              end: quietHours.end,
+              locale,
+            })}
+            onPress={() => setOpenQuietHoursSheet(true)}
+          />
+        ) : null}
+      </SettingsSection>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-          Este dispositivo
-        </h2>
-        <Card className="gap-0 bg-card p-1">
-          <ItemGroup className="gap-0">
-            <DevicePushSettingsRow accentColor={NOTIFICATIONS.accent} />
-          </ItemGroup>
-        </Card>
-      </section>
+      <SettingsSection title="Este dispositivo" divided={false}>
+        <DevicePushSettingsRow accentColor={NOTIFICATIONS.accent} />
+      </SettingsSection>
 
       <EditQuietHoursSheet
         open={openQuietHoursSheet}
