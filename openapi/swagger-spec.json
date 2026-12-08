@@ -2225,6 +2225,9 @@
           "404": {
             "description": "Conversación no encontrada"
           },
+          "429": {
+            "description": "Límite diario de mensajes del agente alcanzado"
+          },
           "503": {
             "description": "Inferencia no disponible"
           }
@@ -9377,7 +9380,7 @@
   "info": {
     "title": "Personal OS API",
     "description": "Personal OS backend endpoints, including auth, core modules, and AI.",
-    "version": "0.100.1",
+    "version": "0.100.3",
     "contact": {}
   },
   "tags": [

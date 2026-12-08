@@ -201,3 +201,36 @@ describe("agentChatErrorLogLine", () => {
     assert.equal(agentChatErrorLogLine(errorWithoutName), "agent-chat Error")
   })
 })
+
+describe("límite diario de mensajes", () => {
+  it("explica el 429 del límite con su propio texto y sin reintento", () => {
+    const info = describeAgentChatError(
+      new ApiError(429, "Alcanzaste el límite", "AI_CHAT_DAILY_LIMIT_REACHED")
+    )
+
+    assert.equal(info.code, "AI_CHAT_DAILY_LIMIT_REACHED")
+    assert.equal(info.title, "Llegaste al límite de hoy")
+    assert.match(info.message, /mañana/i)
+    assert.equal(info.isRetryable, false)
+  })
+
+  it("usa el mismo texto cuando el código llega en el evento del stream", () => {
+    const info = describeAgentChatError(
+      new AgentStreamError("límite", {
+        code: "AI_CHAT_DAILY_LIMIT_REACHED",
+        retryable: false,
+      })
+    )
+
+    assert.equal(info.code, "AI_CHAT_DAILY_LIMIT_REACHED")
+    assert.equal(info.title, "Llegaste al límite de hoy")
+    assert.equal(info.isRetryable, false)
+  })
+
+  it("deja el 429 genérico del proveedor como una espera corta", () => {
+    const info = describeAgentChatError(new ApiError(429, "muchas"))
+
+    assert.equal(info.title, "Demasiadas solicitudes")
+    assert.equal(info.isRetryable, true)
+  })
+})

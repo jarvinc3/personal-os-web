@@ -29,12 +29,25 @@ function codeFromStream(error: AgentStreamError): string {
   return error.code.toUpperCase()
 }
 
+/** Código del límite diario de mensajes del agente. */
+const DAILY_LIMIT_CODE = "AI_CHAT_DAILY_LIMIT_REACHED"
+
+/** Copia del límite diario: el reintento no sirve hasta el día siguiente. */
+const DAILY_LIMIT_INFO: AgentChatErrorInfo = {
+  code: DAILY_LIMIT_CODE,
+  title: "Llegaste al límite de hoy",
+  message:
+    "El agente permite un número fijo de mensajes por día. Mañana puedes seguir la conversación donde la dejaste.",
+  isRetryable: false,
+}
+
 /** Códigos del evento `error` que publica el back en `budget-chat.md`. */
 type BackStreamErrorCode =
   | "TURN_TIMEOUT"
   | "PROVIDER_UNAVAILABLE"
   | "CONVERSATION_NOT_FOUND"
   | "INVALID_REQUEST"
+  | "AI_CHAT_DAILY_LIMIT_REACHED"
   | "INTERNAL"
 
 /**
@@ -57,6 +70,10 @@ const BACK_STREAM_ERROR_INFO: Record<
   INVALID_REQUEST: {
     title: "No se pudo enviar el mensaje",
     isRetryable: false,
+  },
+  AI_CHAT_DAILY_LIMIT_REACHED: {
+    title: DAILY_LIMIT_INFO.title,
+    isRetryable: DAILY_LIMIT_INFO.isRetryable,
   },
   INTERNAL: { title: "El agente falló", isRetryable: true },
 }
@@ -113,6 +130,9 @@ function describeHttpError(error: ApiError): AgentChatErrorInfo {
         "La respuesta superó el tiempo máximo. Reintenta el mismo turno; no se duplica tu mensaje.",
       isRetryable: true,
     }
+  }
+  if (error.code === DAILY_LIMIT_CODE) {
+    return DAILY_LIMIT_INFO
   }
   if (error.status === 429) {
     return {

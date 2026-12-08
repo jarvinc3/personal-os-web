@@ -82,6 +82,25 @@ describe("AgentChatMessage", () => {
     assert.match(html, /Reintentar/)
   })
 
+  it("no ofrece reintentar un fallo que no se arregla reintentando", () => {
+    const html = renderMessage(
+      assistant({
+        status: "error",
+        error: {
+          code: "AI_CHAT_DAILY_LIMIT_REACHED",
+          title: "Llegaste al límite de hoy",
+          message: "Mañana puedes seguir la conversación donde la dejaste.",
+          isRetryable: false,
+        },
+      }),
+      () => {}
+    )
+
+    assert.match(html, /Llegaste al límite de hoy/)
+    assert.match(html, /Mañana puedes seguir/)
+    assert.doesNotMatch(html, /Reintentar/)
+  })
+
   it("usa el aviso por defecto cuando el fallo no trae detalle ni reintento", () => {
     const html = renderMessage(assistant({ status: "error" }))
 

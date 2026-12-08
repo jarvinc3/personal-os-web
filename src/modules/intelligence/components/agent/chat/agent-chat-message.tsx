@@ -86,7 +86,10 @@ export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
         ))}
 
         {message.status === "error" ? (
-          <AgentChatMessageError error={message.error} onRetry={onRetry} />
+          <AgentChatMessageError
+            error={message.error}
+            onRetry={message.error?.isRetryable === false ? undefined : onRetry}
+          />
         ) : null}
 
         <span className="sr-only">
