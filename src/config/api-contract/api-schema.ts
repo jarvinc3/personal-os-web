@@ -7949,6 +7949,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Límite diario de mensajes del agente alcanzado */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Inferencia no disponible */
             503: {
                 headers: {
