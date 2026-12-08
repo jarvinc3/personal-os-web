@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.23] - 2026-12-07
+
+### Cambiado
+
+- Las pantallas de Ajustes comparten la sección y la fila de ajustes: perfil y cuenta, apariencia, notificaciones, privacidad y preferencias regionales dejan de repetir el mismo bloque y la misma fila en cada archivo.
+- El menú de Ajustes y la sección de sesión quedan en piezas propias, y el destino de una hoja antigua de Ajustes pasa a `use-legacy-sheet-redirect`.
+
 ## [0.100.22] - 2026-12-07
 
 ### Cambiado
