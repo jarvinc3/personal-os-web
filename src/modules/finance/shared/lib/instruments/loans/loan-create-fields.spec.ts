@@ -81,7 +81,7 @@ describe("loanScheduleFields", () => {
     )
   })
 
-  it("requires at least one installment", () => {
+  it("requires the installment count and at least one", () => {
     assert.deepEqual(
       loanScheduleFields({ ...schedule, totalInstallments: "0" }),
       { ok: false, error: "Cuotas totales inválido" }
