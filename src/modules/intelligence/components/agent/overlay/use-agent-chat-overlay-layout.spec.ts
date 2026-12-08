@@ -14,10 +14,6 @@ import {
 } from "@/src/shared/context/tab-bar-context"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
-type Layout = ReturnType<typeof useAgentChatOverlayLayout>
-
-const layoutsSeen: Layout[] = []
-
 let dom: Awaited<ReturnType<typeof installTestDom>>
 
 before(async () => {
@@ -49,15 +45,27 @@ function MobileDock({ slot }: { slot: HTMLElement }) {
   return null
 }
 
+/** Deja el layout resuelto en el panel: la prueba lo lee, no lo recuerda. */
 function LayoutProbe({ dock }: { dock: boolean }) {
-  layoutsSeen.push(useAgentChatOverlayLayout())
+  const { isMobile, composerInDock, dockOffset } = useAgentChatOverlayLayout()
 
-  return dock ? createElement(MobileDock, { slot: window.document.body }) : null
+  return createElement(
+    "div",
+    {
+      "data-slot": "layout",
+      "data-mobile": String(isMobile),
+      "data-composer-in-dock": String(composerInDock),
+      "data-dock-offset": String(dockOffset),
+    },
+    dock ? createElement(MobileDock, { slot: window.document.body }) : null
+  )
 }
 
-async function renderLayout(dock: boolean): Promise<Layout | null> {
-  layoutsSeen.length = 0
+function layoutPanel(): HTMLElement | null {
+  return dom.container.querySelector<HTMLElement>('[data-slot="layout"]')
+}
 
+async function renderLayout(dock: boolean): Promise<void> {
   await dom.render(
     createElement(
       TabBarVisibilityProvider,
@@ -69,31 +77,31 @@ async function renderLayout(dock: boolean): Promise<Layout | null> {
       )
     )
   )
-
-  return layoutsSeen.at(-1) ?? null
 }
 
 describe("useAgentChatOverlayLayout", () => {
   it("reserva el alto del dock cuando el tab bar presta su hueco", async () => {
     setViewportWidth(390)
 
-    const resolved = await renderLayout(true)
+    await renderLayout(true)
+    await dom.waitForScreen(() => {
+      assert.equal(layoutPanel()?.dataset.composerInDock, "true")
+    })
 
-    assert.equal(resolved?.isMobile, true)
-    assert.equal(resolved?.composerInDock, true)
-    assert.equal(resolved?.dockOffset, 76)
+    assert.equal(layoutPanel()?.dataset.mobile, "true")
+    assert.equal(layoutPanel()?.dataset.dockOffset, "76")
   })
 
   it("no reserva dock si el tab bar no está o no tiene hueco", async () => {
     setViewportWidth(390)
 
-    const withoutSlot = await renderLayout(false)
-    assert.equal(withoutSlot?.composerInDock, false)
-    assert.equal(withoutSlot?.dockOffset, 0)
+    await renderLayout(false)
+    assert.equal(layoutPanel()?.dataset.composerInDock, "false")
+    assert.equal(layoutPanel()?.dataset.dockOffset, "0")
 
     setViewportWidth(1280)
-    const desktop = await renderLayout(true)
-    assert.equal(desktop?.composerInDock, false)
-    assert.equal(desktop?.dockOffset, 0)
+    await renderLayout(true)
+    assert.equal(layoutPanel()?.dataset.composerInDock, "false")
+    assert.equal(layoutPanel()?.dataset.dockOffset, "0")
   })
 })

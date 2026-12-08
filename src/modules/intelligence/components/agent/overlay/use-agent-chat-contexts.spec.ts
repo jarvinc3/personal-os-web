@@ -5,19 +5,16 @@ import { createElement } from "react"
 
 import { useAgentChatContexts } from "@/src/modules/intelligence/components/agent/overlay/use-agent-chat-contexts"
 import {
-  SHEET_PICKER_QUERY_KEY,
-  SHEET_QUERY_KEY,
-} from "@/src/shared/lib/interaction/sheet-navigation"
-import {
   TabBarVisibilityProvider,
   useRegisterTabBarVisible,
+  useTabBarVisible,
 } from "@/src/shared/context/tab-bar-context"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 import { TestNextRouter } from "@/src/shared/lib/fixtures/test-next-router"
-
-type AgentChatContexts = ReturnType<typeof useAgentChatContexts>
-
-const contextsSeen: AgentChatContexts[] = []
+import {
+  SHEET_PICKER_QUERY_KEY,
+  SHEET_QUERY_KEY,
+} from "@/src/shared/lib/interaction/sheet-navigation"
 
 let dom: Awaited<ReturnType<typeof installTestDom>>
 
@@ -29,16 +26,24 @@ after(async () => {
   await dom?.cleanup()
 })
 
+/** Deja el contexto resuelto en el panel: la prueba lo lee, no lo recuerda. */
 function ContextsProbe() {
   useRegisterTabBarVisible(true)
-  contextsSeen.push(useAgentChatContexts())
+  const { showSuggestionsBar } = useAgentChatContexts()
+  const tabBarVisible = useTabBarVisible()
 
-  return createElement("p", null, "contexto")
+  return createElement("p", {
+    "data-slot": "contexts",
+    "data-tab-bar": String(tabBarVisible),
+    "data-show-suggestions": String(showSuggestionsBar),
+  })
 }
 
-async function renderAt(path: string): Promise<AgentChatContexts | null> {
-  contextsSeen.length = 0
+function contextsPanel(): HTMLElement | null {
+  return dom.container.querySelector<HTMLElement>('[data-slot="contexts"]')
+}
 
+async function renderAt(path: string): Promise<void> {
   await dom.render(
     createElement(
       TabBarVisibilityProvider,
@@ -52,27 +57,27 @@ async function renderAt(path: string): Promise<AgentChatContexts | null> {
     )
   )
 
-  return contextsSeen.at(-1) ?? null
+  await dom.waitForScreen(() => {
+    assert.equal(contextsPanel()?.dataset.tabBar, "true")
+  })
 }
 
 describe("useAgentChatContexts", () => {
   it("esconde la barra de sugerencias cuando hay una hoja abierta", async () => {
-    const withSheet = await renderAt(`/finance?${SHEET_QUERY_KEY}=probe`)
+    await renderAt(`/finance?${SHEET_QUERY_KEY}=probe`)
 
-    assert.equal(withSheet?.showSuggestionsBar, false)
+    assert.equal(contextsPanel()?.dataset.showSuggestions, "false")
   })
 
   it("esconde la barra de sugerencias cuando hay un selector abierto", async () => {
-    const withPicker = await renderAt(
-      `/finance?${SHEET_PICKER_QUERY_KEY}=probe`
-    )
+    await renderAt(`/finance?${SHEET_PICKER_QUERY_KEY}=probe`)
 
-    assert.equal(withPicker?.showSuggestionsBar, false)
+    assert.equal(contextsPanel()?.dataset.showSuggestions, "false")
   })
 
   it("deja la barra de sugerencias a la vista en la pantalla limpia", async () => {
-    const clean = await renderAt("/finance")
+    await renderAt("/finance")
 
-    assert.equal(clean?.showSuggestionsBar, true)
+    assert.equal(contextsPanel()?.dataset.showSuggestions, "true")
   })
 })
