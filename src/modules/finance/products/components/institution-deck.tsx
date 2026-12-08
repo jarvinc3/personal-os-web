@@ -1,9 +1,12 @@
 "use client"
 
+import { motion, useReducedMotion } from "framer-motion"
+
 import {
   INSTITUTION_CARD_HEIGHT_CLASS,
   InstitutionWalletCard,
 } from "@/src/modules/finance/products/components/institution-wallet-card"
+import { useInstitutionDeck } from "@/src/modules/finance/products/hooks/use-institution-deck"
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
@@ -15,15 +18,6 @@ import {
   walletPositionLabel,
 } from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
 import { cn } from "@/src/shared/lib/utils"
-import { motion, useReducedMotion } from "framer-motion"
-import {
-  type KeyboardEvent,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useTransition,
-} from "react"
 
 /** Room for the cards that peek below the front one while stacked. */
 const STACKED_DECK_HEIGHT_CLASS = "h-80"
@@ -54,61 +48,25 @@ export function InstitutionDeck({
   onCycle,
   onSelect,
 }: InstitutionDeckProps) {
-  const deckRef = useRef<HTMLDivElement | null>(null)
-  const [trackWidth, setTrackWidth] = useState(0)
-  const [isDragging, setIsDragging] = useState(false)
-  const [isPending, startTransition] = useTransition()
   const prefersReducedMotion = useReducedMotion()
   const frontIndex = walletFrontIndex(cycleOffset, items.length)
   const position = walletPositionLabel(cycleOffset, items.length)
   const showCycleChrome = items.length > 1
-
-  const measureDeck = useCallback((node: HTMLDivElement | null) => {
-    deckRef.current = node
-    if (node) {
-      setTrackWidth(node.clientWidth)
-    }
-  }, [])
-
-  useEffect(() => {
-    const node = deckRef.current
-    if (!node) {
-      return
-    }
-    const observer = new ResizeObserver(() => setTrackWidth(node.clientWidth))
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  function openItem(item: InstitutionStackItem) {
-    startTransition(() => onSelect(item))
-  }
-
-  function onDeckKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (!showCycleChrome) {
-      return
-    }
-    if (event.key === "ArrowRight") {
-      event.preventDefault()
-      onCycle(1)
-      return
-    }
-    if (event.key === "ArrowLeft") {
-      event.preventDefault()
-      onCycle(-1)
-      return
-    }
-    if (event.key === "Enter" || event.key === " ") {
-      if (event.target !== event.currentTarget) {
-        return
-      }
-      event.preventDefault()
-      const frontItem = items[frontIndex]
-      if (frontItem) {
-        openItem(frontItem)
-      }
-    }
-  }
+  const {
+    trackWidth,
+    isDragging,
+    isPending: isTransitionPending,
+    measureDeck,
+    setDragging,
+    openItem,
+    onKeyDown,
+  } = useInstitutionDeck({
+    items,
+    frontIndex,
+    showCycleChrome,
+    onCycle,
+    onSelect,
+  })
 
   return (
     <div
@@ -125,7 +83,7 @@ export function InstitutionDeck({
           ? `Cartera de instituciones, ${position.current} de ${position.total}`
           : undefined
       }
-      onKeyDown={onDeckKeyDown}
+      onKeyDown={onKeyDown}
     >
       {trackWidth > 0
         ? items.map((item, index) => {
@@ -170,8 +128,8 @@ export function InstitutionDeck({
                 <InstitutionWalletCard
                   card={buildInstitutionCard(item, display)}
                   isFront={isFront}
-                  isPending={isFront && isPending}
-                  onDragActiveChange={isFront ? setIsDragging : undefined}
+                  isPending={isFront && isTransitionPending}
+                  onDragActiveChange={isFront ? setDragging : undefined}
                   onCycle={isFront ? onCycle : undefined}
                   onPress={
                     cardMotion.interactive ? () => openItem(item) : undefined

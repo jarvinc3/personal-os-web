@@ -1,6 +1,6 @@
 "use client"
 
-import { CardStatementsSection } from "@/src/modules/finance/cards/components/card-statements-section"
+import { CardStatementsSection } from "@/src/modules/finance/cards/components/statements/card-statements-section"
 import type { CardDetailStatements } from "@/src/modules/finance/cards/hooks/use-card-detail"
 import { IrregularitiesSection } from "@/src/modules/finance/integrity"
 import { ReconciliationsSection } from "@/src/modules/finance/reconciliation"

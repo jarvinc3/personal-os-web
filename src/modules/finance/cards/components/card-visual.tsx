@@ -4,19 +4,16 @@ import {
   BrandLogo,
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
-import { GlossaryHelpButton } from "@/src/modules/help"
 import { FINANCE_CARD_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
+import { CardUtilizationPanel } from "@/src/modules/finance/cards/components/card-utilization-panel"
 import {
-  cardDisplayAmount,
   cardHeroBalance,
-  cardUtilization,
   type CardHeroBalance,
   type FinanceCardDisplayBalance,
 } from "@/src/modules/finance/shared/lib/instruments/card-balances"
 import { nextCycleNote } from "@/src/modules/finance/shared/lib/instruments/card-credit"
 import {
   formatFinanceMoney,
-  parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
@@ -123,59 +120,13 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
       </div>
 
       {isCredit
-        ? balances.map((balance) => {
-            const available = cardDisplayAmount(balance)
-            const creditLimitValue = parseFinanceMoney(
-              balance.creditLimit ?? null
-            )
-            if (creditLimitValue === null || available === null) {
-              return null
-            }
-            const utilization = cardUtilization({
-              available,
-              creditLimit: creditLimitValue,
-            })
-            if (utilization === null) {
-              return null
-            }
-            const moneyDisplay = { ...display, currency: balance.currency }
-            return (
-              <div
-                key={balance.id}
-                className="flex flex-col gap-2 rounded-xl bg-white/10 p-3 text-white"
-              >
-                <div className="flex items-center justify-between gap-3 text-xs text-white/70">
-                  <span>
-                    Utilización {Math.round(utilization.utilizationPct)}%
-                  </span>
-                  <span>
-                    Disponible {formatFinanceMoney(available, moneyDisplay)}
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
-                  <div
-                    className="h-full rounded-full bg-white"
-                    style={{
-                      width: `${Math.min(100, utilization.utilizationPct)}%`,
-                    }}
-                  />
-                </div>
-                <p className="flex items-center gap-1 text-xs text-white/70">
-                  Límite {formatFinanceMoney(creditLimitValue, moneyDisplay)}
-                  <GlossaryHelpButton
-                    slug="limite-de-credito"
-                    className="text-white/70 hover:text-white"
-                  />
-                </p>
-                {utilization.overdraft > 0 ? (
-                  <p className="text-xs font-medium text-white">
-                    Sobregiro{" "}
-                    {formatFinanceMoney(utilization.overdraft, moneyDisplay)}
-                  </p>
-                ) : null}
-              </div>
-            )
-          })
+        ? balances.map((balance) => (
+            <CardUtilizationPanel
+              key={balance.id}
+              balance={balance}
+              display={display}
+            />
+          ))
         : null}
 
       {cycleNote ? (

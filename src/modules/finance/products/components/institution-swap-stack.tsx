@@ -1,7 +1,7 @@
 "use client"
 
 import { InstitutionDeck } from "@/src/modules/finance/products/components/institution-deck"
-import { institutionCardName } from "@/src/modules/finance/products/lib/institution-card"
+import { InstitutionDeckControls } from "@/src/modules/finance/products/components/institution-deck-controls"
 import {
   readInstitutionView,
   writeInstitutionView,
@@ -21,12 +21,7 @@ import {
 } from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  GalleryHorizontalIcon,
-  LayersIcon,
-} from "lucide-react"
+import { GalleryHorizontalIcon, LayersIcon } from "lucide-react"
 import { useState } from "react"
 
 type InstitutionSwapStackProps = {
@@ -131,46 +126,12 @@ export function InstitutionSwapStack({
       />
 
       {showCycleChrome ? (
-        <div className="flex flex-col items-center gap-2 px-2">
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Institución anterior"
-              onClick={() => cycleBy(-1)}
-            >
-              <ChevronLeftIcon />
-            </Button>
-            <div className="flex items-center gap-1.5">
-              {items.map((item, index) => {
-                const isFront = index === frontIndex
-                return (
-                  <button
-                    key={stackItemKey(item)}
-                    type="button"
-                    aria-label={institutionCardName(item)}
-                    aria-current={isFront ? "true" : undefined}
-                    className={cn(
-                      "size-2 rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                      isFront ? "bg-foreground" : "bg-muted-foreground/40"
-                    )}
-                    onClick={() => showItemAt(index)}
-                  />
-                )
-              })}
-            </div>
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon-sm"
-              aria-label="Siguiente institución"
-              onClick={() => cycleBy(1)}
-            >
-              <ChevronRightIcon />
-            </Button>
-          </div>
-        </div>
+        <InstitutionDeckControls
+          items={items}
+          frontIndex={frontIndex}
+          onCycle={cycleBy}
+          onSelectIndex={showItemAt}
+        />
       ) : null}
     </div>
   )

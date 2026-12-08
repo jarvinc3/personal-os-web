@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.26] - 2026-12-07
+
+### Cambiado
+
+- Tarjetas reparte su formulario en un hook de modelo, uno de selectores y uno de guardado, con la vista previa de la tarjeta como regla propia con pruebas; la hoja de pago separa el formulario y aviso de pago parecido; el estado de cuenta gana cabecera, totales, movimientos y formulario de edición, dentro de `cards/components/statements/`. La tarjeta de institución se pinta con una cara propia y una versión compacta aparte.
+- Productos separa el hero (anillo, moneda elegida, importe y tarjetas por moneda), el anillo de patrimonio queda en geometría propia con pruebas y en arco, centro y leyenda, y la lista pasa a resumen con sus consultas, instituciones, atajos y botón flotante.
+
 ## [0.100.25] - 2026-12-07
 
 ### Cambiado
