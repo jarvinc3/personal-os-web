@@ -72,6 +72,29 @@ describe("AgentChatThread", () => {
     assert.doesNotMatch(html, /Pregúntale al agente/)
   })
 
+  it("deja reintentar solo el turno que falló", () => {
+    const html = renderThread({
+      messages: [
+        {
+          id: "assistant-7",
+          role: "assistant",
+          content: "",
+          status: "error",
+          error: {
+            code: "AI_PROVIDER_ERROR",
+            title: "El agente no respondió",
+            message: "Vuelve a intentarlo en un momento.",
+            isRetryable: true,
+          },
+        },
+      ],
+      retryAssistantId: "assistant-7",
+    })
+
+    assert.match(html, /El agente no respondió/)
+    assert.match(html, /Reintentar/)
+  })
+
   it("muestra el pie cuando la pantalla lo necesita", () => {
     const html = renderThread({
       messages: MESSAGES,
