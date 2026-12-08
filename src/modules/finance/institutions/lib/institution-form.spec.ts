@@ -101,6 +101,48 @@ describe("toInstitutionFormValues", () => {
     })
   })
 
+  it("usa el orden del correo cuando la institución no tiene uno", () => {
+    const values = toInstitutionFormValues(
+      { ...savedInstitution, sortOrder: undefined },
+      { sortOrder: "7" }
+    )
+
+    assert.equal(values.sortOrder, "7")
+  })
+
+  it("respeta los datos guardados de la institución cuando los tiene", () => {
+    const values = toInstitutionFormValues(
+      {
+        ...savedInstitution,
+        color: "#123456",
+        country: "CO",
+        shortName: "BHD",
+        type: "bank",
+        domain: "bhd.com.do",
+      },
+      { color: "#abcdef", country: "PA", shortName: "BR", domain: "otro.do" }
+    )
+
+    assert.deepEqual(values, {
+      name: "Banreservas",
+      color: "#123456",
+      country: "CO",
+      type: "bank",
+      shortName: "BHD",
+      sortOrder: "3",
+      domain: "bhd.com.do",
+    })
+  })
+
+  it("usa el tipo del correo cuando la institución no tiene uno", () => {
+    const values = toInstitutionFormValues(
+      { ...savedInstitution, type: undefined },
+      { type: "digital_wallet" }
+    )
+
+    assert.equal(values.type, "digital_wallet")
+  })
+
   it("convierte el orden guardado a texto para el formulario", () => {
     const values = toInstitutionFormValues({
       ...savedInstitution,

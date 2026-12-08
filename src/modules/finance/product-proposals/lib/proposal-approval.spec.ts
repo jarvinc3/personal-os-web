@@ -415,6 +415,32 @@ describe("matchedApprovalProduct", () => {
     )
   })
 
+  it("does not offer a card under another compatible institution", () => {
+    const proposal = { ...cardProposal(), matchedProductId: "card-1" }
+    assert.equal(
+      matchedApprovalProduct({
+        proposal,
+        institutionId: "institution-other",
+        accounts: [],
+        cards: [cardOf()],
+      }),
+      null
+    )
+  })
+
+  it("does not offer a card that is not in the loaded lists", () => {
+    const proposal = { ...cardProposal(), matchedProductId: "card-1" }
+    assert.equal(
+      matchedApprovalProduct({
+        proposal,
+        institutionId: "institution-bhd",
+        accounts: [],
+        cards: [],
+      }),
+      null
+    )
+  })
+
   it("returns the matching card of the chosen institution", () => {
     const proposal = cardProposal({ accountId: "account-1" })
     const matched = matchedApprovalProduct({
@@ -486,6 +512,43 @@ describe("proposalApprovalView", () => {
     })
 
     assert.equal(view.matchedProduct?.id, "account-1")
+  })
+
+  it("sin propuesta pendiente deja la pantalla en el paso de institución", () => {
+    const view = proposalApprovalView({
+      proposal: null,
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: null,
+    })
+
+    assert.equal(view.step, "institution")
+    assert.equal(view.institution, null)
+    assert.equal(view.createdProductId, null)
+    assert.equal(view.retryId, null)
+    assert.equal(view.matchedProduct, null)
+    assert.deepEqual(
+      view.institutions.map((item) => item.id),
+      ["institution-bhd"]
+    )
+  })
+
+  it("con un flujo en curso y sin propuesta conserva el paso", () => {
+    const view = proposalApprovalView({
+      proposal: null,
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: initialApprovalState({
+        proposal: proposalOf(),
+        institutions: [institutionOf()],
+      }),
+    })
+
+    assert.equal(view.step, "product")
+    assert.equal(view.institution?.id, "institution-bhd")
+    assert.equal(view.matchedProduct, null)
   })
 
   it("reintenta el mismo producto después de un fallo", () => {

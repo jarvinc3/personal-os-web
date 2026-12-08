@@ -43,6 +43,13 @@ describe("discoverySummary", () => {
     )
   })
 
+  it("junta una propuesta nueva con su evidencia sin ignorados", () => {
+    assert.equal(
+      discoverySummary(discoveryOf({ created: 1, evidenceAdded: 2 })),
+      "Revisé 12 correos, encontré 1 propuesta nueva y sumé evidencia a 2 correos."
+    )
+  })
+
   it("uses one email in the singular", () => {
     assert.equal(
       discoverySummary(discoveryOf({ scanned: 1, evidenceAdded: 1 })),

@@ -100,6 +100,20 @@ describe("proposalTypeLabel", () => {
   })
 })
 
+describe("proposalTypeLabel con tarjeta sin tipo", () => {
+  it("says the type is missing for a card without type", () => {
+    assert.equal(
+      proposalTypeLabel(
+        proposalOf({
+          productType: "CARD",
+          draft: { ...proposalOf().draft, cardType: null, accountType: null },
+        })
+      ),
+      "Falta elegir el tipo"
+    )
+  })
+})
+
 describe("proposalNetworkLabel", () => {
   it("only applies to cards with a detected network", () => {
     assert.equal(proposalNetworkLabel(proposalOf()), null)
