@@ -135,3 +135,17 @@ describe("isWithinQuietHours", () => {
     )
   })
 })
+
+describe("isWithinQuietHours sin zona ni reloj guardados", () => {
+  it("usa la hora del equipo cuando el perfil no guarda zona horaria", () => {
+    assert.equal(
+      isWithinQuietHours({
+        enabled: true,
+        start: "00:00",
+        end: "00:00",
+        timezone: undefined,
+      }),
+      true
+    )
+  })
+})

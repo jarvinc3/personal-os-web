@@ -41,3 +41,13 @@ describe("applyProfilePatch", () => {
     assert.notEqual(next, PROFILE)
   })
 })
+
+describe("applyProfilePatch con preferencias", () => {
+  it("reemplaza las preferencias que envía el parche", () => {
+    const next = applyProfilePatch(PROFILE, { preferences: null })
+
+    assert.equal(next.preferences, null)
+    assert.equal(next.fullName, PROFILE.fullName)
+    assert.equal(next.avatarUrl, PROFILE.avatarUrl)
+  })
+})

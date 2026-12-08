@@ -3,6 +3,7 @@ import { describe, it } from "node:test"
 
 import {
   channelPreferenceChange,
+  type NotificationChannel,
   quietHoursPreferenceChange,
 } from "./notification-preference.ts"
 
@@ -29,5 +30,14 @@ describe("quietHoursPreferenceChange", () => {
       patch: { notifications: { quietHours: { enabled: true } } },
       successMessage: "Horario silencioso actualizado.",
     })
+  })
+})
+
+describe("canales desconocidos", () => {
+  it("rechaza un canal que la app no maneja", () => {
+    assert.throws(
+      () => channelPreferenceChange("sms" as NotificationChannel, true),
+      /Canal de notificación no manejado/
+    )
   })
 })

@@ -375,3 +375,39 @@ describe("group helpers", () => {
     assert.deepEqual(findAppBranches(undefined, "finance"), [])
   })
 })
+
+describe("selección con ramas que la API ya no manda", () => {
+  it("descarta una rama elegida que ya no existe", () => {
+    const selected = resolveWipeSelection({
+      branches: FINANCE_BRANCHES,
+      selected: ["finance.gone"],
+    })
+
+    assert.deepEqual(selected.selectedIds, [])
+    assert.deepEqual(selected.appliedIds, [])
+    assert.deepEqual(selected.expectedCounts, {})
+  })
+
+  it("incluye una sola vez la rama que arrastran dos padres", () => {
+    const branches: DataBranch[] = [
+      {
+        id: "parent-a",
+        label: "A",
+        count: 2,
+        includes: [{ id: "child", count: 1 }],
+      },
+      {
+        id: "parent-b",
+        label: "B",
+        count: 3,
+        includes: [{ id: "child", count: 1 }],
+      },
+      { id: "child", label: "Hija", count: 1, includes: [] },
+    ]
+
+    assert.deepEqual(
+      expandWipeSelection({ branches, selected: ["parent-a", "parent-b"] }),
+      ["parent-a", "parent-b", "child"]
+    )
+  })
+})

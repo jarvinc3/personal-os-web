@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
+import { DEFAULT_LOCALE } from "@/src/shared/constants/locales"
 import {
   resolveWeekStartsOn,
   weekStartsOnFromLocale,
@@ -54,5 +56,19 @@ describe("weekStartsOnLabel", () => {
     assert.equal(weekStartsOnLabel(0), "Domingo")
     assert.equal(weekStartsOnLabel(1), "Lunes")
     assert.equal(weekStartsOnLabel(6), "Sábado")
+  })
+})
+
+describe("valores que el perfil puede no guardar", () => {
+  it("cae a lunes cuando el valor no es uno de los tres días", () => {
+    assert.equal(weekStartsOnLabel(5 as WeekStartsOn), "Lunes")
+  })
+
+  it("usa el idioma por defecto cuando el perfil no guarda locale", () => {
+    assert.equal(
+      resolveWeekStartsOn({ stored: null, locale: null }),
+      weekStartsOnFromLocale(DEFAULT_LOCALE)
+    )
+    assert.equal(resolveWeekStartsOn({ stored: undefined, locale: null }), 0)
   })
 })
