@@ -2,34 +2,24 @@
 
 import { ApiError } from "@/src/config/api-client"
 import { PublicShareDetailSheet } from "@/src/modules/finance/receivables/components/public-share-detail-sheet"
+import { PublicShareItems } from "@/src/modules/finance/receivables/components/public-share-items"
+import { PublicShareNotFound } from "@/src/modules/finance/receivables/components/public-share-not-found"
 import {
   formatPublicShareUpdatedAt,
-  publicShareCountCaption,
   publicShareCurrencyRows,
   publicSharePendingTotals,
 } from "@/src/modules/finance/receivables/lib/public-receivable-share"
 import { formatSharePendingTotals } from "@/src/modules/finance/receivables/lib/receivable-share"
-import { ReceivableCard } from "@/src/modules/finance/receivables/components/receivable-card"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
 import { usePublicReceivableShare } from "@/src/modules/finance/shared/hooks/planning/use-receivable-shares"
+import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/src/shared/components/ui/empty"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import {
   ACCENT_FALLBACK_COLOR,
   accentSurfaceGradient,
 } from "@/src/shared/lib/format/accent-gradient"
-import { HandshakeIcon, LinkIcon } from "lucide-react"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
 /**
@@ -53,7 +43,6 @@ export function PublicReceivableShareScreen({
   const shareQuery = usePublicReceivableShare(token)
   // El cobro elegido va en `sheetId` (su `ref`), así recargar reabre el mismo.
   const itemSheet = useSheetParam(FINANCE_SHEET_KEYS.publicReceivableDetail)
-
   const share = shareQuery.data
 
   if (shareQuery.isPending) {
@@ -65,30 +54,17 @@ export function PublicReceivableShareScreen({
   }
 
   if (!share) {
-    const notFound =
-      shareQuery.error instanceof ApiError && shareQuery.error.status === 404
     return (
       <div className="mx-auto flex min-h-screen w-full max-w-2xl items-center p-4 md:px-6">
-        {notFound ? (
-          <Empty>
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <LinkIcon />
-              </EmptyMedia>
-              <EmptyTitle>Este link ya no está disponible</EmptyTitle>
-              <EmptyDescription>
-                Puede que se haya revocado o vencido. Pídele a quien te lo
-                compartió que genere uno nuevo.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <ErrorState
-            message={financeLoadErrorMessage(shareQuery.error)}
-            onRetry={() => void shareQuery.refetch()}
-            isRetrying={shareQuery.isFetching}
-          />
-        )}
+        <PublicShareNotFound
+          notFound={
+            shareQuery.error instanceof ApiError &&
+            shareQuery.error.status === 404
+          }
+          error={shareQuery.error}
+          onRetry={() => void shareQuery.refetch()}
+          isRetrying={shareQuery.isFetching}
+        />
       </div>
     )
   }
@@ -135,40 +111,11 @@ export function PublicReceivableShareScreen({
         }))}
       />
 
-      <section className="flex flex-col gap-2">
-        <div className="flex flex-row items-center justify-between gap-2 px-1">
-          <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            Detalle
-          </h2>
-          <span className="text-sm text-muted-foreground">
-            {publicShareCountCaption(share.items.length)}
-          </span>
-        </div>
-        {share.items.length === 0 ? (
-          <Empty className="py-10">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <HandshakeIcon />
-              </EmptyMedia>
-              <EmptyTitle>No hay cobros por ver</EmptyTitle>
-              <EmptyDescription>
-                Quien te compartió el link los canceló o los dejó sin efecto.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {share.items.map((item) => (
-              <ReceivableCard
-                key={item.ref}
-                source={{ kind: "shared", item }}
-                display={PUBLIC_DISPLAY}
-                onPress={() => itemSheet.setOpen(true, item.ref)}
-              />
-            ))}
-          </div>
-        )}
-      </section>
+      <PublicShareItems
+        items={share.items}
+        display={PUBLIC_DISPLAY}
+        onOpen={(ref) => itemSheet.setOpen(true, ref)}
+      />
 
       <div className="flex flex-col items-center gap-2 text-center text-xs text-muted-foreground">
         <p>Toca un cobro para ver su detalle</p>
