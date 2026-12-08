@@ -20,6 +20,11 @@ type PushSubscriptionStub = {
   toJSON: () => typeof PUSH_SUBSCRIPTION
 }
 
+type FetchRecorder = {
+  /** Llamadas que el doble registró hasta ahora. */
+  recordedCalls: () => RecordedCall[]
+}
+
 describe("registerWebPushTokenWithApi", () => {
   it("no registra nada donde el navegador no ofrece push", async () => {
     assert.deepEqual(await registerWebPushTokenWithApi(), {
@@ -87,19 +92,21 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
         return subscription
       },
     })
-    const calls = installFetchStub()
+    const fetchRecorder = installFetchStub()
 
     const registrationResult = await registerWebPushTokenWithApi()
     const token = JSON.stringify(PUSH_SUBSCRIPTION)
+    const [call] = fetchRecorder.recordedCalls()
 
     assert.deepEqual(registrationResult, { ok: true, token })
     assert.deepEqual(
       [...urlBase64ToUint8Array(VAPID_PUBLIC_KEY)],
       [...(requestedKey as Uint8Array)]
     )
-    assert.equal(calls.length, 1)
-    assert.match(String(calls[0].url), /\/notifications\/push-tokens$/)
-    assert.deepEqual(JSON.parse(String(calls[0].init?.body)), {
+    assert.equal(fetchRecorder.recordedCalls().length, 1)
+    assert.ok(call)
+    assert.match(String(call.url), /\/notifications\/push-tokens$/)
+    assert.deepEqual(JSON.parse(String(call.init?.body)), {
       platform: "web",
       token,
     })
@@ -169,7 +176,7 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
     })
   }
 
-  function installFetchStub(): RecordedCall[] {
+  function installFetchStub(): FetchRecorder {
     const calls: RecordedCall[] = []
     globalThis.fetch = (async (
       input: RequestInfo | URL,
@@ -181,7 +188,8 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
         headers: { "Content-Type": "application/json" },
       })
     }) as typeof fetch
-    return calls
+
+    return { recordedCalls: () => [...calls] }
   }
 })
 
