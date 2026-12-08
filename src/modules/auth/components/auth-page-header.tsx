@@ -1,7 +1,6 @@
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
 import { landingUrl } from "@/src/shared/constants/landing.mjs"
 
-/** Membrete de las pantallas de acceso: logo, nombre y vuelta al sitio. */
 export function AuthPageHeader() {
   return (
     <nav className="flex flex-row items-center gap-3 p-4">
