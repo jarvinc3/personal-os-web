@@ -48,3 +48,31 @@ describe("wakeLockFailureMessage", () => {
     assert.match(wakeLockFailureMessage("released").description, /liber/i)
   })
 })
+
+describe("classifyWakeLockError con datos incompletos", () => {
+  it("no depende del nombre ni del mensaje para clasificar", () => {
+    assert.equal(classifyWakeLockError({}), "unknown")
+    assert.equal(classifyWakeLockError({ name: 1, message: 2 }), "unknown")
+    assert.equal(classifyWakeLockError({ message: "boom" }), "unknown")
+  })
+
+  it("reconoce el nombre NotAllowedError sin la palabra permiso", () => {
+    assert.equal(
+      classifyWakeLockError({ name: "NotAllowedError", message: "denied" }),
+      "permission"
+    )
+  })
+
+  it("reconoce la palabra permiso aunque el nombre no ayude", () => {
+    assert.equal(
+      classifyWakeLockError({ name: "Error", message: "Permission needed" }),
+      "permission"
+    )
+  })
+})
+
+describe("wakeLockFailureMessage para un fallo desconocido", () => {
+  it("usa el texto genérico", () => {
+    assert.equal(wakeLockFailureMessage("unknown").title, "Error")
+  })
+})

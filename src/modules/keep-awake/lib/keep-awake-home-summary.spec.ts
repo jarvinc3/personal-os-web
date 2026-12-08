@@ -4,7 +4,10 @@ import { describe, it } from "node:test"
 import { DEFAULT_PREFS } from "./prefs.ts"
 import { DEFAULT_REMINDER } from "./reminders.ts"
 import type { KeepAwakeHistoryEntry } from "./session-history.ts"
-import { getKeepAwakeHomeSummary } from "./keep-awake-home-summary.ts"
+import {
+  formatCompactSeconds,
+  getKeepAwakeHomeSummary,
+} from "./keep-awake-home-summary.ts"
 
 const NOON = Date.parse("2026-10-05T12:00:00")
 
@@ -160,5 +163,68 @@ describe("getKeepAwakeHomeSummary", () => {
     assert.equal(summary.status.label, "No disponible")
     assert.equal(summary.status.tone, "muted")
     assert.equal(summary.status.pulse, false)
+  })
+})
+
+describe("formatCompactSeconds", () => {
+  it("trata un valor no finito como cero", () => {
+    assert.equal(formatCompactSeconds(Number.NaN), "0m")
+  })
+
+  it("usa segundos por debajo del minuto", () => {
+    assert.equal(formatCompactSeconds(45), "45s")
+  })
+
+  it("omite los minutos cuando son cero", () => {
+    assert.equal(formatCompactSeconds(2 * 3600), "2h")
+  })
+})
+
+describe("getKeepAwakeHomeSummary sin reloj en la entrada", () => {
+  it("usa el reloj del equipo", () => {
+    const summary = getKeepAwakeHomeSummary({ ...idleInput, now: undefined })
+
+    assert.equal(summary.stats[0].value, "0m")
+    assert.equal(summary.status.tone, "muted")
+  })
+})
+
+describe("getKeepAwakeHomeSummary en aviso y con cuenta atrás larga", () => {
+  it("marca en aviso la fase interrumpida y la que está activando", () => {
+    const interrupted = getKeepAwakeHomeSummary({
+      ...idleInput,
+      phase: "interrupted",
+    })
+    assert.equal(interrupted.status.tone, "warning")
+    assert.equal(interrupted.status.pulse, true)
+
+    const activating = getKeepAwakeHomeSummary({
+      ...idleInput,
+      phase: "activating",
+    })
+    assert.equal(activating.status.tone, "warning")
+    assert.equal(activating.status.pulse, true)
+  })
+
+  it("nombra una cuenta atrás de más de una hora", () => {
+    const summary = getKeepAwakeHomeSummary({
+      ...idleInput,
+      prefs: { ...DEFAULT_PREFS, timerMode: "countdown", durationMinutes: 90 },
+    })
+    const mode = summary.chips.find((chip) => chip.key === "mode")
+
+    assert.equal(mode?.label, "1 h 30 min")
+  })
+})
+
+describe("getKeepAwakeHomeSummary con una cuenta atrás de horas enteras", () => {
+  it("nombra las horas sin minutos", () => {
+    const summary = getKeepAwakeHomeSummary({
+      ...idleInput,
+      prefs: { ...DEFAULT_PREFS, timerMode: "countdown", durationMinutes: 120 },
+    })
+    const mode = summary.chips.find((chip) => chip.key === "mode")
+
+    assert.equal(mode?.label, "2 h")
   })
 })

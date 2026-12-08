@@ -6,6 +6,7 @@ import {
   isLivePhase,
   isSessionPhase,
   reduceKeepAwakeSession,
+  type KeepAwakeSessionAction,
   type KeepAwakeSessionState,
 } from "./session-status.ts"
 
@@ -302,5 +303,55 @@ describe("session phase predicates", () => {
     assert.equal(isSessionPhase("idle"), false)
     assert.equal(isSessionPhase("activating"), false)
     assert.equal(isSessionPhase("unsupported"), false)
+  })
+})
+
+describe("reduceKeepAwakeSession sin sesión en curso", () => {
+  it("deja el estado igual cuando la acción necesita una sesión", () => {
+    const actions: KeepAwakeSessionAction[] = [
+      { type: "pause_started" },
+      { type: "pause_succeeded", pauseStartedAt: 1_000 },
+      { type: "resume_started" },
+      { type: "resume_succeeded", accumulatedPauseMs: 0, endsAt: null },
+      { type: "resume_failed" },
+      { type: "lock_released" },
+      { type: "reacquire_succeeded" },
+    ]
+
+    for (const action of actions) {
+      assert.deepEqual(reduceKeepAwakeSession(idle, action), idle)
+    }
+  })
+
+  it("ignora una acción que no conoce", () => {
+    const unknown = { type: "nope" } as unknown as KeepAwakeSessionAction
+
+    assert.deepEqual(reduceKeepAwakeSession(idle, unknown), idle)
+  })
+})
+
+describe("reduceKeepAwakeSession con valores que el registro no trae", () => {
+  it("restaura con el bloqueo tomado y sin pausa cuando faltan campos", () => {
+    const restored = reduceKeepAwakeSession(idle, {
+      type: "restore_succeeded",
+      startTimestamp: 1_000,
+      endsAt: null,
+    })
+
+    assert.deepEqual(restored, {
+      ...idle,
+      sessionRequested: true,
+      lockHeld: true,
+      startTimestamp: 1_000,
+    })
+  })
+
+  it("conserva la pausa pendiente cuando el sistema suelta el bloqueo", () => {
+    const active = { ...idle, sessionRequested: true, lockHeld: true }
+    const pausing = reduceKeepAwakeSession(active, { type: "pause_started" })
+    const released = reduceKeepAwakeSession(pausing, { type: "lock_released" })
+
+    assert.equal(released.pending, "pause")
+    assert.equal(released.lockHeld, false)
   })
 })

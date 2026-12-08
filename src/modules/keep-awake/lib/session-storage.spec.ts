@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import {
   KEEP_AWAKE_STORAGE_KEY,
   clearSessionRecord,
+  isValidStartTimestamp,
   parseChannelMessage,
   parseSessionRecord,
   readSessionRecord,
@@ -165,5 +166,70 @@ describe("parseChannelMessage", () => {
     assert.equal(parseChannelMessage(null), null)
     assert.equal(parseChannelMessage({ type: "claim" }), null)
     assert.equal(parseChannelMessage({ type: "stop", ownerId: "" }), null)
+  })
+})
+
+describe("parseSessionRecord con datos parciales", () => {
+  it("descarta un registro en blanco", () => {
+    assert.equal(parseSessionRecord("   ", NOW), null)
+  })
+
+  it("descarta un JSON que no es un objeto", () => {
+    assert.equal(parseSessionRecord("null", NOW), null)
+    assert.equal(parseSessionRecord("true", NOW), null)
+  })
+
+  it("descarta un JSON con la marca de inicio vieja", () => {
+    const stale = NOW - 25 * 60 * 60 * 1000
+    assert.equal(
+      parseSessionRecord(JSON.stringify({ startTimestamp: stale }), NOW),
+      null
+    )
+  })
+
+  it("deja el dueño vacío y la pausa limpia cuando faltan campos", () => {
+    const startTimestamp = NOW - 1_000
+    assert.deepEqual(
+      parseSessionRecord(
+        JSON.stringify({
+          startTimestamp,
+          endsAt: "luego",
+          pauseStartedAt: "ayer",
+        }),
+        NOW
+      ),
+      {
+        startTimestamp,
+        ownerId: "",
+        endsAt: null,
+        userPaused: false,
+        pauseStartedAt: null,
+        accumulatedPauseMs: 0,
+      }
+    )
+  })
+})
+
+describe("isValidStartTimestamp", () => {
+  it("rechaza una marca que no es un número finito", () => {
+    assert.equal(isValidStartTimestamp(Number.NaN), false)
+    assert.equal(isValidStartTimestamp(NOW, NOW), true)
+  })
+})
+
+describe("parseChannelMessage con mensajes que no sirven", () => {
+  it("descarta un claim sin marca válida", () => {
+    assert.equal(
+      parseChannelMessage({
+        type: "claim",
+        ownerId: "tab-a",
+        startTimestamp: "ahora",
+      }),
+      null
+    )
+  })
+
+  it("descarta un tipo de mensaje que no conoce", () => {
+    assert.equal(parseChannelMessage({ type: "ready", ownerId: "tab-a" }), null)
   })
 })

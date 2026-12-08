@@ -99,3 +99,32 @@ describe("sessionRemainingSeconds", () => {
     )
   })
 })
+
+describe("formatElapsed con valores que no son números", () => {
+  it("trata un valor no finito como cero", () => {
+    assert.equal(formatElapsed(Number.NaN), "00:00:00")
+    assert.equal(formatElapsed(Number.POSITIVE_INFINITY), "00:00:00")
+  })
+})
+
+describe("sessionRemainingSeconds sin cuenta atrás ni pausa con hora", () => {
+  it("devuelve cero cuando la sesión no tiene fin", () => {
+    assert.equal(
+      sessionRemainingSeconds(
+        { endsAt: null, userPaused: false, pauseStartedAt: null },
+        15_000
+      ),
+      0
+    )
+  })
+
+  it("cuenta desde ahora cuando la pausa no guardó su hora", () => {
+    assert.equal(
+      sessionRemainingSeconds(
+        { endsAt: 20_000, userPaused: true, pauseStartedAt: null },
+        15_000
+      ),
+      5
+    )
+  })
+})

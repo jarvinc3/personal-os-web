@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  HISTORY_CHANGED_EVENT,
   HISTORY_MAX_ITEMS,
   KEEP_AWAKE_HISTORY_KEY,
   appendHistoryEntry,
@@ -89,5 +90,47 @@ describe("historyEndReasonLabel", () => {
     assert.equal(historyEndReasonLabel("countdown_finished"), "Temporizador")
     assert.equal(historyEndReasonLabel("tab_yielded"), "Otra pestaña")
     assert.equal(historyEndReasonLabel("layout_unmounted"), "Cierre")
+  })
+})
+
+describe("readHistory con datos que no sirven", () => {
+  it("ignora un JSON roto, una lista que no es lista y entradas sueltas", () => {
+    assert.deepEqual(
+      readHistory(memoryStorage({ [KEEP_AWAKE_HISTORY_KEY]: "no json" })),
+      []
+    )
+    assert.deepEqual(
+      readHistory(memoryStorage({ [KEEP_AWAKE_HISTORY_KEY]: '{"id":"x"}' })),
+      []
+    )
+    assert.deepEqual(
+      readHistory(memoryStorage({ [KEEP_AWAKE_HISTORY_KEY]: "[5,null]" })),
+      []
+    )
+  })
+})
+
+describe("appendHistoryEntry con ventana", () => {
+  it("avisa a la ventana cuando existe", () => {
+    const dispatched: string[] = []
+    const globals = globalThis as { window?: unknown }
+    const previous = globals.window
+    globals.window = {
+      dispatchEvent: (event: Event) => {
+        dispatched.push(event.type)
+        return true
+      },
+    }
+
+    try {
+      appendHistoryEntry(memoryStorage(), {
+        startedAt: NOW - 1_000,
+        endedAt: NOW,
+        endReason: "ended",
+      })
+      assert.deepEqual(dispatched, [HISTORY_CHANGED_EVENT])
+    } finally {
+      globals.window = previous
+    }
   })
 })

@@ -126,3 +126,44 @@ describe("isReminderDue window", () => {
     )
   })
 })
+
+describe("parseReminder con datos que no sirven", () => {
+  it("devuelve el recordatorio por defecto cuando el JSON no es un objeto", () => {
+    assert.deepEqual(parseReminder("5"), DEFAULT_REMINDER)
+    assert.deepEqual(parseReminder("null"), DEFAULT_REMINDER)
+  })
+
+  it("completa la hora, el minuto y el último aviso cuando no son válidos", () => {
+    const parsed = parseReminder(
+      JSON.stringify({ hour: "9", minute: "10", lastFiredKey: 5 })
+    )
+
+    assert.equal(parsed.hour, DEFAULT_REMINDER.hour)
+    assert.equal(parsed.minute, DEFAULT_REMINDER.minute)
+    assert.equal(parsed.lastFiredKey, null)
+  })
+})
+
+describe("parseReminder con valores guardados", () => {
+  it("lee la hora, el minuto y el último aviso tal como se guardaron", () => {
+    const parsed = parseReminder(
+      JSON.stringify({
+        hour: 9,
+        minute: 15,
+        lastFiredKey: "2026-10-05:9:15",
+      })
+    )
+
+    assert.equal(parsed.hour, 9)
+    assert.equal(parsed.minute, 15)
+    assert.equal(parsed.lastFiredKey, "2026-10-05:9:15")
+  })
+
+  it("descarta los días que no son una lista de días válidos", () => {
+    assert.deepEqual(parseReminder(JSON.stringify({ days: "lunes" })).days, [])
+    assert.deepEqual(
+      parseReminder(JSON.stringify({ days: [1, 9, 2, 1] })).days,
+      [1, 2]
+    )
+  })
+})
