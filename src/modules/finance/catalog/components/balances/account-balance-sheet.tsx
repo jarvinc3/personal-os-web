@@ -2,7 +2,7 @@
 
 import { SaveIcon, XIcon } from "lucide-react"
 
-import { AccountBalanceSection } from "@/src/modules/finance/catalog/components/account-balance-section"
+import { AccountBalanceSection } from "@/src/modules/finance/catalog/components/balances/account-balance-section"
 import { useAccountBalanceForm } from "@/src/modules/finance/catalog/hooks/use-account-balance-form"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"

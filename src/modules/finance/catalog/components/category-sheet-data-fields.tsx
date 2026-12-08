@@ -3,7 +3,7 @@
 import { ContactRoundIcon } from "lucide-react"
 import { Controller, type Control, type FieldErrors } from "react-hook-form"
 
-import { CategoryEmojiField } from "@/src/modules/finance/catalog/components/category-emoji-field"
+import { CategoryEmojiField } from "@/src/modules/finance/catalog/components/categories/category-emoji-field"
 import type { CategoryFormValues } from "@/src/modules/finance/catalog/lib/category-form"
 import { CategoryTrigger } from "@/src/modules/finance/shared/components/pickers/category-trigger"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"

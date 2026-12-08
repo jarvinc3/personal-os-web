@@ -1,8 +1,8 @@
 "use client"
 
 import { CategorySheet } from "@/src/modules/finance/catalog/components/category-sheet"
-import { CategoriesList } from "@/src/modules/finance/catalog/components/categories-list"
-import { CategoriesTypeTabs } from "@/src/modules/finance/catalog/components/categories-type-tabs"
+import { CategoriesList } from "@/src/modules/finance/catalog/components/categories/categories-list"
+import { CategoriesTypeTabs } from "@/src/modules/finance/catalog/components/categories/categories-type-tabs"
 import { useCategoriesList } from "@/src/modules/finance/catalog/hooks/use-categories-list"
 import { Fab } from "@/src/shared/components/fab/fab"
 

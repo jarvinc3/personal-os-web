@@ -3,7 +3,7 @@
 import { TagsIcon } from "lucide-react"
 import { Reorder } from "framer-motion"
 
-import { CategoryGroupBlock } from "@/src/modules/finance/catalog/components/category-group-block"
+import { CategoryGroupBlock } from "@/src/modules/finance/catalog/components/categories/category-group-block"
 import type { useCategoriesList } from "@/src/modules/finance/catalog/hooks/use-categories-list"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"

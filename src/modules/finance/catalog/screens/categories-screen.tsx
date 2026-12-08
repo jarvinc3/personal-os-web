@@ -1,6 +1,6 @@
 "use client"
 
-import { FinanceCategoriesSection } from "@/src/modules/finance/catalog/components/categories-section"
+import { FinanceCategoriesSection } from "@/src/modules/finance/catalog/components/categories/categories-section"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"

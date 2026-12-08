@@ -10,7 +10,7 @@ import type {
   FinanceCategory,
   FinanceCategoryType,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { suggestCategoryEmojis } from "@/src/modules/finance/catalog/components/category-emoji-catalog"
+import { suggestCategoryEmojis } from "@/src/modules/finance/catalog/components/categories/category-emoji-catalog"
 import {
   categorySchema,
   type CategoryFormValues,

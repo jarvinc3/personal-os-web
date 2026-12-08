@@ -13,7 +13,7 @@ function financeSource(path: string): string {
 describe("finance money presentations", () => {
   it("does not render known raw amount expressions", () => {
     const sources = [
-      financeSource("catalog/components/card-balance-sheet.tsx"),
+      financeSource("catalog/components/balances/card-balance-sheet.tsx"),
       financeSource("catalog/components/account-sheet.tsx"),
     ].join("\n")
 

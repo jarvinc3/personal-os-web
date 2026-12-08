@@ -1,4 +1,4 @@
-import { CATEGORY_EMOJI_GROUPS } from "@/src/modules/finance/catalog/components/category-emoji-catalog"
+import { CATEGORY_EMOJI_GROUPS } from "@/src/modules/finance/catalog/components/categories/category-emoji-catalog"
 import {
   isSingleEmoji,
   takeSingleEmoji,

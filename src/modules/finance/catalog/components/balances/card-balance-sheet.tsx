@@ -2,9 +2,9 @@
 
 import { SaveIcon, XIcon } from "lucide-react"
 
-import { CardBalanceCurrencies } from "@/src/modules/finance/catalog/components/card-balance-currencies"
-import { CardBalanceDeleteDialog } from "@/src/modules/finance/catalog/components/card-balance-delete-dialog"
-import { CardBalanceEditSection } from "@/src/modules/finance/catalog/components/card-balance-edit-section"
+import { CardBalanceCurrencies } from "@/src/modules/finance/catalog/components/balances/card-balance-currencies"
+import { CardBalanceDeleteDialog } from "@/src/modules/finance/catalog/components/balances/card-balance-delete-dialog"
+import { CardBalanceEditSection } from "@/src/modules/finance/catalog/components/balances/card-balance-edit-section"
 import { useCardBalanceForm } from "@/src/modules/finance/catalog/hooks/use-card-balance-form"
 import { useCardBalanceSave } from "@/src/modules/finance/catalog/hooks/use-card-balance-save"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"

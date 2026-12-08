@@ -3,7 +3,7 @@
 import { UnlinkIcon } from "lucide-react"
 import { Reorder, useDragControls } from "framer-motion"
 
-import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/category-drag-handle"
+import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/categories/category-drag-handle"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 

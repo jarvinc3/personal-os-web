@@ -4,8 +4,8 @@ import { ChevronDownIcon } from "lucide-react"
 import { Reorder, useDragControls } from "framer-motion"
 import { useMemo, type ReactNode } from "react"
 
-import { CategoryChildRow } from "@/src/modules/finance/catalog/components/category-child-row"
-import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/category-drag-handle"
+import { CategoryChildRow } from "@/src/modules/finance/catalog/components/categories/category-child-row"
+import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/categories/category-drag-handle"
 import {
   CategoryCard,
   subcategoryCountLabel,

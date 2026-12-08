@@ -4,7 +4,7 @@ import { TagsIcon } from "lucide-react"
 import { useLayoutEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
-import { CategoryEmojiPanel } from "@/src/modules/finance/catalog/components/category-emoji-panel"
+import { CategoryEmojiPanel } from "@/src/modules/finance/catalog/components/categories/category-emoji-panel"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
