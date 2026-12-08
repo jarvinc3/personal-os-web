@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.30] - 2026-12-07
+
+### Cambiado
+
+- Catálogo reparte sus hojas: los saldos de tarjeta quedan en formulario, sección de edición, monedas y confirmación de borrado; el saldo de cuenta separa formulario y sección; el emoji de categoría deja la búsqueda y el panel en una regla con pruebas; las categorías separan lista, pestañas, grupo y fila de subcategoría, con el orden local como función propia.
+- El ajuste de saldo y el guardado de saldos de tarjeta pasan a hooks propios.
+
 ## [0.100.29] - 2026-12-07
 
 ### Cambiado
