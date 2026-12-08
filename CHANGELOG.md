@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.37] - 2026-12-07
+
+### Cambiado
+
+- Ajustes suma pruebas del horario silencioso, del primer día de la semana, del canal desconocido, de las preferencias del perfil y de la selección de ramas del vaciado, incluida la rama que arrastran dos padres.
+- Los desgloses y los topes de uso se prueban con un render de servidor: sin datos no pintan nada, cuentan las llamadas en singular y en plural y avisan del costo pasado el umbral.
+
 ## [0.100.36] - 2026-12-07
 
 ### Cambiado
