@@ -1,0 +1,113 @@
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
+
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
+import { CategoryCardRow } from "@/src/modules/finance/shared/components/category-card/category-card-row"
+
+const base = {
+  label: "Comida",
+  emoji: "icono",
+  isSystem: false,
+  isLast: true,
+  variant: "default" as const,
+  disabled: false,
+}
+
+function render(
+  overrides: Partial<Parameters<typeof CategoryCardRow>[0]> = {}
+): string {
+  return renderToStaticMarkup(
+    createElement(CategoryCardRow, { ...base, ...overrides })
+  )
+}
+
+describe("CategoryCardRow", () => {
+  it("pinta el emoji, el nombre y la descripción de una categoría propia", () => {
+    const markup = render({ description: "Súper y restaurantes" })
+    assert.match(markup, /Comida/)
+    assert.match(markup, /icono/)
+    assert.match(markup, /Súper y restaurantes/)
+    assert.match(markup, /aria-label="Personal"/)
+  })
+
+  it("pinta el candado de una categoría del sistema", () => {
+    const markup = render({ isSystem: true })
+    assert.match(markup, /aria-label="Sistema"/)
+    assert.match(markup, /lucide-lock/)
+  })
+
+  it("dibuja el icono de etiquetas cuando no hay emoji ni icono propio", () => {
+    const markup = render({ emoji: null })
+    assert.match(markup, /lucide-tags/)
+    assert.doesNotMatch(markup, /text-lg/)
+  })
+
+  it("prefiere el icono que le pasa la pantalla", () => {
+    const markup = render({
+      emoji: null,
+      leading: createElement("span", { "data-testid": "propio" }, "X"),
+    })
+    assert.match(markup, /data-testid="propio"/)
+    assert.doesNotMatch(markup, /lucide-tags/)
+  })
+
+  it("separa las filas no interactivas con una línea, salvo la última", () => {
+    assert.match(render({ isLast: false }), /border-b border-border\/60/)
+    assert.doesNotMatch(render({ isLast: true }), /border-b border-border\/60/)
+  })
+
+  it("abre la fila con un botón y deja su control fuera del botón", () => {
+    const markup = render({
+      onPress: () => {},
+      trailing: createElement("span", { "data-testid": "trailing" }, "más"),
+    })
+    assert.match(markup, /<button/)
+    assert.match(markup, /min-w-0 flex-1/)
+    assert.ok(
+      markup.indexOf('data-testid="trailing"') > markup.indexOf("</button>")
+    )
+  })
+
+  it("deja el control dentro de la fila cuando esta no es interactiva", () => {
+    const markup = render({
+      trailing: createElement("span", { "data-testid": "trailing" }, "más"),
+    })
+    assert.doesNotMatch(markup, /<button/)
+    assert.ok(markup.indexOf('data-testid="trailing"') > 0)
+    assert.doesNotMatch(markup, /min-w-0 flex-1/)
+  })
+
+  it("atenúa y desactiva una fila sin permitir pulsarla", () => {
+    const markup = render({ onPress: () => {}, disabled: true })
+    assert.match(markup, /opacity-50/)
+    assert.match(markup, /aria-disabled="true"/)
+    assert.doesNotMatch(markup, /<button/)
+  })
+
+  it("en la variante de selección no pinta el candado", () => {
+    const markup = render({ variant: "pick" })
+    assert.doesNotMatch(markup, /aria-label="(Sistema|Personal)"/)
+  })
+
+  it("en la variante de selección sí pinta el control que le pasan", () => {
+    const markup = render({
+      variant: "pick",
+      trailing: createElement("span", { "data-testid": "trailing" }, "más"),
+    })
+    assert.match(markup, /data-testid="trailing"/)
+  })
+
+  it("en la variante de selección sin icono deja la ficha sobre el fondo de la tarjeta", () => {
+    const markup = render({ variant: "pick", emoji: null })
+    assert.match(markup, /bg-card/)
+    assert.match(markup, /lucide-tags/)
+  })
+
+  it("tiñe el fondo con el color de la categoría", () => {
+    const markup = render({ color: "#AA0000" })
+    assert.match(markup, /color-mix\(in srgb, #AA0000 32%/)
+    assert.match(markup, /color-mix\(in srgb, #AA0000 18%/)
+  })
+})

@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.45] - 2026-12-08
+
+### Cambiado
+
+- Finanzas suma pruebas de render de dos piezas compartidas: la fila de una categoría (emoji, icono propio, candado de las del sistema, control dentro o fuera del botón, fila apagada y color de fondo) y la card compacta de una tarjeta (crédito frente a débito, saldo ya formateado, últimos cuatro ausentes, nota de la fila y candado cuando no se puede usar).
+
 ## [0.100.44] - 2026-12-08
 
 ### Cambiado
