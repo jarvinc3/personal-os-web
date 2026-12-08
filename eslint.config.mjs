@@ -242,9 +242,9 @@ const eslintConfig = defineConfig([
     files: ["**/*.{ts,tsx}"],
     ignores: ["**/*.spec.ts"],
     rules: {
-      "max-lines-per-function": ["warn", 120],
+      "max-lines-per-function": ["error", 120],
       "max-lines": [
-        "warn",
+        "error",
         { max: 300, skipBlankLines: true, skipComments: true },
       ],
       "max-params": ["warn", 3],

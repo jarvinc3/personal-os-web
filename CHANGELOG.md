@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.44] - 2026-12-08
+
+### Cambiado
+
+- `max-lines` y `max-lines-per-function` dejan de ser aviso y pasan a error en `eslint.config.mjs`, con la excepción de `src/shared/components/ui` intacta. Los 121 avisos de límites de la Entrega B (36 de archivo y 85 de función) quedaron en 0 tras repartir los archivos en sus piezas, así que el lint ahora bloquea un archivo de más de 300 líneas y una función de más de 120.
+
 ## [0.100.43] - 2026-12-07
 
 ### Cambiado
