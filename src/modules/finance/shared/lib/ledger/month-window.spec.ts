@@ -10,6 +10,7 @@ import {
   monthKey,
   parseMonthKey,
   previousMonthsBounds,
+  rangeCoveringMonth,
   yearsTouched,
 } from "./month-window.ts"
 
@@ -70,6 +71,28 @@ describe("extendMonthRange", () => {
     })
     assert.equal(next.from.getTime(), range.from.getTime())
     assert.equal(next.to.getTime(), range.to.getTime())
+  })
+})
+
+describe("rangeCoveringMonth", () => {
+  it("keeps the same range when the active month is inside it", () => {
+    const range = {
+      from: new Date(2025, 11, 1),
+      to: new Date(2027, 0, 1),
+    }
+
+    const next = rangeCoveringMonth(range, "2026-06", new Date(2026, 11, 7))
+
+    assert.equal(next, range)
+  })
+
+  it("extends the range when the active month touches its edge", () => {
+    const now = new Date(2026, 11, 7)
+    const range = initialMonthRange(now)
+
+    const next = rangeCoveringMonth(range, "2026-01", now)
+
+    assert.ok(next.from.getTime() < range.from.getTime())
   })
 })
 

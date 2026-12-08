@@ -4,11 +4,10 @@ import { useCallback, useMemo, useRef, useState } from "react"
 import type { RefObject } from "react"
 
 import {
-  extendMonthRange,
   initialMonthRange,
   listYearMonths,
   monthKeyFromDate,
-  parseMonthKey,
+  rangeCoveringMonth,
   yearsTouched,
   type MonthKey,
   type YearMonth,
@@ -26,23 +25,6 @@ type TimelineMonths = {
   selectMonth: (key: MonthKey) => void
   followScrolledMonth: (key: MonthKey) => void
   markUserTookOver: () => void
-}
-
-function rangeCoveringMonth(
-  range: { from: Date; to: Date },
-  key: MonthKey,
-  now: Date
-): { from: Date; to: Date } {
-  const parsed = parseMonthKey(key)
-  const active = new Date(parsed.year, parsed.month - 1, 1)
-  const next = extendMonthRange({ range, active, now })
-  if (
-    next.from.getTime() === range.from.getTime() &&
-    next.to.getTime() === range.to.getTime()
-  ) {
-    return range
-  }
-  return next
 }
 
 export function useTimelineMonths(): TimelineMonths {
