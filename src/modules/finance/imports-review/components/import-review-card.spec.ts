@@ -6,13 +6,34 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { ImportReviewCard } from "@/src/modules/finance/imports-review/components/import-review-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  ImportReviewCandidate,
+  ImportReviewItem,
+} from "@/src/modules/finance/shared/types/entities.types"
 
 const DISPLAY: FinanceMoneyDisplay = {
   currency: "DOP",
   showCents: true,
   compactNumbers: false,
   locale: "es-DO",
+}
+
+const CANDIDATE: ImportReviewCandidate = {
+  amount: 580.5,
+  currency: "DOP",
+  transactionDate: "2026-10-13T00:00:00.000Z",
+  suggestedTransactionDate: null,
+  merchant: "Netflix",
+  bankReference: "REF-1",
+  movementClass: "CARD_PURCHASE",
+  last4: "1234",
+  accountNumberLast4: null,
+}
+
+function candidate(
+  overrides: Partial<ImportReviewCandidate> = {}
+): ImportReviewCandidate {
+  return { ...CANDIDATE, ...overrides }
 }
 
 function item(overrides: Partial<ImportReviewItem> = {}): ImportReviewItem {
@@ -23,17 +44,7 @@ function item(overrides: Partial<ImportReviewItem> = {}): ImportReviewItem {
     reviewReason: "MERCHANT_UNKNOWN",
     createdAt: "2026-10-14T12:00:00.000Z",
     updatedAt: "2026-10-14T12:00:00.000Z",
-    candidate: {
-      amount: 580.5,
-      currency: "DOP",
-      transactionDate: "2026-10-13T00:00:00.000Z",
-      suggestedTransactionDate: null,
-      merchant: "Netflix",
-      bankReference: "REF-1",
-      movementClass: "CARD_PURCHASE",
-      last4: "1234",
-      accountNumberLast4: null,
-    },
+    candidate: CANDIDATE,
     ...overrides,
   }
 }
@@ -57,14 +68,13 @@ describe("ImportReviewCard", () => {
   it("sin movimiento reconocido titula el correo", () => {
     const html = render(
       item({
-        candidate: {
-          ...item().candidate,
+        candidate: candidate({
           movementClass: null,
           merchant: null,
           bankReference: null,
           transactionDate: null,
           suggestedTransactionDate: null,
-        },
+        }),
       })
     )
 
@@ -74,8 +84,7 @@ describe("ImportReviewCard", () => {
   it("un correo sin fecha ni comercio no deja filas vacias", () => {
     const html = render(
       item({
-        candidate: {
-          ...item().candidate,
+        candidate: candidate({
           transactionDate: null,
           suggestedTransactionDate: null,
           merchant: null,
@@ -84,7 +93,7 @@ describe("ImportReviewCard", () => {
           accountNumberLast4: null,
           amount: null,
           currency: null,
-        },
+        }),
       })
     )
 

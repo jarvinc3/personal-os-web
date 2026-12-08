@@ -55,7 +55,7 @@ describe("BudgetCard", () => {
       budget({
         category: { id: "cat-1", name: "Comida", icon: null, color: null },
         categoryId: "cat-1",
-      } as Partial<FinanceBudget>)
+      })
     )
 
     assert.match(html, /lucide-chart-pie/)

@@ -98,7 +98,7 @@ describe("cabecera del presupuesto", () => {
         categoryId: null,
         category: null,
         categories: [],
-      } as unknown as FinanceBudget),
+      } as FinanceBudget),
       "Categoría"
     )
   })
@@ -114,7 +114,7 @@ describe("cabecera del presupuesto", () => {
 
   it("un periodo que la app no conoce se muestra tal cual", () => {
     const model = budgetCardModel(
-      { ...BUDGET, periodType: "FORTNIGHTLY" } as unknown as FinanceBudget,
+      { ...BUDGET, periodType: "FORTNIGHTLY" } as FinanceBudget,
       DISPLAY
     )
 

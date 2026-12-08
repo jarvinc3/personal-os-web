@@ -62,6 +62,14 @@ function subscription(
   }
 }
 
+/** El contrato pide un ciclo, pero una deteccion vieja puede no traerlo. */
+function withoutCycle(item: FinanceSubscription): FinanceSubscription {
+  return {
+    ...item,
+    billingCycle: null as unknown as FinanceSubscription["billingCycle"],
+  }
+}
+
 function render(input: {
   item?: FinanceSubscription
   variant?: "full" | "compact" | "inline"
@@ -172,9 +180,7 @@ describe("SubscriptionCard completa", () => {
 
   it("sin ciclo no hay anillo con avance", () => {
     const html = render({
-      item: subscription({
-        billingCycle: null as unknown as FinanceSubscription["billingCycle"],
-      }),
+      item: withoutCycle(subscription()),
     })
 
     assert.match(html, /Netflix/)
@@ -215,9 +221,7 @@ describe("SubscriptionCard compacta y en linea", () => {
   it("la variante en linea sin ciclo no dibuja avance", () => {
     const html = render({
       variant: "inline",
-      item: subscription({
-        billingCycle: null as unknown as FinanceSubscription["billingCycle"],
-      }),
+      item: withoutCycle(subscription()),
     })
 
     assert.match(html, /Netflix/)
@@ -234,9 +238,7 @@ describe("SubscriptionCard compacta y en linea", () => {
     const html = render({
       variant: "compact",
       selected: true,
-      item: subscription({
-        billingCycle: null as unknown as FinanceSubscription["billingCycle"],
-      }),
+      item: withoutCycle(subscription()),
     })
 
     assert.match(html, /lucide-check|lucide-circle-check/)
