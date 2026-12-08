@@ -10,10 +10,12 @@ import {
 } from "@/src/modules/auth/lib/login-form"
 import type { LoginPayload } from "@/src/modules/auth/types/auth.types"
 import { FieldGroup } from "@/src/shared/components/ui/field"
+import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useHydrated } from "@/src/shared/hooks/use-hydrated"
 import { cn } from "@/src/shared/lib/utils"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { MailIcon } from "lucide-react"
+import { KeyRoundIcon, MailIcon } from "lucide-react"
+import Link from "next/link"
 import { useId, useRef } from "react"
 import { Controller, useForm } from "react-hook-form"
 
@@ -109,6 +111,15 @@ export function LoginForm({
           />
         </FieldGroup>
       </form>
+
+      <Link
+        href={APP_ROUTES.auth.forgotPassword}
+        className="mt-2 flex items-center justify-end gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+      >
+        <KeyRoundIcon className="size-3.5 shrink-0" aria-hidden />
+        ¿Olvidaste tu contraseña?
+      </Link>
+
       {error ? (
         <AuthFormError title="Error de autenticación" message={error.message} />
       ) : null}

@@ -1,14 +1,13 @@
 "use client"
 
 import { useAuth, useAuthGuard } from "@/src/modules/auth"
+import { AuthPageHeader } from "@/src/modules/auth/components/auth-page-header"
 import { DesktopAuthEntry } from "@/src/modules/auth/components/desktop-auth-entry"
 import { MobileAuthEntry } from "@/src/modules/auth/components/mobile-auth-entry"
 import { WelcomePagination } from "@/src/modules/auth/components/welcome-pagination"
-import { AppLogo } from "@/src/shared/components/shell/app-logo"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { appAssets } from "@/src/shared/constants/app-assets"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { landingUrl } from "@/src/shared/constants/landing.mjs"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { Suspense, useEffect } from "react"
@@ -40,18 +39,7 @@ function LoginScreenBody() {
 
   return (
     <div className="flex h-screen flex-col">
-      <nav className="flex flex-row items-center gap-3 p-4">
-        <a
-          href={landingUrl()}
-          className="flex flex-row items-center gap-3 transition-opacity hover:opacity-80"
-        >
-          <AppLogo size="lg" className="rounded-md" priority />
-          <div className="flex-1">
-            <p className="text-base font-bold text-foreground">Personal OS</p>
-            <p className="text-xs text-muted-foreground">Tu espacio personal</p>
-          </div>
-        </a>
-      </nav>
+      <AuthPageHeader />
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <DesktopAuthEntry auth={auth} />

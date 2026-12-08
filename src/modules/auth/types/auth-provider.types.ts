@@ -13,6 +13,8 @@ export interface IAuthService {
   register(
     payload: RegisterPayload
   ): Promise<{ session: AuthSession; user: AuthUser }>
+  requestPasswordReset(email: string): Promise<void>
+  updatePassword(password: string): Promise<void>
   logout(): Promise<void>
   loginWithGoogle?(options?: { next?: string }): Promise<void>
 }

@@ -63,6 +63,17 @@ describe("LoginForm", () => {
     assert.doesNotMatch(dom.container.innerHTML, /Error de autenticación/)
   })
 
+  it("lleva a recuperar la contraseña", async () => {
+    await renderForm()
+
+    const link = [...dom.container.querySelectorAll("a")].find((element) =>
+      /Olvidaste tu contraseña/.test(element.textContent ?? "")
+    )
+
+    assert.ok(link)
+    assert.equal(link.getAttribute("href"), "/forgot-password")
+  })
+
   it("avisa del correo y la contraseña que no cumplen", async () => {
     await renderForm()
 

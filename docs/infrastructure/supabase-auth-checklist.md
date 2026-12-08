@@ -24,6 +24,7 @@
 3. Google OAuth → sesión
 4. 401 → sign-out
 5. Logout → push deactivate
+6. Recuperar contraseña → correo → `/reset-password` → login con la nueva
 
 > [!WARNING]
 > **REV-WEB-005** (`CONTEXTO_NO_APLICABLE`) — checklist anterior incluía `personal-os://**`, Expo, `EXPO_PUBLIC_*`, scheme `app.json`. [registro archivado](../archive/review-register.md)

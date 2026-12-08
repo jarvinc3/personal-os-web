@@ -12,11 +12,6 @@ describe("HelpRichText", () => {
 
   before(async () => {
     dom = await installTestDom()
-    Object.defineProperty(globalThis, "self", {
-      configurable: true,
-      writable: true,
-      value: globalThis.window,
-    })
   })
 
   after(async () => {

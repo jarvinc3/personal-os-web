@@ -118,6 +118,8 @@ function installBrowserGlobals(window: DOMWindow): void {
     Event: window.Event,
     KeyboardEvent: window.KeyboardEvent,
     MouseEvent: window.MouseEvent,
+    // El enlace de Next programa su precarga en el trabajador (`self`).
+    self: window,
     getComputedStyle: window.getComputedStyle.bind(window),
     requestAnimationFrame: window.requestAnimationFrame.bind(window),
     cancelAnimationFrame: window.cancelAnimationFrame.bind(window),

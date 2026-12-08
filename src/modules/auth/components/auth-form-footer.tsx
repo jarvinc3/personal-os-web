@@ -1,11 +1,12 @@
 "use client"
 
 import { resolveAuthFormGate } from "@/src/modules/auth/lib/auth-form-gate"
+import { AuthSubmitButton } from "@/src/modules/auth/components/auth-submit-button"
 import { Button } from "@/src/shared/components/ui/button"
 import { Separator } from "@/src/shared/components/ui/separator"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { useHydrated } from "@/src/shared/hooks/use-hydrated"
-import { ExternalLink, ChevronRightIcon } from "lucide-react"
+import { ExternalLink } from "lucide-react"
 
 type AuthFormFooterProps = {
   formId: string
@@ -41,20 +42,12 @@ export function AuthFormFooter({
 
   return (
     <div className="flex flex-col gap-4 pt-2">
-      <Button
-        type="submit"
-        form={formId}
-        className="h-12 rounded-full"
-        disabled={gate.isLocked}
-        aria-busy={gate.primaryBusy || undefined}
-      >
-        {gate.primaryLabel}
-        {gate.primaryBusy ? (
-          <Spinner data-icon="inline-start" />
-        ) : (
-          <ChevronRightIcon className="size-4 shrink-0" />
-        )}
-      </Button>
+      <AuthSubmitButton
+        label={gate.primaryLabel}
+        isBusy={gate.primaryBusy}
+        isLocked={gate.isLocked}
+        formId={formId}
+      />
 
       <Separator />
 

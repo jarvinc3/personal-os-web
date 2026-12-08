@@ -1,5 +1,9 @@
 import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { translateAuthError } from "@/src/modules/auth/lib/auth-error-messages"
+import {
+  isUnknownEmailCode,
+  passwordResetRedirectUrl,
+} from "@/src/modules/auth/lib/recovery/password-recovery"
 import type { IAuthService } from "@/src/modules/auth/types/auth-provider.types"
 import type {
   AuthSession,
@@ -163,6 +167,38 @@ class SupabaseAuthService implements IAuthService {
     return {
       session: mapSession(data.session),
       user: mapUser(data.user),
+    }
+  }
+
+  async requestPasswordReset(email: string): Promise<void> {
+    const { error } = await this.supabase.auth.resetPasswordForEmail(
+      email.trim().toLowerCase(),
+      { redirectTo: passwordResetRedirectUrl(window.location.origin) }
+    )
+
+    if (!error || isUnknownEmailCode(error.code)) {
+      return
+    }
+
+    throw new AuthServiceError(
+      getAuthErrorMessage(
+        error,
+        "No se pudo enviar el correo de restablecimiento"
+      ),
+      error.code,
+      error
+    )
+  }
+
+  async updatePassword(password: string): Promise<void> {
+    const { error } = await this.supabase.auth.updateUser({ password })
+
+    if (error) {
+      throw new AuthServiceError(
+        getAuthErrorMessage(error, "No se pudo guardar la contraseña"),
+        error.code,
+        error
+      )
     }
   }
 

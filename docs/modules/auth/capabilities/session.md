@@ -30,6 +30,20 @@ El formulario se pinta desde el HTML: la pantalla no lee la URL y los sheets de 
 - Credenciales inválidas no dicen si falló el correo o la contraseña.
 - Registro y login exigen antes de enviar la misma política que Supabase: 6 caracteres como mínimo, con mayúscula, minúscula y número.
 
+## Recuperación de contraseña
+
+1. En el login, «¿Olvidaste tu contraseña?» abre `/forgot-password` (desktop y sheet del teléfono).
+2. `resetPasswordForEmail(email, { redirectTo })`; el correo lo manda Supabase y vuelve a `/auth/callback?next=/reset-password`.
+3. El callback canjea el `code` y deja la sesión; `/reset-password` la lee con `useRecoverySession` (no usa `useAuthGuard`, que exige perfil hidratado).
+4. La contraseña nueva se valida con la misma política que el registro y se guarda con `updateUser({ password })`.
+5. Se cierra la sesión y se vuelve a `/login` con un aviso: entrar con la contraseña nueva es el último paso.
+
+- Un correo sin cuenta responde igual que uno con cuenta: Supabase devuelve `user_not_found` y la pantalla no lo distingue, para no revelar qué correos están registrados.
+- Sin sesión (enlace vencido, ya usado o abierto en otro navegador que el que lo pidió) la pantalla dice que el enlace ya no sirve y ofrece pedir otro.
+- Si el cierre de sesión falla después de guardar, no se navega y se explica: ir a `/login` con la sesión abierta acabaría rebotando a `/home`.
+
+Evidencia: `password-recovery.ts`, `use-password-recovery.ts`, `forgot-password-form.tsx`, `reset-password-form.tsx`, `app/auth/callback/route.ts`.
+
 ## 401
 
 `api-client` en 401 emite `authEvents.emitUnauthorized` (salvo `suppressUnauthorizedEvent`). Bootstrap: clear store, quita `PROFILE_QUERY_KEY`, `signOut`, toast “Sesión expirada”.

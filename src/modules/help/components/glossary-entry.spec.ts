@@ -25,13 +25,6 @@ describe("GlossaryEntry", () => {
 
   before(async () => {
     dom = await installTestDom()
-    // El enlace de Next programa su precarga en el trabajador (`self`), que
-    // jsdom deja solo dentro de `window`.
-    Object.defineProperty(globalThis, "self", {
-      configurable: true,
-      writable: true,
-      value: globalThis.window,
-    })
   })
 
   after(async () => {

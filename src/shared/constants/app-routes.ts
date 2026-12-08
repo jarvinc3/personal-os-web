@@ -8,6 +8,8 @@ export const APP_ROUTES = {
   auth: {
     login: "/login",
     verifyEmail: "/verify-email",
+    forgotPassword: "/forgot-password",
+    resetPassword: "/reset-password",
     callback: "/auth/callback",
   },
   app: {
