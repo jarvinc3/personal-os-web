@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  boundsForPeriod,
   budgetPctUsed,
   buildCreateBudgetBody,
   monthPeriodBounds,
@@ -127,6 +128,68 @@ describe("buildCreateBudgetBody", () => {
     assert.deepEqual(
       buildCreateBudgetBody({ ...baseInput, alertThresholdPct: "-1" }),
       { ok: false, error: "El umbral debe estar entre 0 y 100" }
+    )
+  })
+
+  it("rejects a threshold that is not a number", () => {
+    assert.deepEqual(
+      buildCreateBudgetBody({
+        categoryId: "cat-1",
+        periodType: "MONTHLY",
+        periodStart: "2026-09-01",
+        periodEnd: "2026-09-30",
+        amountLimit: "1290",
+        alertThresholdPct: "mucho",
+      }),
+      { ok: false, error: "Umbral inválido" }
+    )
+  })
+
+  it("rejects a period the API does not know", () => {
+    assert.deepEqual(
+      buildCreateBudgetBody({
+        categoryId: "cat-1",
+        periodType: "DAILY",
+        periodStart: "2026-09-01",
+        periodEnd: "2026-09-30",
+        amountLimit: "1290",
+      }),
+      { ok: false, error: "Periodo inválido" }
+    )
+  })
+
+  it("requires both ends of the period", () => {
+    assert.deepEqual(
+      buildCreateBudgetBody({
+        categoryId: "cat-1",
+        periodType: "MONTHLY",
+        periodStart: "  ",
+        periodEnd: "2026-09-30",
+        amountLimit: "1290",
+      }),
+      { ok: false, error: "Fechas obligatorias" }
+    )
+  })
+})
+
+describe("boundsForPeriod", () => {
+  it("takes a two-week window for a biweekly budget", () => {
+    assert.deepEqual(
+      boundsForPeriod("BIWEEKLY", { now: new Date(2026, 8, 15) }),
+      {
+        periodStart: "2026-09-15",
+        periodEnd: "2026-09-28",
+      }
+    )
+  })
+
+  it("takes the month window with the configured start day", () => {
+    assert.deepEqual(
+      boundsForPeriod("MONTHLY", {
+        now: new Date(2026, 8, 20),
+        monthStartDay: 15,
+      }),
+      { periodStart: "2026-09-15", periodEnd: "2026-10-14" }
     )
   })
 })

@@ -118,6 +118,36 @@ describe("buildCreateTransactionBody", () => {
     assert.equal(updated.body.description, null)
     assert.equal(updated.body.categoryId, null)
   })
+  it("keeps the merchant, the category and the status the form filled", () => {
+    const built = buildCreateTransactionBody({
+      accountId: "acc-1",
+      type: "DEBIT",
+      amount: "10",
+      transactionDate: "2026-09-02",
+      merchant: " Farmacia ",
+      categoryId: "cat-1",
+      status: "PENDING",
+    })
+    assert.equal(built.ok, true)
+    if (!built.ok) {
+      return
+    }
+    assert.equal(built.body.merchant, "Farmacia")
+    assert.equal(built.body.categoryId, "cat-1")
+    assert.equal(built.body.status, "PENDING")
+  })
+
+  it("requires the date", () => {
+    assert.deepEqual(
+      buildCreateTransactionBody({
+        accountId: "acc-1",
+        type: "DEBIT",
+        amount: "10",
+        transactionDate: "  ",
+      }),
+      { ok: false, error: "Fecha obligatoria" }
+    )
+  })
 })
 
 describe("buildCreateTransferBody", () => {

@@ -350,4 +350,21 @@ describe("buildTimelineMonths", () => {
     })
     assert.equal(months[0]?.weeks[0]?.label, "mie 1 - dom 5")
   })
+
+  it("leaves out a movement whose date cannot be read", () => {
+    const months = buildTimelineMonths(
+      [{ year: 2026, month: 4 }],
+      [
+        tx({
+          id: "sin-fecha",
+          type: "DEBIT",
+          amount: "25.00",
+          transactionDate: "pendiente",
+        }),
+      ]
+    )
+    const days = months[0]?.weeks.flatMap((week) => week.days) ?? []
+    assert.deepEqual(days, [])
+    assert.deepEqual(months[0]?.totals, { income: 0, expenses: 0 })
+  })
 })

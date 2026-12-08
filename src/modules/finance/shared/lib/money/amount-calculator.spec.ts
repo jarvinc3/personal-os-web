@@ -165,12 +165,33 @@ describe("applyCalculatorKey", () => {
       justEvaluated: false,
     })
   })
+
+  it("turns a percent into zero while no number is being typed", () => {
+    assert.equal(type(["5", "+", "%"]).draft, "0")
+  })
+})
+
+describe("calculatorCommitValue", () => {
+  it("reads the number being typed even with a trailing decimal", () => {
+    assert.equal(calculatorCommitValue(type(["5", "."])), "5")
+  })
+
+  it("returns zero for an operation with nothing in it", () => {
+    assert.equal(
+      calculatorCommitValue({ parts: [], draft: null, justEvaluated: false }),
+      "0"
+    )
+  })
 })
 
 describe("calculatorHeadline", () => {
   it("shows the current operation", () => {
     assert.equal(calculatorHeadline(createCalculatorState()), "0")
     assert.equal(calculatorHeadline(createCalculatorState("42")), "42")
+    assert.equal(
+      calculatorHeadline({ parts: [], draft: null, justEvaluated: false }),
+      "0"
+    )
     assert.equal(
       calculatorHeadline(type(["5", "8", "9", "0", "5", "6", "×", "5", "6"])),
       "589056 × 56"

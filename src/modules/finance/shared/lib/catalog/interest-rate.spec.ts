@@ -41,6 +41,20 @@ describe("percentToRateFraction", () => {
     const result = percentToRateFraction("120")
     assert.equal(result.ok, false)
   })
+
+  it("rejects text that is not a number", () => {
+    assert.deepEqual(percentToRateFraction("doce"), {
+      ok: false,
+      error: "Tasa inválida",
+    })
+  })
+
+  it("rejects a negative percent", () => {
+    assert.deepEqual(percentToRateFraction("-1"), {
+      ok: false,
+      error: "La tasa anual va de 0 a 100%",
+    })
+  })
 })
 
 describe("rateFractionToPercent", () => {
@@ -48,6 +62,16 @@ describe("rateFractionToPercent", () => {
     assert.equal(rateFractionToPercent("0.12"), "12")
     assert.equal(formatRatePercentLabel("0.12"), "12%")
     assert.notEqual(formatRatePercentLabel("0.12"), "0.12%")
+  })
+
+  it("reads a numeric fraction and keeps its decimals", () => {
+    assert.equal(rateFractionToPercent(0.125), "12.5")
+    assert.equal(formatRatePercentLabel(0.125), "12.5%")
+  })
+
+  it("treats a blank string and unreadable text as missing", () => {
+    assert.equal(rateFractionToPercent("   "), null)
+    assert.equal(rateFractionToPercent("no disponible"), null)
   })
 
   it("keeps null distinct from zero", () => {

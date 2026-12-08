@@ -68,7 +68,7 @@ describe("currencyFlagEmoji", () => {
 describe("formatCurrencyTrigger", () => {
   it("includes the flag, the code, and the narrow symbol", () => {
     const trigger = formatCurrencyTrigger("DOP")
-    assert.match(trigger, /🇩🇴/)
+    assert.ok(trigger.startsWith(currencyFlagEmoji("DOP")))
     assert.match(trigger, /DOP/)
     assert.match(trigger, /\$/)
   })

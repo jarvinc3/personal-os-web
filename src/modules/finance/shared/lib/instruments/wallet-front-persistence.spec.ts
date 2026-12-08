@@ -46,4 +46,27 @@ describe("wallet-front-persistence", () => {
     assert.equal(store.get(WALLET_FRONT_ITEM_STORAGE_KEY), "cash:cash-1")
     assert.equal(readFrontItemKey(storage), "cash:cash-1")
   })
+
+  it("does nothing when there is no storage", () => {
+    assert.equal(readFrontItemKey(null), null)
+    assert.doesNotThrow(() => {
+      writeFrontItemKey("cash:cash-1", null)
+    })
+  })
+
+  it("survives a storage that throws, like private mode or a full quota", () => {
+    const broken = {
+      getItem: () => {
+        throw new Error("bloqueado")
+      },
+      setItem: () => {
+        throw new Error("lleno")
+      },
+    }
+
+    assert.equal(readFrontItemKey(broken), null)
+    assert.doesNotThrow(() => {
+      writeFrontItemKey("cash:cash-1", broken)
+    })
+  })
 })
