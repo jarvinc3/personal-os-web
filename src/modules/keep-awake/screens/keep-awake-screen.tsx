@@ -9,11 +9,16 @@ import { KeepAwakeHistorySheet } from "@/src/modules/keep-awake/components/keep-
 import { KeepAwakePanelToolbar } from "@/src/modules/keep-awake/components/keep-awake-panel-toolbar"
 import { KeepAwakeReminderPrompt } from "@/src/modules/keep-awake/components/keep-awake-reminder-prompt-sheet"
 import { KeepAwakeReminderSheet } from "@/src/modules/keep-awake/components/keep-awake-reminder-sheet"
+import { KeepAwakeStatusGroup } from "@/src/modules/keep-awake/components/keep-awake-status-group"
+import { KeepAwakeTimerGroup } from "@/src/modules/keep-awake/components/keep-awake-timer-group"
 import { KeepAwakeLayout } from "@/src/modules/keep-awake/components/layout/keep-awake-layout"
 import { KeepAwakeGate } from "@/src/modules/keep-awake/layout/keep-awake-gate"
 import { KeepAwakeUnsupported } from "@/src/modules/keep-awake/components/keep-awake-unsupported"
 import { useKeepAwake } from "@/src/modules/keep-awake/context/keep-awake-context"
-import { formatElapsed } from "@/src/modules/keep-awake/lib/format-elapsed"
+import {
+  useKeepAwakeSheets,
+  type KeepAwakeSheetParam,
+} from "@/src/modules/keep-awake/hooks/use-keep-awake-sheets"
 import {
   DEFAULT_PREFS,
   getPrefsSnapshot,
@@ -26,19 +31,11 @@ import {
   getReminderSnapshot,
   subscribeReminder,
 } from "@/src/modules/keep-awake/lib/reminders"
-import { getKeepAwakeCopy } from "@/src/modules/keep-awake/lib/session-status"
-import { Button } from "@/src/shared/components/ui/button"
+import { getKeepAwakeCopy } from "@/src/modules/keep-awake/lib/session-copy"
+import type { KeepAwakePhase } from "@/src/modules/keep-awake/types/wake-lock.types"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { formatClockTimeFromDate } from "@/src/shared/lib/format/date-format"
-import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
-import { Bell, Copy } from "lucide-react"
 import { useSyncExternalStore } from "react"
-import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-
-function formatSessionStarted(timestamp: number, locale: string): string {
-  return formatClockTimeFromDate(new Date(timestamp), locale)
-}
 
 export function KeepAwakeScreen() {
   return (
@@ -48,24 +45,33 @@ export function KeepAwakeScreen() {
   )
 }
 
+function isLivePhase(phase: KeepAwakePhase): boolean {
+  return phase === "active" || phase === "interrupted" || phase === "pausing"
+}
+
+function isSessionPhase(phase: KeepAwakePhase): boolean {
+  return isLivePhase(phase) || phase === "paused" || phase === "ending"
+}
+
+type UnsupportedScreenProps = {
+  history: KeepAwakeSheetParam
+}
+
+function UnsupportedScreen({ history }: UnsupportedScreenProps) {
+  return (
+    <KeepAwakeLayout>
+      <KeepAwakeUnsupported
+        historyOpen={history.open}
+        onHistoryOpenChange={history.setOpen}
+      />
+    </KeepAwakeLayout>
+  )
+}
+
 function KeepAwakeScreenBody() {
   const locale = useFormatLocale()
-  const {
-    phase,
-    elapsedSeconds,
-    startTimestamp,
-    timerDisplay,
-    pipOpen,
-    supportsPip,
-    supportsWakeLock,
-    toggle,
-    activate,
-    end,
-    copyElapsed,
-    openOrFocusPip,
-    closePip,
-  } = useKeepAwake()
-
+  const keepAwake = useKeepAwake()
+  const sheets = useKeepAwakeSheets()
   usePageHeader({ title: "Keep Awake" })
 
   const prefs = useSyncExternalStore(
@@ -78,158 +84,63 @@ function KeepAwakeScreenBody() {
     getReminderSnapshot,
     () => DEFAULT_REMINDER
   )
-  const { open: helpOpen, setOpen: setHelpOpen } = useSheetParam(
-    "keep-awake-help-sheet"
-  )
-  const { open: alertOpen, setOpen: setAlertOpen } = useSheetParam(
-    "keep-awake-alert-sheet"
-  )
-  const { open: reminderOpen, setOpen: setReminderOpen } = useSheetParam(
-    "keep-awake-reminder-sheet"
-  )
-  const { open: historyOpen, setOpen: setHistoryOpen } = useSheetParam(
-    "keep-awake-history-sheet"
-  )
 
-  if (!supportsWakeLock) {
-    return (
-      <KeepAwakeLayout>
-        <KeepAwakeUnsupported
-          historyOpen={historyOpen}
-          onHistoryOpenChange={setHistoryOpen}
-        />
-      </KeepAwakeLayout>
-    )
+  if (!keepAwake.supportsWakeLock) {
+    return <UnsupportedScreen history={sheets.history} />
   }
 
-  const countdown =
-    timerDisplay.mode === "countdown" || prefs.timerMode === "countdown"
-  const copy = getKeepAwakeCopy(phase, { supportsPip, countdown })
-  const isLive =
-    phase === "active" || phase === "interrupted" || phase === "pausing"
-  const isPaused = phase === "paused"
-  const inSession = isLive || isPaused || phase === "ending"
-  const canEditMode = !inSession && phase !== "activating"
-  const totalSeconds =
-    timerDisplay.mode === "countdown"
-      ? Math.max(1, elapsedSeconds + timerDisplay.seconds)
-      : 0
-  const remainingPercent =
-    totalSeconds > 0
-      ? Math.round((timerDisplay.seconds / totalSeconds) * 100)
-      : 0
+  const reminderLabel = formatReminderTimeLabel(reminder, locale)
+  const copy = getKeepAwakeCopy(keepAwake.phase, {
+    supportsPip: keepAwake.supportsPip,
+    countdown:
+      keepAwake.timerDisplay.mode === "countdown" ||
+      prefs.timerMode === "countdown",
+  })
+  const isLive = isLivePhase(keepAwake.phase)
+  const inSession = isSessionPhase(keepAwake.phase)
 
   return (
     <KeepAwakeLayout>
-      <KeepAwakeReminderPrompt onConfirm={() => void activate()} />
+      <KeepAwakeReminderPrompt onConfirm={() => void keepAwake.activate()} />
       <div className="relative overflow-hidden">
         <KeepAwakeGridPattern />
         <div className="relative flex flex-col gap-4 px-4 pt-3 pb-6">
           <KeepAwakePanelToolbar
-            reminderOpen={reminderOpen}
+            reminderOpen={sheets.reminder.open}
             reminderActive={reminder.enabled}
-            reminderTime={formatReminderTimeLabel(reminder, locale)}
-            historyOpen={historyOpen}
-            helpOpen={helpOpen}
-            alertOpen={alertOpen}
-            showPipAlert={!supportsPip}
-            onReminderOpen={() => setReminderOpen(true)}
-            onHistoryOpen={() => setHistoryOpen(true)}
-            onHelpOpen={() => setHelpOpen(true)}
-            onAlertOpen={() => setAlertOpen(true)}
+            reminderTime={reminderLabel}
+            historyOpen={sheets.history.open}
+            helpOpen={sheets.help.open}
+            alertOpen={sheets.alert.open}
+            showPipAlert={!keepAwake.supportsPip}
+            onReminderOpen={() => sheets.reminder.setOpen(true)}
+            onHistoryOpen={() => sheets.history.setOpen(true)}
+            onHelpOpen={() => sheets.help.setOpen(true)}
+            onAlertOpen={() => sheets.alert.setOpen(true)}
           />
 
           <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
-            <div
-              className="flex flex-col items-center gap-2"
-              role="group"
-              aria-label="Sesión"
-            >
-              <div className="flex items-center gap-2 rounded-full bg-background/80 px-4 py-1.5">
-                <span
-                  className={cn(
-                    "size-2.5 shrink-0 rounded-full transition-colors",
-                    phase === "active" || phase === "pausing"
-                      ? "bg-success shadow-[0_0_0_6px_color-mix(in_srgb,var(--success)_25%,transparent)] motion-safe:animate-pulse"
-                      : phase === "interrupted"
-                        ? "bg-warning shadow-[0_0_0_6px_color-mix(in_srgb,var(--warning)_25%,transparent)] motion-safe:animate-pulse"
-                        : isPaused
-                          ? "bg-warning shadow-[0_0_0_6px_color-mix(in_srgb,var(--warning)_25%,transparent)]"
-                          : "bg-muted-foreground/40"
-                  )}
-                  aria-hidden
-                />
-                <span
-                  className="text-sm font-medium text-foreground"
-                  aria-live="polite"
-                >
-                  {copy.label}
-                </span>
-              </div>
-              {startTimestamp && inSession ? (
-                <span className="text-xs text-muted-foreground">
-                  Desde las {formatSessionStarted(startTimestamp, locale)}
-                </span>
-              ) : null}
-              {reminder.enabled ? (
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className={cn(PRESSABLE_CLASS, "h-7 rounded-full px-3")}
-                  aria-label={`Recordatorio ${formatReminderTimeLabel(reminder, locale)}`}
-                  onClick={() => setReminderOpen(true)}
-                >
-                  <Bell data-icon="inline-start" aria-hidden />
-                  {formatReminderTimeLabel(reminder, locale)}
-                </Button>
-              ) : null}
-            </div>
+            <KeepAwakeStatusGroup
+              phase={keepAwake.phase}
+              label={copy.label}
+              startTimestamp={keepAwake.startTimestamp}
+              inSession={inSession}
+              locale={locale}
+              reminderActive={reminder.enabled}
+              reminderLabel={reminderLabel}
+              onOpenReminder={() => sheets.reminder.setOpen(true)}
+            />
 
-            <div
-              className="flex flex-col items-center gap-2"
-              role="group"
-              aria-label="Temporizador"
-            >
-              <span className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
-                {timerDisplay.label}
-              </span>
-              <div className="relative flex items-center gap-1">
-                <span
-                  className="text-4xl font-bold tracking-tight text-foreground tabular-nums"
-                  aria-live="off"
-                >
-                  {formatElapsed(timerDisplay.seconds)}
-                </span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon-sm"
-                  className={cn(PRESSABLE_CLASS, "absolute -right-8")}
-                  aria-label="Copiar duración"
-                  onClick={() => void copyElapsed()}
-                  disabled={elapsedSeconds <= 0}
-                >
-                  <Copy aria-hidden />
-                </Button>
-              </div>
-              {timerDisplay.mode === "countdown" && totalSeconds > 0 ? (
-                <div
-                  className="h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-muted"
-                  aria-hidden
-                >
-                  <div
-                    className="h-full bg-success transition-[width] duration-1000 motion-reduce:transition-none"
-                    style={{ width: `${remainingPercent}%` }}
-                  />
-                </div>
-              ) : null}
-            </div>
+            <KeepAwakeTimerGroup
+              timerDisplay={keepAwake.timerDisplay}
+              elapsedSeconds={keepAwake.elapsedSeconds}
+              onCopyElapsed={() => void keepAwake.copyElapsed()}
+            />
 
             <KeepAwakeDurationControls
               timerMode={prefs.timerMode}
               durationMinutes={prefs.durationMinutes}
-              canEditMode={canEditMode}
+              canEditMode={!inSession && keepAwake.phase !== "activating"}
               onChange={(next) => writePrefs({ ...prefs, ...next })}
             />
 
@@ -240,26 +151,32 @@ function KeepAwakeScreenBody() {
               canToggle={copy.canToggle}
               canEnd={copy.canEnd}
               isLive={isLive}
-              pipOpen={pipOpen}
-              supportsPip={supportsPip}
-              onToggle={() => void toggle()}
-              onEnd={() => void end()}
-              onOpenOrFocusPip={() => void openOrFocusPip()}
-              onClosePip={closePip}
+              pipOpen={keepAwake.pipOpen}
+              supportsPip={keepAwake.supportsPip}
+              onToggle={() => void keepAwake.toggle()}
+              onEnd={() => void keepAwake.end()}
+              onOpenOrFocusPip={() => void keepAwake.openOrFocusPip()}
+              onClosePip={keepAwake.closePip}
             />
           </div>
         </div>
 
         <KeepAwakeReminderSheet
-          open={reminderOpen}
-          onOpenChange={setReminderOpen}
+          open={sheets.reminder.open}
+          onOpenChange={sheets.reminder.setOpen}
         />
         <KeepAwakeHistorySheet
-          open={historyOpen}
-          onOpenChange={setHistoryOpen}
+          open={sheets.history.open}
+          onOpenChange={sheets.history.setOpen}
         />
-        <KeepAwakeHelpSheet open={helpOpen} onOpenChange={setHelpOpen} />
-        <KeepAwakeAlertSheet open={alertOpen} onOpenChange={setAlertOpen} />
+        <KeepAwakeHelpSheet
+          open={sheets.help.open}
+          onOpenChange={sheets.help.setOpen}
+        />
+        <KeepAwakeAlertSheet
+          open={sheets.alert.open}
+          onOpenChange={sheets.alert.setOpen}
+        />
       </div>
     </KeepAwakeLayout>
   )

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { KEEP_AWAKE_HISTORY_KEY } from "./session-history.ts"
-import { KEEP_AWAKE_STORAGE_KEY } from "./session-storage.ts"
-import { createWakeLockSession } from "./wake-lock-session.ts"
+import { KEEP_AWAKE_HISTORY_KEY } from "../session-history.ts"
+import { KEEP_AWAKE_STORAGE_KEY } from "../session-storage.ts"
+import { createWakeLockSession } from "./session.ts"
 
 const NOW = Date.parse("2026-09-10T12:00:00.000Z")
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { getPipActionLabel } from "@/src/modules/keep-awake/lib/session-status"
+import { getPipActionLabel } from "@/src/modules/keep-awake/lib/session-copy"
 import { Button } from "@/src/shared/components/ui/button"
 import { ButtonGroup } from "@/src/shared/components/ui/button-group"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"

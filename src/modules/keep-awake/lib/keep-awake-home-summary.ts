@@ -2,7 +2,8 @@ import { formatElapsed } from "./format-elapsed.ts"
 import type { KeepAwakePrefs } from "./prefs.ts"
 import { formatReminderTimeLabel, type KeepAwakeReminder } from "./reminders.ts"
 import type { KeepAwakeHistoryEntry } from "./session-history.ts"
-import { getKeepAwakeCopy, type KeepAwakePhase } from "./session-status.ts"
+import { getKeepAwakeCopy } from "./session-copy.ts"
+import type { KeepAwakePhase } from "./session-status.ts"
 
 export type KeepAwakeHomeStatusTone = "success" | "warning" | "muted"
 

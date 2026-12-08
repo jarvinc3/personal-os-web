@@ -7,3 +7,14 @@ export type WakeLockNavigator = Navigator & {
 export type DocumentPipWindow = Window & {
   documentPictureInPicture?: DocumentPictureInPicture
 }
+
+export type WakeLockHandle = {
+  released: boolean
+  release: () => Promise<void>
+  addEventListener: (type: "release", listener: () => void) => void
+  removeEventListener?: (type: "release", listener: () => void) => void
+}
+
+export type ActivateOptions = {
+  durationMs?: number
+}
