@@ -91,6 +91,16 @@ describe("AgentChatMarkdown", () => {
     assert.doesNotMatch(html, /---/)
   })
 
+  it("completa las celdas que faltan sin romper la tabla", () => {
+    const html = renderMarkdown("| Mes |\n| --- |\n| oct | 1,250 |\n| nov |")
+
+    assert.match(html, /<table/)
+    assert.equal(html.match(/<th\b/g)?.length, 2)
+    assert.equal(html.match(/<td\b/g)?.length, 4)
+    assert.match(html, /1,250/)
+    assert.match(html, /nov/)
+  })
+
   it("trata como texto la fila que abre con barra y no cierra", () => {
     const html = renderMarkdown("| mes | total")
 

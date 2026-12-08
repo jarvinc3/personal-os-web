@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.36] - 2026-12-07
+
+### Cambiado
+
+- Pruebas de ramas del chat del agente: la cabecera (contexto activo, apagado y sin interruptor, con el chat nuevo bloqueado mientras responde), el compositor (mensaje vacío, respuesta en curso y relleno de cada variante), el hilo (carga, fallo con reintento, vacío con el contexto y conversación completa) y la tabla del mensaje con celdas que faltan.
+- `parseHelpText` también rechaza un enlace con destino vacío.
+
 ## [0.100.35] - 2026-12-07
 
 ### Cambiado

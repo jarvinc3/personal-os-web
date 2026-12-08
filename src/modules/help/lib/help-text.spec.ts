@@ -38,5 +38,6 @@ describe("parseHelpText", () => {
 
   it("rejects a link with an empty label or target", () => {
     assert.throws(() => parseHelpText("[[ |patrimonio]]"), /Invalid help link/)
+    assert.throws(() => parseHelpText("[[patrimonio| ]]"), /Invalid help link/)
   })
 })
