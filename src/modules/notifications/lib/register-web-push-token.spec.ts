@@ -29,14 +29,13 @@ describe("registerWebPushTokenWithApi", () => {
   })
 })
 
-const broadcastChannels: BroadcastChannel[] = []
-
 describe("registerWebPushTokenWithApi en un navegador con push", () => {
   let dom: Awaited<ReturnType<typeof installTestDom>>
+  let trackedChannels: BroadcastChannel[] = []
   const originalFetch = globalThis.fetch
 
   before(async () => {
-    trackBroadcastChannels()
+    trackedChannels = installBroadcastChannelTracker()
     dom = await installTestDom()
   })
 
@@ -44,7 +43,7 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
     globalThis.fetch = originalFetch
     delete process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY
     // El cliente de Supabase abre un canal de pestañas que deja vivo el proceso.
-    for (const channel of broadcastChannels) {
+    for (const channel of trackedChannels) {
       channel.close()
     }
     await dom?.cleanup()
@@ -81,7 +80,6 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
   it("registra la suscripción nueva del navegador", async () => {
     const subscription = { toJSON: () => PUSH_SUBSCRIPTION }
     let requestedKey: unknown
-    const calls: RecordedCall[] = []
     prepareRegistration({
       getSubscription: async () => null,
       subscribe: async (options?: PushSubscriptionOptionsInit) => {
@@ -89,7 +87,7 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
         return subscription
       },
     })
-    stubFetch(calls)
+    const calls = installFetchStub()
 
     const registrationResult = await registerWebPushTokenWithApi()
     const token = JSON.stringify(PUSH_SUBSCRIPTION)
@@ -110,7 +108,6 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
   it("reusa la suscripción que el navegador ya tenía", async () => {
     const subscription = { toJSON: () => PUSH_SUBSCRIPTION }
     let subscribed = 0
-    const calls: RecordedCall[] = []
     prepareRegistration({
       getSubscription: async () => subscription,
       subscribe: async () => {
@@ -118,7 +115,7 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
         return subscription
       },
     })
-    stubFetch(calls)
+    installFetchStub()
 
     const registrationResult = await registerWebPushTokenWithApi()
 
@@ -172,7 +169,8 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
     })
   }
 
-  function stubFetch(calls: RecordedCall[]): void {
+  function installFetchStub(): RecordedCall[] {
+    const calls: RecordedCall[] = []
     globalThis.fetch = (async (
       input: RequestInfo | URL,
       init?: RequestInit
@@ -183,10 +181,12 @@ describe("registerWebPushTokenWithApi en un navegador con push", () => {
         headers: { "Content-Type": "application/json" },
       })
     }) as typeof fetch
+    return calls
   }
 })
 
-function trackBroadcastChannels(): void {
+function installBroadcastChannelTracker(): BroadcastChannel[] {
+  const channels: BroadcastChannel[] = []
   const OriginalBroadcastChannel = globalThis.BroadcastChannel
 
   globalThis.BroadcastChannel = class TrackedBroadcastChannel
@@ -195,9 +195,11 @@ function trackBroadcastChannels(): void {
   {
     constructor(name: string) {
       super(name)
-      broadcastChannels.push(this)
+      channels.push(this)
     }
   }
+
+  return channels
 }
 
 function installPushSupport(permission: NotificationPermission): void {

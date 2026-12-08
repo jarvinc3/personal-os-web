@@ -6,14 +6,17 @@ import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type ToastPayload = { text1: string; text2?: string }
 
+type ToastRecorder = { readonly payloads: ToastPayload[] }
+
 const originalInfo = appToast.info
 
-function captureInfo(): ToastPayload[] {
-  const payloads: ToastPayload[] = []
+/** Cambia el aviso real por un grabador y devuelve lo que se llegue a mostrar. */
+function spyOnInfo(): ToastRecorder {
+  const recorder: { payloads: ToastPayload[] } = { payloads: [] }
   appToast.info = (payload: ToastPayload) => {
-    payloads.push(payload)
+    recorder.payloads.push(payload)
   }
-  return payloads
+  return recorder
 }
 
 afterEach(() => {
@@ -22,19 +25,21 @@ afterEach(() => {
 
 describe("simulatedTap", () => {
   it("avisa qué acción no se ejecutó", () => {
-    const payloads = captureInfo()
+    const toast = spyOnInfo()
 
     simulatedTap("Editar")
 
-    assert.deepEqual(payloads, [{ text1: "Toque simulado", text2: "Editar" }])
+    assert.deepEqual(toast.payloads, [
+      { text1: "Toque simulado", text2: "Editar" },
+    ])
   })
 
   it("explica por defecto que la acción no se ejecuta", () => {
-    const payloads = captureInfo()
+    const toast = spyOnInfo()
 
     simulatedTap()
 
-    assert.deepEqual(payloads, [
+    assert.deepEqual(toast.payloads, [
       { text1: "Toque simulado", text2: "La acción no se ejecuta" },
     ])
   })
