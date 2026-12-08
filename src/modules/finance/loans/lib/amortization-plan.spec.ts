@@ -81,3 +81,20 @@ describe("buildAmortizationPlan", () => {
     )
   })
 })
+
+describe("saldo inicial con cuotas pagadas", () => {
+  it("deja el saldo sin reconstruir cuando una cuota pagada no trae capital", () => {
+    const plan = buildAmortizationPlan(
+      [
+        installment({ installmentNo: 1, principal: "", status: "PAID" }),
+        installment({ installmentNo: 2, principal: "50.00" }),
+      ],
+      100
+    )
+
+    assert.deepEqual(
+      plan.map((row) => row.remainingBalance),
+      [null, null]
+    )
+  })
+})

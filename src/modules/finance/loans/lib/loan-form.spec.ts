@@ -64,6 +64,17 @@ describe("loanSchema", () => {
     )
   })
 
+  it("reads an empty paid instalments field as zero", () => {
+    assert.equal(
+      loanSchema.safeParse({
+        ...validLoan,
+        totalInstallments: "10",
+        paidInstallments: "",
+      }).success,
+      true
+    )
+  })
+
   it("does not add a cross-field error when the total is empty", () => {
     const parseResult = loanSchema.safeParse({
       ...validLoan,
@@ -84,6 +95,13 @@ describe("loanWizardPrefill", () => {
     assert.deepEqual(
       loanWizardPrefill(new URLSearchParams("amount=20000&periods=24")),
       { amount: "20000", periods: "24" }
+    )
+  })
+
+  it("switches to the rate mode when a rate is present", () => {
+    assert.deepEqual(
+      loanWizardPrefill(new URLSearchParams("amount=1000&ratePercent=24")),
+      { amount: "1000", ratePercent: "24", known: "RATE" }
     )
   })
 

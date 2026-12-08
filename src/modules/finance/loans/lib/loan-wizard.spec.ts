@@ -181,6 +181,19 @@ describe("periodsElapsed", () => {
   })
 })
 
+describe("periodsElapsed quincenal", () => {
+  it("cuenta cada catorce dias como un periodo", () => {
+    assert.equal(
+      periodsElapsed({
+        freq: "BIWEEKLY",
+        from: new Date(2026, 0, 1),
+        to: new Date(2026, 0, 29),
+      }),
+      2
+    )
+  })
+})
+
 describe("dueDateAfter", () => {
   it("clamps to the last day of a shorter month", () => {
     const value = dueDateAfter({
@@ -190,6 +203,26 @@ describe("dueDateAfter", () => {
     })
     assert.equal(value.getMonth(), 1)
     assert.equal(value.getDate(), 28)
+  })
+
+  it("suma una semana por periodo en un prestamo semanal", () => {
+    const value = dueDateAfter({
+      freq: "WEEKLY",
+      from: new Date(2026, 0, 1),
+      periods: 3,
+    })
+
+    assert.equal(value.getDate(), 22)
+  })
+
+  it("suma dos semanas por periodo en una quincena", () => {
+    const value = dueDateAfter({
+      freq: "BIWEEKLY",
+      from: new Date(2026, 0, 1),
+      periods: 2,
+    })
+
+    assert.equal(value.getDate(), 29)
   })
 })
 
@@ -280,6 +313,68 @@ describe("computeLoanPlan", () => {
         now,
         known: "RATE",
         annualRatePercent: 10,
+      }),
+      null
+    )
+  })
+})
+
+describe("casos limite del asistente", () => {
+  it("no calcula cuota sin principal ni periodos", () => {
+    assert.equal(
+      installmentAmount({
+        principal: 0,
+        annualRate: 0.24,
+        periods: 12,
+        freq: "MONTHLY",
+      }),
+      0
+    )
+    assert.equal(
+      installmentAmount({
+        principal: 1000,
+        annualRate: 0.24,
+        periods: 0,
+        freq: "MONTHLY",
+      }),
+      0
+    )
+  })
+
+  it("no busca tasa sin cuota", () => {
+    assert.equal(
+      annualRateFromInstallment({
+        principal: 1000,
+        installment: 0,
+        periods: 12,
+        freq: "MONTHLY",
+      }),
+      null
+    )
+  })
+
+  it("no arma calendario sin periodos", () => {
+    assert.deepEqual(
+      buildLoanSchedule({
+        principal: 1000,
+        annualRate: 0.24,
+        periods: 0,
+        freq: "MONTHLY",
+      }),
+      []
+    )
+  })
+
+  it("no arma plan cuando la cuota no alcanza para ninguna tasa", () => {
+    assert.equal(
+      computeLoanPlan({
+        principal: 1000,
+        periods: 12,
+        freq: "MONTHLY",
+        disbursementDate: new Date(Date.UTC(2026, 0, 1)),
+        now: new Date(Date.UTC(2026, 5, 1)),
+        known: "INSTALLMENT",
+        installmentAmount: 500,
       }),
       null
     )

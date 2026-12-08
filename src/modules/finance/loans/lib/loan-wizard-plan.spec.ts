@@ -78,3 +78,31 @@ describe("loanWizardPlan", () => {
     assert.equal(loanWizardPlan({ values: undefined, now: NOW }), null)
   })
 })
+
+describe("loanWizardPlan con campos vacios", () => {
+  it("usa el dia de hoy y la frecuencia mensual por defecto", () => {
+    const plan = loanWizardPlan({
+      values: {
+        ...values,
+        disbursementDate: "",
+        freq: undefined,
+        ratePercent: undefined,
+      },
+      now: NOW,
+    })
+
+    assert.ok(plan)
+    assert.equal(plan.annualRate, 0)
+    assert.equal(plan.paidPeriods, 0)
+  })
+
+  it("ignora el modo cuota cuando no hay cuota escrita", () => {
+    assert.equal(
+      loanWizardPlan({
+        values: { ...values, known: "INSTALLMENT", installment: undefined },
+        now: NOW,
+      }),
+      null
+    )
+  })
+})
