@@ -22,7 +22,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ### Cambiado
 
-- Finanzas suma pruebas de ramas de la zona de movimientos, suscripciones, planificación y shared: los payloads de deudas y metas de ahorro, el formulario de una suscripción existente, las cuentas y tarjetas del catálogo, las transacciones con sus textos y su estado, el umbral y los periodos de un presupuesto, la calculadora de montos y la llave de la tarjeta frontal del wallet, incluido el almacenamiento que falla.
+- Finanzas suma pruebas de ramas de la zona de movimientos, suscripciones, planificación y shared: los payloads de deudas y metas de ahorro, el formulario de una suscripción existente, las instituciones del catálogo con su orden y su dominio, la tasa de interés del préstamo, las transacciones con sus textos y su estado, el umbral y los periodos de un presupuesto, la calculadora de montos y la llave de la tarjeta frontal del wallet, incluido el almacenamiento que falla.
 - La línea de tiempo de movimientos descarta el movimiento cuya fecha no se puede leer y no lo suma a los totales del mes.
 
 ## [0.100.39] - 2026-12-07

@@ -67,9 +67,10 @@ describe("currencyFlagEmoji", () => {
 
 describe("formatCurrencyTrigger", () => {
   it("includes the flag, the code, and the narrow symbol", () => {
+    // Bandera de República Dominicana: U+1F1E9 U+1F1F4.
+    const flag = String.fromCodePoint(0x1f1e9, 0x1f1f4)
     const trigger = formatCurrencyTrigger("DOP")
-    assert.ok(trigger.startsWith(currencyFlagEmoji("DOP")))
-    assert.match(trigger, /DOP/)
+    assert.equal(trigger.startsWith(`${flag} DOP `), true)
     assert.match(trigger, /\$/)
   })
 })
