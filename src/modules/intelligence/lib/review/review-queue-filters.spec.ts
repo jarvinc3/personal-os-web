@@ -14,6 +14,7 @@ import {
   reviewQueueDatePatch,
   reviewQueueFiltersHref,
   REVIEW_QUEUE_FILTER_DEFAULTS,
+  type ActiveReviewFilter,
   type ReviewQueueFilters,
 } from "@/src/modules/intelligence/lib/review/review-queue-filters"
 
@@ -384,69 +385,64 @@ describe("filtros de la cola de revisión", () => {
       uncertain: true,
     })
 
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "subject", value: "aviso" }),
+    const cases: Array<{
+      removed: ActiveReviewFilter
+      expected: Partial<ReviewQueueFilters>
+    }> = [
       {
-        ...filters,
-        subject: "",
-      }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, {
-        kind: "sender",
-        value: "banco@example.com",
-      }),
-      { ...filters, sender: "" }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "dateFrom", value: "2026-10-01" }),
-      { ...filters, dateFrom: "" }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "dateTo", value: "2026-10-03" }),
-      { ...filters, dateTo: "" }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "order", value: "IMPACT" }),
+        removed: { kind: "subject", value: "aviso" },
+        expected: { subject: "" },
+      },
       {
-        ...filters,
-        order: "OLDEST",
-      }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "route", value: "FINANCE" }),
+        removed: { kind: "sender", value: "banco@example.com" },
+        expected: { sender: "" },
+      },
       {
-        ...filters,
-        route: "ALL",
-      }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "confidenceMax", value: 0.95 }),
-      { ...filters, confidenceMax: null }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "partition", value: "VALIDATION" }),
-      { ...filters, partition: "ALL" }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, {
-        kind: "semanticType",
-        value: "FIN_TRANSACTION",
-      }),
-      { ...filters, semanticType: "ALL" }
-    )
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "confidenceMin", value: 0.7 }),
-      { ...filters, confidenceMin: null }
-    )
-    assert.deepEqual(removeReviewFilter(filters, { kind: "uncertain" }), {
-      ...filters,
-      uncertain: false,
-    })
-    assert.deepEqual(
-      removeReviewFilter(filters, { kind: "status", value: "REJECTED" }),
-      { ...filters, status: "ALL" }
-    )
+        removed: { kind: "dateFrom", value: "2026-10-01" },
+        expected: { dateFrom: "" },
+      },
+      {
+        removed: { kind: "dateTo", value: "2026-10-03" },
+        expected: { dateTo: "" },
+      },
+      {
+        removed: { kind: "order", value: "IMPACT" },
+        expected: { order: "OLDEST" },
+      },
+      {
+        removed: { kind: "route", value: "FINANCE" },
+        expected: { route: "ALL" },
+      },
+      {
+        removed: { kind: "confidenceMin", value: 0.7 },
+        expected: { confidenceMin: null },
+      },
+      {
+        removed: { kind: "confidenceMax", value: 0.95 },
+        expected: { confidenceMax: null },
+      },
+      {
+        removed: { kind: "partition", value: "VALIDATION" },
+        expected: { partition: "ALL" },
+      },
+      {
+        removed: { kind: "semanticType", value: "FIN_TRANSACTION" },
+        expected: { semanticType: "ALL" },
+      },
+      {
+        removed: { kind: "status", value: "REJECTED" },
+        expected: { status: "ALL" },
+      },
+      { removed: { kind: "uncertain" }, expected: { uncertain: false } },
+    ]
+
+    for (const { removed, expected } of cases) {
+      assert.deepEqual(
+        removeReviewFilter(filters, removed),
+        { ...filters, ...expected },
+        `Quitar ${removed.kind}`
+      )
+    }
   })
 
   it("no manda ningún parámetro cuando no hay filtros", () => {

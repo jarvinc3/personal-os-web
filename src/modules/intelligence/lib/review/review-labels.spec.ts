@@ -13,6 +13,22 @@ import {
   type ReviewFormValues,
 } from "@/src/modules/intelligence/lib/review/review-labels"
 
+/** Campos que el formulario marca con error para unos valores dados. */
+function invalidFieldPaths(
+  patch: Partial<ReviewFormValues>,
+  base: Partial<ReviewFormValues> = {}
+): string[] {
+  const parsedForm = reviewFormSchema.safeParse({
+    ...REVIEW_FORM_DEFAULTS,
+    ...base,
+    ...patch,
+  })
+  if (parsedForm.success) {
+    assert.fail(`Esperaba un error con ${JSON.stringify(patch)}`)
+  }
+  return parsedForm.error.issues.map((issue) => issue.path.join("."))
+}
+
 describe("revisión humana de correo", () => {
   it("muestra etiquetas en los selectores cerrados", () => {
     assert.equal(
@@ -149,46 +165,37 @@ describe("revisión humana de correo", () => {
   })
 
   it("señala el campo cuando la relevancia no corresponde al tipo", () => {
-    const issuePaths = (patch: Partial<ReviewFormValues>): string[] => {
-      const parsedForm = reviewFormSchema.safeParse({
-        ...REVIEW_FORM_DEFAULTS,
-        ...patch,
-      })
-      if (parsedForm.success) {
-        assert.fail(`Esperaba un error con ${JSON.stringify(patch)}`)
-      }
-      return parsedForm.error.issues.map((issue) => issue.path.join("."))
-    }
-
-    assert.deepEqual(issuePaths({}), ["semanticType"])
+    assert.deepEqual(invalidFieldPaths({}), ["semanticType"])
     assert.deepEqual(
-      issuePaths({ semanticType: "SECURITY_ALERT", relevance: "irrelevant" }),
+      invalidFieldPaths({
+        semanticType: "SECURITY_ALERT",
+        relevance: "irrelevant",
+      }),
       ["relevance"]
     )
     assert.deepEqual(
-      issuePaths({ semanticType: "SECURITY_OTP", relevance: "relevant" }),
+      invalidFieldPaths({
+        semanticType: "SECURITY_OTP",
+        relevance: "relevant",
+      }),
       ["relevance"]
     )
   })
 
   it("exige monto positivo, moneda ISO 4217 y cuatro dígitos de tarjeta", () => {
-    const issuePaths = (patch: Partial<ReviewFormValues>): string[] => {
-      const parsedForm = reviewFormSchema.safeParse({
-        ...REVIEW_FORM_DEFAULTS,
-        semanticType: "PURCHASE_RECEIPT",
-        ...patch,
-      })
-      if (parsedForm.success) {
-        assert.fail(`Esperaba un error con ${JSON.stringify(patch)}`)
-      }
-      return parsedForm.error.issues.map((issue) => issue.path.join("."))
+    const receipt: Partial<ReviewFormValues> = {
+      semanticType: "PURCHASE_RECEIPT",
     }
 
-    assert.deepEqual(issuePaths({ amount: "-5" }), ["amount"])
-    assert.deepEqual(issuePaths({ amount: "0" }), ["amount"])
-    assert.deepEqual(issuePaths({ amount: "mucho" }), ["amount"])
-    assert.deepEqual(issuePaths({ currency: "dolares" }), ["currency"])
-    assert.deepEqual(issuePaths({ last4: "12" }), ["last4"])
+    assert.deepEqual(invalidFieldPaths({ amount: "-5" }, receipt), ["amount"])
+    assert.deepEqual(invalidFieldPaths({ amount: "0" }, receipt), ["amount"])
+    assert.deepEqual(invalidFieldPaths({ amount: "mucho" }, receipt), [
+      "amount",
+    ])
+    assert.deepEqual(invalidFieldPaths({ currency: "dolares" }, receipt), [
+      "currency",
+    ])
+    assert.deepEqual(invalidFieldPaths({ last4: "12" }, receipt), ["last4"])
     assert.equal(
       reviewFormSchema.safeParse({
         ...REVIEW_FORM_DEFAULTS,
