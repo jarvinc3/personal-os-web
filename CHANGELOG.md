@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.33] - 2026-12-07
+
+### Cambiado
+
+- Auth reparte el ingreso y el alta: los campos de texto y de contraseña (con su botón para mostrarla), el aviso de error del formulario, la columna de escritorio que alterna ambos formularios y la entrada móvil con sus hojas quedan en piezas propias; la pantalla solo compone.
+- `use-auth-bootstrap` deja de tener todo dentro del efecto: el arranque de la sesión, su respaldo y los eventos de Supabase viven en `lib/start-auth-bootstrap.ts`, y el hook solo monta y desmonta. Los refs siguen cruzando el desmontaje para que un doble montaje no repita la sesión inicial.
+- El esquema del alta se mueve a `lib/register-form.ts` con sus pruebas, igual que el del ingreso.
+- `api-client` delega el envío con reintentos, la cabecera de sesión y el cuerpo SSE en `api-client.request.ts`; el cliente se queda con las siete operaciones y no cambia su contrato.
+
 ## [0.100.32] - 2026-12-07
 
 ### Cambiado

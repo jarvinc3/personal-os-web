@@ -1,86 +1,17 @@
 "use client"
 
-import { useAuth, useAuthGuard, type AuthActions } from "@/src/modules/auth"
-import { AuthFormFooter } from "@/src/modules/auth/components/auth-form-footer"
-import { LoginForm } from "@/src/modules/auth/components/login-form"
-import { LoginSheet } from "@/src/modules/auth/components/login-sheet"
-import { RegisterForm } from "@/src/modules/auth/components/register-form"
-import { RegisterSheet } from "@/src/modules/auth/components/register-sheet"
+import { useAuth, useAuthGuard } from "@/src/modules/auth"
+import { DesktopAuthEntry } from "@/src/modules/auth/components/desktop-auth-entry"
+import { MobileAuthEntry } from "@/src/modules/auth/components/mobile-auth-entry"
+import { WelcomePagination } from "@/src/modules/auth/components/welcome-pagination"
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
-import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { appAssets } from "@/src/shared/constants/app-assets"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { landingUrl } from "@/src/shared/constants/landing.mjs"
-import { useIsMobile } from "@/src/shared/hooks/use-mobile"
-import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ArrowRight } from "lucide-react"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { Suspense, useEffect, useState } from "react"
-
-type AuthMode = "login" | "register"
-
-const DESKTOP_LOGIN_FORM_ID = "desktop-login-form"
-const DESKTOP_REGISTER_FORM_ID = "desktop-register-form"
-
-function WelcomePagination() {
-  return (
-    <div className="flex flex-row items-center gap-2">
-      <span className="size-2 rounded-full bg-muted-foreground" />
-      <span className="size-2 rounded-full bg-muted-foreground" />
-      <span className="h-2 w-8 rounded-full bg-foreground" />
-    </div>
-  )
-}
-
-/**
- * Los sheets viven en su propio límite porque `useSheetParam` lee la URL y, si
- * se llamara en la pantalla, Next dejaría el formulario fuera del HTML: entre
- * el primer pintado y la hidratación el clic se perdía sin respuesta.
- */
-function MobileAuthEntry({ auth }: { auth: AuthActions }) {
-  const isMobile = useIsMobile()
-  const { loginMutation, loginWithGoogleMutation, registerMutation } = auth
-  const { open: openLoginSheet, setOpen: setOpenLoginSheet } =
-    useSheetParam("login-sheet")
-  const { open: openRegisterSheet, setOpen: setOpenRegisterSheet } =
-    useSheetParam("register-sheet")
-
-  if (!isMobile) {
-    return null
-  }
-
-  return (
-    <>
-      <Button
-        type="button"
-        aria-label="Iniciar sesión"
-        className="rounded-full p-6 md:hidden"
-        size="icon-lg"
-        onClick={() => {
-          setOpenLoginSheet(true)
-        }}
-      >
-        <ArrowRight className="size-6" strokeWidth={2.25} />
-      </Button>
-
-      <LoginSheet
-        open={openLoginSheet}
-        onOpenChange={setOpenLoginSheet}
-        auth={auth}
-        onSwitchToRegister={() => setOpenRegisterSheet(true)}
-      />
-
-      <RegisterSheet
-        open={openRegisterSheet}
-        onOpenChange={setOpenRegisterSheet}
-        auth={auth}
-        onSwitchToLogin={() => setOpenLoginSheet(true)}
-      />
-    </>
-  )
-}
+import { Suspense, useEffect } from "react"
 
 export function LoginScreen() {
   return <LoginScreenBody />
@@ -90,8 +21,6 @@ function LoginScreenBody() {
   const router = useRouter()
   const { isAuthenticated } = useAuthGuard()
   const auth = useAuth()
-  const { loginMutation, loginWithGoogleMutation, registerMutation } = auth
-  const [authMode, setAuthMode] = useState<AuthMode>("login")
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -125,53 +54,7 @@ function LoginScreenBody() {
       </nav>
 
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        <div className="hidden flex-1 flex-col items-center justify-center gap-4 p-4 md:flex">
-          {authMode === "login" ? (
-            <>
-              <LoginForm
-                formId={DESKTOP_LOGIN_FORM_ID}
-                error={loginMutation.error}
-                isPending={loginMutation.isPending}
-                onSubmit={async (payload) => {
-                  await loginMutation.mutateAsync(payload)
-                }}
-              />
-              <AuthFormFooter
-                formId={DESKTOP_LOGIN_FORM_ID}
-                isGooglePending={loginWithGoogleMutation.isPending}
-                isPrimaryPending={loginMutation.isPending}
-                primaryLabel="Iniciar sesión"
-                primaryPendingLabel="Ingresando..."
-                switchAction="Regístrate"
-                switchPrompt="¿No tienes una cuenta?"
-                onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
-                onSwitchPress={() => setAuthMode("register")}
-              />
-            </>
-          ) : (
-            <>
-              <RegisterForm
-                formId={DESKTOP_REGISTER_FORM_ID}
-                error={registerMutation.error}
-                isPending={registerMutation.isPending}
-                onSubmit={async (payload) => {
-                  await registerMutation.mutateAsync(payload)
-                }}
-              />
-              <AuthFormFooter
-                formId={DESKTOP_REGISTER_FORM_ID}
-                isGooglePending={loginWithGoogleMutation.isPending}
-                isPrimaryPending={registerMutation.isPending}
-                primaryLabel="Crear cuenta"
-                primaryPendingLabel="Creando cuenta..."
-                switchAction="Iniciar sesión"
-                switchPrompt="¿Ya tienes una cuenta?"
-                onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
-                onSwitchPress={() => setAuthMode("login")}
-              />
-            </>
-          )}
-        </div>
+        <DesktopAuthEntry auth={auth} />
 
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex min-h-0 flex-1 items-center justify-center p-4 sm:p-6 md:p-4">
