@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.24] - 2026-12-07
+
+### Cambiado
+
+- La hoja de novedades separa su estado, que decide cuándo se abre y cuándo marca la versión vista, y la lista de cambios.
+- Las hojas de cuenta, color primario y vaciado de datos reparten su contenido: el nombre y el correo, el editor de color y la confirmación de contraseña quedan en piezas propias.
+- La lista de ramas del vaciado de datos deja cada rama en su fila, con el encabezado y la fila de institución aparte.
+
 ## [0.100.23] - 2026-12-07
 
 ### Cambiado
