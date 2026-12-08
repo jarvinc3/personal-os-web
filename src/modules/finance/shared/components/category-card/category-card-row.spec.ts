@@ -63,11 +63,13 @@ describe("CategoryCardRow", () => {
       onPress: () => {},
       trailing: createElement("span", { "data-testid": "trailing" }, "más"),
     })
+    const trailingAt = markup.indexOf('data-testid="trailing"')
+    const buttonEndsAt = markup.indexOf("</button>")
     assert.match(markup, /<button/)
     assert.match(markup, /min-w-0 flex-1/)
-    assert.ok(
-      markup.indexOf('data-testid="trailing"') > markup.indexOf("</button>")
-    )
+    assert.ok(trailingAt > -1)
+    assert.ok(buttonEndsAt > -1)
+    assert.ok(trailingAt > buttonEndsAt)
   })
 
   it("deja el control dentro de la fila cuando esta no es interactiva", () => {
@@ -75,7 +77,7 @@ describe("CategoryCardRow", () => {
       trailing: createElement("span", { "data-testid": "trailing" }, "más"),
     })
     assert.doesNotMatch(markup, /<button/)
-    assert.ok(markup.indexOf('data-testid="trailing"') > 0)
+    assert.ok(markup.indexOf('data-testid="trailing"') > -1)
     assert.doesNotMatch(markup, /min-w-0 flex-1/)
   })
 

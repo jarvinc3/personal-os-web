@@ -85,8 +85,9 @@ describe("CardProductCompact", () => {
     assert.doesNotMatch(render({}), /Vence hoy/)
   })
 
-  it("deja el nombre del tipo de tarjeta y la red", () => {
+  it("escribe el tipo de tarjeta junto al nombre", () => {
     const markup = render({})
+    assert.match(markup, /Visa Oro/)
     assert.match(markup, /Crédito/)
   })
 
@@ -99,12 +100,12 @@ describe("CardProductCompact", () => {
     const markup = render({ disabled: true })
     assert.match(markup, /cursor-not-allowed/)
     assert.match(markup, /opacity-45/)
-    assert.match(markup, /lucide/)
+    assert.match(markup, /En uso/)
   })
 
   it("no muestra el candado cuando la tarjeta está disponible", () => {
     const markup = render({})
     assert.doesNotMatch(markup, /cursor-not-allowed/)
-    assert.doesNotMatch(markup, /lucide-lock/)
+    assert.doesNotMatch(markup, /En uso/)
   })
 })
