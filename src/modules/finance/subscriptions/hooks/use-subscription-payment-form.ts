@@ -16,7 +16,7 @@ import { buildCreateTransactionBody } from "@/src/modules/finance/shared/lib/led
 import {
   todayDateInput,
   wallClockToIso,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"

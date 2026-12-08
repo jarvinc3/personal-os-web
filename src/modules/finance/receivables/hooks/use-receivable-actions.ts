@@ -5,7 +5,7 @@ import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toas
 import {
   RECEIVABLE_LIST_QUERY_KEYS,
   receivablePaymentsQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   useDeleteReceivable,

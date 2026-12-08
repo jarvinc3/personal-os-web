@@ -11,7 +11,7 @@ import {
   classifyWalletGesture,
   isWalletDragOnly,
   walletGestureDelta,
-} from "@/src/modules/finance/shared/lib/instruments/wallet-gesture"
+} from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-gesture"
 import { PendingSurface } from "@/src/shared/components/shell/navigation-pending"
 import { cn } from "@/src/shared/lib/utils"
 

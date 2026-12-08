@@ -8,6 +8,7 @@ import {
   BUDGET_LIST_QUERY_KEYS,
   budgetDetailQueryKey,
   budgetTransactionsQueryKey,
+  transactionDetailQueryKey,
 } from "./delete-query-keys.ts"
 import { FINANCE_ANALYTICS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 
@@ -43,5 +44,18 @@ describe("borrado de un presupuesto desde su detalle", () => {
       queryClient.getQueryState(FINANCE_ANALYTICS_QUERY_KEY)?.isInvalidated,
       true
     )
+  })
+})
+
+describe("llaves de detalle", () => {
+  it("deja la clave de movimientos del presupuesto estable sin id", () => {
+    assert.equal(budgetTransactionsQueryKey(null).at(-1), "")
+  })
+
+  it("arma la clave del detalle de un movimiento", () => {
+    assert.deepEqual(transactionDetailQueryKey("tx-1").slice(-2), [
+      "detail",
+      "tx-1",
+    ])
   })
 })

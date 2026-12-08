@@ -1,7 +1,7 @@
 "use client"
 
 import { CardStatementCycleDates } from "@/src/modules/finance/cards/components/statements/card-statement-cycle-dates"
-import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/card-credit"
+import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/cards/card-credit"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"
 

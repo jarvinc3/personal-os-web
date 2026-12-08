@@ -15,13 +15,13 @@ export type {
   LoanPrepaymentBody,
   LoanPrepaymentMode,
   PayLoanInstallmentBody,
-} from "@/src/modules/finance/shared/lib/instruments/loan-payloads.ts"
+} from "@/src/modules/finance/shared/lib/instruments/loans/loan-payloads.ts"
 export {
   buildLoanBody,
   buildLoanPrepaymentBody,
   buildPayLoanInstallmentBody,
   LOAN_PREPAYMENT_MODES,
-} from "@/src/modules/finance/shared/lib/instruments/loan-payloads.ts"
+} from "@/src/modules/finance/shared/lib/instruments/loans/loan-payloads.ts"
 export type {
   CreateReceivableBody,
   ReceivableStatus,

@@ -6,11 +6,11 @@ import { useState } from "react"
 import { apiGet } from "@/src/config/api-client"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useLoanPrepayment } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
-import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/instruments/loan-payment"
+import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/instruments/loans/loan-payment"
 import {
   prepaymentPreviewLines,
   type LoanPrepaymentPreview,
-} from "@/src/modules/finance/shared/lib/instruments/loan-prepayment"
+} from "@/src/modules/finance/shared/lib/instruments/loans/loan-prepayment"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {

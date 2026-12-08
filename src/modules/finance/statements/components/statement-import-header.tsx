@@ -1,4 +1,4 @@
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceStatementImport } from "@/src/modules/finance/shared/types/entities.types"

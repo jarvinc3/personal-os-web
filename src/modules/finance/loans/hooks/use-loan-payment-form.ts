@@ -8,7 +8,7 @@ import {
   defaultLoanPaymentAccountId,
   installmentDueTotal,
   installmentExcess,
-} from "@/src/modules/finance/shared/lib/instruments/loan-payment"
+} from "@/src/modules/finance/shared/lib/instruments/loans/loan-payment"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { buildPayLoanInstallmentBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"

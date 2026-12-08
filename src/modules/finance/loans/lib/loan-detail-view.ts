@@ -1,7 +1,7 @@
 import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { nextUnpaidInstallment } from "@/src/modules/finance/shared/lib/instruments/loan-payment"
+import { nextUnpaidInstallment } from "@/src/modules/finance/shared/lib/instruments/loans/loan-payment"
 import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type {
   FinanceAccount,

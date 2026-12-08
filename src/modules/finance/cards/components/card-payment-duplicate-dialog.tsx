@@ -13,7 +13,7 @@ import { CardProductRow } from "@/src/modules/finance/shared/components/product-
 import {
   cardPaymentDuplicateDateLabel,
   type CardPaymentDuplicateDialog as PendingCardPaymentDuplicate,
-} from "@/src/modules/finance/shared/lib/instruments/card-payment-duplicate"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-payment-duplicate"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

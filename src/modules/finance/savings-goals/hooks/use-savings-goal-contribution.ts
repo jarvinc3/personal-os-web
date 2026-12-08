@@ -10,7 +10,7 @@ import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use
 import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import { useCreateSavingsGoalContribution } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { monthlySavingsSuggestion } from "@/src/modules/finance/shared/lib/planning/planning-lists"

@@ -6,12 +6,12 @@ import type { RefObject } from "react"
 import type {
   MonthKey,
   YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   animateScrollSectionIntoView,
   getScrollParent,
   scrollSectionIntoView,
-} from "@/src/modules/finance/shared/lib/ledger/timeline-scroll"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/timeline-scroll"
 
 const PROGRAMMATIC_SCROLL_MS = 1600
 

@@ -3,7 +3,7 @@ import {
   CATALOG_NONE,
   FINANCE_CARD_NETWORKS,
 } from "@/src/modules/finance/shared/constants/catalog"
-import type { FinanceCardDisplayBalance } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import type { FinanceCardDisplayBalance } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCard,

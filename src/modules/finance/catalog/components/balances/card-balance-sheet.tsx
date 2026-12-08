@@ -9,7 +9,7 @@ import { useCardBalanceForm } from "@/src/modules/finance/catalog/hooks/use-card
 import { useCardBalanceSave } from "@/src/modules/finance/catalog/hooks/use-card-balance-save"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { canManageCardBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import { canManageCardBalances } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetHelpAction } from "@/src/modules/help"

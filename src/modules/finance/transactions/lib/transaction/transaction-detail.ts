@@ -6,7 +6,7 @@ import type {
 import {
   canReverseTransaction,
   isTransferTransaction,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 
 import { canEditTransaction, canUnlockTransaction } from "./transaction-edit.ts"
 

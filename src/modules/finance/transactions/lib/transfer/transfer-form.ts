@@ -4,7 +4,7 @@ import {
   isLedgerTargetInput,
   isDateTimeInput,
   isPositiveRateInput,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   moneyAmountField,
   optionalMoneyAmountField,

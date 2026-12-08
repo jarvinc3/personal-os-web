@@ -7,7 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   transactionDetailActions,

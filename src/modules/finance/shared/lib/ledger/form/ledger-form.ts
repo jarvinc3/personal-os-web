@@ -7,7 +7,7 @@ import {
   formatShortClockTime,
 } from "@/src/shared/lib/format/date-format"
 import { zonedWallTimeToInstant } from "@/src/shared/lib/format/zoned-time"
-import { splitLedgerTarget } from "./ledger-payloads.ts"
+import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
 
 /** Wall-clock parts of a stored transaction date: `YYYY-MM-DDTHH:mm`. */

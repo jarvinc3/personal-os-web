@@ -3,7 +3,7 @@
 import { PiggyBankIcon, TargetIcon } from "lucide-react"
 import { Controller } from "react-hook-form"
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"

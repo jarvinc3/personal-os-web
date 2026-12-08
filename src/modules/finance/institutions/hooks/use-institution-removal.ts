@@ -8,7 +8,7 @@ import {
   useRestoreInstitution,
   useUnarchiveInstitution,
 } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
-import { INSTITUTION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { INSTITUTION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"

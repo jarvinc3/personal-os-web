@@ -1,6 +1,9 @@
 import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import { parseMonthKey, type MonthKey } from "./month-window.ts"
+import {
+  parseMonthKey,
+  type MonthKey,
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   FINANCE_TIMELINE_MAX_PAGES,
   FINANCE_TIMELINE_PAGE_SIZE,

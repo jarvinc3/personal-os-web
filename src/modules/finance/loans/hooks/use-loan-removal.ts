@@ -6,7 +6,7 @@ import {
   LOAN_LIST_QUERY_KEYS,
   loanInstallmentsQueryKey,
   loanScheduleQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   useArchiveLoan,

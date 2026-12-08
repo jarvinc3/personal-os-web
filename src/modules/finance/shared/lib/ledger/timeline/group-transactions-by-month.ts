@@ -3,7 +3,7 @@ import { formatMonthYearLabel } from "@/src/shared/lib/format/date-format"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { calendarDateFromTransaction } from "./group-transactions-timeline.ts"
 import { monthKey } from "./month-window.ts"
-import { visibleTransactionTotals } from "./transactions-query.ts"
+import { visibleTransactionTotals } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 
 export type TransactionMonthGroup = {
   key: string

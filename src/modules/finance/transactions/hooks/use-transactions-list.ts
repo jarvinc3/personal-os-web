@@ -11,8 +11,8 @@ import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-car
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import { useTimelineTransactions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
-import { buildTimelineMonths } from "@/src/modules/finance/shared/lib/ledger/group-transactions-timeline"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { buildTimelineMonths } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   groupCommitmentsByMonth,
   loanCommitments,

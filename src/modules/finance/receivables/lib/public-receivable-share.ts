@@ -1,6 +1,6 @@
 import { isSameDay, parseISO, subDays } from "date-fns"
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatClockTimeFromDate,
   formatDayMonth,

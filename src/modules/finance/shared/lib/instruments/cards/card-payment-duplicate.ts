@@ -1,5 +1,5 @@
 import { ApiError } from "@/src/config/api-client.utils"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { CreateCardPaymentBody } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { instantToZonedDate } from "@/src/shared/lib/format/zoned-time"
 

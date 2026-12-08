@@ -3,7 +3,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import {
   mergeTransactionsById,
   visibleTransactionTotals,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { shortMonthLabel } from "@/src/shared/lib/format/date-format"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import type {

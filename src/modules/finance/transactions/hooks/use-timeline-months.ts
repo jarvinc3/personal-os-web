@@ -11,7 +11,7 @@ import {
   yearsTouched,
   type MonthKey,
   type YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 
 type TimelineMonths = {
   range: { from: Date; to: Date }

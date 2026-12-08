@@ -1,5 +1,5 @@
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 
 /** Row shown in a list: an original, optionally paired with its reversal. */

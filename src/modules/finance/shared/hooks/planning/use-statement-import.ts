@@ -8,7 +8,7 @@ import {
   apiPostForm,
 } from "@/src/config/api-client"
 import { FINANCE_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
-import { statementImportQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { statementImportQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import type {
   FinanceStatementImport,
   FinanceStatementLineDecision,

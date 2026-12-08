@@ -8,7 +8,7 @@ import {
   useUpdateTransfer,
 } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { wallClockToIso } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { wallClockToIso } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   buildCreateTransferBody,
   splitLedgerTarget,

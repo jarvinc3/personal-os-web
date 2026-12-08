@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import { listYearMonths } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { listYearMonths } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
 
 import type {

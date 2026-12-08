@@ -1,7 +1,7 @@
 "use client"
 
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {

@@ -8,7 +8,7 @@ import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/f
 import {
   budgetDetailQueryKey,
   budgetTransactionsQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
 import {
   FINANCE_ANALYTICS_QUERY_KEY,
@@ -19,7 +19,7 @@ import type {
   FinanceBudget,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { toUserWallClock } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { toUserWallClock } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import {

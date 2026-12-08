@@ -5,7 +5,7 @@ import type { RefObject } from "react"
 import { HeroReceivablesLine } from "@/src/modules/finance/products/components/hero/hero-receivables-line"
 import { FinanceRingChart } from "@/src/modules/finance/products/components/ring/ring-chart"
 import { FinanceRingLegend } from "@/src/modules/finance/products/components/ring/ring-legend"
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 
 type HeroRingProps = {
   slices: RingStackSlice[]

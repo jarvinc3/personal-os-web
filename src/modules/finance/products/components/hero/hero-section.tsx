@@ -20,7 +20,7 @@ import {
 import {
   buildRingStackSlices,
   hasDrawableRingBalance,
-} from "@/src/modules/finance/shared/lib/instruments/ring-stack"
+} from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
   formatCompactFinanceAmount,

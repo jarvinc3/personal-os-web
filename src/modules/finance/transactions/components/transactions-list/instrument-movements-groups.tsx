@@ -1,8 +1,8 @@
 "use client"
 
-import type { TransactionMonthGroup } from "@/src/modules/finance/shared/lib/ledger/group-transactions-by-month"
+import type { TransactionMonthGroup } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-by-month"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { movementTouchesInstrument } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { movementTouchesInstrument } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import type { FinanceMovementsSource } from "@/src/modules/finance/transactions/components/transactions-list/use-instrument-movements"

@@ -1,6 +1,9 @@
-import type { PayloadResult } from "./ledger-fields.ts"
-import { optionalId, optionalTrimmed } from "./ledger-fields.ts"
-import { xorTarget } from "./ledger-target.ts"
+import type { PayloadResult } from "@/src/modules/finance/shared/lib/ledger/form/ledger-fields"
+import {
+  optionalId,
+  optionalTrimmed,
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-fields"
+import { xorTarget } from "@/src/modules/finance/shared/lib/ledger/form/ledger-target"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
 
 export type CreateTransferBody = {

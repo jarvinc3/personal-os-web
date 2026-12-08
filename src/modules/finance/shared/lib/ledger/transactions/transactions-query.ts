@@ -1,4 +1,4 @@
-import { formatFinanceDateTimeLabel } from "./ledger-form.ts"
+import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 
 export * from "./transactions-query-params.ts"
 export * from "./transactions-predicates.ts"

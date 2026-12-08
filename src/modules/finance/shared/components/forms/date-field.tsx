@@ -13,7 +13,7 @@ import {
   formatCalendarDate,
   nowDateTimeInput,
   todayDateInput,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   DateWheels,
   TimePairWheels,

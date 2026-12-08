@@ -1,6 +1,6 @@
 "use client"
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useSubscriptionPayments } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"

@@ -16,7 +16,7 @@ import {
 } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
-import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import type {
   FinanceBalanceDrift,
   FinanceCardStatement,

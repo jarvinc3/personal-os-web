@@ -11,7 +11,7 @@ import {
   isTransferTransaction,
   movementSideMoney,
   transferDirectionLabel,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import {
   FINANCE_TRANSACTION_STATUS_LABEL,
   type FinanceCategory,

@@ -10,7 +10,7 @@ import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-car
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { useMonthExpenseTrend } from "@/src/modules/finance/shared/hooks/query/use-month-expense-trend"
 import { useReconciliationStatus } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
-import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 
 export function useProductsOverview(enabled: boolean) {

@@ -3,7 +3,7 @@
 import { MoreVerticalIcon } from "lucide-react"
 import { useMemo } from "react"
 
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"

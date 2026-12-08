@@ -3,7 +3,7 @@
 import Link from "next/link"
 
 import { Money } from "@/src/modules/finance/shared/components/money"
-import type { TimelineDay } from "@/src/modules/finance/shared/lib/ledger/group-transactions-timeline"
+import type { TimelineDay } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"

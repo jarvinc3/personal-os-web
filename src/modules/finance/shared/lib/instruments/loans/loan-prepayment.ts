@@ -1,4 +1,4 @@
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form.ts"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form.ts"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

@@ -20,8 +20,8 @@ import {
   transferSignFromInstrument,
   visibleTransactionTotals,
 } from "./transactions-query.ts"
-import type { FinanceTransaction } from "../../types/entities.types.ts"
-import { FINANCE_TRANSACTIONS_QUERY_KEY } from "../../types/api.types.ts"
+import type { FinanceTransaction } from "../../../types/entities.types.ts"
+import { FINANCE_TRANSACTIONS_QUERY_KEY } from "../../../types/api.types.ts"
 
 describe("buildTransactionsSearchParams", () => {
   it("sends the cursor and the DTO filters, omitting empty sentinels", () => {
@@ -182,6 +182,30 @@ describe("visibleTransactionTotals", () => {
     ])
     assert.equal(totals.expenses, 2.5)
     assert.equal(totals.income, 0)
+  })
+
+  it("ignores a fee leg whose amount cannot be read", () => {
+    const totals = visibleTransactionTotals([
+      {
+        type: "TRANSFER",
+        amountBaseCurrency: "100.00",
+        transferGroupId: "grp-1",
+        status: "CONFIRMED",
+        legs: [
+          {
+            amountBaseCurrency: "no-numero",
+            status: "CONFIRMED",
+            legRole: "FEE",
+          },
+          {
+            amountBaseCurrency: "1.50",
+            status: "CONFIRMED",
+            legRole: "FEE",
+          },
+        ],
+      },
+    ])
+    assert.equal(totals.expenses, 1.5)
   })
 
   it("uses the amount in the requested currency instead of the base amount", () => {

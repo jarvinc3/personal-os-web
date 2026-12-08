@@ -1,6 +1,6 @@
 "use client"
 
-import { currencyForTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { currencyForTarget } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type {
   FinanceAccount,
   FinanceCard,

@@ -16,7 +16,7 @@ import {
 } from "@/src/modules/finance/shared/lib/planning/calendar-weeks.ts"
 import { monthBannerSrc } from "./month-banners.ts"
 import { monthKey, type MonthKey, type YearMonth } from "./month-window.ts"
-import { visibleTransactionTotals } from "./transactions-query.ts"
+import { visibleTransactionTotals } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 
 export type TimelineDay = {
   dateKey: string

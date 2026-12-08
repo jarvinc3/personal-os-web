@@ -3,7 +3,7 @@
 import { TransactionDetailsFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-details-facts"
 import { TransactionSummaryFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-summary-facts"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type {
   FinanceAccount,
   FinanceCard,

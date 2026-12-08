@@ -8,7 +8,7 @@ import { MovementRow } from "@/src/modules/finance/transactions/components/trans
 import { MovementValue } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-value"
 import { transactionMovementModel } from "@/src/modules/finance/transactions/components/transaction-detail/movement/transaction-movement-model"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceInstrumentRef } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import type { FinanceInstrumentRef } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type {
   FinanceCategory,
   FinanceTransaction,

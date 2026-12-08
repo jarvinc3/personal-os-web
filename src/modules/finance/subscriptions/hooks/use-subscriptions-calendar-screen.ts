@@ -14,7 +14,7 @@ import {
   monthKeyFromDate,
   parseMonthKey,
   type MonthKey,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { buildSubscriptionSlices } from "@/src/modules/finance/subscriptions/lib/subscription-view"
 import {
   subscriptionCalendarWeeks,

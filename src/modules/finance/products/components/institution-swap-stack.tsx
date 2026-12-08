@@ -14,11 +14,11 @@ import {
   readFrontItemKey,
   stackItemKey,
   writeFrontItemKey,
-} from "@/src/modules/finance/shared/lib/instruments/wallet-front-persistence"
+} from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-front-persistence"
 import {
   walletFrontIndex,
   walletWrapDirection,
-} from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
+} from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
 import { GalleryHorizontalIcon, LayersIcon } from "lucide-react"

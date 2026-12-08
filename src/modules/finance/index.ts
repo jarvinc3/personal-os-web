@@ -46,7 +46,7 @@ export {
   parseFinanceMoney,
 } from "./shared/lib/money/money"
 export type { FinanceMoneyDisplay } from "./shared/lib/money/money"
-export { formatFinanceDateTimeLabel } from "./shared/lib/ledger/ledger-form"
+export { formatFinanceDateTimeLabel } from "./shared/lib/ledger/form/ledger-form"
 
 export type * from "./shared/types/api.types"
 export type { FinanceBalanceSheetSlice } from "./shared/types/entities.types"

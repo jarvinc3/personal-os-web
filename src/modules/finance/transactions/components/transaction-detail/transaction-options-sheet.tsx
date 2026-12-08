@@ -2,7 +2,7 @@
 
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatTransactionDate } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { formatTransactionDate } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionDialogName } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-detail-dialogs"
 import type { TransactionDetailAction } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"

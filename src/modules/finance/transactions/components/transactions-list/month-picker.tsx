@@ -7,7 +7,7 @@ import {
   monthKey,
   type MonthKey,
   type YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   centeredScrollLeft,
   monthPickerScrollBehavior,

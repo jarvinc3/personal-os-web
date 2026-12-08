@@ -9,7 +9,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import {
   statementImportQueryKey,
   STATEMENT_IMPORT_LIST_QUERY_KEYS,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { statementLineDefaultDecision } from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
 import type {
   FinanceStatementImport,

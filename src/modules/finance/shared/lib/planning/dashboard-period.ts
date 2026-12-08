@@ -1,6 +1,6 @@
 import { format, startOfMonth, startOfWeek, startOfYear } from "date-fns"
 
-import { isoMonthBounds } from "@/src/modules/finance/shared/lib/ledger/month-window.ts"
+import { isoMonthBounds } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window.ts"
 
 export type FinanceDashboardPeriod = "week" | "month" | "year"
 

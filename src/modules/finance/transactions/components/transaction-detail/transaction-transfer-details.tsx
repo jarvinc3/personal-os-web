@@ -7,7 +7,7 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { transferDirectionLabel } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { transferDirectionLabel } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import {
   Item,
   ItemActions,

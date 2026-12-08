@@ -5,7 +5,7 @@ import { LandmarkIcon, StoreIcon, TagsIcon, Trash2Icon } from "lucide-react"
 
 import { ProductsShortcut } from "@/src/modules/finance/products/components/products-shortcut"
 import { bankChargesQuery } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { prefetchFinanceCategories } from "@/src/modules/finance/shared/lib/query/finance-prefetch"
 import { bankChargesRange } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"

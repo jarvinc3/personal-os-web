@@ -1,7 +1,7 @@
 "use client"
 
 import { buildAmortizationPlan } from "@/src/modules/finance/loans/lib/amortization-plan"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,

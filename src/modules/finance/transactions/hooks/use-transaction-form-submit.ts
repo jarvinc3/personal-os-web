@@ -4,7 +4,7 @@ import { useState } from "react"
 import type { UseFormHandleSubmit } from "react-hook-form"
 
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { wallClockToIso } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { wallClockToIso } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   buildCreateTransactionBody,
   buildTransactionMetadataBody,

@@ -1,5 +1,5 @@
 import { ApiError } from "@/src/config/api-client.utils"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

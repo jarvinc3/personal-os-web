@@ -11,8 +11,8 @@ import {
   savingsGoalsQuery,
   type FinanceQueryGet,
 } from "./finance-query-options.ts"
-import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/month-window.ts"
-import { timelineMonthQuery } from "@/src/modules/finance/shared/lib/ledger/transactions-query.ts"
+import { monthKeyFromDate } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window.ts"
+import { timelineMonthQuery } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query.ts"
 
 type PrefetchClient = Pick<
   QueryClient,

@@ -5,7 +5,7 @@ import {
   isMoneyAmountInput,
   isPositiveAmountInput,
   isWithinMaxAmountInput,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 
 const CENTS_MESSAGE = "Monto con dos decimales como máximo"
 const MAX_AMOUNT_MESSAGE = "El monto supera el máximo permitido"

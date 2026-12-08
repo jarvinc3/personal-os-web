@@ -3,12 +3,12 @@
 import { useLayoutEffect } from "react"
 import type { RefObject } from "react"
 
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
-import type { MonthKey } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
+import type { MonthKey } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   pickLandingDayKey,
   scrollSectionIntoView,
-} from "@/src/modules/finance/shared/lib/ledger/timeline-scroll"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/timeline-scroll"
 
 type LandingMonthPin = {
   timelineRef: RefObject<HTMLDivElement | null>

@@ -4,7 +4,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import {
   FINANCE_POSITION_LIST_QUERY_KEYS,
   instrumentHistoryQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import {
   useArchiveAccount,

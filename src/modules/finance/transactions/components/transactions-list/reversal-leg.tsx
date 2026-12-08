@@ -3,12 +3,12 @@
 import Link from "next/link"
 
 import { Money } from "@/src/modules/finance/shared/components/money"
-import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   displayedMovementSign,
   isInactiveTransactionStatus,
   movementSideMoney,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"

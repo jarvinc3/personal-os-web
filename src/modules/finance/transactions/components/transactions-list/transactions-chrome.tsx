@@ -4,11 +4,11 @@ import type { RefObject } from "react"
 import { useRouter } from "next/navigation"
 
 import { MonthFlowSummary } from "@/src/modules/finance/shared/components/month-flow-summary"
-import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/group-transactions-timeline"
+import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import type {
   MonthKey,
   YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"

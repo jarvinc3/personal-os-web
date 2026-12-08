@@ -2,7 +2,7 @@ import type {
   PlanningProgressBadge,
   PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress-card"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatFinanceMoney,
   parseFinanceMoney,

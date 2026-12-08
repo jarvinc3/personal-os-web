@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 
-import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/group-transactions-timeline"
+import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 
 export function MonthBanner({
   month,

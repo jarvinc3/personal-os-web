@@ -3,7 +3,7 @@
 import { WalletIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { cn } from "@/src/shared/lib/utils"
 

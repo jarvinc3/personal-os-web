@@ -59,6 +59,33 @@ describe("extendMonthRange", () => {
     assert.equal(next.to.getMonth(), 11)
   })
 
+  it("uses the wanted edge when the cap is farther ahead", () => {
+    const range = {
+      from: new Date(2025, 0, 1),
+      to: new Date(2027, 1, 1),
+    }
+    const next = extendMonthRange({
+      range,
+      active: new Date(2027, 0, 1),
+      now: new Date(2028, 1, 15),
+    })
+    assert.equal(next.to.getFullYear(), 2028)
+    assert.equal(next.to.getMonth(), 0)
+  })
+
+  it("keeps a later far edge instead of the cap", () => {
+    const range = {
+      from: new Date(2025, 0, 1),
+      to: new Date(2030, 11, 1),
+    }
+    const next = extendMonthRange({
+      range,
+      active: new Date(2030, 10, 1),
+      now: new Date(2029, 0, 15),
+    })
+    assert.equal(next.to.getTime(), range.to.getTime())
+  })
+
   it("does not shrink when the active month is in the middle", () => {
     const range = {
       from: new Date(2025, 8, 1),
@@ -150,6 +177,17 @@ describe("intersectIsoDateRange", () => {
         filterTo: "2026-03-31",
       }),
       null
+    )
+  })
+
+  it("keeps the window edge when only one filter date arrives", () => {
+    assert.deepEqual(
+      intersectIsoDateRange({
+        windowFrom: "2026-01-01",
+        windowTo: "2026-12-31",
+        filterTo: "2026-03-31",
+      }),
+      { dateFrom: "2026-01-01", dateTo: "2026-03-31" }
     )
   })
 })

@@ -1,5 +1,5 @@
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { sliceDateTimeInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { sliceDateTimeInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionPrefill } from "@/src/modules/finance/transactions/lib/transaction/transaction-prefill"

@@ -8,7 +8,7 @@ import { LoanProgressCard } from "@/src/modules/finance/loans"
 import { ReceivableCard } from "@/src/modules/finance/receivables"
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {

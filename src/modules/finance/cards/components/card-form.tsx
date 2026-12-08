@@ -16,7 +16,7 @@ import { useCardFormModel } from "@/src/modules/finance/cards/hooks/use-card-for
 import { useCardFormPickers } from "@/src/modules/finance/cards/hooks/use-card-form-pickers"
 import { useCardFormSubmit } from "@/src/modules/finance/cards/hooks/use-card-form-submit"
 import type { CardFormPrefill } from "@/src/modules/finance/cards/lib/card-form-values"
-import { canManageCardBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import { canManageCardBalances } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,

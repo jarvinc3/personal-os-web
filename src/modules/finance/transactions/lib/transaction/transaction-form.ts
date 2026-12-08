@@ -3,7 +3,7 @@ import { z } from "zod"
 import {
   isDateTimeInput,
   isLedgerTargetInput,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { moneyAmountField } from "./money-amount-field.ts"
 
 export const transactionSchema = z.object({

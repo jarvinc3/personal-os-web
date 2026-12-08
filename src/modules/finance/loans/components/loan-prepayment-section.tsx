@@ -5,7 +5,7 @@ import { CalendarClockIcon, CoinsIcon, HandCoinsIcon } from "lucide-react"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { PREPAYMENT_MODE_EXPLANATION } from "@/src/modules/finance/shared/lib/instruments/loan-prepayment"
+import { PREPAYMENT_MODE_EXPLANATION } from "@/src/modules/finance/shared/lib/instruments/loans/loan-prepayment"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   formatFinanceMoney,

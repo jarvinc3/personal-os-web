@@ -7,7 +7,7 @@ import {
   FINANCE_CARD_STATEMENTS_QUERY_KEY,
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api.types"
-import { cardStatementsQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { cardStatementsQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import type {
   FinanceCardStatement,
   FinanceCardStatementDetail,

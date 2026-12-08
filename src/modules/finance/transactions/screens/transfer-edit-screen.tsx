@@ -7,7 +7,7 @@ import { MissingRecord } from "@/src/modules/finance/shared/components/layout/mi
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useTransaction } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { TransferForm } from "@/src/modules/finance/transactions/components/transfer-form/transfer-form"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { Spinner } from "@/src/shared/components/ui/spinner"

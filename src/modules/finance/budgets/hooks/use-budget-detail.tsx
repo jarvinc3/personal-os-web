@@ -22,7 +22,7 @@ import {
   BUDGET_LIST_QUERY_KEYS,
   budgetDetailQueryKey,
   budgetTransactionsQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"

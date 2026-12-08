@@ -6,7 +6,7 @@ import type { RefObject } from "react"
 import type {
   MonthKey,
   YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { useActiveMonthTracking } from "@/src/modules/finance/transactions/hooks/use-active-month-tracking"
 import { useLandingMonthPin } from "@/src/modules/finance/transactions/hooks/use-landing-month-pin"
 import { useMonthScroll } from "@/src/modules/finance/transactions/hooks/use-month-scroll"

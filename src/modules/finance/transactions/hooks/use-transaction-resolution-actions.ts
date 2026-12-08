@@ -15,7 +15,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import {
   FINANCE_POSITION_LIST_QUERY_KEYS,
   transactionDetailQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"

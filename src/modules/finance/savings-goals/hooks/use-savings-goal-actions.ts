@@ -6,7 +6,7 @@ import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet
 import {
   SAVINGS_GOAL_LIST_QUERY_KEYS,
   savingsGoalContributionsQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   useDeleteSavingsGoal,

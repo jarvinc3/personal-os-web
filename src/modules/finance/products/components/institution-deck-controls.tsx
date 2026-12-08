@@ -4,7 +4,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { institutionCardName } from "@/src/modules/finance/products/lib/institution-card"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
-import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet-front-persistence"
+import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-front-persistence"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
 

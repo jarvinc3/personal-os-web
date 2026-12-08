@@ -10,8 +10,8 @@ import {
   cardHeroBalance,
   type CardHeroBalance,
   type FinanceCardDisplayBalance,
-} from "@/src/modules/finance/shared/lib/instruments/card-balances"
-import { nextCycleNote } from "@/src/modules/finance/shared/lib/instruments/card-credit"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
+import { nextCycleNote } from "@/src/modules/finance/shared/lib/instruments/cards/card-credit"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

@@ -17,7 +17,7 @@ import {
   FINANCE_RECEIVABLES_QUERY_KEY,
   type FinancePaginated,
 } from "@/src/modules/finance/shared/types/api.types"
-import { receivablePaymentsQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { receivablePaymentsQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import type {
   FinanceReceivable,
   FinanceReceivablePayment,

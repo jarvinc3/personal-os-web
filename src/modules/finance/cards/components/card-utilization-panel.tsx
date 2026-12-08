@@ -5,7 +5,7 @@ import {
   cardDisplayAmount,
   cardUtilization,
   type FinanceCardDisplayBalance,
-} from "@/src/modules/finance/shared/lib/instruments/card-balances"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import {
   formatFinanceMoney,
   parseFinanceMoney,

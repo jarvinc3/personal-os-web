@@ -13,7 +13,7 @@ import {
   instrumentHistoryLabel,
   instrumentHistoryLimitTransition,
 } from "@/src/modules/finance/shared/lib/instruments/instrument-history"
-import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

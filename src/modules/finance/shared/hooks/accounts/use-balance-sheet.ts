@@ -9,7 +9,7 @@ import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
 } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceBalanceSheet } from "@/src/modules/finance/shared/types/entities.types"
-import { FINANCE_POSITION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+import { FINANCE_POSITION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import {
   useQuery,

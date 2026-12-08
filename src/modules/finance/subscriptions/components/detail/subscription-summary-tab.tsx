@@ -9,7 +9,7 @@ import {
 import Link from "next/link"
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"

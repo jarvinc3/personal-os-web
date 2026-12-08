@@ -10,13 +10,13 @@ import { useInstitutionDeck } from "@/src/modules/finance/products/hooks/use-ins
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
-import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet-front-persistence"
+import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-front-persistence"
 import {
   WALLET_DRAGGING_Z_INDEX,
   walletCardMotion,
   walletFrontIndex,
   walletPositionLabel,
-} from "@/src/modules/finance/shared/lib/instruments/wallet-stack"
+} from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
 import { cn } from "@/src/shared/lib/utils"
 
 /** Room for the cards that peek below the front one while stacked. */

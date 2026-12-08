@@ -4,8 +4,8 @@ import { useQueries, useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 
 import { apiGet } from "@/src/config/api-client"
-import { transactionDetailQueryKey } from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
-import { intersectIsoDateRange } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import { transactionDetailQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
+import { intersectIsoDateRange } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   buildTransactionsSearchParams,
   fetchAllTransactionPages,
@@ -16,7 +16,7 @@ import {
   timelineMonthQuery,
   toUserWallClock,
   type FinanceTransactionsQuery,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,

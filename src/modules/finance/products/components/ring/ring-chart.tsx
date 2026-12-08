@@ -11,7 +11,7 @@ import {
   ringLayout,
   sliceGeometry,
 } from "@/src/modules/finance/products/lib/ring-geometry"
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 import { cn } from "@/src/shared/lib/utils"
 
 function ringLabel(slice: RingStackSlice): string {

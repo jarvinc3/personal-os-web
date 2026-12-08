@@ -11,7 +11,7 @@ import {
 } from "@/src/modules/finance/receivables/lib/receivable-payment-form"
 import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import { useRecordReceivablePayment } from "@/src/modules/finance/shared/hooks/planning/use-receivables"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { buildReceivablePaymentBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"

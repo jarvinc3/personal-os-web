@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
-import type { FinanceTransaction } from "../../types/entities.types.ts"
+import type { FinanceTransaction } from "../../../types/entities.types.ts"
 import { groupTransactionsByMonth } from "./group-transactions-by-month.ts"
 
 function transaction(
@@ -61,5 +61,25 @@ describe("groupTransactionsByMonth", () => {
       groups[0]?.items.map((item) => item.id),
       ["newer", "older"]
     )
+  })
+
+  it("orders two movements of the same day by id", () => {
+    const groups = groupTransactionsByMonth([
+      transaction({ id: "a", transactionDate: "2026-09-10" }),
+      transaction({ id: "b", transactionDate: "2026-09-10" }),
+    ])
+
+    assert.deepEqual(
+      groups[0]?.items.map((item) => item.id),
+      ["b", "a"]
+    )
+  })
+
+  it("leaves out a movement whose date cannot be read", () => {
+    const groups = groupTransactionsByMonth([
+      transaction({ transactionDate: "pendiente" }),
+    ])
+
+    assert.deepEqual(groups, [])
   })
 })

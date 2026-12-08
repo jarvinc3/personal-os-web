@@ -7,7 +7,7 @@ import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceTimeLabel } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatFinanceTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   displayedMovementSign,
   isInactiveTransactionStatus,
@@ -16,7 +16,7 @@ import {
   OPERATION_LEG_ROLE,
   transferDirectionLabel,
   type FinanceInstrumentRef,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type {
   FinanceCategory,
   FinanceTransaction,

@@ -10,7 +10,7 @@ import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/compone
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { rateFractionToPercent } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatPlanningDate } from "@/src/modules/finance/shared/lib/planning/planning-lists"

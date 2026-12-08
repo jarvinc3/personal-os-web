@@ -6,7 +6,7 @@ import { PlanningProgressCard } from "@/src/modules/finance/shared/components/pl
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
 import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,

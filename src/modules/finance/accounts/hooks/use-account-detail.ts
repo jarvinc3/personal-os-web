@@ -21,7 +21,7 @@ import {
 import {
   isoMonthBounds,
   monthKeyFromDate,
-} from "@/src/modules/finance/shared/lib/ledger/month-window"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"

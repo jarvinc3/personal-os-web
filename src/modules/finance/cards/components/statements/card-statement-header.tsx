@@ -3,7 +3,7 @@
 import { CalendarIcon } from "lucide-react"
 
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   FINANCE_CARD_STATEMENT_STATUS_LABEL,

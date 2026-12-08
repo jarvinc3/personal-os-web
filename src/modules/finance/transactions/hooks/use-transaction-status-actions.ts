@@ -9,7 +9,7 @@ import {
   useUnconfirmTransfer,
 } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 

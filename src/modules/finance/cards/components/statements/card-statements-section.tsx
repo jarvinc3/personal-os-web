@@ -10,7 +10,7 @@ import { CardUpcomingCycleCard } from "@/src/modules/finance/cards/components/st
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
-import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/card-credit"
+import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/cards/card-credit"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCardStatement } from "@/src/modules/finance/shared/types/entities.types"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"

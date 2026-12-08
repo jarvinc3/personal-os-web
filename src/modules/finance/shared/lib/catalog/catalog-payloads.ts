@@ -7,14 +7,14 @@ export type {
   CardBalanceBody,
   CardBalanceInput,
   CreateCardBody,
-} from "@/src/modules/finance/shared/lib/instruments/card-payloads.ts"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-payloads.ts"
 export {
   buildCardBalanceBodies,
   buildCardBalanceBody,
   buildCreateCardBody,
   cardBalanceSaveMessage,
   nextUnusedCurrency,
-} from "@/src/modules/finance/shared/lib/instruments/card-payloads.ts"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-payloads.ts"
 export type {
   CreateCategoryBody,
   UpdateCategoryBody,

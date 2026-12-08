@@ -6,7 +6,7 @@ import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/f
 import {
   loanInstallmentsQueryKey,
   loanScheduleQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/delete-query-keys"
+} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { asFinanceArray } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import { type FinancePaginated } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceLoanInstallment } from "@/src/modules/finance/shared/types/entities.types"

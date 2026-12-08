@@ -8,11 +8,11 @@ import {
   cardPaymentDuplicateFromError,
   nextCardPaymentDuplicateDialog,
   type CardPaymentDuplicateDialog as PendingCardPaymentDuplicate,
-} from "@/src/modules/finance/shared/lib/instruments/card-payment-duplicate"
+} from "@/src/modules/finance/shared/lib/instruments/cards/card-payment-duplicate"
 import {
   todayDateInput,
   wallClockToIso,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+} from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { buildCreateCardPaymentBody } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   parseFinanceMoney,

@@ -15,7 +15,7 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
 import { brandInitials } from "@/src/modules/finance/shared/components/brand-initials"
-import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/ring-stack"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 
 export const SUBSCRIPTION_BREAKDOWN_LABEL: Record<
   FinanceSubscriptionBreakdownAxis,

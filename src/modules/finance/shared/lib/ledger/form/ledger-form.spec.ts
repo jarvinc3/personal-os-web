@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { CATALOG_NONE } from "../../constants/catalog.ts"
-import { encodeLedgerTarget } from "./ledger-payloads.ts"
+import { CATALOG_NONE } from "../../../constants/catalog.ts"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
   currencyForTarget,
   formatCalendarDate,
@@ -28,6 +28,10 @@ describe("todayDateInput", () => {
 describe("sliceDateInput", () => {
   it("keeps the date part of an ISO timestamp", () => {
     assert.equal(sliceDateInput("2026-09-11T12:00:00.000Z"), "2026-09-11")
+  })
+
+  it("uses the fallback when the date is missing", () => {
+    assert.equal(sliceDateInput(undefined, "2026-01-02"), "2026-01-02")
   })
 })
 
@@ -79,6 +83,10 @@ describe("wallClockToIso", () => {
       "2026-09-11T04:00:00.000Z"
     )
   })
+
+  it("returns the value when it cannot read a date", () => {
+    assert.equal(wallClockToIso("mañana", "America/La_Paz"), "mañana")
+  })
 })
 
 describe("formatFinanceDateTimeLabel", () => {
@@ -116,6 +124,18 @@ describe("formatCalendarDate", () => {
 })
 
 describe("currencyForTarget", () => {
+  it("falls back to the base currency when the target is unknown", () => {
+    assert.equal(
+      currencyForTarget({
+        destination: encodeLedgerTarget("account", "acc-missing"),
+        accounts: [],
+        cards: [],
+        fallback: "DOP",
+      }),
+      "DOP"
+    )
+  })
+
   it("prefers the account or first card balance currency", () => {
     assert.equal(
       currencyForTarget({
@@ -187,6 +207,10 @@ describe("isWithinMaxAmountInput", () => {
   it("accepts an amount on the ceiling and rejects the one above it", () => {
     assert.equal(isWithinMaxAmountInput("999999999.99"), true)
     assert.equal(isWithinMaxAmountInput("1000000000"), false)
+  })
+
+  it("rejects a value that is not a number", () => {
+    assert.equal(isWithinMaxAmountInput("mucho"), false)
   })
 })
 

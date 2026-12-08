@@ -4,7 +4,7 @@ import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { CardProductCompact } from "@/src/modules/finance/shared/components/product-rows/card-product-compact"
 import { CardProductFull } from "@/src/modules/finance/shared/components/product-rows/card-product-full"
 import { ProductInlineMention } from "@/src/modules/finance/shared/components/product-rows/product-inline-mention"
-import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/instruments/card-balances"
+import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,

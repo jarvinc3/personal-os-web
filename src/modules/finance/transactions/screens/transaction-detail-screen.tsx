@@ -11,7 +11,7 @@ import { useTransactionStatusActions } from "@/src/modules/finance/transactions/
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions-query"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/transaction-detail/link-transaction-sheet"
 import {
   TransactionDetailDialogs,

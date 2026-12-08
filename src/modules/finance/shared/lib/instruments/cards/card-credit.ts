@@ -4,7 +4,7 @@
  * web only formats them. Keep it that way: no duplicated cycle math here.
  */
 
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form.ts"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form.ts"
 
 export type UpcomingCardCycle = {
   /** Closing date of the open cycle, `YYYY-MM-DD`. */

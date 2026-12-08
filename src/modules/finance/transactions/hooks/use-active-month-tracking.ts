@@ -3,12 +3,12 @@
 import { useEffect } from "react"
 import type { RefObject } from "react"
 
-import type { MonthKey } from "@/src/modules/finance/shared/lib/ledger/month-window"
+import type { MonthKey } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   findActiveMonthKey,
   getScrollParent,
   shouldFollowScroll,
-} from "@/src/modules/finance/shared/lib/ledger/timeline-scroll"
+} from "@/src/modules/finance/shared/lib/ledger/timeline/timeline-scroll"
 
 type ActiveMonthTracking = {
   timelineRef: RefObject<HTMLDivElement | null>

@@ -1,10 +1,9 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceTransaction } from "../../types/entities.types.ts"
+import type { FinanceTransaction } from "../../../types/entities.types.ts"
 import { buildTimelineMonths as buildTimeline } from "./group-transactions-timeline.ts"
 import type { YearMonth } from "./month-window.ts"
-import { monthBannerSrc } from "./month-banners.ts"
 
 function buildTimelineMonths(months: YearMonth[], items: FinanceTransaction[]) {
   return buildTimeline({ months, items, weekStartsOn: 0, locale: "es-DO" })
@@ -49,13 +48,6 @@ function tx(
     ...partial,
   }
 }
-
-describe("monthBannerSrc", () => {
-  it("maps September to the septiembre asset", () => {
-    assert.equal(monthBannerSrc(9), "/banners/banner-septiembre.png")
-    assert.equal(monthBannerSrc(1), "/banners/banner-enero.png")
-  })
-})
 
 describe("buildTimelineMonths", () => {
   it("puts April 2 in the first clipped week and April 10 in a later week", () => {
