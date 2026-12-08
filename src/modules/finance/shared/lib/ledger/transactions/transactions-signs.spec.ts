@@ -3,14 +3,12 @@ import { describe, it } from "node:test"
 
 import type { FinanceTransaction } from "../../../types/entities.types.ts"
 import {
+  OPERATION_LEG_ROLE,
   movementSideMoney,
   movementSign,
   movementTouchesInstrument,
   transferSignFromInstrument,
 } from "./transactions-signs.ts"
-
-const OPERATION_LEG_SOURCE = "SOURCE"
-const OPERATION_LEG_DESTINATION = "DESTINATION"
 
 function tx(overrides: Partial<FinanceTransaction> = {}): FinanceTransaction {
   return {
@@ -98,7 +96,7 @@ describe("movementTouchesInstrument", () => {
       type: "TRANSFER",
       legs: [
         {
-          legRole: OPERATION_LEG_SOURCE,
+          legRole: OPERATION_LEG_ROLE.SOURCE,
           accountId: "acc-a",
           cardId: null,
           amount: "100.00",
@@ -140,7 +138,7 @@ describe("transferSignFromInstrument", () => {
       type: "TRANSFER",
       legs: [
         {
-          legRole: OPERATION_LEG_DESTINATION,
+          legRole: OPERATION_LEG_ROLE.DESTINATION,
           accountId: "acc-b",
           cardId: null,
           amount: "100.00",
