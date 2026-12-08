@@ -8,11 +8,13 @@ import {
 } from "@/src/shared/constants/release-notes.ts"
 
 import {
+  RELEASE_NOTES_SEEN_EVENT,
   RELEASE_NOTES_SEEN_VERSION_KEY,
   compareReleaseVersions,
   hasVisibleReleaseNotes,
   readCachedSeenVersion,
   resolveReleaseNotesOutcome,
+  subscribeSeenVersion,
   writeCachedSeenVersion,
   type ReleaseNotesStorage,
 } from "./release-notes-format.ts"
@@ -348,6 +350,103 @@ describe("RELEASE_NOTES", () => {
   it("writes at least one highlight per version", () => {
     for (const entry of RELEASE_NOTES) {
       assert.ok(entry.highlights.length > 0, `${entry.version} sin notas`)
+    }
+  })
+})
+
+type WindowStub = {
+  dispatched: string[]
+  addEventListener: (type: string, handler: (event: Event) => void) => void
+  removeEventListener: (type: string, handler: (event: Event) => void) => void
+  dispatchEvent: (event: Event) => boolean
+}
+
+function stubBrowser(): { window: WindowStub; restore: () => void } {
+  const listeners = new Map<string, Set<(event: Event) => void>>()
+  const dispatched: string[] = []
+  const windowStub: WindowStub = {
+    dispatched,
+    addEventListener: (type, handler) => {
+      const handlers = listeners.get(type) ?? new Set()
+      handlers.add(handler)
+      listeners.set(type, handlers)
+    },
+    removeEventListener: (type, handler) => {
+      listeners.get(type)?.delete(handler)
+    },
+    dispatchEvent: (event) => {
+      dispatched.push(event.type)
+      for (const handler of listeners.get(event.type) ?? []) {
+        handler(event)
+      }
+      return true
+    },
+  }
+  const globals = globalThis as { window?: unknown; StorageEvent?: unknown }
+  const previousWindow = globals.window
+  const previousStorageEvent = globals.StorageEvent
+
+  globals.window = windowStub
+  globals.StorageEvent = class StorageEventStub extends Event {
+    readonly key: string | null
+
+    constructor(type: string, init: { key?: string | null } = {}) {
+      super(type)
+      this.key = init.key ?? null
+    }
+  }
+
+  return {
+    window: windowStub,
+    restore: () => {
+      globals.window = previousWindow
+      globals.StorageEvent = previousStorageEvent
+    },
+  }
+}
+
+describe("writeCachedSeenVersion en el navegador", () => {
+  it("avisa del cambio de versión vista", () => {
+    const browser = stubBrowser()
+
+    try {
+      writeCachedSeenVersion(createStorage(), CURRENT_VERSION)
+      assert.deepEqual(browser.window.dispatched, [RELEASE_NOTES_SEEN_EVENT])
+    } finally {
+      browser.restore()
+    }
+  })
+})
+
+describe("subscribeSeenVersion en el navegador", () => {
+  it("avisa solo de los cambios de la versión vista y deja de avisar al salir", () => {
+    const browser = stubBrowser()
+
+    try {
+      let calls = 0
+      const unsubscribe = subscribeSeenVersion(() => {
+        calls += 1
+      })
+
+      browser.window.dispatchEvent(new StorageEvent("storage", { key: "otra" }))
+      assert.equal(calls, 0)
+
+      browser.window.dispatchEvent(
+        new StorageEvent("storage", { key: RELEASE_NOTES_SEEN_VERSION_KEY })
+      )
+      assert.equal(calls, 1)
+
+      browser.window.dispatchEvent(new StorageEvent("storage"))
+      assert.equal(calls, 2)
+
+      browser.window.dispatchEvent(new Event(RELEASE_NOTES_SEEN_EVENT))
+      assert.equal(calls, 3)
+
+      unsubscribe()
+      browser.window.dispatchEvent(new Event(RELEASE_NOTES_SEEN_EVENT))
+      assert.equal(calls, 3)
+    } finally {
+      browser.restore()
     }
   })
 })
