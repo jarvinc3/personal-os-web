@@ -9,6 +9,7 @@ import {
   initialApprovalState,
   institutionApprovalPrefill,
   matchedApprovalProduct,
+  proposalApprovalView,
   proposalInstitutionType,
   proposalReviewHint,
   resolveApprovalInstitution,
@@ -423,5 +424,90 @@ describe("matchedApprovalProduct", () => {
       cards: [cardOf()],
     })
     assert.equal(matched?.card?.id, "card-1")
+  })
+})
+
+describe("proposalApprovalView", () => {
+  it("abre el paso de producto con la institución que el correo ya conoce", () => {
+    const view = proposalApprovalView({
+      proposal: proposalOf(),
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: null,
+    })
+
+    assert.equal(view.step, "product")
+    assert.equal(view.institution?.id, "institution-bhd")
+    assert.equal(view.createdProductId, null)
+    assert.equal(view.retryId, null)
+  })
+
+  it("empieza por la institución cuando el correo no la conoce", () => {
+    const view = proposalApprovalView({
+      proposal: cardProposal(),
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: null,
+    })
+
+    assert.equal(view.step, "institution")
+    assert.equal(view.institution, null)
+    assert.equal(view.matchedProduct, null)
+  })
+
+  it("suma a la lista la institución elegida que ya no está activa", () => {
+    const chosen = institutionOf({ id: "institution-archived", name: "Vieja" })
+    const view = proposalApprovalView({
+      proposal: proposalOf(),
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: chooseApprovalInstitution(
+        initialApprovalState({ proposal: proposalOf(), institutions: [] }),
+        chosen
+      ),
+    })
+
+    assert.deepEqual(
+      view.institutions.map((item) => item.id),
+      ["institution-archived", "institution-bhd"]
+    )
+  })
+
+  it("vincula solo el producto que pertenece a la institución elegida", () => {
+    const view = proposalApprovalView({
+      proposal: proposalOf({ matchedProductId: "account-1" }),
+      institutions: [institutionOf()],
+      accounts: [accountOf()],
+      cards: [],
+      flow: null,
+    })
+
+    assert.equal(view.matchedProduct?.id, "account-1")
+  })
+
+  it("reintenta el mismo producto después de un fallo", () => {
+    const failed = failApproval(
+      startApproval(
+        initialApprovalState({
+          proposal: proposalOf(),
+          institutions: [institutionOf()],
+        }),
+        "account-1"
+      ),
+      "Producto no encontrado"
+    )
+    const view = proposalApprovalView({
+      proposal: proposalOf(),
+      institutions: [institutionOf()],
+      accounts: [],
+      cards: [],
+      flow: failed,
+    })
+
+    assert.equal(view.approvalError, "Producto no encontrado")
+    assert.equal(view.retryId, "account-1")
   })
 })

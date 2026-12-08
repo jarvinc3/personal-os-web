@@ -27,6 +27,28 @@ export const PROPOSAL_STATUS_BADGE_LABEL: Record<
   DISCARDED: "Descartada",
 }
 
+export const PROPOSAL_EMPTY_COPY: Record<
+  EmailProductProposalStatus,
+  { title: string; description: string }
+> = {
+  PENDING: {
+    title: "Sin propuestas pendientes",
+    description: "Busca en correos para detectar cuentas y tarjetas.",
+  },
+  APPROVING: {
+    title: "Sin propuestas en curso",
+    description: "Ninguna propuesta se está aprobando ahora.",
+  },
+  APPROVED: {
+    title: "Sin propuestas aprobadas",
+    description: "Las que apruebes aparecen aquí y en Productos.",
+  },
+  DISCARDED: {
+    title: "Sin propuestas descartadas",
+    description: "Las que descartes quedan aquí como registro.",
+  },
+}
+
 function isProposalStatus(
   value: string | null
 ): value is EmailProductProposalStatus {

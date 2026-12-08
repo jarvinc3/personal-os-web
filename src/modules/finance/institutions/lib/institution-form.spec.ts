@@ -1,7 +1,11 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { institutionSchema } from "./institution-form.ts"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
+import {
+  institutionSchema,
+  toInstitutionFormValues,
+} from "./institution-form.ts"
 
 const validInstitution = {
   name: "Banco",
@@ -11,6 +15,19 @@ const validInstitution = {
   shortName: "",
   sortOrder: "",
   domain: "",
+}
+
+const savedInstitution: FinanceInstitution = {
+  id: "institution-1",
+  name: "Banreservas",
+  type: "credit_union",
+  shortName: null,
+  sortOrder: 3,
+  domain: null,
+  color: null,
+  logoUrl: null,
+  country: null,
+  isActive: true,
 }
 
 describe("institutionSchema", () => {
@@ -24,5 +41,72 @@ describe("institutionSchema", () => {
         .success,
       false
     )
+  })
+})
+
+describe("toInstitutionFormValues", () => {
+  it("arranca el alta con los valores del correo que llegaron", () => {
+    const values = toInstitutionFormValues(null, {
+      name: "Banco del correo",
+      color: "#123456",
+      country: "CO",
+      type: "digital_wallet",
+      shortName: "BC",
+      sortOrder: "7",
+      domain: "banco.co",
+    })
+
+    assert.deepEqual(values, {
+      name: "Banco del correo",
+      color: "#123456",
+      country: "CO",
+      type: "digital_wallet",
+      shortName: "BC",
+      sortOrder: "7",
+      domain: "banco.co",
+    })
+  })
+
+  it("arranca el alta en blanco con el país y el tipo por defecto", () => {
+    const values = toInstitutionFormValues(null)
+
+    assert.deepEqual(values, {
+      name: "",
+      color: "",
+      country: "DO",
+      type: "bank",
+      shortName: "",
+      sortOrder: "0",
+      domain: "",
+    })
+  })
+
+  it("en la edición manda lo guardado y el correo solo rellena lo vacío", () => {
+    const values = toInstitutionFormValues(savedInstitution, {
+      name: "Nombre del correo",
+      color: "#abcdef",
+      country: "PA",
+      shortName: "BR",
+      domain: "bhd.com.do",
+    })
+
+    assert.deepEqual(values, {
+      name: "Banreservas",
+      color: "#abcdef",
+      country: "PA",
+      type: "credit_union",
+      shortName: "BR",
+      sortOrder: "3",
+      domain: "bhd.com.do",
+    })
+  })
+
+  it("convierte el orden guardado a texto para el formulario", () => {
+    const values = toInstitutionFormValues({
+      ...savedInstitution,
+      sortOrder: 12,
+    })
+
+    assert.equal(values.sortOrder, "12")
   })
 })

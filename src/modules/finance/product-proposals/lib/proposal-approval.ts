@@ -199,6 +199,12 @@ export function retryProductId(state: ProposalApprovalState): string | null {
   return state.approvalError ? state.createdProductId : null
 }
 
+export type MatchedApprovalProduct = {
+  id: string
+  account: FinanceAccount | null
+  card: FinanceCard | null
+}
+
 /**
  * Producto existente que se puede vincular: tiene que ser el del tipo de la
  * propuesta y pertenecer a la institución elegida, aunque haya varias
@@ -214,11 +220,7 @@ export function matchedApprovalProduct({
   institutionId: string | null
   accounts: readonly FinanceAccount[]
   cards: readonly FinanceCard[]
-}): {
-  id: string
-  account: FinanceAccount | null
-  card: FinanceCard | null
-} | null {
+}): MatchedApprovalProduct | null {
   const matchedId = proposal.matchedProductId
   if (!matchedId || !institutionId) {
     return null
@@ -233,4 +235,84 @@ export function matchedApprovalProduct({
   return card && card.institutionId === institutionId
     ? { id: card.id, account: null, card }
     : null
+}
+
+export type ProposalApprovalView = {
+  step: ProposalApprovalStep
+  institution: FinanceInstitution | null
+  createdProductId: string | null
+  approvalError: string | null
+  retryId: string | null
+  institutions: FinanceInstitution[]
+  matchedProduct: MatchedApprovalProduct | null
+}
+
+type ProposalApprovalViewInput = {
+  proposal: EmailProductProposal | null
+  institutions: readonly FinanceInstitution[]
+  accounts: readonly FinanceAccount[]
+  cards: readonly FinanceCard[]
+  flow: ProposalApprovalState | null
+}
+
+function withChosenInstitution({
+  institutions,
+  institution,
+}: {
+  institutions: readonly FinanceInstitution[]
+  institution: FinanceInstitution | null
+}): FinanceInstitution[] {
+  if (!institution) {
+    return [...institutions]
+  }
+  if (institutions.some((item) => item.id === institution.id)) {
+    return [...institutions]
+  }
+  return [institution, ...institutions]
+}
+
+/**
+ * Lo que la pantalla pinta: el paso en curso, la institución elegida y lo que
+ * ya existe para vincular. Sin propuesta pendiente todo queda en el primer paso.
+ */
+export function proposalApprovalView({
+  proposal,
+  institutions,
+  accounts,
+  cards,
+  flow,
+}: ProposalApprovalViewInput): ProposalApprovalView {
+  const state =
+    flow ?? (proposal ? initialApprovalState({ proposal, institutions }) : null)
+  if (!state) {
+    return {
+      step: "institution",
+      institution: null,
+      createdProductId: null,
+      approvalError: null,
+      retryId: null,
+      institutions: withChosenInstitution({ institutions, institution: null }),
+      matchedProduct: null,
+    }
+  }
+
+  const institution = state.institution
+  const matchedProduct = proposal
+    ? matchedApprovalProduct({
+        proposal,
+        institutionId: institution?.id ?? null,
+        accounts,
+        cards,
+      })
+    : null
+
+  return {
+    step: state.step,
+    institution,
+    createdProductId: state.createdProductId,
+    approvalError: state.approvalError,
+    retryId: retryProductId(state),
+    institutions: withChosenInstitution({ institutions, institution }),
+    matchedProduct,
+  }
 }
