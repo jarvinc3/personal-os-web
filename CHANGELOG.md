@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.47] - 2026-12-08
+
+### Cambiado
+
+- Instrumentos de Finanzas se reparte en subcarpetas por tema: `cards/` (saldos, crédito, pago duplicado y el cuerpo de la tarjeta), `loans/` (cuerpo del préstamo, campos del alta, pago y prepago) y `wallet/` (anillos, pila, gesto y llave de la tarjeta frontal); `cash` e `instrument-history` quedan en la raíz. Solo cambian las rutas y los imports; la lógica queda igual y cada carpeta baja del máximo de 25 archivos.
+- Con el lugar que se liberó entran las pruebas que estaban bloqueadas: los campos del alta de un préstamo (nombre, dinero, cuotas, tasa, seguro, penalidad y fecha de desembolso), el cuerpo del préstamo con cada error en orden y el cuerpo de una tarjeta (alta, saldos por moneda, moneda libre y mensajes de guardado).
+
 ## [0.100.46] - 2026-12-07
 
 ### Cambiado
