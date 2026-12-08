@@ -36,7 +36,7 @@ describe("sanitizeAmountInput", () => {
 })
 
 describe("formatAmountInput", () => {
-  it("completa el cero que falta antes del separador decimal", () => {
+  it("completes the missing zero before the decimal separator", () => {
     assert.equal(formatAmountInput(".5", "en-US"), "0.5")
   })
 
@@ -112,7 +112,7 @@ describe("parseFinanceMoney", () => {
 })
 
 describe("formatFinanceMoney", () => {
-  it("devuelve el guion cuando la moneda no existe", () => {
+  it("returns a dash when the currency does not exist", () => {
     assert.equal(
       formatFinanceMoney("10", {
         currency: "NO_EXISTE",
