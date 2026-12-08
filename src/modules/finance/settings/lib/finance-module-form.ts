@@ -1,4 +1,7 @@
-import type { FinanceModuleConfig } from "@/src/modules/settings/types/module-config.types"
+import type {
+  DeepPartialModuleConfig,
+  FinanceModuleConfig,
+} from "@/src/modules/settings/types/module-config.types"
 import { z } from "zod"
 
 const PAY_DAY_MIN = 1
@@ -165,6 +168,50 @@ export function subscriptionsPatchFromFormValues(
   return {
     reminderDaysBefore: Number(values.subscriptionReminderDays),
     groupBy: values.subscriptionGroupBy,
+  }
+}
+
+/** Parche de configuración de Finanzas a partir de los valores del formulario. */
+export function financeModulePatchFromFormValues(
+  values: FinanceModuleFormValues
+): DeepPartialModuleConfig<"finance"> {
+  return {
+    weekStartsOn: Number(values.weekStartsOn) as 0 | 1,
+    dashboardPeriod: values.dashboardPeriod,
+    display: {
+      showCents: values.showCents,
+      compactNumbers: values.compactNumbers,
+    },
+    amountEntry: values.amountEntry,
+    defaultAccountId: values.defaultAccountId || null,
+    monthStartDay: Number(values.monthStartDay),
+    reminders: {
+      cardDueDaysBefore: Number(values.cardDueDaysBefore),
+    },
+    fixedIncome: {
+      enabled: values.fixedIncomeEnabled,
+      amount: Number(values.fixedIncomeAmount) || 0,
+      frequency: values.fixedIncomeFrequency,
+      payDays: parsePayDays(values.fixedIncomePayDays),
+      accountId: values.fixedIncomeAccountId || null,
+    },
+    subscriptions: subscriptionsPatchFromFormValues(values),
+    notifications: {
+      budgetAlerts: values.budgetAlerts,
+      aiSuggestions: values.aiSuggestions,
+      transactionDetected: values.transactionDetected,
+      monthlyReport: values.monthlyReport,
+      weeklySummary: values.weeklySummary,
+      cardDueDate: values.cardDueDate,
+      unusualExpense: values.unusualExpense,
+      recurringAlerts: values.recurringAlerts,
+      subscriptionReminders: values.subscriptionReminders,
+      priceIncreaseAlerts: values.priceIncreaseAlerts,
+      balanceIntegrity: values.balanceIntegrity,
+    },
+    reports: {
+      weeklySummaryDay: Number(values.weeklySummaryDay),
+    },
   }
 }
 

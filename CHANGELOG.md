@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.41] - 2026-12-07
+
+### Cambiado
+
+- Ajustes de Finanzas reparte el formulario: los accesos, la lista de hojas con su valor resumido, la zona de peligro (con su hoja de vaciado) y las seis hojas quedan en piezas propias, y el parche de configuración se arma en `lib/finance-module-form.ts` con pruebas. La pantalla solo compone y guarda.
+- Monedas reparte la vista: el hook `use-finance-currencies` lleva la principal, las seguidas y sus tasas; el cambio de moneda principal vive en `use-base-currency-change`; la tarjeta, la fila, el diálogo de quitar y el de cambiar principal quedan en archivos aparte.
+- Visualización de Finanzas comparte la fila con interruptor entre centavos y números compactos.
+
+## [0.100.40] - 2026-12-08
+
+### Cambiado
+
+- Finanzas suma pruebas de ramas de la zona de movimientos, suscripciones, planificación y shared: los payloads de deudas y metas de ahorro, el formulario de una suscripción existente, las cuentas y tarjetas del catálogo, las transacciones con sus textos y su estado, el umbral y los periodos de un presupuesto, la calculadora de montos y la llave de la tarjeta frontal del wallet, incluido el almacenamiento que falla.
+- La línea de tiempo de movimientos descarta el movimiento cuya fecha no se puede leer y no lo suma a los totales del mes.
+
 ## [0.100.39] - 2026-12-07
 
 ### Cambiado

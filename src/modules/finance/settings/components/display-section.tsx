@@ -1,13 +1,5 @@
 import { ChoiceGrid } from "@/src/shared/components/forms/choice-grid"
 import {
-  Field,
-  FieldContent,
-  FieldLabel,
-  FieldMedia,
-  activeRowStyle,
-} from "@/src/shared/components/ui/field"
-import { Switch } from "@/src/shared/components/ui/switch"
-import {
   Item,
   ItemActions,
   ItemContent,
@@ -37,6 +29,7 @@ import {
   Shrink,
   type LucideIcon,
 } from "lucide-react"
+import { FormatSwitchRow } from "@/src/modules/finance/settings/components/format-switch-row"
 import { Controller, type Control } from "react-hook-form"
 import type { FinanceModuleFormValues } from "@/src/modules/finance/settings/lib/finance-module-form"
 
@@ -139,44 +132,26 @@ export function DisplaySection({ control, baseCurrency }: DisplaySectionProps) {
             control={control}
             name="showCents"
             render={({ field }) => (
-              <Field
-                variant="card"
-                orientation="horizontal"
-                style={activeRowStyle(MODULE_ACCENT, field.value)}
-              >
-                <FieldMedia icon={Coins} color={MODULE_ACCENT} />
-                <FieldContent>
-                  <FieldLabel htmlFor={field.name}>Mostrar centavos</FieldLabel>
-                </FieldContent>
-                <Switch
-                  id={field.name}
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </Field>
+              <FormatSwitchRow
+                name={field.name}
+                label="Mostrar centavos"
+                icon={Coins}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
             )}
           />
           <Controller
             control={control}
             name="compactNumbers"
             render={({ field }) => (
-              <Field
-                variant="card"
-                orientation="horizontal"
-                style={activeRowStyle(MODULE_ACCENT, field.value)}
-              >
-                <FieldMedia icon={Shrink} color={MODULE_ACCENT} />
-                <FieldContent>
-                  <FieldLabel htmlFor={field.name}>
-                    Números compactos
-                  </FieldLabel>
-                </FieldContent>
-                <Switch
-                  id={field.name}
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </Field>
+              <FormatSwitchRow
+                name={field.name}
+                label="Números compactos"
+                icon={Shrink}
+                checked={field.value}
+                onCheckedChange={field.onChange}
+              />
             )}
           />
         </SummaryGroup>
