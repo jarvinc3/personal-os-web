@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.46] - 2026-12-07
+
+### Cambiado
+
+- La libreta de Finanzas agrupa sus piezas en subcarpetas por tema: `transactions/` (predicados, consulta, parámetros, signos, línea de tiempo y totales), `timeline/` (agrupación por mes y por día, ventana de meses, banners y desplazamiento), `form/` (campos, formulario y destino) y `queries/` (llaves de borrado). Solo cambian las rutas y los imports; la lógica queda igual.
+- La libreta suma las pruebas de las ramas que faltaban: transferencias (detalles, tasa, recibido, comisión y errores), destinos del selector, banners, agrupación por mes, ventana de meses, comisión ilegible y signos de un movimiento. La carpeta queda en 417 de 424 ramas; las 7 restantes son guardias inalcanzables.
+
 ## [0.100.45] - 2026-12-08
 
 ### Cambiado
