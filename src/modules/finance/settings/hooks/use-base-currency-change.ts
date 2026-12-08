@@ -6,7 +6,6 @@ import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useState } from "react"
 
-/** Cambio de la moneda principal, con su confirmación pendiente. */
 export function useBaseCurrencyChange() {
   const queryClient = useQueryClient()
   const [nextCurrency, setNextCurrency] = useState<string | null>(null)

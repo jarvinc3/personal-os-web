@@ -9,26 +9,17 @@ type FinanceTrackedCurrencyRowProps = {
   code: string
   rateLabel: string
   isSaving: boolean
-  isLast: boolean
   onRemove: () => void
 }
 
-/** Una moneda seguida: su tasa contra la principal y el botón de quitarla. */
 export function FinanceTrackedCurrencyRow({
   code,
   rateLabel,
   isSaving,
-  isLast,
   onRemove,
 }: FinanceTrackedCurrencyRowProps) {
   return (
-    <div
-      className={
-        isLast
-          ? "flex items-center gap-3 p-3"
-          : "flex items-center gap-3 border-b border-border/60 p-3"
-      }
-    >
+    <div className="flex items-center gap-3 border-b border-border/60 p-3 last:border-b-0">
       <CurrencyFlag code={code} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-sm">{`${code} - ${currencyDisplayName(code)}`}</span>

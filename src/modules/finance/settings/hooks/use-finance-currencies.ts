@@ -10,7 +10,6 @@ import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { useMemo, useState } from "react"
 
-/** Monedas del ledger: la principal, las que se siguen y sus tasas del día. */
 export function useFinanceCurrencies() {
   const { config, updateConfig, updateMutation, formatLocale } =
     useUserModuleConfig("finance")

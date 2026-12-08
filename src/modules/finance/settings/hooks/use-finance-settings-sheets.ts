@@ -6,7 +6,6 @@ import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
 export type SheetControl = ReturnType<typeof useSheetParam>
 
-/** Una hoja por ajuste de Finanzas, cada una abierta por su parámetro de URL. */
 export function useFinanceSettingsSheets(): Record<
   FinanceSettingsSheetId,
   SheetControl

@@ -21,7 +21,6 @@ type FormatSwitchRowProps = {
   onCheckedChange: (checked: boolean) => void
 }
 
-/** Fila con interruptor para un ajuste de formato de las cantidades. */
 export function FormatSwitchRow({
   name,
   label,

@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  financeModulePatchFromFormValues,
   financeModuleSchema,
   parsePayDays,
   subscriptionsPatchFromFormValues,
@@ -121,5 +122,73 @@ describe("subscriptionsPatchFromFormValues", () => {
       subscriptionGroupBy: "provider",
     })
     assert.deepEqual(patch, { reminderDaysBefore: 5, groupBy: "provider" })
+  })
+})
+
+describe("financeModulePatchFromFormValues", () => {
+  it("convierte los textos del formulario al parche del API", () => {
+    const patch = financeModulePatchFromFormValues({
+      ...validFinance,
+      weekStartsOn: "0",
+      monthStartDay: "5",
+      cardDueDaysBefore: "4",
+      weeklySummaryDay: "2",
+      fixedIncomeEnabled: true,
+      fixedIncomeAmount: "2500",
+      fixedIncomeFrequency: "WEEKLY",
+      fixedIncomePayDays: "15, 1, 15",
+      fixedIncomeAccountId: "acc-1",
+      defaultAccountId: "acc-2",
+    })
+
+    assert.equal(patch.weekStartsOn, 0)
+    assert.equal(patch.monthStartDay, 5)
+    assert.deepEqual(patch.reminders, { cardDueDaysBefore: 4 })
+    assert.deepEqual(patch.reports, { weeklySummaryDay: 2 })
+    assert.deepEqual(patch.fixedIncome, {
+      enabled: true,
+      amount: 2500,
+      frequency: "WEEKLY",
+      payDays: [1, 15],
+      accountId: "acc-1",
+    })
+    assert.equal(patch.defaultAccountId, "acc-2")
+  })
+
+  it("manda nulo y cero cuando el formulario viene vacío", () => {
+    const patch = financeModulePatchFromFormValues({
+      ...validFinance,
+      defaultAccountId: "",
+      fixedIncomeAccountId: "",
+      fixedIncomeAmount: "",
+      fixedIncomePayDays: "",
+    })
+
+    assert.equal(patch.defaultAccountId, null)
+    assert.equal(patch.fixedIncome?.accountId, null)
+    assert.equal(patch.fixedIncome?.amount, 0)
+    assert.deepEqual(patch.fixedIncome?.payDays, [])
+  })
+
+  it("lleva las alertas y el formato tal como se marcaron", () => {
+    const patch = financeModulePatchFromFormValues({
+      ...validFinance,
+      showCents: false,
+      compactNumbers: true,
+      budgetAlerts: false,
+      subscriptionReminderDays: "7",
+      subscriptionGroupBy: "category",
+    })
+
+    assert.deepEqual(patch.display, {
+      showCents: false,
+      compactNumbers: true,
+    })
+    assert.equal(patch.notifications?.budgetAlerts, false)
+    assert.equal(patch.notifications?.balanceIntegrity, true)
+    assert.deepEqual(patch.subscriptions, {
+      reminderDaysBefore: 7,
+      groupBy: "category",
+    })
   })
 })

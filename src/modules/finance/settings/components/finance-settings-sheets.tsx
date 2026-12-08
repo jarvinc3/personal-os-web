@@ -27,7 +27,6 @@ type FinanceSettingsSheetsProps = {
   moneyDisplay: FinanceMoneyDisplay
 }
 
-/** Las seis hojas de configuración de Finanzas, cada una con su sección. */
 export function FinanceSettingsSheets({
   sheets,
   control,

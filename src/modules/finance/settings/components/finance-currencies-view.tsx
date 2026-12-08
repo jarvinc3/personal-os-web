@@ -46,16 +46,17 @@ export function FinanceCurrenciesView() {
               No hay otras monedas.
             </p>
           ) : (
-            currencies.trackedCurrencies.map((code, index) => (
-              <FinanceTrackedCurrencyRow
-                key={code}
-                code={code}
-                rateLabel={currencies.rateLabels.get(code) ?? "—"}
-                isSaving={currencies.isSaving}
-                isLast={index === currencies.trackedCurrencies.length - 1}
-                onRemove={() => removal.request(code)}
-              />
-            ))
+            <div>
+              {currencies.trackedCurrencies.map((code) => (
+                <FinanceTrackedCurrencyRow
+                  key={code}
+                  code={code}
+                  rateLabel={currencies.rateLabels.get(code) ?? "—"}
+                  isSaving={currencies.isSaving}
+                  onRemove={() => removal.request(code)}
+                />
+              ))}
+            </div>
           )}
           {currencies.isFetchingRates &&
           currencies.trackedCurrencies.length > 0 ? (
