@@ -1,6 +1,7 @@
 "use client"
 
 import { EditAccountAvatarSection } from "@/src/modules/settings/components/sheets/edit-account-avatar-section"
+import { EditAccountNameSection } from "@/src/modules/settings/components/sheets/edit-account-name-section"
 import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import { useProfileSheetFormSync } from "@/src/modules/settings/hooks/use-profile-sheet"
 import {
@@ -21,20 +22,13 @@ import {
   DrawerContent,
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
-import { Field, FieldError } from "@/src/shared/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
 import { Spinner } from "@/src/shared/components/ui/spinner"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Contact, UserIcon, XIcon } from "lucide-react"
+import { XIcon } from "lucide-react"
 import { useMemo, useState } from "react"
-import { Controller, useForm } from "react-hook-form"
+import { useForm } from "react-hook-form"
 
 type EditAccountSheetProps = SettingsSheetProps & {
   email: string
@@ -117,43 +111,12 @@ export function EditAccountSheet({
           actions={<SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.account} />}
         />
         <SheetBody pending={updateProfileMutation.isPending}>
-          <SummarySection title="Nombre completo" icon={Contact}>
-            <Controller
-              control={control}
-              name="fullName"
-              render={({ field }) => (
-                <Field
-                  data-invalid={errors.fullName ? true : undefined}
-                  data-disabled={
-                    updateProfileMutation.isPending ? true : undefined
-                  }
-                  className="gap-0.5"
-                >
-                  <InputGroup className="h-10 overflow-hidden px-1">
-                    <InputGroupAddon align="inline-start">
-                      <UserIcon className="text-muted-foreground" />
-                    </InputGroupAddon>
-                    <InputGroupInput
-                      autoComplete="name"
-                      aria-label="Nombre completo"
-                      value={field.value}
-                      onChange={(event) => field.onChange(event.target.value)}
-                      onBlur={field.onBlur}
-                      disabled={updateProfileMutation.isPending}
-                      aria-invalid={errors.fullName ? true : undefined}
-                    />
-                  </InputGroup>
-                  {errors.fullName?.message ? (
-                    <FieldError>{errors.fullName.message}</FieldError>
-                  ) : null}
-                </Field>
-              )}
-            />
-            <div className="rounded-xl bg-muted px-4 py-3">
-              <p className="text-xs text-muted-foreground">Correo</p>
-              <p className="mt-1 text-sm text-muted-foreground">{email}</p>
-            </div>
-          </SummarySection>
+          <EditAccountNameSection
+            control={control}
+            nameError={errors.fullName}
+            email={email}
+            pending={updateProfileMutation.isPending}
+          />
 
           <EditAccountAvatarSection
             value={selectedAvatarUrl}

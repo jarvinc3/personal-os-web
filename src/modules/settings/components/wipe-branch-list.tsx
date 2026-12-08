@@ -1,6 +1,7 @@
 "use client"
 
 import { SETTINGS_REGISTRY } from "@/src/modules/settings/constants/settings-metadata"
+import { WipeBranchRow } from "@/src/modules/settings/components/wipe-branch-row"
 import type { WipeSection } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import { FINANCE_BALANCES_BRANCH } from "@/src/modules/settings/types/wipe.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -12,17 +13,8 @@ import {
   FieldLabel,
   FieldMedia,
 } from "@/src/shared/components/ui/field"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
-import { ChevronRightIcon, Landmark, ListChecks, Layers } from "lucide-react"
+import { Layers, ListChecks } from "lucide-react"
 import { useId } from "react"
 
 const WIPE_ACCENT = SETTINGS_REGISTRY.danger.accent
@@ -89,99 +81,22 @@ export function WipeBranchList({
           title={section.title}
           icon={section.icon}
         >
-          {section.rows.map((row, index) => {
-            const isLastRow = index === section.rows.length - 1
-            const HeadingIcon = row.heading?.icon
-            const headingLabel = row.heading?.label
-            const RowIcon = row.icon
-            const selectedBalance =
-              row.branch.id === FINANCE_BALANCES_BRANCH &&
-              appliedIds.includes(FINANCE_BALANCES_BRANCH)
-            const checkboxId = `${idPrefix}-${row.branch.id}`
-            return (
-              <div key={row.branch.id}>
-                {HeadingIcon && headingLabel ? (
-                  <div className="flex items-center gap-1.5 px-3 pt-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                    <HeadingIcon className="size-3.5" aria-hidden />
-                    {headingLabel}
-                  </div>
-                ) : null}
-                <Field
-                  orientation="horizontal"
-                  className={cn(
-                    "min-h-[52px] px-3 py-3",
-                    !(isLastRow && !selectedBalance) &&
-                      "border-b border-border/60",
-                    disabled && "opacity-50"
-                  )}
-                  aria-disabled={disabled || undefined}
-                >
-                  <FieldMedia icon={RowIcon} color={WIPE_ACCENT} />
-                  <FieldContent className="gap-0.5">
-                    <div className="flex flex-col gap-0.5 md:flex-row md:items-center md:justify-between md:gap-3">
-                      <FieldLabel
-                        htmlFor={checkboxId}
-                        className="text-sm leading-snug font-normal md:text-base"
-                      >
-                        {row.label}
-                      </FieldLabel>
-                      <FieldDescription className="max-w-[90%] truncate text-xs md:text-right">
-                        {row.countLabel}
-                      </FieldDescription>
-                    </div>
-                    <FieldDescription className="text-xs">
-                      {row.draggedByLabel
-                        ? `Se vacía junto con ${row.draggedByLabel}.`
-                        : row.description}
-                    </FieldDescription>
-                  </FieldContent>
-                  <Checkbox
-                    id={checkboxId}
-                    checked={row.checked}
-                    onCheckedChange={(value) =>
-                      onToggleBranch(row.branch.id, value === true)
-                    }
-                    disabled={disabled || row.locked || !row.selectable}
-                  />
-                </Field>
-                {selectedBalance ? (
-                  <Item
-                    variant="plain"
-                    className={cn(
-                      "min-h-[52px] px-3 py-3",
-                      !isLastRow && "border-b border-border/60",
-                      disabled && "opacity-50"
-                    )}
-                    aria-disabled={disabled || undefined}
-                    render={
-                      <button type="button" onClick={onPickInstitution} />
-                    }
-                  >
-                    <ItemMedia
-                      className="size-9 rounded-md"
-                      style={{ backgroundColor: `${WIPE_ACCENT}20` }}
-                    >
-                      <Landmark
-                        className="size-4.5"
-                        style={{ color: WIPE_ACCENT }}
-                      />
-                    </ItemMedia>
-                    <ItemContent className="gap-0.5">
-                      <ItemTitle className="text-sm font-normal md:text-base">
-                        Institución
-                      </ItemTitle>
-                    </ItemContent>
-                    <ItemActions>
-                      <ItemValue className="max-w-[40vw] truncate text-xs md:max-w-[14rem] md:text-right">
-                        {balanceScopeLabel}
-                      </ItemValue>
-                      <ChevronRightIcon className="size-4.5 text-muted-foreground" />
-                    </ItemActions>
-                  </Item>
-                ) : null}
-              </div>
-            )
-          })}
+          {section.rows.map((row, index) => (
+            <WipeBranchRow
+              key={row.branch.id}
+              row={row}
+              checkboxId={`${idPrefix}-${row.branch.id}`}
+              isLastRow={index === section.rows.length - 1}
+              showBalanceScope={
+                row.branch.id === FINANCE_BALANCES_BRANCH &&
+                appliedIds.includes(FINANCE_BALANCES_BRANCH)
+              }
+              balanceScopeLabel={balanceScopeLabel}
+              disabled={disabled}
+              onToggle={(checked) => onToggleBranch(row.branch.id, checked)}
+              onPickInstitution={onPickInstitution}
+            />
+          ))}
         </SummarySection>
       ))}
     </>

@@ -3,6 +3,7 @@
 import { useAuth } from "@/src/modules/auth"
 import { DeleteAccountConfirmAction } from "@/src/modules/settings/components/sheets/delete-account-confirm-action"
 import { DeleteAccountConfirmDialog } from "@/src/modules/settings/components/sheets/delete-account-confirm-dialog"
+import { DeleteAccountConfirmNotice } from "@/src/modules/settings/components/sheets/delete-account-confirm-notice"
 import { useAuthConfirmMode } from "@/src/modules/settings/hooks/use-auth-confirm-mode"
 import { useDeleteAccount } from "@/src/modules/settings/hooks/use-delete-account"
 import { useReauthPassword } from "@/src/modules/settings/hooks/use-reauth-password"
@@ -14,11 +15,6 @@ import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/src/shared/components/ui/alert"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Drawer,
@@ -122,28 +118,7 @@ export function DeleteAccountSheet({
               </ul>
             </SummarySection>
 
-            {confirmMode === "google" ? (
-              <Alert variant="destructive" className="mt-2">
-                <AlertTriangle />
-                <AlertTitle>Cuenta vinculada con Google</AlertTitle>
-                <AlertDescription>
-                  Confirma tu identidad con Google para eliminar la cuenta.
-                  Serás redirigido a Google y, al volver, podrás confirmar la
-                  eliminación definitiva.
-                </AlertDescription>
-              </Alert>
-            ) : null}
-
-            {confirmMode === "unavailable" ? (
-              <Alert variant="destructive" className="mt-2">
-                <AlertTriangle />
-                <AlertTitle>No se puede confirmar</AlertTitle>
-                <AlertDescription>
-                  Esta sesión no tiene contraseña ni un acceso solo con Google,
-                  así que la cuenta no se puede eliminar desde aquí.
-                </AlertDescription>
-              </Alert>
-            ) : null}
+            <DeleteAccountConfirmNotice mode={confirmMode} />
           </SheetBody>
           <DrawerFooter className={SHEET_FOOTER_CLASS}>
             <Button
