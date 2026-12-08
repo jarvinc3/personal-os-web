@@ -36,6 +36,10 @@ describe("sanitizeAmountInput", () => {
 })
 
 describe("formatAmountInput", () => {
+  it("completa el cero que falta antes del separador decimal", () => {
+    assert.equal(formatAmountInput(".5", "en-US"), "0.5")
+  })
+
   it("groups the integer part with the locale separator", () => {
     assert.equal(formatAmountInput("1234", "es-DO"), "1,234")
     assert.equal(formatAmountInput("1234567", "en-US"), "1,234,567")
@@ -108,6 +112,18 @@ describe("parseFinanceMoney", () => {
 })
 
 describe("formatFinanceMoney", () => {
+  it("devuelve el guion cuando la moneda no existe", () => {
+    assert.equal(
+      formatFinanceMoney("10", {
+        currency: "NO_EXISTE",
+        showCents: false,
+        compactNumbers: false,
+        locale: "es-DO",
+      }),
+      "—"
+    )
+  })
+
   it("formats a second amount without repeating the currency", () => {
     assert.equal(
       formatFinanceAmount("6500", { showCents: false, locale: "en-US" }),

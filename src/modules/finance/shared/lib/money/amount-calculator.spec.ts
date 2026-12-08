@@ -216,3 +216,109 @@ describe("formatCalculatorHeadline", () => {
     assert.equal(formatCalculatorHeadline("12", "en-US"), "12")
   })
 })
+
+describe("applyCalculatorKey on a state that the keys cannot build", () => {
+  it("continues the operation from a number that has no draft", () => {
+    assert.deepEqual(
+      applyCalculatorKey(
+        { parts: ["5"], draft: null, justEvaluated: false },
+        "+"
+      ),
+      { parts: ["5", "+"], draft: null, justEvaluated: false }
+    )
+  })
+
+  it("starts from zero when there is neither draft nor part", () => {
+    assert.deepEqual(
+      applyCalculatorKey({ parts: [], draft: null, justEvaluated: false }, "-"),
+      { parts: ["0", "-"], draft: null, justEvaluated: false }
+    )
+  })
+
+  it("continues from zero after evaluating with no draft left", () => {
+    assert.deepEqual(
+      applyCalculatorKey(
+        { parts: ["5", "+"], draft: null, justEvaluated: true },
+        "×"
+      ),
+      { parts: ["0", "×"], draft: null, justEvaluated: false }
+    )
+  })
+
+  it("normalizes a lone decimal before the operator", () => {
+    assert.deepEqual(
+      applyCalculatorKey({ parts: [], draft: ".", justEvaluated: false }, "+"),
+      { parts: ["0", "+"], draft: null, justEvaluated: false }
+    )
+  })
+
+  it("gives the last operand back when backspace removes the operator", () => {
+    assert.deepEqual(
+      applyCalculatorKey(
+        { parts: ["1", "+"], draft: null, justEvaluated: false },
+        "backspace"
+      ),
+      { parts: [], draft: "1", justEvaluated: false }
+    )
+  })
+
+  it("keeps the operation when backspace removes a stored number", () => {
+    assert.deepEqual(
+      applyCalculatorKey(
+        { parts: ["1", "+", "2"], draft: null, justEvaluated: false },
+        "backspace"
+      ),
+      { parts: ["1", "+"], draft: "0", justEvaluated: false }
+    )
+  })
+
+  it("takes the percent of a finished result that has no draft", () => {
+    assert.equal(
+      applyCalculatorKey({ parts: [], draft: null, justEvaluated: true }, "%")
+        .draft,
+      "0"
+    )
+  })
+})
+
+describe("calculatorCommitValue on a state that the keys cannot build", () => {
+  it("reads a lone decimal as zero", () => {
+    assert.equal(
+      calculatorCommitValue({ parts: [], draft: ".", justEvaluated: false }),
+      "0"
+    )
+  })
+
+  it("reads an unreadable operand as zero", () => {
+    assert.equal(
+      calculatorCommitValue({
+        parts: ["abc"],
+        draft: null,
+        justEvaluated: false,
+      }),
+      "0"
+    )
+  })
+
+  it("drops the operator that closes the operation", () => {
+    assert.equal(
+      calculatorCommitValue({
+        parts: ["5", "+"],
+        draft: null,
+        justEvaluated: false,
+      }),
+      "5"
+    )
+  })
+
+  it("stops at a part that is not an operator", () => {
+    assert.equal(
+      calculatorCommitValue({
+        parts: ["5", "+", "3", "4"],
+        draft: null,
+        justEvaluated: false,
+      }),
+      "8"
+    )
+  })
+})
