@@ -80,6 +80,29 @@ describe("ficha de documentación de la galería", () => {
     assert.match(flat, /No tiene una composición anidada\./)
   })
 
+  it("lists the subcomponents and draws the nested composition", () => {
+    const html = renderDoc({
+      subcomponents: ["CardHeader", "CardContent"],
+      anatomy: [
+        {
+          name: "Card",
+          children: [{ name: "CardHeader" }, { name: "CardContent" }],
+        },
+      ],
+    })
+
+    assert.match(html, /CardHeader/)
+    assert.match(html, /CardContent/)
+    assert.doesNotMatch(html, /No tiene una composición anidada\./)
+  })
+
+  it("omits the import when the snippet has none", () => {
+    const html = renderDoc({ snippet: "<Button>Nuevo</Button>" })
+
+    assert.doesNotMatch(html, /importación/)
+    assert.match(html, /Uso/)
+  })
+
   it("omite los grupos de variantes que no tienen ejemplos", () => {
     const withExamples = renderDoc({
       variantDemos: {

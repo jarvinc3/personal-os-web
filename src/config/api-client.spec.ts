@@ -92,6 +92,22 @@ describe("api client idempotency key", () => {
     assert.match(idempotencyKeyOf(calls[0]) ?? "", UUID_PATTERN)
   })
 
+  it("omite el cuerpo cuando la llamada no lleva datos", async () => {
+    const { client, calls } = createClient([
+      jsonResponse({ data: {} }),
+      jsonResponse({ data: {} }),
+    ])
+
+    await client.apiPost("/finance/accounts/acc-1/close")
+    await client.apiPatch("/finance/accounts/acc-1")
+
+    assert.equal(calls.length, 2)
+    assert.equal(calls[0].init?.body, undefined)
+    assert.equal(calls[1].init?.body, undefined)
+    assert.match(idempotencyKeyOf(calls[0]) ?? "", UUID_PATTERN)
+    assert.match(idempotencyKeyOf(calls[1]) ?? "", UUID_PATTERN)
+  })
+
   it("does not send the header on GET", async () => {
     const { client, calls } = createClient([jsonResponse({ data: {} })])
 

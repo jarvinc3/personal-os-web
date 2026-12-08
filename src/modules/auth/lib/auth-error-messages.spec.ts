@@ -74,6 +74,13 @@ describe("translateAuthError", () => {
     )
   })
 
+  it("keeps the generic message when the weak password error has no reasons", () => {
+    assert.equal(
+      translateAuthError({ code: "weak_password", reasons: null }, FALLBACK),
+      "La contraseña no cumple la política de seguridad."
+    )
+  })
+
   it("explains the rate limits", () => {
     assert.match(
       translateAuthError({ code: "over_email_send_rate_limit" }, FALLBACK),

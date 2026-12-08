@@ -65,6 +65,13 @@ describe("contrato OpenAPI", () => {
     )
   })
 
+  it("rechaza un documento JSON que no es un objeto", () => {
+    assert.throws(
+      () => parseApiContract("null", "memoria"),
+      /no declara OpenAPI 3, su información ni sus rutas/
+    )
+  })
+
   it("acepta un contrato OpenAPI 3 con rutas", () => {
     const contract = parseApiContract(
       JSON.stringify({

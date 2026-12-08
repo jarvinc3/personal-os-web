@@ -60,6 +60,16 @@ describe("buscador de la galería de componentes", () => {
   it("no devuelve nada cuando no hay coincidencias", () => {
     assert.deepEqual(searchGalleryComponents("zzz"), [])
   })
+
+  it("deja fuera las categorías donde nada coincide", () => {
+    const groups = groupGalleryMatches(searchGalleryComponents("button"))
+
+    assert.ok(groups.length > 0)
+    assert.ok(groups.length < 12)
+    for (const group of groups) {
+      assert.ok(group.components.length > 0)
+    }
+  })
 })
 
 describe("buscador dentro de una categoría", () => {

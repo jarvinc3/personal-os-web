@@ -106,6 +106,80 @@ describe("deriva del contrato OpenAPI", () => {
     )
   })
 
+  it("detecta una ruta que solo existe en el back", () => {
+    const backContract = buildContract({
+      paths: { "/api/finance/forecast": { get: { operationId: "forecast" } } },
+    })
+
+    assert.deepEqual(
+      compare({ backContract, vendoredContract: buildContract() }),
+      [{ kind: "path", change: "added", name: "/api/finance/forecast" }]
+    )
+  })
+
+  it("detecta una operación que el back agregó a una ruta existente", () => {
+    const backContract = buildContract({
+      paths: {
+        "/api/finance/accounts": {
+          get: { operationId: "list" },
+          post: { operationId: "create" },
+        },
+      },
+    })
+    const vendoredContract = buildContract({
+      paths: { "/api/finance/accounts": { get: { operationId: "list" } } },
+    })
+
+    assert.deepEqual(compare({ backContract, vendoredContract }), [
+      {
+        kind: "operation",
+        change: "added",
+        name: "POST /api/finance/accounts",
+      },
+    ])
+  })
+
+  it("detecta un esquema que ya no está en el back", () => {
+    const vendoredContract = buildContract({
+      components: { schemas: { LegacyDto: { type: "object" } } },
+    })
+
+    assert.deepEqual(
+      compare({ backContract: buildContract(), vendoredContract }),
+      [{ kind: "schema", change: "removed", name: "LegacyDto" }]
+    )
+  })
+
+  it("no reporta un esquema que las dos copias comparten igual", () => {
+    const backContract = buildContract({
+      components: { schemas: { BudgetDto: { type: "object" } } },
+    })
+    const vendoredContract = buildContract({
+      components: { schemas: { BudgetDto: { type: "object" } } },
+    })
+
+    assert.deepEqual(compare({ backContract, vendoredContract }), [])
+  })
+
+  it("no cuenta una clave opcional sin valor como diferencia", () => {
+    const backContract = buildContract({
+      paths: {
+        "/api/finance/accounts": {
+          get: { operationId: "list", deprecated: undefined },
+        },
+      },
+    })
+    const vendoredContract = buildContract({
+      paths: {
+        "/api/finance/accounts": {
+          get: { operationId: "list", deprecated: undefined },
+        },
+      },
+    })
+
+    assert.deepEqual(compare({ backContract, vendoredContract }), [])
+  })
+
   it("detecta un esquema nuevo en el back", () => {
     const backContract = buildContract({
       components: { schemas: { BudgetDto: { type: "object" } } },
@@ -168,6 +242,20 @@ describe("informe de la deriva del contrato", () => {
         "operación solo en la copia versionada: GET /api/ai/chat",
         "esquema cambió en el back: BudgetDto",
       ]
+    )
+  })
+
+  it("no inventa un texto para un cambio desconocido", () => {
+    assert.throws(
+      () =>
+        formatContractDifferences([
+          {
+            kind: "path",
+            change: "moved" as unknown as "added",
+            name: "/api/finance/accounts",
+          },
+        ]),
+      /Cambio de contrato desconocido/
     )
   })
 

@@ -1,7 +1,11 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 import {
+  ApiError,
+  isApiEnvelope,
+  isTransientError,
   mapStatusToError,
+  merchantIdFromConflict,
   parseRetryAfterHeader,
 } from "@/src/config/api-client.utils"
 
@@ -56,5 +60,98 @@ describe("mapStatusToError", () => {
 
     assert.equal(error.existingMerchantId, "merchant-1")
     assert.equal(error.details, null)
+  })
+
+  it("traduce el 401, el 403 y el 404 con su propio mensaje", () => {
+    assert.equal(
+      mapStatusToError(401, {}).message,
+      "Sesión expirada, inicia sesión de nuevo"
+    )
+    assert.equal(
+      mapStatusToError(403, {}).message,
+      "No tienes permiso para esta acción"
+    )
+    assert.equal(mapStatusToError(404, {}).message, "El recurso no existe")
+  })
+
+  it("conserva la espera del 429", () => {
+    const error = mapStatusToError(429, {}, "/finance/accounts", 3_000)
+
+    assert.equal(error.status, 429)
+    assert.equal(error.message, "Demasiadas solicitudes, espera un momento")
+    assert.equal(error.retryAfterMs, 3_000)
+  })
+
+  it("avisa del servidor caído en el 5xx", () => {
+    const error = mapStatusToError(503, { requestId: "req-9" })
+
+    assert.equal(error.message, "Error del servidor, intenta más tarde")
+    assert.equal(error.requestId, "req-9")
+  })
+
+  it("deja un mensaje genérico para el 4xx sin texto ni código", () => {
+    const error = mapStatusToError(400, {}, "/finance/accounts")
+
+    assert.equal(error.message, "Error en la solicitud")
+    assert.equal(error.code, undefined)
+    assert.equal(error.path, "/finance/accounts")
+  })
+
+  it("ignora un cuerpo con campos que no son texto", () => {
+    const error = mapStatusToError(400, {
+      message: 42 as unknown as string,
+      requestId: null as unknown as string,
+    })
+
+    assert.equal(error.message, "Error en la solicitud")
+    assert.equal(error.requestId, undefined)
+  })
+})
+
+describe("isTransientError", () => {
+  it("no reintenta un error que ya trae respuesta del API", () => {
+    assert.equal(isTransientError(new ApiError(500, "boom")), false)
+  })
+
+  it("no reintenta una petición cancelada", () => {
+    const cancelled = new Error("La petición se canceló")
+    cancelled.name = "AbortError"
+
+    assert.equal(isTransientError(cancelled), false)
+  })
+
+  it("reintenta un fallo de red", () => {
+    assert.equal(isTransientError(new TypeError("Failed to fetch")), true)
+  })
+})
+
+describe("merchantIdFromConflict", () => {
+  it("lee el comercio que ya tiene el nombre", () => {
+    assert.equal(
+      merchantIdFromConflict(
+        mapStatusToError(409, { existingMerchantId: "merchant-1" })
+      ),
+      "merchant-1"
+    )
+  })
+
+  it("no inventa un comercio en otro error", () => {
+    assert.equal(merchantIdFromConflict(new Error("boom")), null)
+  })
+
+  it("devuelve null cuando el conflicto no nombra un comercio", () => {
+    assert.equal(merchantIdFromConflict(new ApiError(409, "Ya existe")), null)
+  })
+})
+
+describe("isApiEnvelope", () => {
+  it("reconoce el cuerpo con data", () => {
+    assert.equal(isApiEnvelope({ data: { accounts: [] } }), true)
+  })
+
+  it("descarta un cuerpo que no es un objeto con data", () => {
+    assert.equal(isApiEnvelope(null), false)
+    assert.equal(isApiEnvelope({ items: [] }), false)
+    assert.equal(isApiEnvelope("texto"), false)
   })
 })

@@ -59,6 +59,15 @@ describe("mergeAuthUserWithProfile", () => {
     assert.equal(merged.avatarUrl, "https://cdn.test/session.png")
   })
 
+  it("keeps the session email when the profile has none", () => {
+    const merged = mergeAuthUserWithProfile(
+      buildUser(),
+      buildProfile({ email: null })
+    )
+
+    assert.equal(merged.email, "session@example.com")
+  })
+
   it("leaves the avatar undefined when neither source has one", () => {
     const merged = mergeAuthUserWithProfile(
       buildUser({ avatarUrl: undefined }),
@@ -93,6 +102,15 @@ describe("resolveProfileFailure", () => {
     const failure = resolveProfileFailure(new ApiError(400, "Datos inválidos"))
 
     assert.equal(failure.message, "Datos inválidos")
+  })
+
+  it("explains what to verify when the API error has no message", () => {
+    const failure = resolveProfileFailure(new ApiError(400, ""))
+
+    assert.equal(
+      failure.message,
+      "No se pudo verificar tu cuenta con el servidor."
+    )
   })
 
   it("reports a connection problem when the error is not an API error", () => {

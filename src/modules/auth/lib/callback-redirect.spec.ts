@@ -45,6 +45,11 @@ describe("resolveCallbackRedirectTarget", () => {
     assert.equal(resolve("\\otro-dominio.test"), "/home")
   })
 
+  it("rejects a path whose control characters hide another host", () => {
+    assert.equal(resolve("/\t/otro-dominio.test"), "/home")
+    assert.equal(resolve("/\n/otro-dominio.test"), "/home")
+  })
+
   it("rejects a path that normalizes to a protocol-relative one", () => {
     assert.equal(resolve("/..//otro-dominio.test"), "/home")
   })
