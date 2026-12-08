@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.38] - 2026-12-07
+
+### Cambiado
+
+- Keep Awake suma pruebas de las ramas que faltaban: registros incompletos o vencidos, historial y recordatorio con datos rotos, reinicio de una pausa restaurada, reintentos que fallan, avisos entre pestañas y cierre de una sesión que nunca empezó.
+
 ## [0.100.37] - 2026-12-07
 
 ### Cambiado
