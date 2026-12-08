@@ -96,6 +96,22 @@ export function deriveKeepAwakePhase(input: {
   return "idle"
 }
 
+/**
+ * Fases con una sesión viva: la pantalla está retenida o se está reintentando.
+ * Deciden si la barra de acciones ofrece terminar el bloqueo vivo.
+ */
+export function isLivePhase(phase: KeepAwakePhase): boolean {
+  return phase === "active" || phase === "interrupted" || phase === "pausing"
+}
+
+/**
+ * Fases con una sesión en curso, aunque esté en pausa o cerrándose: mientras
+ * dure no se cambia la duración del temporizador.
+ */
+export function isSessionPhase(phase: KeepAwakePhase): boolean {
+  return isLivePhase(phase) || phase === "paused" || phase === "ending"
+}
+
 export function reduceKeepAwakeSession(
   state: KeepAwakeSessionState,
   action: KeepAwakeSessionAction

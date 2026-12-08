@@ -32,7 +32,10 @@ import {
   subscribeReminder,
 } from "@/src/modules/keep-awake/lib/reminders"
 import { getKeepAwakeCopy } from "@/src/modules/keep-awake/lib/session-copy"
-import type { KeepAwakePhase } from "@/src/modules/keep-awake/types/wake-lock.types"
+import {
+  isLivePhase,
+  isSessionPhase,
+} from "@/src/modules/keep-awake/lib/session-status"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSyncExternalStore } from "react"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
@@ -43,14 +46,6 @@ export function KeepAwakeScreen() {
       <KeepAwakeScreenBody />
     </KeepAwakeGate>
   )
-}
-
-function isLivePhase(phase: KeepAwakePhase): boolean {
-  return phase === "active" || phase === "interrupted" || phase === "pausing"
-}
-
-function isSessionPhase(phase: KeepAwakePhase): boolean {
-  return isLivePhase(phase) || phase === "paused" || phase === "ending"
 }
 
 type UnsupportedScreenProps = {

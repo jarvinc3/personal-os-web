@@ -3,6 +3,8 @@ import { describe, it } from "node:test"
 
 import {
   deriveKeepAwakePhase,
+  isLivePhase,
+  isSessionPhase,
   reduceKeepAwakeSession,
   type KeepAwakeSessionState,
 } from "./session-status.ts"
@@ -272,5 +274,33 @@ describe("reduceKeepAwakeSession", () => {
       type: "activate_failed",
     })
     assert.deepEqual(failed, idle)
+  })
+})
+
+describe("session phase predicates", () => {
+  it("counts a fresh lock, an interrupted one and a running pause as live", () => {
+    assert.equal(isLivePhase("active"), true)
+    assert.equal(isLivePhase("interrupted"), true)
+    assert.equal(isLivePhase("pausing"), true)
+  })
+
+  it("keeps idle, paused, ending and unsupported phases out of the live set", () => {
+    assert.equal(isLivePhase("idle"), false)
+    assert.equal(isLivePhase("paused"), false)
+    assert.equal(isLivePhase("ending"), false)
+    assert.equal(isLivePhase("activating"), false)
+    assert.equal(isLivePhase("unsupported"), false)
+  })
+
+  it("treats a paused or closing session as still in session", () => {
+    assert.equal(isSessionPhase("active"), true)
+    assert.equal(isSessionPhase("paused"), true)
+    assert.equal(isSessionPhase("ending"), true)
+  })
+
+  it("leaves idle, activating and unsupported out of a session", () => {
+    assert.equal(isSessionPhase("idle"), false)
+    assert.equal(isSessionPhase("activating"), false)
+    assert.equal(isSessionPhase("unsupported"), false)
   })
 })

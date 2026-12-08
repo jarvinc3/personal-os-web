@@ -1,6 +1,7 @@
 "use client"
 
 import { KeepAwakeDurationPicker } from "@/src/modules/keep-awake/components/keep-awake-duration-picker"
+import { durationMinutesLabel } from "@/src/modules/keep-awake/lib/duration-label"
 import type { TimerMode } from "@/src/modules/keep-awake/lib/prefs"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -11,18 +12,6 @@ import {
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { ChevronDown, Timer } from "lucide-react"
 import { useState } from "react"
-
-function formatDurationLabel(minutes: number): string {
-  const hours = Math.floor(minutes / 60)
-  const leftover = minutes % 60
-  if (hours === 0) {
-    return `${leftover} min`
-  }
-  if (leftover === 0) {
-    return `${hours} h`
-  }
-  return `${hours} h ${leftover} min`
-}
 
 type KeepAwakeDurationControlsProps = {
   timerMode: TimerMode
@@ -41,7 +30,7 @@ export function KeepAwakeDurationControls({
   const [draftMinutes, setDraftMinutes] = useState(durationMinutes)
   const countdown = timerMode === "countdown"
   const triggerLabel = countdown
-    ? formatDurationLabel(durationMinutes)
+    ? durationMinutesLabel(durationMinutes)
     : "Temporizador"
 
   function syncDraftFromPrefs() {
@@ -99,7 +88,7 @@ export function KeepAwakeDurationControls({
         >
           <KeepAwakeDurationPicker
             draftMinutes={draftMinutes}
-            draftLabel={formatDurationLabel(draftMinutes)}
+            draftLabel={durationMinutesLabel(draftMinutes)}
             onChangeDraft={setDraftMinutes}
             onAccept={handleAccept}
             onCancel={handleCancel}
