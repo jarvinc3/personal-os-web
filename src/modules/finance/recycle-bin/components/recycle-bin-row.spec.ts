@@ -57,6 +57,6 @@ describe("RecycleBinRow", () => {
       onRestore: noop,
     })
 
-    assert.match(html, /disabled/)
+    assert.match(html, /\sdisabled=""/)
   })
 })

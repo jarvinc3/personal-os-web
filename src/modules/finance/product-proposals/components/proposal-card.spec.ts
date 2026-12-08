@@ -120,10 +120,10 @@ function renderWithReview(proposal: EmailProductProposal): string {
 }
 
 describe("ProposalCard", () => {
-  it("muestra la institución del correo cuando la trae", () => {
+  it("muestra la institución del correo junto al tipo", () => {
     const html = renderWithReview(proposalOf())
 
-    assert.match(html, /Banco del correo/)
+    assert.match(html, /Cuenta · Banco del correo/)
   })
 
   it("no inventa una institución cuando el correo no la trae", () => {
@@ -136,7 +136,8 @@ describe("ProposalCard", () => {
 
     const html = renderWithReview(proposal)
 
-    assert.doesNotMatch(html, /Banco del correo/)
+    assert.match(html, /Cuenta<\/p>/)
+    assert.doesNotMatch(html, /Cuenta · /)
   })
 
   it("pide el tipo cuando la propuesta pendiente no lo tiene", () => {
@@ -197,6 +198,27 @@ describe("ProposalCard", () => {
 
     assert.match(html, /Ahorros/)
     assert.match(html, /5678/)
+  })
+
+  it("muestra la cuenta asociada aunque el correo diga otros datos", () => {
+    const linkedAccount: FinanceAccount = {
+      ...account,
+      name: "Cuenta de nómina",
+      accountNumberLast4: "9999",
+    }
+
+    const html = renderCard({
+      proposal: cardProposalOf({ accountId: linkedAccount.id }),
+      accounts: [linkedAccount],
+      display,
+      locale: display.locale,
+      discarding: false,
+      reviewHref: "/finance/proposals/1",
+      onDiscard: noop,
+    })
+
+    assert.match(html, /Cuenta de nómina/)
+    assert.doesNotMatch(html, /Ahorros · /)
   })
 
   it("resume la evidencia que no cabe en la card", () => {

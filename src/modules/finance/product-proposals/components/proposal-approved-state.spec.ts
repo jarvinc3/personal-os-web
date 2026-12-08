@@ -39,7 +39,7 @@ describe("ProposalApprovedState", () => {
     assert.match(html, /Volver a propuestas/)
   })
 
-  it("muestra solo el fallo mientras se reintenta", () => {
+  it("mantiene el fallo y la vuelta mientras el reintento corre", () => {
     const html = renderState({
       isApproving: true,
       approvalError: "Producto no encontrado",
@@ -48,6 +48,7 @@ describe("ProposalApprovedState", () => {
       onBack: () => {},
     })
 
+    assert.match(html, /Aprobando el producto/)
     assert.match(html, /Producto no encontrado/)
     assert.match(html, /Volver a propuestas/)
   })
