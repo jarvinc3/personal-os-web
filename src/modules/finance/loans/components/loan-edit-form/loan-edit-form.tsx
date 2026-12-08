@@ -9,7 +9,6 @@ import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useUpdateLoan } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { rateFractionToPercent } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
@@ -75,7 +74,6 @@ export function LoanEditForm({
   display,
   onDone,
 }: LoanEditFormProps) {
-  const updateMutation = useUpdateLoan()
   const { submit, isPending } = useLoanEditSubmit({ loanId: loan.id, onDone })
   const {
     control,
@@ -121,7 +119,7 @@ export function LoanEditForm({
   return (
     <>
       <FormShell
-        onSubmit={onSubmit}
+        onSubmit={() => void onSubmit()}
         submitLabel="Guardar"
         submitIcon={SaveIcon}
         isSubmitting={isPending}

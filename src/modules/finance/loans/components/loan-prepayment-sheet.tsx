@@ -1,37 +1,13 @@
 "use client"
 
-import { apiGet } from "@/src/config/api-client"
-import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { HandCoinsIcon, XIcon } from "lucide-react"
+
+import { LoanPrepaymentSection } from "@/src/modules/finance/loans/components/loan-prepayment-section"
+import { useLoanPrepaymentForm } from "@/src/modules/finance/loans/hooks/use-loan-prepayment-form"
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
-import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
-import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
-import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
-import { useLoanPrepayment } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import {
-  PREPAYMENT_MODE_EXPLANATION,
-  prepaymentPreviewLines,
-  type LoanPrepaymentPreview,
-} from "@/src/modules/finance/shared/lib/instruments/loan-prepayment"
-import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/instruments/loan-payment"
-import {
-  encodeLedgerTarget,
-  splitLedgerTarget,
-} from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import {
-  formatFinanceMoney,
-  parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money/money"
-import {
-  buildLoanPrepaymentBody,
-  type LoanPrepaymentMode,
-} from "@/src/modules/finance/shared/lib/planning/planning-payloads"
-import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
-import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import { SheetHelpAction } from "@/src/modules/help"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -39,25 +15,10 @@ import {
   DrawerContent,
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/src/shared/components/ui/field"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
+import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
+import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { appToast } from "@/src/shared/lib/feedback/app-toast"
-import {
-  CalendarClockIcon,
-  CoinsIcon,
-  HandCoinsIcon,
-  XIcon,
-} from "lucide-react"
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
 
 type LoanPrepaymentSheetProps = {
   open: boolean
@@ -82,70 +43,25 @@ export function LoanPrepaymentSheet({
   loanAccountId,
   currentInstallments,
 }: LoanPrepaymentSheetProps) {
-  const prepayment = useLoanPrepayment()
-  const { config, formatLocale } = useFinanceEnabled()
   const accountsQuery = useAccounts(open)
   const institutionsQuery = useInstitutions(open)
   const accounts = (accountsQuery.data ?? []).filter(
     (account) => account.isActive
   )
   const institutions = institutionsQuery.data ?? []
-  const [amount, setAmount] = useState("")
-  const [mode, setMode] = useState<LoanPrepaymentMode>("REDUCE_TERM")
-  const [accountId, setAccountId] = useState("")
-  const [amountError, setAmountError] = useState<string | null>(null)
   const { picker, openPicker, closeHandlerFor } = usePicker<"none" | "account">(
     "none"
   )
-  const effectiveAccountId =
-    accountId ||
-    defaultLoanPaymentAccountId({ accounts, loanAccountId, currency })
-  const parsedAmount = parseFinanceMoney(amount)
-  const display = {
+  const form = useLoanPrepaymentForm({
+    open,
+    loanId,
     currency,
-    showCents: config.display.showCents,
-    compactNumbers: config.display.compactNumbers,
-    locale: formatLocale,
-  }
-
-  const previewQuery = useQuery({
-    queryKey: ["finance", "loans", loanId, "prepayment-preview", amount, mode],
-    enabled: open && parsedAmount !== null && parsedAmount > 0,
-    queryFn: () =>
-      apiGet<LoanPrepaymentPreview>(
-        `${API_ENDPOINTS.FINANCE.LOAN_PREPAYMENTS_PREVIEW(loanId)}?amount=${parsedAmount}&mode=${mode}`
-      ),
+    penaltyPct,
+    loanAccountId,
+    currentInstallments,
+    accounts,
+    onOpenChange,
   })
-  const preview = previewQuery.data
-  const previewLines = preview
-    ? prepaymentPreviewLines({
-        preview,
-        currentInstallments,
-        mode,
-        display,
-      })
-    : []
-
-  const penalty = penaltyPct ? Number(penaltyPct) * (parsedAmount ?? 0) : 0
-
-  async function onSubmit() {
-    const payload = buildLoanPrepaymentBody({
-      amount,
-      accountId: effectiveAccountId,
-      mode,
-    })
-    if (!payload.ok) {
-      setAmountError(payload.error)
-      return
-    }
-    try {
-      await prepayment.mutateAsync({ loanId, body: payload.body })
-      appToast.success({ text1: "Abono aplicado" })
-      onOpenChange(false)
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
 
   return (
     <>
@@ -154,80 +70,33 @@ export function LoanPrepaymentSheet({
           <SheetHeader
             title="Abonar a capital"
             description={`Reduce la deuda de ${lenderName}.`}
-            pending={prepayment.isPending}
+            pending={form.isPending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.loanPrepayment} />
             }
           />
-          <SheetBody pending={prepayment.isPending}>
-            <SummarySection title="Abono" icon={HandCoinsIcon}>
-              <FinanceMoneyField
-                calculatorKey="loan-prepayment-amount"
-                label="Monto"
-                amount={amount}
-                onAmountChange={setAmount}
-                onAmountCommit={(next) => setAmount(next)}
-                amountError={amountError ?? undefined}
-                currency={currency}
-              />
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  type="button"
-                  variant={mode === "REDUCE_TERM" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => setMode("REDUCE_TERM")}
-                >
-                  <CalendarClockIcon className="size-4 shrink-0" />
-                  Reducir plazo
-                </Button>
-                <Button
-                  type="button"
-                  variant={
-                    mode === "REDUCE_INSTALLMENT" ? "default" : "outline"
-                  }
-                  size="sm"
-                  onClick={() => setMode("REDUCE_INSTALLMENT")}
-                >
-                  <CoinsIcon className="size-4 shrink-0" />
-                  Reducir cuota
-                </Button>
-              </div>
-              <FieldDescription className="text-xs">
-                {PREPAYMENT_MODE_EXPLANATION[mode]}
-              </FieldDescription>
-              <Field className="gap-1">
-                <FieldLabel className="text-sm text-muted-foreground">
-                  Cuenta de origen
-                </FieldLabel>
-                <DestinationTrigger
-                  destination={
-                    effectiveAccountId
-                      ? encodeLedgerTarget("account", effectiveAccountId)
-                      : CATALOG_NONE
-                  }
-                  accounts={accounts}
-                  cards={[]}
-                  display={display}
-                  placeholder="Elige la cuenta"
-                  onClick={() => openPicker("account")}
-                />
-                {accounts.length === 0 ? (
-                  <FieldError>Necesitas una cuenta activa.</FieldError>
-                ) : null}
-              </Field>
-              {previewLines.map((line) => (
-                <FieldDescription key={line} className="text-xs">
-                  {line}
-                </FieldDescription>
-              ))}
-              {penalty > 0 ? (
-                <FieldDescription className="text-xs">
-                  {`Penalidad estimada ${formatFinanceMoney(penalty, display)}`}
-                </FieldDescription>
-              ) : null}
-            </SummarySection>
+          <SheetBody pending={form.isPending}>
+            <LoanPrepaymentSection
+              amount={{
+                value: form.amount,
+                error: form.amountError,
+                currency,
+                onChange: form.setAmount,
+              }}
+              mode={form.mode}
+              onModeChange={form.setMode}
+              account={{
+                accounts,
+                effectiveAccountId: form.effectiveAccountId,
+                display: form.display,
+                onOpen: () => openPicker("account"),
+              }}
+              previewLines={form.previewLines}
+              penalty={form.penalty}
+              display={form.display}
+            />
           </SheetBody>
-          {!prepayment.isPending ? (
+          {form.isPending ? null : (
             <DrawerFooter className={SHEET_FOOTER_CLASS}>
               <Button
                 type="button"
@@ -240,17 +109,14 @@ export function LoanPrepaymentSheet({
               </Button>
               <Button
                 type="button"
-                disabled={prepayment.isPending}
                 className="flex-1"
-                onClick={() => void onSubmit()}
+                onClick={() => void form.submit()}
               >
-                {prepayment.isPending ? (
-                  <Spinner data-icon="inline-start" />
-                ) : null}
+                <HandCoinsIcon className="size-4 shrink-0" />
                 Abonar
               </Button>
             </DrawerFooter>
-          ) : null}
+          )}
         </DrawerContent>
         <DestinationPickerSheet
           open={picker === "account"}
@@ -258,11 +124,9 @@ export function LoanPrepaymentSheet({
           institutions={institutions}
           accounts={accounts}
           cards={[]}
-          display={display}
+          display={form.display}
           accountsOnly
-          onSelect={(next) =>
-            setAccountId(splitLedgerTarget(next).accountId ?? "")
-          }
+          onSelect={form.selectAccountDestination}
         />
       </Drawer>
     </>

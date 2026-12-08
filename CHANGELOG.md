@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.32] - 2026-12-07
+
+### Cambiado
+
+- Préstamos reparte sus hojas: el pago de cuota queda en formulario, resumen de la cuota y sección de pago; el abono a capital separa formulario y sección; el asistente de alta se divide en formulario, sincronización de valores por defecto, pasos, pie de botones y selectores.
+
+## [0.100.31] - 2026-12-07
+
+### Cambiado
+
+- Movimientos reparte el listado en ventana de meses, desplazamiento (medida de la cabecera, anclaje al mes de hoy, salto programático y seguimiento), cabecera fija, botón flotante y búsqueda con su panel; la transferencia separa objetivos, divisas, pasos guiados y guardado; los movimientos de un instrumento quedan en un hook, una barra y sus grupos; y `use-transactions.ts` deja las mutaciones del ledger en `use-ledger-mutations.ts`.
+- Suscripciones reparte la card por variantes, con marco y marca de selección propios; filtros, lista, detalle, calendario y detectados separan su estado de sus bloques; la etiqueta del método de pago y el cobro mensual pasan a las reglas de presentación con pruebas.
+- Compartidos de Finanzas: la card de categoría separa chip y fila; los campos de fecha y monto reparten pie, moneda y entrada; los selectores de categoría, moneda y destino separan búsqueda, lista, grupos, detalle y pie; la card de planificación reparte anillo, cabecera, cifras, variantes y marco; y los tipos de estado de cuenta salen a `statements.types.ts`.
+
 ## [0.100.30] - 2026-12-07
 
 ### Cambiado
