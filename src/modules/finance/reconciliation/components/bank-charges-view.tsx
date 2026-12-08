@@ -1,16 +1,19 @@
 "use client"
 
+import { Building2Icon, LandmarkIcon, TagsIcon } from "lucide-react"
+
+import { BankChargeMonths } from "@/src/modules/finance/reconciliation/components/bank-charge-months"
+import { BankChargeRows } from "@/src/modules/finance/reconciliation/components/bank-charge-rows"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useBankCharges } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
   bankChargesRange,
   moneyMagnitude,
 } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
 import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities.types"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {
   Empty,
   EmptyDescription,
@@ -18,16 +21,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Building2Icon, LandmarkIcon, TagsIcon } from "lucide-react"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemTitle,
-} from "@/src/shared/components/ui/item"
-import { cn } from "@/src/shared/lib/utils"
 
 type BankChargesViewProps = {
   enabled: boolean
@@ -86,86 +80,36 @@ export function BankChargesView({
     >
       {charges ? (
         <div className="flex flex-col gap-4">
-          <SummarySection
-            title={`Total ${year}`}
-            icon={LandmarkIcon}
-            right={
-              <span className="text-sm font-semibold tabular-nums">
-                {formatFinanceMoney(moneyMagnitude(charges.total), display)}
-              </span>
-            }
-          >
-            <div className="flex flex-col gap-2 px-2 py-1">
-              {charges.byMonth.map((month) => (
-                <div key={month.month} className="flex items-center gap-2">
-                  <span className="w-16 shrink-0 text-xs text-muted-foreground">
-                    {month.month}
-                  </span>
-                  <span
-                    className="h-2 rounded-full bg-primary/70"
-                    style={{
-                      width: `${Math.max(
-                        4,
-                        (moneyMagnitude(month.total) / maxMonth) * 100
-                      )}%`,
-                    }}
-                  />
-                  <span className="ml-auto text-xs font-medium tabular-nums">
-                    {formatFinanceMoney(moneyMagnitude(month.total), display)}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </SummarySection>
-
-          <SummarySection title="Por categoría" icon={TagsIcon}>
-            {charges.byKind.map((entry, index) => (
-              <Item
-                key={entry.kind}
-                variant="plain"
-                className={cn(
-                  "px-3",
-                  !(index === charges.byKind.length - 1) &&
-                    "border-b border-border/60"
-                )}
-              >
-                <ItemContent>
-                  <ItemTitle>
-                    {FINANCE_RECONCILIATION_KIND_LABEL[entry.kind]}
-                  </ItemTitle>
-                </ItemContent>
-                <ItemActions>
-                  <span className="text-sm font-semibold tabular-nums">
-                    {formatFinanceMoney(moneyMagnitude(entry.total), display)}
-                  </span>
-                </ItemActions>
-              </Item>
-            ))}
-          </SummarySection>
-
+          <BankChargeMonths
+            charges={charges}
+            year={year}
+            maxMonth={maxMonth}
+            display={display}
+            magnitude={moneyMagnitude}
+          />
+          <BankChargeRows
+            title="Por categoría"
+            icon={TagsIcon}
+            rows={charges.byKind.map((entry) => ({
+              key: entry.kind,
+              label: FINANCE_RECONCILIATION_KIND_LABEL[entry.kind],
+              total: entry.total,
+            }))}
+            display={display}
+            magnitude={moneyMagnitude}
+          />
           {charges.byInstitution.length > 0 ? (
-            <SummarySection title="Por banco" icon={Building2Icon}>
-              {charges.byInstitution.map((entry, index) => (
-                <Item
-                  key={entry.name}
-                  variant="plain"
-                  className={cn(
-                    "px-3",
-                    !(index === charges.byInstitution.length - 1) &&
-                      "border-b border-border/60"
-                  )}
-                >
-                  <ItemContent>
-                    <ItemTitle>{entry.name}</ItemTitle>
-                  </ItemContent>
-                  <ItemActions>
-                    <span className="text-sm font-semibold tabular-nums">
-                      {formatFinanceMoney(moneyMagnitude(entry.total), display)}
-                    </span>
-                  </ItemActions>
-                </Item>
-              ))}
-            </SummarySection>
+            <BankChargeRows
+              title="Por banco"
+              icon={Building2Icon}
+              rows={charges.byInstitution.map((entry) => ({
+                key: entry.name,
+                label: entry.name,
+                total: entry.total,
+              }))}
+              display={display}
+              magnitude={moneyMagnitude}
+            />
           ) : null}
         </div>
       ) : null}

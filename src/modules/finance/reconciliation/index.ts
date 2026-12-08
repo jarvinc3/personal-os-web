@@ -3,8 +3,6 @@ export {
   reconciliationProductHref,
   type FinanceProductTarget,
 } from "./lib/reconciliation-links"
-export {
-  ReconciliationSheet,
-  type ReconciliationSheetTarget,
-} from "./components/reconciliation-sheet"
+export { ReconciliationSheet } from "./components/reconciliation-sheet"
+export type { ReconciliationSheetTarget } from "./lib/reconciliation-target"
 export { ReconciliationsSection } from "./components/reconciliations-section"

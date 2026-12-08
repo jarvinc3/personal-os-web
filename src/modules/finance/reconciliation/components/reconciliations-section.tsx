@@ -1,7 +1,9 @@
 "use client"
 
+import { ScaleIcon } from "lucide-react"
+
+import { ReconciliationHistoryList } from "@/src/modules/finance/reconciliation/components/reconciliation-history-list"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
 import type { ReconciliationTarget } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import {
@@ -9,14 +11,11 @@ import {
   useReconciliations,
   useRestoreReconciliation,
 } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
-import { FINANCE_RECONCILIATION_KIND_LABEL } from "@/src/modules/finance/shared/types/entities.types"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import {
   Empty,
   EmptyDescription,
@@ -24,20 +23,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
-import { cn } from "@/src/shared/lib/utils"
-import { appToast } from "@/src/shared/lib/feedback/app-toast"
-import { ScaleIcon, Trash2Icon } from "lucide-react"
-import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type ReconciliationsSectionProps = {
   enabled: boolean
@@ -55,7 +42,7 @@ export function ReconciliationsSection({
   const restoreMutation = useRestoreReconciliation()
   const items = infiniteListItems(query.data)
 
-  async function onDelete(id: string) {
+  async function onDelete(id: string): Promise<void> {
     try {
       await deleteMutation.mutateAsync(id)
       showUndoToast("Conciliación borrada", () =>
@@ -106,62 +93,12 @@ export function ReconciliationsSection({
           </Empty>
         }
       >
-        <div className="overflow-hidden rounded-2xl border border-border bg-card">
-          {items.map((item, index) => (
-            <Item
-              key={item.id}
-              variant="plain"
-              className={cn(
-                "px-3",
-                index !== items.length - 1 && "border-b border-border/60"
-              )}
-            >
-              <ItemMedia variant="icon">
-                <ScaleIcon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>
-                  {formatFinanceMoney(item.realBalance, {
-                    ...display,
-                    currency: item.currency,
-                  })}
-                </ItemTitle>
-              </ItemContent>
-              <ItemActions>
-                <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
-                  {`${formatCalendarDate(item.asOfDate, display.locale)} · ${
-                    item.adjustments.length === 0
-                      ? "Sin ajustes"
-                      : item.adjustments
-                          .map(
-                            (adjustment) =>
-                              FINANCE_RECONCILIATION_KIND_LABEL[adjustment.kind]
-                          )
-                          .join(", ")
-                  }`}
-                </ItemValue>
-                <span className="text-sm font-semibold tabular-nums">
-                  {formatFinanceMoney(item.difference, {
-                    ...display,
-                    currency: item.currency,
-                    leadingSign: true,
-                  })}
-                </span>
-                {index === 0 ? (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Borrar conciliación"
-                    disabled={deleteMutation.isPending}
-                    onClick={() => void onDelete(item.id)}
-                  >
-                    <Trash2Icon className="size-4" />
-                  </Button>
-                ) : null}
-              </ItemActions>
-            </Item>
-          ))}
-        </div>
+        <ReconciliationHistoryList
+          items={items}
+          display={display}
+          isDeleting={deleteMutation.isPending}
+          onDelete={(id) => void onDelete(id)}
+        />
         <InfiniteListSentinel
           hasNextPage={query.hasNextPage}
           isFetchingNextPage={query.isFetchingNextPage}

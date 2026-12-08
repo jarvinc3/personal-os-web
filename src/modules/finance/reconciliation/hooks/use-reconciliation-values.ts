@@ -1,0 +1,62 @@
+"use client"
+
+import { useMemo, useState } from "react"
+
+import type { ReconciliationSheetTarget } from "@/src/modules/finance/reconciliation/lib/reconciliation-target"
+import { useReconciliationPreview } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { reconciliationDifference } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation"
+
+type ReconciliationValuesInput = {
+  open: boolean
+  target: ReconciliationSheetTarget
+}
+
+export function useReconciliationValues({
+  open,
+  target,
+}: ReconciliationValuesInput) {
+  const [realBalance, setRealBalance] = useState(target.balance)
+  const [asOfDate, setAsOfDate] = useState(todayDateInput())
+  const [previousTargetKey, setPreviousTargetKey] = useState(
+    `${open}:${target.kind}:${target.id}`
+  )
+
+  // Resets the sheet while rendering when it opens or the product changes.
+  const targetKey = `${open}:${target.kind}:${target.id}`
+  if (targetKey !== previousTargetKey) {
+    setPreviousTargetKey(targetKey)
+    setRealBalance(target.balance)
+    setAsOfDate(todayDateInput())
+  }
+
+  const previewBody = useMemo(() => {
+    const parsed = parseFinanceMoney(realBalance)
+    if (parsed === null || !asOfDate) {
+      return null
+    }
+    return {
+      ...(target.kind === "account"
+        ? { accountId: target.id }
+        : { cardId: target.id }),
+      ...(target.kind === "card" ? { currency: target.currency } : {}),
+      asOfDate,
+      realBalance: parsed,
+    }
+  }, [realBalance, asOfDate, target])
+  const previewQuery = useReconciliationPreview(open, previewBody)
+  const appBalance = previewQuery.data?.appBalance ?? target.balance
+  const difference = reconciliationDifference(appBalance, realBalance)
+
+  return {
+    realBalance,
+    setRealBalance,
+    asOfDate,
+    setAsOfDate,
+    previewBody,
+    previewQuery,
+    appBalance,
+    difference,
+  }
+}

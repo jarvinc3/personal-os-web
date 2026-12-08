@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.34] - 2026-12-07
+
+### Cambiado
+
+- Patrimonio, integridad y conciliación reparten sus bloques: la sección por moneda separa activos y deudas; los avisos de descuadre y sin conciliar quedan con su confirmación de recálculo; las conciliaciones separan saldo, reparto e historial, y los cargos bancarios reparten meses y filas por categoría y banco.
+
 ## [0.100.33] - 2026-12-07
 
 ### Cambiado
