@@ -91,7 +91,7 @@ function withBrowserStorage<T>(run: () => T): T {
 }
 
 describe("wallet-front-persistence in the browser", () => {
-  it("guarda y lee la llave en el sessionStorage del navegador", () => {
+  it("reads and writes the key through the browser sessionStorage", () => {
     const saved = withBrowserStorage(() => {
       writeFrontItemKey("cash:cash-1")
       return readFrontItemKey()
