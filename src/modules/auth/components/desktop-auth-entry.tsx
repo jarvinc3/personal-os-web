@@ -12,7 +12,6 @@ type AuthMode = "login" | "register"
 const DESKTOP_LOGIN_FORM_ID = "desktop-login-form"
 const DESKTOP_REGISTER_FORM_ID = "desktop-register-form"
 
-/** Columna de escritorio: alterna ingreso y alta con su pie de acciones. */
 export function DesktopAuthEntry({ auth }: { auth: AuthActions }) {
   const [authMode, setAuthMode] = useState<AuthMode>("login")
   const { loginMutation, loginWithGoogleMutation, registerMutation } = auth

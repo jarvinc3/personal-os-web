@@ -12,7 +12,6 @@ type AuthFormErrorProps = {
   message: string
 }
 
-/** Fallo del submit del formulario de sesión, encima del pie de acciones. */
 export function AuthFormError({ title, message }: AuthFormErrorProps) {
   return (
     <Alert variant="destructive" className="mt-4">

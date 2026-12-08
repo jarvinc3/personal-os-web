@@ -105,7 +105,7 @@ type BootstrapRunner = {
   clearSessionIfMounted: () => void
 }
 
-/** Respaldo del primer montaje: pide la sesión guardada y cierra el gate. */
+/** El gate no puede quedarse cerrado si la sesión guardada nunca llega. */
 async function runFallbackBootstrap(
   supabase: StartAuthBootstrapInput["supabase"],
   runner: BootstrapRunner
@@ -129,9 +129,8 @@ async function runFallbackBootstrap(
 }
 
 /**
- * Arranca el bootstrap de sesión y devuelve cómo detenerlo. Vive fuera del hook
- * para que el efecto solo monte y desmonte: los refs cruzan el desmontaje a
- * propósito, así un doble montaje no repite la sesión inicial.
+ * Vive fuera del hook para que el efecto solo monte y desmonte: los refs cruzan
+ * el desmontaje a propósito, así un doble montaje no repite la sesión inicial.
  */
 export function startAuthBootstrap({
   supabase,

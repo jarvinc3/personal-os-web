@@ -13,7 +13,6 @@ type RegisterPasswordFieldsProps = {
   errorMessages: { password?: string; confirmPassword?: string }
 }
 
-/** Las dos contraseñas del alta: la nueva y su confirmación. */
 export function RegisterPasswordFields({
   control,
   isLocked,

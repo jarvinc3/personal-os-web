@@ -29,7 +29,6 @@ type AuthTextFieldProps<TValues extends StringFieldValues> = {
   onEnter?: () => void
 }
 
-/** Campo de texto del ingreso y del alta: etiqueta, icono, dato y error. */
 export function AuthTextField<TValues extends StringFieldValues>({
   field,
   inputId,

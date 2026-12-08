@@ -26,7 +26,6 @@ type AuthPasswordFieldProps<TValues extends StringFieldValues> = {
   inputRef?: RefObject<HTMLInputElement | null>
 }
 
-/** Contraseña con su propio botón para mostrarla u ocultarla. */
 export function AuthPasswordField<TValues extends StringFieldValues>({
   field,
   inputId,

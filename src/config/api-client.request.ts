@@ -97,7 +97,7 @@ async function buildRequestHeaders({
   return headers
 }
 
-/** Convierte una respuesta de error del API en `ApiError` y avisa del 401. */
+/** Avisa del 401 salvo que la llamada lo silencie; el resto solo se lanza. */
 async function throwForFailedResponse({
   response,
   path,
