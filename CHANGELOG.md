@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.48] - 2026-12-08
+
+### Agregado
+
+- El chat del agente avisa cuando se alcanza el tope diario de mensajes del back (`429` con `code: AI_CHAT_DAILY_LIMIT_REACHED`): «Llegaste al límite de hoy», con la invitación a seguir mañana y sin botón de reintentar, porque el turno no se arregla repitiéndolo. El mismo texto aparece si el código llega en el evento `error` del stream. El resto de los `429` conserva el aviso de espera corta y su reintento.
+- El aviso de error del chat respeta `isRetryable`: un fallo que no se arregla reintentando ya no ofrece «Reintentar».
+- `openapi/swagger-spec.json` se sincroniza con el contrato del back, que publica la respuesta `429` del límite.
+
 ## [0.100.47] - 2026-12-08
 
 ### Cambiado
