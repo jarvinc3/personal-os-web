@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.39] - 2026-12-07
+
+### Cambiado
+
+- Novedades suma pruebas de la caché y del aviso entre pestañas de la versión vista, y de la lista de cambios con el resumen en singular y en plural.
+
 ## [0.100.38] - 2026-12-07
 
 ### Cambiado
