@@ -2,19 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.29] - 2026-12-07
+
+### Cambiado
+
+- Keep Awake reparte la sesión de bloqueo: el candado de pantalla, la persistencia, el contexto compartido, el ciclo de vida, la recuperación y el relevo entre pestañas viven en `lib/wake-lock/`.
+- El estado del temporizador se separa de los textos de cada fase en `session-copy.ts`, y el hook del bloqueo se divide en sesión, miniplayer, comandos y reloj, con la pantalla en sus grupos de estado y temporizador.
+
 ## [0.100.28] - 2026-12-07
 
 ### Cambiado
 
 - Cobros reparte sus tres hojas: el alta y edición quedan con su formulario, la identidad y los montos en piezas propias; el registro de cobro separa importes, cuenta y el sobrante con su elección; compartir cobros divide deudor, resumen, link y la confirmación de revocar. La vista pública del link reparte el estado no disponible y la lista de cobros.
 - La conversión de un cobro a valores del formulario pasa a `lib/receivable-form-values.ts` con pruebas.
-
-## [0.100.27] - 2026-12-07
-
-### Cambiado
-
-- Keep Awake reparte la sesion de bloqueo: el candado de pantalla, la persistencia, el contexto compartido, el ciclo de vida, la recuperacion y el relevo entre pestanas viven en .
-- El estado del temporizador se separa de los textos de cada fase (), y el hook del bloqueo se divide en sesion, miniplayer, comandos y reloj, con la pantalla en sus grupos de estado y temporizador.
 
 ## [0.100.26] - 2026-12-07
 
