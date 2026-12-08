@@ -558,3 +558,55 @@ describe("cash institution ring", () => {
     assert.equal(slice?.percentLabel, "100% deuda")
   })
 })
+
+describe("buildRingStackSlices details", () => {
+  it("keeps the institution logo and color", () => {
+    const [slice] = buildRingStackSlices(
+      [
+        institutionItem({
+          id: "inst-logo",
+          name: "Banco",
+          netWorth: "100",
+          logoUrl: " https://logo.example/b.png ",
+          color: " #111111 ",
+        }),
+      ],
+      display
+    )
+    assert.equal(slice?.logoUrl, "https://logo.example/b.png")
+    assert.equal(slice?.color, "#111111")
+  })
+
+  it("leaves the ring out when every total is in another currency", () => {
+    const slices = buildRingStackSlices(
+      [
+        institutionItem({
+          id: "inst-usd",
+          name: "Banco en dólares",
+          netWorth: "100",
+          currency: "USD",
+        }),
+      ],
+      display
+    )
+    assert.deepEqual(slices, [])
+  })
+
+  it("reads an unreadable amount as zero and says the balance cannot be measured", () => {
+    const item = {
+      ...institutionItem({
+        id: "inst-raro",
+        name: "Banco raro",
+        netWorth: "nope",
+        totalAssets: "nope",
+        totalLiabilities: "nope",
+      }),
+      status: "PARTIAL" as const,
+    }
+    const [slice] = buildRingStackSlices([item], display)
+    assert.equal(slice?.assetsValue, 0)
+    assert.equal(slice?.debtValue, 0)
+    assert.equal(slice?.signedValue, 0)
+    assert.equal(slice?.amountLabel, "Balance incompleto")
+  })
+})

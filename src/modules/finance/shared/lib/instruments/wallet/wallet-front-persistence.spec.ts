@@ -70,3 +70,32 @@ describe("wallet-front-persistence", () => {
     })
   })
 })
+
+function withBrowserStorage<T>(run: () => T): T {
+  const store = new Map<string, string>()
+  const browser = {
+    sessionStorage: {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        store.set(key, value)
+      },
+    },
+  }
+  const globalWithWindow = globalThis as { window?: unknown }
+  globalWithWindow.window = browser
+  try {
+    return run()
+  } finally {
+    delete globalWithWindow.window
+  }
+}
+
+describe("wallet-front-persistence in the browser", () => {
+  it("guarda y lee la llave en el sessionStorage del navegador", () => {
+    const saved = withBrowserStorage(() => {
+      writeFrontItemKey("cash:cash-1")
+      return readFrontItemKey()
+    })
+    assert.equal(saved, "cash:cash-1")
+  })
+})
