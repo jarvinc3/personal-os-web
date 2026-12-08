@@ -116,3 +116,29 @@ describe("buildCardFormPreview", () => {
     assert.equal(preview.card.network, null)
   })
 })
+
+describe("buildCardFormPreview con datos incompletos", () => {
+  it("una tarjeta de debito sin monto legible queda en cero", () => {
+    const preview = buildCardFormPreview({
+      ...baseInput,
+      type: "DEBIT",
+      balances: [{ currency: "DOP", balance: "", creditLimit: "" }],
+    })
+
+    assert.equal(preview.balances[0]?.balance, "0")
+    assert.equal(preview.balances[0]?.availableCredit, null)
+  })
+
+  it("sin tarjeta previa ni ultimos digitos usa la tarjeta de reserva", () => {
+    const preview = buildCardFormPreview({
+      ...baseInput,
+      card: null,
+      lastFour: "",
+      type: "CREDIT",
+      balances: [],
+    })
+
+    assert.equal(preview.card.id, "preview")
+    assert.equal(preview.card.lastFour, null)
+  })
+})

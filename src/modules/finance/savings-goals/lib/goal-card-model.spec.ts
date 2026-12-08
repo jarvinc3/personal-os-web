@@ -56,3 +56,11 @@ describe("goalCardModel", () => {
     assert.equal(model.currentLabel, "—")
   })
 })
+
+describe("meta sin fecha", () => {
+  it("una meta sin fecha limite no agrega el aviso de fecha", () => {
+    const model = goalCardModel({ ...GOAL, targetDate: null }, DISPLAY)
+
+    assert.doesNotMatch(String(model.caption), /Para /)
+  })
+})

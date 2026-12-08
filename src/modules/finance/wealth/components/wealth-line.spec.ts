@@ -205,6 +205,78 @@ describe("WealthLine", () => {
     assert.match(html, /Sin fecha de vencimiento/)
   })
 
+  it("con una tarjeta cargada pinta su card de deuda", () => {
+    const card = {
+      id: "card-1",
+      institutionId: "inst-1",
+      institutionName: "Banco",
+      accountId: null,
+      accountName: null,
+      name: "Visa Oro",
+      type: "CREDIT",
+      network: "VISA",
+      lastFour: "1234",
+      statementClosingDay: 20,
+      paymentDueDay: 5,
+      nextStatementDate: null,
+      nextPaymentDueDate: null,
+      color: null,
+      isActive: true,
+      balances: [],
+    } as FinanceBalanceSheetLine["entity"]
+    const html = render({
+      item: line({
+        id: "card-1",
+        kind: "CREDIT_CARD",
+        name: "Visa Oro",
+        institutionId: "inst-1",
+        balance: "500.00",
+        entity: card,
+      }),
+      isLast: true,
+    })
+
+    assert.match(html, /Visa Oro/)
+    assert.match(html, /Deuda/)
+  })
+
+  it("con un prestamo cargado pinta su avance", () => {
+    const loan = {
+      id: "loan-1",
+      institutionId: null,
+      accountId: null,
+      disbursementAccountId: null,
+      name: null,
+      lenderName: "Banco Uno",
+      originalAmount: "1000.00",
+      currentBalance: "500.00",
+      currency: "DOP",
+      installmentAmount: "100.00",
+      installmentFreq: "MONTHLY",
+      totalInstallments: 10,
+      paidInstallments: 5,
+      nextDueDate: "2026-11-05T12:00:00.000Z",
+      interestRate: "0.24",
+      rateType: "FIXED",
+      insuranceAmount: null,
+      prepaymentPenaltyPct: null,
+      notes: null,
+      isActive: true,
+    } as FinanceBalanceSheetLine["entity"]
+    const html = render({
+      item: line({
+        id: "loan-1",
+        kind: "LOAN",
+        name: "Préstamo carro",
+        balance: "500.00",
+        entity: loan,
+      }),
+      isLast: true,
+    })
+
+    assert.match(html, /Banco Uno/)
+  })
+
   it("un cobro sin producto cargado arma la fila con su descripcion", () => {
     const html = render({
       item: line({ description: "Ahorro principal" }),

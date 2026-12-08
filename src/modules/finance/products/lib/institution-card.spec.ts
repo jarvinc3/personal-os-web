@@ -110,3 +110,19 @@ describe("buildInstitutionCard", () => {
     assert.match(card.balanceLines[1]?.amount ?? "", /10\.00/)
   })
 })
+
+describe("color de reserva", () => {
+  it("una institucion sin color usa el verde de la app", () => {
+    const [item] = buildInstitutionStackItems({
+      institutions: [{ ...institution, color: null }],
+      accounts: [],
+      cards: [],
+      loans: [],
+      positions: [],
+    })
+
+    const card = buildInstitutionCard(item!, display)
+
+    assert.equal(card.color, "#1B4332")
+  })
+})

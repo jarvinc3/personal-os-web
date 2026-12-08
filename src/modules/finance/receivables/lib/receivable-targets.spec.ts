@@ -72,6 +72,33 @@ describe("receivableTargets", () => {
     assert.equal(targets[0].pending, 2000)
   })
 
+  it("toma como cero los montos que no se pueden leer", () => {
+    const targets = receivableTargets({
+      receivables: [
+        receivable({
+          id: "r-1",
+          paidAmount: "",
+          creditBalance: "",
+          writtenOffAmount: "",
+        }),
+      ],
+      currentId: null,
+      currency: "DOP",
+    })
+
+    assert.deepEqual(targets, [{ id: "r-1", debtorName: "Ana", pending: 3000 }])
+  })
+
+  it("descarta el cobro cuyo monto principal no se puede leer", () => {
+    const targets = receivableTargets({
+      receivables: [receivable({ id: "r-1", amount: "" })],
+      currentId: null,
+      currency: "DOP",
+    })
+
+    assert.deepEqual(targets, [])
+  })
+
   it("does not filter by currency when none is given", () => {
     const targets = receivableTargets({
       receivables: [

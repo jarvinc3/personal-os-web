@@ -192,3 +192,17 @@ describe("financeModulePatchFromFormValues", () => {
     })
   })
 })
+
+describe("dias de pago del ingreso fijo", () => {
+  it("rechaza un dia que no existe en el calendario", () => {
+    assert.equal(
+      financeModuleSchema.safeParse({
+        ...validFinance,
+        fixedIncomeEnabled: true,
+        fixedIncomeAmount: "45000",
+        fixedIncomePayDays: "0, 15",
+      }).success,
+      false
+    )
+  })
+})

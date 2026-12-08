@@ -261,3 +261,25 @@ describe("publicShareCountCaption", () => {
     assert.equal(publicShareCountCaption(3), "3 cobros")
   })
 })
+
+describe("montos que no se pueden leer", () => {
+  it("el pendiente ilegible cuenta como cero", () => {
+    const rows = publicSharePendingTotals(
+      [{ currency: "DOP", pending: "" }],
+      DISPLAY
+    )
+
+    assert.equal(rows[0]?.pending, 0)
+  })
+
+  it("sin monto base el avance queda en cero", () => {
+    assert.equal(publicShareItemProgress(item({ amount: "", paid: "100" })), 0)
+  })
+
+  it("un pendiente ilegible se lee como cobro completo", () => {
+    assert.match(
+      publicShareItemCaption(item({ pending: "" }), DISPLAY),
+      /Cobro completo/
+    )
+  })
+})

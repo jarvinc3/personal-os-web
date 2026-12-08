@@ -66,3 +66,9 @@ describe("resolveCategoryType", () => {
     assert.equal(resolveCategoryType("CREDIT"), "INCOME")
   })
 })
+
+describe("tipo sin categoria", () => {
+  it("una transferencia no resuelve categoria y avisa", () => {
+    assert.throws(() => resolveCategoryType("TRANSFER"), /sin categoría/)
+  })
+})

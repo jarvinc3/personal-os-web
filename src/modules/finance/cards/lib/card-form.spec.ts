@@ -63,6 +63,16 @@ describe("cardSchema", () => {
     )
   })
 
+  it("acepta un limite sin saldo cuando la fila trae el limite", () => {
+    assert.equal(
+      cardSchema.safeParse({
+        ...validCard,
+        balances: [{ currency: "DOP", balance: "", creditLimit: "100000" }],
+      }).success,
+      true
+    )
+  })
+
   it("rejects a credit row with a balance but no limit", () => {
     assert.equal(
       cardSchema.safeParse({
@@ -114,6 +124,16 @@ describe("cardCreateBalanceRows", () => {
 
     assert.deepEqual(rows, [
       { currency: "DOP", balance: "100000", creditLimit: "100000" },
+    ])
+  })
+
+  it("deja la fila igual cuando el limite no se puede leer", () => {
+    const rows = cardCreateBalanceRows(
+      creditCard([{ currency: "DOP", balance: "25000", creditLimit: "abc" }])
+    )
+
+    assert.deepEqual(rows, [
+      { currency: "DOP", balance: "25000", creditLimit: "abc" },
     ])
   })
 

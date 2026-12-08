@@ -58,6 +58,12 @@ describe("receivableCardModel", () => {
     assert.match(String(model.caption), /Vence /)
   })
 
+  it("un cobro sin fecha de vencimiento no agrega el aviso", () => {
+    const model = receivableCardModel({ ...RECEIVABLE, dueDate: null }, DISPLAY)
+
+    assert.doesNotMatch(String(model.caption), /Vence/)
+  })
+
   it("marks a paid receivable as complete", () => {
     const model = receivableCardModel(
       { ...RECEIVABLE, status: "PAID", paidAmount: "10000" },
@@ -104,5 +110,25 @@ describe("sharedReceivableCardModel", () => {
     assert.equal(model.tone, "success")
     assert.equal(model.progress, 100)
     assert.match(String(model.caption), /Cobro completo/)
+  })
+})
+
+describe("estados que la app no conoce", () => {
+  it("un cobro con estado desconocido muestra el codigo tal cual", () => {
+    const model = receivableCardModel(
+      { ...RECEIVABLE, status: "DISPUTED" as FinanceReceivableStatus },
+      DISPLAY
+    )
+
+    assert.equal(model.badge.label, "DISPUTED")
+  })
+
+  it("un cobro compartido con estado desconocido muestra el codigo tal cual", () => {
+    const model = sharedReceivableCardModel(
+      { ...SHARED_ITEM, status: "DISPUTED" as FinanceReceivableStatus },
+      DISPLAY
+    )
+
+    assert.equal(model.badge.label, "DISPUTED")
   })
 })

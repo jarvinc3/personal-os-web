@@ -51,3 +51,38 @@ describe("cardBalanceSchema", () => {
     )
   })
 })
+
+describe("campos de saldo opcionales", () => {
+  it("un limite vacio pasa como opcional", () => {
+    assert.equal(
+      cardBalanceSchema.safeParse({
+        currency: "DOP",
+        balance: "100",
+        creditLimit: "",
+      }).success,
+      true
+    )
+  })
+
+  it("un limite con monto valido tambien pasa", () => {
+    assert.equal(
+      cardBalanceSchema.safeParse({
+        currency: "DOP",
+        balance: "100",
+        creditLimit: "5000",
+      }).success,
+      true
+    )
+  })
+
+  it("un limite que no es un monto se rechaza", () => {
+    assert.equal(
+      cardBalanceSchema.safeParse({
+        currency: "DOP",
+        balance: "100",
+        creditLimit: "mil",
+      }).success,
+      false
+    )
+  })
+})

@@ -24,6 +24,30 @@ describe("toCardFormValues", () => {
     ])
   })
 
+  it("completa institucion, cuenta, red y ultimos digitos cuando faltan", () => {
+    const values = toCardFormValues({
+      card: {
+        name: "Visa principal",
+        type: "DEBIT",
+        institutionId: null,
+        accountId: null,
+        network: null,
+        lastFour: null,
+        statementClosingDay: 15,
+        paymentDueDay: 25,
+        color: null,
+        balances: [{ currency: "DOP", availableCredit: "0.00" }],
+      } as unknown as FinanceCard,
+      defaultCurrency: "DOP",
+      defaultInstitutionId: "institution-1",
+    })
+
+    assert.equal(values.institutionId, "institution-1")
+    assert.equal(values.accountId, CATALOG_NONE)
+    assert.equal(values.network, "VISA")
+    assert.equal(values.lastFour, "")
+  })
+
   it("reads the card, its cycle days and the first balance currency", () => {
     const values = toCardFormValues({
       card: {

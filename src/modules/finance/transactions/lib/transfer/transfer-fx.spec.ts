@@ -100,3 +100,17 @@ describe("transfer rate formatting", () => {
     )
   })
 })
+
+describe("tasa que no se puede leer", () => {
+  it("una tasa ilegible se muestra como raya", () => {
+    assert.equal(
+      transferRateLabel({
+        rate: "",
+        sourceCurrency: "DOP",
+        destinationCurrency: "USD",
+        locale: "es-DO",
+      }),
+      "—"
+    )
+  })
+})

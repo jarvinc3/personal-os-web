@@ -179,3 +179,19 @@ describe("formatPlanningTabTotal", () => {
     assert.equal(total, "DOP $0.00")
   })
 })
+
+describe("entradas sin moneda", () => {
+  it("descarta una meta con la moneda en blanco", () => {
+    const total = formatPlanningTabTotal({
+      tab: "savings",
+      input: totalsInput({
+        savings: [
+          savingsGoal({ id: "a", currentAmount: "500", currency: "  " }),
+        ],
+      }),
+      display: DISPLAY,
+    })
+
+    assert.equal(total, "DOP $0.00")
+  })
+})

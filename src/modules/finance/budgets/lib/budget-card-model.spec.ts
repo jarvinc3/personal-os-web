@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.types.ts"
-import { budgetCardModel } from "./budget-card-model.ts"
+import { budgetCardModel, budgetCategoryLabel } from "./budget-card-model.ts"
 
 const DISPLAY = {
   currency: "DOP",
@@ -86,5 +86,38 @@ describe("budgetCardModel", () => {
     assert.equal(model.progress, null)
     assert.equal(model.currentLabel, "—")
     assert.equal(model.tone, "info")
+  })
+})
+
+describe("cabecera del presupuesto", () => {
+  it("sin nombre ni categoria usa el titulo de reserva", () => {
+    assert.equal(
+      budgetCategoryLabel({
+        ...BUDGET,
+        name: null,
+        categoryId: null,
+        category: null,
+        categories: [],
+      } as unknown as FinanceBudget),
+      "Categoría"
+    )
+  })
+
+  it("sin umbral guardado se compara contra el ochenta por ciento", () => {
+    const model = budgetCardModel(
+      { ...BUDGET, alertThresholdPct: null, amountSpent: "8500" },
+      DISPLAY
+    )
+
+    assert.equal(model.tone, "warning")
+  })
+
+  it("un periodo que la app no conoce se muestra tal cual", () => {
+    const model = budgetCardModel(
+      { ...BUDGET, periodType: "FORTNIGHTLY" } as unknown as FinanceBudget,
+      DISPLAY
+    )
+
+    assert.match(model.caption ?? "", /FORTNIGHTLY/)
   })
 })

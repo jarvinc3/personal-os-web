@@ -92,3 +92,39 @@ describe("describeFinanceSettingsSheet", () => {
     )
   })
 })
+
+describe("valores que la app no reconoce", () => {
+  it("un periodo de panel desconocido se resume como mes", () => {
+    assert.equal(
+      describeFinanceSettingsSheet({
+        id: "display",
+        config: { ...config, dashboardPeriod: "trimestre" },
+        accounts: ACCOUNTS,
+      }),
+      "Mes"
+    )
+  })
+
+  it("el ingreso fijo apagado lo dice", () => {
+    assert.equal(
+      describeFinanceSettingsSheet({
+        id: "fixedIncome",
+        config: { ...config, fixedIncome: { enabled: false } },
+        accounts: ACCOUNTS,
+      }),
+      "Desactivado"
+    )
+  })
+
+  it("una hoja sin resumen falla en vez de inventarlo", () => {
+    assert.throws(
+      () =>
+        describeFinanceSettingsSheet({
+          id: "invented" as never,
+          config,
+          accounts: ACCOUNTS,
+        }),
+      /Hoja de Ajustes no manejada: invented/
+    )
+  })
+})

@@ -1,0 +1,99 @@
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
+
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
+import { ImportReviewCard } from "@/src/modules/finance/imports-review/components/import-review-card"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entities.types"
+
+const DISPLAY: FinanceMoneyDisplay = {
+  currency: "DOP",
+  showCents: true,
+  compactNumbers: false,
+  locale: "es-DO",
+}
+
+function item(overrides: Partial<ImportReviewItem> = {}): ImportReviewItem {
+  return {
+    id: "review-1",
+    signalId: "signal-1",
+    sourceEmailMessageId: "message-1",
+    reviewReason: "MERCHANT_UNKNOWN",
+    createdAt: "2026-10-14T12:00:00.000Z",
+    updatedAt: "2026-10-14T12:00:00.000Z",
+    candidate: {
+      amount: 580.5,
+      currency: "DOP",
+      transactionDate: "2026-10-13T00:00:00.000Z",
+      suggestedTransactionDate: null,
+      merchant: "Netflix",
+      bankReference: "REF-1",
+      movementClass: "CARD_PURCHASE",
+      last4: "1234",
+      accountNumberLast4: null,
+    },
+    ...overrides,
+  }
+}
+
+function render(review: ImportReviewItem): string {
+  return renderToStaticMarkup(
+    createElement(ImportReviewCard, { item: review, display: DISPLAY })
+  )
+}
+
+describe("ImportReviewCard", () => {
+  it("muestra el movimiento detectado con su importe y sus datos", () => {
+    const html = render(item())
+
+    assert.match(html, /Netflix/)
+    assert.match(html, /580\.50/)
+    assert.match(html, /Referencia/)
+    assert.match(html, /En revisión desde/)
+  })
+
+  it("sin movimiento reconocido titula el correo", () => {
+    const html = render(
+      item({
+        candidate: {
+          ...item().candidate,
+          movementClass: null,
+          merchant: null,
+          bankReference: null,
+          transactionDate: null,
+          suggestedTransactionDate: null,
+        },
+      })
+    )
+
+    assert.match(html, /Movimiento del correo/)
+  })
+
+  it("un correo sin fecha ni comercio no deja filas vacias", () => {
+    const html = render(
+      item({
+        candidate: {
+          ...item().candidate,
+          transactionDate: null,
+          suggestedTransactionDate: null,
+          merchant: null,
+          bankReference: null,
+          last4: null,
+          accountNumberLast4: null,
+          amount: null,
+          currency: null,
+        },
+      })
+    )
+
+    assert.doesNotMatch(html, /<dl/)
+    assert.doesNotMatch(html, /Comercio/)
+    assert.doesNotMatch(html, /580\.50/)
+  })
+
+  it("sin fecha de recepcion no agrega el aviso de revision", () => {
+    assert.doesNotMatch(render(item({ createdAt: "" })), /En revisión desde/)
+  })
+})

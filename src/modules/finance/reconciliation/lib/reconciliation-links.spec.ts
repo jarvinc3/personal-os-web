@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { reconciliationProductHref } from "./reconciliation-links.ts"
+import {
+  productDetailHref,
+  reconciliationProductHref,
+} from "./reconciliation-links.ts"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -97,6 +100,19 @@ describe("reconciliationProductHref", () => {
       reconciliationProductHref({
         item: { kind: "account", accountId: "acc-z", cardId: null },
         ...products,
+      }),
+      null
+    )
+  })
+})
+
+describe("destino sin cuenta", () => {
+  it("sin producto asociado no hay detalle al que ir", () => {
+    assert.equal(
+      productDetailHref({
+        target: { accountId: null, cardId: null },
+        accounts: [account],
+        cards: [],
       }),
       null
     )

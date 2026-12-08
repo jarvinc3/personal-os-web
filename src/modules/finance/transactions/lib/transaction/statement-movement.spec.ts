@@ -56,6 +56,17 @@ describe("fromStatementLine", () => {
     assert.equal(row.currency, "USD")
   })
 
+  it("falls back to the movement amount when the ledger fields are absent", () => {
+    const row = fromStatementLine({
+      ...line,
+      ledgerAmount: undefined as unknown as string,
+      ledgerCurrency: undefined as unknown as string,
+    })
+
+    assert.equal(row.amount, "1200.00")
+    assert.equal(row.currency, "USD")
+  })
+
   it("falls back to the movement amount when the ledger currency is missing", () => {
     const row = fromStatementLine({ ...line, ledgerCurrency: "" })
 

@@ -63,3 +63,17 @@ describe("defaultContributionAccountId", () => {
     )
   })
 })
+
+describe("saldo libre que no se puede leer", () => {
+  it("una cuenta con saldo ilegible no se propone", () => {
+    const id = defaultContributionAccountId({
+      accounts: [
+        account({ id: "acc-1", freeBalance: null as unknown as string }),
+        account({ id: "acc-2", freeBalance: "50" }),
+      ],
+      goalAccountId: "acc-1",
+    })
+
+    assert.equal(id, "acc-2")
+  })
+})

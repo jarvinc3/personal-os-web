@@ -100,3 +100,16 @@ describe("buildAccountPreview", () => {
     assert.equal(preview.balance, "0")
   })
 })
+
+describe("borrador con datos incompletos", () => {
+  it("al editar sin cuenta cargada el saldo empieza en cero", () => {
+    const preview = buildAccountPreview({
+      account: null,
+      isEdit: true,
+      values: VALUES,
+      institution: null,
+    })
+
+    assert.equal(preview.balance, "0")
+  })
+})
