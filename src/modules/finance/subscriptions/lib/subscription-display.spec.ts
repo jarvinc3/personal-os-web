@@ -9,6 +9,8 @@ import type {
 import {
   SUBSCRIPTION_DETAIL_TABS,
   billingCycleLabel,
+  isMonthlyCharge,
+  paymentMethodLabel,
   subscriptionAlertReviewTarget,
   subscriptionAlertView,
   subscriptionCardState,
@@ -115,6 +117,46 @@ describe("billingCycleLabel", () => {
     assert.equal(billingCycleLabel("MONTHLY", 1), "Mensual")
     assert.equal(billingCycleLabel("MONTHLY", 2), "Mensual cada 2")
     assert.equal(billingCycleLabel("YEARLY", 1), "Anual")
+  })
+})
+
+describe("isMonthlyCharge", () => {
+  it("only marks a single-month cycle as the monthly charge", () => {
+    assert.equal(isMonthlyCharge(subscription()), true)
+    assert.equal(
+      isMonthlyCharge(
+        subscription({ billingCycle: "MONTHLY", billingInterval: 3 })
+      ),
+      false
+    )
+    assert.equal(
+      isMonthlyCharge(subscription({ billingCycle: "YEARLY" })),
+      false
+    )
+  })
+})
+
+describe("paymentMethodLabel", () => {
+  it("joins the name with the last four digits when there are any", () => {
+    assert.equal(
+      paymentMethodLabel(
+        subscription({
+          paymentMethod: {
+            type: "CARD",
+            id: "card-1",
+            name: "Visa Oro",
+            institution: "Banco Popular",
+            last4: "1234",
+            logoUrl: null,
+          },
+        })
+      ),
+      "Visa Oro ••1234"
+    )
+  })
+
+  it("returns null when the subscription has no payment method", () => {
+    assert.equal(paymentMethodLabel(subscription()), null)
   })
 })
 

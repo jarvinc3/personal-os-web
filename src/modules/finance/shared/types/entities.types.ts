@@ -1,5 +1,6 @@
 export * from "./entities/transactions.types.ts"
 export * from "./entities/accounts.types.ts"
+export * from "./entities/statements.types.ts"
 export * from "./entities/planning.types.ts"
 export * from "./entities/merchant-recurring.types.ts"
 export * from "./entities/subscriptions.types.ts"

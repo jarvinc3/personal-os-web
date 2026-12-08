@@ -1,56 +1,20 @@
 "use client"
 
-import { FinanceBudgetsList } from "@/src/modules/finance/budgets"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { usePlanningList } from "@/src/modules/finance/planning/hooks/use-planning-list"
+import { PlanningCreateFab } from "@/src/modules/finance/planning/components/planning-create-fab"
+import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
+import { PlanningTabsPanels } from "@/src/modules/finance/planning/components/planning-tabs-panels"
+import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
+import type { PlanningTab } from "@/src/modules/finance/planning/lib/planning-tabs"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
-  debtorFirstName,
-  formatSharePendingTotals,
-  ReceivableShareSheet,
   ReceivableSheet,
-  shareSelectionDebtor,
-  shareSelectionTotals,
-  shareableReceivables,
+  ReceivableShareSheet,
 } from "@/src/modules/finance/receivables"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals"
-import { financeSectionTitle } from "@/src/modules/finance/shared/constants/nav"
-import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
-import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
-import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
-import { useReceivables } from "@/src/modules/finance/shared/hooks/planning/use-receivables"
-import { useSavingsGoals } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
-import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
-import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { visibleReceivables } from "@/src/modules/finance/shared/lib/planning/planning-lists"
-import { PlanningCreateFab } from "@/src/modules/finance/planning/components/planning-create-fab"
-import { PlanningLoansTab } from "@/src/modules/finance/planning/components/planning-loans-tab"
-import { PlanningReceivablesTab } from "@/src/modules/finance/planning/components/planning-receivables-tab"
-import { PlanningSavingsTab } from "@/src/modules/finance/planning/components/planning-savings-tab"
-import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
-import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
-import { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
-import {
-  debtorSelectionIds,
-  selectedReceivables,
-  SHARE_ALL_LABEL,
-  shareSelectionTitle,
-} from "@/src/modules/finance/planning/lib/receivable-share-mode"
-import {
-  isPlanningTab,
-  type PlanningTab,
-} from "@/src/modules/finance/planning/lib/planning-tabs"
-import { Button } from "@/src/shared/components/ui/button"
-import { Tabs, TabsContent } from "@/src/shared/components/ui/tabs"
-import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Tabs } from "@/src/shared/components/ui/tabs"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
-import { UsersIcon, XIcon } from "lucide-react"
-import { usePathname } from "next/navigation"
-import { useMemo } from "react"
 
 type FinancePlanningListProps = {
   enabled: boolean
@@ -67,237 +31,90 @@ export function FinancePlanningList({
   tab,
   onTabChange,
 }: FinancePlanningListProps) {
-  const pathname = usePathname()
-  const { navigate: navigateToNewLoan, isPending: isNewLoanPending } =
-    usePendingNavigation()
-  const {
-    open: openSavingsSheet,
-    sheetId: savingsSheetId,
-    setOpen: setOpenSavingsSheet,
-  } = useSheetParam(FINANCE_SHEET_KEYS.savings)
-  const {
-    open: openReceivableSheet,
-    sheetId: receivableSheetId,
-    setOpen: setOpenReceivableSheet,
-  } = useSheetParam(FINANCE_SHEET_KEYS.receivable)
-  const { open: openShareSheet, setOpen: setOpenShareSheet } = useSheetParam(
-    FINANCE_SHEET_KEYS.receivableShare
-  )
-  const { setOpen: setOpenBudgetSheet } = useSheetParam(
-    FINANCE_SHEET_KEYS.budget
-  )
-  const categoriesQuery = useCategories(enabled)
-  const institutionsQuery = useInstitutions(enabled)
-  const savingsQuery = useSavingsGoals(enabled)
-  const loansQuery = useLoans(enabled)
-  const receivablesQuery = useReceivables(enabled)
-
-  const hasExpenseCategories =
-    filterCategoriesByType(categoriesQuery.data ?? [], "EXPENSE").length > 0
-  const savings = savingsQuery.data ?? []
-  const loans = loansQuery.data ?? []
-  const receivables = receivablesQuery.data ?? []
-  const listedReceivables = visibleReceivables(receivables)
-  const shareMode = useReceivableShareMode()
-  const shareableList = shareableReceivables(listedReceivables)
-  const selectedForShare = selectedReceivables(
-    shareableList,
-    shareMode.selectedIds
-  )
-  const shareDebtor = shareSelectionDebtor(selectedForShare)
-  const sharePendingLabel = formatSharePendingTotals(
-    shareSelectionTotals(selectedForShare, display)
-  )
-
-  usePageHeader(
-    shareMode.active
-      ? {
-          variant: "secondary",
-          title: shareSelectionTitle(selectedForShare.length),
-          onBack: exitShareMode,
-          backIcon: XIcon,
-          backLabel: "Salir de la selección",
-          actions: shareDebtor ? (
-            <Button variant="ghost" size="sm" onClick={selectAllOfShareDebtor}>
-              <UsersIcon className="size-4 shrink-0" aria-hidden="true" />
-              {SHARE_ALL_LABEL} {debtorFirstName(shareDebtor)}
-            </Button>
-          ) : null,
-        }
-      : { title: financeSectionTitle(pathname) ?? "Finanzas" },
-    [
-      shareMode.active,
-      selectedForShare.length,
-      shareDebtor,
-      openShareSheet,
-      pathname,
-    ]
-  )
-
-  const errorMessage = useMemo(() => {
-    const error =
-      savingsQuery.error ?? loansQuery.error ?? receivablesQuery.error
-    return error ? financeErrorMessage(error) : null
-  }, [savingsQuery.error, loansQuery.error, receivablesQuery.error])
-
-  const editingGoal = useSheetListEntity(
-    openSavingsSheet,
-    savingsSheetId,
-    savingsQuery.data,
-    savingsQuery.isPending,
-    setOpenSavingsSheet
-  )
-  const editingReceivable = useSheetListEntity(
-    openReceivableSheet,
-    receivableSheetId,
-    receivablesQuery.data,
-    receivablesQuery.isPending,
-    setOpenReceivableSheet
-  )
-
-  function exitShareMode() {
-    setOpenShareSheet(false)
-    shareMode.exit()
-  }
-
-  function selectAllOfShareDebtor() {
-    shareMode.selectMany(
-      debtorSelectionIds({
-        receivables: shareableList,
-        selectedIds: shareMode.selectedIds,
-      })
-    )
-  }
-
-  function changeTab(next: PlanningTab) {
-    onTabChange(next)
-    // The selection only exists in the Cobros tab, so leaving it drops the mode.
-    if (shareMode.active && next !== "receivables") {
-      exitShareMode()
-    }
-  }
-
-  const tabsBehavior = useTabsBehavior({
-    value: tab,
-    onValueChange: (value) => {
-      if (isPlanningTab(value)) {
-        changeTab(value)
-      }
-    },
-  })
-
-  function openCreate(next: PlanningTab) {
-    onTabChange(next)
-    if (next === "savings") {
-      setOpenSavingsSheet(true, null)
-      return
-    }
-    if (next === "loans") {
-      navigateToNewLoan(APP_ROUTES.app.financeLoanNew)
-      return
-    }
-    if (next === "receivables") {
-      setOpenReceivableSheet(true, null)
-      return
-    }
-    setOpenBudgetSheet(true, null)
-  }
+  const planning = usePlanningList({ enabled, display, tab, onTabChange })
+  const share = planning.share
 
   return (
     <>
-      {errorMessage ? (
+      {planning.queries.errorMessage ? (
         <ErrorState
-          message={errorMessage}
-          onRetry={() => {
-            void savingsQuery.refetch()
-            void loansQuery.refetch()
-            void receivablesQuery.refetch()
-          }}
-          isRetrying={
-            savingsQuery.isFetching ||
-            loansQuery.isFetching ||
-            receivablesQuery.isFetching
-          }
+          message={planning.queries.errorMessage}
+          onRetry={planning.queries.retry}
+          isRetrying={planning.queries.isRetrying}
         />
       ) : null}
 
-      <Tabs {...tabsBehavior} className="w-full gap-6">
+      <Tabs {...planning.tabsBehavior} className="w-full gap-6">
         <PlanningTabsList tab={tab} />
-
-        <TabsContent value="savings" className="flex flex-col gap-2">
-          <PlanningSavingsTab
-            goals={savings}
-            pending={savingsQuery.isPending && !savingsQuery.data}
-            display={display}
-            onCreate={() => setOpenSavingsSheet(true, null)}
-          />
-        </TabsContent>
-
-        <TabsContent value="budgets" keepMounted>
-          <FinanceBudgetsList enabled={enabled} display={display} />
-        </TabsContent>
-
-        <TabsContent value="receivables" className="flex flex-col gap-2">
-          <PlanningReceivablesTab
-            receivables={listedReceivables}
-            pending={receivablesQuery.isPending && !receivablesQuery.data}
-            display={display}
-            share={shareMode}
-            shareDebtor={shareDebtor}
-            onCreate={() => setOpenReceivableSheet(true, null)}
-          />
-        </TabsContent>
-
-        <TabsContent value="loans" className="flex flex-col gap-2">
-          <PlanningLoansTab
-            loans={loans}
-            institutions={institutionsQuery.data ?? []}
-            pending={loansQuery.isPending && !loansQuery.data}
-            creating={isNewLoanPending}
-            display={display}
-            onCreate={() => navigateToNewLoan(APP_ROUTES.app.financeLoanNew)}
-          />
-        </TabsContent>
+        <PlanningTabsPanels
+          enabled={enabled}
+          display={display}
+          savings={planning.queries.savings}
+          savingsPending={planning.queries.savingsPending}
+          loans={planning.queries.loans}
+          loansPending={planning.queries.loansPending}
+          creatingLoan={planning.isNewLoanPending}
+          institutions={planning.queries.institutions}
+          receivables={planning.queries.listedReceivables}
+          receivablesPending={planning.queries.receivablesPending}
+          share={share.shareMode}
+          shareDebtor={share.shareDebtor}
+          onCreateSavings={() =>
+            planning.sheets.setOpenSavingsSheet(true, null)
+          }
+          onCreateReceivable={() =>
+            planning.sheets.setOpenReceivableSheet(true, null)
+          }
+          onCreateLoan={() =>
+            planning.navigateToNewLoan(APP_ROUTES.app.financeLoanNew)
+          }
+        />
       </Tabs>
 
-      {shareMode.active ? null : (
+      {share.shareMode.active ? null : (
         <PlanningCreateFab
           enabled={enabled}
-          hasExpenseCategories={hasExpenseCategories}
-          loanPending={isNewLoanPending}
-          onOpenCreate={openCreate}
+          hasExpenseCategories={planning.queries.hasExpenseCategories}
+          loanPending={planning.isNewLoanPending}
+          onOpenCreate={planning.openCreate}
         />
       )}
 
-      {shareMode.active ? (
+      {share.shareMode.active ? (
         <ReceivableShareBar
-          pendingLabel={sharePendingLabel}
-          disabled={selectedForShare.length === 0}
-          onShare={() => setOpenShareSheet(true)}
+          pendingLabel={share.sharePendingLabel}
+          disabled={share.selectedForShare.length === 0}
+          onShare={() => planning.sheets.setOpenShareSheet(true)}
         />
       ) : null}
 
       <SavingsGoalSheet
-        open={openSavingsSheet}
-        onOpenChange={setOpenSavingsSheet}
-        pending={Boolean(savingsSheetId) && !editingGoal}
-        goal={editingGoal}
+        open={planning.sheets.openSavingsSheet}
+        onOpenChange={planning.sheets.setOpenSavingsSheet}
+        pending={
+          Boolean(planning.sheets.savingsSheetId) &&
+          !planning.sheets.editingGoal
+        }
+        goal={planning.sheets.editingGoal}
         defaultCurrency={defaultCurrency}
       />
 
       <ReceivableSheet
-        open={openReceivableSheet}
-        onOpenChange={setOpenReceivableSheet}
-        pending={Boolean(receivableSheetId) && !editingReceivable}
-        receivable={editingReceivable}
+        open={planning.sheets.openReceivableSheet}
+        onOpenChange={planning.sheets.setOpenReceivableSheet}
+        pending={
+          Boolean(planning.sheets.receivableSheetId) &&
+          !planning.sheets.editingReceivable
+        }
+        receivable={planning.sheets.editingReceivable}
         defaultCurrency={defaultCurrency}
       />
 
       <ReceivableShareSheet
-        key={shareDebtor ?? "sin-deudor"}
-        open={openShareSheet}
-        onOpenChange={setOpenShareSheet}
-        receivables={selectedForShare}
+        key={share.shareDebtor ?? "sin-deudor"}
+        open={planning.sheets.openShareSheet}
+        onOpenChange={planning.sheets.setOpenShareSheet}
+        receivables={share.selectedForShare}
         display={display}
       />
     </>

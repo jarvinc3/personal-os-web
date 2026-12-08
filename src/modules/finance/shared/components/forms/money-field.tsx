@@ -1,68 +1,21 @@
 "use client"
 
-import { CurrencyTriggerLabel } from "@/src/modules/finance/shared/components/currency-flag"
-import { AmountCalculatorSheet } from "@/src/modules/finance/shared/components/forms/amount-calculator-sheet"
-import {
-  formatAmountInput,
-  narrowCurrencySymbol,
-  parseAmountInput,
-} from "@/src/modules/finance/shared/lib/money/money"
-import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/src/shared/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-  InputGroupText,
-} from "@/src/shared/components/ui/input-group"
-import { cn } from "@/src/shared/lib/utils"
-import { usePicker } from "@/src/shared/hooks/use-picker"
-import { CalculatorIcon, KeyboardIcon } from "lucide-react"
 import { useId, useImperativeHandle, useRef, useState } from "react"
 import type { RefObject } from "react"
 
-type AmountEntryMode = "keyboard" | "calculator"
-
-type FinanceMoneyFieldVariant = "hero" | "compact"
-
-type AmountFieldVariantStyle = {
-  /** Alto y radio del InputGroup. */
-  group: string
-  /** Clases de la etiqueta; sin valor usa la del FieldLabel. */
-  label?: string
-  symbol?: string
-  input?: string
-  /** El botón de la calculadora tiene que caber en el alto del grupo. */
-  buttonSize: "icon-xs" | "icon-sm"
-}
+import { AmountCalculatorSheet } from "@/src/modules/finance/shared/components/forms/amount-calculator-sheet"
+import { MoneyFieldAmount } from "@/src/modules/finance/shared/components/forms/money-field-amount"
+import { MoneyFieldCurrency } from "@/src/modules/finance/shared/components/forms/money-field-currency"
+import type { FinanceMoneyFieldVariant } from "@/src/modules/finance/shared/components/forms/money-field-amount"
+import { narrowCurrencySymbol } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceAmountEntryMode } from "@/src/modules/finance/shared/hooks/money/use-finance-amount-entry"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
+import { FieldGroup } from "@/src/shared/components/ui/field"
+import { cn } from "@/src/shared/lib/utils"
+import { usePicker } from "@/src/shared/hooks/use-picker"
 
 const CALCULATOR_PICKER = "calculator"
 const NO_PICKER = "none"
-
-/** El monto es el campo principal del formulario o uno más entre varios. */
-const AMOUNT_FIELD_VARIANT_STYLES: Record<
-  FinanceMoneyFieldVariant,
-  AmountFieldVariantStyle
-> = {
-  hero: {
-    group: "h-14 rounded-2xl",
-    label: "text-sm text-muted-foreground",
-    symbol: "pl-2 text-3xl",
-    input: "px-4 text-3xl",
-    buttonSize: "icon-sm",
-  },
-  compact: {
-    group: "rounded-2xl",
-    buttonSize: "icon-xs",
-  },
-}
 
 export type FinanceMoneyFieldHandle = {
   focusAmount: () => void
@@ -87,8 +40,8 @@ type FinanceMoneyFieldProps = {
   onCurrencyPress?: () => void
   currencyError?: string
   /** Modo persistido del usuario; si falta, el campo lo maneja solo. */
-  entryMode?: AmountEntryMode
-  onEntryModeChange?: (mode: AmountEntryMode) => void
+  entryMode?: FinanceAmountEntryMode
+  onEntryModeChange?: (mode: FinanceAmountEntryMode) => void
   /** Permite pedir el foco desde el flujo guiado. */
   fieldRef?: RefObject<FinanceMoneyFieldHandle | null>
 }
@@ -111,7 +64,7 @@ export function FinanceMoneyField({
   fieldRef,
 }: FinanceMoneyFieldProps) {
   const [localEntryMode, setLocalEntryMode] =
-    useState<AmountEntryMode>("keyboard")
+    useState<FinanceAmountEntryMode>("keyboard")
   const { picker, openPicker, closeHandlerFor } = usePicker<string>(NO_PICKER)
   const calculatorPickerKey = `${CALCULATOR_PICKER}-${calculatorKey}`
   const activeEntryMode = entryMode ?? localEntryMode
@@ -122,7 +75,6 @@ export function FinanceMoneyField({
     : null
   const inputRef = useRef<HTMLInputElement>(null)
   const inputId = useId()
-  const styles = AMOUNT_FIELD_VARIANT_STYLES[variant]
   const locale = useFormatLocale()
 
   useImperativeHandle(
@@ -139,7 +91,7 @@ export function FinanceMoneyField({
     [usingCalculator, openPicker, calculatorPickerKey]
   )
 
-  function changeEntryMode(next: AmountEntryMode) {
+  function changeEntryMode(next: FinanceAmountEntryMode) {
     setLocalEntryMode(next)
     onEntryModeChange?.(next)
   }
@@ -161,82 +113,30 @@ export function FinanceMoneyField({
   return (
     <>
       <FieldGroup className={cn("gap-2", showsCurrencyButton && "flex-row")}>
-        <Field
-          data-invalid={amountError ? true : undefined}
-          className="w-auto min-w-0 flex-1 gap-1"
-        >
-          <FieldLabel htmlFor={inputId} className={cn(styles.label)}>
-            {label}
-          </FieldLabel>
-          <InputGroup className={styles.group}>
-            {amountSymbol ? (
-              <InputGroupAddon align="inline-start">
-                <InputGroupText
-                  className={cn("font-semibold tabular-nums", styles.symbol)}
-                >
-                  {amountSymbol}
-                </InputGroupText>
-              </InputGroupAddon>
-            ) : null}
-            <InputGroupInput
-              id={inputId}
-              inputMode={usingCalculator ? "none" : "decimal"}
-              autoComplete="off"
-              readOnly={usingCalculator}
-              ref={inputRef}
-              className={cn(
-                "font-semibold tabular-nums",
-                styles.input,
-                usingCalculator && "cursor-pointer"
-              )}
-              value={formatAmountInput(amount, locale)}
-              onChange={(event) =>
-                onAmountChange(parseAmountInput(event.target.value, locale))
-              }
-              onBlur={onAmountBlur}
-              onClick={usingCalculator ? openCalculator : undefined}
-              placeholder="0.00"
-              disabled={disabled}
-              aria-invalid={amountError ? true : undefined}
-            />
-            <InputGroupAddon align="inline-end">
-              <InputGroupButton
-                size={styles.buttonSize}
-                disabled={disabled}
-                aria-pressed={usingCalculator}
-                aria-label={
-                  usingCalculator ? "Usar teclado" : "Abrir calculadora"
-                }
-                onMouseDown={(event) => event.preventDefault()}
-                onClick={toggleEntryMode}
-              >
-                {usingCalculator ? <CalculatorIcon /> : <KeyboardIcon />}
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
-          {amountError ? <FieldError>{amountError}</FieldError> : null}
-        </Field>
+        <MoneyFieldAmount
+          inputId={inputId}
+          inputRef={inputRef}
+          label={label}
+          variant={variant}
+          amount={amount}
+          amountSymbol={amountSymbol}
+          amountError={amountError}
+          disabled={disabled}
+          isCalculator={usingCalculator}
+          locale={locale}
+          onAmountChange={onAmountChange}
+          onAmountBlur={onAmountBlur}
+          onOpenCalculator={openCalculator}
+          onToggleEntryMode={toggleEntryMode}
+        />
 
-        {showsCurrencyButton ? (
-          <Field
-            data-invalid={currencyError ? true : undefined}
-            className="w-auto shrink-0 gap-1 *:w-auto"
-          >
-            <FieldLabel className="text-sm text-muted-foreground">
-              Moneda
-            </FieldLabel>
-            <Button
-              type="button"
-              variant="outline"
-              className="h-14 rounded-2xl px-3 text-base"
-              disabled={disabled}
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={onCurrencyPress}
-            >
-              <CurrencyTriggerLabel code={currency ?? ""} />
-            </Button>
-            {currencyError ? <FieldError>{currencyError}</FieldError> : null}
-          </Field>
+        {onCurrencyPress ? (
+          <MoneyFieldCurrency
+            currency={currency ?? ""}
+            currencyError={currencyError}
+            disabled={disabled}
+            onCurrencyPress={onCurrencyPress}
+          />
         ) : null}
       </FieldGroup>
 

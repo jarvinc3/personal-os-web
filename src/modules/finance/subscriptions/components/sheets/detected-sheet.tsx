@@ -1,33 +1,25 @@
 "use client"
 
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
-import { useCreateSubscription } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
-import {
-  useRecurring,
-  useUpdateRecurring,
-} from "@/src/modules/finance/shared/hooks/planning/use-recurring"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import { subscriptionPayloadFromPattern } from "@/src/modules/finance/subscriptions/lib/subscription-view"
-import { RecurringArchiveSheet } from "@/src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet"
-import { RecurringPatternCard } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-card"
-import type { FinanceRecurringPattern } from "@/src/modules/finance/shared/types/entities.types"
+import { InboxIcon, XIcon } from "lucide-react"
+
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { RecurringArchiveSheet } from "@/src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet"
+import { DetectedPatternRow } from "@/src/modules/finance/subscriptions/components/sheets/detected-pattern-row"
+import { useDetectedSheet } from "@/src/modules/finance/subscriptions/hooks/use-detected-sheet"
+import { SheetHelpAction } from "@/src/modules/help"
+import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { SheetHelpAction } from "@/src/modules/help"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Drawer,
   DrawerContent,
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import {
   Empty,
   EmptyDescription,
@@ -35,10 +27,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { usePicker } from "@/src/shared/hooks/use-picker"
-import { CheckIcon, InboxIcon, XIcon } from "lucide-react"
-import { useState } from "react"
 
 type DetectedSheetProps = {
   open: boolean
@@ -57,41 +47,8 @@ export function DetectedSheet({
   const { picker, openPicker, closeHandlerFor } = usePicker<"none" | "archive">(
     "none"
   )
-  const [confirmingId, setConfirmingId] = useState<string | null>(null)
-  const recurringQuery = useRecurring(isEnabled && open, "SUGGESTED")
-  const categoriesQuery = useCategories(isEnabled && open)
-  const updateMutation = useUpdateRecurring()
-  const createMutation = useCreateSubscription()
-  const patterns = infiniteListItems(recurringQuery.data)
-  const categories = categoriesQuery.data ?? []
-
-  async function confirm(pattern: FinanceRecurringPattern) {
-    setConfirmingId(pattern.id)
-    try {
-      await createMutation.mutateAsync(subscriptionPayloadFromPattern(pattern))
-      await updateMutation.mutateAsync({
-        id: pattern.id,
-        body: { status: "CONFIRMED" },
-      })
-      appToast.success({ text1: `${pattern.merchantName} es suscripción` })
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    } finally {
-      setConfirmingId(null)
-    }
-  }
-
-  async function dismiss(pattern: FinanceRecurringPattern) {
-    try {
-      await updateMutation.mutateAsync({
-        id: pattern.id,
-        body: { status: "DISMISSED" },
-      })
-      appToast.success({ text1: "Descartado" })
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
+  const detected = useDetectedSheet({ open, isEnabled })
+  const recurringQuery = detected.recurringQuery
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -120,7 +77,7 @@ export function DetectedSheet({
               ))}
             </div>
           ) : null}
-          {!recurringQuery.isPending && patterns.length === 0 ? (
+          {!recurringQuery.isPending && detected.patterns.length === 0 ? (
             <Empty className="py-6">
               <EmptyHeader>
                 <EmptyMedia variant="icon">
@@ -134,39 +91,16 @@ export function DetectedSheet({
             </Empty>
           ) : null}
           <div className="flex flex-col gap-2">
-            {patterns.map((pattern) => (
-              <RecurringPatternCard
+            {detected.patterns.map((pattern) => (
+              <DetectedPatternRow
                 key={pattern.id}
                 pattern={pattern}
-                categories={categories}
+                categories={detected.categories}
                 display={display}
-                actions={
-                  <>
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={confirmingId === pattern.id}
-                      onClick={() => void confirm(pattern)}
-                    >
-                      {confirmingId === pattern.id ? (
-                        <Spinner className="size-4" />
-                      ) : (
-                        <CheckIcon className="size-4 shrink-0" />
-                      )}
-                      Confirmar
-                    </Button>
-                    <Button
-                      type="button"
-                      size="icon"
-                      variant="outline"
-                      aria-label="Descartar"
-                      disabled={updateMutation.isPending}
-                      onClick={() => void dismiss(pattern)}
-                    >
-                      <XIcon className="size-4 shrink-0" />
-                    </Button>
-                  </>
-                }
+                isConfirming={detected.confirmingId === pattern.id}
+                isDismissing={detected.isDismissing}
+                onConfirm={() => void detected.confirm(pattern)}
+                onDismiss={() => void detected.dismiss(pattern)}
               />
             ))}
           </div>

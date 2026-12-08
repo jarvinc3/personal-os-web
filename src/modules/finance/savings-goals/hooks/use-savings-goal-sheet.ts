@@ -1,0 +1,208 @@
+"use client"
+
+import { useEffect, useMemo } from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm, useWatch } from "react-hook-form"
+
+import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
+import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
+import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
+import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
+import {
+  useCreateSavingsGoal,
+  useUpdateSavingsGoal,
+} from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import {
+  formatPlanningDate,
+  monthlySavingsSuggestion,
+} from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { buildSavingsGoalBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
+import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
+import {
+  savingsGoalSchema,
+  type SavingsGoalFormValues,
+} from "@/src/modules/finance/savings-goals/lib/savings-goal-form"
+import { usePicker } from "@/src/shared/hooks/use-picker"
+import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
+
+function toFormValues(
+  goal: FinanceSavingsGoal | null,
+  defaultCurrency: string
+): SavingsGoalFormValues {
+  return {
+    name: goal?.name ?? "",
+    description: goal?.description ?? "",
+    targetAmount: goal?.targetAmount ?? "",
+    accountId: goal?.accountId ?? "",
+    mode: goal?.mode ?? "EARMARK",
+    currentAmount: goal?.currentAmount ?? "",
+    currency: goal?.currency ?? defaultCurrency,
+    targetDate: formatPlanningDate(goal?.targetDate),
+  }
+}
+
+type SavingsGoalSheetInput = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  goal: FinanceSavingsGoal | null
+  defaultCurrency: string
+}
+
+function useSavingsGoalForm({
+  open,
+  onOpenChange,
+  goal,
+  defaultCurrency,
+}: SavingsGoalSheetInput) {
+  const accountsQuery = useAccounts(open)
+  const institutionsQuery = useInstitutions(open)
+  const activeAccounts = (accountsQuery.data ?? []).filter(
+    (account) => account.isActive
+  )
+  const {
+    control,
+    getValues,
+    handleSubmit,
+    reset,
+    setValue,
+    trigger,
+    formState: { errors, isDirty },
+  } = useForm<SavingsGoalFormValues>({
+    resolver: zodResolver(savingsGoalSchema),
+    defaultValues: toFormValues(goal, defaultCurrency),
+  })
+
+  const { requestOpenChange, discardChangesDialog } = useDiscardChanges({
+    isDirty,
+    onOpenChange,
+  })
+  const currency = useWatch({ control, name: "currency" })
+  const { config, formatLocale } = useFinanceEnabled()
+  const display = {
+    currency: currency || defaultCurrency,
+    showCents: config.display.showCents,
+    compactNumbers: config.display.compactNumbers,
+    locale: formatLocale,
+  }
+  const { picker, openPicker, closeHandlerFor } = usePicker<
+    "none" | "currency" | "account"
+  >("none")
+
+  useEffect(() => {
+    if (open) {
+      reset(toFormValues(goal, defaultCurrency))
+    }
+  }, [open, goal, defaultCurrency, reset])
+
+  useEffect(() => {
+    if (!open || getValues("accountId")) {
+      return
+    }
+    const firstAccount = (accountsQuery.data ?? []).find(
+      (account) => account.isActive
+    )
+    if (firstAccount) {
+      setValue("accountId", firstAccount.id, { shouldValidate: true })
+    }
+  }, [open, accountsQuery.data, getValues, setValue])
+
+  return {
+    control,
+    errors,
+    getValues,
+    handleSubmit,
+    setValue,
+    trigger,
+    display,
+    activeAccounts,
+    institutions: institutionsQuery.data ?? [],
+    currency,
+    picker,
+    openPicker,
+    closeHandlerFor,
+    requestOpenChange,
+    discardChangesDialog,
+    isEdit: Boolean(goal),
+  }
+}
+
+function useSavingsGoalSuggestion(
+  control: ReturnType<typeof useSavingsGoalForm>["control"]
+) {
+  const targetAmount = useWatch({ control, name: "targetAmount" })
+  const currentAmount = useWatch({ control, name: "currentAmount" })
+  const targetDate = useWatch({ control, name: "targetDate" })
+
+  return monthlySavingsSuggestion({
+    targetAmount,
+    currentAmount,
+    targetDate,
+    now: new Date(),
+  })
+}
+
+function useSavingsGoalSubmit({
+  goal,
+  isEdit,
+  handleSubmit,
+  onOpenChange,
+}: {
+  goal: FinanceSavingsGoal | null
+  isEdit: boolean
+  handleSubmit: ReturnType<typeof useSavingsGoalForm>["handleSubmit"]
+  onOpenChange: (open: boolean) => void
+}) {
+  const createMutation = useCreateSavingsGoal()
+  const updateMutation = useUpdateSavingsGoal()
+  const isPending = createMutation.isPending || updateMutation.isPending
+  const submitForm = useMemo(
+    () => createSheetSubmit(handleSubmit),
+    [handleSubmit]
+  )
+
+  const onSubmit = submitForm(async (values) => {
+    const payload = buildSavingsGoalBody(values, { isUpdate: isEdit })
+    if (!payload.ok) {
+      appToast.error({ text1: payload.error })
+      return
+    }
+    try {
+      if (goal) {
+        await updateMutation.mutateAsync({ id: goal.id, body: payload.body })
+        appToast.success({ text1: "Meta actualizada" })
+      } else {
+        await createMutation.mutateAsync(payload.body)
+        appToast.success({ text1: "Meta creada" })
+      }
+      onOpenChange(false)
+    } catch (error) {
+      appToast.error({ text1: financeErrorMessage(error) })
+    }
+  })
+
+  return { onSubmit, isPending }
+}
+
+export function useSavingsGoalSheet(input: SavingsGoalSheetInput) {
+  const form = useSavingsGoalForm(input)
+  const suggestion = useSavingsGoalSuggestion(form.control)
+  const submit = useSavingsGoalSubmit({
+    goal: input.goal,
+    isEdit: form.isEdit,
+    handleSubmit: form.handleSubmit,
+    onOpenChange: input.onOpenChange,
+  })
+
+  return {
+    ...form,
+    goal: input.goal,
+    defaultCurrency: input.defaultCurrency,
+    suggestion,
+    onSubmit: submit.onSubmit,
+    isPending: submit.isPending,
+  }
+}
+
+export type SavingsGoalSheetState = ReturnType<typeof useSavingsGoalSheet>

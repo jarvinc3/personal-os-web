@@ -1,26 +1,18 @@
 "use client"
 
+import { ArrowLeftRightIcon, PlusIcon } from "lucide-react"
+
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
-import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { allTransactionsQueryOptions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
-import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { groupTransactionsByMonth } from "@/src/modules/finance/shared/lib/ledger/group-transactions-by-month"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { InstrumentMovementsFilterSheet } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet"
+import { InstrumentMovementsGroups } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-groups"
+import { InstrumentMovementsToolbar } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-toolbar"
 import {
-  mergeTransactionsById,
-  movementTouchesInstrument,
-} from "@/src/modules/finance/shared/lib/ledger/transactions-query"
-import type { FinanceTransactionType } from "@/src/modules/finance/shared/types/entities.types"
-import {
-  InstrumentMovementsFilterSheet,
-  type FlowFilter,
-} from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet"
-import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
+  useInstrumentMovements,
+  type FinanceMovementsSource,
+} from "@/src/modules/finance/transactions/components/transactions-list/use-instrument-movements"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { Button } from "@/src/shared/components/ui/button"
-import { Input } from "@/src/shared/components/ui/input"
-import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import {
   Empty,
   EmptyContent,
@@ -29,25 +21,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
-import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
-import {
-  ArrowLeftRightIcon,
-  PlusIcon,
-  SearchIcon,
-  SlidersHorizontalIcon,
-} from "lucide-react"
-import { useEffect, useMemo, useState } from "react"
-import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { useQueries } from "@tanstack/react-query"
-
-const SEARCH_DEBOUNCE_MS = 300
-
-export type FinanceMovementsSource = {
-  accountId?: string
-  cardId?: string
-}
+import { Skeleton } from "@/src/shared/components/ui/skeleton"
 
 type FinanceInstrumentMovementsProps = {
   enabled: boolean
@@ -68,111 +42,29 @@ export function FinanceInstrumentMovements({
   onCreate,
   createLabel,
 }: FinanceInstrumentMovementsProps) {
-  const [search, setSearch] = useState("")
-  const [debouncedSearch, setDebouncedSearch] = useState("")
-  const [flow, setFlow] = useState<FlowFilter>("ALL")
-  const [dateFrom, setDateFrom] = useState("")
-  const [dateTo, setDateTo] = useState("")
-  const { open: filtersOpen, setOpen: setFiltersOpen } = useSheetParam(
-    FINANCE_SHEET_KEYS.instrumentMovementsFilters
-  )
-  const timeZone = useUserTimeZone()
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setDebouncedSearch(search.trim())
-    }, SEARCH_DEBOUNCE_MS)
-    return () => window.clearTimeout(timer)
-  }, [search])
-
-  const filters = useMemo(
-    () => ({
-      type: flow === "ALL" ? undefined : (flow as FinanceTransactionType),
-      search: debouncedSearch || undefined,
-      dateFrom: dateFrom || undefined,
-      dateTo: dateTo || undefined,
-    }),
-    [flow, debouncedSearch, dateFrom, dateTo]
-  )
-
-  const movementQueries = useQueries({
-    queries: sources.map((source) => ({
-      ...allTransactionsQueryOptions(
-        {
-          ...filters,
-          accountId: source.accountId,
-          cardId: source.cardId,
-        },
-        timeZone
-      ),
-      enabled: enabled && sources.length > 0,
-    })),
-  })
-  const movements = useMemo(
-    () =>
-      mergeTransactionsById(movementQueries.map((query) => query.data ?? [])),
-    [movementQueries]
-  )
-  const categoriesQuery = useCategories(enabled)
-  const categories = useMemo(
-    () => categoriesQuery.data ?? [],
-    [categoriesQuery.data]
-  )
-  const groups = useMemo(
-    () => groupTransactionsByMonth(movements, display.locale),
-    [movements, display.locale]
-  )
-  const filtersActive = flow !== "ALL" || Boolean(dateFrom || dateTo)
-  const queryNarrowed = Boolean(search.trim()) || filtersActive
-  const isPending = movementQueries.some((query) => query.isPending)
-  const error = movementQueries.find((query) => query.error)?.error ?? null
-  const loadErrorMessage = error ? financeLoadErrorMessage(error) : null
-  const isRetrying = movementQueries.some((query) => query.isFetching)
-  const retryMovements = () => {
-    for (const query of movementQueries) {
-      void query.refetch()
-    }
-  }
-
-  const showToolbar = queryNarrowed || movements.length > 0
+  const movements = useInstrumentMovements({ enabled, display, sources })
 
   return (
     <div className="flex flex-col gap-4">
-      {showToolbar ? (
-        <div className="flex items-center gap-2">
-          <div className="relative min-w-0 flex-1">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Buscar movimiento o comerciante"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              autoComplete="off"
-              className="pr-3 pl-8"
-            />
-          </div>
-          <Button
-            type="button"
-            variant={filtersActive ? "default" : "outline"}
-            className={cn("h-10 shrink-0 rounded-full px-3", PRESSABLE_CLASS)}
-            onClick={() => setFiltersOpen(true)}
-          >
-            <SlidersHorizontalIcon />
-            Filtros
-          </Button>
-        </div>
+      {movements.showToolbar ? (
+        <InstrumentMovementsToolbar
+          search={movements.search}
+          onSearchChange={movements.setSearch}
+          filtersActive={movements.filtersActive}
+          onOpenFilters={() => movements.setFiltersOpen(true)}
+        />
       ) : null}
 
-      {loadErrorMessage ? (
+      {movements.loadErrorMessage ? (
         <ErrorState
-          message={loadErrorMessage}
-          onRetry={retryMovements}
-          isRetrying={isRetrying}
+          message={movements.loadErrorMessage}
+          onRetry={movements.retryMovements}
+          isRetrying={movements.isRetrying}
         />
       ) : null}
 
       <AsyncRegion
-        pending={isPending}
+        pending={movements.isPending}
         pendingFallback={
           <div className="flex flex-col gap-2 px-3 py-2" aria-hidden>
             {Array.from({ length: 4 }, (_, index) => (
@@ -180,7 +72,7 @@ export function FinanceInstrumentMovements({
             ))}
           </div>
         }
-        empty={!loadErrorMessage && movements.length === 0}
+        empty={movements.isEmpty}
         emptyFallback={
           <Empty className="py-10">
             <EmptyHeader>
@@ -188,15 +80,17 @@ export function FinanceInstrumentMovements({
                 <ArrowLeftRightIcon />
               </EmptyMedia>
               <EmptyTitle>
-                {queryNarrowed ? "Ningún movimiento coincide" : emptyLabel}
+                {movements.queryNarrowed
+                  ? "Ningún movimiento coincide"
+                  : emptyLabel}
               </EmptyTitle>
               <EmptyDescription>
-                {queryNarrowed
+                {movements.queryNarrowed
                   ? "Prueba con otro tipo, otra fecha o borra la búsqueda."
                   : emptyDescription}
               </EmptyDescription>
             </EmptyHeader>
-            {queryNarrowed ? null : (
+            {movements.queryNarrowed ? null : (
               <EmptyContent>
                 <Button onClick={onCreate}>
                   <PlusIcon />
@@ -207,48 +101,23 @@ export function FinanceInstrumentMovements({
           </Empty>
         }
       >
-        {groups.map((group) => (
-          <section key={group.key} className="flex flex-col gap-2">
-            <p className="px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              {group.label}
-            </p>
-            <div className="overflow-hidden rounded-2xl border border-border">
-              {group.items.map((transaction, index) => {
-                const instrument = sources.find((source) =>
-                  movementTouchesInstrument(transaction, source)
-                )
-                return (
-                  <div
-                    key={transaction.id}
-                    className={cn(
-                      index !== group.items.length - 1 &&
-                        "border-b border-border/60"
-                    )}
-                  >
-                    <TransactionMovementRow
-                      transaction={transaction}
-                      categories={categories}
-                      display={display}
-                      instrument={instrument}
-                      href={APP_ROUTES.app.financeTransaction(transaction.id)}
-                    />
-                  </div>
-                )
-              })}
-            </div>
-          </section>
-        ))}
+        <InstrumentMovementsGroups
+          groups={movements.groups}
+          categories={movements.categories}
+          display={display}
+          sources={sources}
+        />
       </AsyncRegion>
 
       <InstrumentMovementsFilterSheet
-        open={filtersOpen}
-        onOpenChange={setFiltersOpen}
-        flow={flow}
-        onFlowChange={setFlow}
-        dateFrom={dateFrom}
-        onDateFromChange={setDateFrom}
-        dateTo={dateTo}
-        onDateToChange={setDateTo}
+        open={movements.filtersOpen}
+        onOpenChange={movements.setFiltersOpen}
+        flow={movements.flow}
+        onFlowChange={movements.setFlow}
+        dateFrom={movements.dateFrom}
+        onDateFromChange={movements.setDateFrom}
+        dateTo={movements.dateTo}
+        onDateToChange={movements.setDateTo}
       />
     </div>
   )

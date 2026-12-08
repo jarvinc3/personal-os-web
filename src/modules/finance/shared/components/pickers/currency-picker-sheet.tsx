@@ -1,47 +1,16 @@
 "use client"
 
-import {
-  CurrencyFlag,
-  CurrencyTriggerLabel,
-} from "@/src/modules/finance/shared/components/currency-flag"
+import { CurrencyPickerList } from "@/src/modules/finance/shared/components/pickers/currency-picker-list"
+import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
+import { formatQuote } from "@/src/modules/finance/shared/components/pickers/currency-option-row"
+import { CurrencyPickerSearch } from "@/src/modules/finance/shared/components/pickers/currency-picker-search"
 import { useCurrencies } from "@/src/modules/finance/shared/hooks/money/use-currencies"
 import { currencyDisplayName } from "@/src/modules/finance/shared/lib/currency/currency-display-name"
 import { foldSearchText } from "@/src/shared/lib/format/search-text"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-import {
-  EMPTY_COMPACT_CLASS_NAME,
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-} from "@/src/shared/components/ui/empty"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
-import { Field } from "@/src/shared/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from "@/src/shared/components/ui/item"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
-import { CheckIcon, SearchIcon, XIcon } from "lucide-react"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { useEffect, useMemo, useState } from "react"
 
 type CurrencyPickerSheetProps = {
@@ -61,80 +30,6 @@ type CurrencyPickerSheetProps = {
   /** Value of 1 unit of each code, expressed in `quoteCurrency`. Shown on the right of each card. */
   quotes?: ReadonlyMap<string, string | null>
   quoteCurrency?: string
-}
-
-function formatQuote(
-  rate: string | null | undefined,
-  currency: string,
-  locale: string
-): string {
-  if (rate == null || rate === "") {
-    return "—"
-  }
-  return formatFinanceMoney(Number(rate), {
-    currency,
-    showCents: true,
-    compactNumbers: false,
-    locale,
-  })
-}
-
-type CurrencyOptionRowProps = {
-  code: string
-  selected: boolean
-  showNames: boolean
-  /** Texto de la derecha; `null` cuando la hoja no muestra equivalencias. */
-  quoteLabel: string | null
-  onChoose: (code: string) => void
-}
-
-function CurrencyOptionRow({
-  code,
-  selected,
-  showNames,
-  quoteLabel,
-  onChoose,
-}: CurrencyOptionRowProps) {
-  return (
-    <Item
-      render={<button type="button" onClick={() => onChoose(code)} />}
-      className={cn(
-        "bg-card px-4 py-3",
-        PRESSABLE_CLASS,
-        selected && "border-primary"
-      )}
-    >
-      {showNames ? (
-        <>
-          <ItemMedia>
-            <CurrencyFlag code={code} />
-          </ItemMedia>
-          <ItemContent className="min-w-0">
-            <ItemTitle className="w-full">{code}</ItemTitle>
-            <ItemDescription className="text-xs">
-              {currencyDisplayName(code)}
-            </ItemDescription>
-          </ItemContent>
-        </>
-      ) : (
-        <ItemContent className="min-w-0">
-          <ItemTitle className="w-full">
-            <CurrencyTriggerLabel code={code} />
-          </ItemTitle>
-        </ItemContent>
-      )}
-      {quoteLabel !== null || selected ? (
-        <ItemActions className="gap-2">
-          {quoteLabel !== null ? (
-            <span className="text-sm text-muted-foreground tabular-nums">
-              {quoteLabel}
-            </span>
-          ) : null}
-          {selected ? <CheckIcon className="size-4" aria-hidden /> : null}
-        </ItemActions>
-      ) : null}
-    </Item>
-  )
 }
 
 export function CurrencyPickerSheet({
@@ -234,66 +129,21 @@ export function CurrencyPickerSheet({
         <SheetHeader title={title} />
         <SheetBody>
           {searchable ? (
-            <div className="sticky top-0 z-10 shrink-0 bg-background">
-              <Field className="gap-0.5">
-                <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
-                  <InputGroupAddon align="inline-start">
-                    <SearchIcon className="text-muted-foreground" />
-                  </InputGroupAddon>
-                  <InputGroupInput
-                    type="search"
-                    value={search}
-                    onChange={(event) => setSearch(event.target.value)}
-                    placeholder="Buscar por código o nombre"
-                    aria-label="Buscar moneda"
-                    autoComplete="off"
-                  />
-                </InputGroup>
-              </Field>
-            </div>
+            <CurrencyPickerSearch search={search} onSearchChange={setSearch} />
           ) : null}
-          {!restricted && currenciesQuery.isPending && listed.length === 0 ? (
-            <div className="flex justify-center py-8">
-              <Spinner />
-            </div>
-          ) : listed.length === 0 ? (
-            <Empty className={EMPTY_COMPACT_CLASS_NAME}>
-              <EmptyHeader>
-                <EmptyTitle>No hay otras monedas</EmptyTitle>
-              </EmptyHeader>
-            </Empty>
-          ) : visible.length === 0 ? (
-            <Empty className={EMPTY_COMPACT_CLASS_NAME}>
-              <EmptyHeader>
-                <EmptyTitle>Ninguna moneda coincide</EmptyTitle>
-              </EmptyHeader>
-            </Empty>
-          ) : (
-            <ItemGroup className="gap-2">
-              {visible.map((code) => (
-                <CurrencyOptionRow
-                  key={code}
-                  code={code}
-                  selected={code === current}
-                  showNames={showNames}
-                  quoteLabel={showQuotes ? quoteLabelFor(code) : null}
-                  onChoose={chooseCurrency}
-                />
-              ))}
-            </ItemGroup>
-          )}
+          <CurrencyPickerList
+            restricted={restricted}
+            isPending={currenciesQuery.isPending}
+            listedCount={listed.length}
+            visible={visible}
+            current={current}
+            showNames={showNames}
+            showQuotes={showQuotes}
+            quoteLabelFor={quoteLabelFor}
+            onChoose={chooseCurrency}
+          />
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cancelar
-          </Button>
-        </DrawerFooter>
+        <PickerCancelFooter onCancel={() => onOpenChange(false)} />
       </DrawerContent>
     </Drawer>
   )

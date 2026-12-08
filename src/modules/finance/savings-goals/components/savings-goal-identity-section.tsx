@@ -1,0 +1,107 @@
+"use client"
+
+import { PiggyBankIcon, TargetIcon } from "lucide-react"
+import { Controller } from "react-hook-form"
+
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
+import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
+import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
+import { SummarySection } from "@/src/shared/components/data-display/summary"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/src/shared/components/ui/input-group"
+
+type SavingsGoalIdentitySectionProps = {
+  state: SavingsGoalSheetState
+}
+
+export function SavingsGoalIdentitySection({
+  state,
+}: SavingsGoalIdentitySectionProps) {
+  const { control, errors, display, goal } = state
+
+  return (
+    <SummarySection title="Meta de ahorro" icon={PiggyBankIcon}>
+      {goal ? (
+        <FieldDescription className="text-xs">
+          {goal.isCompleted ? "Completada" : "En curso"}
+          {goal.isCompleted && goal.completedAt
+            ? ` · ${formatCalendarDate(goal.completedAt, display.locale)}`
+            : ""}
+        </FieldDescription>
+      ) : null}
+      <Controller
+        control={control}
+        name="name"
+        render={({ field }) => (
+          <Field
+            data-invalid={errors.name ? true : undefined}
+            className="gap-0.5"
+          >
+            <FieldLabel
+              htmlFor="goal-name"
+              className="pl-2 text-sm text-muted-foreground"
+            >
+              Nombre
+            </FieldLabel>
+            <InputGroup className="h-10 overflow-hidden px-1">
+              <InputGroupAddon align="inline-start">
+                <TargetIcon className="text-muted-foreground" />
+              </InputGroupAddon>
+              <InputGroupInput
+                id="goal-name"
+                value={field.value}
+                onChange={(event) => field.onChange(event.target.value)}
+                onBlur={field.onBlur}
+                placeholder=""
+                aria-invalid={errors.name ? true : undefined}
+              />
+            </InputGroup>
+            {errors.name?.message ? (
+              <FieldError>{errors.name.message}</FieldError>
+            ) : null}
+          </Field>
+        )}
+      />
+      <Controller
+        control={control}
+        name="accountId"
+        render={({ field }) => (
+          <Field className="gap-1">
+            <FieldLabel className="text-sm text-muted-foreground">
+              Cuenta de ahorro
+            </FieldLabel>
+            <DestinationTrigger
+              destination={
+                field.value
+                  ? encodeLedgerTarget("account", field.value)
+                  : CATALOG_NONE
+              }
+              accounts={state.activeAccounts}
+              cards={[]}
+              display={display}
+              placeholder="Elige la cuenta"
+              onClick={() => state.openPicker("account")}
+            />
+            {errors.accountId?.message ? (
+              <FieldError>{errors.accountId.message}</FieldError>
+            ) : null}
+          </Field>
+        )}
+      />
+      <FieldDescription className="text-xs">
+        Elige la cuenta donde guardas este dinero.
+      </FieldDescription>
+    </SummarySection>
+  )
+}

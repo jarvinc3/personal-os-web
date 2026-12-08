@@ -42,6 +42,25 @@ export const SUBSCRIPTION_STATUS_LABEL: Record<
 export type SubscriptionBadgeVariant =
   "success" | "warning" | "secondary" | "danger"
 
+/** The amount is the monthly charge when the cycle is a single month. */
+export function isMonthlyCharge(subscription: SubscriptionCardSource): boolean {
+  return (
+    subscription.billingCycle === "MONTHLY" &&
+    subscription.billingInterval === 1
+  )
+}
+
+export function paymentMethodLabel(
+  subscription: SubscriptionCardSource
+): string | null {
+  const method = subscription.paymentMethod
+  if (!method) {
+    return null
+  }
+  const last4 = method.last4 ? ` ••${method.last4}` : ""
+  return `${method.name}${last4}`
+}
+
 export function billingCycleLabel(
   cycle: FinanceBillingCycle,
   interval: number

@@ -1,37 +1,31 @@
 "use client"
 
+import { useState, type ReactNode } from "react"
+
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import {
-  formatDayMonthYear,
-  formatShortClockTime,
-} from "@/src/shared/lib/format/date-format"
-
+  DATE_STEP,
+  DateFieldFooter,
+  TIME_STEP,
+  type DateStep,
+} from "@/src/modules/finance/shared/components/forms/date-field-footer"
 import {
   formatCalendarDate,
   nowDateTimeInput,
   todayDateInput,
 } from "@/src/modules/finance/shared/lib/ledger/ledger-form"
-import { Button } from "@/src/shared/components/ui/button"
 import {
   DateWheels,
   TimePairWheels,
 } from "@/src/shared/components/forms/wheel-picker"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
-import { parseDate } from "@/src/shared/types/wheels.types"
-import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
-  CalendarIcon,
-  CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  XIcon,
-} from "lucide-react"
-import { useState, type ReactNode } from "react"
-
-const DATE_STEP = "date"
-const TIME_STEP = "time"
-
-type DateStep = typeof DATE_STEP | typeof TIME_STEP
+  formatDayMonthYear,
+  formatShortClockTime,
+} from "@/src/shared/lib/format/date-format"
+import { cn } from "@/src/shared/lib/utils"
+import { CalendarIcon } from "lucide-react"
+import { parseDate } from "@/src/shared/types/wheels.types"
 
 type FinanceDateFieldProps = {
   label?: string
@@ -116,110 +110,31 @@ export function FinanceDateField({
       disabled={disabled}
       defaultOpen={!hasValue && !optional}
       aside={aside}
-      footer={(close) =>
-        withTime ? (
-          <div className="mt-3 flex w-full items-center gap-2">
-            {step === DATE_STEP ? (
-              <>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className={PRESSABLE_CLASS}
-                  disabled={disabled}
-                  onClick={() => {
-                    onChange(nowDateTimeInput())
-                    setStep(TIME_STEP)
-                  }}
-                >
-                  <CalendarIcon className="size-4 shrink-0" />
-                  Hoy
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className={cn("ml-auto", PRESSABLE_CLASS)}
-                  disabled={disabled}
-                  onClick={() => setStep(TIME_STEP)}
-                >
-                  Continuar
-                  <ChevronRightIcon className="size-4 shrink-0" />
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  className={PRESSABLE_CLASS}
-                  disabled={disabled}
-                  onClick={() => setStep(DATE_STEP)}
-                >
-                  <ChevronLeftIcon className="size-4 shrink-0" />
-                  Volver
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  className={cn("ml-auto", PRESSABLE_CLASS)}
-                  disabled={disabled || !hasValue}
-                  onClick={close}
-                >
-                  <CheckIcon className="size-4 shrink-0" />
-                  Listo
-                </Button>
-              </>
-            )}
-          </div>
-        ) : (
-          <div className="mt-3 flex w-full items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className={PRESSABLE_CLASS}
-              disabled={disabled}
-              onClick={() => {
-                changeDate(todayDateInput())
-                close()
-              }}
-            >
-              <CalendarIcon className="size-4 shrink-0" />
-              Hoy
-            </Button>
-            {optional ? (
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                className={PRESSABLE_CLASS}
-                disabled={disabled}
-                onClick={() => {
-                  onChange("")
-                  close()
-                }}
-              >
-                <XIcon className="size-4 shrink-0" />
-                Sin fecha
-              </Button>
-            ) : null}
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className={cn("ml-auto", PRESSABLE_CLASS)}
-              disabled={disabled || !hasValue}
-              onClick={close}
-            >
-              <CheckIcon className="size-4 shrink-0" />
-              Listo
-            </Button>
-          </div>
-        )
-      }
+      footer={(close) => (
+        <DateFieldFooter
+          withTime={withTime}
+          step={step}
+          disabled={disabled}
+          hasValue={hasValue}
+          optional={optional}
+          onToday={() => {
+            if (withTime) {
+              onChange(nowDateTimeInput())
+              setStep(TIME_STEP)
+              return
+            }
+            changeDate(todayDateInput())
+            close()
+          }}
+          onClear={() => {
+            onChange("")
+            close()
+          }}
+          onContinue={() => setStep(TIME_STEP)}
+          onBack={() => setStep(DATE_STEP)}
+          close={close}
+        />
+      )}
     >
       {withTime ? (
         <div
