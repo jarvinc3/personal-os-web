@@ -88,6 +88,38 @@ describe("subscriptionPriceHistory", () => {
     )
   })
 
+  it("desempata por id cuando dos cobros caen el mismo dia", () => {
+    const history = subscriptionPriceHistory([
+      payment({
+        id: "b",
+        amount: "580.00",
+        paidAt: "2026-10-14T00:00:00.000Z",
+      }),
+      payment({
+        id: "a",
+        amount: "450.00",
+        paidAt: "2026-10-14T00:00:00.000Z",
+      }),
+    ])
+
+    assert.deepEqual(
+      history.series.map((point) => point.amount),
+      [450, 580]
+    )
+  })
+
+  it("ignora un cobro cuyo monto no se puede leer", () => {
+    const history = subscriptionPriceHistory([
+      payment({ id: "bad", amount: "" }),
+      payment({ id: "good", amount: "100.00" }),
+    ])
+
+    assert.deepEqual(
+      history.series.map((point) => point.amount),
+      [100]
+    )
+  })
+
   it("returns an empty history without payments", () => {
     assert.deepEqual(subscriptionPriceHistory([]), {
       series: [],

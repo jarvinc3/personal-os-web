@@ -83,6 +83,18 @@ describe("toSubscriptionFormValues", () => {
     assert.equal(draft.sourcePatternId, "pattern-1")
   })
 
+  it("un borrador sin patron deja el campo vacio", () => {
+    const values = toSubscriptionFormValues(
+      subscription({ sourcePatternId: null }),
+      {
+        defaultCurrency: "DOP",
+        draft: { name: "Netflix", amount: "12.99", currency: "USD" },
+      }
+    )
+
+    assert.equal(values.sourcePatternId, "")
+  })
+
   it("prefills every field when the sheet edits a subscription", () => {
     const values = toSubscriptionFormValues(subscription(), {
       defaultCurrency: "DOP",

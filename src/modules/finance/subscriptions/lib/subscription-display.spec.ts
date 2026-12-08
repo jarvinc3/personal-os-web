@@ -17,6 +17,7 @@ import {
   subscriptionDetailTabFromParam,
   subscriptionStatusBadge,
   subscriptionShortcutBadges,
+  subscriptionStatusLabel,
   subscriptionStatusVariant,
   withSubscriptionDetailTab,
 } from "./subscription-display.ts"
@@ -393,6 +394,58 @@ describe("subscriptionAlertView", () => {
     assert.equal(view.badge, "Sin registrar")
   })
 
+  it("un aviso sin dias restantes no muestra cuenta atras", () => {
+    const view = subscriptionAlertView({
+      alert: alert({
+        kind: "TRIAL_ENDING",
+        previousAmount: null,
+        percent: null,
+        daysUntil: null,
+      }),
+      display,
+    })
+
+    assert.equal(view.badge, null)
+  })
+
+  it("cuenta un dia como manana", () => {
+    const view = subscriptionAlertView({
+      alert: alert({
+        kind: "ANNUAL_RENEWAL",
+        previousAmount: null,
+        percent: null,
+        daysUntil: 1,
+      }),
+      display,
+    })
+
+    assert.equal(view.badge, "Mañana")
+  })
+
+  it("un aumento sin porcentaje no inventa la etiqueta", () => {
+    const view = subscriptionAlertView({
+      alert: alert({ percent: null }),
+      display,
+    })
+
+    assert.equal(view.badge, null)
+  })
+
+  it("un cobro distinto sin montos legibles no muestra diferencia", () => {
+    const view = subscriptionAlertView({
+      alert: alert({
+        kind: "AMOUNT_MISMATCH",
+        amount: "",
+        expectedAmount: "140.00",
+        previousAmount: null,
+        percent: null,
+      }),
+      display,
+    })
+
+    assert.equal(view.badge, null)
+  })
+
   it("counts down a trial and a renewal", () => {
     const trial = subscriptionAlertView({
       alert: alert({
@@ -452,5 +505,27 @@ describe("subscriptionStatusBadge", () => {
       subscriptionStatusBadge(subscription({ status: "PAUSED" }), false),
       { label: "Pausada", variant: "warning" }
     )
+  })
+})
+
+describe("etiquetas de reserva", () => {
+  it("el metodo de pago sin ultimos digitos queda con su nombre", () => {
+    assert.equal(
+      paymentMethodLabel(
+        subscription({
+          paymentMethod: { id: "pm-1", name: "Banco", last4: null },
+        })
+      ),
+      "Banco"
+    )
+  })
+
+  it("un ciclo y un estado que la app no conoce se muestran tal cual", () => {
+    assert.equal(billingCycleLabel("QUARTERLY", 1), "Trimestral")
+    assert.equal(
+      billingCycleLabel("FORTNIGHTLY" as never, 2),
+      "FORTNIGHTLY cada 2"
+    )
+    assert.equal(subscriptionStatusLabel("ARCHIVED" as never), "ARCHIVED")
   })
 })

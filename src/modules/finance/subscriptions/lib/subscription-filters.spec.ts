@@ -90,6 +90,16 @@ describe("clearSubscriptionFilter", () => {
     assert.equal(cleared.status, "PAUSED")
   })
 
+  it("un chip de estado vuelve a todas", () => {
+    assert.equal(
+      clearSubscriptionFilter(filters({ status: "PAUSED" }), {
+        key: "status",
+        label: "Pausadas",
+      }).status,
+      "ALL"
+    )
+  })
+
   it("resets a segmented filter to Todas", () => {
     assert.equal(
       clearSubscriptionFilter(filters({ frequency: "OTHER" }), {
@@ -120,6 +130,23 @@ describe("subscriptionMethodLabel", () => {
     assert.equal(
       subscriptionMethodLabel({ method: "account:acc-1", accounts, cards }),
       "Ahorros Popular"
+    )
+  })
+
+  it("una tarjeta sin ultimos digitos y una cuenta que ya no esta", () => {
+    const cards = [{ id: "card-1", name: "BHD Visa", lastFour: null }]
+
+    assert.equal(
+      subscriptionMethodLabel({ method: "card:card-1", accounts: [], cards }),
+      "BHD Visa"
+    )
+    assert.equal(
+      subscriptionMethodLabel({
+        method: "account:gone",
+        accounts: [{ id: "acc-1", name: "Ahorros" }],
+        cards: [],
+      }),
+      null
     )
   })
 

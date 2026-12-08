@@ -6,6 +6,7 @@ import {
   billingLabel,
   billingMonthLabel,
   cycleProgress,
+  shortBillingDate,
   subscriptionCycleProgress,
   subscriptionIsOverdue,
 } from "./subscription-timing.ts"
@@ -56,6 +57,18 @@ function subscription(
 }
 
 describe("billingLabel", () => {
+  it("acepta la fecha como objeto y no solo como texto", () => {
+    assert.deepEqual(
+      billingLabel({
+        nextDate: day(2026, 10, 14),
+        today: day(2026, 10, 14),
+        windowDays: 5,
+        locale: "es-DO",
+      }),
+      { text: "Hoy", inWindow: true }
+    )
+  })
+
   it("counts today and tomorrow", () => {
     assert.deepEqual(
       billingLabel({
@@ -324,5 +337,12 @@ describe("subscriptionIsOverdue", () => {
       ),
       false
     )
+  })
+})
+
+describe("shortBillingDate", () => {
+  it("escribe el dia y el mes tanto con texto como con fecha", () => {
+    assert.equal(shortBillingDate("2026-10-14", "es-DO"), "14 oct")
+    assert.equal(shortBillingDate(day(2026, 10, 14), "es-DO"), "14 oct")
   })
 })

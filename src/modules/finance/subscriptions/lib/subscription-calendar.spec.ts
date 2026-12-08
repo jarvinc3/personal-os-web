@@ -96,6 +96,33 @@ describe("subscriptionChargeSummary", () => {
     assert.deepEqual(summary, { count: 2, total: "200.00", currency: "DOP" })
   })
 
+  it("dos cobros el mismo dia caen en la misma celda", () => {
+    const weeks = subscriptionCalendarWeeks({
+      charges: [
+        charge("2026-10-14"),
+        charge("2026-10-14", { subscriptionId: "sub-2" }),
+      ],
+      year: 2026,
+      month: 10,
+      today: new Date(2026, 9, 1),
+      weekStartsOn: 1,
+      baseCurrency: "DOP",
+    })
+    const days = weeks.flatMap((week) => week.days)
+    const day = days.find((entry) => entry.date === "2026-10-14")
+
+    assert.equal(day?.charges.length, 2)
+  })
+
+  it("un mes sin cobros queda en cero", () => {
+    const summary = subscriptionChargeSummary({
+      charges: [],
+      baseCurrency: "DOP",
+    })
+
+    assert.deepEqual(summary, { count: 0, total: "0.00", currency: "DOP" })
+  })
+
   it("adds cent amounts without float drift", () => {
     const summary = subscriptionChargeSummary({
       charges: [

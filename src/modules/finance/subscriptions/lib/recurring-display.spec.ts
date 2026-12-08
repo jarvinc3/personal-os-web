@@ -11,6 +11,7 @@ describe("recurringFrequencyLabel", () => {
     assert.equal(recurringFrequencyLabel(7), "Semanal")
     assert.equal(recurringFrequencyLabel(30), "Mensual")
     assert.equal(recurringFrequencyLabel(365), "Anual")
+    assert.equal(recurringFrequencyLabel(14), "Quincenal")
   })
 })
 

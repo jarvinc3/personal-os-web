@@ -100,6 +100,28 @@ describe("groupSubscriptions", () => {
 })
 
 describe("buildSubscriptionSlices", () => {
+  it("junta dos suscripciones del mismo grupo", () => {
+    const groups = groupSubscriptions(
+      [subscription({ id: "sub-1" }), subscription({ id: "sub-2" })],
+      "category"
+    )
+
+    assert.equal(groups.length, 1)
+    assert.equal(groups[0]?.items.length, 2)
+  })
+
+  it("una porcion diminuta se muestra como menos de uno por ciento", () => {
+    const slices = buildSubscriptionSlices(
+      [
+        { key: "a", label: "A", color: null, count: 1, amount: "0.10" },
+        { key: "b", label: "B", color: null, count: 1, amount: "10000.00" },
+      ],
+      { currency: "DOP", showCents: false, compactNumbers: false }
+    )
+
+    assert.equal(slices[0]?.percentLabel, "<1%")
+  })
+
   it("computes the share of each group", () => {
     const slices = buildSubscriptionSlices(
       [
