@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.42] - 2026-12-07
+
+### Cambiado
+
+- Instituciones reparte el formulario: las secciones de datos, apariencia y avanzado quedan en archivos propios con un campo de texto compartido y el selector de tipo; el asistente separa el paso del catálogo (`use-institution-wizard`), el formulario y el logo (`use-institution-editor`) y el guardado (`use-institution-save`), y la vista previa se arma en `institution-preview-card.ts`. El mapeo de los valores guardados a los del formulario pasa a `lib/institution-form.ts` con pruebas.
+- La papelera reparte la vista: las filas de archivados y eliminados, el vacío, la lista con su título y las pestañas quedan en archivos aparte; las etiquetas, los iconos y el aviso de restauración lenta pasan a `recycle-bin-records.ts` con pruebas.
+- Las propuestas de correo reparten la card en producto y evidencia, y las dos pantallas: la lista delega en `use-product-proposals` y en los bloques de búsqueda, estado, lista y descarte; la aprobación delega en `use-proposal-approval`, con el paso en curso resuelto por `proposalApprovalView` y pruebas de la institución elegida, el producto existente y el reintento.
+
 ## [0.100.41] - 2026-12-07
 
 ### Cambiado

@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.42",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
+    ],
+  },
+  {
     version: "0.100.19",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
