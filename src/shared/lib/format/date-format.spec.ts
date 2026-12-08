@@ -82,4 +82,19 @@ describe("day and month labels", () => {
     assert.equal(formatDate("2026-12-18T12:00:00.000Z", EN), "18 dec 2026")
     assert.equal(formatDate("2026-12-18T12:00:00.000Z", ES), "18 dic 2026")
   })
+
+  it("paints nothing for a date it cannot read", () => {
+    const unreadableDate = new Date(Number.NaN)
+
+    assert.equal(formatDayMonth(unreadableDate, ES), "")
+    assert.equal(formatDayMonthYear(unreadableDate, ES), "")
+    assert.equal(formatClockTimeFromDate(unreadableDate, ES), "")
+    assert.equal(formatDate("sin fecha", ES), "")
+  })
+
+  it("keeps the raw API time when it falls outside the clock", () => {
+    assert.equal(formatTimeForDisplay("25:00", ES), "25:00")
+    assert.equal(formatTimeForDisplay("10:70", ES), "10:70")
+    assert.equal(formatShortClockTime("sin hora", ES), "sin hora")
+  })
 })

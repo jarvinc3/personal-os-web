@@ -210,6 +210,9 @@ describe("filtros de la cola de revisión", () => {
     assert.deepEqual(reviewQueueDatePatch("dateFrom", "", filters), {
       dateFrom: "",
     })
+    assert.deepEqual(reviewQueueDatePatch("dateTo", "2026-10-05", filters), {
+      dateTo: "2026-10-05",
+    })
   })
 
   it("no manda estado en Pendientes y pide los tres veredictos en Revisados", () => {
@@ -369,12 +372,62 @@ describe("filtros de la cola de revisión", () => {
       tab: "reviewed",
       status: "REJECTED",
       subject: "aviso",
+      sender: "banco@example.com",
+      dateFrom: "2026-10-01",
+      dateTo: "2026-10-03",
+      order: "IMPACT",
+      partition: "VALIDATION",
       semanticType: "FIN_TRANSACTION",
       route: "FINANCE",
       confidenceMin: 0.7,
+      confidenceMax: 0.95,
       uncertain: true,
     })
 
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "subject", value: "aviso" }),
+      {
+        ...filters,
+        subject: "",
+      }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, {
+        kind: "sender",
+        value: "banco@example.com",
+      }),
+      { ...filters, sender: "" }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "dateFrom", value: "2026-10-01" }),
+      { ...filters, dateFrom: "" }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "dateTo", value: "2026-10-03" }),
+      { ...filters, dateTo: "" }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "order", value: "IMPACT" }),
+      {
+        ...filters,
+        order: "OLDEST",
+      }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "route", value: "FINANCE" }),
+      {
+        ...filters,
+        route: "ALL",
+      }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "confidenceMax", value: 0.95 }),
+      { ...filters, confidenceMax: null }
+    )
+    assert.deepEqual(
+      removeReviewFilter(filters, { kind: "partition", value: "VALIDATION" }),
+      { ...filters, partition: "ALL" }
+    )
     assert.deepEqual(
       removeReviewFilter(filters, {
         kind: "semanticType",
@@ -394,6 +447,34 @@ describe("filtros de la cola de revisión", () => {
       removeReviewFilter(filters, { kind: "status", value: "REJECTED" }),
       { ...filters, status: "ALL" }
     )
+  })
+
+  it("no manda ningún parámetro cuando no hay filtros", () => {
+    assert.equal(reviewQueueApiSearchParams({}).toString(), "")
+    assert.equal(
+      reviewQueueApiSearchParams({ uncertain: true }).get("uncertain"),
+      "true"
+    )
+    assert.equal(
+      reviewQueueApiSearchParams({ partition: "HOLDOUT" }).get("partition"),
+      "HOLDOUT"
+    )
+  })
+
+  it("ordena el rango de confianza si llega invertido", () => {
+    const ordered = applyReviewQueueFilterPatch(
+      filtersWith({ confidenceMin: 0.2, confidenceMax: 0.9 }),
+      { confidenceMin: 0.9, confidenceMax: 0.2 }
+    )
+
+    assert.equal(ordered.confidenceMin, 0.2)
+    assert.equal(ordered.confidenceMax, 0.9)
+  })
+
+  it("marca el orden de impacto como filtro activo", () => {
+    assert.deepEqual(activeReviewFilters(filtersWith({ order: "IMPACT" })), [
+      { kind: "order", value: "IMPACT" },
+    ])
   })
 
   it("formatea un día con el locale del perfil", () => {

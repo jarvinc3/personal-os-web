@@ -166,4 +166,52 @@ describe("resolveGmailStatus", () => {
     assert.equal(status.showsLiveChannel, true)
     assert.match(status.description, /Última sincronización 19 nov 2026, 10:01/)
   })
+
+  it("al día sin ninguna sincronización lo dice en vez de inventar la fecha", () => {
+    const status = resolveGmailStatus({
+      ...baseInput,
+      lastSyncedAtLabel: null,
+    })
+
+    assert.equal(status.state, "up_to_date")
+    assert.match(
+      status.description,
+      /Todavía no hay una sincronización registrada/
+    )
+  })
+
+  it("un envío en curso manda aunque no haya progreso guardado", () => {
+    const status = resolveGmailStatus({
+      ...baseInput,
+      progress: null,
+      syncInProgress: true,
+    })
+
+    assert.equal(status.state, "syncing")
+    assert.match(status.description, /histórico/)
+  })
+
+  it("un reintento en curso cuenta el intento", () => {
+    const status = resolveGmailStatus({
+      ...baseInput,
+      progress: { ...baseProgress, status: "retrying", attempt: 2 },
+    })
+
+    assert.equal(status.state, "syncing")
+    assert.match(
+      status.description,
+      /Enviando reintento a Gmail · intento 2 de 3/
+    )
+  })
+
+  it("un lote programado sin fecha dice que sigue solo", () => {
+    const status = resolveGmailStatus({
+      ...baseInput,
+      progress: { ...baseProgress, status: "scheduled" },
+      nextRunLabel: null,
+    })
+
+    assert.equal(status.state, "syncing")
+    assert.match(status.description, /próximo lote programado/)
+  })
 })

@@ -1,0 +1,148 @@
+import assert from "node:assert/strict"
+import { after, before, describe, it } from "node:test"
+
+import { act, createElement } from "react"
+
+import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/suggestions/view-suggestions-row"
+import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
+import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
+
+const SUGGESTIONS: ViewSuggestion[] = [
+  { id: "suggestion-1", label: "¿Cómo voy con Alimentación?", prompt: "..." },
+  {
+    id: "suggestion-2",
+    label: "Tope del mes",
+    prompt: "...",
+    badge: {
+      kind: "budget_limit",
+      limit: "6500.00",
+      currency: "DOP",
+    },
+  },
+]
+
+let dom: Awaited<ReturnType<typeof installTestDom>>
+
+before(async () => {
+  dom = await installTestDom()
+})
+
+after(async () => {
+  await dom?.cleanup()
+})
+
+function renderRow(props: Partial<Parameters<typeof ViewSuggestionsRow>[0]>) {
+  return dom.render(
+    createElement(ViewSuggestionsRow, {
+      suggestions: SUGGESTIONS,
+      variant: "bar",
+      locale: "es-DO",
+      onSelect: () => {},
+      ...props,
+    })
+  )
+}
+
+function row() {
+  return dom.container.querySelector('[role="group"]')
+}
+
+describe("ViewSuggestionsRow", () => {
+  it("no pinta nada cuando no hay sugerencias", async () => {
+    await renderRow({ suggestions: [] })
+
+    assert.equal(row(), null)
+  })
+
+  it("pinta cada sugerencia como un botón con su etiqueta", async () => {
+    await renderRow({})
+
+    const buttons = dom.container.querySelectorAll("button")
+    assert.equal(buttons.length, SUGGESTIONS.length)
+    assert.match(buttons[0]?.textContent ?? "", /Alimentación/)
+    assert.doesNotMatch(dom.container.innerHTML, /Tope del mes/)
+    assert.match(dom.container.innerHTML, /Tope RD\$ 6,500|\$6,500/)
+  })
+
+  it("marca la sugerencia elegida y avisa al elegir", async () => {
+    const chosen: string[] = []
+    await renderRow({
+      selectedId: "suggestion-2",
+      onSelect: (suggestion) => chosen.push(suggestion.id),
+    })
+
+    assert.match(dom.container.innerHTML, /ring-2 ring-success\/40/)
+    dom.container.querySelector<HTMLButtonElement>("button")?.click()
+
+    assert.deepEqual(chosen, ["suggestion-1"])
+  })
+
+  it("ofrece descartar cada sugerencia cuando hay manejador", async () => {
+    const dismissed: string[] = []
+    await renderRow({
+      onRequestDismiss: (suggestion) => dismissed.push(suggestion.id),
+    })
+
+    const dismissButtons = dom.container.querySelectorAll(
+      '[aria-label^="Descartar"]'
+    )
+    assert.equal(dismissButtons.length, SUGGESTIONS.length)
+    ;(dismissButtons[0] as HTMLButtonElement).click()
+
+    assert.deepEqual(dismissed, ["suggestion-1"])
+  })
+
+  it("difumina solo el borde por el que sigue habiendo contenido", async () => {
+    await renderRow({})
+    const scroller = dom.container.querySelector<HTMLElement>(
+      '[role="group"] > div'
+    )
+    assert.ok(scroller)
+    assert.equal(scroller.getAttribute("style"), null)
+
+    const scrollTo = async (position: {
+      scrollLeft: number
+      clientWidth: number
+      scrollWidth: number
+    }) => {
+      for (const [name, value] of Object.entries(position)) {
+        Object.defineProperty(scroller, name, { configurable: true, value })
+      }
+      await act(async () => {
+        scroller.dispatchEvent(new Event("scroll"))
+      })
+      return scroller.getAttribute("style") ?? ""
+    }
+
+    const bothEdges = await scrollTo({
+      scrollLeft: 50,
+      clientWidth: 100,
+      scrollWidth: 300,
+    })
+    assert.match(
+      bothEdges,
+      /transparent, black 1rem, black calc\(100% - 1rem\), transparent/
+    )
+
+    const rightEdge = await scrollTo({
+      scrollLeft: 0,
+      clientWidth: 100,
+      scrollWidth: 300,
+    })
+    assert.match(rightEdge, /black calc\(100% - 1rem\), transparent/)
+
+    const leftEdge = await scrollTo({
+      scrollLeft: 250,
+      clientWidth: 100,
+      scrollWidth: 300,
+    })
+    assert.match(leftEdge, /transparent, black 1rem\)/)
+  })
+
+  it("pinta la variante de superposición con su relleno lateral", async () => {
+    await renderRow({ variant: "overlay" })
+
+    assert.match(dom.container.innerHTML, /overflow-x-auto/)
+    assert.match(dom.container.innerHTML, /px-1/)
+  })
+})

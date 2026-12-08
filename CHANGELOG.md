@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.25] - 2026-12-07
+
+### Cambiado
+
+- Pruebas de cobertura de ramas en inteligencia: la revisión de correo (formulario, selección, grupos, filtros por chip y búsqueda), el chat del agente (eventos SSE rotos, cortes de la respuesta, cancelación, errores sin código, contexto de la ruta y tabla del mensaje), el estado de Gmail y el conocimiento quedan con sus casos de borde cubiertos.
+- Pruebas de `SummarySection`, `SummaryGroup`, `ProgressRing`, `CodeBlock`, la fila de sugerencias, el soporte de Web Push y las fechas y horas ilegibles.
+
 ## [0.100.24] - 2026-12-07
 
 ### Cambiado

@@ -131,6 +131,33 @@ describe("knowledge label summary", () => {
     assert.equal(knowledgeLabelSummary({ relevance: false }), "No relevante")
   })
 
+  it("muestra el valor crudo cuando el contrato trae algo que la web no conoce", () => {
+    const item = knowledgeItem({
+      id: "p3",
+      scope: "USER",
+      knowledgeType: "EMAIL_DOMAIN",
+      state: "STABLE",
+    })
+    item.knowledgeType = "FUTURE_TYPE" as KnowledgeType
+    item.knowledgeKey = "   "
+    item.payload = {
+      label: {
+        relevance: false,
+        semanticType: "FUTURE_SEMANTIC",
+        routes: ["FUTURE_ROUTE"],
+        transaction: { kind: "FUTURE_KIND" },
+      } as unknown as KnowledgeLabel,
+    }
+
+    assert.equal(knowledgeKey(item), null)
+    assert.equal(knowledgeTitle(item), "FUTURE_TYPE")
+    assert.equal(
+      knowledgeLabelSummary(item.payload?.label),
+      "No relevante · FUTURE_SEMANTIC · FUTURE_ROUTE · FUTURE_KIND"
+    )
+    assert.match(knowledgeDescription(item), /^FUTURE_TYPE · /)
+  })
+
   it("keeps private transaction data out of the row description", () => {
     const item = knowledgeItem({
       id: "g3",
@@ -163,6 +190,23 @@ describe("knowledge label summary", () => {
 })
 
 describe("knowledge counts", () => {
+  it("concuerda el número de usuarios de un dato global", () => {
+    const oneUser = knowledgeItem({
+      id: "g4",
+      scope: "GLOBAL",
+      knowledgeType: "EMAIL_DOMAIN",
+      state: "STABLE",
+    })
+    oneUser.distinctUsers = 1
+    oneUser.humanVerifiedCount = 2
+    oneUser.messagesSeen = 1
+
+    assert.equal(
+      knowledgeCountsLabel(oneUser),
+      "1 correo · 2 verificaciones · 1 usuario"
+    )
+  })
+
   it("names messages, verifications and, in global, users", () => {
     const personal = knowledgeItem({
       id: "p2",

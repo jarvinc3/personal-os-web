@@ -2,7 +2,10 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import { ApiError } from "@/src/config/api-client.utils.ts"
-import { describeAgentChatError } from "./agent-chat-errors.ts"
+import {
+  agentChatErrorLogLine,
+  describeAgentChatError,
+} from "./agent-chat-errors.ts"
 import { AgentStreamError } from "./agent-chat-stream.ts"
 
 describe("describeAgentChatError", () => {
@@ -114,5 +117,87 @@ describe("describeAgentChatError", () => {
 
     assert.ok(errorInfo.message.length > 0)
     assert.equal(errorInfo.code, "INTERNAL")
+  })
+
+  it("usa el estado como código cuando la respuesta no trae uno", () => {
+    const unavailable = describeAgentChatError(new ApiError(503, "sin código"))
+    const broken = describeAgentChatError(new ApiError(502, "puerta de enlace"))
+
+    assert.equal(unavailable.code, "503")
+    assert.equal(unavailable.title, "El agente no está disponible")
+    assert.equal(unavailable.isRetryable, true)
+    assert.equal(broken.code, "502")
+    assert.equal(broken.title, "El agente falló")
+  })
+
+  it("cuenta un corte con código desconocido como interrupción reintentable", () => {
+    const errorInfo = describeAgentChatError(
+      new AgentStreamError("", { code: "SIN_MAPA", retryable: false })
+    )
+
+    assert.equal(errorInfo.code, "SIN_MAPA")
+    assert.equal(errorInfo.title, "El agente no pudo responder")
+    assert.equal(errorInfo.isRetryable, true)
+  })
+
+  it("conserva el estado de una respuesta de cliente mal formada", () => {
+    const errorInfo = describeAgentChatError(
+      new ApiError(400, "petición inválida")
+    )
+
+    assert.equal(errorInfo.code, "400")
+    assert.equal(errorInfo.title, "No se pudo enviar el mensaje")
+    assert.equal(errorInfo.message, "petición inválida")
+  })
+
+  it("no muestra el texto de un error inesperado", () => {
+    const errorInfo = describeAgentChatError(new Error("detalle interno"))
+
+    assert.equal(errorInfo.code, "Error")
+    assert.equal(errorInfo.title, "No se pudo completar la respuesta")
+    assert.equal(errorInfo.isRetryable, true)
+    assert.doesNotMatch(errorInfo.message, /detalle interno/)
+  })
+
+  it("responde con un mensaje propio cuando el error no es un objeto", () => {
+    const errorInfo = describeAgentChatError("algo raro")
+
+    assert.equal(errorInfo.code, "UNKNOWN")
+    assert.equal(errorInfo.isRetryable, true)
+  })
+})
+
+describe("agentChatErrorLogLine", () => {
+  it("registra el código real de cada familia de error", () => {
+    assert.equal(
+      agentChatErrorLogLine(
+        new AgentStreamError("cortado", {
+          code: "STREAM_INCOMPLETE",
+          retryable: true,
+        })
+      ),
+      "agent-chat STREAM_INCOMPLETE"
+    )
+    assert.equal(
+      agentChatErrorLogLine(new ApiError(502, "caído", "UPSTREAM")),
+      "agent-chat HTTP 502 UPSTREAM"
+    )
+    assert.equal(
+      agentChatErrorLogLine(new ApiError(502, "caído")),
+      "agent-chat HTTP 502 ERROR"
+    )
+    assert.equal(
+      agentChatErrorLogLine(new TypeError("sin red")),
+      "agent-chat TypeError"
+    )
+    assert.equal(agentChatErrorLogLine(42), "agent-chat UNKNOWN")
+  })
+
+  it("nombra el error genérico cuando llega sin nombre", () => {
+    const errorWithoutName = new Error("x")
+    errorWithoutName.name = ""
+
+    assert.equal(describeAgentChatError(errorWithoutName).code, "UNKNOWN")
+    assert.equal(agentChatErrorLogLine(errorWithoutName), "agent-chat Error")
   })
 })

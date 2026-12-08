@@ -2,10 +2,13 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  daysInMonth,
   durationMinutesToHm,
+  hm12To24,
   hm24To12Parts,
   hmToDurationMinutes,
   minuteOptionsForStep,
+  parseDate,
   snapMinute,
 } from "./wheels.types.ts"
 
@@ -41,6 +44,12 @@ describe("snapMinute", () => {
     assert.equal(snapMinute("59", 1), "59")
   })
 
+  it("takes an unreadable or out-of-range minute to the valid range", () => {
+    assert.equal(snapMinute("nada", 1), "00")
+    assert.equal(snapMinute("99", 1), "59")
+    assert.equal(snapMinute("-5", 1), "00")
+  })
+
   it("snaps to the nearest multiple of 5", () => {
     assert.equal(snapMinute("07", 5), "05")
     assert.equal(snapMinute("08", 5), "10")
@@ -72,6 +81,12 @@ describe("durationMinutesToHm", () => {
     assert.equal(durationMinutesToHm(0), "00:00")
   })
 
+  it("does not paint negative or unreadable durations", () => {
+    assert.equal(durationMinutesToHm(-30), "00:00")
+    assert.equal(durationMinutesToHm(Number.NaN), "00:00")
+    assert.equal(durationMinutesToHm(90.7), "01:30")
+  })
+
   it("splits hours and leftover minutes as HH:mm", () => {
     assert.equal(durationMinutesToHm(90), "01:30")
     assert.equal(durationMinutesToHm(120), "02:00")
@@ -84,5 +99,38 @@ describe("hmToDurationMinutes", () => {
     assert.equal(hmToDurationMinutes("00:25"), 25)
     assert.equal(hmToDurationMinutes("01:30"), 90)
     assert.equal(hmToDurationMinutes("24:00"), 1440)
+  })
+
+  it("reads hours without minutes and rejects unreadable input", () => {
+    assert.equal(hmToDurationMinutes("02"), 120)
+    assert.equal(hmToDurationMinutes("nada"), 0)
+    assert.equal(hmToDurationMinutes("-1:30"), 0)
+  })
+})
+
+describe("hm12To24", () => {
+  it("turns midnight and noon into the right 24-hour value", () => {
+    assert.equal(hm12To24("12", "00", "AM"), "00:00")
+    assert.equal(hm12To24("12", "30", "PM"), "12:30")
+    assert.equal(hm12To24("07", "05", "PM"), "19:05")
+    assert.equal(hm12To24("07", "05", "AM"), "07:05")
+  })
+})
+
+describe("parseDate", () => {
+  it("reads YYYY-MM-DD and ignores any other shape", () => {
+    assert.deepEqual(parseDate("2026-10-25"), {
+      year: "2026",
+      month: "10",
+      day: "25",
+    })
+    assert.equal(parseDate("2026-10-25T10:00"), null)
+    assert.equal(parseDate("sin fecha"), null)
+  })
+
+  it("counts the days of a month, leap February included", () => {
+    assert.equal(daysInMonth(2026, 1), 31)
+    assert.equal(daysInMonth(2026, 2), 28)
+    assert.equal(daysInMonth(2024, 2), 29)
   })
 })

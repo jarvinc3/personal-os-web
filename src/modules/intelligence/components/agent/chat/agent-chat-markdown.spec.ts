@@ -39,4 +39,74 @@ describe("AgentChatMarkdown", () => {
     assert.match(html, /href="mailto:alguien@ejemplo\.test"/)
     assert.doesNotMatch(html, /target=/)
   })
+
+  it("pinta negrita y código en línea sin romper el texto", () => {
+    const html = renderMarkdown("Gastaste **RD$1,250** en `Netflix`.")
+
+    assert.match(html, /<strong>RD\$1,250<\/strong>/)
+    assert.match(html, /<code[^>]*>Netflix<\/code>/)
+    assert.match(html, /Gastaste /)
+  })
+
+  it("convierte los títulos en encabezados de dos niveles", () => {
+    const html = renderMarkdown("# Resumen\n## Del mes\n### Detalle\n#### Nota")
+
+    assert.match(html, /<h3[^>]*><span>Resumen<\/span><\/h3>/)
+    assert.match(html, /<h3[^>]*><span>Del mes<\/span><\/h3>/)
+    assert.match(html, /<h4[^>]*><span>Detalle<\/span><\/h4>/)
+    assert.match(html, /<h4[^>]*><span>Nota<\/span><\/h4>/)
+  })
+
+  it("navega dentro de la app con el enlace pendiente", () => {
+    const html = renderMarkdown("[Ver movimientos](/finance/transactions)")
+
+    assert.match(html, /<a\b[^>]*href="\/finance\/transactions"/)
+    assert.doesNotMatch(html, /target="_blank"/)
+    assert.match(html, /Ver movimientos/)
+  })
+
+  it("pinta viñetas y listas numeradas con su marca", () => {
+    const html = renderMarkdown("- uno\n* dos\n1. primero")
+
+    assert.equal(html.match(/•/g)?.length, 2)
+    assert.match(html, /uno/)
+    assert.match(html, /dos/)
+    assert.match(html, /<span[^>]*>1\.<\/span>/)
+  })
+
+  it("deja un respiro en la línea vacía", () => {
+    const html = renderMarkdown("arriba\n\nabajo")
+
+    assert.match(html, /class="h-2"/)
+  })
+
+  it("pinta una tabla sin la fila de separación", () => {
+    const html = renderMarkdown(
+      "| Mes | Total |\n| --- | --- |\n| oct | 1,250 |"
+    )
+
+    assert.match(html, /<table/)
+    assert.match(html, /<th[^>]*>[\s\S]*Mes/)
+    assert.match(html, /<td[^>]*><span[^>]*><span>1,250<\/span>/)
+    assert.doesNotMatch(html, /---/)
+  })
+
+  it("trata como texto la fila que abre con barra y no cierra", () => {
+    const html = renderMarkdown("| mes | total")
+
+    assert.doesNotMatch(html, /<table/)
+    assert.match(html, /\| mes \| total/)
+  })
+
+  it("usa el contraste del mensaje propio cuando la variante es del usuario", () => {
+    const html = renderToStaticMarkup(
+      createElement(AgentChatMarkdown, {
+        content: "| Mes |\n| --- |\n| oct |",
+        variant: "user",
+      })
+    )
+
+    assert.match(html, /text-primary-foreground/)
+    assert.match(html, /bg-primary-foreground\/10/)
+  })
 })

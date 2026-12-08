@@ -99,6 +99,82 @@ describe("estado de sincronización de Gmail", () => {
     )
   })
 
+  it("cuenta el histórico y la recuperación con sus cifras", () => {
+    assert.equal(
+      describeSyncProgress(
+        progress({
+          phase: "bootstrap",
+          processedThisRun: 120,
+          importedThisRun: 40,
+          totalEstimate: 900,
+        })
+      ),
+      "Leyendo el histórico desde el 1 de enero de 2026 · 120 correos procesados, 40 importados en este lote · 900 estimados en total."
+    )
+    assert.equal(
+      describeSyncProgress(
+        progress({
+          phase: "bootstrap",
+          processedThisRun: 120,
+          importedThisRun: 40,
+        })
+      ),
+      "Leyendo el histórico desde el 1 de enero de 2026 · 120 correos procesados, 40 importados en este lote."
+    )
+    assert.equal(
+      describeSyncProgress(
+        progress({
+          phase: "recovery",
+          processedThisRun: 7,
+          importedThisRun: 2,
+        })
+      ),
+      "Recuperando el cursor y leyendo correos · 7 procesados, 2 importados."
+    )
+    assert.equal(
+      describeSyncProgress(
+        progress({
+          phase: "incremental",
+          processedThisRun: 3,
+          importedThisRun: 1,
+        })
+      ),
+      "Buscando cambios nuevos · 3 procesados, 1 importados."
+    )
+  })
+
+  it("toma el código del progreso cuando no hay código del proveedor", () => {
+    const failure = resolveSyncFailure({
+      progress: progress({ status: "failed", errorCode: "http_500" }),
+      lastSyncErrorCode: "invalid_grant",
+    })
+
+    assert.equal(failure?.code, "http_500")
+    assert.equal(failure?.occurredAt, "2026-10-30T12:05:00.000Z")
+  })
+
+  it("no muestra nada cuando la conexión no guardó ningún error", () => {
+    assert.equal(
+      resolveDashboardSyncFailure({
+        connection: connectedState(),
+        progress: null,
+      }),
+      null
+    )
+  })
+
+  it("expone el fallo del progreso cuando la corrida terminó en error", () => {
+    const failed = progress({ status: "failed", errorCode: "http_503" })
+
+    assert.equal(
+      resolveDashboardSyncFailure({
+        connection: connectedState({ syncProgress: failed }),
+        progress: failed,
+      })?.code,
+      "http_503"
+    )
+  })
+
   it("prefiere el código del proveedor guardado para el reintento", () => {
     const failure = resolveSyncFailure({
       progress: progress({
@@ -235,6 +311,22 @@ describe("estado de sincronización de Gmail", () => {
     assert.equal(copy.offerReconnect, false)
     assert.match(copy.description, /volver a sincronizar/)
     assert.doesNotMatch(copy.description, /Reconecta Gmail/)
+  })
+
+  it("cuenta un fallo temporal de Gmail sin pedir reconexión", () => {
+    const copy = describeSyncFailure({
+      failure: {
+        code: "http_503",
+        category: "temporary",
+        occurredAt: "2026-10-30T12:05:00.000Z",
+      },
+      attemptedAt: "30 oct 2026, 12:05",
+    })
+
+    assert.equal(copy.title, "Gmail no respondió")
+    assert.equal(copy.offerReconnect, false)
+    assert.match(copy.description, /http_503/)
+    assert.match(copy.description, /30 oct 2026, 12:05/)
   })
 
   it("muestra el código y la hora cuando la causa es desconocida", () => {

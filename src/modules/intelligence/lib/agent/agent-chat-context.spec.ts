@@ -92,6 +92,15 @@ describe("buildAgentInvocationContext", () => {
     })
   })
 
+  it("acumula cada valor repetido del mismo filtro", () => {
+    const context = buildAgentInvocationContext({
+      pathname: "/finance/planning",
+      searchParams: params("tag=a&tag=b&tag=c"),
+    })
+
+    assert.deepEqual(context.filters, { tag: ["a", "b", "c"] })
+  })
+
   it("uses the tab as the view when there is no sheet", () => {
     const context = buildAgentInvocationContext({
       pathname: "/intelligence",
@@ -206,6 +215,12 @@ describe("agent context encoding", () => {
     })
 
     assert.deepEqual(decodeAgentContext(encodeAgentContext(context)), context)
+  })
+
+  it("returns null when the value is missing", () => {
+    assert.equal(decodeAgentContext(null), null)
+    assert.equal(decodeAgentContext(undefined), null)
+    assert.equal(decodeAgentContext(""), null)
   })
 
   it("returns null for a value that is not a context", () => {

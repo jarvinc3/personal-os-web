@@ -163,6 +163,35 @@ describe("grupos de revisión", () => {
       }),
       false
     )
+    assert.equal(
+      canCorrectReviewGroup({
+        relevance: "irrelevant",
+        semanticType: "SECURITY_ALERT",
+        routes: [],
+      }),
+      false
+    )
+  })
+
+  it("una corrección solo de relevancia no manda tipo semántico", () => {
+    assert.deepEqual(
+      buildReviewGroupVerification({
+        group: reviewGroup(),
+        verdict: "CORRECTED",
+        values: {
+          relevance: "irrelevant",
+          semanticType: "",
+          routes: ["SECURITY"],
+        },
+      }),
+      {
+        verdict: "CORRECTED",
+        fromAddress: "notifications@github.com",
+        templateFingerprint: "5c1e",
+        relevance: false,
+        routes: ["SECURITY"],
+      }
+    )
   })
 
   it("solo ofrece los tipos que el lote puede etiquetar sin datos extra", () => {
