@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.49] - 2026-12-08
+
+### Agregado
+
+- Recuperar la contraseña: el login estrena «¿Olvidaste tu contraseña?». `/forgot-password` pide el correo y Supabase manda el enlace; `/reset-password` deja elegir la contraseña nueva con la misma política del registro y vuelve al login para entrar con ella. Un correo sin cuenta responde igual que uno con cuenta, y un enlace vencido o abierto en otro navegador explica que ya no sirve y ofrece pedir otro.
+
 ## [0.100.48] - 2026-12-08
 
 ### Agregado
