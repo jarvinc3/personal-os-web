@@ -36,12 +36,15 @@ Cuando un turno propone un dato, la respuesta trae `memoryProposal` con `id` y `
 - Un fallo deja el mensaje en la propia tarjeta y los botones disponibles para reintentar o descartar.
 - Confirmar o descartar refresca la lista de Ajustes y el caché del chat.
 
-## Pendiente
+## Marca «Sin usar»
 
-La etiqueta **«Sin usar»** para los datos que llevan seis meses sin usarse depende de `jarvinc3/personal-os-back#631`: el contrato de `AiMemoryDto` todavía no publica esa marca. Cuando la exponga, la fila la muestra como una etiqueta discreta, sin borrar nada.
+`AiMemoryDto` publica `unused`: `true` cuando el dato lleva seis meses o más sin usarse, contados por el back desde `last_used_at` o, si nunca se usó, desde `created_at`. La fila de Ajustes muestra entonces una etiqueta discreta «Sin usar», con la explicación en el `title`; el texto de la sección aclara que esos datos siguen activos.
+
+La marca es solo informativa: no borra, no desactiva y no cambia lo que el agente puede usar. Usar la memoria la quita. Los dos criterios se cubren en `agent-memory-row.spec.ts`.
 
 ## Pruebas
 
-- `agent-memories.spec.ts`: etiqueta de cada módulo, agrupación y orden, y mensajes de error.
+- `agent-memories.spec.ts`: agrupación por módulo, orden y mensajes de error.
+- `agent-memory-row.spec.ts`: la marca «Sin usar» aparece solo cuando el back la publica, y la fila conserva sus acciones.
 - `agent-memory-form.spec.ts`: tope de 280, campo vacío y normalización a una línea.
 - `agent-memory-proposal.spec.ts`: estados de la tarjeta, avisos y cuándo se ofrecen los botones.

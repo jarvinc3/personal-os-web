@@ -36,7 +36,8 @@ export function AgentMemoriesSection() {
     <div className="flex flex-col gap-4">
       <p className="px-1 text-xs leading-relaxed text-muted-foreground">
         Lo que el agente recuerda de ti, por app. Solo guarda un dato cuando lo
-        confirmas en el chat, y puedes editarlo o borrarlo cuando quieras.
+        confirmas en el chat, y puedes editarlo o borrarlo cuando quieras. Los
+        que no usa desde hace seis meses llevan «Sin usar»; siguen activos.
       </p>
 
       {memoriesQuery.isPending ? (
