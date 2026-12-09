@@ -71,6 +71,7 @@ export function LoanDetailHero({
       }
       metricValue={formatFinanceMoney(loan.currentBalance, money)}
       progress={progress}
+      progressLabel="Cuotas pagadas"
       startCaption={installmentCountLabel}
       endCaption={`Original ${formatFinanceMoney(loan.originalAmount, money)}`}
       footnote={

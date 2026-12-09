@@ -33,16 +33,35 @@ const CARD_HERO_LABEL: Record<CardHeroBalance["kind"], string> = {
   debt: "Deuda",
 }
 
+const CARD_HERO_LABEL_CLASS = "text-[10px] tracking-[0.14em] uppercase"
+
+/** Texto sobre el color de la tarjeta: blanco en tonos oscuros y negro en los claros. */
+const CARD_SURFACE_TEXT = {
+  dark: {
+    name: "text-white",
+    label: "text-white/55",
+    body: "text-white/80",
+    note: "text-white/70",
+  },
+  light: {
+    name: "text-black",
+    label: "text-black",
+    body: "text-black",
+    note: "text-black",
+  },
+}
+
 export function CardVisual({ card, balances, display }: CardVisualProps) {
   const isCredit = card.type === "CREDIT"
   const cycleNote = isCredit
     ? nextCycleNote({ card, locale: display.locale })
     : null
   // La sombra solo hace falta sobre los tonos claros, donde el blanco pierde contraste.
-  const heroShadowClassName =
-    card.color && needsWhiteTextShadow(card.color)
-      ? "[text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]"
-      : null
+  const lightSurface = Boolean(card.color && needsWhiteTextShadow(card.color))
+  const surfaceText = CARD_SURFACE_TEXT[lightSurface ? "light" : "dark"]
+  const heroShadowClassName = lightSurface
+    ? "[text-shadow:0_1px_2px_rgb(0_0_0_/_0.45)]"
+    : null
 
   return (
     <div className="flex flex-col gap-3">
@@ -59,14 +78,16 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
         </span>
 
         <div className="relative z-10 flex items-center justify-between gap-3">
-          <p className="truncate text-sm font-semibold">{card.name}</p>
+          <p className={cn("truncate text-sm font-semibold", surfaceText.name)}>
+            {card.name}
+          </p>
           <Badge variant="tinted">{FINANCE_CARD_TYPE_LABEL[card.type]}</Badge>
         </div>
 
         <div className="relative z-10 flex flex-col gap-1">
           {balances.length === 0 ? (
             <>
-              <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
+              <p className={cn(CARD_HERO_LABEL_CLASS, surfaceText.label)}>
                 {isCredit ? "Disponible" : "Saldo"}
               </p>
               <p className={cn("text-3xl font-bold", heroShadowClassName)}>
@@ -78,7 +99,7 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
               const hero = cardHeroBalance(balance, card.type)
               return (
                 <div key={balance.id} className="flex flex-col gap-1">
-                  <p className="text-[10px] tracking-[0.14em] text-white/55 uppercase">
+                  <p className={cn(CARD_HERO_LABEL_CLASS, surfaceText.label)}>
                     {CARD_HERO_LABEL[hero.kind]}
                   </p>
                   <p
@@ -101,7 +122,7 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
         </div>
 
         <div className="relative z-10 flex items-end justify-between gap-3">
-          <p className="tracking-[0.2em] text-white/80">
+          <p className={cn("tracking-[0.2em]", surfaceText.body)}>
             •••• {card.lastFour ?? "····"}
           </p>
           <span className="inline-flex items-center gap-1">
@@ -125,12 +146,13 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
               key={balance.id}
               balance={balance}
               display={display}
+              onLightSurface={lightSurface}
             />
           ))
         : null}
 
       {cycleNote ? (
-        <p className="px-1 text-xs text-white/70">{cycleNote}</p>
+        <p className={cn("px-1 text-xs", surfaceText.note)}>{cycleNote}</p>
       ) : null}
     </div>
   )

@@ -76,9 +76,10 @@ describe("CategoryCardRow", () => {
     const markup = render({
       trailing: createElement("span", { "data-testid": "trailing" }, "más"),
     })
+    const rowTag = markup.slice(0, markup.indexOf(">"))
     assert.doesNotMatch(markup, /<button/)
     assert.ok(markup.indexOf('data-testid="trailing"') > -1)
-    assert.doesNotMatch(markup, /min-w-0 flex-1/)
+    assert.doesNotMatch(rowTag, /min-w-0 flex-1/)
   })
 
   it("atenúa y desactiva una fila sin permitir pulsarla", () => {

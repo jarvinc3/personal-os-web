@@ -33,7 +33,12 @@ export function TransactionStatusMark({
   const label = FINANCE_TRANSACTION_STATUS_LABEL[status]
 
   return (
-    <span title={label} className="inline-flex shrink-0" aria-label={label}>
+    <span
+      title={label}
+      role="img"
+      className="inline-flex shrink-0"
+      aria-label={label}
+    >
       <Icon className={cn("size-4", mark.className)} aria-hidden />
     </span>
   )

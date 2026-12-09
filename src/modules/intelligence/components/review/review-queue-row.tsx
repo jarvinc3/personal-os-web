@@ -69,35 +69,36 @@ export function ReviewQueueRow({
       ? "Sin dato"
       : `${Math.round(message.confidence * 100)} %`
   return (
-    <Item
-      render={
-        <button type="button" onClick={() => onOpenMessage(message.id)} />
-      }
-      className="min-w-0"
-    >
-      <ItemMedia variant="icon">
-        <Mail />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle className="line-clamp-2 break-words">
-          {message.subject || "(sin asunto)"}
-        </ItemTitle>
-        {verification ? (
-          <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
-            {describeReviewVerification(verification, formatLocale)}
-          </ItemDescription>
-        ) : null}
-      </ItemContent>
-      <ItemActions>
-        <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[20rem] md:text-right">
-          {`${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)} · #${shortMessageId(message.id)} · Tipo: ${semanticType} · Confianza: ${confidence}`}
-        </ItemValue>
-        <ChevronRightIcon
-          className="size-4 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-      </ItemActions>
-      <ItemActions className="flex-col items-end gap-2">
+    <Item className="min-w-0 p-1">
+      <button
+        type="button"
+        onClick={() => onOpenMessage(message.id)}
+        className="flex min-w-0 flex-1 flex-wrap items-center gap-3 rounded-2xl px-1 py-1 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      >
+        <ItemMedia variant="icon">
+          <Mail />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle className="line-clamp-2 break-words">
+            {message.subject || "(sin asunto)"}
+          </ItemTitle>
+          {verification ? (
+            <ItemDescription className="line-clamp-none text-xs break-words whitespace-normal">
+              {describeReviewVerification(verification, formatLocale)}
+            </ItemDescription>
+          ) : null}
+        </ItemContent>
+        <ItemActions>
+          <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[20rem] md:text-right">
+            {`${message.fromAddress} · ${formatDateTime(message.receivedAt, formatLocale)} · #${shortMessageId(message.id)} · Tipo: ${semanticType} · Confianza: ${confidence}`}
+          </ItemValue>
+          <ChevronRightIcon
+            className="size-4 shrink-0 text-muted-foreground"
+            aria-hidden
+          />
+        </ItemActions>
+      </button>
+      <ItemActions className="shrink-0 flex-col items-end gap-2">
         {reviewed ? (
           <Badge variant={REVIEW_STATUS_BADGE[message.status]}>
             {REVIEW_STATUS_LABELS[message.status]}

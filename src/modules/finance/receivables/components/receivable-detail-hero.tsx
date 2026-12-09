@@ -44,6 +44,7 @@ export function ReceivableDetailHero({
       metricLabel="Cobrado"
       metricValue={formatFinanceMoney(receivable.paidAmount, money)}
       progress={progress}
+      progressLabel="Cobrado del total"
       startCaption={`${Math.round(progress)}% cobrado`}
       endCaption={`Total ${formatFinanceMoney(receivable.amount, money)}`}
       footnote={

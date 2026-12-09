@@ -6,6 +6,8 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
+import { needsWhiteTextShadow } from "@/src/shared/appearance"
+import { cn } from "@/src/shared/lib/utils"
 import type { VariantProps } from "class-variance-authority"
 import type { ReactNode } from "react"
 
@@ -15,12 +17,16 @@ type BadgeVariant = VariantProps<typeof badgeVariants>["variant"]
 export type FinanceProgressRow = {
   key: string
   progress: number
+  /** Qué mide la barra; es su nombre accesible. */
+  label: string
   startCaption: ReactNode
   endCaption: ReactNode
 }
 
 type SingleProgressBar = {
   progress: number
+  /** Qué mide la barra; es su nombre accesible. */
+  progressLabel: string
   startCaption: ReactNode
   endCaption: ReactNode
   progressRows?: never
@@ -29,6 +35,7 @@ type SingleProgressBar = {
 type MultipleProgressBars = {
   progressRows: readonly FinanceProgressRow[]
   progress?: never
+  progressLabel?: never
   startCaption?: never
   endCaption?: never
 }
@@ -38,6 +45,8 @@ type DetailHeaderProps = {
   title: string
   badge?: { label: string; variant?: BadgeVariant }
   subtitle?: ReactNode
+  /** El acento de fondo es claro y el texto blanco no llega a AA. */
+  onLightSurface?: boolean
 }
 
 /**
@@ -49,13 +58,19 @@ export function DetailHeader({
   title,
   badge,
   subtitle,
+  onLightSurface = false,
 }: DetailHeaderProps) {
   return (
     <Item variant="plain" className="flex-nowrap items-start gap-3 p-0">
       <ItemMedia className="translate-y-0">{media}</ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full min-w-0">
-          <h1 className="min-w-0 flex-1 truncate text-2xl font-bold tracking-tight">
+          <h1
+            className={cn(
+              "min-w-0 flex-1 truncate text-2xl font-bold tracking-tight",
+              onLightSurface && "text-black"
+            )}
+          >
             {title}
           </h1>
           {badge ? (
@@ -68,7 +83,9 @@ export function DetailHeader({
           ) : null}
         </ItemTitle>
         {subtitle ? (
-          <ItemDescription className="text-white/70">
+          <ItemDescription
+            className={onLightSurface ? "text-black" : "text-white/70"}
+          >
             {subtitle}
           </ItemDescription>
         ) : null}
@@ -104,6 +121,7 @@ function resolveProgressRows(
     {
       key: "progress",
       progress: props.progress,
+      label: props.progressLabel,
       startCaption: props.startCaption,
       endCaption: props.endCaption,
     },
@@ -123,6 +141,8 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
     decoration,
   } = props
   const rows = resolveProgressRows(props)
+  // Sobre un acento claro el blanco pierde el contraste AA y el texto pasa a negro.
+  const onLightSurface = needsWhiteTextShadow(accent)
 
   return (
     <div className="-mx-4 -mt-4 overflow-hidden md:-mx-6">
@@ -137,24 +157,53 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
             title={title}
             badge={badge}
             subtitle={subtitle}
+            onLightSurface={onLightSurface}
           />
 
-          <p className="mt-8 text-[11px] tracking-wide text-white/60 uppercase">
+          <p
+            className={cn(
+              "mt-8 text-[11px] tracking-wide uppercase",
+              onLightSurface ? "text-black" : "text-white/60"
+            )}
+          >
             {metricLabel}
           </p>
-          <p className="text-3xl font-bold tracking-tight tabular-nums">
+          <p
+            className={cn(
+              "text-3xl font-bold tracking-tight tabular-nums",
+              onLightSurface && "text-black"
+            )}
+          >
             {metricValue}
           </p>
 
           {rows.map((row, index) => (
             <div key={row.key} className={index === 0 ? "mt-4" : "mt-3"}>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
+              <div
+                role="progressbar"
+                aria-label={row.label}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(clampPct(row.progress))}
+                className={cn(
+                  "h-2 w-full overflow-hidden rounded-full",
+                  onLightSurface ? "bg-black/15" : "bg-white/20"
+                )}
+              >
                 <div
-                  className="h-full rounded-full bg-white"
+                  className={cn(
+                    "h-full rounded-full",
+                    onLightSurface ? "bg-black" : "bg-white"
+                  )}
                   style={{ width: `${clampPct(row.progress)}%` }}
                 />
               </div>
-              <div className="mt-2 flex flex-wrap justify-between gap-x-3 text-xs text-white/70">
+              <div
+                className={cn(
+                  "mt-2 flex flex-wrap justify-between gap-x-3 text-xs",
+                  onLightSurface ? "text-black" : "text-white/70"
+                )}
+              >
                 <span>{row.startCaption}</span>
                 <span>{row.endCaption}</span>
               </div>
@@ -162,7 +211,14 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
           ))}
 
           {footnote ? (
-            <p className="mt-3 text-sm text-white/80">{footnote}</p>
+            <p
+              className={cn(
+                "mt-3 text-sm",
+                onLightSurface ? "text-black" : "text-white/80"
+              )}
+            >
+              {footnote}
+            </p>
           ) : null}
         </div>
       </div>
