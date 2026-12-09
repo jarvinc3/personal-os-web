@@ -9,3 +9,6 @@ export const AGENT_CHAT_SUGGESTION_PARAM = "suggestion"
 
 /** Picker del historial sobre el overlay. */
 export const AGENT_CHAT_HISTORY_PICKER = "agent-history"
+
+/** Propuesta del agente que la notificación pide abrir en el overlay. */
+export const AGENT_CHAT_ACTION_PARAM = "action"

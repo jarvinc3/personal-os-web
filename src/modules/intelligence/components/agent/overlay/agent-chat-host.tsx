@@ -3,6 +3,7 @@
 import { useRef, useCallback, useEffect } from "react"
 
 import {
+  AGENT_CHAT_ACTION_PARAM,
   AGENT_CHAT_CONTEXT_PARAM,
   AGENT_CHAT_SHEET_KEY,
   AGENT_CHAT_SUGGESTION_PARAM,
@@ -20,6 +21,7 @@ import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 const CLEAR_OVERLAY_PARAMS = [
   AGENT_CHAT_CONTEXT_PARAM,
   AGENT_CHAT_SUGGESTION_PARAM,
+  AGENT_CHAT_ACTION_PARAM,
 ]
 
 // El historial y el chat no viajan en el trozo inicial de cada ruta autenticada.

@@ -1,5 +1,6 @@
 "use client"
 
+import { useMarkNotificationRead } from "@/src/modules/notifications/hooks/use-mark-notification-read"
 import { useNotificationPreferences } from "@/src/modules/notifications/hooks/use-notification-preferences"
 import { NOTIFICATIONS_QUERY_KEY } from "@/src/modules/notifications/hooks/use-notifications"
 import { NOTIFICATIONS_UNREAD_QUERY_KEY } from "@/src/modules/notifications/hooks/use-unread-notification-count"
@@ -16,6 +17,7 @@ function isNotificationsRoute(pathname: string): boolean {
 export function useNotificationsSocket() {
   const queryClient = useQueryClient()
   const { isInAppEnabled } = useNotificationPreferences()
+  const markRead = useMarkNotificationRead()
   const pathname = usePathname()
 
   useNotificationsSocketEvent<NotificationSocketPayload>(
@@ -31,7 +33,10 @@ export function useNotificationsSocket() {
       if (!isInAppEnabled || isNotificationsRoute(pathname)) {
         return
       }
-      showInAppNotificationToast(payload)
+      showInAppNotificationToast({
+        payload,
+        onView: () => markRead.mutate(payload.id),
+      })
     }
   )
 }

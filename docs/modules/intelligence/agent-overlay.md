@@ -59,6 +59,14 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - **Aplicar** llama a `POST /intelligence/actions/:id/confirm`; **Descartar propuesta** llama a `/cancel`. Se muestran los estados pendiente, aplicando, aplicada, en proceso (`ALREADY_CLAIMED`), ya aplicada (`ALREADY_EXECUTED`), descartada y error. Al aplicar o descartar se invalidan el chat y el caché de Finanzas para que la tarjeta y el presupuesto muestren el estado nuevo.
 - La card del historial sale de las `actions` del propio mensaje, no de una lista aparte: vuelve a su sitio al recargar y conserva el estado que devuelve el back. La misma card pinta la acción de una sugerencia seleccionada, si la trae.
 
+## Propuesta desde una notificación
+
+- Tocar la notificación de una propuesta proactiva (`AI_PROACTIVE_SUGGESTION`, con `data.actionId`) abre el overlay con `?sheet=agent-chat&action=<id>` en la ruta actual, así que Atrás cierra el overlay y vuelve a la notificación.
+- El panel lee `?action=` y busca la propuesta en `GET /intelligence/actions`, que trae las del dueño con su estado vigente, incluidas las resueltas. Se pinta la misma card «Aplicar»; una propuesta ya resuelta muestra su estado final y una que no aparece muestra «La propuesta ya no existe».
+- Confirmar o descartar reutiliza los mismos `POST` y la misma invalidación del chat y de Finanzas. La notificación queda leída: al tocar la fila la marca la lista, y desde el aviso en la app la marca el propio aviso al abrirse.
+- Al cerrar el overlay se limpia `?action=` junto con `?agentContext=` y `?suggestion=`.
+- El push del navegador abre la ruta que traiga `data.url` cuando no hay ventana abierta; hoy el back no envía una para la propuesta, así que ese camino queda fuera de este alcance.
+
 ## Patrones de shadcn AI Elements
 
 El chat usa los patrones de AI Elements como código local, no el paquete del AI SDK:

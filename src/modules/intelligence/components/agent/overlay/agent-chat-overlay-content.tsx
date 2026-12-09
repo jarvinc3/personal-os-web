@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 
 import { AgentChatHeader } from "@/src/modules/intelligence/components/agent/chat/agent-chat-header"
 import { AgentChatThread } from "@/src/modules/intelligence/components/agent/chat/agent-chat-thread"
+import { AgentNotificationActionPanel } from "@/src/modules/intelligence/components/agent/overlay/agent-notification-action-panel"
 import type { AgentChatSession } from "@/src/modules/intelligence/hooks/agent/use-agent-chat-session"
 
 type AgentChatOverlayContentProps = {
@@ -48,6 +49,7 @@ export function AgentChatOverlayContent({
           Esc para cerrar · Ctrl/Cmd+K
         </p>
       ) : null}
+      <AgentNotificationActionPanel />
       <AgentChatThread
         messages={session.messages}
         contextLabel={session.contextLabel}

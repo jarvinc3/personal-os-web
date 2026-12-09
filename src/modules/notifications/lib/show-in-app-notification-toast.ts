@@ -1,4 +1,5 @@
 import { getNotificationVisual } from "@/src/modules/notifications/lib/notification-visual"
+import { notificationHref } from "@/src/modules/notifications/lib/notification-link"
 import type { NotificationSocketPayload } from "@/src/modules/notifications/types/notification.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
@@ -19,8 +20,15 @@ function toNotificationRecord(payload: NotificationSocketPayload) {
   }
 }
 
-export function showInAppNotificationToast(payload: NotificationSocketPayload) {
-  const visual = getNotificationVisual(toNotificationRecord(payload))
+export function showInAppNotificationToast({
+  payload,
+  onView,
+}: {
+  payload: NotificationSocketPayload
+  onView?: () => void
+}) {
+  const notification = toNotificationRecord(payload)
+  const visual = getNotificationVisual(notification)
 
   appToast.info({
     text1: payload.title,
@@ -30,7 +38,12 @@ export function showInAppNotificationToast(payload: NotificationSocketPayload) {
     action: {
       label: "Ver",
       onClick: () => {
-        window.location.href = APP_ROUTES.app.notifications
+        onView?.()
+        window.location.href =
+          notificationHref({
+            notification,
+            pathname: window.location.pathname,
+          }) ?? APP_ROUTES.app.notifications
       },
     },
   })
