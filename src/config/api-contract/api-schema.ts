@@ -4197,6 +4197,19 @@ export type components = {
             nextCursor: string | null;
             hasMore: boolean;
         };
+        AiActionEmailSourceDto: {
+            /** @description Asunto del correo de origen */
+            subject: string | null;
+            /** @description Remitente del correo de origen */
+            sender: string | null;
+            /**
+             * Format: date-time
+             * @description Fecha del correo de origen
+             */
+            receivedAt: string | null;
+            /** @description Enlace a la vista del correo en la web */
+            link: string | null;
+        };
         AiConversationActionDto: {
             id: string;
             actionType: string;
@@ -4205,6 +4218,8 @@ export type components = {
              * @enum {string}
              */
             origin: "chat" | "suggestion" | "email" | "other";
+            /** @description Correo de origen con asunto, remitente, fecha y enlace; `null` si no viene de uno. Si el correo ya no existe, el objeto trae los cuatro campos en `null` */
+            source: components["schemas"]["AiActionEmailSourceDto"] | null;
             targetModule: string;
             /** @enum {string} */
             policy: "AUTO_ALLOWED" | "CONFIRM_REQUIRED" | "FORBIDDEN";
@@ -4236,6 +4251,34 @@ export type components = {
             id: string;
             content: string;
         };
+        AiQuestionOptionDto: {
+            /** @description Lo que vuelve en la respuesta */
+            value: string;
+            /** @description Lo que el usuario lee */
+            label: string;
+        };
+        AiConversationQuestionDto: {
+            /** @description Identidad de la pregunta para responderla */
+            id: string;
+            prompt: string;
+            /** @description Dato que falta, en camelCase */
+            field: string;
+            /** @enum {string} */
+            kind: "choice" | "text" | "amount" | "date" | "entity";
+            /**
+             * @description Tipo de entidad del usuario que se elige
+             * @enum {string}
+             */
+            entityType?: "account" | "card" | "category" | "institution";
+            /** @description Opciones del propio usuario; nunca datos sensibles */
+            options?: components["schemas"]["AiQuestionOptionDto"][];
+            /** @description Si además se puede escribir la respuesta */
+            allowFreeText: boolean;
+            /** @enum {string} */
+            status: "PENDING" | "ANSWERED";
+            /** @description Valor elegido o escrito */
+            answer?: string;
+        };
         AiConversationMessageDto: {
             /** @enum {string} */
             role: "user" | "assistant";
@@ -4248,6 +4291,8 @@ export type components = {
             toolCalls?: components["schemas"]["AiConversationToolCallDto"][];
             /** @description Dato que el agente propuso recordar en ese turno */
             memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
+            /** @description Pregunta que el agente hizo en ese turno, con su estado y la respuesta si la hubo */
+            question?: components["schemas"]["AiConversationQuestionDto"];
         };
         AiConversationDetailDto: {
             id: string;
@@ -4286,6 +4331,11 @@ export type components = {
             /** @description Responde text/event-stream con los eventos del turno */
             stream?: boolean;
             context?: components["schemas"]["AiInvocationContextDto"];
+            /**
+             * Format: uuid
+             * @description Pregunta del turno anterior a la que responde este mensaje; el valor elegido o escrito va en `content`
+             */
+            answerToQuestionId?: string;
         };
         AiConversationAnswerDto: {
             conversationId: string;
@@ -4297,6 +4347,8 @@ export type components = {
             actions?: components["schemas"]["AiConversationActionDto"][];
             /** @description Dato que el agente propuso recordar en ese turno */
             memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
+            /** @description Pregunta que espera la respuesta: el turno terminó sin llamar de nuevo al modelo */
+            question?: components["schemas"]["AiConversationQuestionDto"];
         };
         AiActionListItemDto: {
             id: string;
@@ -4312,6 +4364,8 @@ export type components = {
              * @enum {string}
              */
             origin: "chat" | "suggestion" | "email" | "other";
+            /** @description Correo de origen con asunto, remitente, fecha y enlace; `null` si no viene de uno. Si el correo ya no existe, el objeto trae los cuatro campos en `null` */
+            source: components["schemas"]["AiActionEmailSourceDto"] | null;
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
             /**
@@ -4360,6 +4414,8 @@ export type components = {
              * @enum {string}
              */
             origin: "chat" | "suggestion" | "email" | "other";
+            /** @description Correo de origen con asunto, remitente, fecha y enlace; `null` si no viene de uno. Si el correo ya no existe, el objeto trae los cuatro campos en `null` */
+            source: components["schemas"]["AiActionEmailSourceDto"] | null;
             payload: {
                 [key: string]: unknown;
             };
@@ -8190,7 +8246,7 @@ export interface operations {
             };
         };
         responses: {
-            /** @description Flujo text/event-stream con start, status, chunk, reset, done y error cuando stream=true */
+            /** @description Flujo text/event-stream con start, status, tool_start, tool_end, question, chunk, reset, done y error cuando stream=true */
             200: {
                 headers: {
                     [name: string]: unknown;
