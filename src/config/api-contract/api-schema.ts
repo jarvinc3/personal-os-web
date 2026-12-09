@@ -3143,6 +3143,75 @@ export type paths = {
         patch: operations["NotificationsController_deactivatePushTokenLegacy"];
         trace?: never;
     };
+    "/api/intelligence/memories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar los datos que el agente recuerda */
+        get: operations["AiMemoriesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borrar un dato recordado */
+        delete: operations["AiMemoriesController_remove"];
+        options?: never;
+        head?: never;
+        /** Editar un dato recordado; queda confirmado */
+        patch: operations["AiMemoriesController_update"];
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirmar un dato propuesto por el agente */
+        post: operations["AiMemoriesController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Descartar un dato propuesto por el agente */
+        post: operations["AiMemoriesController_discard"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 };
 export type webhooks = Record<string, never>;
 export type components = {
@@ -4124,6 +4193,32 @@ export type components = {
             /** @description Acción propuesta por la llamada, si creó una */
             actionId?: string;
         };
+        AiMemoryDto: {
+            id: string;
+            /** @description Vacío = general */
+            moduleSlug?: string | null;
+            content: string;
+            confirmed: boolean;
+            /** Format: date-time */
+            lastUsedAt?: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        ListAiMemoriesQueryDto: {
+            /** @description Módulo del dato; vacío = general */
+            moduleSlug?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "CONFIRMED";
+        };
+        UpdateAiMemoryDto: {
+            content: string;
+        };
+        AiMemoryProposalDto: {
+            id: string;
+            content: string;
+        };
         AiConversationMessageDto: {
             /** @enum {string} */
             role: "user" | "assistant";
@@ -4134,6 +4229,8 @@ export type components = {
             actions?: components["schemas"]["AiConversationActionDto"][];
             /** @description Herramientas que usó el agente en ese turno, con etiqueta y resultado redactados */
             toolCalls?: components["schemas"]["AiConversationToolCallDto"][];
+            /** @description Dato que el agente propuso recordar en ese turno */
+            memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
         };
         AiConversationDetailDto: {
             id: string;
@@ -4163,6 +4260,8 @@ export type components = {
             provider: string;
             model: string;
             actions?: components["schemas"]["AiConversationActionDto"][];
+            /** @description Dato que el agente propuso recordar en ese turno */
+            memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
         };
         AiActionDto: {
             id: string;
@@ -12018,6 +12117,114 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["NotificationSuccessResponseDto"];
                 };
+            };
+        };
+    };
+    AiMemoriesController_list: {
+        parameters: {
+            query?: {
+                moduleSlug?: string;
+                status?: "PENDING" | "CONFIRMED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"][];
+                };
+            };
+        };
+    };
+    AiMemoriesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sin contenido */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiMemoriesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAiMemoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"];
+                };
+            };
+        };
+    };
+    AiMemoriesController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"];
+                };
+            };
+        };
+    };
+    AiMemoriesController_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sin contenido */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

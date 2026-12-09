@@ -8,4 +8,5 @@ export const INTELLIGENCE_SHEET_KEYS = {
   reviewSelection: "intelligence-review-selection",
   reviewSettings: "intelligence-review-settings",
   emailConnect: "intelligence-email-connect",
+  memory: "intelligence-memory",
 } as const

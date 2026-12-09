@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
@@ -8,8 +9,16 @@ import { AgentChatMessage } from "@/src/modules/intelligence/components/agent/ch
 import type { AgentChatUiMessage } from "@/src/modules/intelligence/types/agent-chat.types"
 
 function renderMessage(message: AgentChatUiMessage, onRetry?: () => void) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+
   return renderToStaticMarkup(
-    createElement(AgentChatMessage, { message, onRetry })
+    createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      createElement(AgentChatMessage, { message, onRetry })
+    )
   )
 }
 
@@ -107,5 +116,19 @@ describe("AgentChatMessage", () => {
     assert.match(html, /No se pudo completar la respuesta/)
     assert.match(html, /El agente no terminó de responder\./)
     assert.doesNotMatch(html, /Reintentar/)
+  })
+
+  it("pinta la tarjeta para decidir el dato que el agente propone", () => {
+    const html = renderMessage(
+      assistant({
+        content: "Puedo recordarlo si quieres.",
+        memoryProposal: { id: "memory-1", content: "El café va en Comida" },
+      })
+    )
+
+    assert.match(html, /Dato para recordar/)
+    assert.match(html, /El café va en Comida/)
+    assert.match(html, /Guardar/)
+    assert.match(html, /Descartar/)
   })
 })

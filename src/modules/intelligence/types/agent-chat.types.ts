@@ -1,4 +1,5 @@
 import type { components } from "@/src/config/api-contract/api-schema"
+import type { AgentMemoryProposal } from "@/src/modules/intelligence/types/memories.types"
 
 type AiSchemas = components["schemas"]
 
@@ -125,6 +126,8 @@ export type AgentChatUiMessage = {
   provider?: string
   model?: string
   actions?: readonly AgentBudgetActionView[]
+  /** Dato que el agente propone recordar en este turno, a la espera de decisión. */
+  memoryProposal?: AgentMemoryProposal
   tools?: readonly AgentChatToolLine[]
   error?: {
     code: string

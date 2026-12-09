@@ -8,7 +8,7 @@ Ruta: `/settings` (`settings-screen.tsx`). Sheets `?sheet=`.
 | -------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Cuenta         | `EditAccountSheet`                                                    | PATCH `/users/me`                                                          |
 | Apariencia     | `EditThemeSheet`, `EditAppearanceStyleSheet`, `EditPrimaryColorSheet` | `preferences.theme` (`value`, `style`, `primaryColor`)                     |
-| IA             | `EditAISheet`, `EditAIProviderSheet`                                  | `preferences.ai` + `GET /ai/providers`                                     |
+| Agente e IA    | Editar `?sheet=intelligence-memory`; borrar con diálogo               | `GET /intelligence/memories` + PATCH/DELETE por dato                       |
 | Notificaciones | `EditQuietHoursSheet`                                                 | `preferences.notifications.quietHours`                                     |
 | Módulos        | `EditFinanceSheet` etc.                                               | PATCH `/users/me/modules/:slug`                                            |
 | Peligro        | `DeleteAccountSheet`                                                  | DELETE `/users/me`                                                         |
@@ -17,6 +17,8 @@ Ruta: `/settings` (`settings-screen.tsx`). Sheets `?sheet=`.
 | Uso            | — (`/settings/usage`)                                                 | `GET /intelligence/email/usage?days=`                                      |
 
 `Ajustes → Información` no abre hoja: reúne las filas que salen del cliente, la landing page y los dos documentos legales. Las tres abren otro origen en otra pestaña; los términos y la política son páginas de la landing y sus rutas viven en `LANDING_LEGAL_PATHS` (`src/shared/constants/landing.mjs`).
+
+`/settings/ai` (`AiSettingsScreen`): **Agente e IA** compone la sección de memorias del agente, cuyo dueño es el módulo de inteligencia (`AgentMemoriesSection`, exportada por su `index.ts`). Lista lo que el agente recuerda agrupado por app —General primero y luego por nombre—, edita el dato en hoja por ruta y lo borra con confirmación; la lista pide `GET /api/intelligence/memories?status=CONFIRMED`. Detalle, estados y tarjeta del chat: [intelligence/memories.md](../intelligence/memories.md). Las preferencias de IA (`preferences.ai`) siguen sin pantalla propia; esa deuda no entra en #659.
 
 `/settings/usage` (`UsageSettingsScreen`): consumo y costo de la clasificación de correos. Consume `GET /intelligence/email/usage?days=` con un tipo local porque el contrato no describe la respuesta; muestra el resumen, los topes (carga inicial, tope diario de tokens y costo global), las gráficas por día y por hora con `ChartContainer` y recharts, y el desglose por remitente y por tipo de clasificación. El rango es hoy, 7 o 30 días; el estado del costo llega como `OK`, `ALERT` o `PAUSED` y el reinicio se calcula a la medianoche UTC. Un costo mayor que cero que queda por debajo de la precisión visible se muestra como «< US$0.0001». La vista no muestra contenido de correos ni recalcula el costo; las series llevan una tabla accesible oculta y el reinicio se refresca al cruzar la medianoche UTC. Pruebas de renderizado pendientes en #450.
 

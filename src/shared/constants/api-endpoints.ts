@@ -76,6 +76,13 @@ export const API_ENDPOINTS = {
       `/intelligence/actions/${encodeURIComponent(actionId)}/confirm`,
     ACTION_CANCEL: (actionId: string) =>
       `/intelligence/actions/${encodeURIComponent(actionId)}/cancel`,
+    MEMORIES: "/intelligence/memories",
+    MEMORY: (memoryId: string) =>
+      `/intelligence/memories/${encodeURIComponent(memoryId)}`,
+    MEMORY_CONFIRM: (memoryId: string) =>
+      `/intelligence/memories/${encodeURIComponent(memoryId)}/confirm`,
+    MEMORY_DISCARD: (memoryId: string) =>
+      `/intelligence/memories/${encodeURIComponent(memoryId)}/discard`,
     CONSENT: "/intelligence/preferences/consent",
     ROLES: "/intelligence/admin/roles",
     ROLE: (userId: string) =>

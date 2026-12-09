@@ -117,6 +117,9 @@ export function applyAgentStreamEvent(
         provider: event.provider,
         model: event.model,
         actions: budgetActionsFromAnswer(actionsFromAnswer(event)),
+        ...(event.memoryProposal
+          ? { memoryProposal: event.memoryProposal }
+          : {}),
         error: undefined,
       })
       return

@@ -8,7 +8,7 @@ import { toolLinesFromHistory } from "@/src/modules/intelligence/lib/agent/agent
 /**
  * Mensajes del historial listos para el chat. Cada mensaje del asistente trae
  * sus `actions` con el estado vigente, así que la tarjeta vuelve a su sitio sin
- * otra consulta.
+ * otra consulta; lo mismo con el dato que el agente propuso recordar.
  */
 export function toChatUiMessages(
   messages: AgentConversationDetail["messages"]
@@ -26,6 +26,9 @@ export function toChatUiMessages(
         content: message.content,
         status: "done" as const,
         ...(actions.length > 0 ? { actions } : {}),
+        ...(message.memoryProposal
+          ? { memoryProposal: message.memoryProposal }
+          : {}),
         ...(tools.length > 0 ? { tools } : {}),
       },
     ]

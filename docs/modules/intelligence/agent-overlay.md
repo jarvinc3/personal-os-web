@@ -68,6 +68,12 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - **Aplicar** llama a `POST /intelligence/actions/:id/confirm`; **Descartar propuesta** llama a `/cancel`. Se muestran los estados pendiente, aplicando, aplicada, en proceso (`ALREADY_CLAIMED`), ya aplicada (`ALREADY_EXECUTED`), descartada y error. Al aplicar o descartar se invalidan el chat y el caché de Finanzas para que la tarjeta y el presupuesto muestren el estado nuevo.
 - La card del historial sale de las `actions` del propio mensaje, no de una lista aparte: vuelve a su sitio al recargar y conserva el estado que devuelve el back. La misma card pinta la acción de una sugerencia seleccionada, si la trae.
 
+## Dato para recordar
+
+- El `done` y el historial traen `memoryProposal` (`id` y `content`) cuando el agente propone guardar un dato del dueño; el historial lo devuelve mientras la propuesta siga pendiente. La tarjeta `AgentMemoryProposalCard` se pinta bajo la burbuja, después de las acciones.
+- **Guardar** llama a `POST /intelligence/memories/:id/confirm`; **Descartar** llama a `/discard`, que borra la propuesta. La tarjeta muestra guardado, descartado y el mensaje del fallo; el 409 del tope llega en español desde el back. Los botones se bloquean mientras corre la petición y vuelven si falla.
+- Confirmar o descartar refresca el caché del chat y la lista de **Ajustes → Agente e IA**. La sección de Ajustes y el resto de reglas están en [memories.md](./memories.md).
+
 ## Propuesta desde una notificación
 
 - Tocar la notificación de una propuesta proactiva (`AI_PROACTIVE_SUGGESTION`, con `data.actionId`) abre el overlay con `?sheet=agent-chat&action=<id>` en la ruta actual, así que Atrás cierra el overlay y vuelve a la notificación.

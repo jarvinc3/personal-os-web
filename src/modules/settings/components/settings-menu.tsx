@@ -36,6 +36,13 @@ const SETTINGS_MENU = [
     href: APP_ROUTES.app.settingsNotifications,
   },
   {
+    label: "Agente e IA",
+    description: "Lo que el agente recuerda de ti.",
+    icon: SETTINGS_REGISTRY.ai.rows.memories.icon,
+    accent: SETTINGS_REGISTRY.ai.accent,
+    href: APP_ROUTES.app.settingsAi,
+  },
+  {
     label: "Privacidad y datos",
     description: "Analíticas, vaciado y eliminación de la cuenta.",
     icon: ShieldCheck,

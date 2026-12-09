@@ -6,6 +6,7 @@ import { AgentActionCard } from "@/src/modules/intelligence/components/agent/cha
 import { AgentChatMarkdown } from "@/src/modules/intelligence/components/agent/chat/agent-chat-markdown"
 import { AgentChatMessageError } from "@/src/modules/intelligence/components/agent/chat/agent-chat-message-error"
 import { AgentChatToolLines } from "@/src/modules/intelligence/components/agent/chat/agent-chat-tool-lines"
+import { AgentMemoryProposalCard } from "@/src/modules/intelligence/components/agent/chat/agent-memory-proposal-card"
 import type { AgentChatUiMessage } from "@/src/modules/intelligence/types/agent-chat.types"
 import { Bubble } from "@/src/shared/components/ai-elements/bubble"
 import {
@@ -86,6 +87,12 @@ export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
             <AgentActionCard action={action} />
           </div>
         ))}
+
+        {message.memoryProposal ? (
+          <div className="max-w-[85%]">
+            <AgentMemoryProposalCard proposal={message.memoryProposal} />
+          </div>
+        ) : null}
 
         {message.status === "error" ? (
           <AgentChatMessageError
