@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.104.1",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
+    ],
+  },
+  {
     version: "0.104.0",
     highlights: [
       "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",

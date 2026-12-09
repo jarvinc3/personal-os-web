@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.104.1] - 2026-12-09
+
+### Corregido
+
+- La estructura del módulo vuelve al límite de 25 archivos directos: la tarjeta «Dato para recordar» y su prueba se mudan a `components/memories/`, junto al resto de memorias. Sin cambios de comportamiento.
+
 ## [0.104.0] - 2026-12-09
 
 ### Agregado
