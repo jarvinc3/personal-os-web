@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.109.0] - 2026-12-09
+
+### Agregado
+
+- La tarjeta «Aplicar» de una propuesta del agente muestra el correo del que salió: asunto, remitente y fecha, con el enlace que abre la vista del correo. Si el correo ya no existe, el aviso «El correo de origen ya no está disponible» ocupa su lugar y la propuesta se confirma igual. Nunca se pide ni se muestra el cuerpo del mensaje.
+- `Sources`, el componente de fuentes de AI Elements, se adapta al repo con Base UI, tokens y textos en español: disparador plegable con «1 fuente» o «N fuentes», fila con icono, título y detalle, `render` a `Link` y `overlay` para el pending al navegar. Estrena ficha en Ajustes → Apariencia → Componentes, en Estados, con una y varias fuentes y con y sin disparador.
+- La tarjeta consume el `source` que ya publica el contrato (`AiActionEmailSourceDto`): el turno, el historial, la sugerencia y el detalle de la acción traen asunto, remitente, fecha y enlace, y el cliente no pide nada más.
+
 ## [0.108.0] - 2026-12-09
 
 ### Agregado
