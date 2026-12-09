@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.107.0] - 2026-12-09
+
+### Agregado
+
+- Ajustes → Agente e IA suma **Actividad del agente**: el historial de lo que hizo, con el texto con antes y después que arma el back, el módulo que cambió, el origen (chat, sugerencia, correo u otro) y el estado —incluidos fallida y cancelada—. Se filtra por módulo y por estado y carga por cursor con scroll infinito, que conserva lo ya cargado si falla la siguiente tanda.
+- **Deshacer** en las acciones aplicadas: la fila pasa a «deshecha» y se refrescan el chat, Finanzas y la propia actividad con `POST /api/intelligence/actions/:actionId/undo`. Cuando el back dice que no se puede, el botón queda deshabilitado y su motivo en español se lee debajo, enlazado con `aria-describedby` para teclado y móvil; un 409 al intentarlo se explica en un toast.
+- Estados de la sección: esqueletos con la forma de la fila, vacío —con «Quitar filtros» cuando hay alguno activo— y error con reintento. Todo abre en la misma pantalla; el historial no lleva hoja propia.
+- `openapi/swagger-spec.json` se sincroniza con el contrato del back, que publica la página de acciones (`AiActionPageDto`, `AiActionListItemDto`), los filtros del historial y `POST /undo`. La sección reutiliza el deshacer del chat (#660) y su invalidación.
+
+### Corregido
+
+- El contrato del back declara como objeto campos que publica como texto o fecha (`moduleSlug`, `lastUsedAt` y `undoBlockedReason`); los tipos del cliente los corrigen en un alias local, así las memorias y la actividad pintan el motivo y la fecha sin conversiones dispersas.
+
 ## [0.106.0] - 2026-12-09
 
 ### Agregado
