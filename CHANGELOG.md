@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.108.0] - 2026-12-09
+
+### Agregado
+
+- Ajustes → Agente e IA marca con una etiqueta discreta **«Sin usar»** los datos que el agente no usa desde hace seis meses, con la marca `unused` que publica `AiMemoryDto`. La etiqueta es informativa: el dato sigue confirmado y disponible, usarlo la quita y nada se borra solo. La sección explica el criterio y la etiqueta lleva la explicación en su `title`.
+- `openapi/swagger-spec.json` se sincroniza con develop del back, que publica la fuente del correo de origen y la marca `unused`.
+
 ## [0.107.0] - 2026-12-09
 
 ### Agregado
