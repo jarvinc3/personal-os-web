@@ -18,6 +18,22 @@ import {
   spinnerDemos,
   spinnerVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/spinner"
+import {
+  shimmerDemos,
+  shimmerVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/shimmer"
+import {
+  traceDemos,
+  traceVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/trace"
+import {
+  toolDemos,
+  toolVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/tool"
+import {
+  chainOfThoughtDemos,
+  chainOfThoughtVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/chain-of-thought"
 
 import type {
   GalleryDemoMap,
@@ -25,6 +41,10 @@ import type {
 } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
 export const estadosDemoMap: GalleryDemoMap = {
+  shimmer: shimmerDemos,
+  trace: traceDemos,
+  tool: toolDemos,
+  "chain-of-thought": chainOfThoughtDemos,
   "icon-badge": iconBadgeDemos,
   empty: emptyDemos,
   skeleton: skeletonDemos,
@@ -33,6 +53,10 @@ export const estadosDemoMap: GalleryDemoMap = {
 }
 
 export const estadosVariantDemoMap: GalleryVariantDemoMap = {
+  shimmer: shimmerVariantDemos,
+  trace: traceVariantDemos,
+  tool: toolVariantDemos,
+  "chain-of-thought": chainOfThoughtVariantDemos,
   "icon-badge": iconBadgeVariantDemos,
   empty: emptyVariantDemos,
   skeleton: skeletonVariantDemos,

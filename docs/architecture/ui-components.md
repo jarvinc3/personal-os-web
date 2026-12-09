@@ -19,6 +19,25 @@ Las galerías de referencia viven en Ajustes → Apariencia, con un atajo para c
 
 La galería monta el componente real de cada patrón. Los que no se pueden ver aislados no aparecen ahí y su contrato vive en la tabla y en el código: `Fab` y `ExpandableFab` van fijos a la ventana, `AsyncRegion`, `MissingRecord` y `RecordOptionsSheet` necesitan datos o una ruta, `LoadingView` es el fallback de Suspense de una ruta, `ModuleSectionLayout` es un layout de ruta y `LinkPendingOverlay` solo pinta durante una navegación real (la galería muestra `PendingSurface`, la superficie que lo dibuja).
 
+## Componentes de IA
+
+Los componentes de IA viven en `src/shared/components/ai-elements/`, junto a `Message`, `Bubble` y `MessageScroller`. Cada uno tiene su ficha en la galería con sus estados; los del chat se buscan en **Estados** y **Gráficos**, y la pregunta en **Entradas**. Se adaptaron al repo (Base UI, tokens y textos en español) y no agregan paquetes: nada de `motion`, `ai`, `tokenlens` ni Radix.
+
+| Componente                                                                       | Qué resuelve                                                         | Estados en la galería                          |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- |
+| [`Shimmer`](../../src/shared/components/ai-elements/shimmer.tsx)                 | Texto en curso con el brillo de la utilidad `shimmer` del CSS global | en curso                                       |
+| [`Trace`](../../src/shared/components/ai-elements/trace.tsx)                     | Una línea por paso del agente y el grupo plegable de varias          | pendiente, en curso, error, cerrado y abierto  |
+| [`Tool`](../../src/shared/components/ai-elements/tool.tsx)                       | Grupo con el título de una herramienta y su insignia de estado       | pendiente, en curso, listo, error              |
+| [`ChainOfThought`](../../src/shared/components/ai-elements/chain-of-thought.tsx) | Razonamiento plegado, con pasos y fuentes                            | completo, activo, pendiente, cerrado y abierto |
+| [`Context`](../../src/shared/components/ai-elements/context.tsx)                 | Medidor de un cupo como porcentaje, con anillo y barra               | normal y cerca del tope                        |
+| [`Questionnaire`](../../src/shared/components/ai-elements/questionnaire.tsx)     | Pregunta con opciones, campo libre y envío                           | opciones, campo libre, error y atajos          |
+
+`shimmer` no se declara en este repo: llega con `@import "shadcn/tailwind.css"` en `app/globals.css` y ya se apaga con `prefers-reduced-motion`; `TraceTitle` suma `motion-reduce:shimmer-none` para el caso de un brillo quiescente. `Context` reutiliza `ProgressRing` y `Popover`; no hay `Progress` ni `HoverCard` nuevos.
+
+Solapamientos anotados, sin reemplazar nada: `Confirmation` y `Suggestion` siguen siendo las versiones propias del chat ([`agent-action-card.tsx`](../../src/modules/intelligence/components/agent/chat/agent-action-card.tsx) y [`agent-chat-suggestions-area.tsx`](../../src/modules/intelligence/components/agent/chat/agent-chat-suggestions-area.tsx)).
+
+Descartados a propósito: `Reasoning` (lo cubre `ChainOfThought`), `Terminal`, `StackTrace` y `TestResults` (texto técnico que el chat no muestra), `FileTree`, `Subagent`, `ModelSelector` y `Checkpoint`. Pendientes para más adelante, cada uno con su issue: `Plan`, `Queue`, `Task`, `Sources` e `InlineCitation`.
+
 ## Fecha y hora — no usar inputs nativos
 
 **Prohibido** en UI de producto: `<input type="time">`, `<input type="date">`, y `Input` con esos `type`. La rueda vive en [`src/shared/components/forms/wheel-picker.tsx`](../../src/shared/components/forms/wheel-picker.tsx). En pantalla siempre va dentro de [`WheelField`](../../src/shared/components/forms/wheel-field.tsx): la misma fila que `FinanceDateField`.

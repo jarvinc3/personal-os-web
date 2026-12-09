@@ -1,6 +1,8 @@
+import { estadosChatDocs } from "@/src/modules/galleries/ui-gallery/catalog/entries/estados-chat"
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
 export const estadosDocs: readonly GalleryComponentMeta[] = [
+  ...estadosChatDocs,
   {
     id: "icon-badge",
     name: "IconBadge",

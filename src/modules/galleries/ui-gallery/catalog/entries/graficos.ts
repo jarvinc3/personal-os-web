@@ -1,6 +1,8 @@
+import { graficosUsageDocs } from "@/src/modules/galleries/ui-gallery/catalog/entries/graficos-usage"
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
 export const graficosDocs: readonly GalleryComponentMeta[] = [
+  ...graficosUsageDocs,
   {
     id: "chart-container",
     name: "ChartContainer",

@@ -42,6 +42,10 @@ import {
   comboboxDemos,
   comboboxVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/entradas/combobox"
+import {
+  questionnaireDemos,
+  questionnaireVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/entradas/questionnaire"
 
 import type {
   GalleryDemoMap,
@@ -60,6 +64,7 @@ export const entradasDemoMap: GalleryDemoMap = {
   select: selectDemos,
   attachment: attachmentDemos,
   combobox: comboboxDemos,
+  questionnaire: questionnaireDemos,
 }
 
 export const entradasVariantDemoMap: GalleryVariantDemoMap = {
@@ -74,4 +79,5 @@ export const entradasVariantDemoMap: GalleryVariantDemoMap = {
   select: selectVariantDemos,
   attachment: attachmentVariantDemos,
   combobox: comboboxVariantDemos,
+  questionnaire: questionnaireVariantDemos,
 }
