@@ -8,7 +8,7 @@ import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 import { useAppStore } from "@/src/shared/store/app-store"
 
 type MemoryCardComponent =
-  (typeof import("@/src/modules/intelligence/components/agent/chat/agent-memory-proposal-card"))["AgentMemoryProposalCard"]
+  (typeof import("@/src/modules/intelligence/components/memories/agent-memory-proposal-card"))["AgentMemoryProposalCard"]
 
 type FetchStub = (
   input: RequestInfo | URL,
@@ -91,7 +91,7 @@ before(async () => {
   supabase = getSupabaseBrowserClient()
   // Base UI decide al cargar si hay navegador: el módulo entra tras el DOM.
   ;({ AgentMemoryProposalCard } =
-    await import("@/src/modules/intelligence/components/agent/chat/agent-memory-proposal-card"))
+    await import("@/src/modules/intelligence/components/memories/agent-memory-proposal-card"))
 })
 
 after(async () => {
