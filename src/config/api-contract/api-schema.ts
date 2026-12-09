@@ -811,6 +811,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/intelligence/conversations/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Uso diario del presupuesto de IA del usuario */
+        get: operations["AiConversationController_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/intelligence/conversations/{conversationId}": {
         parameters: {
             query?: never;
@@ -4279,6 +4296,8 @@ export type components = {
             actions?: components["schemas"]["AiConversationActionDto"][];
             /** @description Dato que el agente propuso recordar en ese turno */
             memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
+            /** @description Uso del presupuesto diario de IA después del turno */
+            usage: components["schemas"]["AiBudgetUsageDto"];
         };
         AiActionDto: {
             id: string;
@@ -6744,6 +6763,22 @@ export type components = {
         NotificationSuccessResponseDto: {
             success: boolean;
         };
+        AiBudgetUsageDto: {
+            /** @description Porcentaje usado del presupuesto diario, de 0 a 100 */
+            usedPercent: number;
+            /** @description Porcentaje restante del presupuesto diario, de 0 a 100 */
+            remainingPercent: number;
+            /**
+             * @description Estado del uso diario del presupuesto
+             * @enum {string}
+             */
+            state: "normal" | "warning" | "exhausted";
+            /**
+             * Format: date-time
+             * @description Inicio del siguiente día en la zona del perfil
+             */
+            resetAt: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -8012,6 +8047,25 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    AiConversationController_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiBudgetUsageDto"];
+                };
             };
         };
     };

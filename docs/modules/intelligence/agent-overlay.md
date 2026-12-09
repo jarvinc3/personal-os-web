@@ -62,6 +62,16 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - Si una llamada creó una acción (`actionId`), la card «Aplicar» sale de las `actions` del turno como siempre: la línea de la herramienta explica qué pasó y no duplica la card.
 - Accesibilidad: las líneas en curso van en una región `aria-live="polite"` y el estado general del turno sigue en su región aparte, así que solo se anuncia lo que cambia. El brillo y el plegado respetan `prefers-reduced-motion`.
 
+## Uso diario de IA
+
+- El medidor vive **encima del composer**, en el panel de escritorio y en el dock del tab bar (lo monta `AgentChatOverlayComposer`): es el punto donde el dueño decide enviar, así que ve su margen antes de escribir. Muestra el anillo y «74 % usado hoy» con `Context`; al tocarlo, el detalle con la barra y la etiqueta del cupo.
+- Los datos salen de `GET /intelligence/conversations/usage` (`usedPercent`, `remainingPercent`, `state`, `resetAt`). La consulta tiene su propia clave, fuera de la caché del chat, para que el refetch de la conversación no la repita.
+- Cada `done` trae el mismo objeto en `usage`; el cliente lo escribe en esa caché y no hace otra petición por turno.
+- El estado lo decide el back y el cliente no recalcula umbrales: `normal` no muestra aviso, `warning` pinta el medidor en aviso y «Vas por el N % de tu uso de IA de hoy», y `exhausted` lo pinta en destructivo con «El agente sigue respondiendo consultas, pero no hará cambios hasta mañana». Al 100 % el composer **no** se bloquea: el agente sigue consultando y el back frena solo las escrituras.
+- Nunca se muestran dólares, tokens ni cantidad de mensajes.
+- Mientras carga o si la consulta falla no se pinta nada: el chat funciona igual sin el medidor.
+- El aviso de estado va también en una región `aria-live` con un texto que solo cambia con el estado, no con el porcentaje, así no se repite en cada turno.
+
 ## Acciones y card «Aplicar»
 
 - El `done` y cada mensaje del asistente del historial traen `actions[]` con el estado vigente de la propuesta; también una sugerencia puede traer `action`. La app lee el `payload` que publica `budget-chat.md` (`budgetId`, `categoryName`, `currency`, `spentAmount`, `currentLimit`, `proposedLimit`, `periodStart`, `periodEnd`, `reason`, montos como cadena decimal) y pinta la card «Presupuesto …» con la barra y los dos topes.

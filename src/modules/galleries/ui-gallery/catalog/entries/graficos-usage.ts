@@ -45,7 +45,10 @@ export const graficosUsageDocs: readonly GalleryComponentMeta[] = [
         ],
       },
     ],
-    variants: [{ name: "estado", values: "normal y cerca del tope (90 %)" }],
+    variants: [
+      { name: "estado", values: "normal y cerca del tope (90 %)" },
+      { name: "status", values: "normal, warning, exhausted" },
+    ],
     props: [
       {
         name: "used",
@@ -61,6 +64,12 @@ export const graficosUsageDocs: readonly GalleryComponentMeta[] = [
         name: "label",
         type: "string",
         description: "Nombre del cupo, para la pantalla y el lector.",
+      },
+      {
+        name: "status",
+        type: '"normal" | "warning" | "exhausted"',
+        description:
+          "Estado que entrega el back; sin él se deduce de la parte usada.",
       },
     ],
   },

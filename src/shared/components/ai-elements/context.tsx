@@ -19,13 +19,15 @@ import { cn } from "@/src/shared/lib/utils"
 
 import {
   clampShare,
+  contextStatusForShare,
   formatSharePercent,
-  isShareNearLimit,
+  type ContextStatus,
 } from "./context-share"
 
 type ContextUsage = {
   share: number
   label: string
+  status: ContextStatus
 }
 
 const ContextUsageContext = createContext<ContextUsage | null>(null)
@@ -46,18 +48,21 @@ function Context({
   used,
   max,
   label,
+  status,
   children,
   ...props
 }: Omit<ComponentProps<typeof Popover>, "children"> & {
   used: number
   max: number
   label: string
+  /** Estado que entrega el back; si falta, se deduce de la parte usada. */
+  status?: ContextStatus
   children: ReactNode
 }) {
-  const usage = useMemo(
-    () => ({ label, share: clampShare(used, max) }),
-    [label, max, used]
-  )
+  const usage = useMemo(() => {
+    const share = clampShare(used, max)
+    return { label, share, status: status ?? contextStatusForShare(share) }
+  }, [label, max, status, used])
 
   return (
     <ContextUsageContext.Provider value={usage}>
@@ -86,20 +91,20 @@ function ContextTrigger({
   children,
   ...props
 }: ComponentProps<typeof PopoverTrigger>) {
-  const { share, label } = useContextUsage()
+  const { share, label, status } = useContextUsage()
   const percent = formatSharePercent(share)
 
   return (
     <PopoverTrigger
       data-slot="context-trigger"
-      data-status={isShareNearLimit(share) ? "near-limit" : "ok"}
+      data-status={status}
       aria-label={children ? undefined : `${label}: ${percent}`}
       render={
         <Button
           variant="ghost"
           size="sm"
           className={cn(
-            "gap-1.5 data-[status=near-limit]:text-warning",
+            "gap-1.5 data-[status=exhausted]:text-destructive data-[status=warning]:text-warning",
             className
           )}
         />
@@ -133,9 +138,8 @@ function ContextContent({
 }
 
 function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
-  const { share, label } = useContextUsage()
+  const { share, label, status } = useContextUsage()
   const percent = share * 100
-  const nearLimit = isShareNearLimit(share)
 
   return (
     <div
@@ -147,8 +151,8 @@ function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
         <span className="min-w-0 text-muted-foreground">{label}</span>
         <span
           data-slot="context-percent"
-          data-status={nearLimit ? "near-limit" : "ok"}
-          className="shrink-0 font-medium tabular-nums data-[status=near-limit]:text-warning"
+          data-status={status}
+          className="shrink-0 font-medium tabular-nums data-[status=exhausted]:text-destructive data-[status=warning]:text-warning"
         >
           {formatSharePercent(share)}
         </span>
@@ -162,8 +166,8 @@ function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
         className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
       >
         <div
-          data-status={nearLimit ? "near-limit" : "ok"}
-          className="h-full rounded-full bg-primary data-[status=near-limit]:bg-warning"
+          data-status={status}
+          className="h-full rounded-full bg-primary data-[status=exhausted]:bg-destructive data-[status=warning]:bg-warning"
           style={{ width: `${percent}%` }}
         />
       </div>

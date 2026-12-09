@@ -25,3 +25,19 @@ export function formatSharePercent(share: number): string {
 export function isShareNearLimit(share: number): boolean {
   return share >= CONTEXT_NEAR_LIMIT_SHARE
 }
+
+export type ContextStatus = "normal" | "warning" | "exhausted"
+
+/**
+ * Estado por la parte usada, para un medidor que no recibe el estado de nadie.
+ * Un medidor que sí lo recibe (el presupuesto de IA) lo pasa explícito.
+ */
+export function contextStatusForShare(share: number): ContextStatus {
+  if (share >= 1) {
+    return "exhausted"
+  }
+  if (isShareNearLimit(share)) {
+    return "warning"
+  }
+  return "normal"
+}

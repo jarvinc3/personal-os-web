@@ -16,6 +16,7 @@ import {
 } from "@/src/modules/intelligence/lib/agent/agent-chat-context"
 import { buildAgentConversationsPath } from "@/src/modules/intelligence/lib/agent/agent-conversations-request"
 import { readAgentStream } from "@/src/modules/intelligence/lib/agent/agent-chat-stream"
+import { AGENT_USAGE_QUERY_KEY } from "@/src/modules/intelligence/hooks/agent/use-agent-usage"
 import type {
   AgentConversationCreated,
   AgentConversationDetail,
@@ -128,7 +129,9 @@ export function useSendAgentMessage() {
       )
       return readAgentStream({ body: stream, signal, onEvent })
     },
-    onSuccess: async () => {
+    onSuccess: async (answer) => {
+      // El `done` ya trae el uso del turno: se escribe en la caché y no se pide.
+      queryClient.setQueryData(AGENT_USAGE_QUERY_KEY, answer.usage)
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: [...AGENT_CHAT_QUERY_KEY, "conversation"],

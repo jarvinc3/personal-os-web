@@ -40,6 +40,40 @@ export const contextDemos: readonly GalleryDemoItem[] = [
 ]
 
 export const contextVariantDemos: GalleryVariantGroupDemos = {
+  status: [
+    {
+      label: "normal",
+      node: (
+        <Context used={74} max={100} label="Uso diario de IA" status="normal">
+          <ContextTrigger />
+          <ContextContent />
+        </Context>
+      ),
+    },
+    {
+      label: "warning",
+      node: (
+        <Context used={85} max={100} label="Uso diario de IA" status="warning">
+          <ContextTrigger />
+          <ContextContent />
+        </Context>
+      ),
+    },
+    {
+      label: "exhausted",
+      node: (
+        <Context
+          used={100}
+          max={100}
+          label="Uso diario de IA"
+          status="exhausted"
+        >
+          <ContextTrigger />
+          <ContextContent />
+        </Context>
+      ),
+    },
+  ],
   estado: [
     {
       label: "normal",

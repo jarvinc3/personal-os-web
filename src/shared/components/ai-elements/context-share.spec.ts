@@ -4,6 +4,7 @@ import { test } from "node:test"
 import {
   CONTEXT_NEAR_LIMIT_SHARE,
   clampShare,
+  contextStatusForShare,
   formatSharePercent,
   isShareNearLimit,
 } from "./context-share.ts"
@@ -39,4 +40,11 @@ test("el aviso de cupo bajo empieza en el umbral", () => {
   assert.equal(isShareNearLimit(CONTEXT_NEAR_LIMIT_SHARE - 0.01), false)
   assert.equal(isShareNearLimit(CONTEXT_NEAR_LIMIT_SHARE), true)
   assert.equal(isShareNearLimit(1), true)
+})
+
+test("el estado por defecto sale de la parte usada", () => {
+  assert.equal(contextStatusForShare(0.5), "normal")
+  assert.equal(contextStatusForShare(CONTEXT_NEAR_LIMIT_SHARE), "warning")
+  assert.equal(contextStatusForShare(0.999), "warning")
+  assert.equal(contextStatusForShare(1), "exhausted")
 })

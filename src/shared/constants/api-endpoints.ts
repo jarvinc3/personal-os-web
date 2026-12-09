@@ -61,6 +61,7 @@ export const API_ENDPOINTS = {
     KNOWLEDGE_EXPORT: "/intelligence/knowledge/me/export",
     KNOWLEDGE_DELETE: "/intelligence/knowledge/me",
     CONVERSATIONS: "/intelligence/conversations",
+    AGENT_USAGE: "/intelligence/conversations/usage",
     CONVERSATION: (conversationId: string) =>
       `/intelligence/conversations/${encodeURIComponent(conversationId)}`,
     CONVERSATION_LATEST: "/intelligence/conversations/latest",
