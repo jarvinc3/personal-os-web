@@ -1,6 +1,9 @@
 "use client"
 
-import { AgentMemoriesSection } from "@/src/modules/intelligence"
+import {
+  AgentActivitySection,
+  AgentMemoriesSection,
+} from "@/src/modules/intelligence"
 import { SettingsSecondaryPage } from "@/src/modules/settings/components/layout/settings-secondary-page"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 
@@ -16,6 +19,7 @@ function AiSettingsScreenBody() {
   return (
     <SettingsSecondaryPage title="Agente e IA">
       <AgentMemoriesSection />
+      <AgentActivitySection />
     </SettingsSecondaryPage>
   )
 }

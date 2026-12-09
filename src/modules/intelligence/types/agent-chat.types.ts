@@ -12,7 +12,15 @@ export type AgentConversationCreated = AiSchemas["AiConversationCreatedDto"]
 export type AgentUsage = AiSchemas["AiBudgetUsageDto"]
 export type AgentConversationAnswer = AiSchemas["AiConversationAnswerDto"]
 export type AgentConversationAction = AiSchemas["AiConversationActionDto"]
-export type AgentActionDetail = AiSchemas["AiActionDto"]
+/**
+ * Acción propia con su estado final. El contrato no fija el tipo de los campos
+ * nulables, así que `undoBlockedReason` llega como objeto; el API manda el
+ * motivo en español.
+ */
+export type AgentActionDetail = Omit<
+  AiSchemas["AiActionDto"],
+  "undoBlockedReason"
+> & { undoBlockedReason: string | null }
 export type AgentActionResult = AiSchemas["AiActionResultDto"]
 type ContractInvocationContext = AiSchemas["AiInvocationContextDto"]
 type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]

@@ -1,45 +1,14 @@
 import { ApiError } from "@/src/config/api-client.utils"
+import { agentModuleLabel } from "@/src/modules/intelligence/lib/shared/agent-module-label"
 import type {
   AgentMemory,
   AgentMemoryGroup,
 } from "@/src/modules/intelligence/types/memories.types"
 
-/** Bloque de los datos que no pertenecen a ningún módulo. */
-export const GENERAL_MEMORY_LABEL = "General"
-
-/**
- * El back guarda como `moduleSlug` el primer tramo de la ruta de la vista, así
- * que la etiqueta es la de la app o la pantalla donde el agente tomó el dato.
- */
-const MODULE_LABELS: Record<string, string> = {
-  home: "Inicio",
-  settings: "Ajustes",
-  notifications: "Notificaciones",
-  intelligence: "Inteligencia",
-  finance: "Finanzas",
-  agenda: "Agenda",
-  projects: "Proyectos",
-  health: "Salud",
-  "keep-awake": "Keep Awake",
-  help: "Ayuda",
-}
-
 const MEMORY_NOT_FOUND_MESSAGE = "Ese dato ya no está guardado."
 /** Aviso cuando el fallo llega sin mensaje propio. */
 export const MEMORY_GENERIC_ERROR_MESSAGE =
   "No se pudo completar la operación. Inténtalo otra vez."
-
-export function agentMemoryModuleLabel(
-  moduleSlug: string | null | undefined
-): string {
-  const slug = moduleSlug?.trim()
-
-  if (!slug) {
-    return GENERAL_MEMORY_LABEL
-  }
-
-  return MODULE_LABELS[slug] ?? slug
-}
 
 /**
  * Memorias agrupadas por módulo: primero las generales y luego los módulos por
@@ -65,7 +34,7 @@ export function groupAgentMemories(
   return [...byModule.entries()]
     .map(([slug, grouped]) => ({
       slug: slug || null,
-      label: agentMemoryModuleLabel(slug),
+      label: agentModuleLabel(slug),
       memories: grouped,
     }))
     .sort(compareMemoryGroups)

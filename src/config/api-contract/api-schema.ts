@@ -870,7 +870,7 @@ export type paths = {
             path?: never;
             cookie?: never;
         };
-        /** Listar acciones propias del agente */
+        /** Listar las acciones propias por cursor y filtros */
         get: operations["AiActionsController_list"];
         put?: never;
         post?: never;
@@ -942,6 +942,75 @@ export type paths = {
         put?: never;
         /** Deshacer una acción aplicada del agente */
         post: operations["AiActionsController_undo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/intelligence/memories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Listar los datos que el agente recuerda */
+        get: operations["AiMemoriesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Borrar un dato recordado */
+        delete: operations["AiMemoriesController_remove"];
+        options?: never;
+        head?: never;
+        /** Editar un dato recordado; queda confirmado */
+        patch: operations["AiMemoriesController_update"];
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirmar un dato propuesto por el agente */
+        post: operations["AiMemoriesController_confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/intelligence/memories/{memoryId}/discard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Descartar un dato propuesto por el agente */
+        post: operations["AiMemoriesController_discard"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3177,75 +3246,6 @@ export type paths = {
         patch: operations["NotificationsController_deactivatePushTokenLegacy"];
         trace?: never;
     };
-    "/api/intelligence/memories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Listar los datos que el agente recuerda */
-        get: operations["AiMemoriesController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/intelligence/memories/{memoryId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Borrar un dato recordado */
-        delete: operations["AiMemoriesController_remove"];
-        options?: never;
-        head?: never;
-        /** Editar un dato recordado; queda confirmado */
-        patch: operations["AiMemoriesController_update"];
-        trace?: never;
-    };
-    "/api/intelligence/memories/{memoryId}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Confirmar un dato propuesto por el agente */
-        post: operations["AiMemoriesController_confirm"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/intelligence/memories/{memoryId}/discard": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Descartar un dato propuesto por el agente */
-        post: operations["AiMemoriesController_discard"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
 };
 export type webhooks = Record<string, never>;
 export type components = {
@@ -4200,6 +4200,11 @@ export type components = {
         AiConversationActionDto: {
             id: string;
             actionType: string;
+            /**
+             * @description De dónde salió: chat, sugerencia, correo u otro
+             * @enum {string}
+             */
+            origin: "chat" | "suggestion" | "email" | "other";
             targetModule: string;
             /** @enum {string} */
             policy: "AUTO_ALLOWED" | "CONFIRM_REQUIRED" | "FORBIDDEN";
@@ -4226,28 +4231,6 @@ export type components = {
             ok: boolean;
             /** @description Acción propuesta por la llamada, si creó una */
             actionId?: string;
-        };
-        AiMemoryDto: {
-            id: string;
-            /** @description Vacío = general */
-            moduleSlug?: string | null;
-            content: string;
-            confirmed: boolean;
-            /** Format: date-time */
-            lastUsedAt?: string | null;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        ListAiMemoriesQueryDto: {
-            /** @description Módulo del dato; vacío = general */
-            moduleSlug?: string;
-            /** @enum {string} */
-            status?: "PENDING" | "CONFIRMED";
-        };
-        UpdateAiMemoryDto: {
-            content: string;
         };
         AiMemoryProposalDto: {
             id: string;
@@ -4279,6 +4262,22 @@ export type components = {
         AiConversationLatestDto: {
             conversation: components["schemas"]["AiConversationDetailDto"] | null;
         };
+        AiBudgetUsageDto: {
+            /** @description Porcentaje usado del presupuesto diario, de 0 a 100 */
+            usedPercent: number;
+            /** @description Porcentaje restante del presupuesto diario, de 0 a 100 */
+            remainingPercent: number;
+            /**
+             * @description Estado del uso diario del presupuesto
+             * @enum {string}
+             */
+            state: "normal" | "warning" | "exhausted";
+            /**
+             * Format: date-time
+             * @description Inicio del siguiente día en la zona del perfil
+             */
+            resetAt: string;
+        };
         SendAiConversationMessageDto: {
             /** @example ¿Cuánto gasté este mes? */
             content: string;
@@ -4293,11 +4292,50 @@ export type components = {
             answer: string;
             provider: string;
             model: string;
+            /** @description Uso del presupuesto diario de IA después del turno */
+            usage: components["schemas"]["AiBudgetUsageDto"];
             actions?: components["schemas"]["AiConversationActionDto"][];
             /** @description Dato que el agente propuso recordar en ese turno */
             memoryProposal?: components["schemas"]["AiMemoryProposalDto"];
-            /** @description Uso del presupuesto diario de IA después del turno */
-            usage: components["schemas"]["AiBudgetUsageDto"];
+        };
+        AiActionListItemDto: {
+            id: string;
+            actionType: string;
+            targetModule: string;
+            /**
+             * @description Texto legible con antes y después, ya armado por el back; sin argumentos crudos
+             * @example Tope de Comida 6,500 → 8,000
+             */
+            title: string;
+            /**
+             * @description De dónde salió: chat, sugerencia, correo u otro
+             * @enum {string}
+             */
+            origin: "chat" | "suggestion" | "email" | "other";
+            /** @enum {string} */
+            status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
+            /**
+             * @description Estado de la acción; `UNDONE` cuando ya se deshizo.
+             * @enum {string}
+             */
+            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
+            /** Format: date-time */
+            createdAt: string;
+            executedAt: Record<string, never> | null;
+            /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
+            undoable: boolean;
+            /**
+             * @description Motivo tipado cuando no se puede deshacer
+             * @enum {string|null}
+             */
+            undoBlockedCode: "UNDO_ALREADY_DONE" | "UNDO_NOT_APPLIED" | "UNDO_CAPABILITY_MISSING" | "UNDO_IRREVERSIBLE" | "UNDO_WINDOW_EXPIRED" | "UNDO_TARGET_CHANGED" | "UNDO_TARGET_MISSING" | "UNDO_CHECK_FAILED" | null;
+            /** @description El mismo motivo en español, para deshabilitar y explicar */
+            undoBlockedReason: Record<string, never> | null;
+        };
+        AiActionPageDto: {
+            items: components["schemas"]["AiActionListItemDto"][];
+            nextCursor: string | null;
+            hasMore: boolean;
         };
         AiActionDto: {
             id: string;
@@ -4317,6 +4355,11 @@ export type components = {
              * @example Tope de Comida 6,500 → 8,000
              */
             title: string;
+            /**
+             * @description De dónde salió: chat, sugerencia, correo u otro
+             * @enum {string}
+             */
+            origin: "chat" | "suggestion" | "email" | "other";
             payload: {
                 [key: string]: unknown;
             };
@@ -4326,6 +4369,11 @@ export type components = {
             /** Format: date-time */
             createdAt: string;
             executedAt: Record<string, never> | null;
+            conversationId: Record<string, never> | null;
+            actionVersion: Record<string, never> | null;
+            confirmedAt: Record<string, never> | null;
+            cancelledAt: Record<string, never> | null;
+            undoneAt: Record<string, never> | null;
             /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
             undoable: boolean;
             /**
@@ -4334,12 +4382,27 @@ export type components = {
              */
             undoBlockedCode: "UNDO_ALREADY_DONE" | "UNDO_NOT_APPLIED" | "UNDO_CAPABILITY_MISSING" | "UNDO_IRREVERSIBLE" | "UNDO_WINDOW_EXPIRED" | "UNDO_TARGET_CHANGED" | "UNDO_TARGET_MISSING" | "UNDO_CHECK_FAILED" | null;
             /** @description El mismo motivo en español, para deshabilitar y explicar */
-            undoBlockedReason: string | null;
+            undoBlockedReason: Record<string, never> | null;
         };
         AiActionResultDto: {
             /** @enum {string} */
             outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE" | "ALREADY_UNDONE";
             action: components["schemas"]["AiActionDto"];
+        };
+        AiMemoryDto: {
+            id: string;
+            /** @description Vacío = general */
+            moduleSlug?: Record<string, never> | null;
+            content: string;
+            confirmed: boolean;
+            lastUsedAt?: Record<string, never> | null;
+            /** @description Sin usar durante 6 meses o más; la memoria sigue activa, la marca es informativa */
+            unused: boolean;
+            createdAt: string;
+            updatedAt: string;
+        };
+        UpdateAiMemoryDto: {
+            content: string;
         };
         ViewSuggestionBadgeDto: {
             /**
@@ -6763,22 +6826,6 @@ export type components = {
         NotificationSuccessResponseDto: {
             success: boolean;
         };
-        AiBudgetUsageDto: {
-            /** @description Porcentaje usado del presupuesto diario, de 0 a 100 */
-            usedPercent: number;
-            /** @description Porcentaje restante del presupuesto diario, de 0 a 100 */
-            remainingPercent: number;
-            /**
-             * @description Estado del uso diario del presupuesto
-             * @enum {string}
-             */
-            state: "normal" | "warning" | "exhausted";
-            /**
-             * Format: date-time
-             * @description Inicio del siguiente día en la zona del perfil
-             */
-            resetAt: string;
-        };
     };
     responses: never;
     parameters: never;
@@ -7878,6 +7925,7 @@ export interface operations {
                         connection?: Record<string, never> | null;
                         messages?: Record<string, never>[];
                         datasetItems?: Record<string, never>[];
+                        memories?: Record<string, never>[];
                         runs?: Record<string, never>[];
                         observations?: Record<string, never>[];
                         verifications?: Record<string, never>[];
@@ -8171,7 +8219,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Límite diario de mensajes del agente alcanzado */
+            /** @description Freno global de gasto de IA alcanzado */
             429: {
                 headers: {
                     [name: string]: unknown;
@@ -8189,7 +8237,20 @@ export interface operations {
     };
     AiActionsController_list: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Módulo que cambió (targetModule) */
+                module?: string;
+                /** @description Estado del historial */
+                state?: "pending" | "applied" | "failed" | "cancelled" | "undone";
+                /** @description Desde, inclusive (ISO 8601) */
+                from?: string;
+                /** @description Hasta, inclusive (ISO 8601) */
+                to?: string;
+                /** @description Cantidad de acciones por página */
+                limit?: number;
+                /** @description Cursor opaco de la página anterior */
+                cursor?: string;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -8201,8 +8262,15 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["AiActionDto"][];
+                    "application/json": components["schemas"]["AiActionPageDto"];
                 };
+            };
+            /** @description Cursor, límite, filtros o fechas inválidas */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -8290,6 +8358,143 @@ export interface operations {
             };
             /** @description La acción no se puede deshacer; `details.reason` dice por qué */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiMemoriesController_list: {
+        parameters: {
+            query?: {
+                /** @description Módulo del dato; vacío = general */
+                moduleSlug?: string;
+                status?: "PENDING" | "CONFIRMED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"][];
+                };
+            };
+        };
+    };
+    AiMemoriesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Dato borrado */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Memoria no encontrada */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiMemoriesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateAiMemoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"];
+                };
+            };
+            /** @description Memoria no encontrada */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiMemoriesController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiMemoryDto"];
+                };
+            };
+            /** @description Memoria no encontrada */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiMemoriesController_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memoryId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Propuesta descartada */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Memoria no encontrada */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12235,114 +12440,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["NotificationSuccessResponseDto"];
                 };
-            };
-        };
-    };
-    AiMemoriesController_list: {
-        parameters: {
-            query?: {
-                moduleSlug?: string;
-                status?: "PENDING" | "CONFIRMED";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AiMemoryDto"][];
-                };
-            };
-        };
-    };
-    AiMemoriesController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memoryId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Sin contenido */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AiMemoriesController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memoryId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAiMemoryDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AiMemoryDto"];
-                };
-            };
-        };
-    };
-    AiMemoriesController_confirm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memoryId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AiMemoryDto"];
-                };
-            };
-        };
-    };
-    AiMemoriesController_discard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memoryId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Sin contenido */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

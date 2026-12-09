@@ -4,7 +4,6 @@ import { describe, it } from "node:test"
 import { ApiError } from "@/src/config/api-client.utils"
 import {
   agentMemoryErrorMessage,
-  agentMemoryModuleLabel,
   groupAgentMemories,
 } from "@/src/modules/intelligence/lib/memories/agent-memories"
 import type { AgentMemory } from "@/src/modules/intelligence/types/memories.types"
@@ -23,24 +22,6 @@ function memory(
     updatedAt: "2026-12-08T12:00:00.000Z",
   }
 }
-
-describe("agentMemoryModuleLabel", () => {
-  it("nombra los datos generales cuando el back no da módulo", () => {
-    assert.equal(agentMemoryModuleLabel(null), "General")
-    assert.equal(agentMemoryModuleLabel(undefined), "General")
-    assert.equal(agentMemoryModuleLabel("   "), "General")
-  })
-
-  it("traduce el módulo de la ruta a su nombre visible", () => {
-    assert.equal(agentMemoryModuleLabel("finance"), "Finanzas")
-    assert.equal(agentMemoryModuleLabel("keep-awake"), "Keep Awake")
-    assert.equal(agentMemoryModuleLabel(" finance "), "Finanzas")
-  })
-
-  it("conserva el slug desconocido en vez de inventar un nombre", () => {
-    assert.equal(agentMemoryModuleLabel("podcasts"), "podcasts")
-  })
-})
 
 describe("groupAgentMemories", () => {
   it("sin memorias no hay grupos", () => {

@@ -1,61 +1,11 @@
 "use client"
 
-import {
-  BarChart3Icon,
-  BellIcon,
-  BrainCircuitIcon,
-  BriefcaseBusinessIcon,
-  CalendarIcon,
-  HeartPulseIcon,
-  HouseIcon,
-  LifeBuoyIcon,
-  MonitorIcon,
-  PencilIcon,
-  SettingsIcon,
-  SparklesIcon,
-  Trash2Icon,
-  type LucideIcon,
-} from "lucide-react"
+import { PencilIcon, Trash2Icon } from "lucide-react"
 
+import { agentModuleVisual } from "@/src/modules/intelligence/lib/shared/agent-module-visuals"
 import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
 import type { AgentMemory } from "@/src/modules/intelligence/types/memories.types"
 import { Button } from "@/src/shared/components/ui/button"
-
-type MemoryModuleVisual = {
-  icon: LucideIcon
-  accent: string
-}
-
-/** Mismo color e icono que la app dueña del dato; generales, el del agente. */
-const MODULE_VISUALS: Record<string, MemoryModuleVisual> = {
-  finance: { icon: BarChart3Icon, accent: "#10B981" },
-  agenda: { icon: CalendarIcon, accent: "#3B82F6" },
-  projects: { icon: BriefcaseBusinessIcon, accent: "#8B5CF6" },
-  health: { icon: HeartPulseIcon, accent: "#EF4444" },
-  "keep-awake": { icon: MonitorIcon, accent: "#45AAF2" },
-  intelligence: { icon: SparklesIcon, accent: "#8b5cf6" },
-  settings: { icon: SettingsIcon, accent: "#64748B" },
-  home: { icon: HouseIcon, accent: "#037cff" },
-  notifications: { icon: BellIcon, accent: "#dc95fd" },
-  help: { icon: LifeBuoyIcon, accent: "#0EA5E9" },
-}
-
-const GENERAL_VISUAL: MemoryModuleVisual = {
-  icon: BrainCircuitIcon,
-  accent: "#8b5cf6",
-}
-
-export function agentMemoryModuleVisual(
-  moduleSlug: string | null | undefined
-): MemoryModuleVisual {
-  const slug = moduleSlug?.trim()
-
-  if (!slug) {
-    return GENERAL_VISUAL
-  }
-
-  return MODULE_VISUALS[slug] ?? GENERAL_VISUAL
-}
 
 type AgentMemoryRowProps = {
   memory: AgentMemory
@@ -68,7 +18,7 @@ export function AgentMemoryRow({
   onEdit,
   onDelete,
 }: AgentMemoryRowProps) {
-  const visual = agentMemoryModuleVisual(memory.moduleSlug)
+  const visual = agentModuleVisual(memory.moduleSlug)
 
   return (
     <SettingsRow
