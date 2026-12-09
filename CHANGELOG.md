@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.110.3] - 2026-12-09
+
+### Eliminado
+
+- `command` y `combobox` salen del cliente con sus demos y fichas de la galería: ninguna pantalla los usaba y `BrandPicker` sigue filtrando con su `InputGroup`. Se quita la dependencia `cmdk`.
+
+### Corregido
+
+- Una notificación no leída se anuncia como «No leída» y el título de cada sección de la lista es un encabezado.
+- El gráfico de precio de una suscripción anuncia su importe y su moneda, no solo la moneda.
+- `RecordOptionsSheet` oculta los chevrons a lectores de pantalla y pinta cada opción desde un solo bloque; `CategoryMultiTrigger` quita categorías con el `Button` de shadcn y conserva su `aria-label`.
+- En modo oscuro, el Fab expandible y el panel de Keep Awake usan el par de tokens del color de fondo en vez de blanco fijo.
+
 ## [0.110.2] - 2026-12-09
 
 ### Corregido
