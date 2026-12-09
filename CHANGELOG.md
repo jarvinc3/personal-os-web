@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.110.0] - 2026-12-09
+
+### Agregado
+
+- Cuando al agente le falta un dato, termina el turno con una pregunta en el chat: el mensaje la pinta con `Questionnaire` y sus opciones se eligen sin escribir. Con monto o fecha el control es el campo de monto y el selector de fecha de los formularios de Finanzas; el texto libre sigue cuando el back lo permite. Las opciones de una entidad son las que manda el back, con el icono de la cuenta, tarjeta, categoría o institución.
+- Solo se responde la última pregunta pendiente. Si el usuario escribió algo después, la pregunta queda de solo lectura con el motivo, igual que el rechazo del back; una respondida muestra «Respondiste: …» con la opción elegida y no se puede editar. Al responder se envía el turno con `answerToQuestionId` y el composer sigue libre para ignorar la pregunta.
+- La respuesta se valida antes de enviar con las mismas reglas de los formularios: la opción tiene que ser de la pregunta, el monto pasa por `moneyAmountField` y la fecha tiene que existir. El motivo se lee en la pregunta y no se envía nada.
+- El bloque se anuncia con `aria-live` y se nombra con la pregunta, sin quitarle el foco al composer; las opciones son radios nativos con flechas y Enter.
+- `openapi/swagger-spec.json` y `api-schema.ts` se sincronizan con el back 0.117.1, que corrige los campos nulables del contrato.
+
 ## [0.109.0] - 2026-12-09
 
 ### Agregado
