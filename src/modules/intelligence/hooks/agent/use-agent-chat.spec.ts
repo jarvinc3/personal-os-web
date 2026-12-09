@@ -14,6 +14,12 @@ type AgentChatHooks =
 
 type Session = NonNullable<ReturnType<typeof useAppStore.getState>["session"]>
 
+/** Doble del API del chat: responde a cada consulta y guarda lo que le pidieron. */
+type AgentChatApi = {
+  serve: (input: RequestInfo | URL) => Response
+  requested: string[]
+}
+
 const CONVERSATION_ID = "0f5a1b0c-3c9c-4c58-b0e6-9c4b1e2a7d10"
 const PLANNING_CONTEXT: AgentInvocationContext = {
   route: "/finance/planning",
@@ -27,28 +33,31 @@ let supabase: ReturnType<
   (typeof import("@/src/config/supabase/client"))["getSupabaseBrowserClient"]
 >
 let originalFetch: typeof fetch
-let requested: string[]
 
-/** Respuesta mínima del API para cada consulta del chat. */
-function serveAgentChat(input: RequestInfo | URL): Response {
-  const url = String(input)
-  requested.push(url)
-  const body = url.includes("/latest")
-    ? { data: { conversation: null } }
-    : url.includes("/messages")
-      ? { data: { items: [], nextCursor: null } }
-      : { data: { id: CONVERSATION_ID } }
+function createAgentChatApi(): AgentChatApi {
+  const requested: string[] = []
 
-  return new Response(JSON.stringify(body), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  })
+  const serve = (input: RequestInfo | URL): Response => {
+    const url = String(input)
+    requested.push(url)
+    const body = url.includes("/latest")
+      ? { data: { conversation: null } }
+      : url.includes("/messages")
+        ? { data: { items: [], nextCursor: null } }
+        : { data: { id: CONVERSATION_ID } }
+
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    })
+  }
+
+  return { serve, requested }
 }
 
 before(async () => {
   dom = await installTestDom()
   originalFetch = globalThis.fetch
-  globalThis.fetch = serveAgentChat as typeof fetch
   queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
@@ -103,8 +112,15 @@ function ListProbe() {
   })
 }
 
-function renderProbe(element: ReturnType<typeof createElement>) {
-  requested = []
+/** Monta la sonda contra ese doble del API, que pasa a ser la red de la prueba. */
+function renderProbe({
+  element,
+  api,
+}: {
+  element: ReturnType<typeof createElement>
+  api: AgentChatApi
+}) {
+  globalThis.fetch = api.serve as typeof fetch
   queryClient.clear()
 
   return dom.render(
@@ -123,17 +139,21 @@ function probeStatus(probe: string): string | null {
 describe("useAgentConversation", () => {
   it("pide la conversación cuando hay sesión e identificador", async () => {
     signIn(signedInSession())
+    const api = createAgentChatApi()
 
-    await renderProbe(
-      createElement(ConversationProbe, { conversationId: CONVERSATION_ID })
-    )
+    await renderProbe({
+      element: createElement(ConversationProbe, {
+        conversationId: CONVERSATION_ID,
+      }),
+      api,
+    })
     await dom.waitForScreen(() => {
       assert.equal(probeStatus("conversation"), "success")
     })
 
-    assert.equal(requested.length, 1)
+    assert.equal(api.requested.length, 1)
     assert.ok(
-      requested[0]?.endsWith(
+      api.requested[0]?.endsWith(
         API_ENDPOINTS.INTELLIGENCE.CONVERSATION(CONVERSATION_ID)
       )
     )
@@ -143,24 +163,32 @@ describe("useAgentConversation", () => {
 describe("useLatestAgentConversation", () => {
   it("no pide nada sin contexto aunque haya sesión", async () => {
     signIn(signedInSession())
+    const api = createAgentChatApi()
 
-    await renderProbe(createElement(LatestProbe, { context: null }))
+    await renderProbe({
+      element: createElement(LatestProbe, { context: null }),
+      api,
+    })
 
     assert.equal(probeStatus("latest"), "pending")
-    assert.deepEqual(requested, [])
+    assert.deepEqual(api.requested, [])
   })
 
   it("pide la última conversación de la vista cuando hay contexto", async () => {
     signIn(signedInSession())
+    const api = createAgentChatApi()
 
-    await renderProbe(createElement(LatestProbe, { context: PLANNING_CONTEXT }))
+    await renderProbe({
+      element: createElement(LatestProbe, { context: PLANNING_CONTEXT }),
+      api,
+    })
     await dom.waitForScreen(() => {
       assert.equal(probeStatus("latest"), "success")
     })
 
-    assert.equal(requested.length, 1)
+    assert.equal(api.requested.length, 1)
     assert.match(
-      requested[0] ?? "",
+      api.requested[0] ?? "",
       new RegExp(
         `${API_ENDPOINTS.INTELLIGENCE.CONVERSATION_LATEST}\\?context=[0-9a-f]{64}$`
       )
@@ -171,13 +199,16 @@ describe("useLatestAgentConversation", () => {
 describe("useAgentConversations", () => {
   it("pide la lista cuando hay sesión", async () => {
     signIn(signedInSession())
+    const api = createAgentChatApi()
 
-    await renderProbe(createElement(ListProbe))
+    await renderProbe({ element: createElement(ListProbe), api })
     await dom.waitForScreen(() => {
       assert.equal(probeStatus("list"), "success")
     })
 
-    assert.equal(requested.length, 1)
-    assert.ok(requested[0]?.includes(API_ENDPOINTS.INTELLIGENCE.CONVERSATIONS))
+    assert.equal(api.requested.length, 1)
+    assert.ok(
+      api.requested[0]?.includes(API_ENDPOINTS.INTELLIGENCE.CONVERSATIONS)
+    )
   })
 })

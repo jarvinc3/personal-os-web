@@ -7,8 +7,6 @@ import { logApiError, logApiRequest } from "./log-api-error.ts"
 
 type ConsoleName = "debug" | "warn" | "groupCollapsed" | "groupEnd"
 
-type ConsoleCapture = { lines: string[] }
-
 const CONSOLE_NAMES: readonly ConsoleName[] = [
   "debug",
   "warn",
@@ -28,17 +26,13 @@ afterEach(() => {
   })
 })
 
-/** Guarda lo que la libreta escribe y silencia la consola de la prueba. */
-function captureConsole(): ConsoleCapture {
-  const capture: ConsoleCapture = { lines: [] }
-
+/** Sustituye la consola de la prueba y deja lo que la libreta escriba en `lines`. */
+function recordConsoleInto(lines: string[]): void {
   for (const name of CONSOLE_NAMES) {
     console[name] = ((...args: unknown[]) => {
-      capture.lines.push(`${name}:${args.map(String).join(" ")}`)
+      lines.push(`${name}:${args.map(String).join(" ")}`)
     }) as never
   }
-
-  return capture
 }
 
 function withDevelopmentEnvironment(browser: boolean): void {
@@ -56,21 +50,23 @@ function restoreWindow(window: unknown): void {
 
 describe("logApiRequest", () => {
   it("no escribe nada fuera de desarrollo", () => {
-    const capture = captureConsole()
+    const lines: string[] = []
+    recordConsoleInto(lines)
     process.env.NODE_ENV = "test"
 
     logApiRequest("/finance/accounts", "req-1")
 
-    assert.deepEqual(capture.lines, [])
+    assert.deepEqual(lines, [])
   })
 
   it("escribe la ruta y el requestId en desarrollo", () => {
-    const capture = captureConsole()
+    const lines: string[] = []
+    recordConsoleInto(lines)
     withDevelopmentEnvironment(true)
 
     logApiRequest("/finance/accounts", "req-1")
 
-    const written = capture.lines.join(" ")
+    const written = lines.join(" ")
     assert.match(written, /finance\/accounts/)
     assert.match(written, /req-1/)
   })
@@ -78,16 +74,18 @@ describe("logApiRequest", () => {
 
 describe("logApiError", () => {
   it("no escribe nada fuera de desarrollo", () => {
-    const capture = captureConsole()
+    const lines: string[] = []
+    recordConsoleInto(lines)
     process.env.NODE_ENV = "test"
 
     logApiError(new Error("sin red"), "/finance/accounts")
 
-    assert.deepEqual(capture.lines, [])
+    assert.deepEqual(lines, [])
   })
 
   it("presenta el error del API con su código y su requestId", () => {
-    const capture = captureConsole()
+    const lines: string[] = []
+    recordConsoleInto(lines)
     withDevelopmentEnvironment(true)
 
     logApiError(
@@ -95,19 +93,20 @@ describe("logApiError", () => {
       "/finance/transactions"
     )
 
-    const written = capture.lines.join(" ")
+    const written = lines.join(" ")
     assert.match(written, /409/)
     assert.match(written, /TRANSACTION_LOCKED/)
     assert.match(written, /req-9/)
   })
 
   it("presenta un fallo de red con el contexto de la llamada", () => {
-    const capture = captureConsole()
+    const lines: string[] = []
+    recordConsoleInto(lines)
     withDevelopmentEnvironment(false)
 
     logApiError(new Error("sin red"), "/finance/accounts")
 
-    const written = capture.lines.join(" ")
+    const written = lines.join(" ")
     assert.match(written, /finance\/accounts · network/)
     assert.match(written, /sin red/)
   })

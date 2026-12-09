@@ -17,6 +17,17 @@ type FetchStub = (
   init?: RequestInit
 ) => Response | Promise<Response>
 
+/**
+ * Doble del API de la vista: guarda lo descartado y lo que se le pidió, y deja
+ * retener el descarte para ver el aviso de espera.
+ */
+type SuggestionsApi = {
+  serve: FetchStub
+  requested: string[]
+  holdDismiss: () => void
+  releaseDismiss: () => void
+}
+
 const SUGGESTIONS: ViewSuggestion[] = [
   { id: "suggestion-1", label: "¿Cómo voy con Alimentación?", prompt: "..." },
   {
@@ -38,45 +49,60 @@ let supabase: ReturnType<
   (typeof import("@/src/config/supabase/client"))["getSupabaseBrowserClient"]
 >
 let originalFetch: typeof fetch
-let requested: string[]
-let dismissed: Set<string>
-let heldDismiss: Promise<void> | null
 
-/** La API de la vista devuelve lo que quede sin descartar, como el back. */
-const serveSuggestions: FetchStub = async (input, init) => {
-  const url = String(input)
-  requested.push(url)
-  if (url.includes(DISMISS_PATH) && heldDismiss) {
-    await heldDismiss
-  }
-  const body = url.includes(DISMISS_PATH)
-    ? dismissBody(url)
-    : { data: { suggestions: pendingSuggestions() } }
-
+function jsonResponse(body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status: 200,
-    headers: { "Content-Type": "application/json", ...idempotencyEcho(init) },
+    headers: { "Content-Type": "application/json" },
   })
 }
 
-function dismissBody(url: string): { data: { dismissed: boolean } } {
-  dismissed.add(url.slice(url.indexOf(DISMISS_PATH) + DISMISS_PATH.length))
-  return { data: { dismissed: true } }
-}
+function createSuggestionsApi({
+  alreadyDismissed = [],
+}: {
+  alreadyDismissed?: readonly string[]
+} = {}): SuggestionsApi {
+  const requested: string[] = []
+  const dismissed = new Set(alreadyDismissed)
+  let dismissGate: Promise<void> | null = null
+  let openGate: () => void = () => {}
 
-function pendingSuggestions(): ViewSuggestion[] {
-  return SUGGESTIONS.filter((suggestion) => !dismissed.has(suggestion.id))
-}
+  const pending = () =>
+    SUGGESTIONS.filter((suggestion) => !dismissed.has(suggestion.id))
 
-function idempotencyEcho(init?: RequestInit): Record<string, string> {
-  const key = new Headers(init?.headers).get("Idempotency-Key")
-  return key ? { "Idempotency-Key": key } : {}
+  const serve: FetchStub = async (input) => {
+    const url = String(input)
+    requested.push(url)
+    if (!url.includes(DISMISS_PATH)) {
+      return jsonResponse({ data: { suggestions: pending() } })
+    }
+
+    const gate = dismissGate
+    if (gate) {
+      await gate
+    }
+    dismissed.add(url.slice(url.indexOf(DISMISS_PATH) + DISMISS_PATH.length))
+    return jsonResponse({ data: { dismissed: true } })
+  }
+
+  return {
+    serve,
+    requested,
+    holdDismiss: () => {
+      dismissGate = new Promise((resolve) => {
+        openGate = resolve
+      })
+    },
+    releaseDismiss: () => {
+      openGate()
+      dismissGate = null
+    },
+  }
 }
 
 before(async () => {
   dom = await installTestDom()
   originalFetch = globalThis.fetch
-  globalThis.fetch = serveSuggestions as typeof fetch
   useAppStore.setState({
     session: { token: "token-1", userId: "user-1", expiresAt: 0 },
   })
@@ -106,16 +132,17 @@ after(async () => {
   useAppStore.setState({ session: null })
 })
 
-type RenderOptions = {
+/** Monta la barra contra ese doble del API, que pasa a ser la red de la prueba. */
+function renderBar({
+  scope,
+  api,
+}: {
   scope: ViewSuggestionScope
-  alreadyDismissed?: readonly string[]
-}
-
-function renderBar({ scope, alreadyDismissed = [] }: RenderOptions) {
-  requested = []
-  dismissed = new Set(alreadyDismissed)
-  heldDismiss = null
+  api: SuggestionsApi
+}) {
+  globalThis.fetch = api.serve as typeof fetch
   queryClient.removeQueries()
+
   return dom.render(
     createElement(
       QueryClientProvider,
@@ -154,7 +181,7 @@ function dialogButton(label: string): HTMLButtonElement | null {
 }
 
 /** Observador que cuenta lo que se le pide observar y cuándo lo sueltan. */
-function captureResizeObserver(): {
+function installResizeObserverRecorder(): {
   observed: () => number
   released: () => number
   restore: () => void
@@ -201,14 +228,21 @@ async function openDiscardDialog() {
 
 describe("ViewSuggestionsBar", () => {
   it("pinta las sugerencias y reserva su alto en la página", async () => {
-    await renderBar({ scope: { route: "/finance/planning", view: "planning" } })
+    const api = createSuggestionsApi()
+
+    await renderBar({
+      scope: { route: "/finance/planning", view: "planning" },
+      api,
+    })
     await dom.waitForScreen(() => {
       assert.equal(dismissButtons().length, SUGGESTIONS.length)
     })
 
     assert.equal(offsetProperty(), "8px")
     assert.ok(
-      requested.some((url) => url.includes("/intelligence/view-suggestions?"))
+      api.requested.some((url) =>
+        url.includes("/intelligence/view-suggestions?")
+      )
     )
   })
 
@@ -218,7 +252,9 @@ describe("ViewSuggestionsBar", () => {
 
     await renderBar({
       scope,
-      alreadyDismissed: SUGGESTIONS.map((suggestion) => suggestion.id),
+      api: createSuggestionsApi({
+        alreadyDismissed: SUGGESTIONS.map((suggestion) => suggestion.id),
+      }),
     })
     await waitForSuggestionsQuery(scope)
 
@@ -229,17 +265,23 @@ describe("ViewSuggestionsBar", () => {
   it("escucha el alto de la fila y suelta el aviso cuando desaparece", async () => {
     const scope = { route: "/finance/transactions" }
     const everyDismissed = SUGGESTIONS.map((suggestion) => suggestion.id)
-    const observer = captureResizeObserver()
+    const observer = installResizeObserverRecorder()
 
     try {
-      await renderBar({ scope, alreadyDismissed: everyDismissed })
-      await renderBar({ scope })
+      await renderBar({
+        scope,
+        api: createSuggestionsApi({ alreadyDismissed: everyDismissed }),
+      })
+      await renderBar({ scope, api: createSuggestionsApi() })
       await dom.waitForScreen(() => {
         assert.equal(dismissButtons().length, SUGGESTIONS.length)
       })
       assert.ok(observer.observed() >= 1, "la fila no se observa")
 
-      await renderBar({ scope, alreadyDismissed: everyDismissed })
+      await renderBar({
+        scope,
+        api: createSuggestionsApi({ alreadyDismissed: everyDismissed }),
+      })
     } finally {
       observer.restore()
     }
@@ -253,11 +295,14 @@ describe("ViewSuggestionsBar", () => {
   })
 
   it("cierra la confirmación sin descartar cuando se cancela", async () => {
+    const api = createSuggestionsApi()
+
     await renderBar({
       scope: {
         route: "/finance/transactions",
         sheet: "transaction-options-sheet",
       },
+      api,
     })
     await dom.waitForScreen(() => {
       assert.equal(dismissButtons().length, SUGGESTIONS.length)
@@ -271,27 +316,27 @@ describe("ViewSuggestionsBar", () => {
     })
     assert.equal(dismissButtons().length, SUGGESTIONS.length)
     assert.deepEqual(
-      requested.filter((url) => url.includes(DISMISS_PATH)),
+      api.requested.filter((url) => url.includes(DISMISS_PATH)),
       []
     )
   })
 
   it("avisa mientras descarta y retira la sugerencia al terminar", async () => {
+    const api = createSuggestionsApi()
+
     await renderBar({
       scope: {
         route: "/finance/transactions",
         sheet: "transaction-options-sheet",
       },
+      api,
     })
     await dom.waitForScreen(() => {
       assert.equal(dismissButtons().length, SUGGESTIONS.length)
     })
     await openDiscardDialog()
 
-    let releaseDismiss = () => {}
-    heldDismiss = new Promise<void>((resolve) => {
-      releaseDismiss = resolve
-    })
+    api.holdDismiss()
 
     try {
       await click(dialogButton("Descartar"))
@@ -299,8 +344,7 @@ describe("ViewSuggestionsBar", () => {
         assert.match(discardCopy(), /Descartando/)
       })
     } finally {
-      releaseDismiss()
-      heldDismiss = null
+      api.releaseDismiss()
     }
 
     await dom.waitForScreen(() => {
@@ -310,11 +354,14 @@ describe("ViewSuggestionsBar", () => {
   })
 
   it("confirma el descarte con el nombre de la vista y lo envía", async () => {
+    const api = createSuggestionsApi()
+
     await renderBar({
       scope: {
         route: "/finance/transactions",
         sheet: "transaction-options-sheet",
       },
+      api,
     })
     await dom.waitForScreen(() => {
       assert.equal(dismissButtons().length, SUGGESTIONS.length)
@@ -327,7 +374,7 @@ describe("ViewSuggestionsBar", () => {
       assert.equal(dismissButtons().length, SUGGESTIONS.length - 1)
     })
     assert.equal(
-      requested.filter((url) => url.endsWith(`${DISMISS_PATH}suggestion-1`))
+      api.requested.filter((url) => url.endsWith(`${DISMISS_PATH}suggestion-1`))
         .length,
       1
     )
