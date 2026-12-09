@@ -3,6 +3,7 @@
 import type { KeyboardEvent } from "react"
 
 import { cn } from "@/src/shared/lib/utils"
+import { ColorPickerThumb } from "./color-picker-thumb"
 import { clamp } from "./lib/color-conversions"
 import { useColorDrag } from "./lib/use-color-drag"
 
@@ -78,14 +79,10 @@ export function ColorPickerArea({
       }}
       {...drag}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute size-4.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgba(0,0,0,0.15),0_1px_3px_rgba(0,0,0,0.3)]"
-        style={{
-          left: `${saturation}%`,
-          top: `${100 - brightness}%`,
-          backgroundColor: hex,
-        }}
+      <ColorPickerThumb
+        left={`${saturation}%`}
+        top={`${100 - brightness}%`}
+        color={hex}
       />
     </div>
   )

@@ -28,7 +28,6 @@ export {
   COLOR_PALETTE_PRESETS,
   COLOR_PALETTE_RECENTS,
   DEFAULT_PRIMARY_COLOR,
-  paletteColorCarriesText,
   paletteColorName,
   paletteColorsWithText,
 } from "@/src/shared/appearance/color-palette"

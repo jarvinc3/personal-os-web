@@ -57,7 +57,7 @@ export function ColorPickerSwatch({
     onChange?.(next)
   }
 
-  const draft = useColorDraft({ value: color, onChange: handleChange })
+  const draft = useColorDraft({ hex: color, onChange: handleChange })
 
   const setTriggerRef = useCallback((node: HTMLButtonElement | null) => {
     portalContainerRef.current =

@@ -2,9 +2,9 @@
 
 import { useState } from "react"
 
-import { normalizeHexColor } from "@/src/shared/appearance"
 import {
   COLOR_FORMAT,
+  clamp,
   formatColor,
   hexToRgb,
   hsvToRgb,
@@ -37,21 +37,19 @@ export type ColorDraft = {
   commitText: (text: string) => boolean
 }
 
-const FALLBACK_HEX = "#858585"
-
 /**
  * Borrador del selector: el color que se está eligiendo, en HSV para no perder
- * el matiz, y su hex para el formulario. Un color que llega de fuera reemplaza
- * el borrador solo si no es el que ya se está mostrando.
+ * el matiz, y su hex para el formulario. Recibe el hex ya normalizado y un
+ * color que llega de fuera reemplaza el borrador solo si no es el que ya se
+ * está mostrando.
  */
 export function useColorDraft({
-  value,
+  hex: externalHex,
   onChange,
 }: {
-  value: string
+  hex: string
   onChange: (hex: string) => void
 }): ColorDraft {
-  const externalHex = normalizeHexColor(value) ?? FALLBACK_HEX
   const [hsv, setHsv] = useState<Hsv>(() => hsvFromHex(externalHex))
   const [syncedHex, setSyncedHex] = useState(externalHex)
   const [format, setFormat] = useState<ColorFormat>(COLOR_FORMAT.HEX)
@@ -87,7 +85,7 @@ export function useColorDraft({
       emit({ ...hsv, s: horizontal * 100, v: (1 - vertical) * 100 })
     },
     setHue: (hue) => {
-      emit({ ...hsv, h: Math.min(360, Math.max(0, hue)) })
+      emit({ ...hsv, h: clamp(hue, 0, 360) })
     },
     applyHex: (next) => {
       const parsed = hexToRgb(next)

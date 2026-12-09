@@ -3,6 +3,7 @@
 import type { KeyboardEvent } from "react"
 
 import { cn } from "@/src/shared/lib/utils"
+import { ColorPickerThumb } from "./color-picker-thumb"
 import { clamp } from "./lib/color-conversions"
 import { useColorDrag } from "./lib/use-color-drag"
 
@@ -15,8 +16,6 @@ type ColorPickerBarProps = {
   value: number
   /** Degradado que pinta la barra; depende del color elegido. */
   backgroundImage: string
-  /** Tamaño de cada capa, para el tablero de la opacidad. */
-  backgroundSize?: string
   indicatorColor: string
   onPositionChange: (position: { horizontal: number }) => void
   onRelease?: () => void
@@ -27,7 +26,6 @@ export function ColorPickerBar({
   label,
   value,
   backgroundImage,
-  backgroundSize,
   indicatorColor,
   onPositionChange,
   onRelease,
@@ -67,14 +65,10 @@ export function ColorPickerBar({
         "relative h-3 w-full cursor-pointer touch-none rounded-full outline-none",
         "focus-visible:ring-3 focus-visible:ring-ring/30"
       )}
-      style={{ backgroundImage, backgroundSize }}
+      style={{ backgroundImage }}
       {...drag}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute top-1/2 size-4.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgba(0,0,0,0.15),0_1px_3px_rgba(0,0,0,0.3)]"
-        style={{ left: `${percent}%`, backgroundColor: indicatorColor }}
-      />
+      <ColorPickerThumb left={`${percent}%`} top="50%" color={indicatorColor} />
     </div>
   )
 }

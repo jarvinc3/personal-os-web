@@ -210,7 +210,10 @@ export function formatColor({
 }
 
 export function hsvFromHex(hex: string): Hsv {
-  const rgb = hexToRgb(hex) ?? { r: 133, g: 133, b: 133 }
+  const rgb = hexToRgb(hex)
+  if (!rgb) {
+    throw new Error(`Color hexadecimal inválido: ${hex}`)
+  }
 
   return rgbToHsv(rgb)
 }
