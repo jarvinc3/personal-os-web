@@ -2,13 +2,13 @@
 
 import { AgentChatSuggestionsArea } from "@/src/modules/intelligence/components/agent/chat/agent-chat-suggestions-area"
 import type { AgentChatSession } from "@/src/modules/intelligence/hooks/agent/use-agent-chat-session"
-import type { AgentBudgetActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import type { AgentActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 
 type AgentChatOverlaySuggestionsProps = {
   session: AgentChatSession
   locale: string
-  selectedAction: AgentBudgetActionView | null
+  selectedAction: AgentActionView | null
   onSelect: (suggestion: ViewSuggestion) => void
   onRequestDismiss: (suggestion: ViewSuggestion) => void
 }

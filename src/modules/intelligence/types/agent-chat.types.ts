@@ -21,7 +21,15 @@ export type AgentActionDetail = Omit<
   AiSchemas["AiActionDto"],
   "undoBlockedReason"
 > & { undoBlockedReason: string | null }
-export type AgentActionResult = AiSchemas["AiActionResultDto"]
+/**
+ * Resultado de confirmar, cancelar o deshacer. El contrato generado todavía no
+ * lista `PREVIEW_CHANGED`, así que `outcome` se lee como el texto que manda el
+ * back y se traduce con `stateFromActionOutcome`.
+ */
+export type AgentActionResult = Omit<
+  AiSchemas["AiActionResultDto"],
+  "outcome"
+> & { outcome: string }
 type ContractInvocationContext = AiSchemas["AiInvocationContextDto"]
 type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]
 
@@ -61,6 +69,23 @@ export type AgentChatQuestion = {
   answer: string | null
 }
 
+/** Un registro que la acción va a tocar, con su texto ya armado por el back. */
+export type AgentActionPreviewExample = {
+  label: string
+  detail: string | null
+}
+
+/**
+ * Lo que una acción masiva o destructiva va a afectar. Lo calcula y lo redacta
+ * el back; la web no lo recalcula ni lo reordena.
+ */
+export type AgentActionPreview = {
+  summary: string
+  total: number
+  examples: readonly AgentActionPreviewExample[]
+  warnings: readonly string[]
+}
+
 /** DTO del turno o de una sugerencia; `outcome` solo viene en el primero. */
 export type AgentActionLike = Pick<
   AgentConversationAction,
@@ -69,6 +94,10 @@ export type AgentActionLike = Pick<
   outcome?: AgentConversationAction["outcome"] | AgentActionDetail["outcome"]
   /** Una acción vieja o de una notificación puede no traer la fuente. */
   source?: AgentActionMailSource | null
+  /** Módulo al que pertenece la acción; el encabezado pinta su icono. */
+  targetModule?: string | null
+  /** La vista previa todavía no está en el contrato: llega sin forma conocida. */
+  preview?: unknown
 }
 
 export type AgentActionState =
@@ -80,14 +109,21 @@ export type AgentActionState =
   | "failed"
   | "forbidden"
 
-/** Propuesta de presupuesto ya leída del payload, lista para pintar. */
-export type AgentBudgetActionView = {
+/** Lo que comparten las propuestas que pinta la tarjeta de confirmación. */
+type AgentActionViewBase = {
   actionId: string
   actionType: string
+  targetModule: string | null
   policy: AgentActionLike["policy"]
   status: AgentActionLike["status"]
   outcome: AgentActionLike["outcome"] | null
   state: AgentActionState
+  source: AgentActionMailSource | null
+}
+
+/** Propuesta de presupuesto ya leída del payload, lista para pintar. */
+export type AgentBudgetActionView = AgentActionViewBase & {
+  kind: "budget"
   budgetId: string | null
   categoryName: string
   currency: string | null
@@ -95,8 +131,16 @@ export type AgentBudgetActionView = {
   currentLimit: string | null
   proposedLimit: string | null
   reason: string | null
-  source: AgentActionMailSource | null
 }
+
+/** Propuesta masiva o destructiva: la tarjeta pinta lo que va a afectar. */
+export type AgentPreviewActionView = AgentActionViewBase & {
+  kind: "preview"
+  preview: AgentActionPreview
+}
+
+/** Propuesta pendiente de confirmar, con la tarjeta que le toca. */
+export type AgentActionView = AgentBudgetActionView | AgentPreviewActionView
 
 /**
  * Fuente del correo ya decidida para pintar: la fila con su enlace o el aviso
@@ -186,7 +230,7 @@ export type AgentChatUiMessage = {
   clientMessageId?: string
   provider?: string
   model?: string
-  actions?: readonly AgentBudgetActionView[]
+  actions?: readonly AgentActionView[]
   /** Dato que el agente propone recordar en este turno, a la espera de decisión. */
   memoryProposal?: AgentMemoryProposal
   /** Dato que falta: el turno terminó esperando la respuesta. */

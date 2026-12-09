@@ -14,7 +14,7 @@ import { useAgentChatOverlayActions } from "@/src/modules/intelligence/component
 import { AGENT_CHAT_HISTORY_PICKER } from "@/src/modules/intelligence/constants/agent-chat"
 import { useAgentChatFocusTrap } from "@/src/modules/intelligence/hooks/agent/use-agent-chat-focus-trap"
 import { useAgentChatSession } from "@/src/modules/intelligence/hooks/agent/use-agent-chat-session"
-import { readAgentBudgetAction } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { readAgentActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { agentContextViewLabel } from "@/src/modules/intelligence/lib/agent/agent-chat-context"
 import type { AgentInvocationContext } from "@/src/modules/intelligence/types/agent-chat.types"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
@@ -62,7 +62,7 @@ export function AgentChatOverlay({
   const closeHistory = history.closeHandlerFor(AGENT_CHAT_HISTORY_PICKER)
   const selectedAction = useMemo(() => {
     const action = session.selectedSuggestion?.action
-    return action ? readAgentBudgetAction(action) : null
+    return action ? readAgentActionView(action) : null
   }, [session.selectedSuggestion])
   const actions = useAgentChatOverlayActions({
     session,

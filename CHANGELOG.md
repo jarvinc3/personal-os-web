@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.112.0] - 2026-12-09
+
+### Agregado
+
+- La tarjeta de confirmación del agente pinta la vista previa de lo que va a afectar: el resumen, hasta diez ejemplos con su detalle atenuado y los avisos del back, tal como los publica. Vale para toda propuesta pendiente que traiga `preview`, no solo la de presupuesto, en el chat, en el historial y en el panel de una notificación; una acción sin vista previa sigue igual.
+- El encabezado de esa tarjeta lleva el icono del módulo, su nombre y el subtítulo «Requiere tu confirmación». Las acciones irreversibles llevan además el icono de alerta, sin que la web decida la reversibilidad.
+- El borrado del conocimiento de IA (`ai_knowledge_delete`) ofrece «Exportar conocimiento» hacia `/intelligence/knowledge`, junto al aviso de exportar que manda el back. Confirmar sin exportar es el botón de siempre: no hay un paso nuevo.
+- Al confirmar, si el back responde `PREVIEW_CHANGED` nada se aplicó: la propuesta sigue pendiente, la tarjeta reemplaza la vista previa por la nueva y avisa «Cambió lo que afecta esta propuesta. Revísala de nuevo y confirma si sigue siendo lo que quieres.». Si responde `FAILED`, la tarjeta dice «La propuesta falló y ya no se puede aplicar.» y no ofrece aplicarla otra vez.
+
+### Cambiado
+
+- La tarjeta de confirmación se reparte en `action-card/` y el estado de cada propuesta vive en `useAgentProposal`, para respetar los límites de líneas. La tarjeta de presupuesto se ve y se comporta como antes, incluido su reintento.
+- La vista previa y `PREVIEW_CHANGED` se leen sin confiar en su forma porque el contrato del back todavía no los publica (`AiActionPreviewDto`); cuando se sincronice, el lector pasa a los tipos generados sin cambiar la tarjeta.
+
 ## [0.111.0] - 2026-12-09
 
 ### Agregado

@@ -2,7 +2,7 @@
 
 import { SparklesIcon } from "lucide-react"
 
-import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/agent-action-card"
+import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-card"
 import { AgentChatActionUndoLines } from "@/src/modules/intelligence/components/agent/chat/action-undo/agent-action-undo-line"
 import { AgentQuestion } from "@/src/modules/intelligence/components/agent/chat/question/agent-question"
 import { AgentChatMarkdown } from "@/src/modules/intelligence/components/agent/chat/agent-chat-markdown"

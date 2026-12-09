@@ -1,22 +1,36 @@
 import type {
   AgentActionLike,
   AgentActionMailSource,
+  AgentActionPreview,
+  AgentActionPreviewExample,
   AgentActionSourceView,
   AgentActionState,
+  AgentActionView,
   AgentBudgetActionView,
 } from "@/src/modules/intelligence/types/agent-chat.types"
+import { ApiError } from "@/src/config/api-client.utils"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
 
 export type {
   AgentActionLike,
   AgentActionMailSource,
+  AgentActionPreview,
+  AgentActionPreviewExample,
   AgentActionSourceView,
   AgentActionState,
+  AgentActionView,
   AgentBudgetActionView,
+  AgentPreviewActionView,
 } from "@/src/modules/intelligence/types/agent-chat.types"
 
-/** Única capacidad `WRITE` que pinta la tarjeta «Aplicar». */
+/** Única capacidad `WRITE` con una tarjeta propia, aparte de la vista previa. */
 const BUDGET_UPDATE_LIMIT_ACTION = "finance_budget_update_limit"
+
+/** Capacidad que borra los datos de IA: su tarjeta ofrece exportarlos antes. */
+const AI_KNOWLEDGE_DELETE_ACTION = "ai_knowledge_delete"
+
+/** Así empieza el aviso de irreversible que redacta el back. */
+const IRREVERSIBLE_WARNING_START = "Esta acción no se puede deshacer"
 
 type UnknownRecord = Record<string, unknown>
 
@@ -27,10 +41,64 @@ function readRecord(value: unknown): UnknownRecord | null {
   return value as UnknownRecord
 }
 
+/** Un texto útil: el que viene vacío o no es cadena no se pinta. */
+function readText(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0 ? value : null
+}
+
 /** Los montos viajan como cadena decimal con dos decimales (ADR-002). */
 function readPayloadText(payload: UnknownRecord, key: string): string | null {
-  const value = payload[key]
-  return typeof value === "string" && value.trim().length > 0 ? value : null
+  return readText(payload[key])
+}
+
+function readPreviewExample(value: unknown): AgentActionPreviewExample[] {
+  const example = readRecord(value)
+  const label = example ? readText(example.label) : null
+  if (!example || !label) {
+    return []
+  }
+  return [{ label, detail: readText(example.detail) }]
+}
+
+/**
+ * Una vista previa guardada se lee sin confiar en su forma: un back que todavía
+ * no publica el bloque, o una fila vieja, dejan la acción como estaba.
+ */
+function readPreview(value: unknown): AgentActionPreview | null {
+  const preview = readRecord(value)
+  if (!preview) {
+    return null
+  }
+  const summary = readText(preview.summary)
+  const total = preview.total
+  if (
+    !summary ||
+    typeof total !== "number" ||
+    !Number.isFinite(total) ||
+    total < 0 ||
+    !Array.isArray(preview.examples) ||
+    !Array.isArray(preview.warnings)
+  ) {
+    return null
+  }
+  return {
+    summary,
+    total,
+    examples: preview.examples.flatMap(readPreviewExample),
+    warnings: preview.warnings.flatMap((warning) => {
+      const text = readText(warning)
+      return text ? [text] : []
+    }),
+  }
+}
+
+/**
+ * Lo que la acción va a afectar, tal como llega en la acción del contrato. El
+ * contrato generado todavía no publica `preview`, así que se lee validando.
+ */
+export function readActionPreview(action: unknown): AgentActionPreview | null {
+  const record = readRecord(action)
+  return record ? readPreview(record.preview) : null
 }
 
 /**
@@ -49,8 +117,10 @@ export function readAgentBudgetAction(
     return null
   }
   return {
+    kind: "budget",
     actionId: action.id,
     actionType: action.actionType,
+    targetModule: action.targetModule ?? null,
     policy: action.policy,
     status: action.status,
     outcome: action.outcome ?? null,
@@ -90,6 +160,8 @@ export function actionState(action: AgentActionLike): AgentActionState {
 
 /** Resultado de confirmar o cancelar, traducido al estado de la card. */
 export function stateFromActionOutcome(outcome: string): AgentActionState {
+  // `PREVIEW_CHANGED` no aplica nada: la propuesta sigue pendiente con la vista
+  // previa nueva, y el usuario confirma otra vez sobre lo que ahora ve.
   switch (outcome) {
     case "EXECUTED":
     case "ALREADY_EXECUTED":
@@ -103,9 +175,40 @@ export function stateFromActionOutcome(outcome: string): AgentActionState {
     case "FAILED":
       return "failed"
     case "PENDING_CONFIRMATION":
+    case "PREVIEW_CHANGED":
       return "pending"
     default:
       throw new Error(`Resultado de acción no manejado: ${outcome}`)
+  }
+}
+
+/**
+ * La tarjeta de una propuesta: la de presupuesto cuando cambia un tope y, para
+ * las masivas o destructivas, la que pinta lo que la acción va a afectar. Una
+ * acción sin vista previa no tiene tarjeta.
+ */
+export function readAgentActionView(
+  action: AgentActionLike
+): AgentActionView | null {
+  const budget = readAgentBudgetAction(action)
+  if (budget) {
+    return budget
+  }
+  const preview = readActionPreview(action)
+  if (!preview) {
+    return null
+  }
+  return {
+    kind: "preview",
+    actionId: action.id,
+    actionType: action.actionType,
+    targetModule: action.targetModule ?? null,
+    policy: action.policy,
+    status: action.status,
+    outcome: action.outcome ?? null,
+    state: actionState(action),
+    source: action.source ?? null,
+    preview,
   }
 }
 
@@ -175,17 +278,54 @@ export function readAgentActionSource(
   }
 }
 
-/** Vista con las acciones de presupuesto de un turno o de un mensaje. */
-export function budgetActionsFromAnswer(
+/** Vista con las acciones de un turno o de un mensaje: presupuesto y vista previa. */
+export function agentActionViews(
   actions: readonly AgentActionLike[] | undefined
-): readonly AgentBudgetActionView[] {
+): readonly AgentActionView[] {
   if (!actions || actions.length === 0) {
     return []
   }
   return actions.flatMap((action) => {
-    const view = readAgentBudgetAction(action)
+    const view = readAgentActionView(action)
     return view ? [view] : []
   })
+}
+
+/**
+ * Las acciones irreversibles llevan icono de alerta. El contrato no publica la
+ * reversibilidad de una propuesta pendiente, así que la tarjeta reconoce el
+ * aviso que ya viene redactado; si no está, la acción no se pinta como tal.
+ */
+export function agentPreviewIsIrreversible(
+  preview: AgentActionPreview
+): boolean {
+  return preview.warnings.some((warning) =>
+    warning.startsWith(IRREVERSIBLE_WARNING_START)
+  )
+}
+
+/** El borrado de los datos de IA ofrece exportarlos antes de confirmar. */
+export function agentActionOffersKnowledgeExport(
+  action: AgentActionView
+): boolean {
+  return action.actionType === AI_KNOWLEDGE_DELETE_ACTION
+}
+
+/**
+ * Un fallo al confirmar o descartar: el 409 dice que la propuesta ya cambió y
+ * el resto se explica sin el texto técnico del API.
+ */
+export function describeAgentActionFailure(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 404) {
+      return "La propuesta ya no existe."
+    }
+    if (error.status === 409) {
+      return "La propuesta ya no está pendiente. Recarga la conversación."
+    }
+    return error.message
+  }
+  return "No se pudo completar la operación. Inténtalo otra vez."
 }
 
 const ACTION_STATE_LABEL: Record<AgentActionState, string> = {

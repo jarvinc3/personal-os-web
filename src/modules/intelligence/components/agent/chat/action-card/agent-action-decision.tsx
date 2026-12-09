@@ -2,30 +2,30 @@
 
 import { CheckIcon, RotateCcwIcon, XIcon } from "lucide-react"
 
-import type { AgentActionState } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { Button } from "@/src/shared/components/ui/button"
 import { ItemActions } from "@/src/shared/components/ui/item"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 
-export function AgentActionDecision({
-  state,
-  failure,
-  isBusy,
-  onConfirm,
-  onCancel,
-}: {
-  state: AgentActionState
-  failure: string | null
+type AgentActionDecisionProps = {
+  /** La propuesta todavía admite un intento: Aplicar y Descartar. */
+  showDecide: boolean
+  /** Un fallo que se puede reintentar, como los de hoy. */
+  showRetry: boolean
   isBusy: boolean
   onConfirm: () => void
   onCancel: () => void
-}) {
-  const canDecide =
-    state === "pending" || state === "failed" || state === "forbidden"
+}
 
+export function AgentActionDecision({
+  showDecide,
+  showRetry,
+  isBusy,
+  onConfirm,
+  onCancel,
+}: AgentActionDecisionProps) {
   return (
     <>
-      {canDecide ? (
+      {showDecide ? (
         <ItemActions className="flex-col items-stretch gap-2">
           <Button
             type="button"
@@ -49,7 +49,7 @@ export function AgentActionDecision({
         </ItemActions>
       ) : null}
 
-      {state === "failed" && !failure ? (
+      {showRetry ? (
         <Button
           type="button"
           variant="outline"

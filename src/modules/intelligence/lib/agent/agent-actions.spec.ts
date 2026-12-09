@@ -3,8 +3,12 @@ import { describe, it } from "node:test"
 
 import {
   actionState,
-  budgetActionsFromAnswer,
+  agentActionOffersKnowledgeExport,
+  agentActionViews,
+  agentPreviewIsIrreversible,
+  readActionPreview,
   readAgentActionSource,
+  readAgentActionView,
   readAgentBudgetAction,
   stateFromActionOutcome,
 } from "./agent-actions.ts"
@@ -40,11 +44,36 @@ const ACTION: AgentActionLike = {
   },
 }
 
+/** Vista previa del back, fuera del contrato generado todavía. */
+const PREVIEW = {
+  summary: "Se borran 3 movimientos de la cuenta Ahorro",
+  total: 3,
+  examples: [
+    { label: "Supermercado", detail: "DOP 1,200.00" },
+    { label: "Transporte" },
+  ],
+  warnings: [
+    "Esta acción no se puede deshacer, así que no habrá botón para revertirla.",
+  ],
+}
+
+/** Propuesta destructiva del lote 5: la tarjeta pinta lo que va a afectar. */
+const DELETE_ACTION: AgentActionLike = {
+  id: "action-3",
+  actionType: "ai_knowledge_delete",
+  targetModule: "intelligence",
+  policy: "CONFIRM_REQUIRED",
+  status: "PENDING",
+  payload: {},
+  preview: PREVIEW,
+}
+
 describe("readAgentBudgetAction", () => {
   it("lee la propuesta del payload del contrato", () => {
     const view = readAgentBudgetAction(ACTION)
 
     assert.ok(view)
+    assert.equal(view.kind, "budget")
     assert.equal(view.categoryName, "Alimentación")
     assert.equal(view.currency, "DOP")
     assert.equal(view.spentAmount, "7605.00")
@@ -137,6 +166,10 @@ describe("stateFromActionOutcome", () => {
     assert.equal(stateFromActionOutcome("PENDING_CONFIRMATION"), "pending")
   })
 
+  it("deja la propuesta pendiente cuando su vista previa cambió", () => {
+    assert.equal(stateFromActionOutcome("PREVIEW_CHANGED"), "pending")
+  })
+
   it("rechaza un resultado que no conoce", () => {
     assert.throws(
       () => stateFromActionOutcome("OTRO"),
@@ -223,9 +256,9 @@ describe("readAgentActionSource", () => {
   })
 })
 
-describe("budgetActionsFromAnswer", () => {
-  it("keeps only the budget proposals of the turn", () => {
-    const views = budgetActionsFromAnswer([
+describe("agentActionViews", () => {
+  it("keeps the budget proposals and the ones with a preview", () => {
+    const views = agentActionViews([
       ACTION,
       {
         ...ACTION,
@@ -233,14 +266,117 @@ describe("budgetActionsFromAnswer", () => {
         actionType: "finance_monthly_summary",
         payload: { month: "2026-12" },
       },
+      DELETE_ACTION,
     ])
 
-    assert.equal(views.length, 1)
-    assert.equal(views[0].actionId, "action-1")
+    assert.deepEqual(
+      views.map((view) => view.actionId),
+      ["action-1", "action-3"]
+    )
+    assert.deepEqual(
+      views.map((view) => view.kind),
+      ["budget", "preview"]
+    )
   })
 
   it("returns an empty list when the turn carries no actions", () => {
-    assert.deepEqual(budgetActionsFromAnswer(undefined), [])
-    assert.deepEqual(budgetActionsFromAnswer([]), [])
+    assert.deepEqual(agentActionViews(undefined), [])
+    assert.deepEqual(agentActionViews([]), [])
+  })
+})
+
+describe("readAgentActionView", () => {
+  it("pinta la propuesta destructiva con la vista previa del back", () => {
+    const view = readAgentActionView(DELETE_ACTION)
+
+    assert.ok(view)
+    assert.equal(view.kind, "preview")
+    assert.equal(view.actionId, DELETE_ACTION.id)
+    assert.equal(view.targetModule, "intelligence")
+    assert.equal(view.state, "pending")
+    assert.deepEqual(view.preview, {
+      summary: PREVIEW.summary,
+      total: 3,
+      examples: [
+        { label: "Supermercado", detail: "DOP 1,200.00" },
+        { label: "Transporte", detail: null },
+      ],
+      warnings: [
+        "Esta acción no se puede deshacer, así que no habrá botón para revertirla.",
+      ],
+    })
+  })
+
+  it("no pinta tarjeta cuando la acción no trae vista previa", () => {
+    assert.equal(readAgentActionView({ ...DELETE_ACTION, preview: null }), null)
+    assert.equal(readAgentActionView({ ...DELETE_ACTION, preview: [] }), null)
+  })
+})
+
+describe("readActionPreview", () => {
+  it("lee la vista previa de una acción del contrato viejo", () => {
+    assert.deepEqual(readActionPreview({ preview: PREVIEW })?.total, 3)
+  })
+
+  it("descarta un bloque al que le falta lo que se pinta", () => {
+    assert.equal(
+      readActionPreview({ preview: { total: 3, examples: [], warnings: [] } }),
+      null
+    )
+    assert.equal(
+      readActionPreview({
+        preview: { summary: "Se borran 3", examples: [], warnings: [] },
+      }),
+      null
+    )
+    assert.equal(
+      readActionPreview({ preview: { ...PREVIEW, examples: "nada" } }),
+      null
+    )
+    assert.equal(readActionPreview({ preview: "texto" }), null)
+    assert.equal(readActionPreview(null), null)
+  })
+
+  it("solo conserva los ejemplos y avisos que se pueden leer", () => {
+    const preview = readActionPreview({
+      preview: {
+        ...PREVIEW,
+        examples: [{ label: "Alquiler" }, { detail: "sin etiqueta" }, null],
+        warnings: ["Aviso real", "", 7],
+      },
+    })
+
+    assert.deepEqual(preview?.examples, [{ label: "Alquiler", detail: null }])
+    assert.deepEqual(preview?.warnings, ["Aviso real"])
+  })
+})
+
+describe("agentPreviewIsIrreversible", () => {
+  it("reconoce el aviso de irreversible que redacta el back", () => {
+    assert.equal(agentPreviewIsIrreversible(PREVIEW), true)
+    assert.equal(
+      agentPreviewIsIrreversible({ ...PREVIEW, warnings: ["Aviso menor"] }),
+      false
+    )
+    assert.equal(
+      agentPreviewIsIrreversible({ ...PREVIEW, warnings: [] }),
+      false
+    )
+  })
+})
+
+describe("agentActionOffersKnowledgeExport", () => {
+  it("solo el borrado del conocimiento de IA ofrece exportar", () => {
+    const deleteKnowledge = readAgentActionView(DELETE_ACTION)
+    const deleteTransactions = readAgentActionView({
+      ...DELETE_ACTION,
+      actionType: "finance_transaction_delete",
+      targetModule: "finance",
+    })
+
+    assert.ok(deleteKnowledge)
+    assert.ok(deleteTransactions)
+    assert.equal(agentActionOffersKnowledgeExport(deleteKnowledge), true)
+    assert.equal(agentActionOffersKnowledgeExport(deleteTransactions), false)
   })
 })

@@ -2,7 +2,7 @@ import type {
   AgentChatUiMessage,
   AgentConversationDetail,
 } from "@/src/modules/intelligence/types/agent-chat.types"
-import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { agentActionViews } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { readAgentChatQuestion } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
 import { toolLinesFromHistory } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 
@@ -18,7 +18,7 @@ export function toChatUiMessages(
     if (message.role !== "user" && message.role !== "assistant") {
       return []
     }
-    const actions = budgetActionsFromAnswer(message.actions)
+    const actions = agentActionViews(message.actions)
     const tools = toolLinesFromHistory(message.toolCalls)
     return [
       {

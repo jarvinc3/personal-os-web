@@ -1,12 +1,12 @@
 "use client"
 
-import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/agent-action-card"
+import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-card"
 import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/suggestions/view-suggestions-row"
-import type { AgentBudgetActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import type { AgentActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 
 type AgentChatSuggestionsAreaProps = {
-  selectedAction: AgentBudgetActionView | null
+  selectedAction: AgentActionView | null
   pending: boolean
   pendingStatus: string | null
   suggestions: readonly ViewSuggestion[]

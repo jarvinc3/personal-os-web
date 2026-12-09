@@ -9,7 +9,7 @@ import {
   agentActionUndoLineText,
   describeAgentUndoFailure,
 } from "@/src/modules/intelligence/lib/agent/agent-action-undo"
-import type { AgentBudgetActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import type { AgentActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { Spinner } from "@/src/shared/components/ui/spinner"
@@ -79,7 +79,7 @@ export function AgentActionUndoLineView({
   )
 }
 
-function AgentActionUndoLine({ action }: { action: AgentBudgetActionView }) {
+function AgentActionUndoLine({ action }: { action: AgentActionView }) {
   const actionQuery = useAgentAction(action.actionId)
   const undoAction = useUndoAgentAction()
   const [failure, setFailure] = useState<string | null>(null)
@@ -121,7 +121,7 @@ function AgentActionUndoLine({ action }: { action: AgentBudgetActionView }) {
 export function AgentChatActionUndoLines({
   actions,
 }: {
-  actions: readonly AgentBudgetActionView[] | undefined
+  actions: readonly AgentActionView[] | undefined
 }) {
   const applied = (actions ?? []).filter((action) => action.state === "applied")
 
