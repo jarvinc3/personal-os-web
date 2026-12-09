@@ -2,6 +2,23 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.111.0] - 2026-12-09
+
+### Agregado
+
+- El selector de color es el nuevo diseño de Jarvin, rehecho con Tailwind y las primitivas de la web: el panel abre un área de saturación y brillo, la barra de matiz, el formato y el valor del color (hex, rgb o hsl), el cuentagotas del navegador y las pestañas Recientes y Predefinidos. El disparador conserva las variantes `circle`, `square`, `input` y `button`, el estado deshabilitado y el portal dentro de la hoja, y entrega el color en hex de seis dígitos.
+- Una sola paleta global en `src/shared/appearance/color-palette.ts` con nombre para cada color: la lista inicial de recientes y los predefinidos del selector, que también usa la sección de Apariencia. Los recientes arrancan con esos 16 colores y se guardan en el navegador, sin repetidos y con los últimos elegidos al principio.
+- El selector se reparte en componente, disparador, panel, área, barra, campos, muestras, indicador, conversiones de color y hooks de arrastre, borrador y recientes, para respetar los límites de líneas. `ColorHexField` sigue disponible para el color primario de Ajustes.
+
+### Cambiado
+
+- Apariencia muestra la paleta global filtrada por contraste AA: los colores que no aguantan texto encima no se ofrecen como color primario. Cada muestra lleva su nombre en español.
+- La opacidad no se muestra en la web (decisión de Jarvin del 9 dic 2026): el selector entrega hex sin alfa y el color guardado no cambia.
+
+### Quitado
+
+- `ColorPickerSwatch` anterior, su prueba y `PRIMARY_COLORS` con `findPrimaryColor`. La paleta de Apariencia y la del selector son ahora la misma lista.
+
 ## [0.110.3] - 2026-12-09
 
 ### Eliminado
