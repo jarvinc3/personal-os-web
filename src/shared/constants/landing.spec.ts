@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  LANDING_LEGAL_PATHS,
   LANDING_URL,
   RETIRED_PUBLIC_PATHS,
   landingUrl,
@@ -41,6 +42,19 @@ describe("landingUrl", () => {
 
   it("resolves a path against the landing origin", () => {
     assert.equal(landingUrl("/contact"), `${LANDING_URL}/contact`)
+  })
+})
+
+describe("LANDING_LEGAL_PATHS", () => {
+  it("points each legal document at a page of the landing", () => {
+    for (const path of Object.values(LANDING_LEGAL_PATHS)) {
+      assert.ok(path.startsWith("/"), `${path} no es una ruta absoluta`)
+      assert.ok(landingUrl(path).startsWith(`${LANDING_URL}/`))
+    }
+  })
+
+  it("keeps the two documents apart", () => {
+    assert.notEqual(LANDING_LEGAL_PATHS.terms, LANDING_LEGAL_PATHS.privacy)
   })
 })
 

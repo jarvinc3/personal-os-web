@@ -5,6 +5,7 @@ Auth de **este** cliente con Supabase Auth. El backend Nest solo valida el JWT (
 ## Alcance
 
 - Login email/password, registro, verify-email, Google OAuth.
+- El alta cierra con el aviso legal: `LegalNotice` enlaza los términos y la política de privacidad de la landing (`/terms` y `/privacy`).
 - Recuperación de contraseña: pedir el enlace por correo y elegir una nueva.
 - Bootstrap de sesión + hidratación `GET /users/me`.
 - Guards de cliente (`useAuthGuard`) y de edge (`proxy.ts`).

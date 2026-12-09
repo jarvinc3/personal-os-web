@@ -3,6 +3,7 @@
 import type { AuthActions } from "@/src/modules/auth"
 import { AuthFormFooter } from "@/src/modules/auth/components/auth-form-footer"
 import { RegisterForm } from "@/src/modules/auth/components/register-form"
+import { LegalNotice } from "@/src/shared/components/legal/legal-notice"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
@@ -51,6 +52,7 @@ export function RegisterSheet({
             onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
             onSwitchPress={onSwitchToLogin}
           />
+          <LegalNotice />
         </SheetBody>
       </DrawerContent>
     </Drawer>

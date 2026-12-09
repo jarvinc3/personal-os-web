@@ -5,6 +5,7 @@ import { useState } from "react"
 import { AuthFormFooter } from "@/src/modules/auth/components/auth-form-footer"
 import { LoginForm } from "@/src/modules/auth/components/login-form"
 import { RegisterForm } from "@/src/modules/auth/components/register-form"
+import { LegalNotice } from "@/src/shared/components/legal/legal-notice"
 import type { AuthActions } from "@/src/modules/auth/hooks/use-auth"
 
 type AuthMode = "login" | "register"
@@ -61,6 +62,7 @@ export function DesktopAuthEntry({ auth }: { auth: AuthActions }) {
             onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
             onSwitchPress={() => setAuthMode("login")}
           />
+          <LegalNotice />
         </>
       )}
     </div>

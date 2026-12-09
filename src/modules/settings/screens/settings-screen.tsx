@@ -18,7 +18,10 @@ import {
 import { Badge } from "@/src/shared/components/ui/badge"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { landingUrl } from "@/src/shared/constants/landing.mjs"
+import {
+  LANDING_LEGAL_PATHS,
+  landingUrl,
+} from "@/src/shared/constants/landing.mjs"
 import { ExternalLink } from "lucide-react"
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"
@@ -29,9 +32,11 @@ const APP_ENV =
 
 const HelpCenterIcon = SETTINGS_REGISTRY.help.rows.center.icon
 const LandingPageIcon = SETTINGS_REGISTRY.marketing.rows.landingPage.icon
+const TermsIcon = SETTINGS_REGISTRY.marketing.rows.terms.icon
+const PrivacyPolicyIcon = SETTINGS_REGISTRY.marketing.rows.privacyPolicy.icon
 
-function openLandingPage() {
-  window.open(landingUrl(), "_blank", "noopener,noreferrer")
+function openLanding(path: string = "/") {
+  window.open(landingUrl(path), "_blank", "noopener,noreferrer")
 }
 
 export function SettingsScreen() {
@@ -89,7 +94,23 @@ function SettingsScreenBody() {
           icon={LandingPageIcon}
           accent={SETTINGS_REGISTRY.marketing.accent}
           chevron={false}
-          onPress={openLandingPage}
+          onPress={() => openLanding()}
+          trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
+        />
+        <SettingsRow
+          label="Términos de uso"
+          icon={TermsIcon}
+          accent={SETTINGS_REGISTRY.marketing.accent}
+          chevron={false}
+          onPress={() => openLanding(LANDING_LEGAL_PATHS.terms)}
+          trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
+        />
+        <SettingsRow
+          label="Política de privacidad"
+          icon={PrivacyPolicyIcon}
+          accent={SETTINGS_REGISTRY.marketing.accent}
+          chevron={false}
+          onPress={() => openLanding(LANDING_LEGAL_PATHS.privacy)}
           trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
         />
       </SettingsSection>

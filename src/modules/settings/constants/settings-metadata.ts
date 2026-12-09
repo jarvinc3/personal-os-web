@@ -21,6 +21,7 @@ import {
   Monitor,
   Moon,
   Pipette,
+  ScrollText,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -154,6 +155,8 @@ export const SETTINGS_REGISTRY = {
   }),
   marketing: createSection("#037cff", {
     landingPage: Globe,
+    terms: ScrollText,
+    privacyPolicy: ShieldCheck,
   }),
   help: createSection(HELP_ACCENT, {
     center: LifeBuoyIcon,

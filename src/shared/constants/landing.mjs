@@ -35,6 +35,12 @@ export function landingUrl(path = "/") {
   return new URL(path, `${LANDING_URL}/`).href
 }
 
+/** Rutas legales de la landing; la app las enlaza desde el registro y los ajustes. */
+export const LANDING_LEGAL_PATHS = {
+  terms: "/terms",
+  privacy: "/privacy",
+}
+
 /**
  * Rutas públicas que este cliente ya no sirve. `source` es la ruta retirada
  * aquí y `destination` su equivalente en la landing.
