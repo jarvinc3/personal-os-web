@@ -93,7 +93,11 @@ export function ExpandableFab({
                     {action.label}
                   </span>
                   <div
-                    className={`h-12 w-12 rounded-full ${action.color} flex items-center justify-center text-white shadow-lg`}
+                    className={cn(
+                      "flex h-12 w-12 items-center justify-center rounded-full shadow-lg",
+                      action.color,
+                      action.foreground ?? "text-white"
+                    )}
                   >
                     {action.icon}
                   </div>

@@ -19,10 +19,6 @@ import {
   dropdownMenuVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/dropdown-menu"
 import {
-  commandDemos,
-  commandVariantDemos,
-} from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/command"
-import {
   tooltipDemos,
   tooltipVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/tooltip"
@@ -42,7 +38,6 @@ export const overlaysDemoMap: GalleryDemoMap = {
   drawer: drawerDemos,
   popover: popoverDemos,
   "dropdown-menu": dropdownMenuDemos,
-  command: commandDemos,
   tooltip: tooltipDemos,
   sidebar: sidebarDemos,
 }
@@ -53,7 +48,6 @@ export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
   drawer: drawerVariantDemos,
   popover: popoverVariantDemos,
   "dropdown-menu": dropdownMenuVariantDemos,
-  command: commandVariantDemos,
   tooltip: tooltipVariantDemos,
   sidebar: sidebarVariantDemos,
 }

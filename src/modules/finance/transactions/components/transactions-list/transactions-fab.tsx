@@ -75,6 +75,7 @@ export function TransactionsFab({
           },
           disabled: !enabled || isFetching,
           color: "bg-primary",
+          foreground: "text-primary-foreground",
         },
       ]}
     />

@@ -24,9 +24,9 @@ export function NotificationGroupList({
     <div className="flex flex-col gap-4">
       {sections.map((section) => (
         <div key={section.key} className="flex flex-col">
-          <p className="px-1 pt-2 pb-2 text-sm font-medium text-muted-foreground">
+          <h2 className="px-1 pt-2 pb-2 text-sm font-medium text-muted-foreground">
             {section.title}
-          </p>
+          </h2>
           <Card className="gap-0 bg-card py-0">
             <ItemGroup className="gap-0">
               {section.data.map((item, index) => (

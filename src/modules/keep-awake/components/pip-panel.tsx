@@ -71,10 +71,10 @@ export function PipPanel({ phase, timerDisplay, onToggle }: PipPanelProps) {
           "h-7 w-full",
           PRESSABLE_CLASS,
           isLive
-            ? "bg-success text-white hover:bg-success/90"
+            ? "bg-success text-background hover:bg-success/90"
             : isPaused
               ? undefined
-              : "bg-destructive text-white hover:bg-destructive/90"
+              : "bg-destructive text-background hover:bg-destructive/90"
         )}
         aria-pressed={isLive}
         aria-label={toggleLabel}

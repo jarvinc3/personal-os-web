@@ -3,7 +3,6 @@ import { dialogDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/ov
 import { drawerDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/drawer"
 import { popoverDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/popover"
 import { dropdownMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/dropdown-menu"
-import { commandDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/command"
 import { tooltipDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/tooltip"
 import { sidebarDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/sidebar"
 
@@ -15,7 +14,6 @@ export const overlaysDocs: readonly GalleryComponentMeta[] = [
   drawerDoc,
   popoverDoc,
   dropdownMenuDoc,
-  commandDoc,
   tooltipDoc,
   sidebarDoc,
 ]

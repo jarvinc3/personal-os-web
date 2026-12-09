@@ -8,7 +8,6 @@ import { switchDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/en
 import { inputGroupDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/input-group"
 import { selectDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/select"
 import { attachmentDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/attachment"
-import { comboboxDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/combobox"
 import { questionnaireDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/questionnaire"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
@@ -24,6 +23,5 @@ export const entradasDocs: readonly GalleryComponentMeta[] = [
   inputGroupDoc,
   selectDoc,
   attachmentDoc,
-  comboboxDoc,
   questionnaireDoc,
 ]
