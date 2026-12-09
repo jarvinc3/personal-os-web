@@ -25,7 +25,7 @@ import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { XIcon } from "lucide-react"
 
-const CATALOG_NONE_COLOR = "#334155"
+const CATALOG_NONE_ACCENT = "var(--primary)"
 
 type InstitutionPickerSheetProps = {
   open: boolean
@@ -62,7 +62,7 @@ export function InstitutionPickerSheet({
               <InstitutionWalletCard
                 card={buildPlainInstitutionCard({
                   name: noneLabel,
-                  color: CATALOG_NONE_COLOR,
+                  color: CATALOG_NONE_ACCENT,
                 })}
                 variant="compact"
                 detail="none"

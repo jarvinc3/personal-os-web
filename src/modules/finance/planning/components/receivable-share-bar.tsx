@@ -21,7 +21,7 @@ export function ReceivableShareBar({
   onShare,
 }: ReceivableShareBarProps) {
   return (
-    <ButtonGroup className="sticky bottom-0 z-30 w-full rounded-2xl shadow-lg">
+    <ButtonGroup className="sticky bottom-0 z-30 w-full shadow-lg">
       <ButtonGroupText className="h-auto min-w-0 flex-1 flex-col items-start gap-0 px-3 py-2">
         <span className="text-[11px] tracking-wide text-muted-foreground uppercase">
           Pendiente

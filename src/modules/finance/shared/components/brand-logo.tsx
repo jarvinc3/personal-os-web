@@ -29,7 +29,7 @@ export function BrandLogo({
   return (
     <Avatar
       style={{ width: size, height: size }}
-      className={cn("bg-white", className)}
+      className={cn("bg-surface", className)}
     >
       {logoUrl ? (
         <AvatarImage
@@ -42,7 +42,7 @@ export function BrandLogo({
       ) : null}
       <AvatarFallback
         aria-label={name}
-        className="bg-white text-[0.65rem] font-semibold text-neutral-700"
+        className="bg-surface text-[0.65rem] font-semibold text-foreground"
       >
         {brandInitials(name)}
       </AvatarFallback>

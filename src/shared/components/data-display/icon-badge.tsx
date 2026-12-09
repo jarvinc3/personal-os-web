@@ -49,8 +49,12 @@ export function IconBadge({
       style={{
         width: size,
         height: size,
-        backgroundColor: color ? `${color}1A` : undefined,
-        borderColor: color ? `${color}33` : undefined,
+        backgroundColor: color
+          ? `color-mix(in srgb, ${color} 10%, transparent)`
+          : undefined,
+        borderColor: color
+          ? `color-mix(in srgb, ${color} 20%, transparent)`
+          : undefined,
       }}
     >
       {children ??

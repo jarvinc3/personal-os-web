@@ -53,7 +53,7 @@ export function DestinationPickerDrilldown({
 }: DestinationPickerDrilldownProps) {
   return (
     <Tabs {...tabs}>
-      <TabsList className="h-auto w-full rounded-2xl p-1">
+      <TabsList className="h-auto w-full p-1">
         <TabsTrigger value="accounts" className="rounded-xl px-3 py-2">
           Cuentas
         </TabsTrigger>
