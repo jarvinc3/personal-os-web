@@ -20,6 +20,24 @@ type CardUtilizationPanelProps = {
   onLightSurface: boolean
 }
 
+/** Texto y barra sobre el color de la tarjeta: blanco en tonos oscuros, negro en los claros. */
+const PANEL_SURFACE_CLASS = {
+  dark: {
+    base: "text-white",
+    muted: "text-white/70",
+    action: "text-white/70 hover:text-white",
+    track: "bg-white/20",
+    fill: "bg-white",
+  },
+  light: {
+    base: "text-black",
+    muted: "text-black",
+    action: "text-black hover:text-black",
+    track: "bg-black/15",
+    fill: "bg-black",
+  },
+}
+
 export function CardUtilizationPanel({
   balance,
   display,
@@ -36,19 +54,19 @@ export function CardUtilizationPanel({
   }
   const moneyDisplay = { ...display, currency: balance.currency }
   const utilizationPct = Math.min(100, Math.max(0, utilization.utilizationPct))
-  const mutedClassName = onLightSurface ? "text-black" : "text-white/70"
+  const surfaceClass = PANEL_SURFACE_CLASS[onLightSurface ? "light" : "dark"]
 
   return (
     <div
       className={cn(
         "flex flex-col gap-2 rounded-xl bg-white/10 p-3",
-        onLightSurface ? "text-black" : "text-white"
+        surfaceClass.base
       )}
     >
       <div
         className={cn(
           "flex items-center justify-between gap-3 text-xs",
-          mutedClassName
+          surfaceClass.muted
         )}
       >
         <span>Utilización {Math.round(utilization.utilizationPct)}%</span>
@@ -62,35 +80,23 @@ export function CardUtilizationPanel({
         aria-valuenow={Math.round(utilizationPct)}
         className={cn(
           "h-2 w-full overflow-hidden rounded-full",
-          onLightSurface ? "bg-black/15" : "bg-white/20"
+          surfaceClass.track
         )}
       >
         <div
-          className={cn(
-            "h-full rounded-full",
-            onLightSurface ? "bg-black" : "bg-white"
-          )}
+          className={cn("h-full rounded-full", surfaceClass.fill)}
           style={{ width: `${utilizationPct}%` }}
         />
       </div>
-      <p className={cn("flex items-center gap-1 text-xs", mutedClassName)}>
+      <p className={cn("flex items-center gap-1 text-xs", surfaceClass.muted)}>
         Límite {formatFinanceMoney(creditLimit, moneyDisplay)}
         <GlossaryHelpButton
           slug="limite-de-credito"
-          className={
-            onLightSurface
-              ? "text-black hover:text-black"
-              : "text-white/70 hover:text-white"
-          }
+          className={surfaceClass.action}
         />
       </p>
       {utilization.overdraft > 0 ? (
-        <p
-          className={cn(
-            "text-xs font-medium",
-            onLightSurface ? "text-black" : "text-white"
-          )}
-        >
+        <p className={cn("text-xs font-medium", surfaceClass.base)}>
           Sobregiro {formatFinanceMoney(utilization.overdraft, moneyDisplay)}
         </p>
       ) : null}

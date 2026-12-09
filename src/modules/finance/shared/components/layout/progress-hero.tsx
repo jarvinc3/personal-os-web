@@ -40,6 +40,26 @@ type MultipleProgressBars = {
   endCaption?: never
 }
 
+/** Texto y barras sobre el acento del hero: blanco en tonos oscuros, negro en los claros. */
+const HERO_SURFACE_CLASS = {
+  dark: {
+    strong: "text-white",
+    label: "text-white/60",
+    muted: "text-white/70",
+    note: "text-white/80",
+    track: "bg-white/20",
+    fill: "bg-white",
+  },
+  light: {
+    strong: "text-black",
+    label: "text-black",
+    muted: "text-black",
+    note: "text-black",
+    track: "bg-black/15",
+    fill: "bg-black",
+  },
+}
+
 type DetailHeaderProps = {
   media: ReactNode
   title: string
@@ -60,6 +80,8 @@ export function DetailHeader({
   subtitle,
   onLightSurface = false,
 }: DetailHeaderProps) {
+  const surfaceClass = HERO_SURFACE_CLASS[onLightSurface ? "light" : "dark"]
+
   return (
     <Item variant="plain" className="flex-nowrap items-start gap-3 p-0">
       <ItemMedia className="translate-y-0">{media}</ItemMedia>
@@ -68,7 +90,7 @@ export function DetailHeader({
           <h1
             className={cn(
               "min-w-0 flex-1 truncate text-2xl font-bold tracking-tight",
-              onLightSurface && "text-black"
+              surfaceClass.strong
             )}
           >
             {title}
@@ -83,9 +105,7 @@ export function DetailHeader({
           ) : null}
         </ItemTitle>
         {subtitle ? (
-          <ItemDescription
-            className={onLightSurface ? "text-black" : "text-white/70"}
-          >
+          <ItemDescription className={surfaceClass.muted}>
             {subtitle}
           </ItemDescription>
         ) : null}
@@ -143,6 +163,7 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
   const rows = resolveProgressRows(props)
   // Sobre un acento claro el blanco pierde el contraste AA y el texto pasa a negro.
   const onLightSurface = needsWhiteTextShadow(accent)
+  const surfaceClass = HERO_SURFACE_CLASS[onLightSurface ? "light" : "dark"]
 
   return (
     <div className="-mx-4 -mt-4 overflow-hidden md:-mx-6">
@@ -163,7 +184,7 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
           <p
             className={cn(
               "mt-8 text-[11px] tracking-wide uppercase",
-              onLightSurface ? "text-black" : "text-white/60"
+              surfaceClass.label
             )}
           >
             {metricLabel}
@@ -171,7 +192,7 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
           <p
             className={cn(
               "text-3xl font-bold tracking-tight tabular-nums",
-              onLightSurface && "text-black"
+              surfaceClass.strong
             )}
           >
             {metricValue}
@@ -187,21 +208,18 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
                 aria-valuenow={Math.round(clampPct(row.progress))}
                 className={cn(
                   "h-2 w-full overflow-hidden rounded-full",
-                  onLightSurface ? "bg-black/15" : "bg-white/20"
+                  surfaceClass.track
                 )}
               >
                 <div
-                  className={cn(
-                    "h-full rounded-full",
-                    onLightSurface ? "bg-black" : "bg-white"
-                  )}
+                  className={cn("h-full rounded-full", surfaceClass.fill)}
                   style={{ width: `${clampPct(row.progress)}%` }}
                 />
               </div>
               <div
                 className={cn(
                   "mt-2 flex flex-wrap justify-between gap-x-3 text-xs",
-                  onLightSurface ? "text-black" : "text-white/70"
+                  surfaceClass.muted
                 )}
               >
                 <span>{row.startCaption}</span>
@@ -211,14 +229,7 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
           ))}
 
           {footnote ? (
-            <p
-              className={cn(
-                "mt-3 text-sm",
-                onLightSurface ? "text-black" : "text-white/80"
-              )}
-            >
-              {footnote}
-            </p>
+            <p className={cn("mt-3 text-sm", surfaceClass.note)}>{footnote}</p>
           ) : null}
         </div>
       </div>
