@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.110.1] - 2026-12-09
+
+### Corregido
+
+- La hoja de detalle de un correo en Inteligencia cabe entera a 1280 px de ancho: el contenido del `Drawer` y el de cada fila pueden encogerse, los subtítulos de las secciones terminan en puntos suspensivos dentro de la hoja y el botón Cerrar queda visible. La fecha y la confianza de la señal detectada pasan a la descripción de su fila, sin empujar el ancho.
+- El texto secundario de una tarjeta y de los heroes de Finanzas (etiqueta del monto, Utilización, Disponible, Límite, Próximo corte, captions y notas) pasa a negro sobre los acentos claros, con contraste AA; en los tonos oscuros queda igual. La sombra del monto de `CardVisual` no cambia.
+- El anillo de `ProgressRing` y las barras de `FinanceProgressHero` y de la utilización de la tarjeta se anuncian como `progressbar` con su nombre y su porcentaje limitado a 0–100.
+- En la cola de revisión de Inteligencia, «Revisar» ya no está dentro del botón de la fila: la fila abre el detalle y «Revisar» abre la revisión, cada uno con su propio foco.
+- La fila «Institución» del vaciado y el disparador de destino de un movimiento quedan deshabilitados de verdad, también con teclado.
+- El selector de color anuncia cada preset con su nombre, el check toma el extremo que contrasta con el fondo y el disparador pierde las sombras fijas. La marca de estado de un movimiento se anuncia como imagen.
+
 ## [0.110.0] - 2026-12-09
 
 ### Agregado
