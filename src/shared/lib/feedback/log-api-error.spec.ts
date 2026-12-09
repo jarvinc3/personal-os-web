@@ -7,6 +7,12 @@ import { logApiError, logApiRequest } from "./log-api-error.ts"
 
 type ConsoleName = "debug" | "warn" | "groupCollapsed" | "groupEnd"
 
+/** Libreta de la consola: guarda lo que la libreta del API escribe. */
+type ConsoleSpy = {
+  lines: string[]
+  install: () => void
+}
+
 const CONSOLE_NAMES: readonly ConsoleName[] = [
   "debug",
   "warn",
@@ -26,13 +32,20 @@ afterEach(() => {
   })
 })
 
-/** Sustituye la consola de la prueba y deja lo que la libreta escriba en `lines`. */
-function recordConsoleInto(lines: string[]): void {
-  for (const name of CONSOLE_NAMES) {
-    console[name] = ((...args: unknown[]) => {
-      lines.push(`${name}:${args.map(String).join(" ")}`)
-    }) as never
+/** Libreta vacía; `install` la pone como consola de la prueba. */
+function createConsoleSpy(): ConsoleSpy {
+  const spy: ConsoleSpy = {
+    lines: [],
+    install: () => {
+      for (const name of CONSOLE_NAMES) {
+        console[name] = ((...args: unknown[]) => {
+          spy.lines.push(`${name}:${args.map(String).join(" ")}`)
+        }) as never
+      }
+    },
   }
+
+  return spy
 }
 
 function withDevelopmentEnvironment(browser: boolean): void {
@@ -50,23 +63,23 @@ function restoreWindow(window: unknown): void {
 
 describe("logApiRequest", () => {
   it("no escribe nada fuera de desarrollo", () => {
-    const lines: string[] = []
-    recordConsoleInto(lines)
+    const consoleSpy = createConsoleSpy()
+    consoleSpy.install()
     process.env.NODE_ENV = "test"
 
     logApiRequest("/finance/accounts", "req-1")
 
-    assert.deepEqual(lines, [])
+    assert.deepEqual(consoleSpy.lines, [])
   })
 
   it("escribe la ruta y el requestId en desarrollo", () => {
-    const lines: string[] = []
-    recordConsoleInto(lines)
+    const consoleSpy = createConsoleSpy()
+    consoleSpy.install()
     withDevelopmentEnvironment(true)
 
     logApiRequest("/finance/accounts", "req-1")
 
-    const written = lines.join(" ")
+    const written = consoleSpy.lines.join(" ")
     assert.match(written, /finance\/accounts/)
     assert.match(written, /req-1/)
   })
@@ -74,18 +87,18 @@ describe("logApiRequest", () => {
 
 describe("logApiError", () => {
   it("no escribe nada fuera de desarrollo", () => {
-    const lines: string[] = []
-    recordConsoleInto(lines)
+    const consoleSpy = createConsoleSpy()
+    consoleSpy.install()
     process.env.NODE_ENV = "test"
 
     logApiError(new Error("sin red"), "/finance/accounts")
 
-    assert.deepEqual(lines, [])
+    assert.deepEqual(consoleSpy.lines, [])
   })
 
   it("presenta el error del API con su código y su requestId", () => {
-    const lines: string[] = []
-    recordConsoleInto(lines)
+    const consoleSpy = createConsoleSpy()
+    consoleSpy.install()
     withDevelopmentEnvironment(true)
 
     logApiError(
@@ -93,20 +106,20 @@ describe("logApiError", () => {
       "/finance/transactions"
     )
 
-    const written = lines.join(" ")
+    const written = consoleSpy.lines.join(" ")
     assert.match(written, /409/)
     assert.match(written, /TRANSACTION_LOCKED/)
     assert.match(written, /req-9/)
   })
 
   it("presenta un fallo de red con el contexto de la llamada", () => {
-    const lines: string[] = []
-    recordConsoleInto(lines)
+    const consoleSpy = createConsoleSpy()
+    consoleSpy.install()
     withDevelopmentEnvironment(false)
 
     logApiError(new Error("sin red"), "/finance/accounts")
 
-    const written = lines.join(" ")
+    const written = consoleSpy.lines.join(" ")
     assert.match(written, /finance\/accounts · network/)
     assert.match(written, /sin red/)
   })
