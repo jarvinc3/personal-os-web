@@ -11,7 +11,10 @@ import {
   relativeLuminance,
   WHITE_TEXT,
 } from "@/src/shared/appearance/color.ts"
-import { PRIMARY_COLORS } from "@/src/shared/appearance/primary-colors.ts"
+import {
+  COLOR_PALETTE_RECENTS,
+  paletteColorsWithText,
+} from "@/src/shared/appearance/color-palette.ts"
 
 describe("normalizeHexColor", () => {
   it("expands three digits and returns uppercase", () => {
@@ -36,8 +39,11 @@ describe("readableTextColor", () => {
     assert.equal(readableTextColor("#D6C5B3"), BLACK_TEXT)
   })
 
-  it("keeps at least AA contrast for every curated color", () => {
-    for (const option of PRIMARY_COLORS) {
+  it("keeps AA contrast for every palette color Apariencia shows", () => {
+    const shown = paletteColorsWithText(COLOR_PALETTE_RECENTS)
+
+    assert.ok(shown.length > 0)
+    for (const option of shown) {
       const contrast = contrastRatio(option.hex, readableTextColor(option.hex))
 
       assert.ok(
@@ -45,6 +51,13 @@ describe("readableTextColor", () => {
         `${option.label} quedó con contraste ${contrast.toFixed(2)}`
       )
     }
+  })
+
+  it("shows the whole palette while every color carries text", () => {
+    assert.deepEqual(
+      paletteColorsWithText(COLOR_PALETTE_RECENTS).map((color) => color.hex),
+      COLOR_PALETTE_RECENTS.map((color) => color.hex)
+    )
   })
 
   it("keeps AA contrast for a custom color too", () => {

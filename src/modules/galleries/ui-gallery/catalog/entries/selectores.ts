@@ -53,9 +53,10 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
     category: "selectores",
     kind: "domain",
     description:
-      "Muestra de color que abre la paleta: los predefinidos en celdas y el color propio en un campo con su hex y su muestra.",
-    whenToUse: "El color de una categoría, una meta o una etiqueta.",
-    whenNotToUse: "El color de una entidad financiera, que viene de su marca.",
+      "Muestra de color que abre el panel: saturación, matiz, formato, valor, cuentagotas y las pestañas Recientes y Predefinidos.",
+    whenToUse:
+      "El color de una categoría, una cuenta, una tarjeta o una institución.",
+    whenNotToUse: "El color de una entidad financiera que viene de su marca.",
     importPath: "@/src/shared/components/forms/color-picker",
     snippet: `import { ColorPickerSwatch } from "@/src/shared/components/forms/color-picker"
 
@@ -67,10 +68,7 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
         children: [
           {
             name: "Popover",
-            children: [
-              { name: "ToggleGroup", children: [{ name: "ToggleGroupItem" }] },
-              { name: "Field", children: [{ name: "ColorHexField" }] },
-            ],
+            children: [{ name: "ColorPickerPanel" }],
           },
         ],
       },
@@ -83,7 +81,7 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
       {
         name: "value / onChange",
         type: "string / (color: string) => void",
-        description: "Color elegido, en hex.",
+        description: "Color elegido, en hex de seis dígitos y sin alfa.",
       },
       {
         name: "variant",

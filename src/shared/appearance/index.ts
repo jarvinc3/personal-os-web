@@ -24,11 +24,23 @@ export {
   WHITE_TEXT,
 } from "@/src/shared/appearance/color"
 export {
+  colorPaletteLabel,
+  COLOR_PALETTE_PRESETS,
+  COLOR_PALETTE_RECENTS,
   DEFAULT_PRIMARY_COLOR,
-  findPrimaryColor,
-  PRIMARY_COLORS,
-} from "@/src/shared/appearance/primary-colors"
-export type { PrimaryColorOption } from "@/src/shared/appearance/primary-colors"
+  paletteColorName,
+  paletteColorsWithText,
+} from "@/src/shared/appearance/color-palette"
+export type { PaletteColor } from "@/src/shared/appearance/color-palette"
+export {
+  handleRecentColorsStorageChange,
+  recentColorsServerSnapshot,
+  recentColorsSnapshot,
+  RECENT_COLORS_LIMIT,
+  RECENT_COLORS_STORAGE_KEY,
+  rememberRecentColor,
+  subscribeToRecentColors,
+} from "@/src/shared/appearance/recent-colors"
 export {
   APPEARANCE_STYLES,
   DEFAULT_APPEARANCE_STYLE,

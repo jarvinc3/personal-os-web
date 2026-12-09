@@ -1,8 +1,9 @@
 "use client"
 
 import {
-  findPrimaryColor,
-  PRIMARY_COLORS,
+  COLOR_PALETTE_RECENTS,
+  paletteColorName,
+  paletteColorsWithText,
   readableTextColor,
 } from "@/src/shared/appearance"
 import { ColorHexField } from "@/src/shared/components/forms/color-picker"
@@ -25,7 +26,7 @@ export function EditPrimaryColorEditor({
   value,
   onSelect,
 }: EditPrimaryColorEditorProps) {
-  const currentOption = findPrimaryColor(value)
+  const currentName = paletteColorName(value) ?? "Personalizado"
 
   return (
     <>
@@ -42,12 +43,12 @@ export function EditPrimaryColorEditor({
           aria-label="Paleta de colores primarios"
           className="grid w-full grid-cols-4 gap-3"
         >
-          {PRIMARY_COLORS.map((option) => {
-            const selected = option.hex === value
+          {paletteColorsWithText(COLOR_PALETTE_RECENTS).map((option) => {
+            const selected = option.hex === value.toUpperCase()
 
             return (
               <div
-                key={option.id}
+                key={option.hex}
                 className="flex flex-col items-center gap-1.5"
               >
                 <ToggleGroupItem
@@ -102,7 +103,7 @@ export function EditPrimaryColorEditor({
             Texto sobre el color primario
           </div>
           <span className="text-xs text-muted-foreground">
-            {currentOption?.label ?? "Personalizado"} · {value}
+            {currentName} · {value}
           </span>
         </div>
       </SummarySection>

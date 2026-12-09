@@ -15,7 +15,7 @@ import { useProfile } from "@/src/modules/settings/hooks/use-profile"
 import { getSettingValue } from "@/src/modules/settings/lib/module/settings-value"
 import { SettingsGate } from "@/src/modules/settings/layout/settings-gate"
 import type { ThemeValue } from "@/src/modules/settings/types/profile.types"
-import { findAppearanceStyle, findPrimaryColor } from "@/src/shared/appearance"
+import { colorPaletteLabel, findAppearanceStyle } from "@/src/shared/appearance"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
@@ -65,7 +65,6 @@ function AppearanceSettingsScreenBody() {
   const themeValue = getSettingValue<ThemeValue>(preferences.theme)
   const { style, primaryColor } = preferences.theme
   const styleOption = findAppearanceStyle(style)
-  const colorOption = findPrimaryColor(primaryColor)
 
   return (
     <SettingsSecondaryPage title="Apariencia">
@@ -91,7 +90,7 @@ function AppearanceSettingsScreenBody() {
           description="Botones, enlaces y acentos de la app."
           icon={PrimaryColorIcon}
           accent={APPEARANCE.accent}
-          value={colorOption?.label ?? primaryColor}
+          value={colorPaletteLabel(primaryColor)}
           onPress={() => setOpenColorSheet(true)}
           trailing={
             <span
