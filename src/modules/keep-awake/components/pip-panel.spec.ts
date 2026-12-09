@@ -6,10 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { PipPanel } from "@/src/modules/keep-awake/components/pip-panel"
 
-function renderPanel(input: {
-  phase: "active" | "paused" | "idle"
-  label?: string
-}): string {
+function renderPanel(input: { phase: "active" | "paused" | "idle" }): string {
   return renderToStaticMarkup(
     createElement(PipPanel, {
       phase: input.phase,
