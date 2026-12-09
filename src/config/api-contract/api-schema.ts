@@ -4113,6 +4113,17 @@ export type components = {
             /** Format: date-time */
             createdAt: string;
         };
+        AiConversationToolCallDto: {
+            callId: string;
+            capabilityId: string;
+            /** @enum {string} */
+            effect: "READ" | "WRITE";
+            /** @description Etiqueta en español ya redactada */
+            label: string;
+            ok: boolean;
+            /** @description Acción propuesta por la llamada, si creó una */
+            actionId?: string;
+        };
         AiConversationMessageDto: {
             /** @enum {string} */
             role: "user" | "assistant";
@@ -4121,6 +4132,8 @@ export type components = {
             createdAt: string;
             /** @description Propuestas del agente creadas durante ese turno, con su estado vigente */
             actions?: components["schemas"]["AiConversationActionDto"][];
+            /** @description Herramientas que usó el agente en ese turno, con etiqueta y resultado redactados */
+            toolCalls?: components["schemas"]["AiConversationToolCallDto"][];
         };
         AiConversationDetailDto: {
             id: string;
