@@ -4,7 +4,7 @@ import {
   useCreateAgentConversation,
   useSendAgentMessage,
 } from "@/src/modules/intelligence/hooks/agent/use-agent-chat"
-import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { agentActionViews } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { upsertAgentToolLine } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 import { agentChatErrorLogLine } from "@/src/modules/intelligence/lib/agent/agent-chat-errors"
 import { readAgentChatQuestion } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
@@ -125,7 +125,7 @@ export function applyAgentStreamEvent(
         status: "done",
         provider: event.provider,
         model: event.model,
-        actions: budgetActionsFromAnswer(actionsFromAnswer(event)),
+        actions: agentActionViews(actionsFromAnswer(event)),
         ...(event.memoryProposal
           ? { memoryProposal: event.memoryProposal }
           : {}),

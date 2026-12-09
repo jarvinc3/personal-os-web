@@ -89,6 +89,17 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - La card del historial sale de las `actions` del propio mensaje, no de una lista aparte: vuelve a su sitio al recargar y conserva el estado que devuelve el back. La misma card pinta la acción de una sugerencia seleccionada, si la trae.
 - Si la propuesta nació de un correo, la acción trae `source` con la referencia mínima (`subject`, `sender`, `receivedAt`, `link`) y la card la pinta con `Sources`: el asunto en la fila, y «remitente · fecha» debajo, con el `formatDateTime` del perfil. El enlace del back es absoluto con el dominio público; la card navega a su ruta interna y abre la vista del correo, así que no sale de la app. Con `source` en `null` no se pinta nada nuevo; con los cuatro campos en `null` va «El correo de origen ya no está disponible» en su lugar y la propuesta se confirma igual. Nunca se pide ni se muestra el cuerpo del correo.
 
+### Vista previa de lo que va a afectar (#675)
+
+El back calcula y redacta lo que una acción masiva o destructiva va a tocar (`preview` con `summary`, `total`, `examples` y `warnings`). La card lo pinta para **toda** propuesta pendiente que traiga `preview`, no solo la de presupuesto; una acción sin vista previa sigue como antes y no pinta card.
+
+- Encabezado: el icono del módulo de la acción (`targetModule`), el nombre del módulo como título y el subtítulo «Requiere tu confirmación». La tarjeta de presupuesto conserva «Presupuesto …» y «Propuesta del agente». Una acción irreversible lleva además el icono de alerta: el contrato no publica la reversibilidad de una propuesta pendiente, así que se reconoce el aviso que el back ya escribe, y ese mismo texto se pinta tal cual (la web no decide si algo es irreversible).
+- Cuerpo, en este orden: el `summary`, los `examples` como lista compacta (etiqueta y detalle atenuado) y los `warnings` como avisos. El `total` no se repite aparte porque el resumen ya lo dice. La web no reordena ni reescribe esos textos.
+- `ai_knowledge_delete` agrega el botón «Exportar conocimiento» a `/intelligence/knowledge`, junto al aviso de exportar que llega en `warnings`. Saltarlo es confirmar con el botón de siempre: no hay un paso nuevo.
+- **La vista previa cambió** (`PREVIEW_CHANGED`): el back no aplicó nada, la propuesta sigue `PENDING` y la respuesta trae la vista previa nueva. La card reemplaza el bloque, avisa «Cambió lo que afecta esta propuesta. Revísala de nuevo y confirma si sigue siendo lo que quieres.» y vuelve a ofrecer Aplicar y Descartar.
+- **La propuesta falló** (`FAILED` al confirmar, porque su vista previa ya no se puede calcular): la card muestra «La propuesta falló y ya no se puede aplicar.» y no ofrece aplicar otra vez. Una propuesta que llega ya fallida desde el historial se pinta igual. Reintentar sigue siendo el botón de una tarjeta de presupuesto cuyo fallo no cerró el back.
+- **Contrato:** el `swagger-spec.json` del back todavía no publica `AiActionPreviewDto` ni `PREVIEW_CHANGED`, así que la web los lee sin confiar en su forma (`readActionPreview`), como hace el back con la vista previa guardada. Cuando el contrato se sincronice, el lector pasa a los tipos generados sin cambiar la card.
+
 ## Dato para recordar
 
 - El `done` y el historial traen `memoryProposal` (`id` y `content`) cuando el agente propone guardar un dato del dueño; el historial lo devuelve mientras la propuesta siga pendiente. La tarjeta `AgentMemoryProposalCard` se pinta bajo la burbuja, después de las acciones.
@@ -106,7 +117,7 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 ## Propuesta desde una notificación
 
 - Tocar la notificación de una propuesta proactiva (`AI_PROACTIVE_SUGGESTION`, con `data.actionId`) abre el overlay con `?sheet=agent-chat&action=<id>` en la ruta actual, así que Atrás cierra el overlay y vuelve a la notificación.
-- El panel lee `?action=` y pide `GET /intelligence/actions/:actionId`, que responde la propuesta del dueño con su estado vigente, incluidas las resueltas, y 404 si no existe o es de otra cuenta. Se pinta la misma card «Aplicar»; una propuesta ya resuelta muestra su estado final y un 404 muestra «La propuesta ya no existe».
+- El panel lee `?action=` y pide `GET /intelligence/actions/:actionId`, que responde la propuesta del dueño con su estado vigente, incluidas las resueltas, y 404 si no existe o es de otra cuenta. Se pinta la misma card «Aplicar»; una propuesta ya resuelta muestra su estado final y un 404 muestra «La propuesta ya no existe». Una propuesta con vista previa pinta su bloque de lo afectado (#675); una que no la trae y no es de presupuesto conserva el aviso de que no se puede aplicar desde el chat.
 - Confirmar o descartar reutiliza los mismos `POST` y la misma invalidación del chat y de Finanzas. La notificación queda leída: al tocar la fila la marca la lista, y desde el aviso en la app la marca el propio aviso al abrirse.
 - Al cerrar el overlay se limpia `?action=` junto con `?agentContext=` y `?suggestion=`.
 - El push del navegador abre la ruta que traiga `data.url` cuando no hay ventana abierta; hoy el back no envía una para la propuesta, así que ese camino queda fuera de este alcance.
@@ -125,9 +136,10 @@ No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente d
 ## Código
 
 - `src/modules/intelligence/components/agent/overlay/agent-chat-host.tsx` — estado de URL, registro del launcher, atajo de teclado y aviso de apertura al tab bar.
-- `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `question/agent-question.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
+- `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-chat-suggestions-area.tsx`, `question/agent-question.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
+- `action-card/` — la card de confirmación: `agent-action-card.tsx` (qué pinta y qué decide), `agent-action-card-header.tsx`, `agent-action-amounts.tsx` (el tope del presupuesto), `agent-action-preview-block.tsx` (lo afectado y los avisos), `agent-action-state-notice.tsx` y `agent-action-decision.tsx`.
 - `src/modules/intelligence/hooks/agent/use-agent-chat-session.ts` — conversación, envío, recuperación y acciones del historial.
-- `use-agent-chat.ts` y `use-agent-actions.ts` — queries, creación, envío, confirmar y cancelar.
+- `use-agent-chat.ts`, `use-agent-actions.ts` y `use-agent-proposal.ts` — queries, creación, envío, confirmar, cancelar y el estado de cada propuesta (`PREVIEW_CHANGED` y `FAILED`).
 - `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `questions/agent-questions.ts`, `agent-chat-tools.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
 - `agent-chat-tool-lines.tsx` pinta las líneas `Trace` del turno y su grupo plegable.
 - `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell, hueco del composer y alto del dock.

@@ -1,26 +1,34 @@
 "use client"
 
-import { AlertCircleIcon, CheckIcon, XIcon } from "lucide-react"
-
 import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance"
+  AlertCircleIcon,
+  CheckIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from "lucide-react"
+
 import type { AgentActionState } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 
 type AgentActionStateNoticeProps = {
   state: AgentActionState
   failure: string | null
-  display: FinanceMoneyDisplay
-  proposedLimit: string | null
+  /** Qué cambió al aplicarse: cada propuesta lo cuenta a su manera. */
+  appliedText: string
+  cancelledText: string
+  /**
+   * El back cerró la propuesta por un fallo (`FAILED`): no se aplica otra vez y
+   * el motivo real no es una petición que se pueda reintentar.
+   */
+  closed?: boolean
 }
 
 export function AgentActionStateNotice({
   state,
   failure,
-  display,
-  proposedLimit,
+  appliedText,
+  cancelledText,
+  closed = false,
 }: AgentActionStateNoticeProps) {
   if (failure) {
     return (
@@ -35,7 +43,7 @@ export function AgentActionStateNotice({
     return (
       <p className="flex items-center gap-1.5 text-xs font-medium text-success">
         <CheckIcon className="size-3.5 shrink-0" aria-hidden />
-        Tope actualizado a {formatFinanceMoney(proposedLimit, display)}.
+        {appliedText}
       </p>
     )
   }
@@ -53,7 +61,16 @@ export function AgentActionStateNotice({
     return (
       <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <XIcon className="size-3.5 shrink-0" aria-hidden />
-        Propuesta descartada. No se cambió el tope.
+        {cancelledText}
+      </p>
+    )
+  }
+
+  if (closed) {
+    return (
+      <p className="flex items-start gap-1.5 text-xs text-destructive">
+        <TriangleAlertIcon className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+        La propuesta falló y ya no se puede aplicar.
       </p>
     )
   }

@@ -3,10 +3,10 @@
 import { AlertCircleIcon, RotateCcwIcon } from "lucide-react"
 import { useSearchParams } from "next/navigation"
 
-import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/agent-action-card"
+import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-card"
 import { AGENT_CHAT_ACTION_PARAM } from "@/src/modules/intelligence/constants/agent-chat"
 import { useAgentAction } from "@/src/modules/intelligence/hooks/agent/use-agent-action"
-import { readAgentBudgetAction } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { readAgentActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { isMissingAgentAction } from "@/src/modules/intelligence/lib/agent/agent-notification-action"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
@@ -62,7 +62,7 @@ function RequestedAgentAction({ actionId }: { actionId: string }) {
     )
   }
 
-  const action = readAgentBudgetAction(actionQuery.data)
+  const action = readAgentActionView(actionQuery.data)
   if (!action) {
     return (
       <AgentActionNotice text="Esta propuesta no se puede aplicar desde el chat." />
