@@ -4,6 +4,91 @@ import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/ca
 export const estadosDocs: readonly GalleryComponentMeta[] = [
   ...estadosChatDocs,
   {
+    id: "sources",
+    name: "Sources",
+    category: "estados",
+    kind: "ui",
+    description:
+      "Las fuentes de una respuesta: enlaces con un disparador plegable o una fila siempre a la vista.",
+    whenToUse:
+      "Mostrar de dónde salió un dato, como el correo de origen de una propuesta del agente.",
+    whenNotToUse:
+      "Un archivo o una evidencia de correo: Attachment. Un enlace suelto dentro de una respuesta.",
+    importPath: "@/src/shared/components/ai-elements/sources",
+    snippet: `import {
+  Source,
+  Sources,
+  SourcesContent,
+} from "@/src/shared/components/ai-elements/sources"
+
+<Sources defaultOpen>
+  <SourcesContent>
+    <Source
+      href="/intelligence"
+      title="Cargo en tu tarjeta"
+      description="alertas@banco.test · 2 dic 2026"
+    />
+  </SourcesContent>
+</Sources>`,
+    subcomponents: ["SourcesTrigger", "SourcesContent", "Source"],
+    anatomy: [
+      {
+        name: "Sources",
+        children: [
+          { name: "SourcesTrigger" },
+          { name: "SourcesContent", children: [{ name: "Source" }] },
+        ],
+      },
+    ],
+    variants: [
+      { name: "count", values: "una fuente, varias" },
+      {
+        name: "trigger",
+        values: "con disparador, sin disparador y a la vista",
+      },
+    ],
+    props: [
+      {
+        name: "defaultOpen",
+        type: "boolean",
+        description:
+          "Sin disparador, `true` deja las fuentes a la vista desde el primer render.",
+      },
+      {
+        name: "count",
+        type: "number",
+        description:
+          "Fuentes del grupo; el disparador dice «1 fuente» o «N fuentes».",
+      },
+      {
+        name: "title",
+        type: "string",
+        description: "Asunto o nombre de la fuente, en la fila del enlace.",
+      },
+      {
+        name: "description",
+        type: "string",
+        description: "Segunda línea: remitente y fecha del correo.",
+      },
+      {
+        name: "icon",
+        type: "LucideIcon",
+        description: "Icono de la fuente; un libro por defecto.",
+      },
+      {
+        name: "render",
+        type: "RenderProp",
+        description:
+          "Cambia el ancla por un `Link` para navegar dentro de la app.",
+      },
+      {
+        name: "overlay",
+        type: "ReactNode",
+        description: "Pending de la navegación, dentro del enlace.",
+      },
+    ],
+  },
+  {
     id: "icon-badge",
     name: "IconBadge",
     category: "estados",

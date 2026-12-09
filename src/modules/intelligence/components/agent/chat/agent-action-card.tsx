@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import Link from "next/link"
+import { MailIcon, MailXIcon } from "lucide-react"
 
 import { ApiError } from "@/src/config/api-client.utils"
 import { useFinanceEnabled } from "@/src/modules/finance"
@@ -13,10 +15,19 @@ import { AgentActionCardHeader } from "@/src/modules/intelligence/components/age
 import { AgentActionDecision } from "@/src/modules/intelligence/components/agent/chat/agent-action-decision"
 import { AgentActionStateNotice } from "@/src/modules/intelligence/components/agent/chat/agent-action-state-notice"
 import {
+  readAgentActionSource,
   stateFromActionOutcome,
+  type AgentActionMailSource,
   type AgentActionState,
   type AgentBudgetActionView,
 } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
+import {
+  Source,
+  Sources,
+  SourcesContent,
+} from "@/src/shared/components/ai-elements/sources"
+import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { Item } from "@/src/shared/components/ui/item"
 import { logApiError } from "@/src/shared/lib/feedback/log-api-error"
 import { cn } from "@/src/shared/lib/utils"
@@ -32,6 +43,54 @@ function describeActionFailure(error: unknown): string {
     return error.message
   }
   return "No se pudo completar la operación. Inténtalo otra vez."
+}
+
+/**
+ * Correo del que salió la propuesta: asunto, remitente y fecha, con el enlace a
+ * la vista del correo. Si el correo ya no existe, un aviso ocupa su lugar y la
+ * propuesta se confirma igual.
+ */
+function AgentActionSource({
+  source,
+}: {
+  source: AgentActionMailSource | null
+}) {
+  const formatLocale = useFormatLocale()
+  const view = readAgentActionSource(source, formatLocale)
+
+  if (!view) {
+    return null
+  }
+
+  if (view.kind === "unavailable") {
+    return (
+      <p
+        data-slot="agent-action-source-unavailable"
+        className="flex min-w-0 items-center gap-2 text-[12px] text-muted-foreground"
+      >
+        <MailXIcon aria-hidden="true" className="size-3.5 shrink-0" />
+        <span className="min-w-0">
+          El correo de origen ya no está disponible
+        </span>
+      </p>
+    )
+  }
+
+  return (
+    <Sources defaultOpen>
+      <SourcesContent>
+        <Source
+          render={<Link href={view.href} />}
+          href={view.href}
+          icon={MailIcon}
+          title={view.subject}
+          description={view.detail}
+          aria-label={view.label}
+          overlay={<LinkPendingOverlay />}
+        />
+      </SourcesContent>
+    </Sources>
+  )
 }
 
 type AgentActionCardProps = {
@@ -98,6 +157,8 @@ export function AgentActionCard({
         {action.reason ??
           "El agente propone ajustar el tope de esta categoría. Confirma para aplicarlo."}
       </p>
+
+      <AgentActionSource source={action.source} />
 
       <AgentActionStateNotice
         state={state}

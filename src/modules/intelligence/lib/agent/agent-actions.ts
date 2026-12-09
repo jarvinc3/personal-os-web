@@ -1,11 +1,16 @@
 import type {
   AgentActionLike,
+  AgentActionMailSource,
+  AgentActionSourceView,
   AgentActionState,
   AgentBudgetActionView,
 } from "@/src/modules/intelligence/types/agent-chat.types"
+import { formatDateTime } from "@/src/shared/lib/format/date-format"
 
 export type {
   AgentActionLike,
+  AgentActionMailSource,
+  AgentActionSourceView,
   AgentActionState,
   AgentBudgetActionView,
 } from "@/src/modules/intelligence/types/agent-chat.types"
@@ -57,6 +62,7 @@ export function readAgentBudgetAction(
     currentLimit: readPayloadText(payload, "currentLimit"),
     proposedLimit: readPayloadText(payload, "proposedLimit"),
     reason: readPayloadText(payload, "reason"),
+    source: action.source ?? null,
   }
 }
 
@@ -105,6 +111,68 @@ export function stateFromActionOutcome(outcome: string): AgentActionState {
 
 export function isConfirmableBudgetAction(action: AgentActionLike): boolean {
   return action.policy === "CONFIRM_REQUIRED" && action.status === "PENDING"
+}
+
+/** Los únicos esquemas que el navegador puede abrir como ruta del correo. */
+const MAIL_SOURCE_PROTOCOLS = new Set(["http:", "https:"])
+
+/**
+ * El back publica el enlace del correo con el dominio público de la web; la app
+ * navega a su ruta interna, que es la parte que le sirve.
+ */
+function mailSourceHref(link: string | null): string | null {
+  if (!link) {
+    return null
+  }
+  if (link.startsWith("/") && !link.startsWith("//")) {
+    return link
+  }
+  if (!URL.canParse(link)) {
+    return null
+  }
+  const url = new URL(link)
+  if (!MAIL_SOURCE_PROTOCOLS.has(url.protocol)) {
+    return null
+  }
+  return `${url.pathname}${url.search}${url.hash}`
+}
+
+function mailSourceDetail(
+  source: AgentActionMailSource,
+  locale: string
+): string {
+  const receivedAt = source.receivedAt
+    ? formatDateTime(source.receivedAt, locale)
+    : ""
+  return [source.sender, receivedAt].filter(Boolean).join(" · ")
+}
+
+/**
+ * Fuente del correo lista para pintar: `null` si la propuesta no viene de un
+ * correo, `unavailable` si el correo se borró y la fila con asunto, remitente,
+ * fecha y ruta cuando se puede abrir.
+ */
+export function readAgentActionSource(
+  source: AgentActionMailSource | null | undefined,
+  locale: string
+): AgentActionSourceView | null {
+  if (!source) {
+    return null
+  }
+  const href = mailSourceHref(source.link)
+  if (!source.subject || !href) {
+    return { kind: "unavailable" }
+  }
+  const detail = mailSourceDetail(source, locale)
+  return {
+    kind: "mail",
+    subject: source.subject,
+    detail,
+    href,
+    label: detail
+      ? `Correo: ${source.subject} · ${detail}`
+      : `Correo: ${source.subject}`,
+  }
 }
 
 /** Vista con las acciones de presupuesto de un turno o de un mensaje. */

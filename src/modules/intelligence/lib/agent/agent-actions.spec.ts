@@ -4,10 +4,22 @@ import { describe, it } from "node:test"
 import {
   actionState,
   budgetActionsFromAnswer,
+  readAgentActionSource,
   readAgentBudgetAction,
   stateFromActionOutcome,
 } from "./agent-actions.ts"
 import type { AgentActionLike } from "@/src/modules/intelligence/types/agent-chat.types.ts"
+import { formatDateTime } from "@/src/shared/lib/format/date-format.ts"
+
+const ES = "es-DO"
+
+/** Referencia mínima que publica el back para un correo de origen. */
+const SOURCE = {
+  subject: "Cargo en tu tarjeta",
+  sender: "alertas@banco.test",
+  receivedAt: "2026-12-02T13:00:00.000Z",
+  link: "https://web.test/intelligence?sheet=intelligence-message&sheetId=email-1",
+}
 
 /** Payload exacto que publica `budget-chat.md` para la tarjeta «Aplicar». */
 const ACTION: AgentActionLike = {
@@ -49,6 +61,16 @@ describe("readAgentBudgetAction", () => {
     assert.equal(view.spentAmount, null)
     assert.equal(view.proposedLimit, null)
     assert.equal(view.categoryName, "Sin categoría")
+  })
+
+  it("conserva la fuente del correo y la deja nula cuando no hay", () => {
+    const withSource = readAgentBudgetAction({ ...ACTION, source: SOURCE })
+    const withoutSource = readAgentBudgetAction(ACTION)
+
+    assert.ok(withSource)
+    assert.deepEqual(withSource.source, SOURCE)
+    assert.ok(withoutSource)
+    assert.equal(withoutSource.source, null)
   })
 
   it("ignora una acción que no cambia el tope de un presupuesto", () => {
@@ -120,6 +142,84 @@ describe("stateFromActionOutcome", () => {
       () => stateFromActionOutcome("OTRO"),
       /Resultado de acción no manejado: OTRO/
     )
+  })
+})
+
+describe("readAgentActionSource", () => {
+  it("no pinta nada cuando la propuesta no viene de un correo", () => {
+    assert.equal(readAgentActionSource(undefined, ES), null)
+    assert.equal(readAgentActionSource(null, ES), null)
+  })
+
+  it("avisa que el correo no está cuando los cuatro campos vienen vacíos", () => {
+    assert.deepEqual(
+      readAgentActionSource(
+        { subject: null, sender: null, receivedAt: null, link: null },
+        ES
+      ),
+      { kind: "unavailable" }
+    )
+  })
+
+  it("avisa que el correo no está cuando falta el asunto o el enlace", () => {
+    assert.deepEqual(readAgentActionSource({ ...SOURCE, subject: null }, ES), {
+      kind: "unavailable",
+    })
+    assert.deepEqual(readAgentActionSource({ ...SOURCE, link: null }, ES), {
+      kind: "unavailable",
+    })
+  })
+
+  it("arma la fila con el asunto, el remitente y la fecha", () => {
+    const view = readAgentActionSource(SOURCE, ES)
+    const receivedAt = formatDateTime(SOURCE.receivedAt, ES)
+
+    assert.deepEqual(view, {
+      kind: "mail",
+      subject: SOURCE.subject,
+      detail: `${SOURCE.sender} · ${receivedAt}`,
+      href: "/intelligence?sheet=intelligence-message&sheetId=email-1",
+      label: `Correo: ${SOURCE.subject} · ${SOURCE.sender} · ${receivedAt}`,
+    })
+  })
+
+  it("deja solo la fecha cuando el correo no trae remitente", () => {
+    const view = readAgentActionSource({ ...SOURCE, sender: null }, ES)
+    const receivedAt = formatDateTime(SOURCE.receivedAt, ES)
+
+    assert.deepEqual(view, {
+      kind: "mail",
+      subject: SOURCE.subject,
+      detail: receivedAt,
+      href: "/intelligence?sheet=intelligence-message&sheetId=email-1",
+      label: `Correo: ${SOURCE.subject} · ${receivedAt}`,
+    })
+  })
+
+  it("acepta ya la ruta interna del correo", () => {
+    const view = readAgentActionSource(
+      { ...SOURCE, link: "/intelligence?sheet=intelligence-message&sheetId=x" },
+      ES
+    )
+
+    assert.ok(view)
+    assert.equal(view.kind, "mail")
+    assert.equal(
+      view.href,
+      "/intelligence?sheet=intelligence-message&sheetId=x"
+    )
+  })
+
+  it("no deja abrir un enlace que no sea una ruta de la web", () => {
+    for (const link of [
+      "javascript:alert(1)",
+      "//otro-dominio.test/intelligence",
+      "no-es-una-url",
+    ]) {
+      assert.deepEqual(readAgentActionSource({ ...SOURCE, link }, ES), {
+        kind: "unavailable",
+      })
+    }
   })
 })
 

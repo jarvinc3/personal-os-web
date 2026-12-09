@@ -28,12 +28,20 @@ type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]
 /** Tipo de entidad del contexto que el contrato publica y el API acepta. */
 export type AgentInvocationEntityType = ContractInvocationEntityRef["type"]
 
+/**
+ * Referencia mínima al correo de origen. Los cuatro campos en `null` significan
+ * que el correo ya no existe; nunca viaja el cuerpo del mensaje.
+ */
+export type AgentActionMailSource = AiSchemas["AiActionEmailSourceDto"]
+
 /** DTO del turno o de una sugerencia; `outcome` solo viene en el primero. */
 export type AgentActionLike = Pick<
   AgentConversationAction,
   "id" | "actionType" | "policy" | "status" | "payload"
 > & {
   outcome?: AgentConversationAction["outcome"] | AgentActionDetail["outcome"]
+  /** Una acción vieja o de una notificación puede no traer la fuente. */
+  source?: AgentActionMailSource | null
 }
 
 export type AgentActionState =
@@ -60,7 +68,22 @@ export type AgentBudgetActionView = {
   currentLimit: string | null
   proposedLimit: string | null
   reason: string | null
+  source: AgentActionMailSource | null
 }
+
+/**
+ * Fuente del correo ya decidida para pintar: la fila con su enlace o el aviso
+ * de que el correo ya no está. `null` significa que no viene de un correo.
+ */
+export type AgentActionSourceView =
+  | {
+      kind: "mail"
+      subject: string
+      detail: string
+      href: string
+      label: string
+    }
+  | { kind: "unavailable" }
 
 export type AgentInvocationEntityRef = {
   type: AgentInvocationEntityType

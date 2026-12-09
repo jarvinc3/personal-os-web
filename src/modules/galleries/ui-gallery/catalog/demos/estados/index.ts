@@ -34,6 +34,10 @@ import {
   chainOfThoughtDemos,
   chainOfThoughtVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/chain-of-thought"
+import {
+  sourcesDemos,
+  sourcesVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/estados/sources"
 
 import type {
   GalleryDemoMap,
@@ -45,6 +49,7 @@ export const estadosDemoMap: GalleryDemoMap = {
   trace: traceDemos,
   tool: toolDemos,
   "chain-of-thought": chainOfThoughtDemos,
+  sources: sourcesDemos,
   "icon-badge": iconBadgeDemos,
   empty: emptyDemos,
   skeleton: skeletonDemos,
@@ -57,6 +62,7 @@ export const estadosVariantDemoMap: GalleryVariantDemoMap = {
   trace: traceVariantDemos,
   tool: toolVariantDemos,
   "chain-of-thought": chainOfThoughtVariantDemos,
+  sources: sourcesVariantDemos,
   "icon-badge": iconBadgeVariantDemos,
   empty: emptyVariantDemos,
   skeleton: skeletonVariantDemos,
