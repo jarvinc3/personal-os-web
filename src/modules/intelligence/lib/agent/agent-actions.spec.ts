@@ -341,13 +341,31 @@ describe("readActionPreview", () => {
     const preview = readActionPreview({
       preview: {
         ...PREVIEW,
-        examples: [{ label: "Alquiler" }, { detail: "sin etiqueta" }, null],
+        examples: [
+          { label: "Alquiler", detail: 7 },
+          { detail: "sin etiqueta" },
+          null,
+        ],
         warnings: ["Aviso real", "", 7],
       },
     })
 
     assert.deepEqual(preview?.examples, [{ label: "Alquiler", detail: null }])
     assert.deepEqual(preview?.warnings, ["Aviso real"])
+  })
+
+  it("descarta un total que no es una cuenta de registros", () => {
+    for (const total of ["3", -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      assert.equal(
+        readActionPreview({ preview: { ...PREVIEW, total } }),
+        null,
+        `total ${String(total)}`
+      )
+    }
+    assert.equal(
+      readActionPreview({ preview: { ...PREVIEW, warnings: "nada" } }),
+      null
+    )
   })
 })
 

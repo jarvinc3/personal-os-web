@@ -38,7 +38,10 @@ const ACTION: AgentActionLike = {
   preview: {
     summary: "Se borran 3 conversaciones y 12 mensajes del agente",
     total: 15,
-    examples: [{ label: "Chat de diciembre", detail: "2026-12-02" }],
+    examples: [
+      { label: "Chat de diciembre", detail: "2026-12-02" },
+      { label: "Chat de noviembre" },
+    ],
     warnings: [IRREVERSIBLE, EXPORT_OFFER],
   },
 }
@@ -239,6 +242,147 @@ describe("AgentActionCard con vista previa", () => {
     })
   })
 
+  it("no pinta avisos ni ejemplos cuando la vista previa no los trae", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      targetModule: null,
+      preview: {
+        summary: "Se borran 3 conversaciones",
+        total: 3,
+        examples: [],
+        warnings: [],
+      },
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      const text = dom.container.textContent ?? ""
+      assert.match(text, /Se borran 3 conversaciones/)
+      assert.match(text, /General/)
+      assert.equal(dom.container.querySelector("[data-slot=alert]"), null)
+    })
+  })
+
+  it("una propuesta que ya llega fallida se ve cerrada y sin botones", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      status: "FAILED",
+      outcome: "FAILED",
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.match(
+        dom.container.textContent ?? "",
+        /La propuesta falló y ya no se puede aplicar\./
+      )
+      assert.equal(buttonByText("Aplicar"), null)
+    })
+  })
+
+  it("avisa que la propuesta se está aplicando mientras el back la reclama", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      status: "RUNNING",
+      outcome: "ALREADY_CLAIMED",
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.match(
+        dom.container.textContent ?? "",
+        /La propuesta se está aplicando/
+      )
+      assert.equal(buttonByText("Aplicar"), null)
+    })
+  })
+
+  it("pinta el correo del que salió la propuesta", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      source: {
+        subject: "Cargo en tu tarjeta",
+        sender: "alertas@banco.test",
+        receivedAt: "2026-12-02T13:00:00.000Z",
+        link: "https://web.test/intelligence?sheet=intelligence-message&sheetId=email-1",
+      },
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.match(dom.container.textContent ?? "", /Cargo en tu tarjeta/)
+      assert.ok(
+        dom.container.querySelector(
+          'a[href="/intelligence?sheet=intelligence-message&sheetId=email-1"]'
+        )
+      )
+    })
+  })
+
+  it("avisa cuando el correo de origen ya no está", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      source: { subject: null, sender: null, receivedAt: null, link: null },
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.match(
+        dom.container.textContent ?? "",
+        /El correo de origen ya no está disponible/
+      )
+      assert.ok(buttonByText("Aplicar"))
+    })
+  })
+
+  it("explica el 409 y deja reintentar cuando la propuesta ya no está pendiente", async () => {
+    await mountCard(actionView, async (input) => {
+      if (CONFIRM_PATH.test(String(input))) {
+        return jsonResponse({ message: "La acción está FAILED" }, 409)
+      }
+      return new Response(null, { status: 500 })
+    })
+
+    await dom.waitForScreen(() => assert.ok(buttonByText("Aplicar")))
+    await click(buttonByText("Aplicar"))
+
+    await dom.waitForScreen(() => {
+      assert.match(
+        dom.container.textContent ?? "",
+        /La propuesta ya no está pendiente\. Recarga la conversación\./
+      )
+      assert.ok(buttonByText("Aplicar"))
+      assert.ok(buttonByText("Descartar propuesta"))
+    })
+  })
+
+  it("explica el fallo de descartar sin perder la propuesta", async () => {
+    await mountCard(actionView, async (input) => {
+      if (CANCEL_PATH.test(String(input))) {
+        return jsonResponse({ message: "La acción está RUNNING" }, 409)
+      }
+      return new Response(null, { status: 500 })
+    })
+
+    await dom.waitForScreen(() =>
+      assert.ok(buttonByText("Descartar propuesta"))
+    )
+    await click(buttonByText("Descartar propuesta"))
+
+    await dom.waitForScreen(() => {
+      assert.match(
+        dom.container.textContent ?? "",
+        /La propuesta ya no está pendiente\. Recarga la conversación\./
+      )
+      assert.ok(buttonByText("Descartar propuesta"))
+    })
+  })
+
   it("lee el aviso de irreversible y la oferta de exportar antes de los botones", async () => {
     await mountCard(actionView, async () => new Response(null, { status: 500 }))
 
@@ -339,5 +483,31 @@ describe("AgentActionCard de presupuesto", () => {
     await click(buttonByText("Aplicar"))
 
     await dom.waitForScreen(() => assert.ok(buttonByText("Reintentar")))
+  })
+
+  it("pinta los montos aunque el payload no declare la moneda", async () => {
+    const view = readAgentActionView({
+      ...BUDGET_ACTION,
+      payload: { ...BUDGET_ACTION.payload, currency: undefined },
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.match(dom.container.textContent ?? "", /Gastado/)
+      assert.ok(buttonByText("Aplicar"))
+    })
+  })
+
+  it("no inventa un avance cuando la propuesta no trae montos", async () => {
+    const view = readAgentActionView({ ...BUDGET_ACTION, payload: {} })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      assert.ok(
+        dom.container.querySelector('[aria-label="Sin datos de avance"]')
+      )
+    })
   })
 })
