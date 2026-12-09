@@ -2,11 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.102.0] - 2026-12-08
+
+### Agregado
+
+- El chat del agente explica lo que dice: los términos del glosario (saldo, presupuesto, disponible, estado de cuenta…) se resaltan en sus respuestas y la definición se abre al pasar el cursor o al tocar. Solo se marca la primera aparición de cada término en el mensaje, nunca dentro de código, enlaces, montos ni fechas, y el mensaje del usuario queda igual. La detección es local y determinista: no llama al modelo.
+- `GlossaryTermPopover` y `GlossaryTermDefinition` viven en `src/modules/help`: el botón del término reutiliza la definición y el enlace al Centro de ayuda que ya usaba la hoja del glosario. `markGlossaryTerms` y `splitGlossaryMarks` son las piezas puras, con sus pruebas; `docs/modules/help/content.md` describe el comportamiento.
+
 ## [0.101.0] - 2026-12-08
 
 ### Agregado
 
-- Tocar la notificación de una propuesta del agente abre el chat con la tarjeta «Aplicar» de esa propuesta. La notificación `AI_PROACTIVE_SUGGESTION` trae `data.actionId`; la fila de la lista y el aviso en la app navegan a la ruta actual con `?sheet=agent-chat&action=<id>`, el overlay carga la propuesta y reutiliza la misma tarjeta, los mismos `POST` de confirmar y descartar y la misma invalidación del chat y de Finanzas. Una propuesta ya resuelta muestra su estado final y una que no aparece muestra «La propuesta ya no existe». La notificación queda leída al abrirla, venga de la lista o del aviso. Al cerrar el overlay se limpia `?action=`. Sin cambio de contrato: consume endpoints existentes.
+- Tocar la notificación de una propuesta del agente abre el chat con la tarjeta «Aplicar» de esa propuesta. La notificación `AI_PROACTIVE_SUGGESTION` trae `data.actionId`; la fila de la lista y el aviso en la app navegan a la ruta actual con `?sheet=agent-chat&action=<id>`, el overlay pide la propuesta por id y reutiliza la misma tarjeta, los mismos `POST` de confirmar y descartar y la misma invalidación del chat y de Finanzas. Una propuesta ya resuelta muestra su estado final y una que no aparece muestra «La propuesta ya no existe». La notificación queda leída al abrirla, venga de la lista o del aviso. Al cerrar el overlay se limpia `?action=`. Consume `GET /intelligence/actions/:actionId` (404 si no existe o no es del usuario) y el contrato versionado se sincroniza con el back.
 
 ## [0.100.53] - 2026-12-08
 
