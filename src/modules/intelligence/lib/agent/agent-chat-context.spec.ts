@@ -195,6 +195,42 @@ describe("buildAgentInvocationContext", () => {
     assert.equal(context.entityRef, undefined)
   })
 
+  it("does not invent an entity when the sheet arrives without an id", () => {
+    const context = buildAgentInvocationContext({
+      pathname: "/finance/transactions",
+      searchParams: params("sheet=transaction-options-sheet"),
+    })
+
+    assert.equal(context.entityRef, undefined)
+  })
+
+  it("does not invent an entity for a sheet that holds no record", () => {
+    const context = buildAgentInvocationContext({
+      pathname: "/finance/transactions",
+      searchParams: params(`sheet=lista-sheet&sheetId=${TRANSACTION_ID}`),
+    })
+
+    assert.equal(context.entityRef, undefined)
+  })
+
+  it("leaves the chat sheet out of the context", () => {
+    const context = buildAgentInvocationContext({
+      pathname: "/finance/transactions",
+      searchParams: params("sheet=agent-chat"),
+    })
+
+    assert.deepEqual(context, { route: "/finance/transactions" })
+  })
+
+  it("reads an empty pathname as the home route", () => {
+    const context = buildAgentInvocationContext({
+      pathname: "",
+      searchParams: params(),
+    })
+
+    assert.equal(context.route, "/")
+  })
+
   it("drops filters when the context would be too long", () => {
     const longValue = "x".repeat(2500)
     const context = buildAgentInvocationContext({
@@ -228,6 +264,22 @@ describe("agent context encoding", () => {
     assert.equal(decodeAgentContext(encodeAgentContext({} as never)), null)
   })
 
+  it("fails with context when the decoder breaks for another reason", () => {
+    const installedAtob = globalThis.atob
+    globalThis.atob = () => {
+      throw new TypeError("sin decodificador")
+    }
+
+    try {
+      assert.throws(
+        () => decodeAgentContext("cualquier-cosa"),
+        /No se pudo leer el contexto del agente/
+      )
+    } finally {
+      globalThis.atob = installedAtob
+    }
+  })
+
   it("labels finance and app routes for the header chip", () => {
     assert.equal(
       agentContextLabel({ route: "/finance/planning" }),
@@ -236,6 +288,10 @@ describe("agent context encoding", () => {
     assert.equal(agentContextLabel({ route: "/finance" }), "Finanzas")
     assert.equal(agentContextLabel({ route: "/home" }), "Inicio")
     assert.equal(agentContextLabel(null), "Sin contexto")
+  })
+
+  it("falls back to the raw route when no label matches", () => {
+    assert.equal(agentContextLabel({ route: "/desconocida" }), "/desconocida")
   })
 })
 
