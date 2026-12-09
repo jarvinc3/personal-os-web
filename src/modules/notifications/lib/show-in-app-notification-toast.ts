@@ -20,12 +20,30 @@ function toNotificationRecord(payload: NotificationSocketPayload) {
   }
 }
 
+/**
+ * Abre el destino después de la escritura que lo acompaña: una navegación
+ * inmediata cancela la petición de marcar como leída.
+ */
+async function openAfterWrite({
+  href,
+  onView,
+}: {
+  href: string
+  onView?: () => Promise<void>
+}): Promise<void> {
+  try {
+    await onView?.()
+  } finally {
+    window.location.href = href
+  }
+}
+
 export function showInAppNotificationToast({
   payload,
   onView,
 }: {
   payload: NotificationSocketPayload
-  onView?: () => void
+  onView?: () => Promise<void>
 }) {
   const notification = toNotificationRecord(payload)
   const visual = getNotificationVisual(notification)
@@ -38,12 +56,14 @@ export function showInAppNotificationToast({
     action: {
       label: "Ver",
       onClick: () => {
-        onView?.()
-        window.location.href =
-          notificationHref({
-            notification,
-            pathname: window.location.pathname,
-          }) ?? APP_ROUTES.app.notifications
+        void openAfterWrite({
+          href:
+            notificationHref({
+              notification,
+              pathname: window.location.pathname,
+            }) ?? APP_ROUTES.app.notifications,
+          onView,
+        })
       },
     },
   })

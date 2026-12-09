@@ -13,17 +13,17 @@ import { useAppStore } from "@/src/shared/store/app-store"
  * Propuesta que abrió la notificación. El back responde 404 cuando no existe o
  * no es del usuario, así que ese caso no se reintenta; el resto, una vez.
  */
-export function useAgentAction(actionId: string | null) {
+export function useAgentAction(actionId: string) {
   const session = useAppStore((state) => state.session)
 
   return useQuery({
     queryKey: [...AGENT_CHAT_QUERY_KEY, "action", actionId],
     queryFn: ({ signal }) =>
       apiGet<AgentActionLike>(
-        API_ENDPOINTS.INTELLIGENCE.ACTION(actionId!),
+        API_ENDPOINTS.INTELLIGENCE.ACTION(actionId),
         signal
       ),
-    enabled: Boolean(session && actionId),
+    enabled: Boolean(session),
     retry: (failureCount, error) =>
       !isMissingAgentAction(error) && failureCount < 1,
   })

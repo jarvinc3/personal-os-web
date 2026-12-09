@@ -17,11 +17,15 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
  */
 export function AgentNotificationActionPanel() {
   const actionId = useSearchParams().get(AGENT_CHAT_ACTION_PARAM)
-  const actionQuery = useAgentAction(actionId)
 
   if (!actionId) {
     return null
   }
+  return <RequestedAgentAction actionId={actionId} />
+}
+
+function RequestedAgentAction({ actionId }: { actionId: string }) {
+  const actionQuery = useAgentAction(actionId)
 
   if (actionQuery.isPending) {
     return (

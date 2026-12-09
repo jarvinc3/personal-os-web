@@ -7,6 +7,7 @@ import { NOTIFICATIONS_UNREAD_QUERY_KEY } from "@/src/modules/notifications/hook
 import { showInAppNotificationToast } from "@/src/modules/notifications/lib/show-in-app-notification-toast"
 import { useNotificationsSocketEvent } from "@/src/modules/notifications/providers/notifications-socket-provider"
 import type { NotificationSocketPayload } from "@/src/modules/notifications/types/notification.types"
+import { logApiError } from "@/src/shared/lib/feedback/log-api-error"
 import { useQueryClient } from "@tanstack/react-query"
 import { usePathname } from "next/navigation"
 
@@ -35,7 +36,13 @@ export function useNotificationsSocket() {
       }
       showInAppNotificationToast({
         payload,
-        onView: () => markRead.mutate(payload.id),
+        onView: async () => {
+          try {
+            await markRead.mutateAsync(payload.id)
+          } catch (error) {
+            logApiError(error, "notification toast read")
+          }
+        },
       })
     }
   )
