@@ -3,6 +3,7 @@
 import { SparklesIcon } from "lucide-react"
 
 import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/agent-action-card"
+import { AgentChatActionUndoLines } from "@/src/modules/intelligence/components/agent/chat/action-undo/agent-action-undo-line"
 import { AgentChatMarkdown } from "@/src/modules/intelligence/components/agent/chat/agent-chat-markdown"
 import { AgentChatMessageError } from "@/src/modules/intelligence/components/agent/chat/agent-chat-message-error"
 import { AgentChatToolLines } from "@/src/modules/intelligence/components/agent/chat/agent-chat-tool-lines"
@@ -62,6 +63,7 @@ export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
       <AgentAvatar />
       <MessageContent className="gap-2">
         <AgentChatToolLines tools={message.tools} />
+        <AgentChatActionUndoLines actions={message.actions} />
         <Bubble variant="default">
           <div className="rounded-[18px] rounded-bl-[6px] border border-border bg-card/90 px-4 py-3 text-[14.5px] leading-relaxed shadow-sm backdrop-blur-sm">
             {message.status === "streaming" && !message.content ? (

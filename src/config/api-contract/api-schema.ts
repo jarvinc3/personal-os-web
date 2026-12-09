@@ -914,6 +914,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/intelligence/actions/{actionId}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Deshacer una acción aplicada del agente */
+        post: operations["AiActionsController_undo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/intelligence/view-suggestions": {
         parameters: {
             query?: never;
@@ -4271,6 +4288,16 @@ export type components = {
             policy: "AUTO_ALLOWED" | "CONFIRM_REQUIRED" | "FORBIDDEN";
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
+            /**
+             * @description Estado de la acción; `UNDONE` cuando ya se deshizo.
+             * @enum {string}
+             */
+            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
+            /**
+             * @description Texto legible y ya armado por el back
+             * @example Tope de Comida 6,500 → 8,000
+             */
+            title: string;
             payload: {
                 [key: string]: unknown;
             };
@@ -4280,10 +4307,19 @@ export type components = {
             /** Format: date-time */
             createdAt: string;
             executedAt: Record<string, never> | null;
+            /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
+            undoable: boolean;
+            /**
+             * @description Motivo tipado cuando no se puede deshacer
+             * @enum {string|null}
+             */
+            undoBlockedCode: "UNDO_ALREADY_DONE" | "UNDO_NOT_APPLIED" | "UNDO_CAPABILITY_MISSING" | "UNDO_IRREVERSIBLE" | "UNDO_WINDOW_EXPIRED" | "UNDO_TARGET_CHANGED" | "UNDO_TARGET_MISSING" | "UNDO_CHECK_FAILED" | null;
+            /** @description El mismo motivo en español, para deshabilitar y explicar */
+            undoBlockedReason: string | null;
         };
         AiActionResultDto: {
             /** @enum {string} */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED";
+            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE" | "ALREADY_UNDONE";
             action: components["schemas"]["AiActionDto"];
         };
         ViewSuggestionBadgeDto: {
@@ -8176,6 +8212,34 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AiActionResultDto"];
                 };
+            };
+        };
+    };
+    AiActionsController_undo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                actionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiActionResultDto"];
+                };
+            };
+            /** @description La acción no se puede deshacer; `details.reason` dice por qué */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -74,6 +74,14 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - **Guardar** llama a `POST /intelligence/memories/:id/confirm`; **Descartar** llama a `/discard`, que borra la propuesta. La tarjeta muestra guardado, descartado y el mensaje del fallo; el 409 del tope llega en español desde el back. Los botones se bloquean mientras corre la petición y vuelven si falla.
 - Confirmar o descartar refresca el caché del chat y la lista de **Ajustes → Agente e IA**. La sección de Ajustes y el resto de reglas están en [memories.md](./memories.md).
 
+### Deshacer una acción aplicada
+
+- Cada acción aplicada del turno tiene su línea junto a las herramientas: el texto legible que arma el back (`title`, por ejemplo «Tope de Comida 6,500 → 8,000») con el prefijo «Apliqué:» y un botón **Deshacer**. La línea consulta `GET /intelligence/actions/:id` para saber si la acción se puede deshacer ahora y por qué no; el chat no calcula el plazo ni el conflicto.
+- **Deshacer** llama a `POST /intelligence/actions/:id/undo`. Mientras corre, el botón queda deshabilitado con «Deshaciendo…»; al terminar, la línea pasa a «Deshice: …» y se invalidan el chat y Finanzas, igual que al aplicar. El botón desaparece: deshacer dos veces no repite el efecto.
+- Si el back marca la acción como no deshacible (`undoable: false`), el botón se ve deshabilitado y debajo se lee `undoBlockedReason` en español, también en móvil y con teclado. El cliente no arma ese texto.
+- Un conflicto al deshacer (409) muestra el mensaje del back bajo la línea y deja la acción como estaba; un 404 dice que la acción ya no existe.
+- El historial repite la línea con su estado final: una acción ya deshecha se ve como «Deshice: …» al reabrir la conversación. El DTO de la conversación todavía no publica `UNDONE`, así que la card «Aplicar» sigue diciendo «Aplicada» hasta que el back lo agregue; la línea es la que muestra el deshacer.
+
 ## Propuesta desde una notificación
 
 - Tocar la notificación de una propuesta proactiva (`AI_PROACTIVE_SUGGESTION`, con `data.actionId`) abre el overlay con `?sheet=agent-chat&action=<id>` en la ruta actual, así que Atrás cierra el overlay y vuelve a la notificación.

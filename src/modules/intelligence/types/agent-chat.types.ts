@@ -11,6 +11,7 @@ export type AgentConversationMessage = AiSchemas["AiConversationMessageDto"]
 export type AgentConversationCreated = AiSchemas["AiConversationCreatedDto"]
 export type AgentConversationAnswer = AiSchemas["AiConversationAnswerDto"]
 export type AgentConversationAction = AiSchemas["AiConversationActionDto"]
+export type AgentActionDetail = AiSchemas["AiActionDto"]
 export type AgentActionResult = AiSchemas["AiActionResultDto"]
 type ContractInvocationContext = AiSchemas["AiInvocationContextDto"]
 type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]
@@ -23,7 +24,7 @@ export type AgentActionLike = Pick<
   AgentConversationAction,
   "id" | "actionType" | "policy" | "status" | "payload"
 > & {
-  outcome?: AgentConversationAction["outcome"]
+  outcome?: AgentConversationAction["outcome"] | AgentActionDetail["outcome"]
 }
 
 export type AgentActionState =
