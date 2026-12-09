@@ -13,13 +13,13 @@ export const AGENT_USAGE_QUERY_KEY = ["intelligence", "agent-usage"] as const
  * Uso diario del presupuesto de IA. Vive fuera de la caché del chat para que
  * cada turno lo actualice con el `done` en lugar de pedirlo otra vez.
  */
-export function useAgentUsage(enabled: boolean) {
+export function useAgentUsage() {
   const session = useAppStore((state) => state.session)
 
   return useQuery({
     queryKey: AGENT_USAGE_QUERY_KEY,
     queryFn: ({ signal }) =>
       apiGet<AgentUsage>(API_ENDPOINTS.INTELLIGENCE.AGENT_USAGE, signal),
-    enabled: Boolean(session && enabled),
+    enabled: Boolean(session),
   })
 }

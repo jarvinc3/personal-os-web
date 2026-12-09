@@ -61,7 +61,7 @@ export function AgentUsageMeterView({ usage }: { usage: AgentUsage }) {
 
 /** Cargando o con la consulta caída no pinta nada: el chat sigue igual. */
 export function AgentUsageMeter() {
-  const usageQuery = useAgentUsage(true)
+  const usageQuery = useAgentUsage()
 
   if (usageQuery.isPending || usageQuery.isError || !usageQuery.data) {
     return null
