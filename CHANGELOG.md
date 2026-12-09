@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.106.0] - 2026-12-09
+
+### Agregado
+
+- El chat muestra el uso diario de IA como un medidor encima del composer: anillo y «74 % usado hoy», sin dólares, tokens ni cantidad de mensajes. Al tocarlo se abre el detalle con la barra del cupo.
+- Los estados los decide el back: en `warning` el medidor cambia de color y avisa «Vas por el N % de tu uso de IA de hoy»; en `exhausted` se ve en destructivo con «El agente sigue respondiendo consultas, pero no hará cambios hasta mañana», y el composer no se bloquea. La web no recalcula umbrales.
+- El uso se pide una vez con `GET /intelligence/conversations/usage` y cada `done` del turno lo actualiza en la caché, sin otra petición por turno. Si la consulta falla, el medidor no aparece y el chat sigue igual.
+- `Context` acepta el `status` que entrega el back y lo usa para el color; sin estado, lo deduce del porcentaje. La galería suma los tres estados.
+
 ## [0.105.0] - 2026-12-09
 
 ### Agregado
