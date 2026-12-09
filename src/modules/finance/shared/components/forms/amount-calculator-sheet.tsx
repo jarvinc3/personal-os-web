@@ -107,7 +107,7 @@ export function AmountCalculatorSheet({
             <Button
               type="button"
               aria-label="="
-              className="row-span-2 h-auto rounded-2xl text-2xl"
+              className="row-span-2 h-auto text-2xl"
               onClick={() => press("=")}
             >
               =
@@ -171,7 +171,7 @@ function CalcKey({
       variant={isCommand ? "secondary" : "outline"}
       aria-label={ariaLabel}
       className={cn(
-        "h-14 rounded-2xl text-lg",
+        "h-14 text-lg",
         isCommand && "bg-muted text-foreground hover:bg-muted/80"
       )}
       onClick={() => onPress(calculatorKey)}

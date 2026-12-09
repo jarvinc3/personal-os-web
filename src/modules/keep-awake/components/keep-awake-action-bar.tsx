@@ -43,10 +43,7 @@ export function KeepAwakeActionBar({
   const pipLabel = getPipActionLabel(pipOpen)
 
   return (
-    <ButtonGroup
-      aria-label="Acciones"
-      className="w-full overflow-hidden rounded-2xl"
-    >
+    <ButtonGroup aria-label="Acciones" className="w-full overflow-hidden">
       <Button
         type="button"
         variant="outline"

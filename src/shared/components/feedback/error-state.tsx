@@ -24,7 +24,7 @@ export function ErrorState({
   isRetrying = false,
 }: ErrorStateProps) {
   return (
-    <Empty className="rounded-2xl border border-destructive bg-card p-2 text-destructive">
+    <Empty className="border border-destructive bg-card p-2 text-destructive">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <TriangleAlertIcon className="text-destructive" />

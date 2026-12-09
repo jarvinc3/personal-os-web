@@ -26,7 +26,7 @@ export function MoneyFieldCurrency({
       <Button
         type="button"
         variant="outline"
-        className="h-14 rounded-2xl px-3 text-base"
+        className="h-14 px-3 text-base"
         disabled={disabled}
         onMouseDown={(event) => event.preventDefault()}
         onClick={onCurrencyPress}

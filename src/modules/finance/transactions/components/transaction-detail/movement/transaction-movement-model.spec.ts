@@ -18,8 +18,8 @@ const DISPLAY: FinanceMoneyDisplay = {
   locale: "en-US",
 }
 
-const FALLBACK_COLOR = "#64748B"
-const TRANSFER_COLOR = "#3B82F6"
+const FALLBACK_COLOR = "var(--muted-foreground)"
+const TRANSFER_COLOR = "var(--info)"
 
 function category(overrides: Partial<FinanceCategory> = {}): FinanceCategory {
   return {

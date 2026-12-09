@@ -35,7 +35,27 @@ describe("IconBadge", () => {
     )
     assert.match(markup, /border-2/)
     assert.match(markup, /#AA0000/)
+    assert.match(markup, /color-mix\(in srgb, #AA0000 10%, transparent\)/)
+    assert.match(markup, /color-mix\(in srgb, #AA0000 20%, transparent\)/)
     assert.doesNotMatch(markup, /bg-warning\/15/)
+  })
+
+  it("acepta un color que no sea hexadecimal de seis dígitos", () => {
+    const markup = renderToStaticMarkup(
+      createElement(IconBadge, {
+        icon: TagIcon,
+        color: "oklch(0.6 0.16 245)",
+      })
+    )
+
+    assert.match(
+      markup,
+      /color-mix\(in srgb, oklch\(0\.6 0\.16 245\) 10%, transparent\)/
+    )
+    assert.match(
+      markup,
+      /color-mix\(in srgb, oklch\(0\.6 0\.16 245\) 20%, transparent\)/
+    )
   })
 
   it("no pinta nada dentro cuando no hay icono ni contenido", () => {

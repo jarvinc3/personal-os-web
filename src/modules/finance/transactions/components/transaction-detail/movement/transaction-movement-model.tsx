@@ -26,8 +26,8 @@ import {
   transferRateLabel,
 } from "@/src/modules/finance/transactions/lib/transfer/transfer-fx"
 
-const TRANSFER_COLOR = "#3B82F6"
-const FALLBACK_COLOR = "#64748B"
+const TRANSFER_COLOR = "var(--info)"
+const FALLBACK_COLOR = "var(--muted-foreground)"
 const FALLBACK_TITLE = "Movimiento"
 
 type TransactionMovementModel = {

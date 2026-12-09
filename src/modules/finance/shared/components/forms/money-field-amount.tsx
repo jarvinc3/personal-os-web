@@ -35,14 +35,14 @@ const AMOUNT_FIELD_VARIANT_STYLES: Record<
   AmountFieldVariantStyle
 > = {
   hero: {
-    group: "h-14 rounded-2xl",
+    group: "h-14",
     label: "text-sm text-muted-foreground",
     symbol: "pl-2 text-3xl",
     input: "px-4 text-3xl",
     buttonSize: "icon-sm",
   },
   compact: {
-    group: "rounded-2xl",
+    group: "",
     buttonSize: "icon-xs",
   },
 }
