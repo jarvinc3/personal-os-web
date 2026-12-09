@@ -92,8 +92,8 @@ function AgentActionUndoLine({ action }: { action: AgentBudgetActionView }) {
     return null
   }
 
-  const detail = actionQuery.data
-  const undone = detail.outcome === "UNDONE"
+  const actionDetail = actionQuery.data
+  const undone = actionDetail.outcome === "UNDONE"
 
   const handleUndo = async () => {
     setFailure(null)
@@ -107,10 +107,10 @@ function AgentActionUndoLine({ action }: { action: AgentBudgetActionView }) {
 
   return (
     <AgentActionUndoLineView
-      title={detail.title}
+      title={actionDetail.title}
       undone={undone}
-      undoable={detail.undoable}
-      blockedReason={detail.undoBlockedReason}
+      undoable={actionDetail.undoable}
+      blockedReason={actionDetail.undoBlockedReason}
       undoing={undoAction.isPending}
       failure={failure}
       onUndo={() => void handleUndo()}
@@ -118,7 +118,6 @@ function AgentActionUndoLine({ action }: { action: AgentBudgetActionView }) {
   )
 }
 
-/** Las acciones del turno que ya se aplicaron, cada una con su Deshacer. */
 export function AgentChatActionUndoLines({
   actions,
 }: {

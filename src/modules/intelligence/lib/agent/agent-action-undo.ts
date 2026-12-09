@@ -1,6 +1,5 @@
 import { ApiError } from "@/src/config/api-client.utils"
 
-/** Texto de la línea: lo aplicado o lo deshecho, con el título del back. */
 export function agentActionUndoLineText({
   title,
   undone,
