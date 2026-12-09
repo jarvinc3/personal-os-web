@@ -7,6 +7,7 @@ import { AgentActionCard } from "@/src/modules/intelligence/components/agent/cha
 import { AGENT_CHAT_ACTION_PARAM } from "@/src/modules/intelligence/constants/agent-chat"
 import { useAgentAction } from "@/src/modules/intelligence/hooks/agent/use-agent-action"
 import { readAgentBudgetAction } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { isMissingAgentAction } from "@/src/modules/intelligence/lib/agent/agent-notification-action"
 import { Button } from "@/src/shared/components/ui/button"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 
@@ -35,6 +36,9 @@ export function AgentNotificationActionPanel() {
   }
 
   if (actionQuery.isError) {
+    if (isMissingAgentAction(actionQuery.error)) {
+      return <AgentActionNotice text="La propuesta ya no existe." />
+    }
     return (
       <div className="flex flex-col items-start gap-2 px-4 py-2">
         <p className="flex items-start gap-1.5 text-xs text-destructive">
@@ -52,10 +56,6 @@ export function AgentNotificationActionPanel() {
         </Button>
       </div>
     )
-  }
-
-  if (!actionQuery.data) {
-    return <AgentActionNotice text="La propuesta ya no existe." />
   }
 
   const action = readAgentBudgetAction(actionQuery.data)

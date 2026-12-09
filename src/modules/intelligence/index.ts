@@ -45,7 +45,4 @@ export type {
   EmailUsageSummary,
   EmailUsageType,
 } from "./types/intelligence.types"
-export {
-  agentProposalHref,
-  findAgentActionById,
-} from "./lib/agent/agent-notification-action"
+export { agentProposalHref } from "./lib/agent/agent-notification-action"

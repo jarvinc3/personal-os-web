@@ -4,7 +4,7 @@ import { Fragment } from "react"
 import { usePathname } from "next/navigation"
 
 import type { NotificationListSection } from "@/src/modules/notifications/lib/group-notifications-by-date"
-import { notificationHref } from "@/src/modules/notifications/lib/notification-link"
+import { notificationHref } from "@/src/modules/notifications/lib/links/notification-link"
 import { NotificationRow } from "@/src/modules/notifications/components/notification-row"
 import type { NotificationRecord } from "@/src/modules/notifications/types/notification.types"
 import { Card } from "@/src/shared/components/ui/card"

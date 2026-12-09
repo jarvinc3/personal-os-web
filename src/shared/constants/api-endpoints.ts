@@ -70,6 +70,8 @@ export const API_ENDPOINTS = {
     VIEW_SUGGESTION: (suggestionId: string) =>
       `/intelligence/view-suggestions/${encodeURIComponent(suggestionId)}`,
     ACTIONS: "/intelligence/actions",
+    ACTION: (actionId: string) =>
+      `/intelligence/actions/${encodeURIComponent(actionId)}`,
     ACTION_CONFIRM: (actionId: string) =>
       `/intelligence/actions/${encodeURIComponent(actionId)}/confirm`,
     ACTION_CANCEL: (actionId: string) =>

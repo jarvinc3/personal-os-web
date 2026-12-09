@@ -863,6 +863,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/intelligence/actions/{actionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Leer una acción propia del agente */
+        get: operations["AiActionsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/intelligence/actions/{actionId}/confirm": {
         parameters: {
             query?: never;
@@ -3078,7 +3095,10 @@ export type paths = {
         };
         get?: never;
         put?: never;
-        /** Registra un token push del usuario */
+        /**
+         * Registra un token push del usuario
+         * @description Un token activo de otra cuenta responde 409 PUSH_TOKEN_IN_USE; solo se reasigna si su dueño lo desactivó al cerrar sesión.
+         */
         post: operations["NotificationsController_registerPushToken"];
         delete?: never;
         options?: never;
@@ -7984,6 +8004,27 @@ export interface operations {
             };
         };
     };
+    AiActionsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                actionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiActionDto"];
+                };
+            };
+        };
+    };
     AiActionsController_confirm: {
         parameters: {
             query?: never;
@@ -11915,6 +11956,13 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["PushTokenResponseDto"];
                 };
+            };
+            /** @description El token pertenece a otra cuenta y sigue activo (PUSH_TOKEN_IN_USE) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
