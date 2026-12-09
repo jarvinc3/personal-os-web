@@ -106,6 +106,7 @@ export function useSendAgentMessage() {
       content,
       clientMessageId,
       context,
+      answerToQuestionId,
       signal,
       onEvent,
     }: {
@@ -113,6 +114,7 @@ export function useSendAgentMessage() {
       content: string
       clientMessageId: string
       context: AgentInvocationContext | null
+      answerToQuestionId?: string
       signal?: AbortSignal
       onEvent: (event: AgentStreamEvent) => void
     }) => {
@@ -121,6 +123,7 @@ export function useSendAgentMessage() {
         clientMessageId,
         stream: true,
         ...(context ? { context } : {}),
+        ...(answerToQuestionId ? { answerToQuestionId } : {}),
       }
       const stream = await apiPostEventStream(
         API_ENDPOINTS.INTELLIGENCE.CONVERSATION_MESSAGES(conversationId),

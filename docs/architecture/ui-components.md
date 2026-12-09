@@ -33,7 +33,7 @@ Los componentes de IA viven en `src/shared/components/ai-elements/`, junto a `Me
 | [`Questionnaire`](../../src/shared/components/ai-elements/questionnaire.tsx)     | Pregunta con opciones, campo libre y envío                           | opciones, campo libre, error y atajos          |
 | [`Sources`](../../src/shared/components/ai-elements/sources.tsx)                 | Fuentes de una respuesta: enlaces y su disparador plegable           | una fuente, varias, con y sin disparador       |
 
-`shimmer` no se declara en este repo: llega con `@import "shadcn/tailwind.css"` en `app/globals.css` y ya se apaga con `prefers-reduced-motion`; `TraceTitle` suma `motion-reduce:shimmer-none` para el caso de un brillo quiescente. `Context` reutiliza `ProgressRing` y `Popover`; no hay `Progress` ni `HoverCard` nuevos.
+`shimmer` no se declara en este repo: llega con `@import "shadcn/tailwind.css"` en `app/globals.css` y ya se apaga con `prefers-reduced-motion`; `TraceTitle` suma `motion-reduce:shimmer-none` para el caso de un brillo quiescente. `Context` reutiliza `ProgressRing` y `Popover`; no hay `Progress` ni `HoverCard` nuevos. `Questionnaire` compone la pregunta del chat con las opciones del back y, para monto o fecha, con `FinanceMoneyField` y `FinanceDateField`, que Finanzas exporta por su `index.ts` (ver [overlay del agente](../modules/intelligence/agent-overlay.md#preguntas)).
 
 Solapamientos anotados, sin reemplazar nada: `Confirmation` y `Suggestion` siguen siendo las versiones propias del chat ([`agent-action-card.tsx`](../../src/modules/intelligence/components/agent/chat/agent-action-card.tsx) y [`agent-chat-suggestions-area.tsx`](../../src/modules/intelligence/components/agent/chat/agent-chat-suggestions-area.tsx)).
 

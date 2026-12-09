@@ -4,6 +4,7 @@ import { SparklesIcon } from "lucide-react"
 
 import { AgentActionCard } from "@/src/modules/intelligence/components/agent/chat/agent-action-card"
 import { AgentChatActionUndoLines } from "@/src/modules/intelligence/components/agent/chat/action-undo/agent-action-undo-line"
+import { AgentQuestion } from "@/src/modules/intelligence/components/agent/chat/question/agent-question"
 import { AgentChatMarkdown } from "@/src/modules/intelligence/components/agent/chat/agent-chat-markdown"
 import { AgentChatMessageError } from "@/src/modules/intelligence/components/agent/chat/agent-chat-message-error"
 import { AgentChatToolLines } from "@/src/modules/intelligence/components/agent/chat/agent-chat-tool-lines"
@@ -38,10 +39,20 @@ function AgentAvatar() {
 
 type AgentChatMessageProps = {
   message: AgentChatUiMessage
+  /** La vigencia la decide el hilo: solo la última pregunta pendiente se responde. */
+  answerableQuestion: boolean
+  pending: boolean
+  onAnswerQuestion: (input: { questionId: string; answer: string }) => void
   onRetry?: () => void
 }
 
-export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
+export function AgentChatMessage({
+  message,
+  answerableQuestion,
+  pending,
+  onAnswerQuestion,
+  onRetry,
+}: AgentChatMessageProps) {
   if (message.role === "user") {
     return (
       <Message align="end">
@@ -64,25 +75,39 @@ export function AgentChatMessage({ message, onRetry }: AgentChatMessageProps) {
       <MessageContent className="gap-2">
         <AgentChatToolLines tools={message.tools} />
         <AgentChatActionUndoLines actions={message.actions} />
-        <Bubble variant="default">
-          <div className="rounded-[18px] rounded-bl-[6px] border border-border bg-card/90 px-4 py-3 text-[14.5px] leading-relaxed shadow-sm backdrop-blur-sm">
-            {message.status === "streaming" && !message.content ? (
-              <TypingDots />
-            ) : (
-              <>
-                {message.content ? (
-                  <AgentChatMarkdown content={message.content} />
-                ) : null}
-                {message.status === "streaming" && message.content ? (
-                  <span
-                    className="ml-0.5 inline-block h-3.5 w-1 animate-pulse rounded-full bg-foreground/50 align-middle"
-                    aria-hidden
-                  />
-                ) : null}
-              </>
-            )}
+        {/* La pregunta es el mensaje visible del turno: el back manda su texto como contenido. */}
+        {message.question ? null : (
+          <Bubble variant="default">
+            <div className="rounded-[18px] rounded-bl-[6px] border border-border bg-card/90 px-4 py-3 text-[14.5px] leading-relaxed shadow-sm backdrop-blur-sm">
+              {message.status === "streaming" && !message.content ? (
+                <TypingDots />
+              ) : (
+                <>
+                  {message.content ? (
+                    <AgentChatMarkdown content={message.content} />
+                  ) : null}
+                  {message.status === "streaming" && message.content ? (
+                    <span
+                      className="ml-0.5 inline-block h-3.5 w-1 animate-pulse rounded-full bg-foreground/50 align-middle"
+                      aria-hidden
+                    />
+                  ) : null}
+                </>
+              )}
+            </div>
+          </Bubble>
+        )}
+
+        {message.question ? (
+          <div className="max-w-[85%]">
+            <AgentQuestion
+              question={message.question}
+              answerable={answerableQuestion}
+              disabled={pending || message.status === "streaming"}
+              onAnswer={onAnswerQuestion}
+            />
           </div>
-        </Bubble>
+        ) : null}
 
         {message.actions?.map((action) => (
           <div key={action.actionId} className="max-w-[85%]">

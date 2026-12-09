@@ -8,7 +8,11 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { AgentChatMessage } from "@/src/modules/intelligence/components/agent/chat/agent-chat-message"
 import type { AgentChatUiMessage } from "@/src/modules/intelligence/types/agent-chat.types"
 
-function renderMessage(message: AgentChatUiMessage, onRetry?: () => void) {
+function renderMessage(
+  message: AgentChatUiMessage,
+  onRetry?: () => void,
+  answerableQuestion = false
+) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
@@ -17,7 +21,13 @@ function renderMessage(message: AgentChatUiMessage, onRetry?: () => void) {
     createElement(
       QueryClientProvider,
       { client: queryClient },
-      createElement(AgentChatMessage, { message, onRetry })
+      createElement(AgentChatMessage, {
+        message,
+        onRetry,
+        answerableQuestion,
+        pending: false,
+        onAnswerQuestion: () => {},
+      })
     )
   )
 }
@@ -116,6 +126,84 @@ describe("AgentChatMessage", () => {
     assert.match(html, /No se pudo completar la respuesta/)
     assert.match(html, /El agente no terminó de responder\./)
     assert.doesNotMatch(html, /Reintentar/)
+  })
+
+  it("pinta la pregunta con sus opciones para responder de un toque", () => {
+    const html = renderMessage(
+      assistant({
+        content: "",
+        question: {
+          id: "question-1",
+          prompt: "¿De qué cuenta salió?",
+          field: "accountId",
+          kind: "entity",
+          entityType: "account",
+          options: [
+            { value: "account-1", label: "Efectivo" },
+            { value: "account-2", label: "Ahorro" },
+          ],
+          allowFreeText: false,
+          status: "PENDING",
+          answer: null,
+        },
+      }),
+      undefined,
+      true
+    )
+
+    assert.match(html, /¿De qué cuenta salió\?/)
+    assert.match(html, /Efectivo/)
+    assert.match(html, /Ahorro/)
+    assert.match(html, /Responder/)
+    assert.match(html, /aria-live="polite"/)
+  })
+
+  it("deja la pregunta respondida en solo lectura", () => {
+    const html = renderMessage(
+      assistant({
+        question: {
+          id: "question-1",
+          prompt: "¿De qué cuenta salió?",
+          field: "accountId",
+          kind: "entity",
+          entityType: "account",
+          options: [
+            { value: "account-1", label: "Efectivo" },
+            { value: "account-2", label: "Ahorro" },
+          ],
+          allowFreeText: false,
+          status: "ANSWERED",
+          answer: "account-2",
+        },
+      }),
+      undefined,
+      true
+    )
+
+    assert.match(html, /Respondiste: Ahorro/)
+    assert.doesNotMatch(html, /Responder/)
+  })
+
+  it("no deja responder una pregunta que ya no está vigente", () => {
+    const html = renderMessage(
+      assistant({
+        question: {
+          id: "question-1",
+          prompt: "¿Cuánto fue?",
+          field: "amount",
+          kind: "amount",
+          entityType: null,
+          options: [],
+          allowFreeText: true,
+          status: "PENDING",
+          answer: null,
+        },
+      })
+    )
+
+    assert.match(html, /¿Cuánto fue\?/)
+    assert.match(html, /La pregunta ya no está vigente/)
+    assert.doesNotMatch(html, /Responder/)
   })
 
   it("pinta la tarjeta para decidir el dato que el agente propone", () => {

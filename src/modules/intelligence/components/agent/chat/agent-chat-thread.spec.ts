@@ -1,6 +1,7 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
@@ -25,19 +26,29 @@ const MESSAGES: AgentChatUiMessage[] = [
 ]
 
 function renderThread(props: Partial<ThreadProps> = {}): string {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  })
+
   return renderToStaticMarkup(
-    createElement(AgentChatThread, {
-      messages: [],
-      contextLabel: "Finanzas · Movimientos",
-      isLoading: false,
-      hasLoadError: false,
-      onRetryLoad: () => {},
-      onRetryTurn: () => {},
-      retryAssistantId: null,
-      onClose: () => {},
-      pullToClose: false,
-      ...props,
-    })
+    createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      createElement(AgentChatThread, {
+        messages: [],
+        contextLabel: "Finanzas · Movimientos",
+        isLoading: false,
+        hasLoadError: false,
+        pending: false,
+        onAnswerQuestion: () => {},
+        onRetryLoad: () => {},
+        onRetryTurn: () => {},
+        retryAssistantId: null,
+        onClose: () => {},
+        pullToClose: false,
+        ...props,
+      })
+    )
   )
 }
 
@@ -93,6 +104,49 @@ describe("AgentChatThread", () => {
 
     assert.match(html, /El agente no respondió/)
     assert.match(html, /Reintentar/)
+  })
+
+  it("deja responder solo la última pregunta pendiente del hilo", () => {
+    const question = (id: string) => ({
+      id,
+      prompt: `Pregunta ${id}`,
+      field: "accountId",
+      kind: "choice" as const,
+      entityType: null,
+      options: [{ value: "si", label: "Sí" }],
+      allowFreeText: false,
+      status: "PENDING" as const,
+      answer: null,
+    })
+    const html = renderThread({
+      messages: [
+        {
+          id: "assistant-1",
+          role: "assistant",
+          content: "",
+          status: "done",
+          question: question("question-1"),
+        },
+        {
+          id: "user-2",
+          role: "user",
+          content: "Mejor después",
+          status: "done",
+        },
+        {
+          id: "assistant-3",
+          role: "assistant",
+          content: "",
+          status: "done",
+          question: question("question-2"),
+        },
+      ],
+    })
+
+    assert.match(html, /Pregunta question-1/)
+    assert.match(html, /La pregunta ya no está vigente/)
+    assert.match(html, /Pregunta question-2/)
+    assert.match(html, /Responder/)
   })
 
   it("muestra el pie cuando la pantalla lo necesita", () => {

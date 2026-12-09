@@ -243,4 +243,30 @@ describe("toChatUiMessages", () => {
     assert.equal(messages.length, 1)
     assert.equal(messages[0]?.content, "Hola")
   })
+
+  it("devuelve la pregunta del turno con su estado", () => {
+    const messages = toChatUiMessages([
+      {
+        role: "assistant",
+        content: "",
+        createdAt: "2026-12-02T21:57:20.000Z",
+        question: {
+          id: "question-1",
+          prompt: "¿De qué cuenta?",
+          field: "accountId",
+          kind: "entity",
+          entityType: "account",
+          options: [{ value: "account-1", label: "Efectivo" }],
+          allowFreeText: false,
+          status: "ANSWERED",
+          answer: "account-1",
+        },
+      },
+    ])
+
+    assert.equal(messages[0]?.question?.id, "question-1")
+    assert.equal(messages[0]?.question?.status, "ANSWERED")
+    assert.equal(messages[0]?.question?.answer, "account-1")
+    assert.equal(messages[0]?.question?.entityType, "account")
+  })
 })

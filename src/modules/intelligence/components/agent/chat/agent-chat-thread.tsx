@@ -5,6 +5,7 @@ import type { ReactNode } from "react"
 import { AgentChatMessage } from "@/src/modules/intelligence/components/agent/chat/agent-chat-message"
 import { AgentChatReleaseToClose } from "@/src/modules/intelligence/components/agent/chat/agent-chat-release-to-close"
 import { AgentChatThreadEmpty } from "@/src/modules/intelligence/components/agent/chat/agent-chat-thread-empty"
+import { answerableAgentQuestionId } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
 import { shouldOfferPullToClose } from "@/src/modules/intelligence/lib/agent/agent-chat-pull"
 import type { AgentChatUiMessage } from "@/src/modules/intelligence/types/agent-chat.types"
 import {
@@ -22,6 +23,8 @@ type AgentChatThreadProps = {
   contextLabel: string
   isLoading: boolean
   hasLoadError: boolean
+  pending: boolean
+  onAnswerQuestion: (input: { questionId: string; answer: string }) => void
   onRetryLoad: () => void
   onRetryTurn: () => void
   retryAssistantId: string | null
@@ -35,6 +38,8 @@ function AgentChatThreadBody({
   contextLabel,
   isLoading,
   hasLoadError,
+  pending,
+  onAnswerQuestion,
   onRetryLoad,
   onRetryTurn,
   retryAssistantId,
@@ -45,6 +50,7 @@ function AgentChatThreadBody({
   const scrollable = useMessageScrollerScrollable()
   const isScrollable = scrollable.start || scrollable.end
   const showRelease = shouldOfferPullToClose(scrollable)
+  const answerableQuestionId = answerableAgentQuestionId(messages)
 
   let body: ReactNode
   if (isLoading) {
@@ -79,6 +85,12 @@ function AgentChatThreadBody({
       >
         <AgentChatMessage
           message={message}
+          answerableQuestion={
+            message.question !== undefined &&
+            message.question.id === answerableQuestionId
+          }
+          pending={pending}
+          onAnswerQuestion={onAnswerQuestion}
           onRetry={
             message.status === "error" && message.id === retryAssistantId
               ? onRetryTurn

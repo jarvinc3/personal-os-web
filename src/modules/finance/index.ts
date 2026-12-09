@@ -16,6 +16,7 @@ export {
 export { CurrencyFlag } from "./shared/components/currency-flag"
 export { CurrencyPickerSheet } from "./shared/components/pickers/currency-picker-sheet"
 export { FinanceMoneyField } from "./shared/components/forms/money-field"
+export { FinanceDateField } from "./shared/components/forms/date-field"
 
 export { useAccounts } from "./shared/hooks/accounts/use-accounts"
 export { useAnalyticsSummary } from "./shared/hooks/query/use-analytics"
@@ -45,6 +46,7 @@ export {
   formatFinanceMoney,
   parseFinanceMoney,
 } from "./shared/lib/money/money"
+export { moneyAmountField } from "./transactions/lib/transaction/money-amount-field"
 export type { FinanceMoneyDisplay } from "./shared/lib/money/money"
 export { formatFinanceDateTimeLabel } from "./shared/lib/ledger/form/ledger-form"
 

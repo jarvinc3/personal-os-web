@@ -75,7 +75,7 @@ export function useAgentChatSession({
       onSelectConversation,
     })
 
-  const handleSend = useAgentChatSend({
+  const { handleSend, handleAnswerQuestion } = useAgentChatSend({
     draft,
     pending,
     context: contextEnabled ? initialContext : null,
@@ -124,6 +124,7 @@ export function useAgentChatSession({
       : "Sin contexto",
     ...suggestionState,
     handleSend,
+    handleAnswerQuestion,
     handleRetry,
     handleNewChat,
     handleSelectConversation,

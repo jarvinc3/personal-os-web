@@ -65,6 +65,8 @@ export function AgentChatOverlayContent({
         }}
         onRetryTurn={session.handleRetry}
         retryAssistantId={session.retry?.assistantId ?? null}
+        pending={session.pending}
+        onAnswerQuestion={session.handleAnswerQuestion}
         onClose={onClose}
         pullToClose={isMobile}
         footer={suggestionsArea}

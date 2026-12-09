@@ -3,6 +3,7 @@ import type {
   AgentConversationDetail,
 } from "@/src/modules/intelligence/types/agent-chat.types"
 import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { readAgentChatQuestion } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
 import { toolLinesFromHistory } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 
 /**
@@ -28,6 +29,9 @@ export function toChatUiMessages(
         ...(actions.length > 0 ? { actions } : {}),
         ...(message.memoryProposal
           ? { memoryProposal: message.memoryProposal }
+          : {}),
+        ...(message.question
+          ? { question: readAgentChatQuestion(message.question) }
           : {}),
         ...(tools.length > 0 ? { tools } : {}),
       },

@@ -72,6 +72,16 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - Mientras carga o si la consulta falla no se pinta nada: el chat funciona igual sin el medidor.
 - El aviso de estado va también en una región `aria-live` con un texto que solo cambia con el estado, no con el porcentaje, así no se repite en cada turno.
 
+## Preguntas
+
+- Cuando falta un dato, el turno termina con una pregunta: el stream emite `question` con `id`, `prompt`, `field`, `kind`, `entityType`, `options`, `allowFreeText` y `status`, y el `done` la repite. El historial la devuelve en `question` de cada mensaje, con su estado y su respuesta.
+- Se pinta con `Questionnaire` bajo la burbuja: el texto en `QuestionnaireTitle` y las opciones del back como `QuestionnaireChoice`. Con `kind` `amount` o `date` y `allowFreeText`, el control es `FinanceMoneyField` y `FinanceDateField`, los mismos de los formularios de Finanzas; el texto libre es `QuestionnaireInput`. No se inventa un control nuevo.
+- Las opciones de `kind: entity` son las que manda el back, con `value` y `label`: se pintan como filas de opción con el icono de la entidad (cuenta, tarjeta, categoría o institución). La card de la entidad no se puede pintar porque el contrato no envía sus campos, solo el nombre.
+- **Vigencia:** solo se responde la última pregunta pendiente. Si el usuario escribió algo después, la pregunta queda de solo lectura con el motivo («La pregunta ya no está vigente: escribe el dato en un mensaje nuevo.»), que es el mismo rechazo del back. Una respondida muestra «Respondiste: …» con la opción elegida y no se puede editar.
+- Responder envía un turno normal con `answerToQuestionId` y el valor como contenido: la opción elegida, el texto, el monto con las reglas del libro o la fecha ya legible. El composer sigue libre: escribir sin responder es un turno más y no borra la pregunta.
+- La respuesta se valida antes de enviar con las mismas reglas de los formularios: la opción tiene que ser de la pregunta, el monto pasa por `moneyAmountField` y la fecha tiene que existir. Con un error no se envía nada y el motivo se lee en la pregunta.
+- El bloque se anuncia con `aria-live="polite"` y se nombra con la pregunta; las opciones son radios nativos, con flechas y Enter. No se lleva el foco al aparecer: puede haber texto a medio escribir en el composer.
+
 ## Acciones y card «Aplicar»
 
 - El `done` y cada mensaje del asistente del historial traen `actions[]` con el estado vigente de la propuesta; también una sugerencia puede traer `action`. La app lee el `payload` que publica `budget-chat.md` (`budgetId`, `categoryName`, `currency`, `spentAmount`, `currentLimit`, `proposedLimit`, `periodStart`, `periodEnd`, `reason`, montos como cadena decimal) y pinta la card «Presupuesto …» con la barra y los dos topes.
@@ -115,10 +125,10 @@ No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente d
 ## Código
 
 - `src/modules/intelligence/components/agent/overlay/agent-chat-host.tsx` — estado de URL, registro del launcher, atajo de teclado y aviso de apertura al tab bar.
-- `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
+- `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `question/agent-question.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
 - `src/modules/intelligence/hooks/agent/use-agent-chat-session.ts` — conversación, envío, recuperación y acciones del historial.
 - `use-agent-chat.ts` y `use-agent-actions.ts` — queries, creación, envío, confirmar y cancelar.
-- `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `agent-chat-tools.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
+- `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `questions/agent-questions.ts`, `agent-chat-tools.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
 - `agent-chat-tool-lines.tsx` pinta las líneas `Trace` del turno y su grupo plegable.
 - `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell, hueco del composer y alto del dock.
 - `src/shared/components/shell/module-tab-bar.tsx` — morph del tab bar y medición del dock.

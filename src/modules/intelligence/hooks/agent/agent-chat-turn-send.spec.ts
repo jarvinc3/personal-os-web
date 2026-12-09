@@ -172,6 +172,71 @@ describe("applyAgentStreamEvent", () => {
     assert.equal(message.error, undefined)
   })
 
+  it("guarda la pregunta que termina el turno", () => {
+    const message = assistantAfter({
+      type: "question",
+      id: "question-1",
+      prompt: "¿De qué cuenta?",
+      field: "accountId",
+      kind: "entity",
+      entityType: "account",
+      options: [{ value: "account-1", label: "Efectivo" }],
+      allowFreeText: false,
+      status: "PENDING",
+    })
+
+    assert.equal(message.question?.id, "question-1")
+    assert.equal(message.question?.prompt, "¿De qué cuenta?")
+    assert.equal(message.question?.status, "PENDING")
+    assert.deepEqual(message.question?.options, [
+      { value: "account-1", label: "Efectivo" },
+    ])
+  })
+
+  it("el cierre del turno repite la pregunta pendiente", () => {
+    const message = assistantAfter({
+      type: "done",
+      conversationId: "conversation-1",
+      answer: "",
+      provider: "openai",
+      model: "gpt",
+      question: {
+        id: "question-1",
+        prompt: "¿Cuánto fue?",
+        field: "amount",
+        kind: "amount",
+        allowFreeText: true,
+        options: [],
+        status: "PENDING",
+      },
+    })
+
+    assert.equal(message.question?.prompt, "¿Cuánto fue?")
+    assert.equal(message.question?.allowFreeText, true)
+  })
+
+  it("un reinicio del proveedor borra la pregunta anterior", () => {
+    const harness = createHarness(
+      buildMessage({
+        question: {
+          id: "question-1",
+          prompt: "¿De qué cuenta?",
+          field: "accountId",
+          kind: "entity",
+          entityType: "account",
+          options: [],
+          allowFreeText: false,
+          status: "PENDING",
+          answer: null,
+        },
+      })
+    )
+
+    applyAgentStreamEvent({ type: "reset" }, harness.handlers)
+
+    assert.equal(harness.messages[0]?.question, undefined)
+  })
+
   it("ignora el evento de error: lo explica el turno", () => {
     const message = assistantAfter({
       type: "error",

@@ -7,6 +7,7 @@ import {
 import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { upsertAgentToolLine } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 import { agentChatErrorLogLine } from "@/src/modules/intelligence/lib/agent/agent-chat-errors"
+import { readAgentChatQuestion } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
 import {
   actionsFromAnswer,
   AgentStreamError,
@@ -23,6 +24,8 @@ export type AgentChatTurnInput = {
   clientMessageId: string
   assistantId: string
   context: AgentInvocationContext | null
+  /** Pregunta que responde este mensaje; el back la consume antes del turno. */
+  answerToQuestionId?: string
 }
 
 export type AgentStreamEventHandlers = {
@@ -62,6 +65,7 @@ export function applyAgentStreamEvent(
       handlers.updateAssistant(handlers.assistantId, {
         content: "",
         tools: [],
+        question: undefined,
       })
       return
     case "tool_start":
@@ -110,6 +114,11 @@ export function applyAgentStreamEvent(
         )
       )
       return
+    case "question":
+      handlers.updateAssistant(handlers.assistantId, {
+        question: readAgentChatQuestion(event),
+      })
+      return
     case "done":
       handlers.updateAssistant(handlers.assistantId, {
         content: event.answer,
@@ -119,6 +128,9 @@ export function applyAgentStreamEvent(
         actions: budgetActionsFromAnswer(actionsFromAnswer(event)),
         ...(event.memoryProposal
           ? { memoryProposal: event.memoryProposal }
+          : {}),
+        ...(event.question
+          ? { question: readAgentChatQuestion(event.question) }
           : {}),
         error: undefined,
       })
@@ -175,6 +187,7 @@ export async function sendAgentTurnWithRecovery({
       content: turn.text,
       clientMessageId: turn.clientMessageId,
       context: turn.context,
+      answerToQuestionId: turn.answerToQuestionId,
       signal: controller.signal,
       onEvent: (event) => applyAgentStreamEvent(event, streamHandlers),
     })

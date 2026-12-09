@@ -3,6 +3,7 @@
 import { useCallback, type Dispatch, type SetStateAction } from "react"
 
 import type { AgentChatTurnInput } from "@/src/modules/intelligence/hooks/agent/agent-chat-turn-send"
+import { answerAgentChatQuestion } from "@/src/modules/intelligence/lib/agent/questions/agent-questions"
 import type {
   AgentChatUiMessage,
   AgentInvocationContext,
@@ -18,6 +19,12 @@ type AgentChatSendOptions = {
   setMessages: Dispatch<SetStateAction<AgentChatUiMessage[]>>
 }
 
+type AgentTurnStart = {
+  text: string
+  answerToQuestionId?: string
+}
+
+/** Enviar lo escrito y responder una pregunta del agente son el mismo turno. */
 export function useAgentChatSend({
   draft,
   pending,
@@ -26,40 +33,63 @@ export function useAgentChatSend({
   clearSelection,
   setDraft,
   setMessages,
-}: AgentChatSendOptions): () => void {
-  return useCallback(() => {
+}: AgentChatSendOptions) {
+  const startTurn = useCallback(
+    ({ text, answerToQuestionId }: AgentTurnStart) => {
+      const clientMessageId = crypto.randomUUID()
+      const assistantId = `assistant-${clientMessageId}`
+      setMessages((current) => [
+        ...(answerToQuestionId
+          ? answerAgentChatQuestion({
+              messages: current,
+              questionId: answerToQuestionId,
+              answer: text,
+            })
+          : current),
+        {
+          id: `user-${clientMessageId}`,
+          role: "user",
+          content: text,
+          status: "done",
+        },
+        {
+          id: assistantId,
+          role: "assistant",
+          content: "",
+          status: "streaming",
+          clientMessageId,
+        },
+      ])
+      void streamTurn({
+        text,
+        clientMessageId,
+        assistantId,
+        context,
+        answerToQuestionId,
+      })
+    },
+    [context, setMessages, streamTurn]
+  )
+
+  const handleSend = useCallback(() => {
     const text = draft.trim()
     if (!text || pending) {
       return
     }
-    const clientMessageId = crypto.randomUUID()
-    const assistantId = `assistant-${clientMessageId}`
     setDraft("")
     clearSelection()
-    setMessages((current) => [
-      ...current,
-      {
-        id: `user-${clientMessageId}`,
-        role: "user",
-        content: text,
-        status: "done",
-      },
-      {
-        id: assistantId,
-        role: "assistant",
-        content: "",
-        status: "streaming",
-        clientMessageId,
-      },
-    ])
-    void streamTurn({ text, clientMessageId, assistantId, context })
-  }, [
-    clearSelection,
-    context,
-    draft,
-    pending,
-    setDraft,
-    setMessages,
-    streamTurn,
-  ])
+    startTurn({ text })
+  }, [clearSelection, draft, pending, setDraft, startTurn])
+
+  const handleAnswerQuestion = useCallback(
+    ({ questionId, answer }: { questionId: string; answer: string }) => {
+      if (pending) {
+        return
+      }
+      startTurn({ text: answer, answerToQuestionId: questionId })
+    },
+    [pending, startTurn]
+  )
+
+  return { handleSend, handleAnswerQuestion }
 }

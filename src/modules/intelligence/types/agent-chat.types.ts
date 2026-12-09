@@ -34,6 +34,33 @@ export type AgentInvocationEntityType = ContractInvocationEntityRef["type"]
  */
 export type AgentActionMailSource = AiSchemas["AiActionEmailSourceDto"]
 
+/** Opción de una pregunta: lo que vuelve al elegir y lo que se lee. */
+export type AgentQuestionOption = AiSchemas["AiQuestionOptionDto"]
+
+/** La pregunta que publica el contrato, en el turno y en el historial. */
+export type AgentConversationQuestion = AiSchemas["AiConversationQuestionDto"]
+
+export type AgentQuestionKind = AgentConversationQuestion["kind"]
+export type AgentQuestionEntityType = NonNullable<
+  AgentConversationQuestion["entityType"]
+>
+
+/**
+ * La pregunta como la pinta el chat: el contrato normalizado y su estado.
+ * Respondida es de solo lectura; `answer` es lo que se envió.
+ */
+export type AgentChatQuestion = {
+  id: string
+  prompt: string
+  field: string
+  kind: AgentQuestionKind
+  entityType: AgentQuestionEntityType | null
+  options: readonly AgentQuestionOption[]
+  allowFreeText: boolean
+  status: "PENDING" | "ANSWERED"
+  answer: string | null
+}
+
 /** DTO del turno o de una sugerencia; `outcome` solo viene en el primero. */
 export type AgentActionLike = Pick<
   AgentConversationAction,
@@ -147,6 +174,7 @@ export type AgentStreamEvent =
   | AgentStreamToolEnd
   | { type: "chunk"; content: string }
   | { type: "reset" }
+  | ({ type: "question" } & AgentConversationQuestion)
   | ({ type: "done" } & AgentConversationAnswer)
   | { type: "error"; message: string; code?: string }
 
@@ -161,6 +189,8 @@ export type AgentChatUiMessage = {
   actions?: readonly AgentBudgetActionView[]
   /** Dato que el agente propone recordar en este turno, a la espera de decisión. */
   memoryProposal?: AgentMemoryProposal
+  /** Dato que falta: el turno terminó esperando la respuesta. */
+  question?: AgentChatQuestion
   tools?: readonly AgentChatToolLine[]
   error?: {
     code: string
