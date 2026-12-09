@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.110.2] - 2026-12-09
+
+### Corregido
+
+- Los controles de Finanzas y Keep Awake ya no repiten el radio que trae su primitiva: el campo de monto, el de moneda, la calculadora, la barra de compartir cobros, la barra de acciones de Keep Awake, el selector de destino y el estado de error. `SummarySection` conserva su radio porque es un contenedor de sección y no una primitiva de control.
+- `IconBadge` tiñe el círculo y el borde con `color-mix`, así acepta colores de tres dígitos, `rgb(...)` u `oklch(...)`, no solo hex de seis.
+- Los colores fijos del selector de institución y de la fila de movimiento pasan a tokens del tema (`--primary`, `--info` y `--muted-foreground`), y `BrandLogo` usa la superficie del tema para el avatar y las iniciales; el blanco queda solo detrás de la imagen del logo, que puede tener transparencia. En modo oscuro ya no aparecen recuadros ni textos fijos.
+- `CurrencyFlag` mantiene las banderas de `flagcdn.com` a propósito: miden 24×18, se cachean y el respaldo muestra el código de región si la red no responde. Servirlas desde el proyecto obligaría a mantener un catálogo de banderas sin cambiar la experiencia.
+
 ## [0.110.1] - 2026-12-09
 
 ### Corregido
