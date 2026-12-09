@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.104.0] - 2026-12-09
+
+### Agregado
+
+- El agente puede recordar datos tuyos entre conversaciones, pero solo los guarda si los confirmas: cuando una respuesta trae una propuesta, el chat pinta una tarjeta con el dato y los botones **Guardar** y **Descartar**. Guardar la confirma; descartar la borra. Los dos botones se bloquean mientras corre la petición y un fallo deja su mensaje en la tarjeta; el tope de 100 datos se muestra con el texto que manda el back, en español. La tarjeta vuelve a su sitio al recargar mientras la propuesta siga pendiente.
+- Ajustes estrena **Agente e IA** (`/settings/ai`): lista lo que el agente recuerda, agrupado por app y con los datos generales primero, con estados de carga, error con reintento y vacío. Cada dato se edita en una hoja por ruta (`?sheet=intelligence-memory`) con tope de 280 caracteres y contador, y solo guarda con cambios; borrar pide confirmación y avisa que no se puede deshacer. Editar deja el dato confirmado.
+- La sección vive en el módulo de inteligencia (`AgentMemoriesSection`, exportada por su `index.ts`) y consume `GET /api/intelligence/memories?status=CONFIRMED`, `PATCH` y `DELETE` por dato, más `POST .../confirm` y `POST .../discard` del chat. Confirmar o descartar refresca el chat y la lista de Ajustes.
+- `openapi/swagger-spec.json` se sincroniza con el contrato del back, que publica `AiMemoryDto`, `AiMemoryProposalDto` y `UpdateAiMemoryDto`, y `memoryProposal` en la respuesta del turno y en el historial.
+
 ## [0.103.0] - 2026-12-08
 
 ### Agregado

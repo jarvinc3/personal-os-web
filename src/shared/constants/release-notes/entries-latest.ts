@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.104.0",
+    highlights: [
+      "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
+    ],
+  },
+  {
     version: "0.100.51",
     highlights: [
       "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
