@@ -8,7 +8,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - El alta avisa de los términos: el registro, en hoja y en escritorio, cierra con una línea que enlaza «Términos de uso» y «Política de privacidad» de la landing. Las dos páginas se abren en otra pestaña y también están en `Ajustes → Información`, junto a la landing page.
 
-## [0.100.49] - 2026-12-08
+## [0.100.51] - 2026-12-08
+
+### Cambiado
+
+- Conectar Gmail avisa antes de salir a Google: la app OAuth está publicada sin verificar, así que Google muestra el aviso «Google no verificó esta app». El diálogo —«Cancelar» y «Continuar con Google»— explica que es seguro seguir con «Configuración avanzada» → «Ir a Personal OS», y cancelar deja el formulario de conexión como estaba. Es la excepción de navegación que ahora documenta `confirm-important-changes.mdc`.
+
+## [0.100.50] - 2026-12-08
 
 ### Agregado
 

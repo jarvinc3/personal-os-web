@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.51",
+    highlights: [
+      "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
+    ],
+  },
+  {
     version: "0.100.50",
     highlights: [
       "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
