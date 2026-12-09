@@ -11,6 +11,8 @@ Las acciones con consecuencias piden confirmación antes de correr. Cambiar un r
 
 La autorización OAuth solicita acceso de solo lectura. La ruta `/intelligence` y la administración se protegen con sesión; el backend aplica el rol ADMIN para los endpoints de gestión. El consentimiento de contribución es independiente de conectar Gmail y se puede cambiar en **Ajustes → Privacidad y datos**.
 
+Antes de salir a Google, un diálogo avisa que Google mostrará «Google no verificó esta app», porque la app OAuth todavía no está verificada, y explica que es seguro continuar con «Configuración avanzada» → «Ir a Personal OS»; cancelar deja el formulario de conexión intacto. Es la excepción de navegación de [`confirm-important-changes.mdc`](../../../.cursor/rules/confirm-important-changes.mdc). Código: `gmail-connect-google-dialog.tsx`.
+
 **API dueña del contrato:** [AI Email Intelligence](../../../../personal-os-back/docs/modules/intelligence/capabilities/email-intelligence.md).
 
 **Dataset, evidencia y verificación:** [AI-3](../../../../personal-os-back/docs/modules/intelligence/capabilities/evidence-review.md).

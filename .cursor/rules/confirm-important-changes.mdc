@@ -12,7 +12,11 @@ Una acción que borra, quita, vacía, reemplaza datos o recalcula importes no co
 - `AlertDialogCancel`: "Cancelar". `AlertDialogAction`: el verbo ("Quitar", "Eliminar", "Cambiar"). En borrado, `variant="destructive"`.
 - Deshabilitar ambos botones mientras la mutación está en curso.
 
-No confirmar navegación, abrir un sheet, ni un alta que se revierte con otro control visible.
+No confirmar navegación, abrir un sheet, ni un alta que se revierte con otro control visible. La única excepción es la salida a Google para conectar Gmail: ahí sí hay diálogo, porque el aviso aparece fuera de la app y sin contexto se abandona el flujo.
+
+## Excepción: salir a un proveedor externo
+
+La app OAuth de Gmail todavía no está verificada por Google. Antes de mandar a la persona a Google, un `AlertDialog` explica que verá el aviso «Google no verificó esta app», que es seguro continuar y cómo seguir: «Configuración avanzada» → «Ir a Personal OS». Los botones son «Cancelar» y «Continuar con Google»; cancelar deja el formulario de conexión tal como estaba. El molde es `GmailConnectGoogleDialog` (`src/modules/intelligence/components/gmail/gmail-connect-google-dialog.tsx`).
 
 `window.confirm` no se usa: el diálogo es `AlertDialog`, para que el pending y el estilo sean los mismos que en el resto de la app.
 

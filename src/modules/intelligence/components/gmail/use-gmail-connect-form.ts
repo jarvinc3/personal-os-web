@@ -63,6 +63,9 @@ export function useGmailConnectForm({
   const [sender, setSender] = useState(initialSender)
   const [senderTouched, setSenderTouched] = useState(false)
   const [discardOpen, setDiscardOpen] = useState(false)
+  const [googleNoticeOpen, setGoogleNoticeOpen] = useState(false)
+  const [pendingConnectBody, setPendingConnectBody] =
+    useState<EmailConnectBody | null>(null)
   const connectSchema = emailConnectSchema({ reconnect })
   const canSubmit = connectSchema.safeParse({
     choice,
@@ -106,12 +109,21 @@ export function useGmailConnectForm({
       })
       return
     }
-    onConnect(
+    setPendingConnectBody(
       emailConnectBody({
         choice: parsed.data.choice,
         senderFilter: parsed.data.senderFilter,
       })
     )
+    setGoogleNoticeOpen(true)
+  }
+
+  function continueToGoogle() {
+    if (!pendingConnectBody) {
+      return
+    }
+    setGoogleNoticeOpen(false)
+    onConnect(pendingConnectBody)
   }
 
   function requestClose() {
@@ -142,6 +154,9 @@ export function useGmailConnectForm({
     canSubmit,
     discardOpen,
     setDiscardOpen,
+    googleNoticeOpen,
+    setGoogleNoticeOpen,
+    continueToGoogle,
     submit,
     requestClose,
     discardChanges,

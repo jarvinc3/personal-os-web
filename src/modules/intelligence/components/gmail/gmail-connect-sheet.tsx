@@ -16,6 +16,7 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
 import { MailIcon, XIcon } from "lucide-react"
 
 import { GmailConnectDiscardDialog } from "./gmail-connect-discard-dialog"
+import { GmailConnectGoogleDialog } from "./gmail-connect-google-dialog"
 import { GmailConnectPeriodField } from "./gmail-connect-period-field"
 import { GmailConnectSenderField } from "./gmail-connect-sender-field"
 import { useGmailConnectForm } from "./use-gmail-connect-form"
@@ -136,6 +137,11 @@ function GmailConnectSheetForm({
         open={form.discardOpen}
         onOpenChange={form.setDiscardOpen}
         onDiscard={form.discardChanges}
+      />
+      <GmailConnectGoogleDialog
+        open={form.googleNoticeOpen}
+        onOpenChange={form.setGoogleNoticeOpen}
+        onContinue={form.continueToGoogle}
       />
     </>
   )
