@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.105.0] - 2026-12-09
+
+### Agregado
+
+- Deshacer una acción del agente desde el chat: cada acción aplicada muestra junto a sus herramientas el texto que arma el back («Apliqué: Tope de Comida 6,500 → 8,000») y un botón **Deshacer**. Mientras deshace, el botón queda deshabilitado con «Deshaciendo…»; al terminar, la línea pasa a «Deshice: …» y se invalidan el chat y Finanzas, igual que al aplicar.
+- Si el back no permite deshacer, el botón se ve deshabilitado y debajo se lee su motivo en español (plazo vencido, el registro cambió, acción irreversible), también en móvil y con teclado. Un 409 al deshacer muestra el mensaje del back y deja la acción como estaba.
+- El historial repite la línea con su estado final: una acción ya deshecha se ve como «Deshice: …» al reabrir la conversación. El detalle se consulta con `GET /intelligence/actions/:id`, que publica `title`, `undoable`, `undoBlockedCode` y `undoBlockedReason`; `openapi/swagger-spec.json` y `api-schema.ts` se sincronizan con el back.
+
 ## [0.104.1] - 2026-12-09
 
 ### Corregido
