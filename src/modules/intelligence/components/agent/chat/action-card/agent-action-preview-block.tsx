@@ -30,8 +30,10 @@ type AgentActionPreviewBlockProps = {
 }
 
 /**
- * Lo que la acción va a afectar, tal como lo redactó el back: el resumen, hasta
- * diez ejemplos y los avisos. La web no reordena ni reescribe nada.
+ * El cuerpo de una propuesta con vista previa: el resumen, hasta diez ejemplos
+ * y los avisos tal como los redactó el back, el botón de exportar cuando la
+ * acción borra el conocimiento de IA y el aviso de que la vista previa cambió.
+ * La web no reordena ni reescribe esos textos.
  */
 export function AgentActionPreviewBlock({
   preview,
@@ -46,9 +48,9 @@ export function AgentActionPreviewBlock({
 
       {preview.examples.length > 0 ? (
         <ItemGroup className="gap-0 divide-y divide-border/60">
-          {preview.examples.map((example) => (
+          {preview.examples.map((example, index) => (
             <Item
-              key={`${example.label}-${example.detail ?? ""}`}
+              key={`${index}-${example.label}`}
               variant="plain"
               size="xs"
               className="px-0 py-1.5"

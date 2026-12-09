@@ -8,6 +8,7 @@ import {
 } from "@/src/modules/intelligence/hooks/agent/use-agent-actions"
 import {
   describeAgentActionFailure,
+  PREVIEW_CHANGED_OUTCOME,
   readActionPreview,
   stateFromActionOutcome,
   type AgentActionPreview,
@@ -51,7 +52,7 @@ export function useAgentProposal(action: AgentActionView): AgentProposalState {
   const [failure, setFailure] = useState<string | null>(null)
 
   const applyConfirmation = (confirmation: AgentActionResult) => {
-    if (confirmation.outcome === "PREVIEW_CHANGED") {
+    if (confirmation.outcome === PREVIEW_CHANGED_OUTCOME) {
       const nextPreview = readActionPreview(confirmation.action)
       if (nextPreview) {
         setPreview(nextPreview)
@@ -59,8 +60,9 @@ export function useAgentProposal(action: AgentActionView): AgentProposalState {
       setChanged(true)
       return
     }
-    setState(stateFromActionOutcome(confirmation.outcome))
-    if (confirmation.outcome === "FAILED" && action.kind === "preview") {
+    const nextState = stateFromActionOutcome(confirmation.outcome)
+    setState(nextState)
+    if (nextState === "failed" && action.kind === "preview") {
       setClosed(true)
     }
   }
