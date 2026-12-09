@@ -2,11 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.100.50] - 2026-12-08
+## [0.100.52] - 2026-12-08
 
-### Agregado
+### Cambiado
 
-- El alta avisa de los términos: el registro, en hoja y en escritorio, cierra con una línea que enlaza «Términos de uso» y «Política de privacidad» de la landing. Las dos páginas se abren en otra pestaña y también están en `Ajustes → Información`, junto a la landing page.
+- El CI exige 90 % de ramas cubiertas: el umbral de `test:coverage` sube de 79 a 90 tras cerrar los huecos de las piezas que nadie había montado. La barra de sugerencias se prueba con el cliente de consultas y la API hasta descartar una sugerencia; las consultas del chat comprueban que solo piden datos con sesión; y el contexto del agente deja fuera la hoja del chat, las hojas sin registro y las rutas sin etiqueta. Las ramas que quedan fuera son guardias inalcanzables: comparadores de claves iguales, filtros que nunca llegan con arreglos y textos de formato que el motor siempre devuelve.
+- Se arregla el CHANGELOG: la entrada de la recuperación de contraseña vuelve a ser `0.100.49`, que es su versión, en vez de repetir `0.100.50`.
 
 ## [0.100.51] - 2026-12-08
 
@@ -15,6 +16,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - Conectar Gmail avisa antes de salir a Google: la app OAuth está publicada sin verificar, así que Google muestra el aviso «Google no verificó esta app». El diálogo —«Cancelar» y «Continuar con Google»— explica que es seguro seguir con «Configuración avanzada» → «Ir a Personal OS», y cancelar deja el formulario de conexión como estaba. Es la excepción de navegación que ahora documenta `confirm-important-changes.mdc`.
 
 ## [0.100.50] - 2026-12-08
+
+### Agregado
+
+- El alta avisa de los términos: el registro, en hoja y en escritorio, cierra con una línea que enlaza «Términos de uso» y «Política de privacidad» de la landing. Las dos páginas se abren en otra pestaña y también están en `Ajustes → Información`, junto a la landing page.
+
+## [0.100.49] - 2026-12-08
 
 ### Agregado
 
