@@ -59,6 +59,20 @@ describe("resolveActiveConversation", () => {
       null
     )
   })
+
+  it("prefiere la conversación que ya está cargada", () => {
+    const detail = conversation("open")
+
+    assert.equal(
+      resolveActiveConversation({
+        conversationId: "open",
+        newChat: false,
+        detail,
+        latest: conversation("latest"),
+      }),
+      detail
+    )
+  })
 })
 
 describe("shouldHydrateConversation", () => {
@@ -169,5 +183,23 @@ describe("toChatUiMessages", () => {
     assert.equal(messages.length, 1)
     assert.equal(messages[0]?.status, "done")
     assert.equal(messages[0]?.actions, undefined)
+  })
+
+  it("no pinta los mensajes que no son del usuario ni del agente", () => {
+    const messages = toChatUiMessages([
+      {
+        role: "system",
+        content: "Contexto interno.",
+        createdAt: "2026-12-02T21:57:20.000Z",
+      },
+      {
+        role: "user",
+        content: "Hola",
+        createdAt: "2026-12-02T21:57:30.000Z",
+      },
+    ])
+
+    assert.equal(messages.length, 1)
+    assert.equal(messages[0]?.content, "Hola")
   })
 })

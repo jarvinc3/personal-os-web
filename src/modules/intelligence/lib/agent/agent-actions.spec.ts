@@ -93,6 +93,14 @@ describe("actionState", () => {
       actionState({ ...ACTION, policy: "FORBIDDEN", outcome: "FORBIDDEN" }),
       "forbidden"
     )
+    assert.equal(
+      actionState({
+        ...ACTION,
+        status: "PENDING",
+        outcome: "ALREADY_EXECUTED",
+      }),
+      "applied"
+    )
   })
 })
 
@@ -105,6 +113,13 @@ describe("stateFromActionOutcome", () => {
     assert.equal(stateFromActionOutcome("FAILED"), "failed")
     assert.equal(stateFromActionOutcome("FORBIDDEN"), "forbidden")
     assert.equal(stateFromActionOutcome("PENDING_CONFIRMATION"), "pending")
+  })
+
+  it("rechaza un resultado que no conoce", () => {
+    assert.throws(
+      () => stateFromActionOutcome("OTRO"),
+      /Resultado de acción no manejado: OTRO/
+    )
   })
 })
 

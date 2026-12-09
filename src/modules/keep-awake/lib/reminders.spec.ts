@@ -166,4 +166,11 @@ describe("parseReminder con valores guardados", () => {
       [1, 2]
     )
   })
+
+  it("vuelve a la hora por defecto cuando el aviso guardado no la tiene", () => {
+    const parsed = parseReminder(JSON.stringify({ hour: 1e999, minute: 1e999 }))
+
+    assert.equal(parsed.hour, DEFAULT_REMINDER.hour)
+    assert.equal(parsed.minute, DEFAULT_REMINDER.minute)
+  })
 })
