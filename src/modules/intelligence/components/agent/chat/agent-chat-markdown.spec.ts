@@ -120,3 +120,40 @@ describe("AgentChatMarkdown", () => {
     assert.match(html, /bg-primary-foreground\/10/)
   })
 })
+
+describe("AgentChatMarkdown con glosario", () => {
+  it("resalta la primera aparición de un término y deja el resto igual", () => {
+    const html = renderMarkdown("Tu saldo bajó. El saldo sigue ahí.")
+
+    assert.equal(html.match(/data-slot="glossary-term"/g)?.length, 1)
+    assert.match(html, /<button[^>]*aria-label="Qué significa Saldo"/)
+    assert.match(html, /El saldo sigue ahí\./)
+  })
+
+  it("reconoce el término con mayúsculas y sin tildes", () => {
+    const html = renderMarkdown("La CATEGORIA del gasto.")
+
+    assert.match(html, /aria-label="Qué significa Categoría"/)
+    assert.match(html, /CATEGORIA/)
+  })
+
+  it("no resalta dentro de código, enlaces ni montos", () => {
+    const html = renderMarkdown(
+      "Con `saldo` y [saldo](/finance) y RD$1,250saldo."
+    )
+
+    assert.doesNotMatch(html, /data-slot="glossary-term"/)
+  })
+
+  it("no resalta en el mensaje del usuario", () => {
+    const html = renderToStaticMarkup(
+      createElement(AgentChatMarkdown, {
+        content: "Mi saldo no cuadra.",
+        variant: "user",
+      })
+    )
+
+    assert.doesNotMatch(html, /data-slot="glossary-term"/)
+    assert.match(html, /Mi saldo no cuadra\./)
+  })
+})

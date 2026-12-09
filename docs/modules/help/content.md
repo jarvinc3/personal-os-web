@@ -26,6 +26,10 @@ Dentro de una definición, un paso o una respuesta se puede enlazar otra entrada
 
 `/help/glossary?term=slug` marca la entrada, la desplaza al centro y mantiene el buscador. Un enlace relacionado limpia la búsqueda antes de navegar para que el destino se vea.
 
+## Glosario en las respuestas del agente
+
+`markGlossaryTerms` (`src/modules/help/lib/glossary-highlight.ts`) recorre el texto de una respuesta del agente y marca la **primera aparición** de cada término del glosario, con sus sinónimos, sin distinguir mayúsculas ni tildes y solo como palabra completa. No llama al modelo ni cambia el texto: deja marcas internas que `AgentChatMarkdown` convierte en `GlossaryTermPopover`, el botón que muestra la definición al pasar el cursor o al tocar. Nunca marca dentro de código, enlaces o URLs, y el mensaje del usuario no se toca. Un término pegado a un número no es palabra completa, así que un monto o una fecha quedan fuera.
+
 ## Glosario en las hojas
 
 `SHEET_GLOSSARY_TERMS` (`src/modules/help/constants/sheet-terms.ts`) relaciona la clave de una hoja de Finanzas con los slugs que explica. El header de esa hoja muestra «?» y la hoja anidada lista solo esas definiciones; «Preguntar al agente» abre el overlay con el contexto de la hoja. Una hoja sin entrada conserva el icono del agente.

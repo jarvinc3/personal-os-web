@@ -1,11 +1,8 @@
 "use client"
 
 import { AgentChatTriggerButton } from "@/src/shared/components/agent-chat/agent-chat-launcher"
-import { HelpRichText } from "@/src/modules/help/components/help-rich-text"
-import { HELP_LINK_CLASS } from "@/src/modules/help/constants/help-ui"
+import { GlossaryTermDefinition } from "@/src/modules/help/components/glossary-term-definition"
 import { glossaryTermsForSlugs } from "@/src/modules/help/lib/glossary-terms"
-import { glossaryTermHref } from "@/src/modules/help/lib/help-links"
-import type { HelpTerm } from "@/src/modules/help/types/help.types"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Drawer,
@@ -15,43 +12,7 @@ import {
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { cn } from "@/src/shared/lib/utils"
-import { BookOpenIcon, XIcon } from "lucide-react"
-import Link from "next/link"
-
-type GlossaryTermDefinitionProps = {
-  term: HelpTerm
-  showTermTitle: boolean
-  onNavigate: () => void
-}
-
-function GlossaryTermDefinition({
-  term,
-  showTermTitle,
-  onNavigate,
-}: GlossaryTermDefinitionProps) {
-  return (
-    <article className={cn("flex flex-col", showTermTitle ? "gap-1" : "gap-4")}>
-      {showTermTitle ? (
-        <h3 className="text-sm font-semibold text-foreground">{term.term}</h3>
-      ) : null}
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        <HelpRichText text={term.definition} onNavigate={onNavigate} />
-      </p>
-      <Link
-        href={glossaryTermHref(term.slug)}
-        onClick={onNavigate}
-        className={cn(
-          HELP_LINK_CLASS,
-          "inline-flex items-center gap-2 self-start text-sm"
-        )}
-      >
-        <BookOpenIcon className="size-4 shrink-0" aria-hidden />
-        Abrir en el Centro de ayuda
-      </Link>
-    </article>
-  )
-}
+import { XIcon } from "lucide-react"
 
 type GlossaryTermsDialogProps = {
   slugs: readonly string[]

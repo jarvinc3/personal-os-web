@@ -1,10 +1,9 @@
 "use client"
 
 import { cn } from "@/src/shared/lib/utils"
-import { resolveChatLinkTarget } from "@/src/modules/intelligence/lib/agent/chat-link-target"
-import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
-import Link from "next/link"
-import type { ReactNode } from "react"
+import { markGlossaryTerms } from "@/src/modules/help"
+
+import { renderInline } from "@/src/modules/intelligence/components/agent/chat/agent-chat-inline"
 
 type AgentChatMarkdownProps = {
   content: string
@@ -79,60 +78,6 @@ function parseMarkdownSegments(content: string): MarkdownSegment[] {
 
   flushLines()
   return segments
-}
-
-function renderInline(text: string, keyPrefix: string): ReactNode[] {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g)
-  return parts.map((part, partIndex) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={`${keyPrefix}-${partIndex}`}>{part.slice(2, -2)}</strong>
-      )
-    }
-    if (part.startsWith("`") && part.endsWith("`")) {
-      return (
-        <code
-          key={`${keyPrefix}-${partIndex}`}
-          className="rounded bg-muted px-1 font-mono text-xs"
-        >
-          {part.slice(1, -1)}
-        </code>
-      )
-    }
-    const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (link) {
-      const label = link[1]
-      const target = resolveChatLinkTarget(link[2])
-      const linkClass = "font-medium underline underline-offset-2 break-words"
-      if (target.kind === "text") {
-        return <span key={`${keyPrefix}-${partIndex}`}>{label}</span>
-      }
-      if (target.kind === "app") {
-        return (
-          <Link
-            key={`${keyPrefix}-${partIndex}`}
-            href={target.href}
-            className={cn(linkClass, "relative")}
-          >
-            {label}
-            <LinkPendingOverlay spinnerClassName="size-3" />
-          </Link>
-        )
-      }
-      return (
-        <a
-          key={`${keyPrefix}-${partIndex}`}
-          href={target.href}
-          target={target.kind === "external" ? "_blank" : undefined}
-          rel={target.kind === "external" ? "noreferrer" : undefined}
-          className={linkClass}
-        >
-          {label}
-        </a>
-      )
-    }
-    return <span key={`${keyPrefix}-${partIndex}`}>{part}</span>
-  })
 }
 
 function parseHeading(line: string): { level: number; text: string } | null {
@@ -297,7 +242,9 @@ export function AgentChatMarkdown({
   content,
   variant = "assistant",
 }: AgentChatMarkdownProps) {
-  const segments = parseMarkdownSegments(content)
+  const markedContent =
+    variant === "assistant" ? markGlossaryTerms(content).marked : content
+  const segments = parseMarkdownSegments(markedContent)
   const textClass =
     variant === "user" ? "text-primary-foreground" : "text-foreground"
 
