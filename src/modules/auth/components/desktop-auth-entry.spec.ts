@@ -5,6 +5,10 @@ import { createElement } from "react"
 
 import { DesktopAuthEntry } from "@/src/modules/auth/components/desktop-auth-entry"
 import type { AuthActions } from "@/src/modules/auth/hooks/use-auth"
+import {
+  LANDING_LEGAL_PATHS,
+  landingUrl,
+} from "@/src/shared/constants/landing.mjs"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 type MutationStub = {
@@ -77,6 +81,29 @@ describe("DesktopAuthEntry", () => {
     await dom.waitForScreen(() => {
       assert.match(dom.container.innerHTML, /Iniciar sesión/)
     })
+  })
+
+  it("enlaza los términos y la privacidad al crear la cuenta", async () => {
+    await renderEntry()
+
+    clickSwitch()
+    await dom.waitForScreen(() => {
+      assert.match(dom.container.innerHTML, /Crear cuenta/)
+    })
+
+    const hrefs = Array.from(dom.container.querySelectorAll("a"), (link) =>
+      link.getAttribute("href")
+    )
+    assert.deepEqual(hrefs, [
+      landingUrl(LANDING_LEGAL_PATHS.terms),
+      landingUrl(LANDING_LEGAL_PATHS.privacy),
+    ])
+  })
+
+  it("no pide aceptar términos para iniciar sesión", async () => {
+    await renderEntry()
+
+    assert.doesNotMatch(dom.container.innerHTML, /Al crear una cuenta aceptas/)
   })
 
   function clickSwitch(): void {

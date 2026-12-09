@@ -22,7 +22,7 @@ import {
   LANDING_LEGAL_PATHS,
   landingUrl,
 } from "@/src/shared/constants/landing.mjs"
-import { ExternalLink } from "lucide-react"
+import { ExternalLink, type LucideIcon } from "lucide-react"
 
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"
 const APP_ENV =
@@ -37,6 +37,26 @@ const PrivacyPolicyIcon = SETTINGS_REGISTRY.marketing.rows.privacyPolicy.icon
 
 function openLanding(path: string = "/") {
   window.open(landingUrl(path), "_blank", "noopener,noreferrer")
+}
+
+type LandingLinkRowProps = {
+  label: string
+  icon: LucideIcon
+  path?: string
+}
+
+/** Fila de Información: abre una página de la landing en otra pestaña. */
+function LandingLinkRow({ label, icon, path }: LandingLinkRowProps) {
+  return (
+    <SettingsRow
+      label={label}
+      icon={icon}
+      accent={SETTINGS_REGISTRY.marketing.accent}
+      chevron={false}
+      onPress={() => openLanding(path)}
+      trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
+    />
+  )
 }
 
 export function SettingsScreen() {
@@ -89,29 +109,16 @@ function SettingsScreenBody() {
       </SettingsSection>
 
       <SettingsSection title="Información">
-        <SettingsRow
-          label="Landing page"
-          icon={LandingPageIcon}
-          accent={SETTINGS_REGISTRY.marketing.accent}
-          chevron={false}
-          onPress={() => openLanding()}
-          trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
-        />
-        <SettingsRow
+        <LandingLinkRow label="Landing page" icon={LandingPageIcon} />
+        <LandingLinkRow
           label="Términos de uso"
           icon={TermsIcon}
-          accent={SETTINGS_REGISTRY.marketing.accent}
-          chevron={false}
-          onPress={() => openLanding(LANDING_LEGAL_PATHS.terms)}
-          trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
+          path={LANDING_LEGAL_PATHS.terms}
         />
-        <SettingsRow
+        <LandingLinkRow
           label="Política de privacidad"
           icon={PrivacyPolicyIcon}
-          accent={SETTINGS_REGISTRY.marketing.accent}
-          chevron={false}
-          onPress={() => openLanding(LANDING_LEGAL_PATHS.privacy)}
-          trailing={<ExternalLink className="size-4.5 text-muted-foreground" />}
+          path={LANDING_LEGAL_PATHS.privacy}
         />
       </SettingsSection>
 
