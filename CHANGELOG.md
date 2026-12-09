@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.103.0] - 2026-12-08
+
+### Agregado
+
+- El chat cuenta lo que el agente consulta o aplica mientras responde: cada herramienta es una línea que pasa de gerundio a pasado («Consultando presupuestos de diciembre…» → «Consulté presupuestos de diciembre»), con el texto redactado que entrega el back. Una consulta fallida se ve en rojo sin romper la respuesta. Varias consultas del mismo turno se agrupan en «Consulté N cosas» (y «, 1 falló» si alguna falla), abiertas mientras corren y plegadas al terminar.
+- El historial de conversaciones trae las mismas llamadas en `toolCalls` y las pinta en estado final. Si una herramienta creó una acción, la card «Aplicar» sigue saliendo de las `actions` del turno, sin duplicarse.
+- Accesibilidad: las líneas en curso van en una región `aria-live` propia y el brillo y el plegado respetan `prefers-reduced-motion`. El reintento conserva el mismo `clientMessageId` y limpia las líneas del intento anterior.
+- `openapi/swagger-spec.json` se sincroniza con el contrato del back, que publica `AiConversationToolCallDto` y `toolCalls` en el mensaje del asistente.
+
 ## [0.102.0] - 2026-12-08
 
 ### Agregado
