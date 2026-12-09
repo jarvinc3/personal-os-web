@@ -68,3 +68,28 @@ test("redacts tokens in a raw query string and keeps other params", () => {
     "?token=%5BFiltered%5D&page=1"
   )
 })
+
+test("redacts tokens in a query string written without the leading mark", () => {
+  const event = { request: { query_string: "token=abc&page=1" } }
+
+  assert.equal(
+    scrubSentryEvent(event as never).request?.query_string,
+    "token=%5BFiltered%5D&page=1"
+  )
+})
+
+test("redacts the sensitive keys of a query kept as pairs", () => {
+  const event = {
+    request: {
+      query_string: [
+        ["access_token", "abc"],
+        ["page", "1"],
+      ],
+    },
+  }
+
+  assert.deepEqual(scrubSentryEvent(event as never).request?.query_string, [
+    ["access_token", SENTRY_REDACTED_VALUE],
+    ["page", "1"],
+  ])
+})

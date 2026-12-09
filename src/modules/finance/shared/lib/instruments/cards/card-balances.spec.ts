@@ -269,3 +269,15 @@ describe("canManageCardBalances", () => {
     assert.equal(canManageCardBalances(card({ type: "CREDIT" })), true)
   })
 })
+
+describe("resolveCardDisplayBalances without the linked account", () => {
+  it("no inventa saldo cuando la cuenta de la tarjeta no está", () => {
+    assert.deepEqual(
+      resolveCardDisplayBalances(
+        card({ type: "DEBIT", accountId: "account-gone" }),
+        [account]
+      ),
+      []
+    )
+  })
+})

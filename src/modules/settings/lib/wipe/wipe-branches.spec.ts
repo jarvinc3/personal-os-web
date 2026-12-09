@@ -272,6 +272,17 @@ describe("selection payload", () => {
     assert.deepEqual(empty.expectedCounts, {})
   })
 
+  it("olvida una rama elegida que el API ya no publica", () => {
+    const selected = resolveWipeSelection({
+      branches: FINANCE_BRANCHES,
+      selected: ["finance.retirada"],
+    })
+
+    assert.deepEqual(selected.selectedIds, [])
+    assert.deepEqual(selected.appliedIds, [])
+    assert.deepEqual(selected.appliedBranches, [])
+  })
+
   it("finds the selected branch that drags each locked row", () => {
     const parents = draggedBranchParents({
       branches: FINANCE_BRANCHES,

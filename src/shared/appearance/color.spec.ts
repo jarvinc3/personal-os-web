@@ -8,6 +8,7 @@ import {
   needsWhiteTextShadow,
   normalizeHexColor,
   readableTextColor,
+  relativeLuminance,
   WHITE_TEXT,
 } from "@/src/shared/appearance/color.ts"
 import { PRIMARY_COLORS } from "@/src/shared/appearance/primary-colors.ts"
@@ -102,5 +103,9 @@ describe("getPrimaryColorTokens", () => {
 
   it("fails fast on an invalid color", () => {
     assert.throws(() => getPrimaryColorTokens("nope"))
+    assert.throws(
+      () => relativeLuminance("nope"),
+      /Color hexadecimal inválido: nope/
+    )
   })
 })

@@ -8,9 +8,11 @@ import {
   formatDayMonth,
   formatDayMonthYear,
   formatMonthYearLabel,
+  formatNotificationDateSectionLabel,
   formatShortClockTime,
   formatTimeForDisplay,
   formatTimeRange,
+  getNotificationDateSectionKey,
   shortMonthLabel,
 } from "./date-format.ts"
 
@@ -96,5 +98,29 @@ describe("day and month labels", () => {
     assert.equal(formatTimeForDisplay("25:00", ES), "25:00")
     assert.equal(formatTimeForDisplay("10:70", ES), "10:70")
     assert.equal(formatShortClockTime("sin hora", ES), "sin hora")
+  })
+
+  it("files an unreadable notification date under unknown", () => {
+    assert.equal(getNotificationDateSectionKey("sin fecha"), "unknown")
+  })
+
+  it("labels a notification section with its full date", () => {
+    assert.equal(
+      formatNotificationDateSectionLabel({
+        sectionKey: "2026-12-18",
+        locale: ES,
+      }),
+      "18 de diciembre de 2026"
+    )
+  })
+
+  it("keeps the stored key when the section date cannot be read", () => {
+    assert.equal(
+      formatNotificationDateSectionLabel({
+        sectionKey: "sin-fecha",
+        locale: ES,
+      }),
+      "sin-fecha"
+    )
   })
 })

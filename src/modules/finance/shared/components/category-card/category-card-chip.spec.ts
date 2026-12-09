@@ -68,4 +68,17 @@ describe("CategoryCardChip", () => {
     assert.match(blocked, /cursor-not-allowed opacity-50/)
     assert.doesNotMatch(blocked, /cursor-pointer/)
   })
+
+  it("pinta el icono de etiquetas con el color de la categoría", () => {
+    const markup = renderToStaticMarkup(
+      createElement(CategoryCardChip, {
+        ...base,
+        emoji: null,
+        color: "#c2410c",
+      })
+    )
+
+    assert.match(markup, /lucide-tags/)
+    assert.match(markup, /color:#c2410c/)
+  })
 })

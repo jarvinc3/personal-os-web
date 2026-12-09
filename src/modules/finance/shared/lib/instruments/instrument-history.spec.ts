@@ -52,4 +52,15 @@ describe("instrument history", () => {
       null
     )
   })
+
+  it("ignores a limit change without a readable new limit", () => {
+    assert.equal(
+      instrumentHistoryLimitTransition({
+        ...baseItem,
+        kind: "CREDIT_LIMIT_CHANGED",
+        payload: { previousLimit: 1000, nextLimit: null },
+      }),
+      null
+    )
+  })
 })

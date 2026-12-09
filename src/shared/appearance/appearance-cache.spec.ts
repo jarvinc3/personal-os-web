@@ -70,6 +70,15 @@ describe("parseCachedAppearance", () => {
   it("ignores corrupt JSON", () => {
     assert.equal(parseCachedAppearance("{", isAppearanceStyleId), null)
   })
+
+  it("ignores a cache that was never written", () => {
+    assert.equal(parseCachedAppearance(null, isAppearanceStyleId), null)
+  })
+
+  it("ignores a cache that is not an object", () => {
+    assert.equal(parseCachedAppearance('"studio"', isAppearanceStyleId), null)
+    assert.equal(parseCachedAppearance("null", isAppearanceStyleId), null)
+  })
 })
 
 describe("readCachedAppearance and writeCachedAppearance", () => {

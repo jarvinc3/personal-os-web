@@ -94,6 +94,18 @@ describe("loanProgressSummary", () => {
       { paidOff: true, progress: 100 }
     )
   })
+
+  it("does not invent progress without amounts or installments", () => {
+    assert.deepEqual(
+      loanProgressSummary({
+        originalAmount: "invalid",
+        currentBalance: "invalid",
+        paidInstallments: 0,
+        totalInstallments: 0,
+      }),
+      { paidOff: false, progress: null }
+    )
+  })
 })
 
 describe("visibleReceivables", () => {
@@ -172,6 +184,30 @@ describe("monthlySavingsSuggestion", () => {
         targetAmount: "1000",
         currentAmount: "0",
         targetDate: "2026-01-01",
+        now,
+      }),
+      null
+    )
+  })
+
+  it("returns null when the target date cannot be read", () => {
+    assert.equal(
+      monthlySavingsSuggestion({
+        targetAmount: "120000",
+        currentAmount: "45000",
+        targetDate: "2026-99-99",
+        now,
+      }),
+      null
+    )
+  })
+
+  it("returns null without a target amount", () => {
+    assert.equal(
+      monthlySavingsSuggestion({
+        targetAmount: null,
+        currentAmount: "0",
+        targetDate: "2027-06-01",
         now,
       }),
       null

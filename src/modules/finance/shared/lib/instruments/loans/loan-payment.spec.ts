@@ -98,6 +98,24 @@ describe("defaultLoanPaymentAccountId", () => {
     })
     assert.equal(id, "")
   })
+
+  it("falls back to a funded account in another currency", () => {
+    const id = defaultLoanPaymentAccountId({
+      accounts: [account({ id: "usd", currency: "USD", freeBalance: "900" })],
+      loanAccountId: null,
+      currency: "DOP",
+    })
+    assert.equal(id, "usd")
+  })
+
+  it("treats an unreadable free balance as zero", () => {
+    const id = defaultLoanPaymentAccountId({
+      accounts: [account({ id: "odd", freeBalance: "sin saldo" })],
+      loanAccountId: null,
+      currency: "DOP",
+    })
+    assert.equal(id, "")
+  })
 })
 
 describe("installmentDueTotal", () => {
@@ -121,6 +139,22 @@ describe("installmentDueTotal", () => {
     assert.equal(
       installmentDueTotal(installment({ id: "i1", paidAmount: "500.00" })),
       1134.72
+    )
+  })
+
+  it("counts a charge it cannot read as zero", () => {
+    assert.equal(
+      installmentDueTotal(
+        installment({
+          id: "i1",
+          principal: "900.00",
+          interest: "",
+          insurance: "34.72",
+          fees: "0.00",
+          lateFee: "0.00",
+        })
+      ),
+      934.72
     )
   })
 })
