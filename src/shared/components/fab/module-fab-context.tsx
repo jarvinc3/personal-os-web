@@ -16,6 +16,8 @@ export type ModuleFabAction = {
   onClick: () => void
   disabled?: boolean
   color: string
+  /** Clase del icono que acompaña a `color`; blanco por defecto. */
+  foreground?: string
 }
 
 export type ModuleFabRegistration = {

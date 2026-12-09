@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.110.3",
+    highlights: [
+      "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
+    ],
+  },
+  {
     version: "0.110.0",
     highlights: [
       "Cuando al agente le falta un dato, ahora te lo pregunta en el chat con opciones para elegir sin escribir: cuenta, categoría, monto o fecha. Respondes con una opción o con el campo de siempre, y solo hace falta contestar la pregunta más reciente: si ya seguiste la conversación, queda como registro y no se puede cambiar.",

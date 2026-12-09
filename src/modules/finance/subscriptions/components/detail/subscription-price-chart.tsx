@@ -3,6 +3,7 @@
 import { Area, AreaChart, YAxis } from "recharts"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { SubscriptionPricePoint } from "@/src/modules/finance/subscriptions/lib/subscription-price"
 import {
   ChartContainer,
@@ -55,6 +56,8 @@ export function SubscriptionPriceChart({
   const min = Math.min(...amounts)
   // Una serie plana queda al centro.
   const domain: [number, number] = min === max ? [min - 1, max + 1] : [min, max]
+  const first = series[0]!
+  const latest = series.at(-1)!
   const middle = series[Math.floor((series.length - 1) / 2)]
 
   return (
@@ -63,7 +66,7 @@ export function SubscriptionPriceChart({
         config={PRICE_CHART_CONFIG}
         className="aspect-auto h-24 w-full"
         role="img"
-        aria-label={`Precio actual ${display.currency}`}
+        aria-label={`Precio actual ${formatFinanceMoney(latest.amount, display)}`}
       >
         <AreaChart
           data={series}
@@ -85,9 +88,9 @@ export function SubscriptionPriceChart({
         </AreaChart>
       </ChartContainer>
       <div className="flex justify-between text-xs text-muted-foreground">
-        <span>{monthLabel(series[0]!.date)}</span>
+        <span>{monthLabel(first.date)}</span>
         {middle ? <span>{monthLabel(middle.date)}</span> : null}
-        <span>{monthLabel(series.at(-1)!.date)}</span>
+        <span>{monthLabel(latest.date)}</span>
       </div>
     </div>
   )

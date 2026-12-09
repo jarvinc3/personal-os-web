@@ -90,7 +90,11 @@ export function NotificationRow({
             "size-2.5",
             !notification.isRead && "rounded-full bg-primary"
           )}
-        />
+        >
+          {!notification.isRead ? (
+            <span className="sr-only">No leída</span>
+          ) : null}
+        </span>
       </ItemActions>
       {isPending ? <PendingSurface /> : null}
     </Item>

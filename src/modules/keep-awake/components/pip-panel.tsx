@@ -70,11 +70,12 @@ export function PipPanel({ phase, timerDisplay, onToggle }: PipPanelProps) {
         className={cn(
           "h-7 w-full",
           PRESSABLE_CLASS,
+          // El acento es claro en modo oscuro: el texto va con el fondo para no perder contraste.
           isLive
-            ? "bg-success text-white hover:bg-success/90"
+            ? "bg-success text-background hover:bg-success/90"
             : isPaused
               ? undefined
-              : "bg-destructive text-white hover:bg-destructive/90"
+              : "bg-destructive text-background hover:bg-destructive/90"
         )}
         aria-pressed={isLive}
         aria-label={toggleLabel}

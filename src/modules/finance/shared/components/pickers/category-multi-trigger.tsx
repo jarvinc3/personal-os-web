@@ -2,6 +2,7 @@
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
+import { Button } from "@/src/shared/components/ui/button"
 import { PlusIcon, XIcon } from "lucide-react"
 
 type CategoryMultiTriggerProps = {
@@ -45,15 +46,17 @@ export function CategoryMultiTrigger({
           onPress={onClick}
           trailing={
             onRemove ? (
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="icon"
                 aria-label={`Quitar ${category.name}`}
                 disabled={disabled}
-                className="flex size-8 items-center justify-center rounded-full text-muted-foreground disabled:opacity-50"
+                className="rounded-full text-muted-foreground"
                 onClick={() => onRemove(category.id)}
               >
-                <XIcon className="size-4" />
-              </button>
+                <XIcon className="size-4" aria-hidden="true" />
+              </Button>
             ) : undefined
           }
         />

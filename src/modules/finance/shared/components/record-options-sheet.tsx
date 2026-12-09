@@ -52,15 +52,19 @@ export function RecordOptionsSheet({
 }: RecordOptionsSheetProps) {
   const regularOptions = options.filter((option) => !option.destructive)
   const destructiveOptions = options.filter((option) => option.destructive)
+  const groups = [
+    { key: "regular", options: regularOptions, destructive: false },
+    { key: "destructive", options: destructiveOptions, destructive: true },
+  ].filter((group) => group.options.length > 0)
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <SheetHeader title={title} description={description} />
         <SheetBody>
-          {regularOptions.length > 0 ? (
-            <ItemGroup>
-              {regularOptions.map((option, index) => {
+          {groups.map((group) => (
+            <ItemGroup key={group.key}>
+              {group.options.map((option, index) => {
                 const OptionIcon = option.icon
                 return (
                   <Item
@@ -69,8 +73,9 @@ export function RecordOptionsSheet({
                     className={cn(
                       "px-3",
                       option.disabled &&
-                        index !== regularOptions.length - 1 &&
+                        index !== group.options.length - 1 &&
                         "border-b border-border/60",
+                      group.destructive && "text-destructive",
                       option.disabled && "opacity-50"
                     )}
                     aria-disabled={option.disabled || undefined}
@@ -91,56 +96,17 @@ export function RecordOptionsSheet({
                     </ItemContent>
                     {!option.disabled && option.showChevron ? (
                       <ItemActions>
-                        <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+                        <ChevronRightIcon
+                          className="size-4 shrink-0 text-muted-foreground"
+                          aria-hidden="true"
+                        />
                       </ItemActions>
                     ) : null}
                   </Item>
                 )
               })}
             </ItemGroup>
-          ) : null}
-          {destructiveOptions.length > 0 ? (
-            <ItemGroup>
-              {destructiveOptions.map((option, index) => {
-                const OptionIcon = option.icon
-                return (
-                  <Item
-                    key={option.id}
-                    variant={option.disabled ? "plain" : "default"}
-                    className={cn(
-                      "px-3",
-                      option.disabled &&
-                        index !== destructiveOptions.length - 1 &&
-                        "border-b border-border/60",
-                      "text-destructive",
-                      option.disabled && "opacity-50"
-                    )}
-                    aria-disabled={option.disabled || undefined}
-                    render={
-                      option.disabled ? undefined : (
-                        <button type="button" onClick={option.onPress} />
-                      )
-                    }
-                  >
-                    <ItemMedia variant="icon">
-                      <OptionIcon />
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{option.title}</ItemTitle>
-                      <ItemDescription className="truncate text-xs">
-                        {option.description}
-                      </ItemDescription>
-                    </ItemContent>
-                    {!option.disabled && option.showChevron ? (
-                      <ItemActions>
-                        <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
-                      </ItemActions>
-                    ) : null}
-                  </Item>
-                )
-              })}
-            </ItemGroup>
-          ) : null}
+          ))}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
           <Button

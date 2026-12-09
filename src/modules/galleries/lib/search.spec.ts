@@ -16,9 +16,9 @@ describe("buscador de la galería de componentes", () => {
   })
 
   it("encuentra una ficha por su nombre", () => {
-    const matches = searchGalleryComponents("Combobox")
+    const matches = searchGalleryComponents("Questionnaire")
     assert.equal(matches.length, 1)
-    assert.equal(matches[0]?.doc.name, "Combobox")
+    assert.equal(matches[0]?.doc.name, "Questionnaire")
     assert.equal(matches[0]?.doc.category, "entradas")
   })
 
@@ -81,10 +81,13 @@ describe("buscador dentro de una categoría", () => {
   })
 
   it("filtra las fichas de la categoría que coinciden", () => {
-    const matches = searchGalleryComponentsInCategory("entradas", "combobox")
+    const matches = searchGalleryComponentsInCategory(
+      "entradas",
+      "questionnaire"
+    )
     assert.deepEqual(
       matches.map((match) => match.doc.name),
-      ["Combobox"]
+      ["Questionnaire"]
     )
   })
 
