@@ -3727,13 +3727,13 @@ export type components = {
             name: string;
             /** @enum {string} */
             type: "bank" | "credit_union" | "digital_wallet" | "broker" | "other";
-            domain: Record<string, never> | null;
+            domain: string | null;
             country: string;
             /**
              * Format: uuid
              * @description Institución compatible del usuario (dominio o nombre normalizado); solo cuando hay exactamente una.
              */
-            matchedInstitutionId: Record<string, never> | null;
+            matchedInstitutionId: string | null;
             /** @description Todas las instituciones compatibles. Dos o más indican ambigüedad. */
             matchedInstitutionIds: string[];
         };
@@ -3751,7 +3751,7 @@ export type components = {
             /** @enum {string|null} */
             network: "VISA" | "MASTERCARD" | "AMEX" | "DISCOVER" | "OTHER" | null;
             /** Format: uuid */
-            accountId: Record<string, never> | null;
+            accountId: string | null;
             institution: components["schemas"]["EmailProductProposalInstitutionResponseDto"];
             /** @description Indica si hay un número completo cifrado en la propuesta. */
             accountNumberProvided: boolean;
@@ -3780,12 +3780,12 @@ export type components = {
              * Format: uuid
              * @description Producto activo compatible que ya existe; se vincula con approve { productId }. Solo cuando hay exactamente uno.
              */
-            matchedProductId: Record<string, never> | null;
+            matchedProductId: string | null;
             /** @description Productos activos compatibles. Dos o más indican ambigüedad y no se vinculan solos. */
             matchedProductIds: string[];
             draft: components["schemas"]["EmailProductProposalDraftResponseDto"];
             /** Format: uuid */
-            approvedProductId: Record<string, never> | null;
+            approvedProductId: string | null;
             /** Format: date-time */
             createdAt: string;
             evidence: components["schemas"]["EmailProductProposalEvidenceResponseDto"][];
@@ -3819,15 +3819,15 @@ export type components = {
             currency?: string;
             /** @example 5678 */
             lastFour?: string;
-            accountNumber?: Record<string, never> | null;
+            accountNumber?: string | null;
             /** @enum {string} */
             network?: "VISA" | "MASTERCARD" | "AMEX" | "DISCOVER" | "OTHER";
             /** Format: uuid */
-            accountId?: Record<string, never> | null;
+            accountId?: string | null;
             institutionName?: string;
             /** @enum {string} */
             institutionType?: "bank" | "credit_union" | "digital_wallet" | "broker" | "other";
-            institutionDomain?: Record<string, never> | null;
+            institutionDomain?: string | null;
             institutionCountry?: string;
         };
         ApproveEmailProductProposalDto: {
@@ -3940,7 +3940,7 @@ export type components = {
             /** @example notifications@github.com */
             fromAddress: string;
             /** @description Huella de la plantilla de asunto del grupo. Null agrupa los correos del remitente sin huella. */
-            templateFingerprint?: Record<string, never> | null;
+            templateFingerprint?: string | null;
         };
         AiReviewGroupVerificationResultResponseDto: {
             verified: number;
@@ -4375,7 +4375,8 @@ export type components = {
             outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
             /** Format: date-time */
             createdAt: string;
-            executedAt: Record<string, never> | null;
+            /** Format: date-time */
+            executedAt: string | null;
             /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
             undoable: boolean;
             /**
@@ -4384,7 +4385,7 @@ export type components = {
              */
             undoBlockedCode: "UNDO_ALREADY_DONE" | "UNDO_NOT_APPLIED" | "UNDO_CAPABILITY_MISSING" | "UNDO_IRREVERSIBLE" | "UNDO_WINDOW_EXPIRED" | "UNDO_TARGET_CHANGED" | "UNDO_TARGET_MISSING" | "UNDO_CHECK_FAILED" | null;
             /** @description El mismo motivo en español, para deshabilitar y explicar */
-            undoBlockedReason: Record<string, never> | null;
+            undoBlockedReason: string | null;
         };
         AiActionPageDto: {
             items: components["schemas"]["AiActionListItemDto"][];
@@ -4424,12 +4425,16 @@ export type components = {
             } | null;
             /** Format: date-time */
             createdAt: string;
-            executedAt: Record<string, never> | null;
-            conversationId: Record<string, never> | null;
-            actionVersion: Record<string, never> | null;
-            confirmedAt: Record<string, never> | null;
-            cancelledAt: Record<string, never> | null;
-            undoneAt: Record<string, never> | null;
+            /** Format: date-time */
+            executedAt: string | null;
+            conversationId: string | null;
+            actionVersion: number | null;
+            /** Format: date-time */
+            confirmedAt: string | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            /** Format: date-time */
+            undoneAt: string | null;
             /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
             undoable: boolean;
             /**
@@ -4438,7 +4443,7 @@ export type components = {
              */
             undoBlockedCode: "UNDO_ALREADY_DONE" | "UNDO_NOT_APPLIED" | "UNDO_CAPABILITY_MISSING" | "UNDO_IRREVERSIBLE" | "UNDO_WINDOW_EXPIRED" | "UNDO_TARGET_CHANGED" | "UNDO_TARGET_MISSING" | "UNDO_CHECK_FAILED" | null;
             /** @description El mismo motivo en español, para deshabilitar y explicar */
-            undoBlockedReason: Record<string, never> | null;
+            undoBlockedReason: string | null;
         };
         AiActionResultDto: {
             /** @enum {string} */
@@ -4448,10 +4453,11 @@ export type components = {
         AiMemoryDto: {
             id: string;
             /** @description Vacío = general */
-            moduleSlug?: Record<string, never> | null;
+            moduleSlug?: string | null;
             content: string;
             confirmed: boolean;
-            lastUsedAt?: Record<string, never> | null;
+            /** Format: date-time */
+            lastUsedAt?: string | null;
             /** @description Sin usar durante 6 meses o más; la memoria sigue activa, la marca es informativa */
             unused: boolean;
             createdAt: string;
