@@ -53,6 +53,15 @@ La clave de «la última conversación de esta vista» es **ruta + vista/hoja + 
 - «Reintentar» reenvía el mismo `clientMessageId` y el mismo texto. Mientras responde, el composer se bloquea.
 - La vista no se hidrata del refetch de la conversación mientras hay un turno local en curso o recién terminado: la respuesta recién transmitida no desaparece cuando el refetch llega antes de cerrar el envío (#640).
 
+## Herramientas del turno
+
+- El stream suma dos eventos: `tool_start` (`callId`, `capabilityId`, `moduleSlug?`, `effect?`, `label`) y `tool_end` (`callId`, `capabilityId`, `ok`, `label`, `summary`, `actionId?`). El `label` llega ya redactado en español; el cliente nunca pinta ids, argumentos ni errores del proveedor.
+- Cada llamada es una línea `Trace` en el mensaje del asistente, en el orden en que llegaron: mientras corre brilla con `shimmer` («Consultando presupuestos de diciembre…») y al cerrar pasa al pasado («Consulté presupuestos de diciembre»). Una llamada fallida pinta su etiqueta en rojo, sin romper la respuesta.
+- Con una sola consulta queda su línea. Con dos o más se agrupan en «Consulté N cosas» (y «, 1 falló» si alguna falla): el grupo se ve abierto mientras alguna corre y queda plegado al terminar; se abre al tocarlo.
+- El historial devuelve las mismas llamadas en `toolCalls` del mensaje del asistente, con etiqueta y resultado redactados, y el mensaje las pinta en estado final.
+- Si una llamada creó una acción (`actionId`), la card «Aplicar» sale de las `actions` del turno como siempre: la línea de la herramienta explica qué pasó y no duplica la card.
+- Accesibilidad: las líneas en curso van en una región `aria-live="polite"` y el estado general del turno sigue en su región aparte, así que solo se anuncia lo que cambia. El brillo y el plegado respetan `prefers-reduced-motion`.
+
 ## Acciones y card «Aplicar»
 
 - El `done` y cada mensaje del asistente del historial traen `actions[]` con el estado vigente de la propuesta; también una sugerencia puede traer `action`. La app lee el `payload` que publica `budget-chat.md` (`budgetId`, `categoryName`, `currency`, `spentAmount`, `currentLimit`, `proposedLimit`, `periodStart`, `periodEnd`, `reason`, montos como cadena decimal) y pinta la card «Presupuesto …» con la barra y los dos topes.
@@ -74,8 +83,9 @@ El chat usa los patrones de AI Elements como código local, no el paquete del AI
 - `message` y `bubble` (en `src/shared/components/ai-elements/`) para los turnos.
 - `message-scroller` para mantener la posición al final durante el stream y para saber si la lista está al final, que es la condición del tirón.
 - `InputGroup` para el composer; `Item` con acciones como base de la card de confirmación; `Empty` para el chat vacío.
+- `trace`, `tool` y `shimmer` para contar lo que el agente consulta o aplica; `chain-of-thought` y `context` están instalados para los siguientes issues del chat.
 
-No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente del stream. `shimmer` no está en el registry de shadcn para este estilo; el mockup muestra puntos y se usan puntos.
+No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente del stream. La utilidad `shimmer` llega con `@import "shadcn/tailwind.css"` y se apaga con `prefers-reduced-motion`; los puntos de escritura siguen para el primer token.
 
 ## Código
 
@@ -83,7 +93,8 @@ No se usa `useChat` ni el AI SDK: el cliente SSE propio sigue siendo la fuente d
 - `agent-chat-overlay.tsx`, `agent-chat-header.tsx`, `agent-chat-thread.tsx`, `agent-chat-message.tsx`, `agent-chat-composer.tsx`, `agent-action-card.tsx`, `suggestion-discard-dialog.tsx`, `agent-chat-markdown.tsx`, `agent-chat-history-sheet.tsx`.
 - `src/modules/intelligence/hooks/agent/use-agent-chat-session.ts` — conversación, envío, recuperación y acciones del historial.
 - `use-agent-chat.ts` y `use-agent-actions.ts` — queries, creación, envío, confirmar y cancelar.
-- `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
+- `src/modules/intelligence/lib/agent/agent-chat-context.ts`, `agent-chat-stream.ts`, `agent-chat-errors.ts`, `agent-chat-pull.ts`, `agent-actions.ts`, `agent-chat-tools.ts`, `view-suggestion-label.ts` — reglas puras con sus specs.
+- `agent-chat-tool-lines.tsx` pinta las líneas `Trace` del turno y su grupo plegable.
 - `src/shared/components/agent-chat/agent-chat-launcher.tsx` — puente del shell, hueco del composer y alto del dock.
 - `src/shared/components/shell/module-tab-bar.tsx` — morph del tab bar y medición del dock.
 - `src/shared/components/shell/app-sidebar.tsx` — ítem «Agente IA».

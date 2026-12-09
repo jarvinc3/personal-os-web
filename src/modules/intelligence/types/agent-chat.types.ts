@@ -73,9 +73,44 @@ export type AgentSendMessageBody = Omit<
   context?: AgentInvocationContext
 }
 
+export type AgentToolEffect = AiSchemas["AiConversationToolCallDto"]["effect"]
+
+/** Lo que el back entrega de una herramienta: etiqueta y resultado, sin datos crudos. */
+export type AgentConversationToolCall = AiSchemas["AiConversationToolCallDto"]
+
+/** Una línea del mensaje del asistente: en curso, terminada o fallida. */
+export type AgentChatToolLine = {
+  callId: string
+  label: string
+  status: "running" | "done" | "error"
+  actionId?: string
+}
+
+/** El `status` de una llamada llega en dos eventos: inicio y fin. */
+export type AgentStreamToolStart = {
+  type: "tool_start"
+  callId: string
+  capabilityId: string
+  moduleSlug?: string
+  effect?: AgentToolEffect
+  label: string
+}
+
+export type AgentStreamToolEnd = {
+  type: "tool_end"
+  callId: string
+  capabilityId: string
+  ok: boolean
+  label: string
+  summary: string
+  actionId?: string
+}
+
 export type AgentStreamEvent =
   | { type: "start"; conversationId: string }
   | { type: "status"; message: string }
+  | AgentStreamToolStart
+  | AgentStreamToolEnd
   | { type: "chunk"; content: string }
   | { type: "reset" }
   | ({ type: "done" } & AgentConversationAnswer)
@@ -90,6 +125,7 @@ export type AgentChatUiMessage = {
   provider?: string
   model?: string
   actions?: readonly AgentBudgetActionView[]
+  tools?: readonly AgentChatToolLine[]
   error?: {
     code: string
     title: string

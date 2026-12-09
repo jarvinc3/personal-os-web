@@ -117,6 +117,7 @@ export function useAgentChatTurn({
     updateAssistant(retry.assistantId, {
       content: "",
       status: "streaming",
+      tools: [],
       error: undefined,
     })
     void streamTurn(retry)

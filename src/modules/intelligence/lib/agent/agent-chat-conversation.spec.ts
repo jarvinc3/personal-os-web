@@ -185,6 +185,47 @@ describe("toChatUiMessages", () => {
     assert.equal(messages[0]?.actions, undefined)
   })
 
+  it("devuelve las herramientas del turno en su estado final", () => {
+    const messages = toChatUiMessages([
+      {
+        role: "assistant",
+        content: "Consulté tus presupuestos.",
+        createdAt: "2026-12-02T21:57:20.000Z",
+        toolCalls: [
+          {
+            callId: "call-1",
+            capabilityId: "finance_monthly_summary",
+            effect: "READ",
+            label: "Consulté presupuestos de diciembre",
+            ok: true,
+          },
+          {
+            callId: "call-2",
+            capabilityId: "finance_budget_update_limit",
+            effect: "WRITE",
+            label: "No pude aplicar el tope",
+            ok: false,
+            actionId: "action-2",
+          },
+        ],
+      },
+    ])
+
+    assert.deepEqual(messages[0]?.tools, [
+      {
+        callId: "call-1",
+        label: "Consulté presupuestos de diciembre",
+        status: "done",
+      },
+      {
+        callId: "call-2",
+        label: "No pude aplicar el tope",
+        status: "error",
+        actionId: "action-2",
+      },
+    ])
+  })
+
   it("no pinta los mensajes que no son del usuario ni del agente", () => {
     const messages = toChatUiMessages([
       {

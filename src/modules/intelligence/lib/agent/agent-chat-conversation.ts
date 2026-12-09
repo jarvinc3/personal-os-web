@@ -3,6 +3,7 @@ import type {
   AgentConversationDetail,
 } from "@/src/modules/intelligence/types/agent-chat.types"
 import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { toolLinesFromHistory } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 
 /**
  * Mensajes del historial listos para el chat. Cada mensaje del asistente trae
@@ -17,6 +18,7 @@ export function toChatUiMessages(
       return []
     }
     const actions = budgetActionsFromAnswer(message.actions)
+    const tools = toolLinesFromHistory(message.toolCalls)
     return [
       {
         id: `${message.role}-${index}-${message.createdAt}`,
@@ -24,6 +26,7 @@ export function toChatUiMessages(
         content: message.content,
         status: "done" as const,
         ...(actions.length > 0 ? { actions } : {}),
+        ...(tools.length > 0 ? { tools } : {}),
       },
     ]
   })

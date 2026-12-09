@@ -5,6 +5,7 @@ import {
   useSendAgentMessage,
 } from "@/src/modules/intelligence/hooks/agent/use-agent-chat"
 import { budgetActionsFromAnswer } from "@/src/modules/intelligence/lib/agent/agent-actions"
+import { upsertAgentToolLine } from "@/src/modules/intelligence/lib/agent/agent-chat-tools"
 import { agentChatErrorLogLine } from "@/src/modules/intelligence/lib/agent/agent-chat-errors"
 import {
   actionsFromAnswer,
@@ -46,7 +47,8 @@ export function logAgentChatFailure(error: unknown) {
   console.warn(`[agente] ${agentChatErrorLogLine(error)}`)
 }
 
-function applyAgentStreamEvent(
+/** Pinta un evento del stream en el mensaje del asistente. */
+export function applyAgentStreamEvent(
   event: AgentStreamEvent,
   handlers: AgentStreamEventHandlers
 ) {
@@ -57,7 +59,43 @@ function applyAgentStreamEvent(
       handlers.setPendingStatus(event.message)
       return
     case "reset":
-      handlers.updateAssistant(handlers.assistantId, { content: "" })
+      handlers.updateAssistant(handlers.assistantId, {
+        content: "",
+        tools: [],
+      })
+      return
+    case "tool_start":
+      handlers.setMessages((current) =>
+        current.map((message) =>
+          message.id === handlers.assistantId
+            ? {
+                ...message,
+                tools: upsertAgentToolLine(message.tools, {
+                  callId: event.callId,
+                  label: event.label,
+                  status: "running",
+                }),
+              }
+            : message
+        )
+      )
+      return
+    case "tool_end":
+      handlers.setMessages((current) =>
+        current.map((message) =>
+          message.id === handlers.assistantId
+            ? {
+                ...message,
+                tools: upsertAgentToolLine(message.tools, {
+                  callId: event.callId,
+                  label: event.label,
+                  status: event.ok ? "done" : "error",
+                  ...(event.actionId ? { actionId: event.actionId } : {}),
+                }),
+              }
+            : message
+        )
+      )
       return
     case "chunk":
       handlers.setMessages((current) =>
@@ -153,6 +191,7 @@ export async function sendAgentTurnWithRecovery({
     streamHandlers.updateAssistant(turn.assistantId, {
       content: "",
       status: "streaming",
+      tools: [],
     })
     streamHandlers.setPendingStatus("Recuperando la respuesta…")
     try {
