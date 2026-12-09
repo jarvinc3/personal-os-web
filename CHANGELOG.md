@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.100.53] - 2026-12-08
+
+### Agregado
+
+- El chat del agente ya tiene sus piezas de IA: Shimmer, Trace, Tool, Chain of Thought, Context y Questionnaire viven en `src/shared/components/ai-elements/`, junto a Message y Bubble, y se ven con sus estados en Ajustes → Apariencia → Componentes. Shimmer brilla el texto en curso, Trace lista una línea por paso con su estado y el grupo plegable de varias, Tool agrupa las consultas de un turno con su insignia, Chain of Thought pliega el razonamiento con sus pasos, Context mide un cupo como porcentaje con anillo y barra, y Questionnaire pregunta con opciones o campo libre y avance entre preguntas.
+- Los seis se adaptaron al repo: Base UI en lugar de Radix, los tokens y las composiciones existentes (el Popover del repo y `ProgressRing` para el medidor) y textos en español. No agregan paquetes: quedan fuera `motion`, `ai`, `tokenlens`, `@radix-ui/react-use-controllable-state`, `Progress` y `HoverCard`.
+- `docs/architecture/ui-components.md` estrena la sección de componentes de IA con lo instalado, los solapamientos anotados (`Confirmation` y `Suggestion` siguen siendo propias), lo descartado a propósito (Reasoning, Terminal, Stack Trace, Test Results, File Tree, Subagent, Model Selector y Checkpoint) y lo pendiente (Plan, Queue, Task, Sources e Inline Citation).
+
+### Corregido
+
+- La clase `shimmer` que usa un adjunto en proceso o subiendo ya no depende de un CSS inexistente: llega con `@import "shadcn/tailwind.css"`, se compila en el build y se apaga con `prefers-reduced-motion`. `TraceTitle` suma `motion-reduce:shimmer-none` para el brillo quiescente.
+
 ## [0.100.52] - 2026-12-08
 
 ### Cambiado
