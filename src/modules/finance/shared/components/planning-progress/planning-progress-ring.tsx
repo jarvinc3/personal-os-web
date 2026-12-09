@@ -34,6 +34,7 @@ export function PlanningProgressRing({
         arcClassName={TONE_STROKE[tone]}
         color={tinted ? "white" : (accentColor ?? undefined)}
         trackClassName={tinted ? "stroke-white/25" : "stroke-muted"}
+        label={hint ? `Avance ${hint}` : "Avance"}
       >
         <span className="text-[11px] font-semibold tabular-nums">{label}</span>
       </ProgressRing>

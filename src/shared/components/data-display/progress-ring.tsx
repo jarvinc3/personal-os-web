@@ -19,6 +19,11 @@ type ProgressRingProps = {
   /** Content in the middle, such as the percentage. */
   children?: ReactNode
   className?: string
+  /**
+   * Nombre de lo que se mide. Con nombre el anillo se anuncia como barra de
+   * progreso; sin él es decorativo y el texto de alrededor dice el avance.
+   */
+  label?: string
 }
 
 function clampPct(value: number): number {
@@ -35,16 +40,23 @@ export function ProgressRing({
   trackClassName = "stroke-muted",
   children,
   className,
+  label,
 }: ProgressRingProps) {
   const radius = (size - thickness) / 2
   const circumference = 2 * Math.PI * radius
-  const filled = (clampPct(value) / 100) * circumference
+  const clampedValue = clampPct(value)
+  const filled = (clampedValue / 100) * circumference
   const center = size / 2
 
   return (
     <span
       className={cn("relative inline-flex shrink-0", className)}
       style={{ width: size, height: size }}
+      role={label ? "progressbar" : undefined}
+      aria-label={label}
+      aria-valuemin={label ? 0 : undefined}
+      aria-valuemax={label ? 100 : undefined}
+      aria-valuenow={label ? Math.round(clampedValue) : undefined}
     >
       <svg
         viewBox={`0 0 ${size} ${size}`}

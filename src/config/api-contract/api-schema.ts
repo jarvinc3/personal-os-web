@@ -4377,6 +4377,8 @@ export type components = {
             createdAt: string;
             /** Format: date-time */
             executedAt: string | null;
+            /** @description Grupo de pasos de una acción entre módulos; `null` si es una acción suelta */
+            groupId: string | null;
             /** @description Si la acción se puede deshacer ahora mismo; lo decide el back, no el cliente */
             undoable: boolean;
             /**
@@ -4429,6 +4431,8 @@ export type components = {
             executedAt: string | null;
             conversationId: string | null;
             actionVersion: number | null;
+            /** @description Grupo de pasos de una acción entre módulos; `null` si es una acción suelta */
+            groupId: string | null;
             /** Format: date-time */
             confirmedAt: string | null;
             /** Format: date-time */

@@ -135,6 +135,7 @@ function UsageCapRow({
           size={RING_SIZE}
           thickness={RING_THICKNESS}
           arcClassName={arcClassName}
+          label={label}
         >
           <span className="text-[10px] font-semibold tabular-nums">
             {formatUsagePercent(progress.percent, locale)}

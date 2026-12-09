@@ -106,6 +106,7 @@ export function PublicReceivableShareScreen({
         progressRows={currencyRows.map((row) => ({
           key: row.currency,
           progress: row.progress,
+          label: `Cobrado en ${row.currency}`,
           startCaption: row.paidCaption,
           endCaption: row.totalCaption,
         }))}

@@ -58,8 +58,7 @@ function WipeBalanceScopeRow({
         hasDivider && "border-b border-border/60",
         disabled && "opacity-50"
       )}
-      aria-disabled={disabled || undefined}
-      render={<button type="button" onClick={onPress} />}
+      render={<button type="button" onClick={onPress} disabled={disabled} />}
     >
       <ItemMedia
         className="size-9 rounded-md"

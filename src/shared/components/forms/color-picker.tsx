@@ -3,6 +3,7 @@
 import { CheckIcon, PaletteIcon } from "lucide-react"
 import { useCallback, useId, useRef, useState } from "react"
 
+import { BLACK_TEXT, readableTextColor } from "@/src/shared/appearance"
 import { Button } from "@/src/shared/components/ui/button"
 import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import {
@@ -42,7 +43,36 @@ const PRESET_COLORS = [
   "#ec4899",
   "#f43f5e",
   "#64748b",
-]
+] as const
+
+type PresetColor = (typeof PRESET_COLORS)[number]
+
+/** Nombre que anuncia el lector de pantalla, no el hex. */
+const PRESET_COLOR_LABEL = {
+  "#ef4444": "Rojo",
+  "#f97316": "Naranja",
+  "#f59e0b": "Ámbar",
+  "#eab308": "Amarillo",
+  "#84cc16": "Lima",
+  "#22c55e": "Verde",
+  "#10b981": "Esmeralda",
+  "#14b8a6": "Verde azulado",
+  "#06b6d4": "Cian",
+  "#0ea5e9": "Celeste",
+  "#3b82f6": "Azul",
+  "#6366f1": "Índigo",
+  "#8b5cf6": "Violeta",
+  "#a855f7": "Púrpura",
+  "#d946ef": "Fucsia",
+  "#ec4899": "Rosa",
+  "#f43f5e": "Frambuesa",
+  "#64748b": "Pizarra",
+} satisfies Record<PresetColor, string>
+
+/** El check toma el extremo que contrasta con el preset, claro u oscuro. */
+function presetCheckClassName(color: PresetColor): string {
+  return readableTextColor(color) === BLACK_TEXT ? "text-black" : "text-white"
+}
 
 const HEX_COLOR_INPUT_PATTERN = /^#?([0-9a-f]{6})$/i
 
@@ -180,7 +210,7 @@ export function ColorPickerSwatch({
             aria-label="Elegir color"
             disabled={disabled}
             className={cn(
-              "h-9 cursor-pointer border border-border shadow-sm hover:shadow-md",
+              "h-9 cursor-pointer border border-border",
               TRIGGER_SHAPE_CLASS_NAMES[variant]
             )}
             style={{ backgroundColor: color }}
@@ -216,13 +246,16 @@ export function ColorPickerSwatch({
                 <ToggleGroupItem
                   key={presetColor}
                   value={presetColor}
-                  aria-label={presetColor}
+                  aria-label={PRESET_COLOR_LABEL[presetColor]}
                   className="size-7 min-w-7 rounded-md border-transparent p-0 aria-pressed:ring-2 aria-pressed:ring-foreground"
                   style={{ backgroundColor: presetColor }}
                 >
                   {color === presetColor ? (
                     <CheckIcon
-                      className="size-3.5 text-white drop-shadow"
+                      className={cn(
+                        "size-3.5",
+                        presetCheckClassName(presetColor)
+                      )}
                       aria-hidden
                     />
                   ) : null}

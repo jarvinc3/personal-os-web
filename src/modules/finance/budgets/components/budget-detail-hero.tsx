@@ -31,6 +31,7 @@ export function BudgetDetailHero({ state }: BudgetDetailHeroProps) {
       metricLabel="Gastado"
       metricValue={formatFinanceMoney(budget.amountSpent, display)}
       progress={state.progress}
+      progressLabel="Gastado del presupuesto"
       startCaption={`${Math.round(state.progress)}% del tope`}
       endCaption={
         state.carriedOver !== 0

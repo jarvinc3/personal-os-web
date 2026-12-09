@@ -41,11 +41,11 @@ export function SummarySection({
     <div className="flex min-w-0 items-center gap-2">
       {Icon && (
         <Icon
-          className={cn("size-4", !color && "text-muted-foreground")}
+          className={cn("size-4 shrink-0", !color && "text-muted-foreground")}
           style={color ? { color } : undefined}
         />
       )}
-      <div className="flex flex-col justify-center -space-y-0.5">
+      <div className="flex min-w-0 flex-col justify-center -space-y-0.5">
         <span className="text-sm font-medium text-foreground">{title}</span>
         {subtitle && (
           <span className="truncate text-xs text-muted-foreground">

@@ -53,7 +53,6 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-  ItemValue,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
@@ -182,11 +181,11 @@ function SignalDetail({
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{signalTypeLabel(signal.type)}</ItemTitle>
+          <ItemDescription className="truncate text-xs">
+            {`Detectada ${formatDateTime(signal.detectedAt, formatLocale)} · ${formatSignalConfidence(signal.confidence)}`}
+          </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
-            {`Detectada ${formatDateTime(signal.detectedAt, formatLocale)} · ${formatSignalConfidence(signal.confidence)}`}
-          </ItemValue>
           <span className="text-sm font-semibold tabular-nums">
             {signalStatusLabel(signal.status)}
           </span>

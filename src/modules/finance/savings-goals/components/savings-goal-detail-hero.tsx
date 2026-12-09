@@ -37,6 +37,7 @@ export function SavingsGoalDetailHero({
       metricLabel="Ahorrado"
       metricValue={formatFinanceMoney(goal.currentAmount, money)}
       progress={progress}
+      progressLabel="Ahorrado de la meta"
       startCaption={`${Math.round(progress)}% de la meta`}
       endCaption={`Meta ${formatFinanceMoney(goal.targetAmount, money)}`}
       footnote={footnote}

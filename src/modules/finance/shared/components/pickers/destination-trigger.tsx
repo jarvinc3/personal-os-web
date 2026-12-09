@@ -43,28 +43,26 @@ export function DestinationTrigger({
 
   if (card) {
     return (
-      <div className={cn(disabled && "pointer-events-none opacity-50")}>
-        <CardProductRow
-          card={card}
-          accounts={accounts}
-          display={display}
-          variant="compact"
-          onPress={onClick}
-        />
-      </div>
+      <CardProductRow
+        card={card}
+        accounts={accounts}
+        display={display}
+        variant="compact"
+        onPress={onClick}
+        disabled={disabled}
+      />
     )
   }
 
   if (account) {
     return (
-      <div className={cn(disabled && "pointer-events-none opacity-50")}>
-        <AccountProductRow
-          account={account}
-          display={display}
-          variant="compact"
-          onPress={onClick}
-        />
-      </div>
+      <AccountProductRow
+        account={account}
+        display={display}
+        variant="compact"
+        onPress={onClick}
+        disabled={disabled}
+      />
     )
   }
 

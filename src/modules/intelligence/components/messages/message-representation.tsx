@@ -21,7 +21,7 @@ export function MessageRepresentation({
       ) : null}
       <pre
         className={cn(
-          "rounded-lg bg-muted p-3 font-sans text-sm wrap-break-word whitespace-pre-wrap",
+          "rounded-lg bg-muted p-3 font-sans text-sm wrap-anywhere whitespace-pre-wrap",
           scrolls && "max-h-80 overflow-auto"
         )}
       >
