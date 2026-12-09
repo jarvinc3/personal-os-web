@@ -10,7 +10,6 @@ import {
 } from "@/src/shared/components/ui/collapsible"
 import { cn } from "@/src/shared/lib/utils"
 
-/** Estados de una línea: en espera, corriendo o fallida. */
 export type TraceLineStatus = "pending" | "running" | "error"
 
 function Trace({ className, ...props }: React.ComponentProps<"div">) {

@@ -14,7 +14,6 @@ type GlossaryTermDefinitionProps = {
   onNavigate: () => void
 }
 
-/** La definición de un término, con el enlace al Centro de ayuda. */
 export function GlossaryTermDefinition({
   term,
   showTermTitle,

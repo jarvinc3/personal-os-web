@@ -3,15 +3,14 @@ export const CONTEXT_NEAR_LIMIT_SHARE = 0.9
 
 /**
  * Parte usada de un cupo, entre 0 y 1. Un cupo en cero no se usa, así que el
- * medidor queda vacío en vez de dividir por cero.
+ * medidor queda vacío en vez de dividir por cero. Un número que no existe es
+ * un error de quien llama, no un cupo vacío.
  */
 export function clampShare(used: number, max: number): number {
-  if (
-    !Number.isFinite(used) ||
-    !Number.isFinite(max) ||
-    max <= 0 ||
-    used <= 0
-  ) {
+  if (!Number.isFinite(used) || !Number.isFinite(max)) {
+    throw new Error(`Cupo inválido: usado ${used}, total ${max}`)
+  }
+  if (max <= 0 || used <= 0) {
     return 0
   }
   return Math.min(used / max, 1)

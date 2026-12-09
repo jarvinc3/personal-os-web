@@ -12,13 +12,18 @@ test("la parte usada queda entre cero y uno", () => {
   assert.equal(clampShare(75, 100), 0.75)
   assert.equal(clampShare(150, 100), 1)
   assert.equal(clampShare(-4, 100), 0)
-  assert.equal(clampShare(Number.NaN, 100), 0)
 })
 
-test("un cupo en cero o inválido deja el medidor vacío", () => {
+test("un cupo que no es un número es un error de quien llama", () => {
+  assert.throws(() => clampShare(Number.NaN, 100), /Cupo inválido/)
+  assert.throws(() => clampShare(10, Number.NaN), /Cupo inválido/)
+  assert.throws(() => clampShare(10, Number.POSITIVE_INFINITY), /Cupo inválido/)
+})
+
+test("un cupo en cero o negativo deja el medidor vacío", () => {
   assert.equal(clampShare(10, 0), 0)
   assert.equal(clampShare(10, -3), 0)
-  assert.equal(clampShare(10, Number.POSITIVE_INFINITY), 0)
+  assert.equal(clampShare(0, 100), 0)
 })
 
 test("el porcentaje se redondea y lleva el espacio de la tipografía", () => {
