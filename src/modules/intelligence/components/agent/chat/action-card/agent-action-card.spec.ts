@@ -450,7 +450,12 @@ describe("AgentActionCard con vista previa", () => {
       )
       assert.equal(buttonByText("Descartar propuesta"), null)
     })
-    assert.match(requested[0] ?? "", CANCEL_PATH)
+    // La tarjeta pide el perfil al montar y ese pedido puede llegar antes: la
+    // prueba mira que se descarte por la ruta de siempre, no el orden.
+    assert.ok(
+      requested.some((url) => CANCEL_PATH.test(url)),
+      `no se pidió descartar la propuesta: ${requested.join(", ")}`
+    )
   })
 })
 
