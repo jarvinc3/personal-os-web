@@ -9,7 +9,10 @@ import {
   useMerchantDuplicates,
 } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  FINANCE_LIST_PAGE_SIZE,
+  infiniteListItems,
+} from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
   type FinancePaginated,
@@ -46,7 +49,11 @@ export function useMerchantDetail(merchantId: string) {
   >({
     queryKey: [...FINANCE_TRANSACTIONS_QUERY_KEY, "merchant", merchantId],
     endpoint: API_ENDPOINTS.FINANCE.TRANSACTIONS,
-    params: { merchantId, limit: 20, groupOperations: true },
+    params: {
+      merchantId,
+      limit: FINANCE_LIST_PAGE_SIZE,
+      groupOperations: true,
+    },
     enabled: isEnabled && Boolean(merchant),
   })
   const categoriesQuery = useCategories(isEnabled)

@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.114.1] - 2026-12-10
+
+### Cambiado
+
+- La base de Finanzas toma sus rutas de `API_ENDPOINTS`, un solo tamaño de página de lista, los colores de respaldo y los tiempos de caché de constantes compartidas (#693). Las pantallas se ven y se comportan igual.
+
 ## [0.114.0] - 2026-12-09
 
 ### Agregado

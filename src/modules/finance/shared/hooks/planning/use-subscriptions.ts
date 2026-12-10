@@ -2,7 +2,10 @@
 
 import { apiGet, apiPatch, apiPost, apiPostForm } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
-import { buildFinanceQueryPath } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  buildFinanceQueryPath,
+  FINANCE_LIST_PAGE_SIZE,
+} from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_RECURRING_QUERY_KEY,
   FINANCE_SUBSCRIPTIONS_QUERY_KEY,
@@ -20,9 +23,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-
-export const FINANCE_SUBSCRIPTION_PAGE_SIZE = 20
-export const FINANCE_SUBSCRIPTION_PAYMENT_PAGE_SIZE = 20
 
 export type SubscriptionsQueryParams = FinanceSubscriptionListQuery
 
@@ -42,7 +42,7 @@ export function useSubscriptions(
   return useInfiniteFinanceList<FinancePaginated<FinanceSubscription>>({
     queryKey: [...FINANCE_SUBSCRIPTIONS_QUERY_KEY, "list", params],
     endpoint: API_ENDPOINTS.FINANCE.SUBSCRIPTIONS,
-    params: { limit: FINANCE_SUBSCRIPTION_PAGE_SIZE, ...params },
+    params: { limit: FINANCE_LIST_PAGE_SIZE, ...params },
     enabled,
   })
 }
@@ -128,7 +128,7 @@ export function useSubscriptionPayments(enabled: boolean, id: string | null) {
   return useInfiniteFinanceList<FinancePaginated<FinanceSubscriptionPayment>>({
     queryKey: [...FINANCE_SUBSCRIPTIONS_QUERY_KEY, "payments", id],
     endpoint: id ? API_ENDPOINTS.FINANCE.SUBSCRIPTION_PAYMENTS(id) : "",
-    params: { limit: FINANCE_SUBSCRIPTION_PAYMENT_PAGE_SIZE },
+    params: { limit: FINANCE_LIST_PAGE_SIZE },
     enabled: enabled && Boolean(id),
   })
 }

@@ -1,13 +1,15 @@
 "use client"
 
 import { useWeeklySummary } from "@/src/modules/finance/dashboard/hooks/use-weekly-summary"
-import { FINANCE_BUDGET_PAGE_SIZE } from "@/src/modules/finance/shared/lib/planning/budgets-query"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useBudgets } from "@/src/modules/finance/shared/hooks/planning/use-budgets"
 import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  FINANCE_LIST_PAGE_SIZE,
+  infiniteListItems,
+} from "@/src/modules/finance/shared/lib/query/finance-query-options"
 
 export function useWeeklySummaryData() {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
@@ -16,7 +18,7 @@ export function useWeeklySummaryData() {
   const accountsQuery = useAccounts(isEnabled)
   const loansQuery = useLoans(isEnabled)
   const budgetsQuery = useBudgets(isEnabled, {
-    limit: FINANCE_BUDGET_PAGE_SIZE,
+    limit: FINANCE_LIST_PAGE_SIZE,
   })
   const summary = summaryQuery.data
   const display = summary

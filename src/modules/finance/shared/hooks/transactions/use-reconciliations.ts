@@ -3,6 +3,7 @@
 import { apiDelete, apiGet, apiPost } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
 import { invalidateFinancePositions } from "@/src/modules/finance/shared/hooks/accounts/use-balance-sheet"
+import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_BANK_CHARGES_QUERY_KEY,
   FINANCE_RECONCILIATIONS_QUERY_KEY,
@@ -17,8 +18,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-
-export const FINANCE_RECONCILIATION_PAGE_SIZE = 20
 
 export type ReconciliationTarget =
   { accountId: string; cardId?: never } | { cardId: string; accountId?: never }
@@ -61,7 +60,7 @@ export function useReconciliations(
     ],
     endpoint: API_ENDPOINTS.FINANCE.RECONCILIATIONS,
     params: {
-      limit: FINANCE_RECONCILIATION_PAGE_SIZE,
+      limit: FINANCE_LIST_PAGE_SIZE,
       ...(target.accountId
         ? { accountId: target.accountId }
         : { cardId: target.cardId }),

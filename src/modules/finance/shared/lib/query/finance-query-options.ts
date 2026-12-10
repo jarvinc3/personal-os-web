@@ -19,6 +19,7 @@ import type {
   FinanceReceivable,
   FinanceSavingsGoal,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 
 export type FinanceQueryGet = <T = unknown>(path: string) => Promise<T>
 
@@ -36,17 +37,6 @@ async function defaultFinanceGet<T = unknown>(path: string): Promise<T> {
   const { apiGet } = await import("@/src/config/api-client")
   return apiGet<T>(path)
 }
-
-const PATHS = {
-  accounts: "/finance/accounts",
-  institutions: "/finance/institutions",
-  cards: "/finance/cards",
-  categories: "/finance/categories",
-  savingsGoals: "/finance/savings-goals",
-  loans: "/finance/loans",
-  receivables: "/finance/receivables",
-  budgets: "/finance/budgets",
-} as const
 
 export type FinanceListParams = Record<
   string,
@@ -142,14 +132,15 @@ export function infiniteListItems<TPage extends { items: readonly unknown[] }>(
 export function categoriesQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_CATEGORIES_QUERY_KEY,
-    queryFn: () => get<FinanceCategory[]>(PATHS.categories),
+    queryFn: () => get<FinanceCategory[]>(API_ENDPOINTS.FINANCE.CATEGORIES),
   }
 }
 
 export function accountsQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_ACCOUNTS_QUERY_KEY,
-    queryFn: () => financeLookupItems<FinanceAccount>(PATHS.accounts, get),
+    queryFn: () =>
+      financeLookupItems<FinanceAccount>(API_ENDPOINTS.FINANCE.ACCOUNTS, get),
   }
 }
 
@@ -157,14 +148,18 @@ export function institutionsQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_INSTITUTIONS_QUERY_KEY,
     queryFn: () =>
-      financeLookupItems<FinanceInstitution>(PATHS.institutions, get),
+      financeLookupItems<FinanceInstitution>(
+        API_ENDPOINTS.FINANCE.INSTITUTIONS,
+        get
+      ),
   }
 }
 
 export function cardsQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_CARDS_QUERY_KEY,
-    queryFn: () => financeLookupItems<FinanceCard>(PATHS.cards, get),
+    queryFn: () =>
+      financeLookupItems<FinanceCard>(API_ENDPOINTS.FINANCE.CARDS, get),
   }
 }
 
@@ -172,14 +167,18 @@ export function savingsGoalsQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_SAVINGS_GOALS_QUERY_KEY,
     queryFn: () =>
-      financeLookupItems<FinanceSavingsGoal>(PATHS.savingsGoals, get),
+      financeLookupItems<FinanceSavingsGoal>(
+        API_ENDPOINTS.FINANCE.SAVINGS_GOALS,
+        get
+      ),
   }
 }
 
 export function loansQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_LOANS_QUERY_KEY,
-    queryFn: () => financeLookupItems<FinanceLoan>(PATHS.loans, get),
+    queryFn: () =>
+      financeLookupItems<FinanceLoan>(API_ENDPOINTS.FINANCE.LOANS, get),
   }
 }
 
@@ -187,7 +186,10 @@ export function receivablesQuery(get: FinanceQueryGet = defaultFinanceGet) {
   return {
     queryKey: FINANCE_RECEIVABLES_QUERY_KEY,
     queryFn: () =>
-      financeLookupItems<FinanceReceivable>(PATHS.receivables, get),
+      financeLookupItems<FinanceReceivable>(
+        API_ENDPOINTS.FINANCE.RECEIVABLES,
+        get
+      ),
   }
 }
 
@@ -197,7 +199,7 @@ export function budgetsInfiniteQuery(
 ) {
   return financeInfiniteListQuery<FinancePaginated<FinanceBudget>>({
     queryKey: [...FINANCE_BUDGETS_QUERY_KEY, "infinite", query],
-    endpoint: PATHS.budgets,
+    endpoint: API_ENDPOINTS.FINANCE.BUDGETS,
     params: { limit: query.limit },
     get,
   })

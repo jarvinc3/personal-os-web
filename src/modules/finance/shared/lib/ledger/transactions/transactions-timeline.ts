@@ -1,4 +1,5 @@
 import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
+import { FINANCE_TIMELINE_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/query-timings"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   parseMonthKey,
@@ -7,7 +8,6 @@ import {
 import {
   FINANCE_TIMELINE_MAX_PAGES,
   FINANCE_TIMELINE_PAGE_SIZE,
-  FINANCE_TIMELINE_STALE_TIME_MS,
   buildTransactionsSearchParams,
   transactionsFromPayload,
   type FinanceTransactionsQuery,

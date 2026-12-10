@@ -1,4 +1,8 @@
 import { foldSearchText } from "@/src/shared/lib/format/search-text"
+import type {
+  FinanceCategoryType,
+  FinanceTransactionType,
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type CategoryLike = {
   id: string
@@ -45,8 +49,8 @@ export function groupCategoriesByParent<T extends CategoryLike>(
 }
 
 export function categoryTypeForTransaction(
-  type: "DEBIT" | "CREDIT" | "TRANSFER"
-): "EXPENSE" | "INCOME" | null {
+  type: FinanceTransactionType
+): FinanceCategoryType | null {
   if (type === "DEBIT") {
     return "EXPENSE"
   }
