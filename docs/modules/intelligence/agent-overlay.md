@@ -98,7 +98,7 @@ El back calcula y redacta lo que una acción masiva o destructiva va a tocar (`p
 - `ai_knowledge_delete` agrega el botón «Exportar conocimiento» a `/intelligence/knowledge`, junto al aviso de exportar que llega en `warnings`. Saltarlo es confirmar con el botón de siempre: no hay un paso nuevo.
 - **La vista previa cambió** (`PREVIEW_CHANGED`): el back no aplicó nada, la propuesta sigue `PENDING` y la respuesta trae la vista previa nueva. La card reemplaza el bloque, avisa «Cambió lo que afecta esta propuesta. Revísala de nuevo y confirma si sigue siendo lo que quieres.» y vuelve a ofrecer Aplicar y Descartar.
 - **La propuesta falló** (`FAILED` al confirmar, porque su vista previa ya no se puede calcular): la card muestra «La propuesta falló y ya no se puede aplicar.» y no ofrece aplicar otra vez. Una propuesta que llega ya fallida desde el historial se pinta igual. Reintentar sigue siendo el botón de una tarjeta de presupuesto cuyo fallo no cerró el back.
-- **Contrato:** el `swagger-spec.json` del back todavía no publica `AiActionPreviewDto` ni `PREVIEW_CHANGED`, así que la web los lee sin confiar en su forma (`readActionPreview`), como hace el back con la vista previa guardada. Cuando el contrato se sincronice, el lector pasa a los tipos generados sin cambiar la card.
+- **Contrato:** `AiActionPreviewDto` y `PREVIEW_CHANGED` salen de los tipos generados del contrato sincronizado. `readActionPreview` sigue comprobando la forma que llega, como hace el back con la vista previa guardada: una fila anterior o un back viejo no pintan un bloque a medias.
 
 ## Dato para recordar
 
@@ -112,7 +112,7 @@ El back calcula y redacta lo que una acción masiva o destructiva va a tocar (`p
 - **Deshacer** llama a `POST /intelligence/actions/:id/undo`. Mientras corre, el botón queda deshabilitado con «Deshaciendo…»; al terminar, la línea pasa a «Deshice: …» y se invalidan el chat y Finanzas, igual que al aplicar. El botón desaparece: deshacer dos veces no repite el efecto.
 - Si el back marca la acción como no deshacible (`undoable: false`), el botón se ve deshabilitado y debajo se lee `undoBlockedReason` en español, también en móvil y con teclado. El cliente no arma ese texto.
 - Un conflicto al deshacer (409) muestra el mensaje del back bajo la línea y deja la acción como estaba; un 404 dice que la acción ya no existe.
-- El historial repite la línea con su estado final: una acción ya deshecha se ve como «Deshice: …» al reabrir la conversación. El DTO de la conversación todavía no publica `UNDONE`, así que la card «Aplicar» sigue diciendo «Aplicada» hasta que el back lo agregue; la línea es la que muestra el deshacer.
+- El historial repite la línea con su estado final: una acción ya deshecha se ve como «Deshice: …» al reabrir la conversación. La card «Aplicar» todavía no distingue `UNDONE` y sigue diciendo «Aplicada»; la línea es la que muestra el deshacer.
 
 ## Propuesta desde una notificación
 

@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.112.1] - 2026-12-09
+
+### Cambiado
+
+- El contrato del API se sincroniza con el back v0.128.0: los tipos generados publican `AiActionPreviewDto`, `AiActionPreviewExampleDto`, el campo `preview` y los resultados `PREVIEW_CHANGED`, `UNDONE` y `ALREADY_UNDONE`. La vista previa de una propuesta y el resultado de confirmarla dejan de tener tipos propios y pasan a los generados; `readActionPreview` sigue comprobando la forma que llega. Sin cambios visibles.
+
 ## [0.112.0] - 2026-12-09
 
 ### Agregado

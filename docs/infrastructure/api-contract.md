@@ -64,7 +64,7 @@ El contrato ya publica `clientMessageId`, `stream` y el tipo de entidad `institu
 
 ## Cobertura del contrato
 
-En la copia actual del contrato (183 rutas y 297 schemas) 225 de las 234 respuestas 2xx traen schema. La copia coincide hoy con el `swagger-spec.json` del back y el gate de deriva la mantiene así: regenerarla dejó de ser un pendiente manual. Las señales de correo de AI-7 se leen con los tipos generados (`components["schemas"]["AiSignalResponseDto"]`) y el resto de Inteligencia ya usa un alias de `components["schemas"]` para cada tipo del módulo. Las respuestas que el contrato todavía no describe siguen a mano hasta que el back publique los schemas ([personal-os-back#263](https://github.com/jarvinc3/personal-os-back/issues/263)).
+En la copia actual del contrato (190 rutas y 310 schemas) 231 de las 242 respuestas 2xx traen schema. La copia coincide hoy con el `swagger-spec.json` del back y el gate de deriva la mantiene así: regenerarla dejó de ser un pendiente manual. Las señales de correo de AI-7 se leen con los tipos generados (`components["schemas"]["AiSignalResponseDto"]`) y el resto de Inteligencia ya usa un alias de `components["schemas"]` para cada tipo del módulo. Las respuestas que el contrato todavía no describe siguen a mano hasta que el back publique los schemas ([personal-os-back#263](https://github.com/jarvinc3/personal-os-back/issues/263)).
 
 ## Pruebas
 

@@ -3,6 +3,7 @@ import type {
   AgentActionMailSource,
   AgentActionPreview,
   AgentActionPreviewExample,
+  AgentActionResult,
   AgentActionSourceView,
   AgentActionState,
   AgentActionView,
@@ -33,7 +34,8 @@ const AI_KNOWLEDGE_DELETE_ACTION = "ai_knowledge_delete"
  * Resultado de confirmar que no aplica nada: la propuesta sigue pendiente con
  * otra vista previa. Lo compara la tarjeta y lo traduce el estado.
  */
-export const PREVIEW_CHANGED_OUTCOME = "PREVIEW_CHANGED"
+export const PREVIEW_CHANGED_OUTCOME =
+  "PREVIEW_CHANGED" satisfies AgentActionResult["outcome"]
 
 /** Así empieza el aviso de irreversible que redacta el back. */
 const IRREVERSIBLE_WARNING_START = "Esta acción no se puede deshacer"
@@ -98,8 +100,8 @@ function readPreview(value: unknown): AgentActionPreview | null {
 }
 
 /**
- * Lo que la acción va a afectar, tal como llega en la acción del contrato. El
- * contrato generado todavía no publica `preview`, así que se lee validando.
+ * Lo que la acción va a afectar. El contrato ya publica `preview`; se valida
+ * igual porque una fila guardada o un back anterior traen otra forma.
  */
 export function readActionPreview(action: unknown): AgentActionPreview | null {
   const record = readRecord(action)
@@ -164,7 +166,9 @@ export function actionState(action: AgentActionLike): AgentActionState {
 }
 
 /** Resultado de confirmar o cancelar, traducido al estado de la card. */
-export function stateFromActionOutcome(outcome: string): AgentActionState {
+export function stateFromActionOutcome(
+  outcome: AgentActionResult["outcome"]
+): AgentActionState {
   // `PREVIEW_CHANGED` no aplica nada: la propuesta sigue pendiente con la vista
   // previa nueva, y el usuario confirma otra vez sobre lo que ahora ve.
   switch (outcome) {
