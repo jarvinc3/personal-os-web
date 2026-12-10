@@ -42,12 +42,6 @@ export function fileUploaderCategoryLabel(
   return CATEGORY_LABELS[category]
 }
 
-export function fileUploaderCategoryIcon(
-  category: FileUploaderCategory
-): LucideIcon {
-  return CATEGORY_ICONS[category]
-}
-
 type CategoryIconProps = {
   category: FileUploaderCategory
   className?: string
