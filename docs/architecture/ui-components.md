@@ -119,6 +119,16 @@ Un bloque con título en cualquier superficie (formulario, panel, sheet, lista, 
 
 Cada hoja compone `Drawer`, `DrawerContent`, `SheetHeader`, `SheetBody` y `DrawerFooter`. Un selector que se abre desde una hoja se monta dentro de su `Drawer` para apilarse como drawer anidado.
 
+### Acciones de la hoja y del detalle
+
+Una hoja y una vista de detalle no reparten acciones por el contenido. Regla completa: [`entity-actions.mdc`](../../.cursor/rules/entity-actions.mdc).
+
+- **Hoja o cajón**: el pie (`DrawerFooter` con `SHEET_FOOTER_CLASS`) lleva solo Cancelar y la acción primaria (Guardar, Crear, Confirmar, Aplicar), y no se va con el scroll. Las demás acciones van al menú de tres puntos del `SheetHeader` (`actions`). Nada de botones de acción dentro del `SheetBody`.
+- **Vista secundaria o de detalle**: el tres puntos del encabezado abre la hoja de acciones del registro (`RecordOptionsSheet`), con Editar primero y las destructivas al final, en rojo y con confirmación. Nada de acciones al pie de la vista.
+- **Una lista por entidad**: la misma lista de acciones alimenta el menú del detalle, el menú contextual del registro y el gesto de deslizar. La acción trae etiqueta, icono, disponibilidad y si es destructiva; la superficie no decide orden ni color.
+
+Molde de la lista y de la hoja: [`account-detail-options.ts`](../../src/modules/finance/accounts/components/account-detail-options.ts) y [`record-options-sheet.tsx`](../../src/modules/finance/shared/components/record-options-sheet.tsx). Molde del encabezado: [`account-detail-screen.tsx`](../../src/modules/finance/accounts/screens/account-detail-screen.tsx).
+
 ### Hoja por ruta
 
 Toda hoja se abre con la URL, no con un estado local: `useSheetParam(key)` y, cuando la hoja muestra un registro, `sheetId`. En Finanzas la clave sale de `FINANCE_SHEET_KEYS`; en Ajustes, de `SETTINGS_SHEET_KEYS`, que comparten Privacidad y Finanzas para el vaciado (`wipeData`). Regla completa: [`sheet-url-route.mdc`](../../.cursor/rules/sheet-url-route.mdc).
@@ -264,6 +274,7 @@ Una regla por archivo `.mdc`; se leen todas antes de crear o cambiar un control.
 | [finance-brand-logo.mdc](../../.cursor/rules/finance-brand-logo.mdc)               | `BrandLogo` / `CardNetworkMark`                                                                                   |
 | [finance-money-display.mdc](../../.cursor/rules/finance-money-display.mdc)         | `formatFinanceMoney`                                                                                              |
 | [entity-cards.mdc](../../.cursor/rules/entity-cards.mdc)                           | card de la entidad + `variant` (completa, compacta, inline)                                                       |
+| [entity-actions.mdc](../../.cursor/rules/entity-actions.mdc)                       | pie de la hoja (Cancelar + primaria), tres puntos del encabezado y `RecordOptionsSheet`                           |
 | [sheet-url-route.mdc](../../.cursor/rules/sheet-url-route.mdc)                     | `useSheetParam` + `sheetId`; `AlertDialog` sin ruta                                                               |
 | [ui-single-source.mdc](../../.cursor/rules/ui-single-source.mdc)                   | la tabla «Una sola fuente de verdad»; galerías de Apariencia                                                      |
 
