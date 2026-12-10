@@ -1,5 +1,6 @@
 import { z } from "zod"
 import {
+  REVIEW_RELEVANCE_VALUES,
   SEMANTIC_ROUTES,
   SEMANTIC_TYPES,
   type SemanticType,
@@ -28,7 +29,7 @@ export const REVIEW_GROUP_SEMANTIC_TYPES: ReviewGroupSemanticType[] =
 
 export const reviewGroupBatchSchema = z
   .object({
-    relevance: z.enum(["", "relevant", "irrelevant"]),
+    relevance: z.enum(REVIEW_RELEVANCE_VALUES),
     semanticType: z.enum(REVIEW_GROUP_SEMANTIC_TYPES).or(z.literal("")),
     routes: z.array(z.enum(SEMANTIC_ROUTES)),
   })

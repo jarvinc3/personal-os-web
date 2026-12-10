@@ -10,15 +10,14 @@ import {
   AlertDialogTitle,
 } from "@/src/shared/components/ui/alert-dialog"
 import { Spinner } from "@/src/shared/components/ui/spinner"
+import type { ReviewVerdict } from "@/src/modules/intelligence/types/intelligence.types"
 import { CheckCircle2Icon, CheckIcon, PencilIcon, XIcon } from "lucide-react"
 
-type SelectionVerdict = "CONFIRMED" | "CORRECTED"
-
 type ReviewSelectionConfirmDialogProps = {
-  requestedVerdict: SelectionVerdict | null
+  requestedVerdict: ReviewVerdict | null
   messageCount: number
   pending: boolean
-  onRequestChange: (verdict: SelectionVerdict | null) => void
+  onRequestChange: (verdict: ReviewVerdict | null) => void
   onConfirm: () => void
 }
 

@@ -44,6 +44,10 @@ export const RELEVANCE_LABELS = {
   irrelevant: "No relevante",
 } as const
 
+/** Relevancia del repaso; vacío es «sin elegir». */
+export const REVIEW_RELEVANCE_VALUES = ["", "relevant", "irrelevant"] as const
+export type ReviewRelevanceValue = (typeof REVIEW_RELEVANCE_VALUES)[number]
+
 export function reviewSelectLabel<T extends Record<string, string>>(
   value: string | null,
   labels: T,
@@ -79,7 +83,7 @@ const transactionDirections = Object.keys(
 export const reviewFormSchema = z
   .object({
     semanticType: z.enum(SEMANTIC_TYPES).or(z.literal("")),
-    relevance: z.enum(["", "relevant", "irrelevant"]),
+    relevance: z.enum(REVIEW_RELEVANCE_VALUES),
     routes: z.array(z.enum(SEMANTIC_ROUTES)),
     kind: z.enum(transactionKinds).or(z.literal("")),
     amount: z.string(),

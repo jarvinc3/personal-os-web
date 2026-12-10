@@ -1,6 +1,7 @@
 "use client"
 
 import { apiGet } from "@/src/config/api-client"
+import { INTELLIGENCE_STALE_TIME_MS } from "@/src/modules/intelligence/constants/query-timings"
 import type { EmailUsageSummary } from "@/src/modules/intelligence/types/intelligence.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useAppStore } from "@/src/shared/store/app-store"
@@ -19,7 +20,7 @@ export function useEmailUsage(days: number) {
         signal
       ),
     enabled: Boolean(session),
-    staleTime: 60_000,
+    staleTime: INTELLIGENCE_STALE_TIME_MS,
     refetchOnWindowFocus: true,
   })
 }
