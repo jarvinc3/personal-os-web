@@ -5,6 +5,7 @@ import { useWatch } from "react-hook-form"
 import type { Control } from "react-hook-form"
 
 import { useMerchantSuggest } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
+import { FINANCE_SEARCH_DEBOUNCE_MS } from "@/src/modules/finance/shared/constants/timings"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionFormValues } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
 
@@ -25,7 +26,7 @@ export function useTransactionMerchantSuggestion({
   useEffect(() => {
     const timer = window.setTimeout(
       () => setDebouncedMerchant(merchantName),
-      300
+      FINANCE_SEARCH_DEBOUNCE_MS
     )
     return () => window.clearTimeout(timer)
   }, [merchantName])

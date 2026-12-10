@@ -4,7 +4,7 @@ import { useQueries, useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 
 import { apiGet } from "@/src/config/api-client"
-import { FINANCE_TIMELINE_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/query-timings"
+import { FINANCE_TIMELINE_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/timings"
 import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { transactionDetailQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { intersectIsoDateRange } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"

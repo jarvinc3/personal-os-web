@@ -5,6 +5,10 @@ import {
 } from "@/src/modules/finance/shared/lib/ledger/form/ledger-fields"
 import { xorTarget } from "@/src/modules/finance/shared/lib/ledger/form/ledger-target"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
+import type {
+  FinanceLedgerEntryStatus,
+  FinanceLedgerEntryType,
+} from "@/src/modules/finance/shared/types/entities.types"
 
 export type { PayloadResult } from "@/src/modules/finance/shared/lib/ledger/form/ledger-fields"
 export {
@@ -18,7 +22,7 @@ export { buildCreateTransferBody } from "./transfer-payloads.ts"
 export type CreateTransactionBody = {
   accountId?: string
   cardId?: string
-  type: "DEBIT" | "CREDIT"
+  type: FinanceLedgerEntryType
   amount: number
   currency?: string
   transactionDate: string
@@ -26,7 +30,7 @@ export type CreateTransactionBody = {
   description?: string | null
   notes?: string | null
   categoryId?: string | null
-  status?: "PENDING" | "CONFIRMED"
+  status?: FinanceLedgerEntryStatus
 }
 
 export type CreateCardPaymentBody = {

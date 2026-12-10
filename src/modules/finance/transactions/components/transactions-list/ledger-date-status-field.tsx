@@ -1,10 +1,9 @@
 "use client"
 
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
+import type { FinanceLedgerEntryStatus } from "@/src/modules/finance/shared/types/entities.types"
 import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import { Switch } from "@/src/shared/components/ui/switch"
-
-export type LedgerStatus = "PENDING" | "CONFIRMED"
 
 type LedgerDateStatusFieldProps = {
   date: {
@@ -14,11 +13,11 @@ type LedgerDateStatusFieldProps = {
     onChange: (value: string) => void
   }
   status: {
-    value: LedgerStatus
+    value: FinanceLedgerEntryStatus
     label: string
     switchId: string
     disabled?: boolean
-    onChange: (value: LedgerStatus) => void
+    onChange: (value: FinanceLedgerEntryStatus) => void
   }
 }
 
