@@ -2,6 +2,32 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.115.2] - 2026-12-10
+
+### Cambiado
+
+- El color de una cuenta, una tarjeta, una categoría y una institución se elige con el mismo campo: la variante `input` del selector, con la muestra, el hex y la flecha. Tarjetas e instituciones dejan la muestra compacta, que no se leía como un campo dentro de la hoja (#710).
+- La ficha del selector en la galería y la tabla de `ui-components.md` dicen cuándo va `input`, cuándo `button` y cuándo la muestra compacta (#710).
+
+## [0.115.1] - 2026-12-10
+
+### Cambiado
+
+- El logo de una institución y el de un comercio se suben con `FileUploader`, en su variante redonda: el logo guardado aparece como un elemento más, se puede reemplazar y, en el comercio, quitar. El motivo del fallo se lee en el propio campo (#709).
+- La importación de un estado de cuenta deja de ser un botón escondido: el PDF se arrastra o se elige en una zona de subida y queda a la vista mientras sube. Si el PDF pide contraseña, la hoja la pide y la importación sigue con ese mismo archivo; al terminar, la app abre el resultado. Un PDF que el back rechaza se queda con su motivo y se puede quitar (#709).
+- El formulario de comercio deja de repetir el logo en dos bloques: la cabecera muestra el nombre y el dominio, y el logo vive en su propia sección (#709).
+
+## [0.115.0] - 2026-12-10
+
+### Agregado
+
+- La web estrena `FileUploader`, el componente de subida de Jarvin adaptado al tema: cuatro variantes (`avatar`, `single-image`, `multi-image` y `files`), vista previa de imagen y audio, progreso por archivo y una acción para quitar cada uno. Acepta archivos que ya están guardados en el servidor y solo ofrece quitarlos si la pantalla sabe hacerlo; la subida la entrega quien lo usa (#708).
+- Apariencia → Componentes → Entradas tiene la ficha de `FileUploader` con las cuatro variantes, sus estados y el código de cada ejemplo (#708).
+
+### Cambiado
+
+- Las animaciones de una subida (la marca al terminar, el barrido de la miniatura y las barras del audio) viven en `app/globals.css` y se apagan con `prefers-reduced-motion` (#708).
+
 ## [0.114.6] - 2026-12-10
 
 ### Cambiado

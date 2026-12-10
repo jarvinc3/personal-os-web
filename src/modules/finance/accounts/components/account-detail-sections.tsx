@@ -2,7 +2,7 @@
 
 import { IrregularitiesSection } from "@/src/modules/finance/integrity"
 import { ReconciliationsSection } from "@/src/modules/finance/reconciliation"
-import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
+import { StatementImportField } from "@/src/modules/finance/shared/components/statement-import-field"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import { FinanceInstrumentMovements } from "@/src/modules/finance/transactions"
@@ -70,7 +70,7 @@ export function AccountDetailSections({
           )
         }
       />
-      <StatementImportButton accountId={accountId} className="w-full" />
+      <StatementImportField accountId={accountId} className="w-full" />
       <ReconciliationsSection
         enabled={enabled}
         target={{ accountId }}
