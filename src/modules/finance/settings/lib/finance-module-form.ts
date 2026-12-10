@@ -1,11 +1,19 @@
-import type {
-  DeepPartialModuleConfig,
-  FinanceModuleConfig,
+import {
+  AMOUNT_ENTRY_MODES,
+  DASHBOARD_PERIODS,
+  FIXED_INCOME_FREQUENCIES,
+  SUBSCRIPTION_GROUP_BYS,
+  type DeepPartialModuleConfig,
+  type FinanceModuleConfig,
 } from "@/src/modules/settings/types/module-config.types"
 import { z } from "zod"
 
 const PAY_DAY_MIN = 1
 const PAY_DAY_MAX = 31
+
+/** El formulario guarda estos días como texto, no como número. */
+const WEEK_START_VALUES = ["0", "1"] as const
+const WEEK_DAY_VALUES = ["0", "1", "2", "3", "4", "5", "6"] as const
 
 /** Días de pago separados por coma o espacio, sin repetir y en orden. */
 export function parsePayDays(value: string): number[] {
@@ -124,17 +132,17 @@ function validateFixedIncome(
 
 export const financeModuleSchema = z
   .object({
-    weekStartsOn: z.enum(["0", "1"]),
-    dashboardPeriod: z.enum(["week", "month", "year"]),
+    weekStartsOn: z.enum(WEEK_START_VALUES),
+    dashboardPeriod: z.enum(DASHBOARD_PERIODS),
     showCents: z.boolean(),
     compactNumbers: z.boolean(),
-    amountEntry: z.enum(["keyboard", "calculator"]),
+    amountEntry: z.enum(AMOUNT_ENTRY_MODES),
     defaultAccountId: z.string(),
     monthStartDay: z.string(),
     cardDueDaysBefore: z.string(),
     fixedIncomeEnabled: z.boolean(),
     fixedIncomeAmount: z.string(),
-    fixedIncomeFrequency: z.enum(["BIWEEKLY", "MONTHLY"]),
+    fixedIncomeFrequency: z.enum(FIXED_INCOME_FREQUENCIES),
     fixedIncomePayDays: z.string(),
     fixedIncomeAccountId: z.string(),
     budgetAlerts: z.boolean(),
@@ -142,7 +150,7 @@ export const financeModuleSchema = z
     transactionDetected: z.boolean(),
     monthlyReport: z.boolean(),
     weeklySummary: z.boolean(),
-    weeklySummaryDay: z.enum(["0", "1", "2", "3", "4", "5", "6"]),
+    weeklySummaryDay: z.enum(WEEK_DAY_VALUES),
     cardDueDate: z.boolean(),
     unusualExpense: z.boolean(),
     recurringAlerts: z.boolean(),
@@ -150,7 +158,7 @@ export const financeModuleSchema = z
     priceIncreaseAlerts: z.boolean(),
     balanceIntegrity: z.boolean(),
     subscriptionReminderDays: z.string(),
-    subscriptionGroupBy: z.enum(["category", "provider", "none"]),
+    subscriptionGroupBy: z.enum(SUBSCRIPTION_GROUP_BYS),
   })
   .superRefine((values, ctx) => {
     validateMonthStartDay(values, ctx)
@@ -220,7 +228,9 @@ export function configToFinanceFormValues(
   config: FinanceModuleConfig
 ): FinanceModuleFormValues {
   return {
-    weekStartsOn: String(config.weekStartsOn) as "0" | "1",
+    weekStartsOn: String(
+      config.weekStartsOn
+    ) as (typeof WEEK_START_VALUES)[number],
     dashboardPeriod: config.dashboardPeriod,
     showCents: config.display.showCents,
     compactNumbers: config.display.compactNumbers,
@@ -239,8 +249,9 @@ export function configToFinanceFormValues(
     transactionDetected: config.notifications.transactionDetected,
     monthlyReport: config.notifications.monthlyReport,
     weeklySummary: config.notifications.weeklySummary,
-    weeklySummaryDay: String(config.reports.weeklySummaryDay) as
-      "0" | "1" | "2" | "3" | "4" | "5" | "6",
+    weeklySummaryDay: String(
+      config.reports.weeklySummaryDay
+    ) as (typeof WEEK_DAY_VALUES)[number],
     cardDueDate: config.notifications.cardDueDate,
     unusualExpense: config.notifications.unusualExpense,
     recurringAlerts: config.notifications.recurringAlerts,

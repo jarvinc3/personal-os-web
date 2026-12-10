@@ -79,6 +79,9 @@ export type FinanceBudgetStatus = {
   threshold: number
 }
 
+export const FINANCE_SAVINGS_GOAL_MODES = ["EARMARK", "DEDICATED"] as const
+export type FinanceSavingsGoalMode = (typeof FINANCE_SAVINGS_GOAL_MODES)[number]
+
 export type FinanceSavingsGoal = {
   id: string
   name: string
@@ -88,11 +91,18 @@ export type FinanceSavingsGoal = {
   currency: string
   targetDate: string | null
   accountId: string | null
-  mode: "EARMARK" | "DEDICATED"
+  mode: FinanceSavingsGoalMode
   spendReducesProgress: boolean
   isCompleted: boolean
   completedAt: string | null
 }
+
+export const FINANCE_SAVINGS_CONTRIBUTION_KINDS = [
+  "CONTRIBUTION",
+  "WITHDRAWAL",
+] as const
+export type FinanceSavingsContributionKind =
+  (typeof FINANCE_SAVINGS_CONTRIBUTION_KINDS)[number]
 
 /** One amount set aside for a goal. The goal balance is the sum of them. */
 export type FinanceSavingsGoalContribution = {
@@ -100,7 +110,7 @@ export type FinanceSavingsGoalContribution = {
   goalId: string
   amount: string
   contributedAt: string
-  kind: "CONTRIBUTION" | "WITHDRAWAL"
+  kind: FinanceSavingsContributionKind
   accountId: string | null
   /** Account that received a withdrawal; null for a contribution. */
   destinationAccountId: string | null
@@ -125,6 +135,9 @@ export const FINANCE_INSTALLMENT_FREQ_LABEL: Record<
   MONTHLY: "Mensual",
 }
 
+export const FINANCE_LOAN_RATE_TYPES = ["FIXED", "VARIABLE"] as const
+export type FinanceLoanRateType = (typeof FINANCE_LOAN_RATE_TYPES)[number]
+
 export type FinanceLoan = {
   id: string
   institutionId: string | null
@@ -147,7 +160,7 @@ export type FinanceLoan = {
   nextDueDate: string
   /** Fraction 0–1 as a decimal string, e.g. `"0.12"` = 12%. Null means not provided. */
   interestRate: string | null
-  rateType: "FIXED" | "VARIABLE"
+  rateType: FinanceLoanRateType
   insuranceAmount: string | null
   prepaymentPenaltyPct: string | null
   notes: string | null
