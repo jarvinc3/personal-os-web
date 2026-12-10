@@ -12,6 +12,7 @@ describe("chartColor", () => {
   it("cycles after the last token", () => {
     assert.equal(chartColor(CHART_COLORS.length), "var(--chart-1)")
     assert.equal(chartColor(-1), "var(--chart-1)")
+    assert.equal(chartColor(Number.NaN), "var(--chart-1)")
   })
 })
 

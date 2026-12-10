@@ -44,6 +44,29 @@ describe("DonutChart", () => {
     assert.match(markup, /aria-label="Completado: 68%"/)
   })
 
+  it("keeps the center when the legend is visible", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: [{ label: "Trabajo", value: 45 }],
+        center: "45",
+      })
+    )
+
+    assert.match(markup, />45</)
+    assert.match(markup, /<ul/)
+  })
+
+  it("hides the center when it is not requested", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: [{ label: "Trabajo", value: 45 }],
+        showLegend: false,
+      })
+    )
+
+    assert.doesNotMatch(markup, /text-\[22px\]/)
+  })
+
   it("formats tooltip and legend values when a formatter is provided", () => {
     const markup = renderChart(
       createElement(DonutChart, {

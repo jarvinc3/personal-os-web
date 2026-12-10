@@ -29,6 +29,19 @@ describe("ProgressChart", () => {
     assert.match(markup, />Soporte</)
   })
 
+  it("accepts a custom bar height and formatter", () => {
+    const markup = renderChart(
+      createElement(ProgressChart, {
+        items: [{ label: "Gastado", value: 50 }],
+        barHeight: 12,
+        valueFormat: (value: number) => `${value} h`,
+      })
+    )
+
+    assert.match(markup, />50 h</)
+    assert.match(markup, /height="12"/)
+  })
+
   it("renders only the total bar when rows are hidden", () => {
     const markup = renderChart(
       createElement(ProgressChart, {

@@ -45,6 +45,41 @@ describe("BarChart", () => {
     assert.match(horizontal, /aria-label="Lun: 560"/)
   })
 
+  it("paints a single series without a cap", () => {
+    const markup = renderChart(
+      createElement(BarChart, {
+        items: [{ label: "Lun", value: 420 }],
+        seriesLabels: ["Ventas", "Extra"],
+      })
+    )
+
+    assert.match(markup, /aria-label="Lun: 420"/)
+    assert.doesNotMatch(markup, /420h, 0h/)
+  })
+
+  it("paints grouped bars without a cap", () => {
+    const markup = renderChart(
+      createElement(BarChart, {
+        items: [{ label: "Lun", value: 420 }],
+        variant: "grouped",
+      })
+    )
+
+    assert.match(markup, /aria-label="Lun: 420"/)
+  })
+
+  it("accepts series colors", () => {
+    const markup = renderChart(
+      createElement(BarChart, {
+        items: ITEMS,
+        seriesColors: ["#abcdef", "#fedcba"],
+      })
+    )
+
+    assert.match(markup, /fill="#abcdef"/)
+    assert.match(markup, /fill="#fedcba"/)
+  })
+
   it("lets each datum override the theme color", () => {
     const markup = renderChart(
       createElement(BarChart, {
