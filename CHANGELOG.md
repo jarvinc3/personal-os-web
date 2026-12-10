@@ -2,6 +2,15 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.113.0] - 2026-12-09
+
+### Agregado
+
+- Ajustes → Agente e IA estrena **Uso de IA de hoy**: el mismo medidor del chat (anillo, porcentaje, estado y aviso), el mismo endpoint `GET /api/intelligence/conversations/usage` y la hora de reinicio debajo. Nunca se muestra dinero ni tokens. Carga con un esqueleto con la forma del medidor y, si falla, un estado reintentable.
+- Cada fila de **Actividad del agente** muestra el modelo que procesó la acción con su proveedor, por ejemplo «Modelo: qwen/qwen3.8-27b · Groq». Una acción sin modelo registrado dice «Modelo no registrado»: no se inventa uno.
+- El detalle de un correo muestra en su resumen el modelo que lo clasificó, también con «Modelo no registrado» cuando el back no lo registró.
+- El contrato del API se sincroniza con el back v0.130.0 y los tipos generados publican `provider` y `model` en la actividad y `classificationProvider` y `classificationModel` en los correos ([personal-os-back#657](https://github.com/jarvinc3/personal-os-back/issues/657)).
+
 ## [0.112.1] - 2026-12-09
 
 ### Cambiado

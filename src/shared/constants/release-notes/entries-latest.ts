@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.113.0",
+    highlights: [
+      "Ajustes → Agente e IA ahora muestra cuánto usaste hoy de tu límite de IA, con el mismo medidor del chat y la hora en que se reinicia. También ves qué modelo procesó cada acción del agente y cada correo, y «Modelo no registrado» cuando el dato no existe.",
+    ],
+  },
+  {
     version: "0.112.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",

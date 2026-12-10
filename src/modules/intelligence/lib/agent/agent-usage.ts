@@ -28,3 +28,22 @@ export function agentUsageAnnouncement(state: AgentUsage["state"]): string {
 export function agentUsageMeterLabel(usage: AgentUsage): string {
   return `${usage.usedPercent} % usado hoy`
 }
+
+export type AgentUsageSectionState = "loading" | "error" | "ready"
+
+/** La sección de Ajustes: primera carga, fallo o el medidor con su valor. */
+export function resolveAgentUsageSectionState({
+  isPending,
+  isError,
+  hasData,
+}: {
+  isPending: boolean
+  isError: boolean
+  hasData: boolean
+}): AgentUsageSectionState {
+  if (isPending) {
+    return "loading"
+  }
+
+  return isError || !hasData ? "error" : "ready"
+}

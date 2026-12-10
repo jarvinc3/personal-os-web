@@ -8,6 +8,7 @@ import {
   AGENT_ACTIVITY_ORIGIN_LABELS,
   AGENT_ACTIVITY_STATE_LABELS,
   agentActivityBlockedReason,
+  agentActivityModelText,
   agentActivityState,
   agentActivityUndoState,
 } from "@/src/modules/intelligence/lib/activity/agent-activity"
@@ -81,6 +82,9 @@ export function AgentActivityRow({ item, locale }: AgentActivityRowProps) {
           {agentModuleLabel(item.targetModule)} ·{" "}
           {AGENT_ACTIVITY_ORIGIN_LABELS[item.origin]} ·{" "}
           {formatDateTime(item.createdAt, locale)}
+        </ItemDescription>
+        <ItemDescription className="text-xs">
+          {agentActivityModelText(item)}
         </ItemDescription>
         {undoState === "hidden" ? null : (
           <AgentActivityUndo

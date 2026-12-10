@@ -4,16 +4,23 @@ import { describe, it } from "node:test"
 import {
   AGENT_ACTIVITY_NO_UNDO_REASON,
   agentActivityBlockedReason,
+  agentActivityModelText,
   agentActivityState,
   agentActivityUndoState,
   resolveAgentActivitySectionState,
 } from "@/src/modules/intelligence/lib/activity/agent-activity"
+import { MODEL_NOT_RECORDED_LABEL } from "@/src/modules/intelligence/lib/shared/model-label"
 import type { AgentActivityItem } from "@/src/modules/intelligence/types/agent-activity.types"
 
 type ActivityItemOverrides = Partial<
   Pick<
     AgentActivityItem,
-    "status" | "outcome" | "undoable" | "undoBlockedReason"
+    | "status"
+    | "outcome"
+    | "undoable"
+    | "undoBlockedReason"
+    | "provider"
+    | "model"
   >
 >
 
@@ -66,6 +73,24 @@ describe("agentActivityState", () => {
         activityItem({ status: "PENDING", outcome: "PENDING_CONFIRMATION" })
       ),
       "pending"
+    )
+  })
+})
+
+describe("agentActivityModelText", () => {
+  it("nombra el modelo y el proveedor que registró el back", () => {
+    assert.equal(
+      agentActivityModelText(
+        activityItem({ provider: "Groq", model: "qwen/qwen3.8-27b" })
+      ),
+      "Modelo: qwen/qwen3.8-27b · Groq"
+    )
+  })
+
+  it("no inventa un modelo en una acción anterior al cambio", () => {
+    assert.equal(
+      agentActivityModelText(activityItem({ provider: null, model: null })),
+      MODEL_NOT_RECORDED_LABEL
     )
   })
 })
