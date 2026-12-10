@@ -7,7 +7,11 @@ const MODULES_ROOT = join(SOURCE_ROOT, "modules")
 const FINANCE_ROOT = join(MODULES_ROOT, "finance")
 const MAX_DIRECT_FILES = 25
 const UI_DIRECTORY_EXCEPTION = "src/shared/components/ui"
-const GALLERY_DIRECTORIES = new Set(["card-gallery", "ui-gallery"])
+const GALLERY_DIRECTORIES = new Set([
+  "card-gallery",
+  "chart-gallery",
+  "ui-gallery",
+])
 
 const ROOT_DIRECTORIES = new Set([
   "screens",

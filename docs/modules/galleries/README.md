@@ -3,11 +3,12 @@
 Herramienta de referencia visual, permanente y visible en producción. Se abre solo desde Ajustes → Apariencia, con un atajo por galería. No lee ni escribe datos del usuario ni llama al back.
 
 - `card-gallery/`: cards reales de cada entidad con sus variantes (#272). Rutas: `/settings/appearance/cards` y `/settings/appearance/cards/<entidad>`.
+- `chart-gallery/`: las gráficas SVG propias, un tipo por entrada y todas sus variantes. Rutas: `/settings/appearance/charts` y `/settings/appearance/charts/<tipo>`. El catálogo vive en `catalog/variants/<grupo>.tsx` y los datos de ejemplo en `catalog/demo-data.ts`.
 - `ui-gallery/`: componentes compartidos por propósito (#307, #341, #417). Rutas:
   - `/settings/appearance/components`: índice con búsqueda de todos los componentes de `src/shared/components/ui/` y de los wrappers de dominio. La búsqueda resalta lo que coincide y cada categoría tiene su propio buscador.
   - `/settings/appearance/components/<categoría>`: fichas de una categoría.
   - `/settings/appearance/components/<categoría>/<componente>`: documentación del componente con vista previa y código, descripción, uso copiable, composición, variantes y estados, y API.
-- Datos: `card-gallery/fixtures/` y `ui-gallery/fixtures/`, siempre falsos y con formato de moneda y fecha fijos. No dependen del perfil ni del día.
+- Datos: `card-gallery/fixtures/`, `ui-gallery/fixtures/` y `chart-gallery/catalog/demo-data.ts`, siempre falsos y con formato de moneda y fecha fijos. No dependen del perfil ni del día.
 - Toques: no ejecutan la acción real; muestran «Toque simulado» (`card-gallery/gallery-tap.tsx` y `ui-gallery/simulated-tap.ts`).
 - Sheets de ejemplo: se abren con `useSheetParam` (`?sheet=ejemplo&sheetId=…`), así la URL cambia y Atrás los cierra.
 
@@ -18,6 +19,19 @@ Cada sub-issue de #271 actualiza su entrada con las variantes definitivas del co
 1. Añade o ajusta el variant en `card-gallery/variants/<entidad>.tsx` con `label`, `propLabel`, `height` y `render`.
 2. Usa la card real del módulo; solo si no existe todavía, un borrador de `card-gallery/drafts/` con `isDraft: true`. Los borradores muestran la marca «Borrador» y desaparecen cuando su issue los mueve al módulo.
 3. Comprueba en `/settings/appearance/cards/<entidad>` que se pinta con datos de ejemplo y sin desbordes a 360 px.
+
+## Mantener la galería de gráficas
+
+Cada tipo de gráfica vive en `src/shared/components/charts/<tipo>/` y su entrada en `chart-gallery/catalog/variants/<grupo>.tsx`. Al añadir o cambiar una variante:
+
+1. Usa el componente real del set (`BarChart`, `AreaChart`, `DonutChart`, etc.); no hay maquetas.
+2. Añade la variante con `id`, `label`, `code` y `render({ replayKey, dataVersion })`. El `code` es el código exacto que se pinta, sin constantes internas.
+3. Los datos de ejemplo van en `catalog/demo-data.ts`; las series derivadas, en el mismo archivo o en un ayudante del catálogo.
+4. Si la gráfica necesita un componente de shadcn, usa el de `src/shared/components/ui/`; si falta, agrégalo con la CLI de shadcn antes de usarlo. El tooltip del chart es `src/shared/components/ui/tooltip.tsx`.
+5. Comprueba a 360 px y a 768 px, en claro y oscuro, que no hay desbordes y que las etiquetas se leen.
+6. `catalog/index.spec.ts` comprueba que cada tipo tenga variantes, ids únicos y código declarado.
+
+Los colores salen de `--chart-1` a `--chart-8`; un dato puede traer su propio color y gana sobre el token. Las capturas de referencia viven en `temp/charts/screens/` y no se commitean.
 
 ## Mantener la galería de componentes
 
