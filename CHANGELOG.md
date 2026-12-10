@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.115.2] - 2026-12-10
+
+### Cambiado
+
+- El color de una cuenta, una tarjeta, una categoría y una institución se elige con el mismo campo: la variante `input` del selector, con la muestra, el hex y la flecha. Tarjetas e instituciones dejan la muestra compacta, que no se leía como un campo dentro de la hoja (#710).
+- La ficha del selector en la galería y la tabla de `ui-components.md` dicen cuándo va `input`, cuándo `button` y cuándo la muestra compacta (#710).
+
 ## [0.115.1] - 2026-12-10
 
 ### Cambiado
