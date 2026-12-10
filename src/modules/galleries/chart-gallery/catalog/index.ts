@@ -19,6 +19,7 @@ import {
   progressEntry,
   waffleEntry,
 } from "@/src/modules/galleries/chart-gallery/catalog/variants/progress"
+import { isChartGalleryTypeId } from "@/src/modules/galleries/chart-gallery/catalog/ids"
 import type {
   ChartGalleryEntry,
   ChartGalleryTypeId,
@@ -50,10 +51,6 @@ export function chartGalleryEntry(id: string): ChartGalleryEntry | undefined {
   return CHART_GALLERY_ENTRIES.find((entry) => entry.type.id === id)
 }
 
-export function isChartGalleryTypeId(
-  value: string
-): value is ChartGalleryTypeId {
-  return CHART_GALLERY_ENTRIES.some((entry) => entry.type.id === value)
-}
+export { isChartGalleryTypeId }
 
 export type { ChartGalleryEntry, ChartGalleryTypeId }

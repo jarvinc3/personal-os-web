@@ -1,6 +1,6 @@
 "use client"
 
-import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
+import { DonutChart } from "@/src/shared/components/charts/donut-chart/donut-chart"
 import { cn } from "@/src/shared/lib/utils"
 import type { ReactNode } from "react"
 
@@ -29,14 +29,25 @@ export function SubscriptionProgressRing({
   const box = size + (RING_STROKE + RING_GAP) * 2
 
   return (
-    <ProgressRing
-      value={percent}
+    <DonutChart
+      items={[
+        {
+          label: "Ciclo",
+          value: percent,
+          color: tone === "warning" ? "var(--warning)" : "var(--primary)",
+        },
+      ]}
+      max={100}
       size={box}
       thickness={RING_STROKE}
-      arcClassName={tone === "warning" ? "stroke-warning" : "stroke-primary"}
+      inline
+      interactive={false}
+      animate={false}
+      showLegend={false}
+      trackColor="var(--muted)"
+      center={children}
+      ariaLabel="Avance del ciclo de la suscripción"
       className={cn("relative", className)}
-    >
-      {children}
-    </ProgressRing>
+    />
   )
 }

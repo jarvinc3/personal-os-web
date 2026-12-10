@@ -18,6 +18,31 @@ function renderChart(element: ReactElement): string {
 }
 
 describe("ProgressChart", () => {
+  it("can animate its entry when asked", () => {
+    const markup = renderChart(
+      createElement(ProgressChart, {
+        items: ITEMS,
+        animate: true,
+        replayKey: 1,
+      })
+    )
+
+    assert.match(markup, /role="group"/)
+  })
+
+  it("renders the rows without tooltips when it is not interactive", () => {
+    const markup = renderChart(
+      createElement(ProgressChart, {
+        items: ITEMS,
+        interactive: false,
+        trackColor: "var(--muted)",
+      })
+    )
+
+    assert.match(markup, /role="img"/)
+    assert.doesNotMatch(markup, /tabindex/)
+  })
+
   it("renders the segmented bar and one row per item", () => {
     const markup = renderChart(
       createElement(ProgressChart, { items: ITEMS, unit: "%" })
@@ -42,6 +67,34 @@ describe("ProgressChart", () => {
     assert.match(markup, /height="12"/)
   })
 
+  it("uses max for the rows and accepts a custom total height", () => {
+    const markup = renderChart(
+      createElement(ProgressChart, {
+        items: ITEMS,
+        max: 100,
+        totalBarHeight: 8,
+      })
+    )
+
+    assert.match(markup, /viewBox="0 0 320 132"/)
+    assert.match(markup, />Ventas</)
+  })
+
+  it("measures a single value against max and can be static", () => {
+    const markup = renderChart(
+      createElement(ProgressChart, {
+        items: [{ label: "Gastado", value: 50 }],
+        max: 100,
+        showRows: false,
+        interactive: false,
+      })
+    )
+
+    assert.match(markup, /width="160"/)
+    assert.match(markup, /role="img"/)
+    assert.doesNotMatch(markup, /tabindex/)
+  })
+
   it("renders only the total bar when rows are hidden", () => {
     const markup = renderChart(
       createElement(ProgressChart, {
@@ -51,7 +104,7 @@ describe("ProgressChart", () => {
       })
     )
 
-    assert.match(markup, /viewBox="0 0 320 34"/)
+    assert.match(markup, /viewBox="0 0 320 14"/)
     assert.match(markup, /fill="var\(--border\)"/)
     assert.doesNotMatch(markup, /<text/)
     assert.match(markup, /aria-label="Gastado: 50, 100%"/)

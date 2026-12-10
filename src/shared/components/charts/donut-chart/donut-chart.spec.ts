@@ -67,6 +67,38 @@ describe("DonutChart", () => {
     assert.doesNotMatch(markup, /text-\[22px\]/)
   })
 
+  it("can live inline without a legend", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: [{ label: "Ciclo", value: 40 }],
+        max: 100,
+        size: 40,
+        thickness: 3,
+        inline: true,
+        animate: false,
+      })
+    )
+
+    assert.match(markup, /^<span/)
+    assert.doesNotMatch(markup, /<ul/)
+    assert.match(markup, /viewBox="0 0 40 40"/)
+  })
+
+  it("is a static image when it is not interactive", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: [{ label: "Trabajo", value: 45 }],
+        interactive: false,
+        animate: false,
+        max: 100,
+      })
+    )
+
+    assert.match(markup, /role="img"/)
+    assert.doesNotMatch(markup, /tabindex/)
+    assert.doesNotMatch(markup, /stroke-dasharray="0 /)
+  })
+
   it("formats tooltip and legend values when a formatter is provided", () => {
     const markup = renderChart(
       createElement(DonutChart, {

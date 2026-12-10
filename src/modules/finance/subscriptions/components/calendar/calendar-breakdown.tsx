@@ -1,13 +1,16 @@
 "use client"
 
-import type { ComponentProps } from "react"
+import { RadialBarChart } from "@/src/shared/components/charts/radial-bar-chart/radial-bar-chart"
 
-import { FinanceRingChart } from "@/src/modules/finance/products"
-
-const NO_SLICE: string | null = null
+import {
+  RingCenterContent,
+  ringRadialCategories,
+  ringRadialMax,
+} from "@/src/modules/finance/products"
+import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 
 type CalendarBreakdownProps = {
-  slices: ComponentProps<typeof FinanceRingChart>["slices"]
+  slices: RingStackSlice[]
   centerValue: string
 }
 
@@ -17,13 +20,15 @@ export function CalendarBreakdown({
 }: CalendarBreakdownProps) {
   return (
     <div className="flex items-center gap-3 sm:gap-6">
-      <FinanceRingChart
-        slices={slices}
-        activeKey={NO_SLICE}
-        onSelect={() => undefined}
-        centerLabel="Al mes"
-        centerValue={centerValue}
-        centerDebt={null}
+      <RadialBarChart
+        categories={ringRadialCategories(slices)}
+        legend={[]}
+        max={ringRadialMax(slices)}
+        animate={false}
+        showLabels={false}
+        center={
+          <RingCenterContent label="Al mes" value={centerValue} debt={null} />
+        }
         className="w-2/5 shrink-0 sm:w-40"
       />
       <ul className="flex min-w-0 flex-1 flex-col gap-1">

@@ -6,6 +6,7 @@ import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import type { AgentBudgetActionView } from "@/src/modules/intelligence/lib/agent/agent-actions"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -57,23 +58,24 @@ export function AgentActionAmounts({
         </div>
       </div>
 
-      <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-        role="img"
-        aria-label={
+      <ProgressChart
+        items={[
+          {
+            label: "Gastado",
+            value: progress ?? 0,
+            color: isOver ? "var(--destructive)" : "var(--warning)",
+          },
+        ]}
+        max={100}
+        showRows={false}
+        totalBarHeight={8}
+        trackColor="var(--muted)"
+        ariaLabel={
           progress === null
             ? "Sin datos de avance"
             : `Gastado ${Math.round(progress)}% del tope propuesto`
         }
-      >
-        <span
-          className={cn(
-            "block h-full rounded-full",
-            isOver ? "bg-destructive" : "bg-warning"
-          )}
-          style={{ width: `${progress ?? 0}%` }}
-        />
-      </div>
+      />
     </>
   )
 }

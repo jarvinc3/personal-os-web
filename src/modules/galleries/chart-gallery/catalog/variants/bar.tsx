@@ -97,6 +97,21 @@ export const barEntry: ChartGalleryEntry = {
       ),
     },
     {
+      id: "horizontal-values",
+      label: "Horizontales con valor",
+      code: `<BarChart items={categories} variant="horizontal" showValues valueGutter={96} />`,
+      render: ({ replayKey, dataVersion }) => (
+        <BarChart
+          items={categoryBars(dataVersion)}
+          variant="horizontal"
+          showValues
+          valueGutter={96}
+          seriesColors={[PALETTE.blue, PALETTE.mint]}
+          replayKey={replayKey}
+        />
+      ),
+    },
+    {
       id: "simple",
       label: "Simples",
       code: `<BarChart items={months} seriesLabels={["Ventas", "Extra"]} />`,

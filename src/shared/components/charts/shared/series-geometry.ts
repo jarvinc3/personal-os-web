@@ -11,6 +11,9 @@ type SeriesLayoutInput = {
   bottom?: number
   headroom?: number
   paddingX?: number
+  paddingLeft?: number
+  paddingRight?: number
+  yDomain?: readonly [number, number]
 }
 
 export type SeriesLayout = {
@@ -18,6 +21,7 @@ export type SeriesLayout = {
   x1: number
   top: number
   bottom: number
+  minValue: number
   maxValue: number
   xAt: (index: number) => number
   yAt: (value: number) => number
@@ -36,9 +40,12 @@ export function buildSeriesLayout({
   bottom = height - 30,
   headroom = 1.1,
   paddingX = 14,
+  paddingLeft = paddingX,
+  paddingRight = paddingX,
+  yDomain,
 }: SeriesLayoutInput): SeriesLayout {
-  const x0 = paddingX
-  const x1 = width - paddingX
+  const x0 = paddingLeft
+  const x1 = width - paddingRight
   const tops = series.map((entry, seriesIndex) => {
     return labels.map((_, index) => {
       const value = entry.values[index] ?? 0
@@ -61,7 +68,10 @@ export function buildSeriesLayout({
         .reduce((sum, previous) => sum + (previous.values[index] ?? 0), 0)
     })
   })
-  const maxValue = chartMax(tops.flat(), headroom)
+  const dataMax = chartMax(tops.flat(), headroom)
+  const maxValue = yDomain ? Math.max(yDomain[0], yDomain[1]) : dataMax
+  const minValue = yDomain ? Math.min(yDomain[0], yDomain[1]) : 0
+  const span = maxValue - minValue || 1
   const xAt = (index: number) => {
     if (labels.length <= 1) {
       return (x0 + x1) / 2
@@ -69,10 +79,12 @@ export function buildSeriesLayout({
     return roundCoordinate(x0 + (index / (labels.length - 1)) * (x1 - x0))
   }
   const yAt = (value: number) => {
-    return roundCoordinate(bottom - (value / maxValue) * (bottom - top))
+    return roundCoordinate(
+      bottom - ((value - minValue) / span) * (bottom - top)
+    )
   }
 
-  return { x0, x1, top, bottom, maxValue, xAt, yAt, tops, bases }
+  return { x0, x1, top, bottom, minValue, maxValue, xAt, yAt, tops, bases }
 }
 
 /** Column width for the pointer hit area of a line or area chart. */

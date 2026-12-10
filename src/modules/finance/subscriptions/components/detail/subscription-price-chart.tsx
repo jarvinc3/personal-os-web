@@ -1,19 +1,10 @@
 "use client"
 
-import { Area, AreaChart, YAxis } from "recharts"
-
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { SubscriptionPricePoint } from "@/src/modules/finance/subscriptions/lib/subscription-price"
-import {
-  ChartContainer,
-  type ChartConfig,
-} from "@/src/shared/components/ui/chart"
+import { AreaChart } from "@/src/shared/components/charts/area-chart/area-chart"
 import { cn } from "@/src/shared/lib/utils"
-
-const PRICE_CHART_CONFIG = {
-  amount: { label: "Precio", color: "var(--primary)" },
-} satisfies ChartConfig
 
 const MONTH_SHORT = [
   "ene",
@@ -62,31 +53,24 @@ export function SubscriptionPriceChart({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <ChartContainer
-        config={PRICE_CHART_CONFIG}
-        className="aspect-auto h-24 w-full"
-        role="img"
-        aria-label={`Precio actual ${formatFinanceMoney(latest.amount, display)}`}
-      >
-        <AreaChart
-          data={series}
-          margin={{ top: 6, right: 0, bottom: 6, left: 0 }}
-        >
-          <YAxis hide domain={domain} />
-          <Area
-            type="linear"
-            dataKey="amount"
-            stroke="var(--color-amount)"
-            strokeWidth={2}
-            strokeLinejoin="round"
-            strokeLinecap="round"
-            fill="var(--color-amount)"
-            fillOpacity={0.12}
-            dot={false}
-            isAnimationActive={false}
-          />
-        </AreaChart>
-      </ChartContainer>
+      <AreaChart
+        labels={series.map((point) => monthLabel(point.date))}
+        series={[
+          {
+            label: "Precio",
+            color: "var(--primary)",
+            values: series.map((point) => point.amount),
+          },
+        ]}
+        height={96}
+        paddingX={0}
+        showGrid={false}
+        showLabels={false}
+        showDots={false}
+        yDomain={domain}
+        ariaLabel={`Precio actual ${formatFinanceMoney(latest.amount, display)}`}
+        className="w-full"
+      />
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>{monthLabel(first.date)}</span>
         {middle ? <span>{monthLabel(middle.date)}</span> : null}

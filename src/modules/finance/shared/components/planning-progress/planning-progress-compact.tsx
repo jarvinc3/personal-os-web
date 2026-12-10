@@ -4,11 +4,12 @@ import type { ReactNode } from "react"
 import type { LucideIcon } from "lucide-react"
 
 import {
-  TONE_BAR,
+  TONE_COLOR,
   TONE_ICON,
   type PlanningProgressBadge,
   type PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress/planning-progress-tone"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { cn } from "@/src/shared/lib/utils"
 
 type PlanningProgressCompactProps = {
@@ -105,24 +106,21 @@ export function PlanningProgressCompact({
               {targetHint} {targetLabel}
             </span>
           </span>
-          <span
-            className={cn(
-              "mt-1 block h-1.5 w-full overflow-hidden rounded-full",
-              tinted ? "bg-white/20" : "bg-muted"
-            )}
-          >
-            <span
-              className={cn(
-                "block h-full rounded-full",
-                tinted || accentColor ? undefined : TONE_BAR[tone],
-                tinted && "bg-white"
-              )}
-              style={{
-                width: `${barWidth}%`,
-                backgroundColor: tinted
-                  ? undefined
-                  : (accentColor ?? undefined),
-              }}
+          <span className="mt-1 block">
+            <ProgressChart
+              items={[
+                {
+                  label: "Avance",
+                  value: barWidth,
+                  color: tinted ? "#ffffff" : (accentColor ?? TONE_COLOR[tone]),
+                },
+              ]}
+              max={100}
+              showRows={false}
+              interactive={false}
+              totalBarHeight={8}
+              trackColor={tinted ? "rgb(255 255 255 / 20%)" : "var(--muted)"}
+              ariaLabel="Avance"
             />
           </span>
           {caption ? (

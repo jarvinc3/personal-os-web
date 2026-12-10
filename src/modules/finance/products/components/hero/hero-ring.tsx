@@ -3,7 +3,13 @@
 import type { RefObject } from "react"
 
 import { HeroReceivablesLine } from "@/src/modules/finance/products/components/hero/hero-receivables-line"
-import { FinanceRingChart } from "@/src/modules/finance/products/components/ring/ring-chart"
+import { RadialBarChart } from "@/src/shared/components/charts/radial-bar-chart/radial-bar-chart"
+
+import { RingCenterContent } from "@/src/modules/finance/products/components/ring/ring-center"
+import {
+  ringRadialCategories,
+  ringRadialMax,
+} from "@/src/modules/finance/products/components/ring/ring-radial"
 import { FinanceRingLegend } from "@/src/modules/finance/products/components/ring/ring-legend"
 import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 
@@ -37,14 +43,23 @@ export function HeroRing({
         ref={rootRef}
         className="flex flex-col gap-3 px-2 sm:flex-row sm:items-center sm:gap-6"
       >
-        <FinanceRingChart
-          slices={slices}
+        <RadialBarChart
+          categories={ringRadialCategories(slices)}
+          legend={[]}
+          max={ringRadialMax(slices)}
           activeKey={activeKey}
+          animate={false}
+          showLabels={false}
           onSelect={onSelect}
-          centerLabel={center.label}
-          centerValue={center.value}
-          centerDebt={center.debt}
-          centerHref={center.href}
+          centerClassName="w-2/3"
+          center={
+            <RingCenterContent
+              label={center.label}
+              value={center.value}
+              debt={center.debt}
+              href={center.href}
+            />
+          }
           className="w-full shrink-0 sm:w-44"
         />
         <FinanceRingLegend

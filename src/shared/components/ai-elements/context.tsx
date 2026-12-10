@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from "react"
 
-import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
+import { DonutChart } from "@/src/shared/components/charts/donut-chart/donut-chart"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   Popover,
@@ -28,6 +29,12 @@ type ContextUsage = {
   share: number
   label: string
   status: ContextStatus
+}
+
+const CONTEXT_BAR_COLOR: Record<ContextStatus, string> = {
+  normal: "var(--primary)",
+  warning: "var(--warning)",
+  exhausted: "var(--destructive)",
 }
 
 const ContextUsageContext = createContext<ContextUsage | null>(null)
@@ -75,12 +82,16 @@ function ContextIcon({ className }: { className?: string }) {
   const { share } = useContextUsage()
 
   return (
-    <ProgressRing
-      value={share * 100}
+    <DonutChart
+      items={[{ label: "Contexto", value: share * 100, color: "currentColor" }]}
+      max={100}
       size={20}
       thickness={2.5}
-      trackClassName="stroke-muted-foreground/25"
-      arcClassName="stroke-current"
+      inline
+      interactive={false}
+      animate={false}
+      showLegend={false}
+      trackColor="color-mix(in srgb, var(--muted-foreground) 25%, transparent)"
       className={className}
     />
   )
@@ -140,6 +151,7 @@ function ContextContent({
 function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
   const { share, label, status } = useContextUsage()
   const percent = share * 100
+  const barColor = CONTEXT_BAR_COLOR[status]
 
   return (
     <div
@@ -157,20 +169,15 @@ function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
           {formatSharePercent(share)}
         </span>
       </div>
-      <div
-        role="progressbar"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(percent)}
-        className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-      >
-        <div
-          data-status={status}
-          className="h-full rounded-full bg-primary data-[status=exhausted]:bg-destructive data-[status=warning]:bg-warning"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
+      <ProgressChart
+        items={[{ label, value: percent, color: barColor }]}
+        max={100}
+        showRows={false}
+        totalBarHeight={8}
+        trackColor="var(--muted)"
+        interactive={false}
+        ariaLabel={label}
+      />
     </div>
   )
 }

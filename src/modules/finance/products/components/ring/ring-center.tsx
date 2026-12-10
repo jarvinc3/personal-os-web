@@ -2,30 +2,23 @@
 
 import Link from "next/link"
 
-type RingCenterProps = {
-  leftPercent: number
-  widthPercent: number
+type RingCenterContentProps = {
   label: string
   value: string
   debt: string | null
-  href: string | undefined
+  href?: string
 }
 
-export function RingCenter({
-  leftPercent,
-  widthPercent,
+/** Centre label of a balance chart; it has no positioning of its own. */
+export function RingCenterContent({
   label,
   value,
   debt,
   href,
-}: RingCenterProps) {
+}: RingCenterContentProps) {
   return (
-    <div
-      aria-hidden={href ? undefined : true}
-      className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-center"
-      style={{ left: `${leftPercent}%`, width: `${widthPercent}%` }}
-    >
-      <p className="truncate text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase sm:text-[11px]">
+    <div className="text-center">
+      <p className="text-[10px] font-medium tracking-[0.14em] text-balance text-muted-foreground uppercase sm:text-[11px]">
         {label}
       </p>
       {href ? (

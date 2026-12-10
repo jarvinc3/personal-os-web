@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.117.0",
+    highlights: [
+      "Las gráficas de la app usan el set propio: Uso, suscripciones, presupuestos, metas, préstamos, cobros, tarjetas, conciliación, agente y Productos. Productos pasa a barras radiales y la galería de Apariencia ya abre cada tipo.",
+    ],
+  },
+  {
     version: "0.116.1",
     highlights: [
       "Sin cambios visibles: esta versión estabiliza una prueba del agente y ordena el número de versión del release anterior.",

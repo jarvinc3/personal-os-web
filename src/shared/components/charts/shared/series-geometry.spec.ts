@@ -57,6 +57,24 @@ describe("buildSeriesLayout", () => {
     assert.deepEqual(layout.tops[1], [15, 30])
   })
 
+  it("uses a fixed domain for a sparkline", () => {
+    const layout = buildSeriesLayout({
+      labels: ["a", "b"],
+      series: [{ label: "A", values: [10, 20] }],
+      stacked: false,
+      width: 320,
+      height: 96,
+      top: 0,
+      bottom: 96,
+      yDomain: [10, 20],
+    })
+
+    assert.equal(layout.minValue, 10)
+    assert.equal(layout.maxValue, 20)
+    assert.equal(layout.yAt(10), 96)
+    assert.equal(layout.yAt(20), 0)
+  })
+
   it("keeps a single point centered", () => {
     const layout = buildSeriesLayout({
       labels: ["a"],

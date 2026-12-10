@@ -6,6 +6,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { cn } from "@/src/shared/lib/utils"
 import type { VariantProps } from "class-variance-authority"
@@ -47,16 +48,12 @@ const HERO_SURFACE_CLASS = {
     label: "text-white/60",
     muted: "text-white/70",
     note: "text-white/80",
-    track: "bg-white/20",
-    fill: "bg-white",
   },
   light: {
     strong: "text-black",
     label: "text-black",
     muted: "text-black",
     note: "text-black",
-    track: "bg-black/15",
-    fill: "bg-black",
   },
 }
 
@@ -164,6 +161,10 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
   // Sobre un acento claro el blanco pierde el contraste AA y el texto pasa a negro.
   const onLightSurface = needsWhiteTextShadow(accent)
   const surfaceClass = HERO_SURFACE_CLASS[onLightSurface ? "light" : "dark"]
+  const barColor = onLightSurface ? "#000000" : "#ffffff"
+  const barTrack = onLightSurface
+    ? "rgb(0 0 0 / 15%)"
+    : "rgb(255 255 255 / 20%)"
 
   return (
     <div className="-mx-4 -mt-4 overflow-hidden md:-mx-6">
@@ -200,22 +201,20 @@ export function FinanceProgressHero(props: FinanceProgressHeroProps) {
 
           {rows.map((row, index) => (
             <div key={row.key} className={index === 0 ? "mt-4" : "mt-3"}>
-              <div
-                role="progressbar"
-                aria-label={row.label}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round(clampPct(row.progress))}
-                className={cn(
-                  "h-2 w-full overflow-hidden rounded-full",
-                  surfaceClass.track
-                )}
-              >
-                <div
-                  className={cn("h-full rounded-full", surfaceClass.fill)}
-                  style={{ width: `${clampPct(row.progress)}%` }}
-                />
-              </div>
+              <ProgressChart
+                items={[
+                  {
+                    label: row.label,
+                    value: clampPct(row.progress),
+                    color: barColor,
+                  },
+                ]}
+                max={100}
+                showRows={false}
+                totalBarHeight={8}
+                trackColor={barTrack}
+                ariaLabel={row.label}
+              />
               <div
                 className={cn(
                   "mt-2 flex flex-wrap justify-between gap-x-3 text-xs",

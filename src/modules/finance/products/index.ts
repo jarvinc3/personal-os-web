@@ -4,4 +4,8 @@ export {
   buildInstitutionCardFromCatalog,
   type InstitutionCardModel,
 } from "@/src/modules/finance/products/lib/institution-card"
-export { FinanceRingChart } from "./components/ring/ring-chart"
+export { RingCenterContent } from "./components/ring/ring-center"
+export {
+  ringRadialCategories,
+  ringRadialMax,
+} from "./components/ring/ring-radial"

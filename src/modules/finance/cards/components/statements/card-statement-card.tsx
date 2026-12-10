@@ -1,5 +1,6 @@
 "use client"
 
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { CardStatementCycleDates } from "@/src/modules/finance/cards/components/statements/card-statement-cycle-dates"
 import { STATEMENT_CARD_CLASS } from "@/src/modules/finance/cards/components/statements/card-upcoming-cycle-card"
 import {
@@ -76,12 +77,21 @@ export function CardStatementCard({
         </p>
       </div>
 
-      <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
-        <div
-          className="h-full rounded-full bg-success"
-          style={{ width: `${statementProgress(statement)}%` }}
-        />
-      </div>
+      <ProgressChart
+        items={[
+          {
+            label: "Pagado",
+            value: statementProgress(statement),
+            color: "var(--success)",
+          },
+        ]}
+        max={100}
+        showRows={false}
+        totalBarHeight={8}
+        trackColor="var(--muted)"
+        interactive={false}
+        ariaLabel="Pagado del estado de cuenta"
+      />
 
       <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
         <span>

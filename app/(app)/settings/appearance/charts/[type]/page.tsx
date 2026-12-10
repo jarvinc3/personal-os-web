@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
 import { ChartTypeGalleryScreen } from "@/src/modules/galleries/chart-gallery/screens/chart-type-gallery-screen"
-import { isChartGalleryTypeId } from "@/src/modules/galleries/chart-gallery/catalog"
+import { isChartGalleryTypeId } from "@/src/modules/galleries/chart-gallery/catalog/ids"
 import { LoadingView } from "@/src/shared/components/feedback/loading-view"
 
 type ChartTypeGalleryPageProps = {
