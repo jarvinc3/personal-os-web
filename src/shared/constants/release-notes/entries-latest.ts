@@ -4,7 +4,7 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
     version: "0.116.1",
     highlights: [
-      "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle.",
+      "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle, y estabiliza una prueba del agente.",
     ],
   },
   {
