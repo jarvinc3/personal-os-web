@@ -7,10 +7,9 @@ export const attachmentDoc: GalleryComponentMeta = {
   kind: "ui",
   description:
     "Archivo adjunto con media, título, tamaño y acciones de quitar o abrir.",
-  whenToUse:
-    "Un archivo importado o la evidencia de un correo: estado de cuenta, captura o JSON.",
+  whenToUse: "La evidencia de un correo que ya está guardada y solo se lee.",
   whenNotToUse:
-    "Una card de una entidad financiera: cada entidad tiene la suya.",
+    "Elegir o subir un archivo: eso es FileUploader. Una card de una entidad financiera: cada entidad tiene la suya.",
   importPath: "@/src/shared/components/ui/attachment",
   snippet: `import {
   Attachment,
