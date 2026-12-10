@@ -31,6 +31,12 @@ type ContextUsage = {
   status: ContextStatus
 }
 
+const CONTEXT_BAR_COLOR: Record<ContextStatus, string> = {
+  normal: "var(--primary)",
+  warning: "var(--warning)",
+  exhausted: "var(--destructive)",
+}
+
 const ContextUsageContext = createContext<ContextUsage | null>(null)
 
 function useContextUsage(): ContextUsage {
@@ -145,12 +151,7 @@ function ContextContent({
 function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
   const { share, label, status } = useContextUsage()
   const percent = share * 100
-  const barColor =
-    status === "exhausted"
-      ? "var(--destructive)"
-      : status === "warning"
-        ? "var(--warning)"
-        : "var(--primary)"
+  const barColor = CONTEXT_BAR_COLOR[status]
 
   return (
     <div

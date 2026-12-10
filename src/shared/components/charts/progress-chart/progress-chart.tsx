@@ -81,7 +81,7 @@ function ProgressRow({
       <rect
         x={0}
         y={y + 8}
-        width={Math.max((value / maxValue) * WIDTH, 0)}
+        width={Math.max((value / maxValue) * WIDTH * progress, 0)}
         height={barHeight}
         rx={4}
         fill={color}
@@ -95,6 +95,104 @@ function ProgressRow({
     </ChartTooltip>
   ) : (
     row
+  )
+}
+
+function progressTotals(
+  items: ProgressItem[],
+  tweened: number[],
+  max: number | undefined
+) {
+  const total = max ?? (tweened.reduce((sum, value) => sum + value, 0) || 1)
+  return {
+    total,
+    targetTotal: max ?? (items.reduce((sum, item) => sum + item.value, 0) || 1),
+    maxValue: Math.max(1, ...tweened),
+    starts: prefixSums(tweened),
+  }
+}
+
+function progressFrame({
+  showRows,
+  rowCount,
+  totalBarHeight,
+  animate,
+  progress,
+}: {
+  showRows: boolean
+  rowCount: number
+  totalBarHeight: number
+  animate: boolean
+  progress: number
+}) {
+  return {
+    barTop: showRows ? BAR_TOP : 0,
+    height: showRows ? ROWS_TOP + rowCount * ROW_HEIGHT : totalBarHeight,
+    shownProgress: animate ? progress : 1,
+  }
+}
+
+type ProgressTopSegmentProps = {
+  item: ProgressItem
+  index: number
+  count: number
+  start: number
+  length: number
+  barTop: number
+  totalBarHeight: number
+  totalBarRadius: number
+  targetTotal: number
+  unit: string
+  valueFormat: (value: number) => string
+  interactive: boolean
+}
+
+function ProgressTopSegment({
+  item,
+  index,
+  count,
+  start,
+  length,
+  barTop,
+  totalBarHeight,
+  totalBarRadius,
+  targetTotal,
+  unit,
+  valueFormat,
+  interactive,
+}: ProgressTopSegmentProps) {
+  const label = `${valueFormat(item.value)}${unit}`
+  const percent = percentage(item.value, targetTotal)
+  const segmentGap = count > 1 ? 3 : 0
+  const segment = (
+    <rect
+      key={item.label}
+      x={start + (index === 0 ? 0 : segmentGap / 2)}
+      y={barTop}
+      width={Math.max(length - segmentGap, 0)}
+      height={totalBarHeight}
+      rx={totalBarRadius}
+      fill={resolveChartColor(item.color, index)}
+      tabIndex={interactive ? 0 : undefined}
+      role={interactive ? "img" : undefined}
+      aria-hidden={interactive ? undefined : true}
+      aria-label={
+        interactive
+          ? `${item.label}: ${label}, ${Math.round(percent)}%`
+          : undefined
+      }
+    />
+  )
+
+  return interactive ? (
+    <ChartTooltip
+      label={item.label}
+      value={`${label} · ${Math.round(percent)}%`}
+    >
+      {segment}
+    </ChartTooltip>
+  ) : (
+    segment
   )
 }
 
@@ -115,18 +213,20 @@ export function ProgressChart({
   replayKey,
 }: ProgressChartProps) {
   const tweened = useTweened(items.map((item) => item.value))
-  const total = max ?? (tweened.reduce((sum, value) => sum + value, 0) || 1)
-  const maxValue = Math.max(1, ...tweened)
-  const targetTotal =
-    max ?? (items.reduce((sum, item) => sum + item.value, 0) || 1)
+  const { total, targetTotal, maxValue, starts } = progressTotals(
+    items,
+    tweened,
+    max
+  )
   const totalBarRadius = Math.min(totalBarHeight / 2, 7)
-  const barTop = showRows ? BAR_TOP : 0
-  const height = showRows
-    ? ROWS_TOP + items.length * ROW_HEIGHT
-    : totalBarHeight
-  const starts = prefixSums(tweened)
   const progress = useProgress(1000, 0, replayKey)
-  const shownProgress = animate ? progress : 1
+  const { barTop, height, shownProgress } = progressFrame({
+    showRows,
+    rowCount: items.length,
+    totalBarHeight,
+    animate,
+    progress,
+  })
 
   return (
     <ChartSvg
@@ -150,40 +250,22 @@ export function ProgressChart({
       {items.map((item, index) => {
         const start = ((starts[index] ?? 0) / total) * WIDTH * shownProgress
         const length = ((tweened[index] ?? 0) / total) * WIDTH * shownProgress
-        const color = resolveChartColor(item.color, index)
-        const label = `${valueFormat(item.value)}${unit}`
-        const percent = percentage(item.value, targetTotal)
-        const segmentGap = items.length > 1 ? 3 : 0
-
-        const segment = (
-          <rect
+        return (
+          <ProgressTopSegment
             key={item.label}
-            x={start + (index === 0 ? 0 : segmentGap / 2)}
-            y={barTop}
-            width={Math.max(length - segmentGap, 0)}
-            height={totalBarHeight}
-            rx={totalBarRadius}
-            fill={color}
-            tabIndex={interactive ? 0 : undefined}
-            role={interactive ? "img" : undefined}
-            aria-hidden={interactive ? undefined : true}
-            aria-label={
-              interactive
-                ? `${item.label}: ${label}, ${Math.round(percent)}%`
-                : undefined
-            }
+            item={item}
+            index={index}
+            count={items.length}
+            start={start}
+            length={length}
+            barTop={barTop}
+            totalBarHeight={totalBarHeight}
+            totalBarRadius={totalBarRadius}
+            targetTotal={targetTotal}
+            unit={unit}
+            valueFormat={valueFormat}
+            interactive={interactive}
           />
-        )
-        return interactive ? (
-          <ChartTooltip
-            key={item.label}
-            label={item.label}
-            value={`${label} · ${Math.round(percent)}%`}
-          >
-            {segment}
-          </ChartTooltip>
-        ) : (
-          segment
         )
       })}
       {showRows

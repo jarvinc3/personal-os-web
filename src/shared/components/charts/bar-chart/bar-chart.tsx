@@ -2,10 +2,7 @@
 
 import { describeChart } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
-import {
-  chartMax,
-  formatChartValue,
-} from "@/src/shared/components/charts/shared/geometry"
+import { formatChartValue } from "@/src/shared/components/charts/shared/geometry"
 import {
   useProgress,
   useTweened,
@@ -13,15 +10,8 @@ import {
 import type { BarChartProps } from "@/src/shared/components/charts/shared/types"
 
 import { HorizontalBars } from "./bar-horizontal"
-import {
-  BAR_ROW_HEIGHT,
-  BAR_WIDTH,
-  BAR_VERTICAL_HEIGHT,
-  BarYAxis,
-  VerticalBars,
-  VerticalLabels,
-  buildBarColors,
-} from "./bar-parts"
+import { barChartModel } from "./bar-model"
+import { BAR_WIDTH, BarYAxis, VerticalBars, VerticalLabels } from "./bar-parts"
 
 /** Bars in vertical, grouped or horizontal form. */
 export function BarChart({
@@ -47,22 +37,16 @@ export function BarChart({
     items.flatMap((datum) => [datum.value, datum.extra ?? 0])
   )
   const progress = useProgress(900, 0, replayKey)
-  const horizontal = variant === "horizontal"
-  const height = horizontal
-    ? items.length * BAR_ROW_HEIGHT + 4
-    : BAR_VERTICAL_HEIGHT
-  const colors = buildBarColors(items, seriesColors)
-  const scaled = flat.map((value) => value * progress)
-  const dataMax = Math.max(
-    1,
-    ...items.map((datum) => {
-      return variant === "grouped"
-        ? Math.max(datum.value, datum.extra ?? 0)
-        : datum.value + (datum.extra ?? 0)
-    })
+  const { horizontal, dataMax, maxValue, left, height, colors } = barChartModel(
+    {
+      items,
+      variant,
+      showYAxis,
+      yAxisWidth,
+      seriesColors,
+    }
   )
-  const maxValue = showYAxis ? dataMax : chartMax([dataMax], 1.08)
-  const left = 12 + (showYAxis ? yAxisWidth : 0)
+  const scaled = flat.map((value) => value * progress)
 
   return (
     <ChartSvg

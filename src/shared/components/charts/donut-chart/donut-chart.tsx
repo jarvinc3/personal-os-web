@@ -5,7 +5,7 @@ import type { ReactElement, ReactNode } from "react"
 import { progressLabel } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
-import { TAU, prefixSums } from "@/src/shared/components/charts/shared/geometry"
+import { TAU } from "@/src/shared/components/charts/shared/geometry"
 import { ChartLegend } from "@/src/shared/components/charts/shared/legend"
 import {
   useProgress,
@@ -17,6 +17,8 @@ import type {
   DonutChartProps,
 } from "@/src/shared/components/charts/shared/types"
 import { cn } from "@/src/shared/lib/utils"
+
+import { donutLabel, donutTotals } from "./donut-model"
 
 type DonutSegmentProps = {
   item: ChartDatum
@@ -210,18 +212,11 @@ export function DonutChart({
   const radius = centerPoint - thickness / 2 - 8
   const circumference = TAU * radius
   const tweened = useTweened(items.map((item) => item.value))
-  const total = max ?? (tweened.reduce((sum, value) => sum + value, 0) || 1)
-  const targetTotal =
-    max ?? (items.reduce((sum, item) => sum + item.value, 0) || 1)
-  const starts = prefixSums(tweened)
+  const { total, targetTotal, starts } = donutTotals(items, tweened, max)
   const progress = useProgress(1000, 0, replayKey)
   const shownProgress = animate ? progress : 1
   const inset = gap / 2 + thickness / 2
-  const label =
-    ariaLabel ??
-    `Dona segmentada. ${items
-      .map((item) => `${item.label} ${progressLabel(item.value, targetTotal)}`)
-      .join(", ")}.`
+  const label = donutLabel(items, targetTotal, ariaLabel)
   const segments = (
     <DonutSegments
       items={items}
