@@ -48,7 +48,13 @@ function RadialRow({
 }: RadialRowProps) {
   const progress = useProgress(1100, delay, replayKey)
   const pad = (thickness / 2 + SEGMENT_GAP_PX / 2) / radius
-  const track = arcPath(CENTER, CENTER, radius, START + pad, START + SPAN - pad)
+  const track = arcPath({
+    centerX: CENTER,
+    centerY: CENTER,
+    radius,
+    startAngle: START + pad,
+    endAngle: START + SPAN - pad,
+  })
   const starts = prefixSums(values)
   const rows = category.segments.map((segment, index) => ({
     label: segment.label,
@@ -90,7 +96,13 @@ function RadialRow({
             value={`${valueFormat(values[index] ?? 0)}`}
           >
             <path
-              d={arcPath(CENTER, CENTER, radius, start, end)}
+              d={arcPath({
+                centerX: CENTER,
+                centerY: CENTER,
+                radius,
+                startAngle: start,
+                endAngle: end,
+              })}
               fill="none"
               stroke={color}
               strokeWidth={thickness}

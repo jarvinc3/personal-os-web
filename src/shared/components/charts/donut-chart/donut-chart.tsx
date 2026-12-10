@@ -1,5 +1,8 @@
 "use client"
 
+import type { ReactNode } from "react"
+
+import { progressLabel } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
 import { TAU, prefixSums } from "@/src/shared/components/charts/shared/geometry"
@@ -9,9 +12,114 @@ import {
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
 import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
-import type { DonutChartProps } from "@/src/shared/components/charts/shared/types"
-import { progressLabel } from "@/src/shared/components/charts/shared/accessibility"
+import type {
+  ChartDatum,
+  DonutChartProps,
+} from "@/src/shared/components/charts/shared/types"
 import { cn } from "@/src/shared/lib/utils"
+
+type DonutSegmentProps = {
+  item: ChartDatum
+  index: number
+  center: number
+  radius: number
+  circumference: number
+  start: number
+  length: number
+  inset: number
+  gap: number
+  thickness: number
+  progress: number
+  targetTotal: number
+  valueFormat?: (value: number) => string
+}
+
+function DonutSegment({
+  item,
+  index,
+  center,
+  radius,
+  circumference,
+  start,
+  length,
+  inset,
+  gap,
+  thickness,
+  progress,
+  targetTotal,
+  valueFormat,
+}: DonutSegmentProps) {
+  const percent = progressLabel(item.value, targetTotal)
+  const dash = Math.max(length * progress - gap - thickness, 0)
+
+  return (
+    <ChartTooltip
+      label={item.label}
+      value={valueFormat ? valueFormat(item.value) : percent}
+    >
+      <circle
+        cx={center}
+        cy={center}
+        r={radius}
+        fill="none"
+        stroke={resolveChartColor(item.color, index)}
+        strokeWidth={thickness}
+        strokeLinecap="round"
+        strokeDasharray={`${dash} ${circumference}`}
+        strokeDashoffset={-(start + inset)}
+        transform={`rotate(-90 ${center} ${center})`}
+        tabIndex={0}
+        role="img"
+        aria-label={`${item.label}: ${percent}`}
+      />
+    </ChartTooltip>
+  )
+}
+
+function DonutCenter({
+  center,
+  showLegend,
+  total,
+}: {
+  center?: ReactNode
+  showLegend: boolean
+  total: number
+}) {
+  if (!center && !showLegend) {
+    return null
+  }
+  return (
+    <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-center">
+      {center ?? (
+        <span className="text-[22px] font-medium tabular-nums">
+          {Math.round(total)}
+        </span>
+      )}
+    </span>
+  )
+}
+
+function DonutLegend({
+  items,
+  targetTotal,
+  valueFormat,
+}: {
+  items: ChartDatum[]
+  targetTotal: number
+  valueFormat?: (value: number) => string
+}) {
+  return (
+    <ChartLegend
+      items={items.map((item, index) => ({
+        label: item.label,
+        color: resolveChartColor(item.color, index),
+        value: valueFormat
+          ? valueFormat(item.value)
+          : progressLabel(item.value, targetTotal),
+      }))}
+    />
+  )
+}
 
 /** Segmented donut; with `max` and no legend it becomes a progress ring. */
 export function DonutChart({
@@ -63,57 +171,38 @@ export function DonutChart({
             />
           ) : null}
           {items.map((item, index) => {
-            const color = resolveChartColor(item.color, index)
-            const rawValue = tweened[index] ?? 0
-            const start = ((starts[index] ?? 0) / total) * circumference
-            const length = (rawValue / total) * circumference
-            const dash = Math.max(length * progress - gap - thickness, 0)
-            const percent = progressLabel(item.value, targetTotal)
-
+            const length = ((tweened[index] ?? 0) / total) * circumference
             return (
-              <ChartTooltip
+              <DonutSegment
                 key={item.label}
-                label={item.label}
-                value={valueFormat ? valueFormat(item.value) : percent}
-              >
-                <circle
-                  cx={centerPoint}
-                  cy={centerPoint}
-                  r={radius}
-                  fill="none"
-                  stroke={color}
-                  strokeWidth={thickness}
-                  strokeLinecap="round"
-                  strokeDasharray={`${dash} ${circumference}`}
-                  strokeDashoffset={-(start + inset)}
-                  transform={`rotate(-90 ${centerPoint} ${centerPoint})`}
-                  tabIndex={0}
-                  role="img"
-                  aria-label={`${item.label}: ${percent}`}
-                />
-              </ChartTooltip>
+                item={item}
+                index={index}
+                center={centerPoint}
+                radius={radius}
+                circumference={circumference}
+                start={((starts[index] ?? 0) / total) * circumference}
+                length={length}
+                inset={inset}
+                gap={gap}
+                thickness={thickness}
+                progress={progress}
+                targetTotal={targetTotal}
+                valueFormat={valueFormat}
+              />
             )
           })}
         </ChartSvg>
-        {(center ?? showLegend) ? (
-          <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-center">
-            {center ?? (
-              <span className="text-[22px] font-medium tabular-nums">
-                {Math.round(targetTotal)}
-              </span>
-            )}
-          </span>
-        ) : null}
+        <DonutCenter
+          center={center}
+          showLegend={showLegend}
+          total={targetTotal}
+        />
       </div>
       {showLegend ? (
-        <ChartLegend
-          items={items.map((item, index) => ({
-            label: item.label,
-            color: resolveChartColor(item.color, index),
-            value: valueFormat
-              ? valueFormat(item.value)
-              : progressLabel(item.value, targetTotal),
-          }))}
+        <DonutLegend
+          items={items}
+          targetTotal={targetTotal}
+          valueFormat={valueFormat}
         />
       ) : null}
     </div>

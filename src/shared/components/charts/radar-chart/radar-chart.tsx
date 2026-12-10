@@ -39,7 +39,12 @@ function RadarAxes({
           key={fraction}
           points={pointsAttribute(
             axes.map((_, index) =>
-              polar(radius * fraction, angleAt(index), center, center)
+              polar({
+                radius: radius * fraction,
+                angle: angleAt(index),
+                centerX: center,
+                centerY: center,
+              })
             )
           )}
           fill="none"
@@ -48,13 +53,18 @@ function RadarAxes({
         />
       ))}
       {axes.map((axis, index) => {
-        const [axisX, axisY] = polar(radius, angleAt(index), center, center)
-        const [labelX, labelY] = polar(
-          radius + 14,
-          angleAt(index),
-          center,
-          center
-        )
+        const [axisX, axisY] = polar({
+          radius,
+          angle: angleAt(index),
+          centerX: center,
+          centerY: center,
+        })
+        const [labelX, labelY] = polar({
+          radius: radius + 14,
+          angle: angleAt(index),
+          centerX: center,
+          centerY: center,
+        })
         return (
           <g key={axis}>
             <line
@@ -105,14 +115,14 @@ function RadarHits({
         value={valueFormat ? valueFormat(value) : `${Math.round(value)}`}
       >
         <path
-          d={sectorPath(
-            center,
-            center,
-            0,
-            radius + 10,
-            angleAt(index) - Math.PI / Math.max(axes.length, 1),
-            angleAt(index) + Math.PI / Math.max(axes.length, 1)
-          )}
+          d={sectorPath({
+            centerX: center,
+            centerY: center,
+            innerRadius: 0,
+            outerRadius: radius + 10,
+            startAngle: angleAt(index) - Math.PI / Math.max(axes.length, 1),
+            endAngle: angleAt(index) + Math.PI / Math.max(axes.length, 1),
+          })}
           fill="transparent"
           tabIndex={0}
           role="img"
@@ -163,7 +173,12 @@ export function RadarChart({
       <polygon
         points={pointsAttribute(
           shown.map((value, index) =>
-            polar(radius * value, angleAt(index), center, center)
+            polar({
+              radius: radius * value,
+              angle: angleAt(index),
+              centerX: center,
+              centerY: center,
+            })
           )
         )}
         fill={stroke}
@@ -173,12 +188,12 @@ export function RadarChart({
         strokeLinejoin="round"
       />
       {shown.map((value, index) => {
-        const [pointX, pointY] = polar(
-          radius * value,
-          angleAt(index),
-          center,
-          center
-        )
+        const [pointX, pointY] = polar({
+          radius: radius * value,
+          angle: angleAt(index),
+          centerX: center,
+          centerY: center,
+        })
         return (
           <circle
             key={axes[index]}

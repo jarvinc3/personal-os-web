@@ -28,12 +28,17 @@ export function describeChart(
   return `${title}. ${joinValues(items, unit)}.`
 }
 
-export function describeSeries(
-  title: string,
-  labels: readonly string[],
-  series: readonly ChartSeries[],
-  unit = ""
-): string {
+export function describeSeries({
+  title,
+  labels,
+  series,
+  unit = "",
+}: {
+  title: string
+  labels: readonly string[]
+  series: readonly ChartSeries[]
+  unit?: string
+}): string {
   if (labels.length === 0 || series.length === 0) {
     return `${title}. Sin datos.`
   }
@@ -49,12 +54,17 @@ export function describeSeries(
   return `${title}. ${values.join(". ")}.`
 }
 
-export function describeMatrix(
-  title: string,
-  rows: readonly string[],
-  cols: readonly string[],
+export function describeMatrix({
+  title,
+  rows,
+  cols,
+  values,
+}: {
+  title: string
+  rows: readonly string[]
+  cols: readonly string[]
   values: readonly (readonly number[])[]
-): string {
+}): string {
   const flat = values.flat().filter(Number.isFinite)
   if (flat.length === 0) {
     return `${title}. Sin datos.`

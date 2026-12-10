@@ -13,12 +13,17 @@ import {
 import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type { LiquidChartProps } from "@/src/shared/components/charts/shared/types"
 
-function wavePath(
-  size: number,
-  levelY: number,
-  phase: number,
+function wavePath({
+  size,
+  levelY,
+  phase,
+  amplitude,
+}: {
+  size: number
+  levelY: number
+  phase: number
   amplitude: number
-): string {
+}): string {
   let path = `M0 ${levelY}`
   for (let pointX = 0; pointX <= size; pointX += 4) {
     const pointY = levelY + amplitude * Math.sin(pointX * 0.05 + phase)
@@ -44,8 +49,13 @@ export function LiquidChart({
   const level = clamp(tweened / 100) * fill
   const levelY = size * 0.95 - level * size * 0.9
   const phase = clock / 500
-  const water = wavePath(size, levelY, phase, 5)
-  const surface = wavePath(size, levelY + 4, phase + 2, 5)
+  const water = wavePath({ size, levelY, phase, amplitude: 5 })
+  const surface = wavePath({
+    size,
+    levelY: levelY + 4,
+    phase: phase + 2,
+    amplitude: 5,
+  })
   const label = `${Math.round(tweened * fill)}%`
   const textProps = {
     x: center,

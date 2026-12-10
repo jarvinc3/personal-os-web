@@ -75,7 +75,13 @@ function RadialGridCell({
         />
         {fraction > 0.001 ? (
           <path
-            d={arcPath(centerX, centerY, RADIUS, -Math.PI / 2, end)}
+            d={arcPath({
+              centerX,
+              centerY,
+              radius: RADIUS,
+              startAngle: -Math.PI / 2,
+              endAngle: end,
+            })}
             fill="none"
             stroke={color}
             strokeWidth={THICKNESS}

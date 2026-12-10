@@ -32,8 +32,18 @@ describe("clamp", () => {
 
 describe("polar", () => {
   it("starts at the top and moves clockwise", () => {
-    const [topX, topY] = polar(10, -Math.PI / 2, 50, 50)
-    const [rightX, rightY] = polar(10, 0, 50, 50)
+    const [topX, topY] = polar({
+      radius: 10,
+      angle: -Math.PI / 2,
+      centerX: 50,
+      centerY: 50,
+    })
+    const [rightX, rightY] = polar({
+      radius: 10,
+      angle: 0,
+      centerX: 50,
+      centerY: 50,
+    })
 
     assert.ok(Math.abs(topX - 50) < 0.0001)
     assert.ok(Math.abs(topY - 40) < 0.0001)
@@ -52,19 +62,62 @@ describe("textAnchorFor", () => {
 
 describe("arcPath", () => {
   it("draws a short arc and flags a long one", () => {
-    assert.match(arcPath(50, 50, 20, 0, Math.PI / 2), /A20 20 0 0 1/)
-    assert.match(arcPath(50, 50, 20, 0, Math.PI * 1.5), /A20 20 0 1 1/)
+    assert.match(
+      arcPath({
+        centerX: 50,
+        centerY: 50,
+        radius: 20,
+        startAngle: 0,
+        endAngle: Math.PI / 2,
+      }),
+      /A20 20 0 0 1/
+    )
+    assert.match(
+      arcPath({
+        centerX: 50,
+        centerY: 50,
+        radius: 20,
+        startAngle: 0,
+        endAngle: Math.PI * 1.5,
+      }),
+      /A20 20 0 1 1/
+    )
   })
 
   it("returns an empty path for a zero sweep", () => {
-    assert.equal(arcPath(50, 50, 20, 1, 1), "")
-    assert.equal(arcPath(50, 50, 0, 0, 1), "")
+    assert.equal(
+      arcPath({
+        centerX: 50,
+        centerY: 50,
+        radius: 20,
+        startAngle: 1,
+        endAngle: 1,
+      }),
+      ""
+    )
+    assert.equal(
+      arcPath({
+        centerX: 50,
+        centerY: 50,
+        radius: 0,
+        startAngle: 0,
+        endAngle: 1,
+      }),
+      ""
+    )
   })
 })
 
 describe("sectorPath", () => {
   it("closes the annular sector", () => {
-    const path = sectorPath(50, 50, 20, 40, 0, Math.PI / 2)
+    const path = sectorPath({
+      centerX: 50,
+      centerY: 50,
+      innerRadius: 20,
+      outerRadius: 40,
+      startAngle: 0,
+      endAngle: Math.PI / 2,
+    })
 
     assert.match(path, /^M/)
     assert.match(path, /A40 40 0 0 1/)
@@ -75,7 +128,14 @@ describe("sectorPath", () => {
 
 describe("roundSector", () => {
   it("keeps the path closed and finite", () => {
-    const path = roundSector(50, 20, 40, 0, Math.PI / 3, 8)
+    const path = roundSector({
+      center: 50,
+      innerRadius: 20,
+      outerRadius: 40,
+      startAngle: 0,
+      endAngle: Math.PI / 3,
+      cornerRadius: 8,
+    })
 
     assert.match(path, /^M/)
     assert.match(path, /Z$/)
@@ -83,7 +143,14 @@ describe("roundSector", () => {
   })
 
   it("caps the corner instead of flipping the inner arc", () => {
-    const path = roundSector(50, 39, 40, 0, 0.001, 20)
+    const path = roundSector({
+      center: 50,
+      innerRadius: 39,
+      outerRadius: 40,
+      startAngle: 0,
+      endAngle: 0.001,
+      cornerRadius: 20,
+    })
 
     assert.doesNotMatch(path, /NaN/)
   })

@@ -250,12 +250,17 @@ export const CATS = ["Video", "Redes", "Audio", "Mensajería", "Juegos"]
 export const CAT_VALUE = [240, 120, 80, 60, 150]
 export const CAT_EXTRA = [60, 40, 30, 20, 50]
 
-export const genMat = (
-  rows: string[],
-  cols: string[],
-  version: number,
+export const genMat = ({
+  rows,
+  cols,
+  version,
+  seed,
+}: {
+  rows: string[]
+  cols: string[]
+  version: number
   seed: number
-) =>
+}) =>
   rows.map((_, rowIndex) =>
     cols.map((_, columnIndex) =>
       dec(

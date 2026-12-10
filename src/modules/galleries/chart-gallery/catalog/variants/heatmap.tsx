@@ -32,7 +32,12 @@ export const heatmapEntry: ChartGalleryEntry = {
         <HeatmapChart
           rows={ROWS7}
           cols={HOURS12}
-          values={genMat(ROWS7, HOURS12, dataVersion, 0)}
+          values={genMat({
+            rows: ROWS7,
+            cols: HOURS12,
+            version: dataVersion,
+            seed: 0,
+          })}
           color={PALETTE.blue}
           replayKey={replayKey}
         />
@@ -46,7 +51,12 @@ export const heatmapEntry: ChartGalleryEntry = {
         <HeatmapChart
           rows={["Semana"]}
           cols={DAYS}
-          values={genMat(["Semana"], DAYS, dataVersion, 2)}
+          values={genMat({
+            rows: ["Semana"],
+            cols: DAYS,
+            version: dataVersion,
+            seed: 2,
+          })}
           color={PALETTE.aqua}
           replayKey={replayKey}
         />
@@ -60,7 +70,12 @@ export const heatmapEntry: ChartGalleryEntry = {
         <HeatmapChart
           rows={SEMANAS}
           cols={DAYS}
-          values={genMat(SEMANAS, DAYS, dataVersion, 4)}
+          values={genMat({
+            rows: SEMANAS,
+            cols: DAYS,
+            version: dataVersion,
+            seed: 4,
+          })}
           color={PALETTE.orange}
           replayKey={replayKey}
         />
@@ -74,7 +89,12 @@ export const heatmapEntry: ChartGalleryEntry = {
         <HeatmapChart
           rows={ANIOS}
           cols={MESES12}
-          values={genMat(ANIOS, MESES12, dataVersion, 6)}
+          values={genMat({
+            rows: ANIOS,
+            cols: MESES12,
+            version: dataVersion,
+            seed: 6,
+          })}
           color={PALETTE.violet}
           replayKey={replayKey}
         />

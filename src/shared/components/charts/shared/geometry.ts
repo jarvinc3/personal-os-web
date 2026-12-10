@@ -12,12 +12,19 @@ export function roundCoordinate(value: number): number {
   return Math.round(value * 1000) / 1000
 }
 
-export function polar(
-  radius: number,
-  angle: number,
-  centerX: number,
+export type PolarInput = {
+  radius: number
+  angle: number
+  centerX: number
   centerY: number
-): [number, number] {
+}
+
+export function polar({
+  radius,
+  angle,
+  centerX,
+  centerY,
+}: PolarInput): [number, number] {
   return [
     roundCoordinate(centerX + radius * Math.cos(angle)),
     roundCoordinate(centerY + radius * Math.sin(angle)),
@@ -34,29 +41,48 @@ export function textAnchorFor(cosine: number): "start" | "middle" | "end" {
   return "middle"
 }
 
-/** Annular sector without corner rounding. */
-export function sectorPath(
-  centerX: number,
-  centerY: number,
-  innerRadius: number,
-  outerRadius: number,
-  startAngle: number,
+export type SectorPathInput = {
+  centerX: number
+  centerY: number
+  innerRadius: number
+  outerRadius: number
+  startAngle: number
   endAngle: number
-): string {
-  const [startOuterX, startOuterY] = polar(
-    outerRadius,
-    startAngle,
+}
+
+/** Annular sector without corner rounding. */
+export function sectorPath({
+  centerX,
+  centerY,
+  innerRadius,
+  outerRadius,
+  startAngle,
+  endAngle,
+}: SectorPathInput): string {
+  const [startOuterX, startOuterY] = polar({
+    radius: outerRadius,
+    angle: startAngle,
     centerX,
-    centerY
-  )
-  const [endOuterX, endOuterY] = polar(outerRadius, endAngle, centerX, centerY)
-  const [endInnerX, endInnerY] = polar(innerRadius, endAngle, centerX, centerY)
-  const [startInnerX, startInnerY] = polar(
-    innerRadius,
-    startAngle,
+    centerY,
+  })
+  const [endOuterX, endOuterY] = polar({
+    radius: outerRadius,
+    angle: endAngle,
     centerX,
-    centerY
-  )
+    centerY,
+  })
+  const [endInnerX, endInnerY] = polar({
+    radius: innerRadius,
+    angle: endAngle,
+    centerX,
+    centerY,
+  })
+  const [startInnerX, startInnerY] = polar({
+    radius: innerRadius,
+    angle: startAngle,
+    centerX,
+    centerY,
+  })
   const largeArc = endAngle - startAngle > Math.PI ? 1 : 0
 
   return [
@@ -69,36 +95,58 @@ export function sectorPath(
   ].join("")
 }
 
-/** Open arc along a circle. Returns an empty path for a zero sweep. */
-export function arcPath(
-  centerX: number,
-  centerY: number,
-  radius: number,
-  startAngle: number,
+export type ArcPathInput = {
+  centerX: number
+  centerY: number
+  radius: number
+  startAngle: number
   endAngle: number
-): string {
+}
+
+/** Open arc along a circle. Returns an empty path for a zero sweep. */
+export function arcPath({
+  centerX,
+  centerY,
+  radius,
+  startAngle,
+  endAngle,
+}: ArcPathInput): string {
   if (endAngle <= startAngle || radius <= 0) {
     return ""
   }
-  const [startX, startY] = polar(radius, startAngle, centerX, centerY)
-  const [endX, endY] = polar(radius, endAngle, centerX, centerY)
+  const [startX, startY] = polar({
+    radius,
+    angle: startAngle,
+    centerX,
+    centerY,
+  })
+  const [endX, endY] = polar({ radius, angle: endAngle, centerX, centerY })
   const largeArc = endAngle - startAngle > Math.PI ? 1 : 0
 
   return `M${startX} ${startY}A${radius} ${radius} 0 ${largeArc} 1 ${endX} ${endY}`
+}
+
+export type RoundSectorInput = {
+  center: number
+  innerRadius: number
+  outerRadius: number
+  startAngle: number
+  endAngle: number
+  cornerRadius: number
 }
 
 /**
  * Annular sector with rounded corners. Every corner radius is capped by the
  * sector width so the inner arc never flips.
  */
-export function roundSector(
-  center: number,
-  innerRadius: number,
-  outerRadius: number,
-  startAngle: number,
-  endAngle: number,
-  cornerRadius: number
-): string {
+export function roundSector({
+  center,
+  innerRadius,
+  outerRadius,
+  startAngle,
+  endAngle,
+  cornerRadius,
+}: RoundSectorInput): string {
   const span = endAngle - startAngle
   const outerCorner = Math.max(
     0.5,
@@ -117,7 +165,7 @@ export function roundSector(
     )
   )
   const point = (radius: number, angle: number) =>
-    polar(radius, angle, center, center).join(" ")
+    polar({ radius, angle, centerX: center, centerY: center }).join(" ")
 
   return (
     `M${point(innerRadius + innerCorner, startAngle)}` +

@@ -36,7 +36,10 @@ export function HeatmapChart({
   return (
     <ChartSvg
       viewBox={`0 0 ${width} ${height}`}
-      label={ariaLabel ?? describeMatrix("Mapa de calor", rows, cols, values)}
+      label={
+        ariaLabel ??
+        describeMatrix({ title: "Mapa de calor", rows, cols, values })
+      }
       className={className}
     >
       {cols.map((column, columnIndex) => (

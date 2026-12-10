@@ -68,7 +68,13 @@ export function GaugeChart({
             value={`${valueFormat(zone.to)} de ${valueFormat(max)}`}
           >
             <path
-              d={arcPath(CENTER_X, CENTER_Y, RADIUS, start, end)}
+              d={arcPath({
+                centerX: CENTER_X,
+                centerY: CENTER_Y,
+                radius: RADIUS,
+                startAngle: start,
+                endAngle: end,
+              })}
               fill="none"
               stroke={zoneColor}
               strokeWidth={isActive ? STROKE + 4 : STROKE}
@@ -88,13 +94,13 @@ export function GaugeChart({
         value={`${valueFormat(value)} de ${valueFormat(max)}`}
       >
         <path
-          d={arcPath(
-            CENTER_X,
-            CENTER_Y,
-            RADIUS,
-            Math.PI,
-            Math.PI + Math.max(fraction * progress * Math.PI, 0.001)
-          )}
+          d={arcPath({
+            centerX: CENTER_X,
+            centerY: CENTER_Y,
+            radius: RADIUS,
+            startAngle: Math.PI,
+            endAngle: Math.PI + Math.max(fraction * progress * Math.PI, 0.001),
+          })}
           fill="none"
           stroke={stroke}
           strokeWidth={STROKE}

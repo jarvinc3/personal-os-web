@@ -115,8 +115,8 @@ export function VerticalBars({
       seriesLabels,
       unit,
       valueFormat,
-      baseValue,
-      capValue,
+      baseValue: datum.value,
+      capValue: datum.extra ?? 0,
     })
 
     return (
@@ -229,10 +229,10 @@ export function HorizontalBars({
       seriesLabels,
       unit,
       valueFormat,
-      baseValue,
-      capValue,
+      baseValue: datum.value,
+      capValue: datum.extra ?? 0,
     })
-    const total = baseValue + capValue
+    const total = datum.value + (datum.extra ?? 0)
 
     return (
       <ChartTooltip key={datum.label} label={datum.label} rows={rows}>

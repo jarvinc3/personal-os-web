@@ -59,25 +59,25 @@ function RoseWedge({
         aria-label={`${datum.label}: ${Math.round(value)}`}
       >
         <path
-          d={sectorPath(
-            center,
-            center,
-            INNER_RADIUS,
+          d={sectorPath({
+            centerX: center,
+            centerY: center,
+            innerRadius: INNER_RADIUS,
             outerRadius,
             startAngle,
-            endAngle
-          )}
+            endAngle,
+          })}
           fill="transparent"
         />
         <path
-          d={sectorPath(
-            center,
-            center,
-            INNER_RADIUS,
-            INNER_RADIUS + (radius - INNER_RADIUS) * progress,
+          d={sectorPath({
+            centerX: center,
+            centerY: center,
+            innerRadius: INNER_RADIUS,
+            outerRadius: INNER_RADIUS + (radius - INNER_RADIUS) * progress,
             startAngle,
-            endAngle
-          )}
+            endAngle,
+          })}
           fill={color}
           fillOpacity={0.9}
         />
@@ -125,12 +125,12 @@ export function RoseChart({
       {items.map((datum, index) => {
         const start = TOP_ANGLE + index * slice + 0.03
         const end = start + slice - 0.06
-        const [labelX, labelY] = polar(
-          outerRadius + 14,
-          start + slice / 2 - 0.03,
-          center,
-          center
-        )
+        const [labelX, labelY] = polar({
+          radius: outerRadius + 14,
+          angle: start + slice / 2 - 0.03,
+          centerX: center,
+          centerY: center,
+        })
         return (
           <g key={datum.label}>
             <RoseWedge

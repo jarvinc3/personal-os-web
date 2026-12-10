@@ -244,7 +244,7 @@ export function SeriesChart({
   return (
     <ChartSvg
       viewBox={`0 0 ${WIDTH} ${height}`}
-      label={ariaLabel ?? describeSeries(title, labels, series, unit)}
+      label={ariaLabel ?? describeSeries({ title, labels, series, unit })}
       className={className}
     >
       <defs>

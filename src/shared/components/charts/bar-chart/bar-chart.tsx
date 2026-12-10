@@ -1,5 +1,6 @@
 "use client"
 
+import { describeChart } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { formatChartValue } from "@/src/shared/components/charts/shared/geometry"
 import {
@@ -46,7 +47,17 @@ export function BarChart({
   return (
     <ChartSvg
       viewBox={`0 0 ${BAR_WIDTH} ${height}`}
-      label={ariaLabel ?? "Gráfica de barras"}
+      label={
+        ariaLabel ??
+        describeChart(
+          "Gráfica de barras",
+          items.map((item) => ({
+            label: item.label,
+            value: item.value + (item.extra ?? 0),
+          })),
+          unit
+        )
+      }
       className={className}
     >
       {horizontal ? (

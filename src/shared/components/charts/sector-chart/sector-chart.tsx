@@ -49,19 +49,33 @@ function SectorPetal({
   const from = startAngle + gapAngle
   const to = endAngle - gapAngle
   const corner = 20
-  const shell = roundSector(center, innerRadius, outerRadius, from, to, corner)
+  const shell = roundSector({
+    center,
+    innerRadius,
+    outerRadius,
+    startAngle: from,
+    endAngle: to,
+    cornerRadius: corner,
+  })
   const outer = Math.max(
     innerRadius +
       (outerRadius - 8 - innerRadius) * clamp(value / max) * progress,
     innerRadius + 1
   )
-  const fill = roundSector(center, innerRadius, outer, from, to, corner)
-  const [labelX, labelY] = polar(
-    innerRadius + (outerRadius - innerRadius) * 0.5,
-    (from + to) / 2,
+  const fill = roundSector({
     center,
-    center
-  )
+    innerRadius,
+    outerRadius: outer,
+    startAngle: from,
+    endAngle: to,
+    cornerRadius: corner,
+  })
+  const [labelX, labelY] = polar({
+    radius: innerRadius + (outerRadius - innerRadius) * 0.5,
+    angle: (from + to) / 2,
+    centerX: center,
+    centerY: center,
+  })
   const color = resolveChartColor(datum.color, index)
 
   return (
