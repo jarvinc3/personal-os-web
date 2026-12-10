@@ -1812,7 +1812,8 @@ export type paths = {
         get: operations["MerchantsController_get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Borra el comercio y lo guarda en la papelera */
+        delete: operations["MerchantsController_remove"];
         options?: never;
         head?: never;
         /** Renombra un comercio o define su categoría y logo */
@@ -1849,6 +1850,23 @@ export type paths = {
         post: operations["MerchantsController_dismissDuplicate"];
         /** Revierte el descarte de un par de comercios */
         delete: operations["MerchantsController_undoDismissDuplicate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/finance/merchants/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Devuelve el comercio desde la papelera */
+        post: operations["MerchantsController_restore"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -6855,7 +6873,7 @@ export type components = {
         };
         PendingDeletionResponseDto: {
             /** @enum {string} */
-            type: "account" | "budget" | "card" | "category" | "institution" | "loan" | "receivable" | "reconciliation" | "savingsGoal" | "transaction";
+            type: "account" | "budget" | "card" | "category" | "institution" | "loan" | "merchant" | "receivable" | "reconciliation" | "savingsGoal" | "transaction";
             id: string;
             label: string;
             logoUrl: string | null;
@@ -10019,6 +10037,27 @@ export interface operations {
             };
         };
     };
+    MerchantsController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponseDto"];
+                };
+            };
+        };
+    };
     MerchantsController_update: {
         parameters: {
             query?: never;
@@ -10105,6 +10144,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MerchantDuplicateDismissResponseDto"];
+                };
+            };
+        };
+    };
+    MerchantsController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SuccessResponseDto"];
                 };
             };
         };
