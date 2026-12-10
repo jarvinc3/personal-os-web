@@ -401,6 +401,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/intelligence/admin/ai-costs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Costo de IA por usuario, tarea y conversación (solo ADMIN) */
+        get: operations["AiCostReportController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/intelligence/email/product-proposals/discover": {
         parameters: {
             query?: never;
@@ -3737,6 +3754,127 @@ export type components = {
             scopes: string[];
             /** @enum {string} */
             status: "ready" | "missing_oauth_configuration";
+        };
+        AiCostRangeDto: {
+            /** @example 2026-11-01 */
+            from: string;
+            /** @example 2026-11-30 */
+            to: string;
+            /**
+             * @description from pedido, antes de recortar por retención
+             * @example 2026-11-01
+             */
+            requestedFrom: string;
+            /** @example 30 */
+            days: number;
+            /** @example 90 */
+            retentionDays: number;
+            /**
+             * @description true cuando from se recortó a la retención
+             * @example false
+             */
+            truncated: boolean;
+        };
+        AiCostTotalsDto: {
+            /** @example 12 */
+            calls: number;
+            /** @example 2 */
+            failedCalls: number;
+            /** @example 1200 */
+            inputTokens: number;
+            /** @example 300 */
+            outputTokens: number;
+            /**
+             * @description Costo conocido; las llamadas sin costo no se estiman
+             * @example 0.00042
+             */
+            costUsd: number;
+            /**
+             * @description Llamadas sin cost_usd; no suman al costo
+             * @example 1
+             */
+            unknownCostCalls: number;
+            /** @example 0.000014 */
+            averageDailyCostUsd: number;
+            /**
+             * @description Costo conocido por día y por usuario con llamadas
+             * @example 0.000007
+             */
+            averageDailyCostPerUserUsd: number;
+        };
+        AiCostUserDto: {
+            /** @example 12 */
+            calls: number;
+            /** @example 2 */
+            failedCalls: number;
+            /** @example 1200 */
+            inputTokens: number;
+            /** @example 300 */
+            outputTokens: number;
+            /**
+             * @description Costo conocido; las llamadas sin costo no se estiman
+             * @example 0.00042
+             */
+            costUsd: number;
+            /**
+             * @description Llamadas sin cost_usd; no suman al costo
+             * @example 1
+             */
+            unknownCostCalls: number;
+            userId: string;
+            /** @example 0.000014 */
+            averageDailyCostUsd: number;
+        };
+        AiCostTaskDto: {
+            /** @example 12 */
+            calls: number;
+            /** @example 2 */
+            failedCalls: number;
+            /** @example 1200 */
+            inputTokens: number;
+            /** @example 300 */
+            outputTokens: number;
+            /**
+             * @description Costo conocido; las llamadas sin costo no se estiman
+             * @example 0.00042
+             */
+            costUsd: number;
+            /**
+             * @description Llamadas sin cost_usd; no suman al costo
+             * @example 1
+             */
+            unknownCostCalls: number;
+            /** @example AI_CHAT */
+            task: string;
+        };
+        AiCostConversationDto: {
+            /** @example 12 */
+            calls: number;
+            /** @example 2 */
+            failedCalls: number;
+            /** @example 1200 */
+            inputTokens: number;
+            /** @example 300 */
+            outputTokens: number;
+            /**
+             * @description Costo conocido; las llamadas sin costo no se estiman
+             * @example 0.00042
+             */
+            costUsd: number;
+            /**
+             * @description Llamadas sin cost_usd; no suman al costo
+             * @example 1
+             */
+            unknownCostCalls: number;
+            conversationId: string;
+            userId: string;
+        };
+        AiCostReportDto: {
+            range: components["schemas"]["AiCostRangeDto"];
+            totals: components["schemas"]["AiCostTotalsDto"];
+            byUser: components["schemas"]["AiCostUserDto"][];
+            byTask: components["schemas"]["AiCostTaskDto"][];
+            byConversation: components["schemas"]["AiCostConversationDto"][];
         };
         DiscoverEmailProductProposalsDto: {
             messageIds?: string[];
@@ -7568,6 +7706,44 @@ export interface operations {
         responses: {
             /** @description Uso agregado y restante de los topes */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AiCostReportController_get: {
+        parameters: {
+            query: {
+                /** @description Primer día UTC, AAAA-MM-DD */
+                from: string;
+                /** @description Último día UTC, AAAA-MM-DD */
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCostReportDto"];
+                };
+            };
+            /** @description Rango inválido o fuera de la retención de 90 días */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description El usuario no tiene rol ADMIN */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

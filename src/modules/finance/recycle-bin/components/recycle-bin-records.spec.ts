@@ -4,6 +4,8 @@ import { describe, it } from "node:test"
 import {
   LARGE_SNAPSHOT_BYTES,
   deletedRecordDescription,
+  deletedRecordIcon,
+  DELETED_TYPE_LABEL,
   restoreSizeNote,
 } from "./recycle-bin-records.ts"
 
@@ -47,5 +49,21 @@ describe("deletedRecordDescription", () => {
     })
 
     assert.match(description, / · Muchos datos, restaurar puede tardar$/)
+  })
+
+  it("nombra el comercio como Comercio", () => {
+    const description = deletedRecordDescription({
+      record: { ...deletedAccount, type: "merchant" },
+      locale: "es-DO",
+    })
+
+    assert.match(description, /^Comercio · /)
+  })
+})
+
+describe("deletedRecordIcon", () => {
+  it("pinta el icono genérico del comercio, que no tiene marca", () => {
+    assert.equal(DELETED_TYPE_LABEL.merchant, "Comercio")
+    assert.notEqual(deletedRecordIcon("merchant"), null)
   })
 })

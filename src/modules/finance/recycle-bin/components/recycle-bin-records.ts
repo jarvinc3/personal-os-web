@@ -4,6 +4,7 @@ import {
   CreditCardIcon,
   HandCoinsIcon,
   ScaleIcon,
+  StoreIcon,
   TagsIcon,
   TargetIcon,
   WalletIcon,
@@ -34,6 +35,7 @@ export const DELETED_TYPE_LABEL: Record<FinanceDeletedType, string> = {
   savingsGoal: "Meta de ahorro",
   receivable: "Cobro",
   reconciliation: "Conciliación",
+  merchant: "Comercio",
 }
 
 /** Institutions and accounts carry a brand; the rest use a generic icon. */
@@ -60,6 +62,7 @@ const DELETED_TYPE_ICON: Record<IconDeletedType, LucideIcon> = {
   savingsGoal: TargetIcon,
   receivable: HandCoinsIcon,
   reconciliation: ScaleIcon,
+  merchant: StoreIcon,
 }
 
 /** A snapshot past this size can take a while to restore; warn before it does. */
