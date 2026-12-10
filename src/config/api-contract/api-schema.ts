@@ -4210,6 +4210,25 @@ export type components = {
             /** @description Enlace a la vista del correo en la web */
             link: string | null;
         };
+        AiActionPreviewExampleDto: {
+            /** @description Texto del registro afectado */
+            label: string;
+            /** @description El dato que lo acompaña: monto, cuenta o fecha */
+            detail?: string;
+        };
+        AiActionPreviewDto: {
+            /**
+             * @description Qué se va a tocar, en una línea y en español
+             * @example Se borra la cuenta Ahorro y sus 142 movimientos
+             */
+            summary: string;
+            /** @description Cuántos registros afecta en total */
+            total: number;
+            /** @description Los primeros registros afectados, hasta diez */
+            examples: components["schemas"]["AiActionPreviewExampleDto"][];
+            /** @description Avisos que el usuario debe leer antes de confirmar */
+            warnings: string[];
+        };
         AiConversationActionDto: {
             id: string;
             actionType: string;
@@ -4226,10 +4245,12 @@ export type components = {
             /** @enum {string} */
             status: "PENDING" | "RUNNING" | "SUCCESS" | "FAILED" | "CANCELLED";
             /** @enum {string} */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED";
+            outcome: "PENDING_CONFIRMATION" | "PREVIEW_CHANGED" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
             payload: {
                 [key: string]: unknown;
             };
+            /** @description Lo que la acción va a afectar; `null` si no declara vista previa */
+            preview: components["schemas"]["AiActionPreviewDto"] | null;
             result: {
                 [key: string]: unknown;
             } | null;
@@ -4372,7 +4393,7 @@ export type components = {
              * @description Estado de la acción; `UNDONE` cuando ya se deshizo.
              * @enum {string}
              */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
+            outcome: "PENDING_CONFIRMATION" | "PREVIEW_CHANGED" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4406,7 +4427,7 @@ export type components = {
              * @description Estado de la acción; `UNDONE` cuando ya se deshizo.
              * @enum {string}
              */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
+            outcome: "PENDING_CONFIRMATION" | "PREVIEW_CHANGED" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
             /**
              * @description Texto legible y ya armado por el back
              * @example Tope de Comida 6,500 → 8,000
@@ -4422,6 +4443,8 @@ export type components = {
             payload: {
                 [key: string]: unknown;
             };
+            /** @description Lo que la acción va a afectar, calculado al proponerla y recalculado al confirmar; `null` si la acción no declara vista previa */
+            preview: components["schemas"]["AiActionPreviewDto"] | null;
             result: {
                 [key: string]: unknown;
             } | null;
@@ -4451,7 +4474,7 @@ export type components = {
         };
         AiActionResultDto: {
             /** @enum {string} */
-            outcome: "PENDING_CONFIRMATION" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE" | "ALREADY_UNDONE";
+            outcome: "PENDING_CONFIRMATION" | "PREVIEW_CHANGED" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE" | "ALREADY_UNDONE";
             action: components["schemas"]["AiActionDto"];
         };
         AiMemoryDto: {
@@ -5937,7 +5960,7 @@ export type components = {
         };
         CreateSavingsGoalDto: {
             name: string;
-            description?: string;
+            description?: string | null;
             targetAmount: number;
             accountId: string;
             /**
@@ -5995,7 +6018,7 @@ export type components = {
         };
         UpdateSavingsGoalDto: {
             name?: string;
-            description?: string;
+            description?: string | null;
             targetAmount?: number;
             accountId?: string;
             /**
