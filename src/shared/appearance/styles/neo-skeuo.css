@@ -30,6 +30,9 @@
   --chart-3: #2f7a4f;
   --chart-4: #8a5310;
   --chart-5: #3f5d75;
+  --chart-6: #9a6a3a;
+  --chart-7: #5f7a61;
+  --chart-8: #7b4a6b;
   /* Escala del kit: 0, 4, 8 y 12 px. */
   --radius: 8px;
   --radius-ratio-sm: 0.5;
@@ -109,6 +112,9 @@
   --chart-3: #7fc79b;
   --chart-4: #e0b168;
   --chart-5: #8fb6d9;
+  --chart-6: #d9a86c;
+  --chart-7: #9ec7a8;
+  --chart-8: #c9a1c0;
   --sidebar: #262119;
   --sidebar-foreground: #f2e9da;
   --sidebar-primary: #c4a484;
