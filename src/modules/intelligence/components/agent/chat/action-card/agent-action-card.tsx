@@ -10,9 +10,11 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { useFinanceEnabled } from "@/src/modules/finance"
-import type { FinanceMoneyDisplay } from "@/src/modules/finance"
-import { formatFinanceMoney } from "@/src/modules/finance"
+import {
+  formatFinanceMoney,
+  useFinanceEnabled,
+  type FinanceMoneyDisplay,
+} from "@/src/modules/finance"
 import { useAgentProposal } from "@/src/modules/intelligence/hooks/agent/use-agent-proposal"
 import { AgentActionAmounts } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-amounts"
 import { AgentActionCardHeader } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-card-header"
@@ -115,7 +117,6 @@ const MODULE_ICON: Record<string, LucideIcon> = {
   "keep-awake": MODULE_REGISTRY.keepAwake.icon,
 }
 
-/** Una acción irreversible se anuncia con el icono de alerta. */
 function proposalIcon(
   action: AgentPreviewActionView,
   preview: AgentActionPreview

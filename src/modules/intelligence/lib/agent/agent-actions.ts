@@ -29,6 +29,12 @@ const BUDGET_UPDATE_LIMIT_ACTION = "finance_budget_update_limit"
 /** Capacidad que borra los datos de IA: su tarjeta ofrece exportarlos antes. */
 const AI_KNOWLEDGE_DELETE_ACTION = "ai_knowledge_delete"
 
+/**
+ * Resultado de confirmar que no aplica nada: la propuesta sigue pendiente con
+ * otra vista previa. Lo compara la tarjeta y lo traduce el estado.
+ */
+export const PREVIEW_CHANGED_OUTCOME = "PREVIEW_CHANGED"
+
 /** Así empieza el aviso de irreversible que redacta el back. */
 const IRREVERSIBLE_WARNING_START = "Esta acción no se puede deshacer"
 
@@ -41,7 +47,6 @@ function readRecord(value: unknown): UnknownRecord | null {
   return value as UnknownRecord
 }
 
-/** Un texto útil: el que viene vacío o no es cadena no se pinta. */
 function readText(value: unknown): string | null {
   return typeof value === "string" && value.trim().length > 0 ? value : null
 }
@@ -175,7 +180,7 @@ export function stateFromActionOutcome(outcome: string): AgentActionState {
     case "FAILED":
       return "failed"
     case "PENDING_CONFIRMATION":
-    case "PREVIEW_CHANGED":
+    case PREVIEW_CHANGED_OUTCOME:
       return "pending"
     default:
       throw new Error(`Resultado de acción no manejado: ${outcome}`)
