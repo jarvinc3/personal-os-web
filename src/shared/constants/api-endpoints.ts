@@ -191,6 +191,7 @@ export const API_ENDPOINTS = {
     MERCHANTS: "/finance/merchants",
     MERCHANT_SUGGEST: "/finance/merchants/suggest",
     MERCHANT: (id: string) => `/finance/merchants/${id}`,
+    MERCHANT_RESTORE: (id: string) => `/finance/merchants/${id}/restore`,
     MERCHANT_MERGE: (id: string) => `/finance/merchants/${id}/merge`,
     MERCHANT_LOGO: (id: string) => `/finance/merchants/${id}/logo`,
     MERCHANT_DUPLICATES: (id: string) => `/finance/merchants/${id}/duplicates`,

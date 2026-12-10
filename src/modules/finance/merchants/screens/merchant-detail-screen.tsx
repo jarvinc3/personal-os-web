@@ -1,12 +1,15 @@
 "use client"
 
+import { MerchantDetailOptions } from "@/src/modules/finance/merchants/components/merchant-detail-options-sheet"
 import { MerchantDetailSections } from "@/src/modules/finance/merchants/components/merchant-detail-sections"
 import { MerchantEditSheet } from "@/src/modules/finance/merchants/components/merchant-edit-sheet"
 import { MerchantMergeSheet } from "@/src/modules/finance/merchants/components/merchant-merge-sheet"
 import { useMerchantDetail } from "@/src/modules/finance/merchants/hooks/use-merchant-detail"
 import { useMerchantMerge } from "@/src/modules/finance/merchants/hooks/use-merchant-merge"
+import { useMerchantRemoval } from "@/src/modules/finance/merchants/hooks/use-merchant-removal"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
+import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
@@ -16,7 +19,10 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { PencilIcon, StoreIcon } from "lucide-react"
+import { MoreVerticalIcon, StoreIcon } from "lucide-react"
+
+const DELETE_DESCRIPTION =
+  "Se elimina el comercio y sus alias. Sus movimientos conservan el nombre del comercio y puedes recuperarlo desde la papelera de reciclaje."
 
 export function MerchantDetailScreen({ merchantId }: { merchantId: string }) {
   return (
@@ -32,6 +38,8 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
   const { open: editOpen, setOpen: setEditOpen } = useSheetParam(
     FINANCE_SHEET_KEYS.merchantEdit
   )
+  const optionsSheet = useSheetParam(FINANCE_SHEET_KEYS.merchantOptions)
+  const removal = useMerchantRemoval({ merchant: detail.merchant })
   const handleBack = useBackTo(APP_ROUTES.app.financeMerchants)
 
   usePageHeader(
@@ -41,16 +49,17 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
       onBack: handleBack,
       actions: detail.merchant ? (
         <Button
-          type="button"
           variant="outline"
-          onClick={() => setEditOpen(true)}
+          size="icon"
+          className="size-9 rounded-full"
+          aria-label="Opciones del comercio"
+          onClick={() => optionsSheet.setOpen(true)}
         >
-          <PencilIcon className="size-4 shrink-0" />
-          Editar
+          <MoreVerticalIcon />
         </Button>
       ) : undefined,
     },
-    [detail.merchant?.name, handleBack, setEditOpen]
+    [detail.merchant?.name, handleBack, optionsSheet.setOpen]
   )
 
   if (detail.isPending && !detail.merchant) {
@@ -108,6 +117,23 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
         open={editOpen}
         onOpenChange={setEditOpen}
         merchant={merchant}
+      />
+      <MerchantDetailOptions
+        open={optionsSheet.open}
+        onOpenChange={optionsSheet.setOpen}
+        name={merchant.name}
+        busy={removal.busy}
+        actions={{
+          onEdit: () => {
+            optionsSheet.setOpen(false)
+            setEditOpen(true)
+          },
+          onDelete: removal.requestDelete,
+        }}
+      />
+      <RecordRemovalDialogs
+        {...removal.dialogs}
+        deleteDescription={DELETE_DESCRIPTION}
       />
       <MerchantMergeSheet
         merchant={merchant}

@@ -16,6 +16,7 @@ export const FINANCE_SHEET_KEYS = {
   loanPayment: "loan-payment-sheet",
   loanAmortization: "loan-amortization-sheet",
   merchantEdit: "merchant-edit-sheet",
+  merchantOptions: "merchant-options-sheet",
   merchantCreate: "merchant-create-sheet",
   installmentDetail: "installment-detail-sheet",
   statementPassword: "statement-password-sheet",

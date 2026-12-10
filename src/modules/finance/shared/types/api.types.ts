@@ -147,6 +147,7 @@ export type FinanceDeletedType =
   | "savingsGoal"
   | "receivable"
   | "reconciliation"
+  | "merchant"
 
 export type FinanceArchivedRecord = {
   type: FinanceArchivedType

@@ -112,6 +112,22 @@ export function useMergeMerchant() {
   })
 }
 
+export function useDeleteMerchant() {
+  return useMutation({
+    mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.MERCHANT(id)),
+  })
+}
+
+/** Vuelve a enlazar el comercio con sus movimientos y patrones en el back. */
+export function useRestoreMerchant() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiPost<{ success: boolean }>(API_ENDPOINTS.FINANCE.MERCHANT_RESTORE(id)),
+    onSuccess: () => invalidateMerchants(queryClient),
+  })
+}
+
 export function useUploadMerchantLogo() {
   const queryClient = useQueryClient()
   return useMutation({

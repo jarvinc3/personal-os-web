@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.0",
+    highlights: [
+      "En Comercios, el menú del detalle ahora permite eliminar un comercio: va a la papelera y, si te arrepientes, lo recuperas con Deshacer o desde la papelera. Sus movimientos conservan el nombre del comercio y vuelven a quedar enlazados al restaurarlo.",
+    ],
+  },
+  {
     version: "0.113.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea los tipos internos con el contrato del API.",
