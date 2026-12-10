@@ -4,14 +4,14 @@ import { useQueries, useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 
 import { apiGet } from "@/src/config/api-client"
+import { FINANCE_TIMELINE_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/query-timings"
+import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { transactionDetailQueryKey } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { intersectIsoDateRange } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   buildTransactionsSearchParams,
   fetchAllTransactionPages,
   FINANCE_TIMELINE_PAGE_SIZE,
-  FINANCE_TIMELINE_STALE_TIME_MS,
-  FINANCE_TX_PAGE_SIZE,
   mergeTransactionsById,
   timelineMonthQuery,
   toUserWallClock,
@@ -147,7 +147,7 @@ export function useAllTransactions(
 export function useTransactionSearch(enabled: boolean, search: string) {
   const trimmed = search.trim()
   return useTransactions(enabled && trimmed.length > 0, {
-    limit: FINANCE_TX_PAGE_SIZE,
+    limit: FINANCE_LIST_PAGE_SIZE,
     search: trimmed,
   })
 }

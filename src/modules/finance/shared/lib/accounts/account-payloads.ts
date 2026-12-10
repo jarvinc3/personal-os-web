@@ -1,3 +1,4 @@
+import type { FinanceAccountType } from "@/src/modules/finance/shared/constants/catalog"
 import type { PayloadResult } from "@/src/modules/finance/shared/lib/catalog/catalog-fields.ts"
 import {
   digitsOnly,
@@ -5,8 +6,6 @@ import {
   optionalTrimmed,
   optionalUpdateField,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-fields.ts"
-
-type FinanceAccountType = "CHECKING" | "SAVINGS" | "CASH" | "INVESTMENT"
 
 export type CreateAccountBody = {
   name: string

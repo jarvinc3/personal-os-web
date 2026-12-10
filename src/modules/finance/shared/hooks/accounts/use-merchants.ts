@@ -8,6 +8,8 @@ import {
   apiPostForm,
 } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
+import { FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/query-timings"
+import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_MERCHANTS_QUERY_KEY,
   FINANCE_RECURRING_QUERY_KEY,
@@ -21,8 +23,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-
-export const FINANCE_MERCHANT_PAGE_SIZE = 20
 
 export type MerchantsQueryParams = {
   search?: string
@@ -49,7 +49,7 @@ export function useMerchants(
   return useInfiniteFinanceList<FinancePaginated<FinanceMerchant>>({
     queryKey: [...FINANCE_MERCHANTS_QUERY_KEY, "list", params],
     endpoint: API_ENDPOINTS.FINANCE.MERCHANTS,
-    params: { limit: FINANCE_MERCHANT_PAGE_SIZE, ...params },
+    params: { limit: FINANCE_LIST_PAGE_SIZE, ...params },
     enabled,
   })
 }
@@ -71,7 +71,7 @@ export function useMerchantSuggest(enabled: boolean, merchant: string) {
         `${API_ENDPOINTS.FINANCE.MERCHANT_SUGGEST}?merchant=${encodeURIComponent(trimmed)}`
       ),
     enabled: enabled && trimmed.length >= 2,
-    staleTime: 60_000,
+    staleTime: FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS,
   })
 }
 

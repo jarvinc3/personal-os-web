@@ -1,10 +1,10 @@
 import type { QueryClient } from "@tanstack/react-query"
 
-import { FINANCE_BUDGET_PAGE_SIZE } from "@/src/modules/finance/shared/lib/planning/budgets-query.ts"
 import {
   accountsQuery,
   budgetsInfiniteQuery,
   categoriesQuery,
+  FINANCE_LIST_PAGE_SIZE,
   institutionsQuery,
   loansQuery,
   receivablesQuery,
@@ -42,7 +42,7 @@ export function prefetchFinancePlanning(
   queryClient: PrefetchClient,
   get?: FinanceQueryGet
 ) {
-  const budgetsQuery = { limit: FINANCE_BUDGET_PAGE_SIZE }
+  const budgetsQuery = { limit: FINANCE_LIST_PAGE_SIZE }
   return Promise.all([
     queryClient.prefetchQuery(accountsQuery(get)),
     queryClient.prefetchQuery(institutionsQuery(get)),

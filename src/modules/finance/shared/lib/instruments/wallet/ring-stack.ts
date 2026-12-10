@@ -1,4 +1,5 @@
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack.ts"
+import { FINANCE_ACCOUNT_ACCENT_FALLBACK } from "@/src/modules/finance/shared/constants/colors"
 import { institutionInitials } from "@/src/modules/finance/shared/lib/accounts/institution-stack.ts"
 import {
   decimalAmount,
@@ -24,8 +25,6 @@ const FALLBACK_COLORS = [
 export const CASH_RING_KEY = "cash-ring"
 
 export const CASH_RING_NAME = "Efectivo"
-
-const CASH_RING_COLOR = "#334155"
 
 /** Shown when a ring has no comparable amount, the same label institutions use. */
 const UNMEASURED_BALANCE_LABEL = "Balance incompleto"
@@ -127,7 +126,7 @@ function unmeasuredInstitutionCandidate(
     color:
       item.institution.color?.trim() ||
       (item.cash
-        ? CASH_RING_COLOR
+        ? FINANCE_ACCOUNT_ACCENT_FALLBACK
         : FALLBACK_COLORS[index % FALLBACK_COLORS.length]!),
     signedValue: 0,
     amountLabel: UNMEASURED_BALANCE_LABEL,
@@ -175,7 +174,7 @@ function institutionCandidate({
     color:
       item.institution.color?.trim() ||
       (item.cash
-        ? CASH_RING_COLOR
+        ? FINANCE_ACCOUNT_ACCENT_FALLBACK
         : FALLBACK_COLORS[index % FALLBACK_COLORS.length]!),
     signedValue: netWorth,
     amountLabel:
@@ -219,7 +218,7 @@ function cashCandidate(
     name: CASH_RING_NAME,
     monogram: institutionInitials(CASH_RING_NAME),
     logoUrl: null,
-    color: CASH_RING_COLOR,
+    color: FINANCE_ACCOUNT_ACCENT_FALLBACK,
     signedValue: netValue,
     amountLabel: formatFinanceMoney(netValue, moneyDisplay),
     assetsValue,

@@ -7,6 +7,7 @@ import {
   type InstitutionStackItem,
 } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import { isCashInstitution } from "@/src/modules/finance/shared/lib/instruments/cash"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -20,7 +21,6 @@ import type {
   FinanceReconciliationStatusItem,
 } from "@/src/modules/finance/shared/types/entities.types"
 
-const FALLBACK_COLOR = "#1B4332"
 const INCOMPLETE_BALANCE_TEXT = "Balance incompleto"
 const EMPTY_COUNTS: InstitutionStackCounts = { accounts: 0, cards: 0, loans: 0 }
 
@@ -210,8 +210,8 @@ export function buildInstitutionDetailView(
   return {
     institution,
     accent: institution
-      ? (institution.color ?? FALLBACK_COLOR)
-      : FALLBACK_COLOR,
+      ? (institution.color ?? ACCENT_FALLBACK_COLOR)
+      : ACCENT_FALLBACK_COLOR,
     isCash,
     ...balances,
     ...products,

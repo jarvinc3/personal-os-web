@@ -2,6 +2,7 @@
 
 import { apiGet, apiPatch, apiPost } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
+import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_RECURRING_QUERY_KEY,
   type FinancePaginated,
@@ -13,8 +14,6 @@ import type {
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-export const FINANCE_RECURRING_PAGE_SIZE = 20
-
 export function useRecurring(
   enabled: boolean,
   status?: FinanceRecurringStatus
@@ -22,7 +21,7 @@ export function useRecurring(
   return useInfiniteFinanceList<FinancePaginated<FinanceRecurringPattern>>({
     queryKey: [...FINANCE_RECURRING_QUERY_KEY, "list", status ?? "all"],
     endpoint: API_ENDPOINTS.FINANCE.RECURRING,
-    params: { limit: FINANCE_RECURRING_PAGE_SIZE, status },
+    params: { limit: FINANCE_LIST_PAGE_SIZE, status },
     enabled,
   })
 }

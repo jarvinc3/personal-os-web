@@ -3,14 +3,16 @@ import { afterEach, describe, it } from "node:test"
 
 import { QueryClient } from "@tanstack/react-query"
 
-import { FINANCE_BUDGET_PAGE_SIZE } from "../planning/budgets-query.ts"
 import {
   prefetchFinanceCategories,
   prefetchFinanceCurrentMonth,
   prefetchFinancePlanning,
   scheduleIdle,
 } from "./finance-prefetch.ts"
-import { budgetsInfiniteQuery } from "./finance-query-options.ts"
+import {
+  budgetsInfiniteQuery,
+  FINANCE_LIST_PAGE_SIZE,
+} from "./finance-query-options.ts"
 import {
   FINANCE_ACCOUNTS_QUERY_KEY,
   FINANCE_BUDGETS_QUERY_KEY,
@@ -29,11 +31,7 @@ const PLANNING_KEYS = [
   FINANCE_LOANS_QUERY_KEY,
   FINANCE_RECEIVABLES_QUERY_KEY,
   FINANCE_CATEGORIES_QUERY_KEY,
-  [
-    ...FINANCE_BUDGETS_QUERY_KEY,
-    "infinite",
-    { limit: FINANCE_BUDGET_PAGE_SIZE },
-  ],
+  [...FINANCE_BUDGETS_QUERY_KEY, "infinite", { limit: FINANCE_LIST_PAGE_SIZE }],
 ] as const
 
 function createQueryClient() {
@@ -96,7 +94,7 @@ describe("prefetchFinancePlanning", () => {
     assert.equal(budgetGets.length, 1)
 
     await queryClient.prefetchInfiniteQuery(
-      budgetsInfiniteQuery({ limit: FINANCE_BUDGET_PAGE_SIZE }, get)
+      budgetsInfiniteQuery({ limit: FINANCE_LIST_PAGE_SIZE }, get)
     )
     const budgetGetsAfter = paths.filter((path) =>
       path.startsWith("/finance/budgets")
@@ -106,7 +104,7 @@ describe("prefetchFinancePlanning", () => {
       queryClient.getQueryState([
         ...FINANCE_BUDGETS_QUERY_KEY,
         "infinite",
-        { limit: FINANCE_BUDGET_PAGE_SIZE },
+        { limit: FINANCE_LIST_PAGE_SIZE },
       ])?.fetchStatus,
       "idle"
     )

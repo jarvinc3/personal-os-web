@@ -4,21 +4,21 @@ import { describe, it } from "node:test"
 import {
   buildBudgetsSearchParams,
   budgetsFromPayload,
-  FINANCE_BUDGET_PAGE_SIZE,
   formatBudgetPeriodDate,
 } from "./budgets-query.ts"
+import { FINANCE_LIST_PAGE_SIZE } from "../query/finance-query-options.ts"
 
 describe("buildBudgetsSearchParams", () => {
   it("sends limit and the cursor when present", () => {
     const first = new URLSearchParams(
-      buildBudgetsSearchParams({ limit: FINANCE_BUDGET_PAGE_SIZE })
+      buildBudgetsSearchParams({ limit: FINANCE_LIST_PAGE_SIZE })
     )
     assert.equal(first.get("limit"), "20")
     assert.equal(first.has("cursor"), false)
 
     const next = new URLSearchParams(
       buildBudgetsSearchParams({
-        limit: FINANCE_BUDGET_PAGE_SIZE,
+        limit: FINANCE_LIST_PAGE_SIZE,
         cursor: "cursor-1",
       })
     )

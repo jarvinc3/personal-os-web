@@ -1,4 +1,5 @@
 import type { FinanceMovementsSource } from "@/src/modules/finance/transactions"
+import { FINANCE_ACCOUNT_ACCENT_FALLBACK } from "@/src/modules/finance/shared/constants/colors"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   mergeTransactionsById,
@@ -13,8 +14,6 @@ import type {
   FinanceReconciliationStatusItem,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
-
-const FALLBACK_COLOR = "#334155"
 
 type AccountMovementSourcesInput = {
   accountId: string
@@ -73,7 +72,7 @@ export function buildAccountDetailView({
   return {
     movementSources,
     money,
-    accent: account?.color ?? FALLBACK_COLOR,
+    accent: account?.color ?? FINANCE_ACCOUNT_ACCENT_FALLBACK,
     monthChip:
       `${shortMonthLabel(today, display.locale)} ${today.getFullYear()}`.toUpperCase(),
     monthTotals: visibleTransactionTotals(

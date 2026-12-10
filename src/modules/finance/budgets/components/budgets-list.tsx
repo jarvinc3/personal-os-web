@@ -10,7 +10,6 @@ import {
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import { useSheetQueryEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
 import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
-import { FINANCE_BUDGET_PAGE_SIZE } from "@/src/modules/finance/shared/lib/planning/budgets-query"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -28,7 +27,10 @@ import { ChartPieIcon, PlusIcon } from "lucide-react"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
-import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  FINANCE_LIST_PAGE_SIZE,
+  infiniteListItems,
+} from "@/src/modules/finance/shared/lib/query/finance-query-options"
 
 type FinanceBudgetsListProps = {
   enabled: boolean
@@ -49,7 +51,7 @@ export function FinanceBudgetsList({
     categoriesQuery.data ?? [],
     "EXPENSE"
   )
-  const listQuery = useBudgets(enabled, { limit: FINANCE_BUDGET_PAGE_SIZE })
+  const listQuery = useBudgets(enabled, { limit: FINANCE_LIST_PAGE_SIZE })
   const items = infiniteListItems(listQuery.data)
   const listedEditing = budgetSheetId
     ? (items.find((budget) => budget.id === budgetSheetId) ?? null)

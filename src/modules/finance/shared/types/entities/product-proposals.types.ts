@@ -1,4 +1,10 @@
-import type { FinanceCardNetwork } from "@/src/modules/finance/shared/constants/catalog"
+import {
+  FINANCE_CARD_TYPES,
+  type FinanceAccountType,
+  type FinanceCardNetwork,
+  type FinanceCardType,
+  type FinanceInstitutionType,
+} from "@/src/modules/finance/shared/constants/catalog"
 
 /**
  * Producto que los correos del banco dejan como propuesta. El back no crea
@@ -21,13 +27,12 @@ export const EMAIL_PRODUCT_PROPOSAL_ACCOUNT_TYPES = [
   "CHECKING",
   "SAVINGS",
   "INVESTMENT",
-] as const
+] as const satisfies readonly FinanceAccountType[]
 export type EmailProductProposalAccountType =
   (typeof EMAIL_PRODUCT_PROPOSAL_ACCOUNT_TYPES)[number]
 
-export const EMAIL_PRODUCT_PROPOSAL_CARD_TYPES = ["CREDIT", "DEBIT"] as const
-export type EmailProductProposalCardType =
-  (typeof EMAIL_PRODUCT_PROPOSAL_CARD_TYPES)[number]
+export const EMAIL_PRODUCT_PROPOSAL_CARD_TYPES = FINANCE_CARD_TYPES
+export type EmailProductProposalCardType = FinanceCardType
 
 /** Los tipos de institución que el back acepta en una propuesta (sin Efectivo). */
 export const EMAIL_PRODUCT_PROPOSAL_INSTITUTION_TYPES = [
@@ -36,7 +41,7 @@ export const EMAIL_PRODUCT_PROPOSAL_INSTITUTION_TYPES = [
   "digital_wallet",
   "broker",
   "other",
-] as const
+] as const satisfies readonly FinanceInstitutionType[]
 export type EmailProductProposalInstitutionType =
   (typeof EMAIL_PRODUCT_PROPOSAL_INSTITUTION_TYPES)[number]
 

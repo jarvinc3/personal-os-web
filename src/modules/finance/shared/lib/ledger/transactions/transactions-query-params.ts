@@ -7,9 +7,7 @@ import type { FinancePaginated } from "@/src/modules/finance/shared/types/api.ty
 import { instantToZonedWallTime } from "@/src/shared/lib/format/zoned-time"
 
 export const FINANCE_TX_FILTER_ALL = "__all__" as const
-export const FINANCE_TX_PAGE_SIZE = 20
 export const FINANCE_TIMELINE_PAGE_SIZE = 100
-export const FINANCE_TIMELINE_STALE_TIME_MS = 5 * 60 * 1000
 export const FINANCE_TIMELINE_MAX_PAGES = 50
 
 export type FinanceTransactionsQuery = {

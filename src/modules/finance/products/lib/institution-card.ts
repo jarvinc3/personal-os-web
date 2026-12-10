@@ -1,4 +1,6 @@
 import { isCashInstitution } from "@/src/modules/finance/shared/lib/instruments/cash"
+import { FINANCE_ACCOUNT_ACCENT_FALLBACK } from "@/src/modules/finance/shared/constants/colors"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import {
   formatProductCounts,
   formatStackItemBalance,
@@ -13,9 +15,6 @@ import type {
   FinanceAccount,
   FinanceInstitution,
 } from "@/src/modules/finance/shared/types/entities.types"
-
-const FALLBACK_INSTITUTION_COLOR = "#1B4332"
-const FALLBACK_CASH_COLOR = "#334155"
 
 const NO_IRREGULARITIES: InstitutionIrregularities = {
   drift: false,
@@ -62,7 +61,7 @@ export function buildInstitutionCard(
       name: institutionCardName(item),
       monogram: institutionInitials(item.institution.name),
       logoUrl: item.institution.logoUrl,
-      color: item.institution.color ?? FALLBACK_INSTITUTION_COLOR,
+      color: item.institution.color ?? ACCENT_FALLBACK_COLOR,
       isCash: isCashInstitution(item.institution),
       productSummary: formatProductCounts(item.counts),
       counts: item.counts,
@@ -79,7 +78,7 @@ export function buildInstitutionCard(
     name: institutionCardName(item),
     monogram: institutionInitials(item.account.name),
     logoUrl: item.account.institutionLogoUrl ?? null,
-    color: item.account.color ?? FALLBACK_CASH_COLOR,
+    color: item.account.color ?? FINANCE_ACCOUNT_ACCENT_FALLBACK,
     isCash: true,
     productSummary: "Cuenta de dinero en efectivo",
     counts: null,
@@ -114,7 +113,7 @@ export function buildInstitutionCardFromCatalog({
     name: institution.name,
     monogram: institutionInitials(institution.name),
     logoUrl: institution.logoUrl,
-    color: institution.color ?? FALLBACK_INSTITUTION_COLOR,
+    color: institution.color ?? ACCENT_FALLBACK_COLOR,
     isCash: isCashInstitution(institution),
     productSummary: "",
     counts,
@@ -134,7 +133,7 @@ export function buildCashCardFromAccount(
     name: account.name,
     monogram: institutionInitials(account.name),
     logoUrl: null,
-    color: account.color ?? FALLBACK_CASH_COLOR,
+    color: account.color ?? FINANCE_ACCOUNT_ACCENT_FALLBACK,
     isCash: true,
     productSummary: "",
     counts: null,
