@@ -9,6 +9,7 @@ import {
   moneyAmountField,
   optionalMoneyAmountField,
 } from "@/src/modules/finance/transactions/lib/transaction/money-amount-field.ts"
+import { FINANCE_LEDGER_ENTRY_STATUSES } from "@/src/modules/finance/shared/types/entities.types"
 
 export const TRANSFER_RAILS = ["SAME_BANK", "ACH", "LBTR", "OTHER"] as const
 export type TransferRail = (typeof TRANSFER_RAILS)[number]
@@ -32,7 +33,7 @@ export const transferSchema = z
       .string()
       .refine(isLedgerTargetInput, "Elige una cuenta de origen"),
     toTarget: z.string().refine(isLedgerTargetInput, "Elige destino"),
-    status: z.enum(["PENDING", "CONFIRMED"]),
+    status: z.enum(FINANCE_LEDGER_ENTRY_STATUSES),
     destinationPending: z.boolean(),
     rail: z.union([z.literal(""), z.enum(TRANSFER_RAILS)]),
     feeAmount: optionalMoneyAmountField("Monto de comisión inválido"),

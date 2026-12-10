@@ -50,6 +50,21 @@ export const FINANCE_TRANSACTION_STATUS_LABEL: Record<
 export type FinanceTransactionEditability =
   "FULL" | "METADATA" | "NOTES" | "NONE"
 
+/** Tipos que acepta el alta de un movimiento: gasto o ingreso. */
+export const FINANCE_LEDGER_ENTRY_TYPES = [
+  "DEBIT",
+  "CREDIT",
+] as const satisfies readonly FinanceTransactionType[]
+export type FinanceLedgerEntryType = (typeof FINANCE_LEDGER_ENTRY_TYPES)[number]
+
+/** Estados que acepta el alta de un movimiento: pendiente o completado. */
+export const FINANCE_LEDGER_ENTRY_STATUSES = [
+  "PENDING",
+  "CONFIRMED",
+] as const satisfies readonly FinanceTransactionStatus[]
+export type FinanceLedgerEntryStatus =
+  (typeof FINANCE_LEDGER_ENTRY_STATUSES)[number]
+
 export type FinanceInstrumentHistoryKind =
   "CREDIT_LIMIT_CHANGED" | "ADJUSTMENT" | "STATEMENT_CLOSED"
 

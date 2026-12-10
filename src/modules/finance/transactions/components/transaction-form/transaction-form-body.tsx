@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useTransaction } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
+import type { FinanceLedgerEntryType } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionForm } from "@/src/modules/finance/transactions/components/transaction-form/transaction-form"
 import {
   EMPTY_TRANSACTION_PREFILL,
@@ -18,7 +19,7 @@ import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 type TransactionFormBodyProps = {
   mode: "create" | "edit"
   transactionId?: string
-  initialType: "DEBIT" | "CREDIT"
+  initialType: FinanceLedgerEntryType
   initialDestination?: string | null
   initialPrefill?: TransactionPrefill
   returnTo?: string | null
@@ -35,15 +36,15 @@ export function TransactionFormBody({
   const router = useRouter()
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const [typeOverride, setTypeOverride] = useState<{
-    base: "DEBIT" | "CREDIT"
-    next: "DEBIT" | "CREDIT"
+    base: FinanceLedgerEntryType
+    next: FinanceLedgerEntryType
   } | null>(null)
   const liveType =
     typeOverride?.base === initialType ? typeOverride.next : initialType
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const handleTypeChange = useCallback(
-    (next: "DEBIT" | "CREDIT") => {
+    (next: FinanceLedgerEntryType) => {
       setTypeOverride({ base: initialType, next })
       if (mode !== "create") {
         return

@@ -15,6 +15,9 @@ import {
 
 const PROGRAMMATIC_SCROLL_MS = 1600
 
+/** Tiempo con el que se suelta la bandera tras un salto sin animación. */
+const INSTANT_SCROLL_RELEASE_MS = 80
+
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches
 }
@@ -82,7 +85,7 @@ export function useMonthScroll({
 
     if (prefersReducedMotion()) {
       scrollSectionIntoView(section, timelineOffset, "auto")
-      timer = window.setTimeout(release, 80)
+      timer = window.setTimeout(release, INSTANT_SCROLL_RELEASE_MS)
     } else {
       cancelAnimation = animateScrollSectionIntoView(
         section,
