@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.116.1] - 2026-12-10
+
+### Corregido
+
+- La prueba que comprueba el descarte de una propuesta del agente deja de fallar al azar: ya no da por hecho que la petición de descartar sea la primera del archivo, porque la tarjeta pide el perfil al montar y ese pedido puede llegar antes. Sigue fallando si la tarjeta deja de llamar a la ruta de cancelación (#719).
+- El release que trajo ese arreglo se numera `0.116.1`: se escribió sobre una `develop` que ya traía `0.116.0`, y una versión nunca baja (#721).
+
 ## [0.116.0] - 2026-12-10
 
 ### Agregado
@@ -13,12 +20,6 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 ### Cambiado
 
 - `scripts/check-structure.mjs` reconoce `galleries/chart-gallery` como galería.
-
-## [0.115.4] - 2026-12-10
-
-### Corregido
-
-- La prueba que comprueba el descarte de una propuesta del agente deja de fallar al azar: ya no da por hecho que la petición de descartar sea la primera del archivo, porque la tarjeta pide el perfil al montar y ese pedido puede llegar antes. Sigue fallando si la tarjeta deja de llamar a la ruta de cancelación (#719).
 
 ## [0.115.3] - 2026-12-10
 
