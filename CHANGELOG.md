@@ -17,6 +17,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - La dependencia `recharts`, `src/shared/components/ui/chart.tsx` y su demo de la galería.
 
+## [0.116.1] - 2026-12-10
+
+### Corregido
+
+- La prueba que comprueba el descarte de una propuesta del agente deja de fallar al azar: ya no da por hecho que la petición de descartar sea la primera del archivo, porque la tarjeta pide el perfil al montar y ese pedido puede llegar antes. Sigue fallando si la tarjeta deja de llamar a la ruta de cancelación (#719).
+- El release que trajo ese arreglo se numera `0.116.1`: se escribió sobre una `develop` que ya traía `0.116.0`, y una versión nunca baja (#721).
+
 ## [0.116.0] - 2026-12-10
 
 ### Agregado

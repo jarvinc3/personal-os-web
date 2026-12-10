@@ -8,6 +8,12 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     ],
   },
   {
+    version: "0.116.1",
+    highlights: [
+      "Sin cambios visibles: esta versión estabiliza una prueba del agente y ordena el número de versión del release anterior.",
+    ],
+  },
+  {
     version: "0.116.0",
     highlights: [
       "Ajustes → Apariencia estrena la Galería de gráficas: cada tipo con sus variantes, datos de ejemplo, repetición de la animación y cambio de datos. Todavía no reemplaza las gráficas de las pantallas; eso llega en la siguiente entrega.",
