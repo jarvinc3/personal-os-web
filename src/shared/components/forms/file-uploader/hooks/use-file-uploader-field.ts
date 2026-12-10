@@ -11,7 +11,7 @@ import type {
 } from "@/src/shared/components/forms/file-uploader/file-uploader.types"
 import { useFileDrop } from "./use-file-drop"
 import { useFileUploader } from "./use-file-uploader"
-import { useStoredEntries } from "./use-stored-entries"
+import { useStoredFiles } from "./use-stored-files"
 
 type FileUploaderFieldInput = Pick<
   FileUploaderProps,
@@ -84,13 +84,13 @@ export function useFileUploaderField({
     onChange,
     onError,
   })
-  const kept = useStoredEntries({ storedFiles, onRemoveStored })
+  const stored = useStoredFiles({ storedFiles, onRemoveStored })
   const drop = useFileDrop({ disabled, onFiles: session.addFiles })
   const entries: readonly FileUploaderEntry[] = [
-    ...kept.stored,
+    ...stored.entries,
     ...session.entries,
   ]
-  const currentEntry = session.entries[0] ?? kept.stored[0] ?? null
+  const currentEntry = session.entries[0] ?? stored.entries[0] ?? null
 
   function openPicker(): void {
     if (!disabled) {
@@ -106,7 +106,7 @@ export function useFileUploaderField({
   }
 
   function removeEntry(entry: FileUploaderEntry): void {
-    if (kept.removeStored(entry)) {
+    if (stored.removeStored(entry)) {
       return
     }
     session.remove(entry)
@@ -123,8 +123,8 @@ export function useFileUploaderField({
     config,
     entries,
     currentEntry,
-    canRemoveCurrent: currentEntry !== null && kept.canRemove(currentEntry),
-    canRemoveEntry: kept.canRemove,
+    canRemoveCurrent: currentEntry !== null && stored.canRemove(currentEntry),
+    canRemoveEntry: stored.canRemove,
     notice: session.notice,
     dismissNotice: session.dismissNotice,
     isDragging: drop.isDragging,

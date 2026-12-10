@@ -19,7 +19,11 @@ import { colorPaletteLabel, findAppearanceStyle } from "@/src/shared/appearance"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { ComponentIcon, GalleryVerticalEndIcon } from "lucide-react"
+import {
+  ChartLineIcon,
+  ComponentIcon,
+  GalleryVerticalEndIcon,
+} from "lucide-react"
 
 const APPEARANCE = SETTINGS_REGISTRY.appearance
 const ThemeIcon = APPEARANCE.rows.theme.icon
@@ -32,6 +36,13 @@ const REFERENCE_ROWS = [
     description: "Cada entidad con sus variantes.",
     icon: GalleryVerticalEndIcon,
     href: APP_ROUTES.app.settingsAppearanceCards,
+  },
+  {
+    key: "charts",
+    label: "Galería de gráficas",
+    description: "Cada tipo con sus variantes y datos de ejemplo.",
+    icon: ChartLineIcon,
+    href: APP_ROUTES.app.settingsAppearanceCharts,
   },
   {
     key: "components",

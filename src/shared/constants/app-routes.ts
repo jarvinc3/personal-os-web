@@ -21,6 +21,9 @@ export const APP_ROUTES = {
     settingsAppearanceCards: "/settings/appearance/cards",
     settingsAppearanceCardEntity: (entitySlug: string) =>
       `/settings/appearance/cards/${entitySlug}`,
+    settingsAppearanceCharts: "/settings/appearance/charts",
+    settingsAppearanceChart: (typeId: string) =>
+      `/settings/appearance/charts/${typeId}`,
     settingsAppearanceComponents: "/settings/appearance/components",
     settingsAppearanceComponentSection: (sectionId: string) =>
       `/settings/appearance/components/${sectionId}`,

@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.116.0",
+    highlights: [
+      "Ajustes → Apariencia estrena la Galería de gráficas: cada tipo con sus variantes, datos de ejemplo, repetición de la animación y cambio de datos. Todavía no reemplaza las gráficas de las pantallas; eso llega en la siguiente entrega.",
+    ],
+  },
+  {
+    version: "0.115.3",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los componentes de subida y la sección de apariencia de una institución.",
+    ],
+  },
+  {
     version: "0.115.2",
     highlights: [
       "El color de una cuenta, una tarjeta, una categoría o una institución se elige ahora en el mismo campo: ves la muestra, el código del color y una flecha para abrir la paleta. En tarjetas e instituciones el campo deja de verse como un texto suelto dentro de la hoja.",

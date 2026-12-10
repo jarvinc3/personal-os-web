@@ -29,11 +29,7 @@ export function InstitutionFormSections({
         identity={identity}
         onOpenCountry={onOpenCountry}
       />
-      <InstitutionAppearanceSection
-        form={form}
-        identity={identity}
-        logo={logo}
-      />
+      <InstitutionAppearanceSection form={form} logo={logo} />
       <InstitutionAdvancedSection form={form} />
     </>
   )
