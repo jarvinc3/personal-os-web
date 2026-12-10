@@ -46,6 +46,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - Las animaciones de una subida (la marca al terminar, el barrido de la miniatura y las barras del audio) viven en `app/globals.css` y se apagan con `prefers-reduced-motion` (#708).
 
+## [0.114.6] - 2026-12-10
+
+### Cambiado
+
+- Las reglas de UI documentan las acciones de una hoja y de un detalle: pie con Cancelar y la acción primaria, el resto en el menú de tres puntos, y una sola lista de acciones por entidad que alimenta el menú, el menú contextual y el deslizar (`entity-actions.mdc`). Sin cambios visibles.
+
 ## [0.114.5] - 2026-12-10
 
 ### Cambiado

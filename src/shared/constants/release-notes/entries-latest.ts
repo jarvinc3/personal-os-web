@@ -8,6 +8,37 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     ],
   },
   {
+    version: "0.115.3",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los componentes de subida y la sección de apariencia de una institución.",
+    ],
+  },
+  {
+    version: "0.115.2",
+    highlights: [
+      "El color de una cuenta, una tarjeta, una categoría o una institución se elige ahora en el mismo campo: ves la muestra, el código del color y una flecha para abrir la paleta. En tarjetas e instituciones el campo deja de verse como un texto suelto dentro de la hoja.",
+    ],
+  },
+  {
+    version: "0.115.1",
+    highlights: [
+      "El logo de una institución y el de un comercio se cambia arrastrando la imagen o eligiéndola: el logo guardado aparece como un archivo más, lo reemplazas y, en el comercio, lo quitas. Si falla, el motivo se lee en el propio campo.",
+      "Importar un estado de cuenta ya no es un botón escondido: arrastras el PDF o lo eliges en la zona de subida y ves cómo avanza. Si el PDF pide contraseña, la hoja te la pide y sigue con el mismo archivo; al terminar se abre el resultado, y si el servidor lo rechaza ves el motivo y puedes quitar el archivo.",
+    ],
+  },
+  {
+    version: "0.115.0",
+    highlights: [
+      "Sin cambios visibles: esta versión prepara la subida de archivos que después usan los logos y la importación de estados de cuenta.",
+    ],
+  },
+  {
+    version: "0.114.6",
+    highlights: [
+      "Sin cambios visibles: esta versión documenta la regla de acciones de las hojas y del detalle.",
+    ],
+  },
+  {
     version: "0.114.5",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la relevancia, el veredicto y los tiempos de consulta de Inteligencia.",

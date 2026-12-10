@@ -1,5 +1,8 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { describe, it } from "node:test"
+
+import { z } from "zod"
 
 import {
   LATEST_RELEASE_VERSION,
@@ -333,6 +336,18 @@ describe("resolveReleaseNotesOutcome", () => {
 describe("RELEASE_NOTES", () => {
   it("keeps the latest published notes entry first", () => {
     assert.equal(LATEST_RELEASE_VERSION, RELEASE_NOTES[0]?.version)
+  })
+
+  it("keeps the notes version equal to package.json", () => {
+    const rawPackage = readFileSync(
+      new URL("../../../package.json", import.meta.url),
+      "utf8"
+    )
+    const { version } = z
+      .object({ version: z.string() })
+      .parse(JSON.parse(rawPackage))
+
+    assert.equal(LATEST_RELEASE_VERSION, version)
   })
 
   it("lists each version once, newest first", () => {

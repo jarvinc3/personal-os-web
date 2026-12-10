@@ -1,0 +1,47 @@
+---
+description: Actions live in the sheet footer or the header menu, and each entity defines them once for the menu, the context menu and the swipe.
+globs: "**/*.tsx"
+alwaysApply: true
+---
+
+# Acciones de una hoja y de un detalle
+
+Las acciones de una entidad se pintan en el pie de la hoja o en el menú del encabezado. Nunca dentro del contenido que hace scroll ni al pie de una vista de detalle. El pie de una hoja de formulario ya está descrito en [`form-shell-sheet.mdc`](./form-shell-sheet.mdc); esto cubre el resto de las acciones.
+
+## Hoja o cajón
+
+- El pie es `DrawerFooter` con `SHEET_FOOTER_CLASS`: **Cancelar** a la izquierda y la acción primaria a la derecha (Guardar, Crear, Confirmar, Aplicar). No se va con el scroll: el `SheetBody` es lo único que rueda.
+- Cualquier otra acción de la hoja (duplicar, archivar, exportar, compartir, eliminar) va en el menú de tres puntos a la derecha del título, dentro de `actions` de `SheetHeader`. El menú abre la hoja de acciones del registro o un `DropdownMenu`, según lo que ya use la entidad.
+- Una acción destructiva del menú pide confirmación con `AlertDialog` antes de ejecutarse ([`confirm-important-changes.mdc`](./confirm-important-changes.mdc)).
+- Prohibido: botones de acción dentro del `SheetBody`, un segundo pie de acciones en el contenido, o la misma acción en el pie y en el menú.
+
+```tsx
+<SheetHeader
+  title="Cuenta"
+  actions={
+    <Button
+      variant="outline"
+      size="icon"
+      className="size-9 rounded-full"
+      aria-label="Opciones de la cuenta"
+      onClick={() => options.setOpen(true)}
+    >
+      <MoreVerticalIcon />
+    </Button>
+  }
+/>
+```
+
+## Vista secundaria o de detalle
+
+- El encabezado de la vista lleva un botón de tres puntos a la derecha que abre la hoja de acciones del registro. Molde: [`account-detail-screen.tsx`](../../src/modules/finance/accounts/screens/account-detail-screen.tsx) con `usePageHeader`.
+- Esa hoja usa el patrón de [`RecordOptionsSheet`](../../src/modules/finance/shared/components/record-options-sheet.tsx): todas las acciones del registro, **Editar** primero y las destructivas al final, en rojo y con confirmación. En Finanzas el componente ya existe; en otro módulo, la misma pieza se agrega a `src/shared` con su issue.
+- Prohibido: botones de acción al pie de la vista o una fila de acciones al final del contenido.
+
+## Una lista por entidad
+
+- Las acciones se definen una vez por entidad, junto a su dominio (`account-detail-options.ts`, `card-detail-options.tsx`, `merchant-detail-options.ts` en Finanzas), y esa misma lista alimenta el menú ⋮ del detalle, el menú contextual del registro y el gesto de deslizar.
+- Cada acción de la lista trae su etiqueta, icono, si está disponible y si es destructiva; la superficie que la pinta no decide el orden ni el color.
+- Si una superficie necesita una acción nueva, se agrega a la lista. No se declara en la vista ni se duplica en otra lista.
+
+Incorrecto: un botón «Eliminar» al final del `SheetBody` y otro «Borrar» en el menú del encabezado, cada uno con su propia confirmación.
