@@ -130,3 +130,50 @@ body {
     box-shadow: inset 0 0 0 999px transparent;
   }
 }
+
+/* Subida de archivos: la marca que aparece al terminar y el vaivén de la zona
+   vacía. Las clases que las usan se apagan con `motion-reduce`. */
+@keyframes file-upload-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes file-upload-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Barrido que cruza la miniatura mientras el archivo sube. */
+@keyframes file-upload-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Barras del reproductor de audio con el archivo sonando. */
+@keyframes file-upload-wave {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.115.0] - 2026-12-10
+## [0.116.0] - 2026-12-10
 
 ### Agregado
 
@@ -13,6 +13,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 ### Cambiado
 
 - `scripts/check-structure.mjs` reconoce `galleries/chart-gallery` como galería.
+
+## [0.115.0] - 2026-12-10
+
+### Agregado
+
+- La web estrena `FileUploader`, el componente de subida de Jarvin adaptado al tema: cuatro variantes (`avatar`, `single-image`, `multi-image` y `files`), vista previa de imagen y audio, progreso por archivo y una acción para quitar cada uno. Acepta archivos que ya están guardados en el servidor y solo ofrece quitarlos si la pantalla sabe hacerlo; la subida la entrega quien lo usa (#708).
+- Apariencia → Componentes → Entradas tiene la ficha de `FileUploader` con las cuatro variantes, sus estados y el código de cada ejemplo (#708).
+
+### Cambiado
+
+- Las animaciones de una subida (la marca al terminar, el barrido de la miniatura y las barras del audio) viven en `app/globals.css` y se apagan con `prefers-reduced-motion` (#708).
 
 ## [0.114.5] - 2026-12-10
 
