@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
+import { FINANCE_BILLING_CYCLES } from "@/src/modules/finance/shared/types/entities.types"
 import type {
   FinanceBillingCycle,
   FinanceSubscription,
@@ -16,14 +17,6 @@ export const BILLING_CYCLE_OPTIONS: {
   { value: "SEMIANNUAL", label: "Semestral" },
   { value: "YEARLY", label: "Anual" },
 ]
-
-const BILLING_CYCLES = [
-  "WEEKLY",
-  "MONTHLY",
-  "QUARTERLY",
-  "SEMIANNUAL",
-  "YEARLY",
-] as const
 
 function positiveAmount(value: string): boolean {
   return Number(value.replace(",", ".")) > 0
@@ -41,7 +34,7 @@ export const subscriptionFormSchema = z.object({
     message: "Monto mayor que cero",
   }),
   currency: z.string().trim().length(3, "Moneda de 3 letras"),
-  billingCycle: z.enum(BILLING_CYCLES),
+  billingCycle: z.enum(FINANCE_BILLING_CYCLES),
   billingInterval: z
     .string()
     .trim()

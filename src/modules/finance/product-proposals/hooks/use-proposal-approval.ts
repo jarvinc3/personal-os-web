@@ -10,6 +10,7 @@ import {
   startApproval,
   type ProposalApprovalState,
 } from "@/src/modules/finance/product-proposals/lib/proposal-approval"
+import { DEFAULT_PROPOSAL_STATUS } from "@/src/modules/finance/product-proposals/lib/proposal-status"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
 import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-cards"
@@ -34,7 +35,10 @@ export function useProposalApproval({
   isEnabled,
 }: UseProposalApprovalInput) {
   const { config, formatLocale } = useFinanceEnabled()
-  const proposalsQuery = useEmailProductProposals(isEnabled, "PENDING")
+  const proposalsQuery = useEmailProductProposals(
+    isEnabled,
+    DEFAULT_PROPOSAL_STATUS
+  )
   const institutionsQuery = useInstitutions(isEnabled)
   const accountsQuery = useAccounts(isEnabled)
   const cardsQuery = useCards(isEnabled)
