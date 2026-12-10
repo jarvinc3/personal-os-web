@@ -36,10 +36,10 @@ export function useMerchantEditActions({
   const createMutation = useCreateMerchant()
   const logoMutation = useUploadMerchantLogo()
   const deleteLogoMutation = useDeleteMerchantLogo()
+  // La subida del logo no bloquea la hoja: el propio campo muestra su avance.
   const isPending =
     createMutation.isPending ||
     updateMutation.isPending ||
-    logoMutation.isPending ||
     deleteLogoMutation.isPending
   const submitForm = useMemo(
     () => createSheetSubmit(handleSubmit),
@@ -97,22 +97,23 @@ export function useMerchantEditActions({
     }
   }
 
-  async function onPickLogo(file: File | undefined) {
-    if (!merchant || !file) {
+  /** La zona de subida muestra el motivo si falla, así que el error se relanza. */
+  async function onPickLogo(file: File) {
+    if (!merchant) {
       return
     }
     try {
       await logoMutation.mutateAsync({ id: merchant.id, file })
       setValue("removeLogo", false)
       setValue("domain", undefined)
-      appToast.success({ text1: "Logo actualizado" })
     } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
+      throw new Error(financeErrorMessage(error), { cause: error })
     }
   }
 
   return {
     isPending,
+    isUploadingLogo: logoMutation.isPending,
     onSubmit,
     confirmSuggestedCategory,
     onPickLogo,

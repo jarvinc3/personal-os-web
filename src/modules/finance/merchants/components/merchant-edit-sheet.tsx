@@ -1,7 +1,6 @@
 "use client"
 
 import { SaveIcon, XIcon } from "lucide-react"
-import { useRef } from "react"
 
 import { CategoryPickerSheet } from "@/src/modules/finance/shared/components/pickers/category-picker-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
@@ -41,7 +40,6 @@ export function MerchantEditSheet({
   mode?: "edit" | "create"
 }) {
   const isCreate = mode === "create"
-  const fileInputRef = useRef<HTMLInputElement>(null)
   const form = useMerchantEditForm({ open, onOpenChange, merchant })
   const actions = useMerchantEditActions({
     merchant,
@@ -85,20 +83,17 @@ export function MerchantEditSheet({
               control={form.control}
               errors={form.errors}
               merchant={merchant}
-              isCreate={isCreate}
-              isPending={actions.isPending}
               name={form.name}
-              previewLogo={form.previewLogo}
               previewDomain={form.previewDomain}
               conflictMerchantId={form.conflictMerchantId}
-              fileInputRef={fileInputRef}
-              onPickLogo={(file) => void actions.onPickLogo(file)}
             />
             <MerchantLogoFields
               isCreate={isCreate}
-              isPending={actions.isPending}
+              isUploading={actions.isUploadingLogo}
+              name={form.name}
               previewLogo={form.previewLogo}
               setValue={form.setValue}
+              onPickLogo={actions.onPickLogo}
             />
             <MerchantAliasFields
               aliases={form.aliases}

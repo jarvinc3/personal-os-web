@@ -20,6 +20,7 @@ import {
   type InstitutionFormValues,
 } from "@/src/modules/finance/institutions/lib/institution-form"
 import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
+import { storedLogoFiles } from "@/src/modules/finance/shared/lib/catalog/entity-logo"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { usePicker } from "@/src/shared/hooks/use-picker"
@@ -118,10 +119,11 @@ export function useInstitutionEditor({
     form: { control, errors, onSelectType: selectType },
     identity: { name, country, type },
     logo: {
-      previewUrl: institutionPreviewLogo(institution, domain),
-      fileName: logoFile?.name ?? null,
+      storedLogo: storedLogoFiles({
+        logoUrl: institutionPreviewLogo(institution, domain),
+        name: institution?.name ?? "",
+      }),
       onChange: setLogoFile,
-      onClear: () => setLogoFile(null),
     },
     isCountryPickerOpen: picker === "country",
     openCountryPicker: () => openPicker("country"),

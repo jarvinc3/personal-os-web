@@ -1,24 +1,36 @@
 "use client"
 
-import { ImagePlusIcon, Trash2Icon } from "lucide-react"
+import { ImagePlusIcon } from "lucide-react"
 import type { UseFormSetValue } from "react-hook-form"
 
 import { BrandPicker } from "@/src/modules/finance/shared/components/brand-picker"
+import { storedLogoFiles } from "@/src/modules/finance/shared/lib/catalog/entity-logo"
 import type { MerchantFormValues } from "@/src/modules/finance/merchants/lib/merchant-form"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Button } from "@/src/shared/components/ui/button"
+import { FileUploader } from "@/src/shared/components/forms/file-uploader"
+
+const LOGO_MAX_SIZE_MB = 1
 
 export function MerchantLogoFields({
   isCreate,
-  isPending,
+  isUploading,
+  name,
   previewLogo,
   setValue,
+  onPickLogo,
 }: {
   isCreate: boolean
-  isPending: boolean
+  isUploading: boolean
+  name: string
   previewLogo: string | null | undefined
   setValue: UseFormSetValue<MerchantFormValues>
+  onPickLogo: (file: File) => Promise<void>
 }) {
+  function clearLogo(): void {
+    setValue("removeLogo", true, { shouldDirty: true })
+    setValue("domain", null, { shouldDirty: true })
+  }
+
   return (
     <SummarySection title="Logo" icon={ImagePlusIcon}>
       <BrandPicker
@@ -27,21 +39,22 @@ export function MerchantLogoFields({
           setValue("removeLogo", false, { shouldDirty: true })
         }}
       />
-      {!isCreate && previewLogo ? (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={isPending}
-          onClick={() => {
-            setValue("removeLogo", true, { shouldDirty: true })
-            setValue("domain", null, { shouldDirty: true })
-          }}
-        >
-          <Trash2Icon className="size-4 shrink-0" />
-          Quitar logo
-        </Button>
-      ) : null}
+      {isCreate ? (
+        <p className="text-xs text-muted-foreground">
+          El logo propio se añade después, al editar el comercio.
+        </p>
+      ) : (
+        <FileUploader
+          variant="avatar"
+          label="Logo propio"
+          maxSizeMB={LOGO_MAX_SIZE_MB}
+          hint="PNG, JPG o WEBP · 1 MB"
+          disabled={isUploading}
+          storedFiles={storedLogoFiles({ logoUrl: previewLogo, name })}
+          onRemoveStored={clearLogo}
+          upload={onPickLogo}
+        />
+      )}
     </SummarySection>
   )
 }

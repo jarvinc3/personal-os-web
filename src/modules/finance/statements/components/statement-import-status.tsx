@@ -1,4 +1,4 @@
-import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
+import { StatementImportField } from "@/src/modules/finance/shared/components/statement-import-field"
 import { translateFinanceError } from "@/src/modules/finance/shared/lib/query/finance-error-messages"
 import type { FinanceStatementImport } from "@/src/modules/finance/shared/types/entities.types"
 import {
@@ -39,7 +39,7 @@ export function StatementImportStatus({
           )}
         </AlertDescription>
       </Alert>
-      <StatementImportButton
+      <StatementImportField
         cardId={
           statement.target.kind === "CARD" ? statement.target.id : undefined
         }

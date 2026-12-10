@@ -1,6 +1,7 @@
 import type { Control, FieldErrors } from "react-hook-form"
 
 import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
+import type { FileUploaderStoredFile } from "@/src/shared/components/forms/file-uploader"
 import type { InstitutionFormValues } from "@/src/modules/finance/institutions/lib/institution-form"
 
 export type InstitutionFormFields = {
@@ -16,8 +17,7 @@ export type InstitutionIdentityFields = {
 }
 
 export type InstitutionLogoFields = {
-  previewUrl: string | null
-  fileName: string | null
+  /** El logo que ya tiene la institución o el de su dominio, si lo hay. */
+  storedLogo: readonly FileUploaderStoredFile[]
   onChange: (file: File | null) => void
-  onClear: () => void
 }

@@ -9,7 +9,7 @@ import { CardStatementsEmpty } from "@/src/modules/finance/cards/components/stat
 import { CardUpcomingCycleCard } from "@/src/modules/finance/cards/components/statements/card-upcoming-cycle-card"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { StatementImportButton } from "@/src/modules/finance/shared/components/statement-import-button"
+import { StatementImportField } from "@/src/modules/finance/shared/components/statement-import-field"
 import type { UpcomingCardCycle } from "@/src/modules/finance/shared/lib/instruments/cards/card-credit"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCardStatement } from "@/src/modules/finance/shared/types/entities.types"
@@ -111,7 +111,7 @@ export function CardStatementsSection({
           />
         </div>
       </AsyncRegion>
-      <StatementImportButton cardId={cardId} className="w-full" />
+      <StatementImportField cardId={cardId} className="w-full" />
       <CardStatementSheet
         open={statementSheet.open}
         onOpenChange={statementSheet.setOpen}

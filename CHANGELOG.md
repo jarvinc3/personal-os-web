@@ -14,6 +14,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - `scripts/check-structure.mjs` reconoce `galleries/chart-gallery` como galería.
 
+## [0.115.1] - 2026-12-10
+
+### Cambiado
+
+- El logo de una institución y el de un comercio se suben con `FileUploader`, en su variante redonda: el logo guardado aparece como un elemento más, se puede reemplazar y, en el comercio, quitar. El motivo del fallo se lee en el propio campo (#709).
+- La importación de un estado de cuenta deja de ser un botón escondido: el PDF se arrastra o se elige en una zona de subida y queda a la vista mientras sube. Si el PDF pide contraseña, la hoja la pide y la importación sigue con ese mismo archivo; al terminar, la app abre el resultado. Un PDF que el back rechaza se queda con su motivo y se puede quitar (#709).
+- El formulario de comercio deja de repetir el logo en dos bloques: la cabecera muestra el nombre y el dominio, y el logo vive en su propia sección (#709).
+
 ## [0.115.0] - 2026-12-10
 
 ### Agregado
