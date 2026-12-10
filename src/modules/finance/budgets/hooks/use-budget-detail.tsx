@@ -31,6 +31,7 @@ import {
   type FinanceBudget,
 } from "@/src/modules/finance/shared/types/entities.types"
 import type { PlanningProgressTone } from "@/src/modules/finance/shared/components/planning-progress-card"
+import { BUDGET_ALERT_THRESHOLD_DEFAULT_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import { Button } from "@/src/shared/components/ui/button"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
@@ -113,7 +114,12 @@ function useBudgetDetailModel(budgetId: string) {
   const effectiveLimit = budget
     ? (parseFinanceMoney(budget.effectiveLimit ?? budget.amountLimit) ?? 0)
     : 0
-  const tone = budget ? budgetTone(pct, budget.alertThresholdPct ?? 80) : "info"
+  const tone = budget
+    ? budgetTone(
+        pct,
+        budget.alertThresholdPct ?? BUDGET_ALERT_THRESHOLD_DEFAULT_PCT
+      )
+    : "info"
 
   return {
     isEnabled,

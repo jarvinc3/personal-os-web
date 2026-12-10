@@ -10,6 +10,7 @@ import {
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
 import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { BUDGET_ALERT_THRESHOLD_DEFAULT_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
   type FinanceBudget,
@@ -91,7 +92,8 @@ export function budgetCardModel(
   display: FinanceMoneyDisplay
 ): BudgetCardModel {
   const pct = budgetPctUsed(budget.amountSpent, budget.amountLimit)
-  const threshold = budget.alertThresholdPct ?? 80
+  const threshold =
+    budget.alertThresholdPct ?? BUDGET_ALERT_THRESHOLD_DEFAULT_PCT
   const tone = budgetTone(pct, threshold)
   const period =
     FINANCE_BUDGET_PERIOD_LABEL[budget.periodType] ?? budget.periodType
