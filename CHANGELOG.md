@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.114.4] - 2026-12-10
+
+### Cambiado
+
+- El catálogo de categorías, el asistente de préstamo, las metas de ahorro y los ajustes de Finanzas toman sus conjuntos de valores de tuplas canónicas: tipos de categoría, modos y clases de meta, tipo de tasa, periodos, entrada de monto, frecuencia de ingreso fijo y agrupación de suscripciones (#701). Sin cambios visibles.
+
 ## [0.114.3] - 2026-12-10
 
 ### Cambiado
