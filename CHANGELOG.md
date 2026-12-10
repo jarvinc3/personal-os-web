@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.114.3] - 2026-12-10
+
+### Cambiado
+
+- El umbral de aviso de un presupuesto y sus opciones salen de las mismas constantes, los ciclos de cobro son una tupla canónica y la aprobación de propuestas usa el estado inicial con nombre (#697). Sin cambios visibles.
+
 ## [0.114.2] - 2026-12-10
 
 ### Cambiado
