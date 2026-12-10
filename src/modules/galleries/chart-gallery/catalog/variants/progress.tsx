@@ -37,6 +37,28 @@ export const progressEntry: ChartGalleryEntry = {
             value: dec(scaleVary(item.value, index + 4, dataVersion)),
           }))}
           unit="h"
+          animate
+          replayKey={replayKey}
+        />
+      ),
+    },
+    {
+      id: "bar",
+      label: "Barra única",
+      code: `<ProgressChart items={[{ label: "Gastado", value: 68 }]} max={100} showRows={false} trackColor="var(--muted)" />`,
+      render: ({ replayKey, dataVersion }) => (
+        <ProgressChart
+          items={[
+            {
+              label: "Gastado",
+              value: vary(68, 5, dataVersion),
+              color: PALETTE.blue,
+            },
+          ]}
+          max={100}
+          showRows={false}
+          trackColor="var(--muted)"
+          animate
           replayKey={replayKey}
         />
       ),
@@ -52,6 +74,7 @@ export const progressEntry: ChartGalleryEntry = {
             value: dec(scaleVary(item.value, index + 7, dataVersion)),
           }))}
           unit="M"
+          animate
           replayKey={replayKey}
         />
       ),
@@ -67,6 +90,7 @@ export const progressEntry: ChartGalleryEntry = {
             value: dec(scaleVary(item.value, index + 11, dataVersion)),
           }))}
           unit="%"
+          animate
           replayKey={replayKey}
         />
       ),

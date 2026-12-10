@@ -27,9 +27,12 @@ export type RadialSegment = {
   label: string
   value: number
   color?: string
+  /** Pale fill for a secondary part, such as the debt of an institution. */
+  opacity?: number
 }
 
 export type RadialCategory = {
+  key?: string
   label: string
   segments: RadialSegment[]
 }
@@ -78,6 +81,11 @@ export type SeriesChartProps = ChartBaseProps & {
   showGrid?: boolean
   showLabels?: boolean
   showDots?: boolean
+  showYAxis?: boolean
+  yAxisFormatter?: (value: number) => string
+  yAxisWidth?: number
+  xTickEvery?: number
+  yDomain?: readonly [number, number]
   paddingX?: number
   valueFormat?: (value: number) => string
 }
@@ -90,6 +98,12 @@ export type BarChartProps = ChartBaseProps & {
   unit?: string
   stackGap?: number
   showValues?: boolean
+  valueGutter?: number
+  showYAxis?: boolean
+  yAxisFormatter?: (value: number) => string
+  yAxisWidth?: number
+  yTickCount?: number
+  xTickEvery?: number
   valueFormat?: (value: number) => string
 }
 
@@ -102,6 +116,10 @@ export type DonutChartProps = ChartBaseProps & {
   max?: number
   center?: ReactNode
   showLegend?: boolean
+  /** A ring without legend that can live inside a span or a card row. */
+  inline?: boolean
+  interactive?: boolean
+  animate?: boolean
   trackColor?: string
   valueFormat?: (value: number) => string
 }
@@ -129,6 +147,12 @@ export type RadialBarChartProps = ChartBaseProps & {
   max: number
   thickness?: number
   gap?: number
+  activeKey?: string | null
+  onSelect?: (key: string) => void
+  animate?: boolean
+  showLabels?: boolean
+  center?: ReactNode
+  centerClassName?: string
   valueFormat?: (value: number) => string
 }
 
@@ -164,8 +188,12 @@ export type ProgressChartProps = ChartBaseProps & {
   items: ProgressItem[]
   unit?: string
   showRows?: boolean
+  interactive?: boolean
+  animate?: boolean
+  max?: number
   trackColor?: string
   barHeight?: number
+  totalBarHeight?: number
   valueFormat?: (value: number) => string
 }
 

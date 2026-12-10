@@ -69,6 +69,7 @@ type UsagePeriodChartsProps = {
 
 function UsagePeriodCharts({ rows, period, locale }: UsagePeriodChartsProps) {
   const periodLabel = period === "day" ? "por día" : "por hora"
+  const xTickEvery = period === "hour" ? 3 : 1
 
   return (
     <>
@@ -78,9 +79,24 @@ function UsagePeriodCharts({ rows, period, locale }: UsagePeriodChartsProps) {
           Cada barra suma la misma hora (UTC) de todos los días del rango.
         </p>
       ) : null}
-      <UsageCallsChart rows={rows} periodLabel={periodLabel} />
-      <UsageTokensChart rows={rows} periodLabel={periodLabel} locale={locale} />
-      <UsageCostChart rows={rows} periodLabel={periodLabel} locale={locale} />
+      <UsageCallsChart
+        rows={rows}
+        periodLabel={periodLabel}
+        locale={locale}
+        xTickEvery={xTickEvery}
+      />
+      <UsageTokensChart
+        rows={rows}
+        periodLabel={periodLabel}
+        locale={locale}
+        xTickEvery={xTickEvery}
+      />
+      <UsageCostChart
+        rows={rows}
+        periodLabel={periodLabel}
+        locale={locale}
+        xTickEvery={xTickEvery}
+      />
     </>
   )
 }

@@ -1,0 +1,61 @@
+import assert from "node:assert/strict"
+import { describe, it } from "node:test"
+
+import { createElement, type ReactElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
+import { TooltipProvider } from "@/src/shared/components/ui/tooltip"
+
+import { RadialBarChart } from "./radial-bar-chart"
+
+function renderChart(element: ReactElement): string {
+  return renderToStaticMarkup(createElement(TooltipProvider, null, element))
+}
+
+const CATEGORIES = [
+  {
+    key: "a",
+    label: "Banco A",
+    segments: [
+      { label: "Activos", value: 80, color: "#111111" },
+      { label: "Deuda", value: 20, color: "#111111", opacity: 0.3 },
+    ],
+  },
+  {
+    key: "b",
+    label: "Banco B",
+    segments: [{ label: "Activos", value: 40, color: "#222222" }],
+  },
+]
+
+describe("RadialBarChart", () => {
+  it("selects a row, dims the rest and paints the debt pale", () => {
+    const markup = renderChart(
+      createElement(RadialBarChart, {
+        categories: CATEGORIES,
+        legend: [{ label: "Activos", color: "#111111" }],
+        max: 100,
+        activeKey: "a",
+        onSelect: () => undefined,
+        animate: false,
+        center: "Centro",
+      })
+    )
+
+    assert.match(markup, /opacity:0.45/)
+    assert.match(markup, /stroke-opacity="0.3"/)
+    assert.match(markup, />Centro</)
+  })
+
+  it("renders without selection controls when there is no callback", () => {
+    const markup = renderChart(
+      createElement(RadialBarChart, {
+        categories: CATEGORIES,
+        legend: [],
+        max: 100,
+      })
+    )
+
+    assert.doesNotMatch(markup, /<ul/)
+  })
+})

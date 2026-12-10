@@ -37,10 +37,6 @@ export function BankChargesView({
   const range = bankChargesRange(today)
   const query = useBankCharges(enabled, range)
   const charges = query.data
-  const maxMonth = Math.max(
-    1,
-    ...(charges?.byMonth.map((month) => moneyMagnitude(month.total)) ?? [1])
-  )
   const year = range.from.slice(0, 4)
 
   if (query.isError) {
@@ -83,7 +79,6 @@ export function BankChargesView({
           <BankChargeMonths
             charges={charges}
             year={year}
-            maxMonth={maxMonth}
             display={display}
             magnitude={moneyMagnitude}
           />

@@ -9,6 +9,7 @@ import {
   TAU,
 } from "@/src/shared/components/charts/shared/geometry"
 import { ChartLegend } from "@/src/shared/components/charts/shared/legend"
+import { cn } from "@/src/shared/lib/utils"
 import {
   useProgress,
   useTweened,
@@ -34,6 +35,10 @@ type RadialRowProps = {
   delay: number
   replayKey: unknown
   valueFormat: (value: number) => string
+  dimmed: boolean
+  onSelect?: () => void
+  animate: boolean
+  showLabels: boolean
 }
 
 function RadialRow({
@@ -45,8 +50,13 @@ function RadialRow({
   delay,
   replayKey,
   valueFormat,
+  dimmed,
+  onSelect,
+  animate,
+  showLabels,
 }: RadialRowProps) {
   const progress = useProgress(1100, delay, replayKey)
+  const shownProgress = animate ? progress : 1
   const pad = (thickness / 2 + SEGMENT_GAP_PX / 2) / radius
   const track = arcPath({
     centerX: CENTER,
@@ -63,7 +73,11 @@ function RadialRow({
   }))
 
   return (
-    <g>
+    <g
+      className={onSelect ? "cursor-pointer" : undefined}
+      onClick={onSelect}
+      style={{ opacity: dimmed ? 0.45 : 1 }}
+    >
       <ChartTooltip label={category.label} rows={rows}>
         <path
           d={track}
@@ -83,8 +97,8 @@ function RadialRow({
       {category.segments.map((segment, index) => {
         const before = starts[index] ?? 0
         const after = before + (values[index] ?? 0)
-        const start = START + (before / max) * SPAN * progress + pad
-        const end = START + (after / max) * SPAN * progress - pad
+        const start = START + (before / max) * SPAN * shownProgress + pad
+        const end = START + (after / max) * SPAN * shownProgress - pad
         const color = resolveChartColor(segment.color, index)
         if (end <= start) {
           return null
@@ -107,6 +121,7 @@ function RadialRow({
               stroke={color}
               strokeWidth={thickness}
               strokeLinecap="round"
+              strokeOpacity={segment.opacity ?? 1}
               tabIndex={0}
               role="img"
               aria-label={`${segment.label}: ${valueFormat(values[index] ?? 0)}`}
@@ -114,15 +129,17 @@ function RadialRow({
           </ChartTooltip>
         )
       })}
-      <text
-        x={CENTER - 10}
-        y={CENTER - radius + 4}
-        textAnchor="end"
-        fontSize={12}
-        className="fill-muted-foreground"
-      >
-        {category.label}
-      </text>
+      {showLabels ? (
+        <text
+          x={CENTER - 10}
+          y={CENTER - radius + 4}
+          textAnchor="end"
+          fontSize={12}
+          className="fill-muted-foreground"
+        >
+          {category.label}
+        </text>
+      ) : null}
     </g>
   )
 }
@@ -134,6 +151,12 @@ export function RadialBarChart({
   max,
   thickness = 14,
   gap = 8,
+  activeKey,
+  onSelect,
+  center,
+  centerClassName = "w-1/2",
+  animate = true,
+  showLabels = true,
   valueFormat = formatChartValue,
   className,
   ariaLabel,
@@ -154,7 +177,7 @@ export function RadialBarChart({
   }))
 
   return (
-    <div className={className}>
+    <div className={cn("relative", className)}>
       <ChartSvg
         viewBox={`0 0 ${SIZE} ${SIZE}`}
         label={
@@ -179,10 +202,31 @@ export function RadialBarChart({
               delay={index * 140}
               replayKey={replayKey}
               valueFormat={valueFormat}
+              dimmed={
+                Boolean(activeKey) &&
+                activeKey !== (category.key ?? category.label)
+              }
+              animate={animate}
+              showLabels={showLabels}
+              onSelect={
+                onSelect
+                  ? () => onSelect(category.key ?? category.label)
+                  : undefined
+              }
             />
           )
         })}
       </ChartSvg>
+      {center ? (
+        <span
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center",
+            centerClassName
+          )}
+        >
+          {center}
+        </span>
+      ) : null}
       <ChartLegend
         items={legend.map((item, index) => ({
           label: item.label,

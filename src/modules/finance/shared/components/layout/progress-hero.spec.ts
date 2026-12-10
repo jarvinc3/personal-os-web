@@ -31,21 +31,19 @@ describe("FinanceProgressHero", () => {
   it("anuncia la barra con su nombre y su porcentaje", () => {
     const markup = renderHero({ accent: DARK_ACCENT, progress: 50 })
 
-    assert.match(markup, /role="progressbar"/)
+    assert.match(markup, /role="group"/)
     assert.match(markup, /aria-label="Gastado del presupuesto"/)
-    assert.match(markup, /aria-valuemin="0"/)
-    assert.match(markup, /aria-valuemax="100"/)
-    assert.match(markup, /aria-valuenow="50"/)
+    assert.match(markup, /aria-label="Gastado del presupuesto: 50, 50%"/)
   })
 
   it("limita el valor anunciado a 0–100", () => {
     assert.match(
       renderHero({ accent: DARK_ACCENT, progress: 140 }),
-      /aria-valuenow="100"/
+      /aria-label="Gastado del presupuesto: 100, 100%"/
     )
     assert.match(
       renderHero({ accent: DARK_ACCENT, progress: -20 }),
-      /aria-valuenow="0"/
+      /aria-label="Gastado del presupuesto: 0, 0%"/
     )
   })
 
@@ -86,10 +84,10 @@ describe("FinanceProgressHero", () => {
       })
     )
 
-    assert.equal(markup.match(/role="progressbar"/g)?.length, 2)
+    assert.equal(markup.match(/role="group"/g)?.length, 2)
     assert.match(markup, /aria-label="Cobrado en DOP"/)
     assert.match(markup, /aria-label="Cobrado en USD"/)
-    assert.match(markup, /aria-valuenow="25"/)
-    assert.match(markup, /aria-valuenow="60"/)
+    assert.match(markup, /aria-label="Cobrado en DOP: 25, 25%"/)
+    assert.match(markup, /aria-label="Cobrado en USD: 60, 60%"/)
   })
 })

@@ -2,18 +2,22 @@
 
 import { describeChart } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
-import { formatChartValue } from "@/src/shared/components/charts/shared/geometry"
+import {
+  chartMax,
+  formatChartValue,
+} from "@/src/shared/components/charts/shared/geometry"
 import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
 import type { BarChartProps } from "@/src/shared/components/charts/shared/types"
 
+import { HorizontalBars } from "./bar-horizontal"
 import {
   BAR_ROW_HEIGHT,
   BAR_WIDTH,
   BAR_VERTICAL_HEIGHT,
-  HorizontalBars,
+  BarYAxis,
   VerticalBars,
   VerticalLabels,
   buildBarColors,
@@ -28,6 +32,12 @@ export function BarChart({
   unit = "",
   stackGap = 4,
   showValues = false,
+  valueGutter = 54,
+  showYAxis = false,
+  yAxisFormatter = formatChartValue,
+  yAxisWidth = 40,
+  yTickCount = 4,
+  xTickEvery = 1,
   valueFormat = formatChartValue,
   className,
   ariaLabel,
@@ -43,6 +53,16 @@ export function BarChart({
     : BAR_VERTICAL_HEIGHT
   const colors = buildBarColors(items, seriesColors)
   const scaled = flat.map((value) => value * progress)
+  const dataMax = Math.max(
+    1,
+    ...items.map((datum) => {
+      return variant === "grouped"
+        ? Math.max(datum.value, datum.extra ?? 0)
+        : datum.value + (datum.extra ?? 0)
+    })
+  )
+  const maxValue = showYAxis ? dataMax : chartMax([dataMax], 1.08)
+  const left = 12 + (showYAxis ? yAxisWidth : 0)
 
   return (
     <ChartSvg
@@ -66,12 +86,21 @@ export function BarChart({
           values={scaled}
           colors={colors}
           showValues={showValues}
+          valueGutter={valueGutter}
           valueFormat={valueFormat}
           unit={unit}
           seriesLabels={seriesLabels}
         />
       ) : (
         <>
+          {showYAxis ? (
+            <BarYAxis
+              maxValue={dataMax}
+              left={left}
+              tickCount={yTickCount}
+              formatter={yAxisFormatter}
+            />
+          ) : null}
           <VerticalBars
             items={items}
             values={scaled}
@@ -81,8 +110,10 @@ export function BarChart({
             seriesLabels={seriesLabels}
             unit={unit}
             valueFormat={valueFormat}
+            left={left}
+            maxValue={maxValue}
           />
-          <VerticalLabels items={items} />
+          <VerticalLabels items={items} left={left} xTickEvery={xTickEvery} />
         </>
       )}
     </ChartSvg>

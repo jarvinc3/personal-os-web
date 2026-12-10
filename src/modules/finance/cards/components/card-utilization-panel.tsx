@@ -1,6 +1,7 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import {
   cardDisplayAmount,
   cardUtilization,
@@ -26,15 +27,11 @@ const PANEL_SURFACE_CLASS = {
     base: "text-white",
     muted: "text-white/70",
     action: "text-white/70 hover:text-white",
-    track: "bg-white/20",
-    fill: "bg-white",
   },
   light: {
     base: "text-black",
     muted: "text-black",
     action: "text-black hover:text-black",
-    track: "bg-black/15",
-    fill: "bg-black",
   },
 }
 
@@ -72,22 +69,22 @@ export function CardUtilizationPanel({
         <span>Utilización {Math.round(utilization.utilizationPct)}%</span>
         <span>Disponible {formatFinanceMoney(available, moneyDisplay)}</span>
       </div>
-      <div
-        role="progressbar"
-        aria-label="Utilización de la tarjeta"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(utilizationPct)}
-        className={cn(
-          "h-2 w-full overflow-hidden rounded-full",
-          surfaceClass.track
-        )}
-      >
-        <div
-          className={cn("h-full rounded-full", surfaceClass.fill)}
-          style={{ width: `${utilizationPct}%` }}
-        />
-      </div>
+      <ProgressChart
+        items={[
+          {
+            label: "Utilización",
+            value: utilizationPct,
+            color: onLightSurface ? "#000000" : "#ffffff",
+          },
+        ]}
+        max={100}
+        showRows={false}
+        totalBarHeight={8}
+        trackColor={
+          onLightSurface ? "rgb(0 0 0 / 15%)" : "rgb(255 255 255 / 20%)"
+        }
+        ariaLabel="Utilización de la tarjeta"
+      />
       <p className={cn("flex items-center gap-1 text-xs", surfaceClass.muted)}>
         Límite {formatFinanceMoney(creditLimit, moneyDisplay)}
         <GlossaryHelpButton

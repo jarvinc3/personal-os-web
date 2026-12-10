@@ -61,6 +61,21 @@ export const donutEntry: ChartGalleryEntry = {
       },
     },
     {
+      id: "ring",
+      label: "Anillo de progreso",
+      code: `<DonutChart items={[{ label: "Completado", value: 68 }]} max={100} showLegend={false} center="68%" trackColor="var(--muted)" />`,
+      render: ({ replayKey, dataVersion }) => (
+        <DonutChart
+          items={[{ label: "Completado", value: vary(68, 2, dataVersion) }]}
+          max={100}
+          showLegend={false}
+          center={`${vary(68, 2, dataVersion)}%`}
+          trackColor="var(--muted)"
+          replayKey={replayKey}
+        />
+      ),
+    },
+    {
       id: "channels",
       label: "Canales de venta",
       code: `<DonutChart items={channels} thickness={14} gap={6} />`,

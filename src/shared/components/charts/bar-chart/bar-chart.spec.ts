@@ -80,6 +80,26 @@ describe("BarChart", () => {
     assert.match(markup, /fill="#fedcba"/)
   })
 
+  it("draws a Y axis and thins the X labels", () => {
+    const markup = renderChart(
+      createElement(BarChart, {
+        items: [
+          { label: "Lun", value: 420 },
+          { label: "Mar", value: 210 },
+          { label: "Mié", value: 300 },
+        ],
+        showYAxis: true,
+        yAxisFormatter: (value) => `${value}`,
+        xTickEvery: 2,
+      })
+    )
+
+    assert.match(markup, />420</)
+    assert.match(markup, />Lun</)
+    assert.match(markup, />Mié</)
+    assert.doesNotMatch(markup, />Mar</)
+  })
+
   it("lets each datum override the theme color", () => {
     const markup = renderChart(
       createElement(BarChart, {

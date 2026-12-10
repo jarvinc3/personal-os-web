@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.117.0] - 2026-12-10
+
+### Cambiado
+
+- Las gráficas de Uso, suscripciones, presupuestos, metas, préstamos, cobros, tarjetas, conciliación, agente y Productos usan el set SVG propio. Productos y el calendario de suscripciones pasan a barras radiales; los anillos de progreso usan `DonutChart` inline y las barras `ProgressChart` (#700).
+- Las gráficas de Uso recuperan ejes opcionales y el precio de suscripción es un área sin ejes.
+
+### Corregido
+
+- La vista de detalle de una gráfica en Apariencia vuelve a abrir: el validador de `[type]` vive aparte del catálogo de componentes cliente.
+
+### Eliminado
+
+- La dependencia `recharts`, `src/shared/components/ui/chart.tsx` y su demo de la galería.
+
 ## [0.116.0] - 2026-12-10
 
 ### Agregado

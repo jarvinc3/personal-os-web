@@ -1,5 +1,6 @@
 "use client"
 
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import type { PublicReceivableShareItem } from "@/src/modules/finance/receivables/lib/public-receivable-share"
 import { publicShareItemProgress } from "@/src/modules/finance/receivables/lib/public-receivable-share"
 import {
@@ -43,12 +44,14 @@ export function PublicShareHero({ item, display }: PublicShareHeroProps) {
           {FINANCE_RECEIVABLE_STATUS_LABEL[item.status] ?? item.status}
         </Badge>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-white/20">
-        <div
-          className="h-full rounded-full bg-white"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
+      <ProgressChart
+        items={[{ label: "Pagado", value: progress, color: "#ffffff" }]}
+        max={100}
+        showRows={false}
+        totalBarHeight={8}
+        trackColor="rgb(255 255 255 / 20%)"
+        ariaLabel={`${Math.round(progress)}% pagado`}
+      />
       <div className="flex flex-wrap justify-between gap-x-3 text-xs text-white/70">
         <span>{Math.round(progress)}% pagado</span>
         <span className="tabular-nums">

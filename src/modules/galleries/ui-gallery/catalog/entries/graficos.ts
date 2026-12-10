@@ -4,70 +4,6 @@ import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/ca
 export const graficosDocs: readonly GalleryComponentMeta[] = [
   ...graficosUsageDocs,
   {
-    id: "chart-container",
-    name: "ChartContainer",
-    category: "graficos",
-    kind: "ui",
-    description:
-      "Contenedor de Recharts con los colores de serie del tema y el tooltip compartido.",
-    whenToUse:
-      "Un gráfico de barras, línea o área con las series del tema claro y oscuro.",
-    whenNotToUse:
-      "Un anillo de una sola medida: ProgressRing. Varios segmentos de anillo: FinanceRingChart.",
-    importPath: "@/src/shared/components/ui/chart",
-    snippet: `import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/src/shared/components/ui/chart"
-
-<ChartContainer config={config}>
-  <BarChart data={data}>
-    <XAxis dataKey="month" />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <Bar dataKey="amount" fill="var(--color-amount)" />
-  </BarChart>
-</ChartContainer>`,
-    subcomponents: [
-      "ChartTooltip",
-      "ChartTooltipContent",
-      "ChartLegend",
-      "ChartLegendContent",
-      "ChartStyle",
-    ],
-    anatomy: [
-      {
-        name: "ChartContainer",
-        children: [
-          {
-            name: "BarChart",
-            children: [
-              { name: "XAxis" },
-              { name: "ChartTooltip" },
-              { name: "Bar" },
-            ],
-          },
-        ],
-      },
-    ],
-    variants: [
-      { name: "config", values: "label y color por serie" },
-      { name: "tipo", values: "bar, line, area, pie" },
-    ],
-    props: [
-      {
-        name: "config",
-        type: "ChartConfig",
-        description: "Etiqueta y color de cada serie.",
-      },
-      {
-        name: "className",
-        type: "string",
-        description: "Aspecto y alto del gráfico.",
-      },
-    ],
-  },
-  {
     id: "progress-ring",
     name: "ProgressRing",
     category: "graficos",
@@ -77,7 +13,7 @@ export const graficosDocs: readonly GalleryComponentMeta[] = [
     whenToUse:
       "El avance de una meta, un presupuesto o un ciclo dentro de una card o un detalle.",
     whenNotToUse:
-      "Varios segmentos: FinanceRingChart. Una barra de progreso lineal.",
+      "Varios segmentos: DonutChart o RadialBarChart. Una barra de progreso lineal: ProgressChart.",
     importPath: "@/src/shared/components/data-display/progress-ring",
     snippet: `import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
 

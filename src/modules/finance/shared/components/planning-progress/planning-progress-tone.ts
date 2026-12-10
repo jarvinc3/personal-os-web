@@ -23,12 +23,12 @@ export const TONE_STROKE: Record<PlanningProgressTone, string> = {
   info: "stroke-info",
 }
 
-export const TONE_BAR: Record<PlanningProgressTone, string> = {
-  primary: "bg-primary",
-  success: "bg-success",
-  warning: "bg-warning",
-  danger: "bg-destructive",
-  info: "bg-info",
+export const TONE_COLOR: Record<PlanningProgressTone, string> = {
+  primary: "var(--primary)",
+  success: "var(--success)",
+  warning: "var(--warning)",
+  danger: "var(--destructive)",
+  info: "var(--info)",
 }
 
 export const TONE_ICON: Record<PlanningProgressTone, string> = {

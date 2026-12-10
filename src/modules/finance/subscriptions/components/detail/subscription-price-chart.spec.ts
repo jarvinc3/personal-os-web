@@ -33,6 +33,27 @@ describe("SubscriptionPriceChart", () => {
     assert.doesNotMatch(markup, /aria-label="Precio actual DOP"/)
   })
 
+  it("admite una serie plana y un solo punto", () => {
+    const flat = renderToStaticMarkup(
+      createElement(SubscriptionPriceChart, {
+        series: [
+          { date: "2026-07-01", amount: 900 },
+          { date: "2026-08-01", amount: 900 },
+        ],
+        display,
+      })
+    )
+    const single = renderToStaticMarkup(
+      createElement(SubscriptionPriceChart, {
+        series: [{ date: "2026-07-01", amount: 900 }],
+        display,
+      })
+    )
+
+    assert.match(flat, /aria-label="Precio actual/)
+    assert.match(single, /aria-label="Precio actual/)
+  })
+
   it("no pinta nada sin serie", () => {
     assert.equal(
       renderToStaticMarkup(

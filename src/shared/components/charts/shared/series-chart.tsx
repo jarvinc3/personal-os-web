@@ -20,6 +20,7 @@ import {
   columnWidth,
   type SeriesLayout,
 } from "@/src/shared/components/charts/shared/series-geometry"
+import { SeriesAxes } from "@/src/shared/components/charts/shared/series-axes"
 import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   ChartSeries,
@@ -27,7 +28,6 @@ import type {
 } from "@/src/shared/components/charts/shared/types"
 
 const WIDTH = 320
-const GRID_FRACTIONS = [0.25, 0.5, 0.75, 1] as const
 
 type SeriesKind = "area" | "line"
 
@@ -149,56 +149,6 @@ function SeriesHits({
   })
 }
 
-function SeriesAxes({
-  labels,
-  layout,
-  height,
-  showGrid,
-  showLabels,
-}: {
-  labels: string[]
-  layout: SeriesLayout
-  height: number
-  showGrid: boolean
-  showLabels: boolean
-}) {
-  const gridMax = layout.maxValue / 1.1
-
-  return (
-    <>
-      {showGrid
-        ? GRID_FRACTIONS.map((fraction) => {
-            const y = layout.yAt(gridMax * fraction)
-            return (
-              <line
-                key={fraction}
-                x1={layout.x0}
-                x2={layout.x1}
-                y1={y}
-                y2={y}
-                className="stroke-border"
-              />
-            )
-          })
-        : null}
-      {showLabels
-        ? labels.map((label, index) => (
-            <text
-              key={`${label}-${index}`}
-              x={layout.xAt(index)}
-              y={height - 6}
-              textAnchor="middle"
-              fontSize={12}
-              className="fill-muted-foreground"
-            >
-              {label}
-            </text>
-          ))
-        : null}
-    </>
-  )
-}
-
 type SeriesChartComponentProps = SeriesChartProps & {
   kind: SeriesKind
 }
@@ -214,6 +164,11 @@ export function SeriesChart({
   showGrid = true,
   showLabels = true,
   showDots = kind === "line",
+  showYAxis = false,
+  yAxisFormatter = formatChartValue,
+  yAxisWidth = 40,
+  xTickEvery = 1,
+  yDomain,
   paddingX = 14,
   valueFormat = formatChartValue,
   className,
@@ -236,7 +191,9 @@ export function SeriesChart({
     height,
     top: 14,
     bottom: showLabels ? height - 30 : height - 6,
-    paddingX,
+    paddingLeft: paddingX + (showYAxis ? yAxisWidth : 0),
+    paddingRight: paddingX,
+    yDomain,
   })
   const progress = useProgress(1100, 0, replayKey)
   const title = kind === "area" ? "Gráfica de área" : "Gráfica de líneas"
@@ -258,6 +215,9 @@ export function SeriesChart({
         height={height}
         showGrid={showGrid}
         showLabels={showLabels}
+        showYAxis={showYAxis}
+        yAxisFormatter={yAxisFormatter}
+        xTickEvery={xTickEvery}
       />
       <g clipPath={`url(#${clipId})`}>
         {tweenedSeries.map((entry, index) => (

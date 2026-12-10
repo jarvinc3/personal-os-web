@@ -38,6 +38,15 @@ describe("UsageCaps", () => {
     assert.doesNotMatch(html, /Pausado|Alerta/)
   })
 
+  it("avisa cuando la clasificación está pausada", () => {
+    const html = render({
+      ...CAPS,
+      globalCost: { ...CAPS.globalCost, usedUsd: 5, status: "PAUSED" },
+    })
+
+    assert.match(html, /pausada/)
+  })
+
   it("avisa cuando el gasto se pasa del umbral", () => {
     const html = render({
       ...CAPS,

@@ -27,17 +27,17 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/src/shared/components/ui/alert"
-import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
+import { DonutChart } from "@/src/shared/components/charts/donut-chart/donut-chart"
 import { TriangleAlertIcon } from "lucide-react"
 
 const RING_SIZE = 44
 const RING_THICKNESS = 4
 const FULL_COST_PERCENT = 100
 
-const COST_ARC_BY_STATUS: Record<EmailUsageCostStatus, string> = {
-  OK: "stroke-primary",
-  ALERT: "stroke-warning",
-  PAUSED: "stroke-destructive",
+const COST_COLOR_BY_STATUS: Record<EmailUsageCostStatus, string> = {
+  OK: "var(--primary)",
+  ALERT: "var(--warning)",
+  PAUSED: "var(--destructive)",
 }
 
 type UsageCapsProps = {
@@ -76,21 +76,21 @@ export function UsageCaps({ caps, now, locale }: UsageCapsProps) {
               description={`Quedan ${formatUsageCount(initial.remaining, locale)} de ${formatUsageCount(caps.initial.limit, locale)} clasificaciones.`}
               progress={initial}
               locale={locale}
-              arcClassName="stroke-primary"
+              color="var(--primary)"
             />
             <UsageCapRow
               label="Tope diario"
               description={`Usaste ${formatUsageCount(daily.used, locale)} de ${formatUsageCount(caps.daily.limitTokens, locale)} tokens; quedan ${formatUsageCount(daily.remaining, locale)}.`}
               progress={daily}
               locale={locale}
-              arcClassName="stroke-primary"
+              color="var(--primary)"
             />
             <UsageCapRow
               label="Costo global"
               description={`${formatUsageCost(cost.used, locale)} de ${formatUsageCost(caps.globalCost.limitUsd, locale)}. Se reinicia el ${resetLabel}.`}
               progress={cost}
               locale={locale}
-              arcClassName={COST_ARC_BY_STATUS[caps.globalCost.status]}
+              color={COST_COLOR_BY_STATUS[caps.globalCost.status]}
             />
           </ItemGroup>
         </Card>
@@ -111,7 +111,7 @@ type UsageCapRowProps = {
   description: string
   progress: UsageProgress
   locale: string
-  arcClassName: string
+  color: string
 }
 
 function UsageCapRow({
@@ -119,7 +119,7 @@ function UsageCapRow({
   description,
   progress,
   locale,
-  arcClassName,
+  color,
 }: UsageCapRowProps) {
   return (
     <Item variant="plain" className="min-h-[52px] px-3 py-3">
@@ -130,17 +130,23 @@ function UsageCapRow({
         <ItemDescription className="text-xs">{description}</ItemDescription>
       </ItemContent>
       <ItemActions>
-        <ProgressRing
-          value={progress.percent}
+        <DonutChart
+          items={[{ label, value: progress.percent, color }]}
+          max={100}
           size={RING_SIZE}
           thickness={RING_THICKNESS}
-          arcClassName={arcClassName}
-          label={label}
-        >
-          <span className="text-[10px] font-semibold tabular-nums">
-            {formatUsagePercent(progress.percent, locale)}
-          </span>
-        </ProgressRing>
+          inline
+          interactive={false}
+          animate={false}
+          showLegend={false}
+          trackColor="var(--muted)"
+          center={
+            <span className="text-[10px] font-semibold tabular-nums">
+              {formatUsagePercent(progress.percent, locale)}
+            </span>
+          }
+          ariaLabel={label}
+        />
       </ItemActions>
     </Item>
   )

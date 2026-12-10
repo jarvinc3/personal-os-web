@@ -1,7 +1,6 @@
 "use client"
 
 import { chartColor } from "@/src/shared/components/charts/shared/colors"
-import { chartMax } from "@/src/shared/components/charts/shared/geometry"
 import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type { BarDatum } from "@/src/shared/components/charts/shared/types"
 
@@ -12,6 +11,7 @@ export const BAR_BOTTOM = 186
 export const BAR_LABEL_Y = 206
 export const BAR_ROW_HEIGHT = 36
 export const BAR_LABEL_WIDTH = 74
+export const BAR_Y_AXIS_WIDTH = 40
 
 export type BarColors = { base: string; cap: string }
 
@@ -25,7 +25,7 @@ export function buildBarColors(
   }))
 }
 
-function tooltipRows({
+export function tooltipRows({
   datum,
   baseColor,
   capColor,
@@ -70,6 +70,8 @@ type VerticalBarsProps = {
   seriesLabels: readonly [string, string]
   unit: string
   valueFormat: (value: number) => string
+  left: number
+  maxValue: number
 }
 
 export function VerticalBars({
@@ -81,21 +83,15 @@ export function VerticalBars({
   seriesLabels,
   unit,
   valueFormat,
+  left,
+  maxValue,
 }: VerticalBarsProps) {
-  const columnWidth = (BAR_WIDTH - 24) / Math.max(items.length, 1)
+  const columnWidth = (BAR_WIDTH - left - 12) / Math.max(items.length, 1)
   const hasExtra = items.some((datum) => datum.extra !== undefined)
   const barCount = grouped && hasExtra ? 2 : 1
   const barWidth = grouped
     ? Math.min((columnWidth * 0.72 - (barCount - 1) * 3) / barCount, 22)
     : Math.min(columnWidth * 0.5, 24)
-  const maxValue = chartMax(
-    grouped
-      ? values
-      : items.map(
-          (_, index) => values[index * 2]! + (values[index * 2 + 1] ?? 0)
-        ),
-    1.08
-  )
   const plotHeight = BAR_BOTTOM - BAR_TOP
 
   return items.map((datum, index) => {
@@ -103,7 +99,7 @@ export function VerticalBars({
     const capValue = values[index * 2 + 1] ?? 0
     const baseHeight = (baseValue / maxValue) * plotHeight
     const capHeight = (capValue / maxValue) * plotHeight
-    const columnX = 12 + index * columnWidth
+    const columnX = left + index * columnWidth
     const groupX = columnX + columnWidth / 2 - barWidth / 2
     const capGap = capHeight > 0 ? stackGap : 0
     const radius = Math.min(barWidth / 2, grouped ? 8 : 10)
@@ -169,126 +165,74 @@ export function VerticalBars({
   })
 }
 
-export function VerticalLabels({ items }: { items: BarDatum[] }) {
-  const columnWidth = (BAR_WIDTH - 24) / Math.max(items.length, 1)
-
-  return items.map((datum, index) => (
-    <text
-      key={datum.label}
-      x={12 + index * columnWidth + columnWidth / 2}
-      y={BAR_LABEL_Y}
-      textAnchor="middle"
-      fontSize={12}
-      className="fill-muted-foreground"
-    >
-      {datum.label}
-    </text>
-  ))
-}
-
-type HorizontalBarsProps = {
-  items: BarDatum[]
-  values: number[]
-  colors: readonly BarColors[]
-  showValues: boolean
-  valueFormat: (value: number) => string
-  unit: string
-  seriesLabels: readonly [string, string]
-}
-
-export function HorizontalBars({
+export function VerticalLabels({
   items,
-  values,
-  colors,
-  showValues,
-  valueFormat,
-  unit,
-  seriesLabels,
-}: HorizontalBarsProps) {
-  const valueGutter = showValues ? 54 : 0
-  const startX = BAR_LABEL_WIDTH + 8
-  const endX = BAR_WIDTH - 6 - valueGutter
-  const maxValue = chartMax(
-    items.map((_, index) => values[index * 2]! + (values[index * 2 + 1] ?? 0)),
-    1.08
-  )
-  const scale = (endX - startX) / maxValue
+  left,
+  xTickEvery,
+}: {
+  items: BarDatum[]
+  left: number
+  xTickEvery: number
+}) {
+  const columnWidth = (BAR_WIDTH - left - 12) / Math.max(items.length, 1)
 
   return items.map((datum, index) => {
-    const baseValue = values[index * 2] ?? 0
-    const capValue = values[index * 2 + 1] ?? 0
-    const baseWidth = Math.max(baseValue * scale, 0)
-    const capWidth = Math.max(capValue * scale, 0)
-    const rowY = index * BAR_ROW_HEIGHT
-    const barY = rowY + (BAR_ROW_HEIGHT - 16) / 2
-    const color = colors[index]!
-    const rows = tooltipRows({
-      datum,
-      baseColor: color.base,
-      capColor: color.cap,
-      seriesLabels,
-      unit,
-      valueFormat,
-      baseValue: datum.value,
-      capValue: datum.extra ?? 0,
-    })
-    const total = datum.value + (datum.extra ?? 0)
-
+    if (index % xTickEvery !== 0 && index !== items.length - 1) {
+      return null
+    }
     return (
-      <ChartTooltip key={datum.label} label={datum.label} rows={rows}>
-        <g
-          tabIndex={0}
-          role="img"
-          aria-label={`${datum.label}: ${valueFormat(total)}${unit}`}
+      <text
+        key={datum.label}
+        x={left + index * columnWidth + columnWidth / 2}
+        y={BAR_LABEL_Y}
+        textAnchor="middle"
+        fontSize={12}
+        className="fill-muted-foreground"
+      >
+        {datum.label}
+      </text>
+    )
+  })
+}
+
+type BarYAxisProps = {
+  maxValue: number
+  left: number
+  tickCount: number
+  formatter: (value: number) => string
+}
+
+export function BarYAxis({
+  maxValue,
+  left,
+  tickCount,
+  formatter,
+}: BarYAxisProps) {
+  const plotHeight = BAR_BOTTOM - BAR_TOP
+  return Array.from({ length: tickCount + 1 }, (_, index) => {
+    const value = (maxValue * index) / tickCount
+    const y = BAR_BOTTOM - (index / tickCount) * plotHeight
+    return (
+      <g key={value}>
+        {index > 0 ? (
+          <line
+            x1={left}
+            x2={BAR_WIDTH - 12}
+            y1={y}
+            y2={y}
+            className="stroke-border"
+          />
+        ) : null}
+        <text
+          x={left - 6}
+          y={y + 4}
+          textAnchor="end"
+          fontSize={12}
+          className="fill-muted-foreground"
         >
-          <rect
-            x={0}
-            y={rowY}
-            width={BAR_WIDTH}
-            height={BAR_ROW_HEIGHT}
-            fill="transparent"
-          />
-          <text
-            x={BAR_LABEL_WIDTH}
-            y={rowY + BAR_ROW_HEIGHT / 2 + 4}
-            textAnchor="end"
-            fontSize={12}
-            className="fill-muted-foreground"
-          >
-            {datum.label}
-          </text>
-          <rect
-            x={startX}
-            y={barY}
-            width={baseWidth}
-            height={16}
-            rx={7}
-            fill={color.base}
-          />
-          {datum.extra !== undefined ? (
-            <rect
-              x={startX + baseWidth + 3}
-              y={barY}
-              width={capWidth}
-              height={16}
-              rx={7}
-              fill={color.cap}
-            />
-          ) : null}
-          {showValues ? (
-            <text
-              x={BAR_WIDTH - 2}
-              y={rowY + BAR_ROW_HEIGHT / 2 + 4}
-              textAnchor="end"
-              fontSize={12}
-              className="fill-muted-foreground"
-            >
-              {valueFormat(total)}
-              {unit}
-            </text>
-          ) : null}
-        </g>
-      </ChartTooltip>
+          {formatter(value)}
+        </text>
+      </g>
     )
   })
 }

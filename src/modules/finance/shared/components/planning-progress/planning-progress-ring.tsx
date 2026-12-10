@@ -1,9 +1,9 @@
 "use client"
 
-import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
+import { DonutChart } from "@/src/shared/components/charts/donut-chart/donut-chart"
 import {
   clampPct,
-  TONE_STROKE,
+  TONE_COLOR,
   type PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress/planning-progress-tone"
 import { cn } from "@/src/shared/lib/utils"
@@ -27,17 +27,29 @@ export function PlanningProgressRing({
 
   return (
     <span className="flex w-14 shrink-0 flex-col items-center gap-0.5">
-      <ProgressRing
-        value={value === null ? 0 : clampPct(value)}
+      <DonutChart
+        items={[
+          {
+            label: "Avance",
+            value: value === null ? 0 : clampPct(value),
+            color: tinted ? "#ffffff" : (accentColor ?? TONE_COLOR[tone]),
+          },
+        ]}
+        max={100}
         size={56}
         thickness={4}
-        arcClassName={TONE_STROKE[tone]}
-        color={tinted ? "white" : (accentColor ?? undefined)}
-        trackClassName={tinted ? "stroke-white/25" : "stroke-muted"}
-        label={hint ? `Avance ${hint}` : "Avance"}
-      >
-        <span className="text-[11px] font-semibold tabular-nums">{label}</span>
-      </ProgressRing>
+        inline
+        interactive={false}
+        animate={false}
+        showLegend={false}
+        trackColor={tinted ? "rgb(255 255 255 / 25%)" : "var(--muted)"}
+        center={
+          <span className="text-[11px] font-semibold tabular-nums">
+            {label}
+          </span>
+        }
+        ariaLabel={hint ? `Avance ${hint}` : "Avance"}
+      />
       {hint ? (
         <span
           className={cn(

@@ -3,9 +3,10 @@
 import type { ReactNode } from "react"
 
 import {
-  TONE_BAR,
+  TONE_COLOR,
   type PlanningProgressTone,
 } from "@/src/modules/finance/shared/components/planning-progress/planning-progress-tone"
+import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { cn } from "@/src/shared/lib/utils"
 
 type PlanningProgressFiguresProps = {
@@ -66,24 +67,21 @@ export function PlanningProgressFigures({
           </span>
         </span>
       </span>
-      <span
-        className={cn(
-          "h-2 w-full overflow-hidden rounded-full",
-          tinted ? "bg-white/20" : "bg-muted"
-        )}
-      >
-        <span
-          className={cn(
-            "block h-full rounded-full transition-[width]",
-            tinted || accentColor ? undefined : TONE_BAR[tone],
-            tinted && "bg-white"
-          )}
-          style={{
-            width: `${barWidth}%`,
-            backgroundColor: tinted ? undefined : (accentColor ?? undefined),
-          }}
-        />
-      </span>
+      <ProgressChart
+        items={[
+          {
+            label: "Avance",
+            value: barWidth,
+            color: tinted ? "#ffffff" : (accentColor ?? TONE_COLOR[tone]),
+          },
+        ]}
+        max={100}
+        showRows={false}
+        interactive={false}
+        totalBarHeight={8}
+        trackColor={tinted ? "rgb(255 255 255 / 20%)" : "var(--muted)"}
+        ariaLabel="Avance"
+      />
       {caption ? (
         <span
           className={cn(
