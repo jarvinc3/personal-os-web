@@ -73,12 +73,16 @@ export function FileUploaderEntryRow({
       {entry.category === "audio" && entry.previewUrl !== null ? (
         <>
           <FileUploaderCategoryBadge category="audio" />
-          <FileUploaderAudioPlayer
-            src={entry.previewUrl}
-            seed={entry.name}
-            isBusy={isBusy}
-            progress={entry.progress}
-          />
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="truncate text-sm font-medium">{entry.name}</p>
+            <FileUploaderAudioPlayer
+              src={entry.previewUrl}
+              seed={entry.name}
+              name={entry.name}
+              isBusy={isBusy}
+              progress={entry.progress}
+            />
+          </div>
         </>
       ) : (
         <>

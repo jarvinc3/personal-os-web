@@ -15,6 +15,8 @@ type FileUploaderAudioPlayerProps = {
   src: string
   /** La misma semilla pinta siempre la misma onda. */
   seed: string
+  /** Nombre del archivo, para anunciar qué se reproduce. */
+  name: string
   isBusy: boolean
   progress: number
 }
@@ -22,6 +24,7 @@ type FileUploaderAudioPlayerProps = {
 export function FileUploaderAudioPlayer({
   src,
   seed,
+  name,
   isBusy,
   progress,
 }: FileUploaderAudioPlayerProps) {
@@ -31,7 +34,7 @@ export function FileUploaderAudioPlayer({
   const [duration, setDuration] = useState(0)
   const bars = useMemo(() => audioWaveBars(seed, WAVE_BAR_COUNT), [seed])
   const playedRatio = duration > 0 ? currentTime / duration : 0
-  const playbackLabel = isPlaying ? PAUSE_LABEL : PLAY_LABEL
+  const playbackLabel = `${isPlaying ? PAUSE_LABEL : PLAY_LABEL}: ${name}`
   const PlaybackIcon = isPlaying ? PauseIcon : PlayIcon
 
   function togglePlayback(): void {

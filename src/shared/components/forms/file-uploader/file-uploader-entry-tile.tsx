@@ -62,7 +62,11 @@ export function FileUploaderEntryTile({
           </span>
 
           {entry.status === "done" ? (
-            <span className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full bg-success text-white shadow motion-safe:animate-[file-upload-pop_0.5s_ease-out]">
+            <span
+              role="img"
+              aria-label="Subido"
+              className="absolute bottom-2 left-2 flex size-5 items-center justify-center rounded-full bg-success text-white shadow motion-safe:animate-[file-upload-pop_0.5s_ease-out]"
+            >
               <CheckIcon aria-hidden className="size-3" />
             </span>
           ) : null}
