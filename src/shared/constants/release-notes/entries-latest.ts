@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.116.1",
+    highlights: [
+      "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle.",
+    ],
+  },
+  {
     version: "0.116.0",
     highlights: [
       "Ajustes → Apariencia estrena la Galería de gráficas: cada tipo con sus variantes, datos de ejemplo, repetición de la animación y cambio de datos. Todavía no reemplaza las gráficas de las pantallas; eso llega en la siguiente entrega.",
@@ -280,17 +286,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
       "La cifra grande de la calculadora agrupa los miles, como el total.",
       "Las tarjetas de cuenta y de tarjeta mantienen legible el monto sobre su decoración.",
-    ],
-  },
-  {
-    version: "0.61.0",
-    highlights: [
-      "Las suscripciones se ven compactas en los pagos próximos, las alertas y el calendario.",
-      "La categoría se ve como una píldora con su emoji y su color donde se menciona, y con su importe en Inicio.",
-      "El estado de cuenta y los movimientos que sobran al importar usan la misma fila que Movimientos.",
-      "Los recurrentes detectados, las bandejas de correo y el historial de sincronización se ven con su card y su estado.",
-      "Patrimonio muestra cada producto con su card, su color y sus marcas.",
-      "Las vistas previas de institución, tarjeta y cuenta son las cards reales.",
     ],
   },
 ]

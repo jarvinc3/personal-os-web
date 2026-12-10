@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.116.1] - 2026-12-10
+
+### Cambiado
+
+- La regla de acciones de hojas y detalles cierra las tres dudas que quedaron abiertas: el repaso de correo conserva sus tres veredictos como excepción escrita, las utilidades de una fila quedan fuera de la regla y una hoja de solo lectura cierra con un único «Cerrar» (`entity-actions.mdc`). Sin cambios visibles.
+
 ## [0.116.0] - 2026-12-10
 
 ### Agregado
