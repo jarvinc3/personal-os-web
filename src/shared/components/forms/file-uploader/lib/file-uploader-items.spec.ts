@@ -175,10 +175,10 @@ describe("groupEntries", () => {
 
 describe("selectedFile", () => {
   it("devuelve el archivo elegido e ignora los guardados", () => {
-    const kept = storedEntries([{ name: "logo.png", url: "https://cdn/l" }])
+    const stored = storedEntries([{ name: "logo.png", url: "https://cdn/l" }])
     const chosen = entryOf("nuevo.png")
 
-    assert.equal(selectedFile([...kept, chosen])?.name, "nuevo.png")
-    assert.equal(selectedFile(kept), null)
+    assert.equal(selectedFile([...stored, chosen])?.name, "nuevo.png")
+    assert.equal(selectedFile(stored), null)
   })
 })

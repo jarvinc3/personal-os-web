@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.115.3] - 2026-12-10
+
+### Cambiado
+
+- Revisión del componente de subida: se va el helper de iconos que nadie usaba, los archivos guardados tienen su propio hook (`useStoredFiles`) con nombres que dicen su papel y la sección Apariencia de una institución deja de recibir datos que ya no usa tras mover el logo al `FileUploader` (#708, #709). Sin cambios visibles.
+
 ## [0.115.2] - 2026-12-10
 
 ### Cambiado

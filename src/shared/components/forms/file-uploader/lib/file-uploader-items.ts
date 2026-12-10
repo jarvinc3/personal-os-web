@@ -5,7 +5,7 @@ import type {
   FileUploaderStatus,
 } from "@/src/shared/components/forms/file-uploader/file-uploader.types"
 
-export const EMPTY_PROGRESS = 0
+const EMPTY_PROGRESS = 0
 export const FULL_PROGRESS = 100
 
 const STORED_ID_PREFIX = "stored:"

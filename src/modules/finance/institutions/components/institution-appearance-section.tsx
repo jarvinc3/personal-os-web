@@ -5,7 +5,6 @@ import { Controller } from "react-hook-form"
 
 import type {
   InstitutionFormFields,
-  InstitutionIdentityFields,
   InstitutionLogoFields,
 } from "@/src/modules/finance/institutions/types/institution-form.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -20,13 +19,11 @@ const LOGO_MAX_SIZE_MB = 1
 
 type InstitutionAppearanceSectionProps = {
   form: InstitutionFormFields
-  identity: InstitutionIdentityFields
   logo: InstitutionLogoFields
 }
 
 export function InstitutionAppearanceSection({
   form,
-  identity,
   logo,
 }: InstitutionAppearanceSectionProps) {
   return (
