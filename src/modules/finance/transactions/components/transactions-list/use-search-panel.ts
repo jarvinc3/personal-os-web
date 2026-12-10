@@ -3,8 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react"
 
 import { useTransactionSearch } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
-
-const SEARCH_DEBOUNCE_MS = 300
+import { FINANCE_SEARCH_DEBOUNCE_MS } from "@/src/modules/finance/shared/constants/timings"
 
 type SearchPanelInput = {
   enabled: boolean
@@ -24,7 +23,7 @@ export function useSearchPanel({ enabled }: SearchPanelInput) {
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedSearch(search.trim())
-    }, SEARCH_DEBOUNCE_MS)
+    }, FINANCE_SEARCH_DEBOUNCE_MS)
     return () => window.clearTimeout(timer)
   }, [search])
 

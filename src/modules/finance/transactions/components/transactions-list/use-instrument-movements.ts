@@ -4,6 +4,7 @@ import { useQueries } from "@tanstack/react-query"
 import { useEffect, useMemo, useState } from "react"
 
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { FINANCE_SEARCH_DEBOUNCE_MS } from "@/src/modules/finance/shared/constants/timings"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { allTransactionsQueryOptions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
@@ -14,8 +15,6 @@ import type { FinanceTransactionType } from "@/src/modules/finance/shared/types/
 import type { FlowFilter } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-
-const SEARCH_DEBOUNCE_MS = 300
 
 export type FinanceMovementsSource = {
   accountId?: string
@@ -46,7 +45,7 @@ export function useInstrumentMovements({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setDebouncedSearch(search.trim())
-    }, SEARCH_DEBOUNCE_MS)
+    }, FINANCE_SEARCH_DEBOUNCE_MS)
     return () => window.clearTimeout(timer)
   }, [search])
 

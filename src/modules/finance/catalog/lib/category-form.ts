@@ -1,5 +1,6 @@
 import { z } from "zod"
 
+import { FINANCE_CATEGORY_TYPES } from "@/src/modules/finance/shared/types/entities.types"
 import { isSingleEmoji } from "@/src/shared/lib/format/single-emoji"
 
 export const categorySchema = z.object({
@@ -13,7 +14,7 @@ export const categorySchema = z.object({
     ),
   color: z.string().trim().max(20),
   parentId: z.string(),
-  type: z.enum(["EXPENSE", "INCOME"]),
+  type: z.enum(FINANCE_CATEGORY_TYPES),
 })
 
 export type CategoryFormValues = z.infer<typeof categorySchema>

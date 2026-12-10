@@ -5,6 +5,7 @@ import {
 } from "@/src/modules/finance/shared/lib/ledger/form/ledger-fields"
 import { xorTarget } from "@/src/modules/finance/shared/lib/ledger/form/ledger-target"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money.ts"
+import type { FinanceLedgerEntryStatus } from "@/src/modules/finance/shared/types/entities.types"
 
 export type CreateTransferBody = {
   fromAccountId?: string
@@ -15,7 +16,7 @@ export type CreateTransferBody = {
   transactionDate: string
   description?: string
   notes?: string
-  status?: "PENDING" | "CONFIRMED"
+  status?: FinanceLedgerEntryStatus
   rail?: string
   fee?: { amount: number }
   destinationPending?: boolean

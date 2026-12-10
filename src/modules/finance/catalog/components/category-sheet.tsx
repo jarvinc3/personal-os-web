@@ -4,9 +4,11 @@ import { SaveIcon, TrashIcon, XIcon } from "lucide-react"
 
 import { CategoryPickerSheet } from "@/src/modules/finance/shared/components/pickers/category-picker-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import type {
-  FinanceCategory,
-  FinanceCategoryType,
+import {
+  FINANCE_CATEGORY_TYPE_LABEL,
+  FINANCE_CATEGORY_TYPES,
+  type FinanceCategory,
+  type FinanceCategoryType,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { CategorySheetAppearanceField } from "@/src/modules/finance/catalog/components/category-sheet-appearance-field"
 import { CategorySheetDataFields } from "@/src/modules/finance/catalog/components/category-sheet-data-fields"
@@ -40,10 +42,10 @@ import { Spinner } from "@/src/shared/components/ui/spinner"
 const TYPE_OPTIONS: {
   value: FinanceCategoryType
   label: string
-}[] = [
-  { value: "EXPENSE", label: "Gasto" },
-  { value: "INCOME", label: "Ingreso" },
-]
+}[] = FINANCE_CATEGORY_TYPES.map((value) => ({
+  value,
+  label: FINANCE_CATEGORY_TYPE_LABEL[value],
+}))
 
 export function CategorySheet({
   open,

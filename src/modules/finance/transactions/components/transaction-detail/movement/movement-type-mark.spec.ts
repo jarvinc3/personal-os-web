@@ -5,9 +5,10 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
+import type { FinanceTransactionType } from "@/src/modules/finance/shared/types/entities.types"
 
 function mark(input: {
-  type: "DEBIT" | "CREDIT" | "TRANSFER" | "ADJUSTMENT"
+  type: FinanceTransactionType
   size?: number
   sign?: "+" | "−" | null
 }): string {

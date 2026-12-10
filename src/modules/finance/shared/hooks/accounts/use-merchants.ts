@@ -8,7 +8,7 @@ import {
   apiPostForm,
 } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
-import { FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/query-timings"
+import { FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/timings"
 import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_MERCHANTS_QUERY_KEY,

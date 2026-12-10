@@ -1,4 +1,5 @@
 import { boundsForPeriod } from "@/src/modules/finance/shared/lib/planning/budget-payloads"
+import { BUDGET_ALERT_THRESHOLD_DEFAULT_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import type { FinanceBudget } from "@/src/modules/finance/shared/types/entities.types"
 import type { BudgetFormValues } from "@/src/modules/finance/budgets/lib/budget-form"
 
@@ -29,7 +30,7 @@ export function toBudgetFormValues({
     alertThresholdPct:
       budget?.alertThresholdPct !== undefined
         ? String(budget.alertThresholdPct)
-        : "80",
+        : String(BUDGET_ALERT_THRESHOLD_DEFAULT_PCT),
     includeChildren: budget?.includeChildren ?? true,
     rollover: budget?.rollover ?? "NONE",
     recurring: budget?.recurring ?? false,

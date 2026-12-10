@@ -4,10 +4,14 @@ import {
   isDateTimeInput,
   isLedgerTargetInput,
 } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
+import {
+  FINANCE_LEDGER_ENTRY_STATUSES,
+  FINANCE_LEDGER_ENTRY_TYPES,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { moneyAmountField } from "./money-amount-field.ts"
 
 export const transactionSchema = z.object({
-  type: z.enum(["DEBIT", "CREDIT"]),
+  type: z.enum(FINANCE_LEDGER_ENTRY_TYPES),
   amount: moneyAmountField(),
   currency: z.string().trim().min(3, "Moneda obligatoria").max(3),
   transactionDate: z
@@ -18,7 +22,7 @@ export const transactionSchema = z.object({
     .string()
     .refine(isLedgerTargetInput, "Elige una cuenta o una tarjeta"),
   categoryId: z.string(),
-  status: z.enum(["PENDING", "CONFIRMED"]),
+  status: z.enum(FINANCE_LEDGER_ENTRY_STATUSES),
   merchant: z.string().max(200),
   description: z.string(),
   notes: z.string(),

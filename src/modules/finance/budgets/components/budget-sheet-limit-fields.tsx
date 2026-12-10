@@ -16,6 +16,7 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import type { BudgetFormValues } from "@/src/modules/finance/budgets/lib/budget-form"
+import { BUDGET_ALERT_THRESHOLD_PRESETS_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import {
@@ -23,11 +24,11 @@ import {
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
 
-const THRESHOLD_OPTIONS: FinanceToggleOption<string>[] = [
-  { value: "50", label: "50 %" },
-  { value: "80", label: "80 %" },
-  { value: "100", label: "100 %" },
-]
+const THRESHOLD_OPTIONS: FinanceToggleOption<string>[] =
+  BUDGET_ALERT_THRESHOLD_PRESETS_PCT.map((pct) => ({
+    value: String(pct),
+    label: `${pct} %`,
+  }))
 
 export function BudgetSheetLimitFields({
   control,

@@ -7,24 +7,36 @@ export type ConfigurableModuleSlug = Exclude<ModuleSlug, "keepAwake">
 /** `ai` tiene configuración propia, pero no representa una app navegable. */
 export type ModuleConfigSlug = ConfigurableModuleSlug | "ai"
 
+export const DASHBOARD_PERIODS = ["week", "month", "year"] as const
+export type DashboardPeriod = (typeof DASHBOARD_PERIODS)[number]
+
+export const AMOUNT_ENTRY_MODES = ["keyboard", "calculator"] as const
+export type AmountEntryMode = (typeof AMOUNT_ENTRY_MODES)[number]
+
+export const FIXED_INCOME_FREQUENCIES = ["BIWEEKLY", "MONTHLY"] as const
+export type FixedIncomeFrequency = (typeof FIXED_INCOME_FREQUENCIES)[number]
+
+export const SUBSCRIPTION_GROUP_BYS = ["category", "provider", "none"] as const
+export type SubscriptionGroupBy = (typeof SUBSCRIPTION_GROUP_BYS)[number]
+
 export type FinanceModuleConfig = {
   version: number
   fieldGuide: string
   baseCurrency: string
   trackedCurrencies: string[]
   weekStartsOn: 0 | 1
-  dashboardPeriod: "week" | "month" | "year"
+  dashboardPeriod: DashboardPeriod
   display: {
     showCents: boolean
     compactNumbers: boolean
   }
   /** Entrada de monto con la que abren los formularios de Finanzas. */
-  amountEntry: "keyboard" | "calculator"
+  amountEntry: AmountEntryMode
   /** Ingreso fijo del usuario; sugerencia para una nómina sin monto. */
   fixedIncome: {
     enabled: boolean
     amount: number
-    frequency: "BIWEEKLY" | "MONTHLY"
+    frequency: FixedIncomeFrequency
     payDays: number[]
     accountId: string | null
   }
@@ -53,7 +65,7 @@ export type FinanceModuleConfig = {
   subscriptions: {
     /** Días antes de la renovación para el recordatorio (0-30). */
     reminderDaysBefore: number
-    groupBy: "category" | "provider" | "none"
+    groupBy: SubscriptionGroupBy
   }
   reports: {
     /** 0 = domingo … 6 = sábado, en la zona horaria del usuario. */
@@ -95,7 +107,7 @@ export type HealthModuleConfig = {
   version: number
   fieldGuide: string
   units: "metric" | "imperial"
-  dashboardPeriod: "week" | "month" | "year"
+  dashboardPeriod: DashboardPeriod
   privacy: {
     hideSensitiveMetrics: boolean
   }

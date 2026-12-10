@@ -14,6 +14,25 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - `scripts/check-structure.mjs` reconoce `galleries/chart-gallery` como galería.
 
+## [0.114.4] - 2026-12-10
+
+### Cambiado
+
+- El catálogo de categorías, el asistente de préstamo, las metas de ahorro y los ajustes de Finanzas toman sus conjuntos de valores de tuplas canónicas: tipos de categoría, modos y clases de meta, tipo de tasa, periodos, entrada de monto, frecuencia de ingreso fijo y agrupación de suscripciones (#701). Sin cambios visibles.
+
+## [0.114.3] - 2026-12-10
+
+### Cambiado
+
+- El umbral de aviso de un presupuesto y sus opciones salen de las mismas constantes, los ciclos de cobro son una tupla canónica y la aprobación de propuestas usa el estado inicial con nombre (#697). Sin cambios visibles.
+
+## [0.114.2] - 2026-12-10
+
+### Cambiado
+
+- El alta de movimientos y transferencias toma el estado, el tipo de entrada y la espera de búsqueda de constantes compartidas; el tipo de entrada y el estado se atan a las uniones que ya existen de movimiento (#695). Las pantallas se ven y se comportan igual.
+- Los tiempos de Finanzas viven en un solo archivo (`shared/constants/timings.ts`), que también corrige el comentario de la línea de tiempo que quedó fuera de #694.
+
 ## [0.114.1] - 2026-12-10
 
 ### Cambiado

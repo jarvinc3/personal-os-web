@@ -1,5 +1,11 @@
-export type FinanceBillingCycle =
-  "WEEKLY" | "MONTHLY" | "QUARTERLY" | "SEMIANNUAL" | "YEARLY"
+export const FINANCE_BILLING_CYCLES = [
+  "WEEKLY",
+  "MONTHLY",
+  "QUARTERLY",
+  "SEMIANNUAL",
+  "YEARLY",
+] as const
+export type FinanceBillingCycle = (typeof FINANCE_BILLING_CYCLES)[number]
 
 export type FinanceSubscriptionStatus = "ACTIVE" | "PAUSED" | "CANCELLED"
 
