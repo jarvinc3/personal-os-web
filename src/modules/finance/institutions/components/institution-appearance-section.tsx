@@ -47,6 +47,7 @@ export function InstitutionAppearanceSection({
             <Label htmlFor="institution-color">Color</Label>
             <ColorPickerSwatch
               id="institution-color"
+              variant="input"
               value={field.value}
               onChange={field.onChange}
             />
