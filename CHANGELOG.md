@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.114.5] - 2026-12-10
+
+### Cambiado
+
+- Inteligencia toma la relevancia del repaso, el veredicto y los tiempos de consulta de constantes compartidas: los tres esquemas del repaso usan una tupla, el veredicto sale de `ReviewVerdict` en los tipos y en los componentes, y la vista viva y las consultas estables tienen su tiempo con nombre (#711). Sin cambios visibles.
+
 ## [0.114.4] - 2026-12-10
 
 ### Cambiado
