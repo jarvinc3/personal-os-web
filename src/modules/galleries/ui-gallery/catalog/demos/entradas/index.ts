@@ -42,6 +42,8 @@ import {
   questionnaireDemos,
   questionnaireVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/entradas/questionnaire"
+import { fileUploaderDemos } from "@/src/modules/galleries/ui-gallery/catalog/demos/entradas/file-uploader"
+import { fileUploaderVariantDemos } from "@/src/modules/galleries/ui-gallery/catalog/demos/entradas/file-uploader.variants"
 
 import type {
   GalleryDemoMap,
@@ -60,6 +62,7 @@ export const entradasDemoMap: GalleryDemoMap = {
   select: selectDemos,
   attachment: attachmentDemos,
   questionnaire: questionnaireDemos,
+  "file-uploader": fileUploaderDemos,
 }
 
 export const entradasVariantDemoMap: GalleryVariantDemoMap = {
@@ -74,4 +77,5 @@ export const entradasVariantDemoMap: GalleryVariantDemoMap = {
   select: selectVariantDemos,
   attachment: attachmentVariantDemos,
   questionnaire: questionnaireVariantDemos,
+  "file-uploader": fileUploaderVariantDemos,
 }

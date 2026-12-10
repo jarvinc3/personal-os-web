@@ -9,6 +9,7 @@ import { inputGroupDoc } from "@/src/modules/galleries/ui-gallery/catalog/entrie
 import { selectDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/select"
 import { attachmentDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/attachment"
 import { questionnaireDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/questionnaire"
+import { fileUploaderDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/file-uploader"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
@@ -24,4 +25,5 @@ export const entradasDocs: readonly GalleryComponentMeta[] = [
   selectDoc,
   attachmentDoc,
   questionnaireDoc,
+  fileUploaderDoc,
 ]
