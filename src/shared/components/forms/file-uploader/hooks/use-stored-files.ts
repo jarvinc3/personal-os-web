@@ -12,14 +12,14 @@ import type {
   FileUploaderStoredFile,
 } from "@/src/shared/components/forms/file-uploader/file-uploader.types"
 
-type UseStoredEntriesInput = {
+type UseStoredFilesInput = {
   storedFiles: readonly FileUploaderStoredFile[]
   onRemoveStored?: (file: FileUploaderStoredFile) => void
 }
 
-type StoredEntriesState = {
+type StoredFilesState = {
   /** Los archivos que ya están en el servidor, como elementos de la lista. */
-  stored: readonly FileUploaderEntry[]
+  entries: readonly FileUploaderEntry[]
   canRemove: (entry: FileUploaderEntry) => boolean
   /** Quita un archivo guardado; devuelve `false` si el elemento era local. */
   removeStored: (entry: FileUploaderEntry) => boolean
@@ -30,10 +30,10 @@ type StoredEntriesState = {
  * las props y quitarlos es una decisión de quien lo usa, que puede no tener
  * endpoint para hacerlo.
  */
-export function useStoredEntries({
+export function useStoredFiles({
   storedFiles,
   onRemoveStored,
-}: UseStoredEntriesInput): StoredEntriesState {
+}: UseStoredFilesInput): StoredFilesState {
   const canRemove = useCallback(
     (entry: FileUploaderEntry) =>
       !entryIsStored(entry) || onRemoveStored !== undefined,
@@ -56,5 +56,5 @@ export function useStoredEntries({
     [onRemoveStored, storedFiles]
   )
 
-  return { stored: storedEntries(storedFiles), canRemove, removeStored }
+  return { entries: storedEntries(storedFiles), canRemove, removeStored }
 }
