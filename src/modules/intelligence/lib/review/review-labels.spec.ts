@@ -5,6 +5,7 @@ import {
   describeVerificationPayload,
   RELEVANCE_LABELS,
   REVIEW_FORM_DEFAULTS,
+  REVIEW_RELEVANCE_VALUES,
   reviewSelectLabel,
   reviewFormSchema,
   SEMANTIC_TYPE_LABELS,
@@ -316,6 +317,28 @@ describe("revisión humana de correo", () => {
         },
       }),
       "Aviso de producto financiero · Finanzas · Transacción · 20 · DOP · 2026-12-01 · Transferencia · Banco · REF-2 · •••• 9876"
+    )
+  })
+
+  it("acepta la lista del repaso y rechaza una relevancia fuera de ella", () => {
+    for (const relevance of REVIEW_RELEVANCE_VALUES) {
+      assert.equal(
+        reviewFormSchema.safeParse({
+          ...REVIEW_FORM_DEFAULTS,
+          semanticType: "MARKETING",
+          relevance,
+        }).success,
+        true
+      )
+    }
+
+    assert.equal(
+      reviewFormSchema.safeParse({
+        ...REVIEW_FORM_DEFAULTS,
+        semanticType: "MARKETING",
+        relevance: "quizas",
+      }).success,
+      false
     )
   })
 })
