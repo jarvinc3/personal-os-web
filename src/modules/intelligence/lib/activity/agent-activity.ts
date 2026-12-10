@@ -1,3 +1,7 @@
+import {
+  MODEL_NOT_RECORDED_LABEL,
+  modelLabel,
+} from "@/src/modules/intelligence/lib/shared/model-label"
 import type {
   AgentActivityItem,
   AgentActivityOrigin,
@@ -72,6 +76,15 @@ export function agentActivityBlockedReason(
   item: Pick<AgentActivityItem, "undoBlockedReason">
 ): string {
   return item.undoBlockedReason?.trim() || AGENT_ACTIVITY_NO_UNDO_REASON
+}
+
+/** El modelo de la llamada que propuso la acción; sin registro, se dice. */
+export function agentActivityModelText(
+  item: Pick<AgentActivityItem, "provider" | "model">
+): string {
+  return item.model?.trim()
+    ? `Modelo: ${modelLabel({ provider: item.provider, model: item.model })}`
+    : MODEL_NOT_RECORDED_LABEL
 }
 
 export type AgentActivitySectionState = "loading" | "error" | "empty" | "ready"

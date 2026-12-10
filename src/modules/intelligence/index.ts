@@ -1,5 +1,6 @@
 export { AgentChatHost } from "./components/agent/overlay/agent-chat-host"
 export { AgentActivitySection } from "./components/activity/agent-activity-section"
+export { AgentUsageSection } from "./components/usage/agent-usage-section"
 export { AgentMemoriesSection } from "./components/memories/agent-memories-section"
 export { useAiConsent } from "./hooks/use-ai-consent"
 export {

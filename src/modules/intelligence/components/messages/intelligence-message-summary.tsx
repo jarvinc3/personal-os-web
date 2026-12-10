@@ -7,6 +7,7 @@ import {
   verifierActorLabel,
   verificationVerdictLabel,
 } from "@/src/modules/intelligence/lib/usage/analysis-labels"
+import { modelLabel } from "@/src/modules/intelligence/lib/shared/model-label"
 import type { AiEmailMessageDetail } from "@/src/modules/intelligence/types/intelligence.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
@@ -17,7 +18,13 @@ import {
   ItemTitle,
 } from "@/src/shared/components/ui/item"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
-import { BrainCircuit, CheckCircle2, FileText, ShieldCheck } from "lucide-react"
+import {
+  BrainCircuit,
+  CheckCircle2,
+  CpuIcon,
+  FileText,
+  ShieldCheck,
+} from "lucide-react"
 
 type MessageObservation =
   AiEmailMessageDetail["provenance"]["observations"][number]
@@ -54,6 +61,20 @@ export function IntelligenceMessageSummary({
               {lastClassification
                 ? `${classificationTypeLabel(lastClassification.payload)} · ${classificationRouteLabel(lastClassification.payload)}`
                 : "Todavía no tiene clasificación automática."}
+            </ItemDescription>
+          </ItemContent>
+        </Item>
+        <Item variant="plain">
+          <ItemMedia variant="icon">
+            <CpuIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{"Modelo que lo clasificó"}</ItemTitle>
+            <ItemDescription className="truncate text-xs">
+              {modelLabel({
+                provider: data.classificationProvider,
+                model: data.classificationModel,
+              })}
             </ItemDescription>
           </ItemContent>
         </Item>

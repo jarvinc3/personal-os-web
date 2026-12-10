@@ -3463,6 +3463,8 @@ export type components = {
             /** @enum {string} */
             processingStatus: "INGESTED" | "QUEUED" | "CLASSIFYING" | "PROCESSED" | "REVIEW_REQUIRED" | "DISCARDED" | "FAILED";
             contentFingerprint: string;
+            classificationProvider: string | null;
+            classificationModel: string | null;
         };
         AiEmailMessagePageResponseDto: {
             items: components["schemas"]["AiEmailMessageSummaryResponseDto"][];
@@ -3529,6 +3531,8 @@ export type components = {
             /** @enum {string} */
             processingStatus: "INGESTED" | "QUEUED" | "CLASSIFYING" | "PROCESSED" | "REVIEW_REQUIRED" | "DISCARDED" | "FAILED";
             contentFingerprint: string;
+            classificationProvider: string | null;
+            classificationModel: string | null;
             userId: string;
             connectionId: string;
             providerMessageId: string;
@@ -3536,8 +3540,6 @@ export type components = {
             templateFingerprint: string | null;
             classification: Record<string, never> | null;
             classificationPath: string | null;
-            classificationProvider: string | null;
-            classificationModel: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4394,6 +4396,10 @@ export type components = {
              * @enum {string}
              */
             outcome: "PENDING_CONFIRMATION" | "PREVIEW_CHANGED" | "EXECUTED" | "ALREADY_EXECUTED" | "ALREADY_CLAIMED" | "FORBIDDEN" | "FAILED" | "CANCELLED" | "UNDONE";
+            /** @description Proveedor de la llamada que propuso la acción; `null` si no se registró */
+            provider: string | null;
+            /** @description Modelo de la llamada que propuso la acción; `null` si no se registró */
+            model: string | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -4445,6 +4451,10 @@ export type components = {
             };
             /** @description Lo que la acción va a afectar, calculado al proponerla y recalculado al confirmar; `null` si la acción no declara vista previa */
             preview: components["schemas"]["AiActionPreviewDto"] | null;
+            /** @description Proveedor de la llamada que propuso la acción; `null` si no se registró */
+            provider: string | null;
+            /** @description Modelo de la llamada que propuso la acción; `null` si no se registró */
+            model: string | null;
             result: {
                 [key: string]: unknown;
             } | null;

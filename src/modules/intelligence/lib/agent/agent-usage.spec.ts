@@ -6,6 +6,7 @@ import {
   agentUsageAnnouncement,
   agentUsageMeterLabel,
   agentUsageNotice,
+  resolveAgentUsageSectionState,
 } from "./agent-usage.ts"
 import type { AgentUsage } from "@/src/modules/intelligence/types/agent-chat.types.ts"
 
@@ -84,5 +85,42 @@ describe("agentUsageMeterLabel", () => {
 
   it("nombra el cupo sin cifras técnicas", () => {
     assert.equal(AGENT_USAGE_LABEL, "Uso diario de IA")
+  })
+})
+
+describe("resolveAgentUsageSectionState", () => {
+  it("carga, reintenta o pinta el medidor", () => {
+    assert.equal(
+      resolveAgentUsageSectionState({
+        isPending: true,
+        isError: false,
+        hasData: false,
+      }),
+      "loading"
+    )
+    assert.equal(
+      resolveAgentUsageSectionState({
+        isPending: false,
+        isError: true,
+        hasData: false,
+      }),
+      "error"
+    )
+    assert.equal(
+      resolveAgentUsageSectionState({
+        isPending: false,
+        isError: false,
+        hasData: false,
+      }),
+      "error"
+    )
+    assert.equal(
+      resolveAgentUsageSectionState({
+        isPending: false,
+        isError: false,
+        hasData: true,
+      }),
+      "ready"
+    )
   })
 })
