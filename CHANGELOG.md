@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.113.1] - 2026-12-09
+
+### Cambiado
+
+- El contrato del API se sincroniza con el back v0.131.0: los tipos generados publican `DELETE /api/finance/merchants/{id}`, `POST /api/finance/merchants/{id}/restore` y `merchant` en `PendingDeletionResponseDto.type` ([personal-os-back#649](https://github.com/jarvinc3/personal-os-back/issues/649)). La app no cambia de comportamiento; el botón de borrar comercio y su papelera van en un issue aparte.
+
 ## [0.113.0] - 2026-12-09
 
 ### Agregado
