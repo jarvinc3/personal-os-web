@@ -55,12 +55,13 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
     description:
       "Muestra de color que abre el panel: saturación, matiz, formato, valor, cuentagotas y las pestañas Recientes y Predefinidos.",
     whenToUse:
-      "El color de una categoría, una cuenta, una tarjeta o una institución.",
-    whenNotToUse: "El color de una entidad financiera que viene de su marca.",
+      "El color de una categoría, una cuenta, una tarjeta o una institución, dentro de un formulario y con la variante `input`.",
+    whenNotToUse:
+      "El color primario de Ajustes: ahí va ColorHexField. Un color que viene de la marca de la entidad: eso lo pinta BrandLogo.",
     importPath: "@/src/shared/components/forms/color-picker",
     snippet: `import { ColorPickerSwatch } from "@/src/shared/components/forms/color-picker"
 
-<ColorPickerSwatch id="category-color" variant="circle" value={color} onChange={setColor} />`,
+<ColorPickerSwatch id="category-color" variant="input" value={color} onChange={setColor} />`,
     subcomponents: ["ColorHexField"],
     anatomy: [
       {
@@ -87,7 +88,7 @@ export const selectoresDocs: readonly GalleryComponentMeta[] = [
         name: "variant",
         type: '"circle" | "square" | "input" | "button"',
         description:
-          "Forma del muestra; `input` y `button` van a ancho completo.",
+          "`input` es el campo de un formulario (el de Finanzas); `button`, un disparador suelto; `circle` y `square`, una muestra compacta junto a un nombre.",
       },
       {
         name: "defaultColor",

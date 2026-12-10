@@ -159,6 +159,7 @@ export function CardOptionalDetailsSection({
             <Label htmlFor="card-color">Color</Label>
             <ColorPickerSwatch
               id="card-color"
+              variant="input"
               value={field.value}
               onChange={field.onChange}
             />
