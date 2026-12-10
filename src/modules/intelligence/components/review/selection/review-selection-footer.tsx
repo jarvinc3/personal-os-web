@@ -2,17 +2,16 @@ import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import { DrawerFooter } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
+import type { ReviewVerdict } from "@/src/modules/intelligence/types/intelligence.types"
 import { CheckIcon, PencilIcon, XIcon } from "lucide-react"
-
-type SelectionVerdict = "CONFIRMED" | "CORRECTED"
 
 type ReviewSelectionFooterProps = {
   pending: boolean
-  pendingVerdict?: SelectionVerdict
+  pendingVerdict?: ReviewVerdict
   canCorrect: boolean
   hasSelection: boolean
   onClose: () => void
-  onRequest: (verdict: SelectionVerdict) => void
+  onRequest: (verdict: ReviewVerdict) => void
 }
 
 export function ReviewSelectionFooter({

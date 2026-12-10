@@ -3,6 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { apiDelete, apiGet } from "@/src/config/api-client"
+import { INTELLIGENCE_STALE_TIME_MS } from "@/src/modules/intelligence/constants/query-timings"
 import {
   viewSuggestionQueryString,
   type ViewSuggestionScope,
@@ -31,7 +32,7 @@ export function useViewSuggestions(
         signal
       ),
     enabled: Boolean(session && enabled),
-    staleTime: 60_000,
+    staleTime: INTELLIGENCE_STALE_TIME_MS,
     refetchOnWindowFocus: false,
   })
 }

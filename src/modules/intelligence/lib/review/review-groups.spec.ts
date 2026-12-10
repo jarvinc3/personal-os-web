@@ -324,4 +324,15 @@ describe("grupos de revisión", () => {
 
     assert.equal(state, "ready")
   })
+
+  it("rechaza una relevancia fuera de la lista del repaso", () => {
+    assert.equal(
+      reviewGroupBatchSchema.safeParse({
+        relevance: "quizas",
+        semanticType: "SOCIAL",
+        routes: [],
+      }).success,
+      false
+    )
+  })
 })
