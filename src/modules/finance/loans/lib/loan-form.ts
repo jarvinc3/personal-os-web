@@ -1,8 +1,17 @@
 import { z } from "zod"
 
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { FINANCE_INSTALLMENT_FREQS } from "@/src/modules/finance/shared/types/entities.types"
+import {
+  FINANCE_INSTALLMENT_FREQS,
+  FINANCE_LOAN_RATE_TYPES,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+
+/** Qué figura como prestamista en el asistente. */
+const LOAN_PAYEE_KINDS = ["BANK", "PERSON"] as const
+
+/** Con qué dato se arma el préstamo: tasa o cuota. */
+const LOAN_RATE_KNOWN = ["RATE", "INSTALLMENT"] as const
 
 export const loanSchema = z
   .object({
@@ -155,7 +164,7 @@ function validateWizardFigure(
 
 export const loanWizardSchema = z
   .object({
-    who: z.enum(["BANK", "PERSON"]),
+    who: z.enum(LOAN_PAYEE_KINDS),
     name: z.string().max(120),
     lenderName: z.string().max(120),
     institutionId: z.string(),
@@ -163,13 +172,13 @@ export const loanWizardSchema = z
     currency: z.string().trim().min(3).max(3),
     freq: z.enum(FINANCE_INSTALLMENT_FREQS),
     periods: z.string().trim().min(1, "Plazo obligatorio"),
-    known: z.enum(["RATE", "INSTALLMENT"]),
+    known: z.enum(LOAN_RATE_KNOWN),
     ratePercent: z.string(),
     installment: z.string(),
     accountId: z.string(),
     disbursementAccountId: z.string(),
     disbursementDate: z.string().trim().min(1, "Fecha obligatoria"),
-    rateType: z.enum(["FIXED", "VARIABLE"]),
+    rateType: z.enum(FINANCE_LOAN_RATE_TYPES),
     insuranceAmount: z.string(),
     notes: z.string().max(500),
   })
