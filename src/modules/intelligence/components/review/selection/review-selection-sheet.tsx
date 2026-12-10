@@ -14,7 +14,10 @@ import {
   type ReviewSelectionValues,
 } from "@/src/modules/intelligence/lib/review/review-selection"
 import type { SemanticRoute } from "@/src/modules/intelligence/lib/review/review-labels"
-import type { AiReviewSelectionVerificationInput } from "@/src/modules/intelligence/types/intelligence.types"
+import type {
+  AiReviewSelectionVerificationInput,
+  ReviewVerdict,
+} from "@/src/modules/intelligence/types/intelligence.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -29,7 +32,7 @@ type ReviewSelectionSheetProps = {
   messageIds: readonly string[]
   holdoutCount: number
   pending: boolean
-  pendingVerdict?: "CONFIRMED" | "CORRECTED"
+  pendingVerdict?: ReviewVerdict
   onApply: (input: AiReviewSelectionVerificationInput) => void
 }
 
@@ -51,9 +54,8 @@ function ReviewSelectionSheetBody({
   const [values, setValues] = useState<ReviewSelectionValues>(
     REVIEW_SELECTION_DEFAULTS
   )
-  const [requestedVerdict, setRequestedVerdict] = useState<
-    "CONFIRMED" | "CORRECTED" | null
-  >(null)
+  const [requestedVerdict, setRequestedVerdict] =
+    useState<ReviewVerdict | null>(null)
 
   function selectSemanticType(
     semanticType: (typeof REVIEW_SELECTION_SEMANTIC_TYPES)[number]

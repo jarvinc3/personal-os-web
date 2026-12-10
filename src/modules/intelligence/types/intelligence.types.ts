@@ -2,6 +2,10 @@
 
 type AiSchemas = components["schemas"]
 
+/** Veredictos que el usuario puede enviar al repasar un correo. */
+export const REVIEW_VERDICTS = ["CONFIRMED", "CORRECTED"] as const
+export type ReviewVerdict = (typeof REVIEW_VERDICTS)[number]
+
 /** Nombres del cliente para los tipos que publica el contrato del back. */
 export type AiRole = AiSchemas["AiRoleUserResponseDto"]["role"]
 type AiEmailSyncProgressContract = AiSchemas["AiEmailSyncProgressResponseDto"]
@@ -36,7 +40,7 @@ export type AiReviewSelectionVerificationInput = Omit<
 > & {
   verdict: Extract<
     AiReviewSelectionVerificationContract["verdict"],
-    "CONFIRMED" | "CORRECTED"
+    ReviewVerdict
   >
 }
 export type AiReviewSelectionVerificationResult =

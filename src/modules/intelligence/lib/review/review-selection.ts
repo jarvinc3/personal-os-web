@@ -1,6 +1,7 @@
 import { z } from "zod"
 
 import {
+  REVIEW_RELEVANCE_VALUES,
   SEMANTIC_ROUTES,
   SEMANTIC_TYPES,
   type SemanticRoute,
@@ -9,6 +10,7 @@ import {
 import type {
   AiReviewSelectionVerificationInput,
   AiReviewSelectionVerificationResult,
+  ReviewVerdict,
 } from "@/src/modules/intelligence/types/intelligence.types"
 
 export const REVIEW_SELECTION_MAX_MESSAGES = 20
@@ -26,7 +28,7 @@ export const REVIEW_SELECTION_SEMANTIC_TYPES: ReviewSelectionSemanticType[] =
 
 const reviewSelectionSchema = z
   .object({
-    relevance: z.enum(["", "relevant", "irrelevant"]),
+    relevance: z.enum(REVIEW_RELEVANCE_VALUES),
     semanticType: z.enum(REVIEW_SELECTION_SEMANTIC_TYPES).or(z.literal("")),
     routes: z.array(z.enum(SEMANTIC_ROUTES)),
   })
@@ -90,7 +92,7 @@ export function buildReviewSelectionVerification({
   values,
 }: {
   messageIds: readonly string[]
-  verdict: "CONFIRMED" | "CORRECTED"
+  verdict: ReviewVerdict
   values: ReviewSelectionValues
 }): AiReviewSelectionVerificationInput {
   if (

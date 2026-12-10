@@ -8,6 +8,12 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     ],
   },
   {
+    version: "0.114.5",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la relevancia, el veredicto y los tiempos de consulta de Inteligencia.",
+    ],
+  },
+  {
     version: "0.114.4",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los conjuntos de valores del catálogo, los préstamos, las metas y los ajustes de Finanzas.",

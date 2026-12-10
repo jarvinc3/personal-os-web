@@ -1,6 +1,10 @@
 "use client"
 
 import { apiGet, apiPost } from "@/src/config/api-client"
+import {
+  INTELLIGENCE_DASHBOARD_STALE_TIME_MS,
+  INTELLIGENCE_STALE_TIME_MS,
+} from "@/src/modules/intelligence/constants/query-timings"
 import type { EmailConnectBody } from "@/src/modules/intelligence/lib/gmail/email-connect"
 import { resolveEmailSyncRefetchInterval } from "@/src/modules/intelligence/lib/gmail/email-sync-polling"
 import {
@@ -44,7 +48,7 @@ function useIntelligenceDashboardQuery(isEnabled: boolean) {
     queryKey: INTELLIGENCE_QUERY_KEY,
     queryFn: ({ signal }) => fetchIntelligenceDashboard(signal),
     enabled: isEnabled,
-    staleTime: 15_000,
+    staleTime: INTELLIGENCE_DASHBOARD_STALE_TIME_MS,
     refetchOnWindowFocus: true,
     refetchInterval: (query) =>
       resolveEmailSyncRefetchInterval(query.state.data?.connection),
@@ -60,9 +64,11 @@ function useOauthDiagnosticsQuery(isEnabled: boolean) {
         signal
       ),
     enabled: isEnabled,
-    staleTime: 60_000,
+    staleTime: INTELLIGENCE_STALE_TIME_MS,
     refetchInterval: (query) =>
-      query.state.data?.configured === false ? 60_000 : false,
+      query.state.data?.configured === false
+        ? INTELLIGENCE_STALE_TIME_MS
+        : false,
   })
 }
 
@@ -224,7 +230,7 @@ export function useIntelligenceRole() {
     queryKey: INTELLIGENCE_QUERY_KEY,
     queryFn: ({ signal }) => fetchIntelligenceDashboard(signal),
     enabled: Boolean(session),
-    staleTime: 60_000,
+    staleTime: INTELLIGENCE_STALE_TIME_MS,
     select: (dashboard) => dashboard.role,
   })
 }
