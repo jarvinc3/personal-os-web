@@ -125,8 +125,11 @@ Cada hoja compone `Drawer`, `DrawerContent`, `SheetHeader`, `SheetBody` y `Drawe
 Una hoja y una vista de detalle no reparten acciones por el contenido. Regla completa: [`entity-actions.mdc`](../../.cursor/rules/entity-actions.mdc).
 
 - **Hoja o cajón**: el pie (`DrawerFooter` con `SHEET_FOOTER_CLASS`) lleva solo Cancelar y la acción primaria (Guardar, Crear, Confirmar, Aplicar), y no se va con el scroll. Las demás acciones van al menú de tres puntos del `SheetHeader` (`actions`). Nada de botones de acción dentro del `SheetBody`.
+- **Hoja de solo lectura**: sin acción primaria, el pie lleva un único «Cerrar». Es válido.
+- **Repaso de correo (excepción escrita)**: su pie decide un solo dato con tres valores (Confirmar, Corregir y Rechazar) y se queda así; no habilita otros pies de tres.
 - **Vista secundaria o de detalle**: el tres puntos del encabezado abre la hoja de acciones del registro (`RecordOptionsSheet`), con Editar primero y las destructivas al final, en rojo y con confirmación. Nada de acciones al pie de la vista.
 - **Una lista por entidad**: la misma lista de acciones alimenta el menú del detalle, el menú contextual del registro y el gesto de deslizar. La acción trae etiqueta, icono, disponibilidad y si es destructiva; la superficie no decide orden ni color.
+- **Fuera de la regla**: las utilidades de una fila (copiar un dato, expandir, seleccionar) se quedan en la fila; no son acciones de la hoja ni de la entidad.
 
 Molde de la lista y de la hoja: [`account-detail-options.ts`](../../src/modules/finance/accounts/components/account-detail-options.ts) y [`record-options-sheet.tsx`](../../src/modules/finance/shared/components/record-options-sheet.tsx). Molde del encabezado: [`account-detail-screen.tsx`](../../src/modules/finance/accounts/screens/account-detail-screen.tsx).
 
