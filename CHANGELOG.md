@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.114.0] - 2026-12-09
+
+### Agregado
+
+- El detalle de un comercio abre sus opciones con el botón ⋮: «Editar comercio» y «Eliminar comercio». Eliminar pide confirmación, avisa que los movimientos conservan el nombre y ofrece «Deshacer» en el toast; el comercio sale del catálogo y queda en la papelera (#683).
+- La papelera lista los comercios borrados (`type: merchant`) con el icono genérico, porque no llevan logo, y los restaura con `POST /finance/merchants/:id/restore`: sus movimientos y patrones recurrentes vuelven a apuntarle.
+
+### Cambiado
+
+- El contrato del API se sincroniza con el back v0.135.0: la copia versionada recupera las rutas y esquemas que el back mergeó desde la v0.131.0. El cambio es aditivo y no altera el comportamiento de la app.
+
 ## [0.113.1] - 2026-12-09
 
 ### Cambiado
