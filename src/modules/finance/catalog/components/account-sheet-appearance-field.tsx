@@ -23,7 +23,7 @@ export function AccountSheetAppearanceField({
             <Label htmlFor="account-color">Color</Label>
             <ColorPickerSwatch
               id="account-color"
-              variant="button"
+              variant="input"
               value={field.value}
               onChange={field.onChange}
             />

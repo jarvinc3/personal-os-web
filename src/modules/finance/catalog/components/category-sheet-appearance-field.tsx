@@ -25,7 +25,7 @@ export function CategorySheetAppearanceField({
             <Label htmlFor="category-color">Color</Label>
             <ColorPickerSwatch
               id="category-color"
-              variant="button"
+              variant="input"
               value={field.value}
               onChange={field.onChange}
               disabled={isSystem}
