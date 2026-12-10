@@ -31,6 +31,21 @@ describe("describeChart", () => {
 })
 
 describe("describeSeries", () => {
+  it("returns an empty summary without labels or series", () => {
+    assert.equal(
+      describeSeries({ title: "Líneas", labels: [], series: [] }),
+      "Líneas. Sin datos."
+    )
+    assert.equal(
+      describeSeries({
+        title: "Líneas",
+        labels: ["Ene"],
+        series: [],
+      }),
+      "Líneas. Sin datos."
+    )
+  })
+
   it("groups values by series", () => {
     assert.equal(
       describeSeries({
@@ -47,6 +62,18 @@ describe("describeSeries", () => {
 })
 
 describe("describeMatrix", () => {
+  it("returns an empty summary without values", () => {
+    assert.equal(
+      describeMatrix({
+        title: "Mapa",
+        rows: ["L"],
+        cols: ["1"],
+        values: [],
+      }),
+      "Mapa. Sin datos."
+    )
+  })
+
   it("summarizes rows, columns and the intensity range", () => {
     assert.equal(
       describeMatrix({
