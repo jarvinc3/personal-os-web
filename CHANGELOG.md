@@ -14,6 +14,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - `scripts/check-structure.mjs` reconoce `galleries/chart-gallery` como galería.
 
+## [0.115.4] - 2026-12-10
+
+### Corregido
+
+- La prueba que comprueba el descarte de una propuesta del agente deja de fallar al azar: ya no da por hecho que la petición de descartar sea la primera del archivo, porque la tarjeta pide el perfil al montar y ese pedido puede llegar antes. Sigue fallando si la tarjeta deja de llamar a la ruta de cancelación (#719).
+
 ## [0.115.3] - 2026-12-10
 
 ### Cambiado
