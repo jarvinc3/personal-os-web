@@ -22,14 +22,10 @@ export type AgentActionDetail = Omit<
   "undoBlockedReason"
 > & { undoBlockedReason: string | null }
 /**
- * Resultado de confirmar, cancelar o deshacer. El contrato generado todavía no
- * lista `PREVIEW_CHANGED`, así que `outcome` se lee como el texto que manda el
- * back y se traduce con `stateFromActionOutcome`.
+ * Resultado de confirmar, cancelar o deshacer. El `outcome` lo publica el
+ * contrato y se traduce con `stateFromActionOutcome`.
  */
-export type AgentActionResult = Omit<
-  AiSchemas["AiActionResultDto"],
-  "outcome"
-> & { outcome: string }
+export type AgentActionResult = AiSchemas["AiActionResultDto"]
 type ContractInvocationContext = AiSchemas["AiInvocationContextDto"]
 type ContractInvocationEntityRef = AiSchemas["AiInvocationEntityRefDto"]
 
@@ -69,19 +65,23 @@ export type AgentChatQuestion = {
   answer: string | null
 }
 
-/** Un registro que la acción va a tocar, con su texto ya armado por el back. */
-export type AgentActionPreviewExample = {
-  label: string
-  detail: string | null
-}
+/**
+ * Un registro que la acción va a tocar, con su texto ya armado por el back. El
+ * contrato publica `detail` como opcional y el lector lo normaliza a `null`.
+ */
+export type AgentActionPreviewExample = Omit<
+  AiSchemas["AiActionPreviewExampleDto"],
+  "detail"
+> & { detail: string | null }
 
 /**
  * Lo que una acción masiva o destructiva va a afectar. Lo calcula y lo redacta
  * el back; la web no lo recalcula ni lo reordena.
  */
-export type AgentActionPreview = {
-  summary: string
-  total: number
+export type AgentActionPreview = Omit<
+  AiSchemas["AiActionPreviewDto"],
+  "examples" | "warnings"
+> & {
   examples: readonly AgentActionPreviewExample[]
   warnings: readonly string[]
 }
@@ -96,7 +96,7 @@ export type AgentActionLike = Pick<
   source?: AgentActionMailSource | null
   /** Módulo al que pertenece la acción; el encabezado pinta su icono. */
   targetModule?: string | null
-  /** La vista previa todavía no está en el contrato: llega sin forma conocida. */
+  /** Llega sin validar: una fila guardada o un back anterior traen otra forma. */
   preview?: unknown
 }
 

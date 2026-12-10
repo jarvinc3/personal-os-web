@@ -12,7 +12,10 @@ import {
   readAgentBudgetAction,
   stateFromActionOutcome,
 } from "./agent-actions.ts"
-import type { AgentActionLike } from "@/src/modules/intelligence/types/agent-chat.types.ts"
+import type {
+  AgentActionLike,
+  AgentActionResult,
+} from "@/src/modules/intelligence/types/agent-chat.types.ts"
 import { formatDateTime } from "@/src/shared/lib/format/date-format.ts"
 
 const ES = "es-DO"
@@ -172,7 +175,7 @@ describe("stateFromActionOutcome", () => {
 
   it("rechaza un resultado que no conoce", () => {
     assert.throws(
-      () => stateFromActionOutcome("OTRO"),
+      () => stateFromActionOutcome("OTRO" as AgentActionResult["outcome"]),
       /Resultado de acción no manejado: OTRO/
     )
   })
