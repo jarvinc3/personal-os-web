@@ -2,10 +2,14 @@ import type { ChartDatum } from "@/src/shared/components/charts/shared/types"
 
 import type { RingStackSlice } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
 
+export type RingDonutSegment = {
+  slice: RingStackSlice
+  item: ChartDatum
+}
+
 export type RingDonutModel = {
-  /** Slices with something to draw, in the same order as the legend. */
-  slices: RingStackSlice[]
-  items: ChartDatum[]
+  /** Segments with something to draw, in the same order as the legend. */
+  segments: RingDonutSegment[]
   activeIndex: number | null
 }
 
@@ -18,18 +22,22 @@ export function buildRingDonut(
   slices: readonly RingStackSlice[],
   activeKey: string | null
 ): RingDonutModel {
-  const drawn = slices.filter((slice) => slice.value > 0)
-  const found =
+  const segments = slices
+    .filter((slice) => slice.value > 0)
+    .map((slice) => ({
+      slice,
+      item: {
+        label: slice.name,
+        value: slice.value,
+        color: slice.color,
+      },
+    }))
+  const matchedIndex =
     activeKey === null
       ? -1
-      : drawn.findIndex((slice) => slice.key === activeKey)
+      : segments.findIndex((segment) => segment.slice.key === activeKey)
   return {
-    slices: drawn,
-    items: drawn.map((slice) => ({
-      label: slice.name,
-      value: slice.value,
-      color: slice.color,
-    })),
-    activeIndex: found >= 0 ? found : null,
+    segments,
+    activeIndex: matchedIndex >= 0 ? matchedIndex : null,
   }
 }

@@ -44,6 +44,7 @@ export function HeroRing({
   display,
 }: HeroRingProps) {
   const donut = buildRingDonut(slices, activeKey)
+  const items = donut.segments.map((segment) => segment.item)
 
   return (
     <div className="flex flex-col gap-2">
@@ -53,15 +54,15 @@ export function HeroRing({
       >
         <div className="w-full shrink-0 sm:w-[220px]">
           <DonutChart
-            items={donut.items}
+            items={items}
             size={DONUT_SIZE}
             thickness={DONUT_THICKNESS}
             showLegend={false}
             selectedIndex={donut.activeIndex}
             onSelect={(index) => {
-              const slice = donut.slices[index]
-              if (slice) {
-                onSelect(slice.key)
+              const segment = donut.segments[index]
+              if (segment) {
+                onSelect(segment.slice.key)
               }
             }}
             valueFormat={(value) => formatFinanceMoney(value, display)}

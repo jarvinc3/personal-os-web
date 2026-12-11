@@ -280,11 +280,43 @@ export function formatCompactFinanceAmount(
   if (amount === null) {
     return "—"
   }
-  const formatted = new Intl.NumberFormat(locale, {
+  const parts = truncateCompactFraction(
+    compactNumberParts(locale, Math.abs(amount))
+  )
+  const formatted = parts.map((part) => part.value).join("")
+  return amount < 0 ? `−${formatted}` : formatted
+}
+
+/**
+ * `maximumFractionDigits` is capped at 20, so the formatter exposes the exact
+ * fraction of the compact unit. The one-decimal cut is done on its parts
+ * because `roundingMode` is not available in every supported browser.
+ */
+function compactNumberParts(
+  locale: string,
+  value: number
+): Intl.NumberFormatPart[] {
+  return new Intl.NumberFormat(locale, {
     style: "decimal",
     notation: "compact",
-    maximumFractionDigits: 1,
-    roundingMode: "trunc",
-  }).format(Math.abs(amount))
-  return amount < 0 ? `−${formatted}` : formatted
+    maximumFractionDigits: 20,
+  }).formatToParts(value)
+}
+
+function truncateCompactFraction(
+  parts: readonly Intl.NumberFormatPart[]
+): Intl.NumberFormatPart[] {
+  const fraction = parts.find((part) => part.type === "fraction")
+  if (!fraction) {
+    return [...parts]
+  }
+  const shown = fraction.value.slice(0, 1)
+  if (shown === "0") {
+    return parts.filter(
+      (part) => part.type !== "fraction" && part.type !== "decimal"
+    )
+  }
+  return parts.map((part) =>
+    part.type === "fraction" ? { ...part, value: shown } : part
+  )
 }

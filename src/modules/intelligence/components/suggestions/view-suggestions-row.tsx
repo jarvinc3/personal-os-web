@@ -36,12 +36,18 @@ function SuggestionChip({
     <div
       data-suggestion-id={suggestion.id}
       className={cn(
-        "relative flex shrink-0 items-center overflow-hidden rounded-full border border-success/30 text-success shadow-lg backdrop-blur-lg",
+        "relative flex shrink-0 items-center rounded-full border border-success/30 text-success shadow-lg backdrop-blur-lg",
         selected && "ring-2 ring-success/40"
       )}
     >
-      <span aria-hidden className="absolute inset-0 bg-background/70" />
-      <span aria-hidden className="absolute inset-0 bg-success/15" />
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-background/70"
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-success/15"
+      />
       <button
         type="button"
         onClick={() => onSelect(suggestion)}

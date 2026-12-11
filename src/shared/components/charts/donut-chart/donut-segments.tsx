@@ -169,7 +169,7 @@ export function DonutSegments({
         selected={selected === index}
         targetTotal={targetTotal}
         interactive={interactive}
-        onSelect={onSelect ? () => onSelect(index) : undefined}
+        onSelect={interactive && onSelect ? () => onSelect(index) : undefined}
       />
     )
   })

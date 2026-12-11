@@ -30,16 +30,23 @@ function slice(
 }
 
 describe("buildRingDonut", () => {
-  it("maps one item per slice with its gross value and color", () => {
+  it("maps one segment per slice with its gross value and color", () => {
     const model = buildRingDonut(
       [slice("Banco", 300, "#111"), slice("Efectivo", 100, "#222")],
       null
     )
 
-    assert.deepEqual(model.items, [
-      { label: "Banco", value: 300, color: "#111" },
-      { label: "Efectivo", value: 100, color: "#222" },
-    ])
+    assert.deepEqual(
+      model.segments.map((segment) => segment.item),
+      [
+        { label: "Banco", value: 300, color: "#111" },
+        { label: "Efectivo", value: 100, color: "#222" },
+      ]
+    )
+    assert.deepEqual(
+      model.segments.map((segment) => segment.slice.key),
+      ["Banco", "Efectivo"]
+    )
     assert.equal(model.activeIndex, null)
   })
 
@@ -50,10 +57,10 @@ describe("buildRingDonut", () => {
     )
 
     assert.deepEqual(
-      model.slices.map((item) => item.key),
+      model.segments.map((segment) => segment.slice.key),
       ["Efectivo"]
     )
-    assert.equal(model.items.length, 1)
+    assert.equal(model.segments.length, 1)
   })
 
   it("finds the selected segment among the drawn slices", () => {

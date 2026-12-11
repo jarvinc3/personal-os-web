@@ -242,6 +242,14 @@ describe("formatCompactFinanceAmount", () => {
     assert.equal(formatCompactFinanceAmount("1589341", "es-DO"), "1.5\u00a0M")
   })
 
+  it("cuts the fraction instead of rounding the unit up", () => {
+    assert.equal(formatCompactFinanceAmount("1999999", "es-DO"), "1.9\u00a0M")
+  })
+
+  it("drops a zero fraction and keeps the unit", () => {
+    assert.equal(formatCompactFinanceAmount("1050000", "es-DO"), "1\u00a0M")
+  })
+
   it("keeps the minus sign of a negative amount", () => {
     assert.equal(formatCompactFinanceAmount("-1589341", "es-DO"), "−1.5\u00a0M")
   })
