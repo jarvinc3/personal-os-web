@@ -59,6 +59,20 @@ describe("RadialBarChart", () => {
 
     assert.doesNotMatch(markup, /<ul/)
   })
+
+  it("does not dim every row when the selected key is gone", () => {
+    const markup = renderChart(
+      createElement(RadialBarChart, {
+        categories: CATEGORIES,
+        legend: [],
+        max: 100,
+        activeKey: "gone",
+        animate: false,
+      })
+    )
+
+    assert.doesNotMatch(markup, /opacity:0.4/)
+  })
 })
 
 describe("radialBarFraction", () => {
@@ -66,6 +80,7 @@ describe("radialBarFraction", () => {
     assert.equal(radialBarFraction(80, 100), 0.8)
     assert.equal(radialBarFraction(800, 100), 1)
     assert.equal(radialBarFraction(-10, 100), 0)
+    assert.equal(radialBarFraction(Number.NaN, 100), 0)
   })
 
   it("never divides by a zero or negative scale", () => {
