@@ -71,10 +71,7 @@ export function ChartDemoCard({ variant }: ChartDemoCardProps) {
           size="sm"
           className="flex-1"
           aria-label={`Cambiar datos de ${variant.label}`}
-          onClick={() => {
-            setDataVersion((current) => current + 1)
-            setReplayKey((current) => current + 1)
-          }}
+          onClick={() => setDataVersion((current) => current + 1)}
         >
           <ShuffleIcon />
           Cambiar datos

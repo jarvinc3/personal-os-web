@@ -254,7 +254,7 @@ export function SeriesChart({
             y1={14}
             y2={showLabels ? height - 30 : height - 6}
             strokeDasharray="3 3"
-            className="stroke-border"
+            className="stroke-muted-foreground"
           />
         )}
         <SeriesHits
