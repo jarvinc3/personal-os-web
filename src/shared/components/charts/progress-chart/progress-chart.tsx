@@ -34,6 +34,8 @@ const ROWS_TOP = 52
 const ROW_HEIGHT = 40
 const BAR_TOP = 8
 const DEFAULT_TOTAL_BAR_HEIGHT = 14
+/** Row items live above `ROW_ITEM_BASE`; segments use `column` alone. */
+const ROW_ITEM_BASE = 100
 
 function ProgressRow({
   item,
@@ -68,7 +70,7 @@ function ProgressRow({
 
   return (
     <g
-      data-chart-item={interactive ? 100 + index : undefined}
+      data-chart-item={interactive ? ROW_ITEM_BASE + index : undefined}
       tabIndex={interactive ? 0 : undefined}
       role={interactive ? "img" : undefined}
       aria-hidden={interactive ? undefined : true}
@@ -222,14 +224,15 @@ export function ProgressChart({
   })
   const hover = useChartHover({
     contentAt: (itemId) => {
-      const item = items[itemId % 100]
+      const itemIndex = itemId % ROW_ITEM_BASE
+      const item = items[itemIndex]
       if (!item) {
         return null
       }
       return {
         title: item.label,
         value: `${valueFormat(item.value)}${unit}`,
-        color: resolveChartColor(item.color, itemId % 100),
+        color: resolveChartColor(item.color, itemIndex),
       } satisfies ChartTooltipContent
     },
   })
@@ -288,7 +291,7 @@ export function ProgressChart({
               interactive={interactive}
               animate={animate}
               replayKey={replayKey}
-              hover={chartItemHover(hover.active, 100 + index)}
+              hover={chartItemHover(hover.active, ROW_ITEM_BASE + index)}
             />
           ))
         : null}

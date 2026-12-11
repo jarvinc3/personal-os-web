@@ -11,10 +11,7 @@ import {
   smoothPath,
   type Point,
 } from "@/src/shared/components/charts/shared/geometry"
-import {
-  CHART_HOVER_TRANSITION_CLASS,
-  type ChartTooltipContent,
-} from "@/src/shared/components/charts/shared/interaction"
+import { CHART_HOVER_TRANSITION_CLASS } from "@/src/shared/components/charts/shared/interaction"
 import {
   ChartHoverBox,
   useChartHover,

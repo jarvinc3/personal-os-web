@@ -51,15 +51,16 @@ export function GaugeChart({
   const stroke = color ?? chartColor(2)
   const hover = useChartHover({
     contentAt: (itemId) => {
+      if (itemId === zones.length) {
+        return {
+          title: "Valor",
+          value: `${valueFormat(value)} de ${valueFormat(max)}`,
+          color: stroke,
+        } satisfies ChartTooltipContent
+      }
       const zone = zones[itemId]
       if (!zone) {
-        return itemId === zones.length
-          ? {
-              title: "Valor",
-              value: `${valueFormat(value)} de ${valueFormat(max)}`,
-              color: stroke,
-            }
-          : null
+        return null
       }
       return {
         title: zone.label,

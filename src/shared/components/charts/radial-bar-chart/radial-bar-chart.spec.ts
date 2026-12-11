@@ -6,7 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { TooltipProvider } from "@/src/shared/components/ui/tooltip"
 
-import { RadialBarChart, radialBarTooltip } from "./radial-bar-chart"
+import { RadialBarChart } from "./radial-bar-chart"
+import { radialBarTooltip } from "./radial-bar-model"
 
 function renderChart(element: ReactElement): string {
   return renderToStaticMarkup(createElement(TooltipProvider, null, element))

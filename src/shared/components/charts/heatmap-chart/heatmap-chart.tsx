@@ -26,6 +26,13 @@ const GAP = 4
 const LABEL_X = 56
 const TOP = 22
 
+function heatmapCellOf(itemId: number, columnCount: number) {
+  return {
+    rowIndex: Math.floor(itemId / columnCount),
+    columnIndex: itemId % columnCount,
+  }
+}
+
 /** Matrix of intensities. */
 export function HeatmapChart({
   rows,
@@ -44,14 +51,13 @@ export function HeatmapChart({
   const fill = color ?? chartColor(0)
   const hover = useChartHover({
     contentAt: (itemId) => {
-      const row = rows[Math.floor(itemId / cols.length)]
-      const column = cols[itemId % cols.length]
+      const { rowIndex, columnIndex } = heatmapCellOf(itemId, cols.length)
+      const row = rows[rowIndex]
+      const column = cols[columnIndex]
       if (row === undefined || column === undefined) {
         return null
       }
-      const value = clamp(
-        values[Math.floor(itemId / cols.length)]?.[itemId % cols.length] ?? 0
-      )
+      const value = clamp(values[rowIndex]?.[columnIndex] ?? 0)
       return {
         title: `${row}, ${column}`,
         value: valueFormat ? valueFormat(value) : `${Math.round(value * 100)}%`,

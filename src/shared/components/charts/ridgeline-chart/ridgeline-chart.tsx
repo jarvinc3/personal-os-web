@@ -29,6 +29,14 @@ const AMPLITUDE = 46
 /** Item ids are `row * RIDGE_ROW_OFFSET + column`; a chart has fewer columns. */
 const RIDGE_ROW_OFFSET = 1000
 
+function rowOfRidgeItem(itemId: number): number {
+  return Math.floor(itemId / RIDGE_ROW_OFFSET)
+}
+
+function columnOfRidgeItem(itemId: number): number {
+  return itemId % RIDGE_ROW_OFFSET
+}
+
 function ridgeSummary(values: readonly number[]): string {
   const min = Math.min(...values)
   const max = Math.max(...values)
@@ -55,8 +63,7 @@ function RidgePath({
   const color = resolveChartColor(row.color, index)
   const lastIndex = Math.max(values.length - 1, 1)
   const columnWidth = Math.max(plotWidth / lastIndex, 1)
-  const activeRow =
-    activeId === null ? null : Math.floor(activeId / RIDGE_ROW_OFFSET)
+  const activeRow = activeId === null ? null : rowOfRidgeItem(activeId)
   const hover = chartItemHover(activeRow, index)
 
   let path = `M${START_X} ${base}`
@@ -130,18 +137,16 @@ export function RidgelineChart({
 }: RidgelineChartProps) {
   const hover = useChartHover({
     contentAt: (itemId) => {
-      const row = rows[Math.floor(itemId / RIDGE_ROW_OFFSET)]
-      const value = row?.values[itemId % RIDGE_ROW_OFFSET]
+      const rowIndex = rowOfRidgeItem(itemId)
+      const row = rows[rowIndex]
+      const value = row?.values[columnOfRidgeItem(itemId)]
       if (!row || value === undefined) {
         return null
       }
       return {
         title: row.label,
         value: `${Math.round(value * 100)}`,
-        color: resolveChartColor(
-          row.color,
-          Math.floor(itemId / RIDGE_ROW_OFFSET)
-        ),
+        color: resolveChartColor(row.color, rowIndex),
       } satisfies ChartTooltipContent
     },
   })

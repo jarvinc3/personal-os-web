@@ -144,14 +144,6 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
 
   useClearWhenPinnedOutside({ boxRef, pinnedRef, clear })
 
-  const pointerAt = (event: {
-    clientX: number
-    clientY: number
-  }): ChartPointer | null => pointerInside(boxRef.current, event)
-
-  const pointerAtElement = (element: Element): ChartPointer | null =>
-    pointerOnElement(boxRef.current, element)
-
   const show = (itemId: number, nextPointer: ChartPointer | null) => {
     const content = contentAt(itemId)
     if (!content) {
@@ -170,7 +162,7 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
     if (pinnedRef.current) {
       return
     }
-    const next = pointerAt(event)
+    const next = pointerInside(boxRef.current, event)
     if (next) {
       setPointer(next)
     }
@@ -185,7 +177,7 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
       clear()
       return
     }
-    show(itemId, pointerAt(event))
+    show(itemId, pointerInside(boxRef.current, event))
   }
 
   const handlePointerLeave = () => {
@@ -203,7 +195,7 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
       return
     }
     pinnedRef.current = true
-    show(itemId, pointerAt(event))
+    show(itemId, pointerInside(boxRef.current, event))
   }
 
   const handleFocus = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -211,7 +203,7 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
     if (itemId === null) {
       return
     }
-    show(itemId, pointerAtElement(event.target as Element))
+    show(itemId, pointerOnElement(boxRef.current, event.target as Element))
   }
 
   const handleBlur = (event: ReactFocusEvent<HTMLDivElement>) => {

@@ -14,7 +14,6 @@ import {
   CHART_HOVER_TRANSITION_CLASS,
   chartHoverStyle,
   chartItemHover,
-  type ChartTooltipContent,
 } from "@/src/shared/components/charts/shared/interaction"
 import {
   ChartHoverBox,
@@ -30,59 +29,18 @@ import type {
   RadialCategory,
 } from "@/src/shared/components/charts/shared/types"
 
+import {
+  itemIdOfRow,
+  itemIdOfSegment,
+  radialBarTooltip,
+  rowOfItem,
+} from "./radial-bar-model"
+
 const SIZE = 300
 const CENTER = SIZE / 2
 const START = -Math.PI / 2
 const SPAN = TAU * 0.75
 const SEGMENT_GAP_PX = 3
-/** Row items live above `ROW_BASE`; segments use `row * 10 + column`. */
-const ROW_BASE = 1000
-
-function activeRowOf(activeId: number | null): number | null {
-  if (activeId === null) {
-    return null
-  }
-  if (activeId >= ROW_BASE) {
-    return activeId - ROW_BASE
-  }
-  return Math.floor(activeId / 10)
-}
-
-export function radialBarTooltip({
-  categories,
-  itemId,
-  valueFormat,
-}: {
-  categories: RadialCategory[]
-  itemId: number
-  valueFormat: (value: number) => string
-}): ChartTooltipContent | null {
-  if (itemId >= ROW_BASE) {
-    const category = categories[itemId - ROW_BASE]
-    if (!category) {
-      return null
-    }
-    return {
-      title: category.label,
-      rows: category.segments.map((segment, index) => ({
-        label: segment.label,
-        value: valueFormat(segment.value),
-        color: resolveChartColor(segment.color, index),
-      })),
-    }
-  }
-  const category = categories[Math.floor(itemId / 10)]
-  const segmentIndex = itemId % 10
-  const segment = category?.segments[segmentIndex]
-  if (!category || !segment) {
-    return null
-  }
-  return {
-    title: `${category.label}, ${segment.label}`,
-    value: valueFormat(segment.value),
-    color: resolveChartColor(segment.color, segmentIndex),
-  }
-}
 
 type RadialRowProps = {
   category: RadialCategory
@@ -128,7 +86,7 @@ function RadialRow({
     endAngle: START + SPAN - pad,
   })
   const starts = prefixSums(values)
-  const activeRow = activeRowOf(activeId)
+  const activeRow = rowOfItem(activeId)
   const rowHover = chartItemHover(activeRow, rowIndex)
   const groupOpacity =
     dimmed || rowHover.dimmed ? CHART_HOVER_DIMMED_OPACITY : 1
@@ -140,7 +98,7 @@ function RadialRow({
       style={{ opacity: groupOpacity }}
     >
       <path
-        data-chart-item={ROW_BASE + rowIndex}
+        data-chart-item={itemIdOfRow(rowIndex)}
         d={track}
         fill="none"
         stroke="currentColor"
@@ -167,11 +125,12 @@ function RadialRow({
           return null
         }
         const active =
-          activeId === rowIndex * 10 + index || activeId === ROW_BASE + rowIndex
+          activeId === itemIdOfSegment(rowIndex, index) ||
+          activeId === itemIdOfRow(rowIndex)
         return (
           <path
             key={segment.label}
-            data-chart-item={rowIndex * 10 + index}
+            data-chart-item={itemIdOfSegment(rowIndex, index)}
             d={arcPath({
               centerX: CENTER,
               centerY: CENTER,
@@ -189,7 +148,7 @@ function RadialRow({
             aria-label={`${segment.label}: ${valueFormat(values[index] ?? 0)}`}
             className={CHART_HOVER_TRANSITION_CLASS}
             style={chartHoverStyle({
-              hover: chartItemHover(activeId, rowIndex * 10 + index),
+              hover: chartItemHover(activeId, itemIdOfSegment(rowIndex, index)),
             })}
           />
         )
