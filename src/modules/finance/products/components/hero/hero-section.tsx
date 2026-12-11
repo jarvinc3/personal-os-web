@@ -89,6 +89,11 @@ export function FinanceHeroSection({
     setActiveKey((current) => (current === key ? null : key))
   }
 
+  const pickCurrency = (currency: string) => {
+    setPickedCurrency(currency)
+    setActiveKey(null)
+  }
+
   // The base currency unless it has nothing to graph: then the first one that does.
   const defaultCurrency =
     currencyWithBalance(currencyTotals, display.currency) ?? display.currency
@@ -123,13 +128,14 @@ export function FinanceHeroSection({
           <HeroCurrencyToggle
             currencyTotals={currencyTotals}
             activeCurrency={activeCurrency}
-            onPick={setPickedCurrency}
+            onPick={pickCurrency}
           />
         ) : null}
       </div>
 
       {hasChart ? (
         <HeroRing
+          key={activeCurrency}
           slices={slices}
           activeKey={activeKey}
           onSelect={toggleSlice}

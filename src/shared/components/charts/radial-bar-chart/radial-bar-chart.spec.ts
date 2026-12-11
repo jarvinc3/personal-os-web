@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { TooltipProvider } from "@/src/shared/components/ui/tooltip"
 
 import { RadialBarChart } from "./radial-bar-chart"
-import { radialBarTooltip } from "./radial-bar-model"
+import { radialBarFraction, radialBarTooltip } from "./radial-bar-model"
 
 function renderChart(element: ReactElement): string {
   return renderToStaticMarkup(createElement(TooltipProvider, null, element))
@@ -58,6 +58,19 @@ describe("RadialBarChart", () => {
     )
 
     assert.doesNotMatch(markup, /<ul/)
+  })
+})
+
+describe("radialBarFraction", () => {
+  it("keeps the arc inside its track when the scale changes", () => {
+    assert.equal(radialBarFraction(80, 100), 0.8)
+    assert.equal(radialBarFraction(800, 100), 1)
+    assert.equal(radialBarFraction(-10, 100), 0)
+  })
+
+  it("never divides by a zero or negative scale", () => {
+    assert.equal(radialBarFraction(10, 0), 1)
+    assert.equal(radialBarFraction(0.5, -20), 0.5)
   })
 })
 

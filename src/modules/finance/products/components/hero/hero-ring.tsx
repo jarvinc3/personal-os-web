@@ -48,7 +48,6 @@ export function HeroRing({
           legend={[]}
           max={ringRadialMax(slices)}
           activeKey={activeKey}
-          animate={false}
           showLabels={false}
           onSelect={onSelect}
           centerClassName="w-2/3"
