@@ -3,8 +3,7 @@
 import { GlossaryHelpButton } from "@/src/modules/help"
 import { useEffect, useRef, useState } from "react"
 
-import { HeroCurrencyCards } from "@/src/modules/finance/products/components/hero/hero-currency-cards"
-import { HeroCurrencyToggle } from "@/src/modules/finance/products/components/hero/hero-currency-toggle"
+import { HeroCurrencyButton } from "@/src/modules/finance/products/components/hero/hero-currency-button"
 import { HeroNetWorthFallback } from "@/src/modules/finance/products/components/hero/hero-net-worth-fallback"
 import { HeroRing } from "@/src/modules/finance/products/components/hero/hero-ring"
 import {
@@ -15,24 +14,24 @@ import {
 import {
   compactNetWorthLabel,
   netWorthLabel,
-  showsCurrencyCards,
 } from "@/src/modules/finance/products/lib/hero-summary"
+import { PRODUCTS_SECTION_LABEL_CLASS } from "@/src/modules/finance/products/lib/section-label"
+import { CurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/currency-picker-sheet"
+import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
   buildRingStackSlices,
   hasDrawableRingBalance,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/ring-stack"
-import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
   formatCompactFinanceAmount,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceBalanceSheetCurrencyGroup } from "@/src/modules/finance/shared/types/entities.types"
+import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
 /** The ring groups and the legend rows own the selection; anywhere else clears it. */
 const SELECTION_TARGET_SELECTOR = "button, [role='button']"
-
-const HERO_LABEL_CLASS =
-  "text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase"
 
 /** True only when the click landed on a ring or on a legend row. */
 function ownsSelection(
@@ -58,6 +57,36 @@ type FinanceHeroSectionProps = {
   currencyTotals: readonly FinanceBalanceSheetCurrencyGroup[]
 }
 
+type HeroHeaderProps = {
+  currency: string
+  hasCurrencies: boolean
+  sheetOpen: boolean
+  onOpenSheet: () => void
+}
+
+function HeroHeader({
+  currency,
+  hasCurrencies,
+  sheetOpen,
+  onOpenSheet,
+}: HeroHeaderProps) {
+  return (
+    <div className="flex min-w-0 items-center justify-between gap-2 px-2">
+      <div className="flex min-w-0 items-center gap-1">
+        <p className={PRODUCTS_SECTION_LABEL_CLASS}>Patrimonio neto</p>
+        <GlossaryHelpButton slug="patrimonio" />
+      </div>
+      {hasCurrencies ? (
+        <HeroCurrencyButton
+          currency={currency}
+          open={sheetOpen}
+          onOpen={onOpenSheet}
+        />
+      ) : null}
+    </div>
+  )
+}
+
 export function FinanceHeroSection({
   items,
   display,
@@ -71,6 +100,7 @@ export function FinanceHeroSection({
   const [pickedCurrency, setPickedCurrency] = useState<string | null>(null)
   const [activeKey, setActiveKey] = useState<string | null>(null)
   const heroRef = useRef<HTMLDivElement>(null)
+  const currencySheet = useSheetParam(FINANCE_SHEET_KEYS.productsCurrency)
 
   useEffect(() => {
     // On `click` rather than `pointerdown`: scrolling the page with a finger
@@ -116,56 +146,56 @@ export function FinanceHeroSection({
   const centerValue = activeSlice
     ? formatCompactFinanceAmount(activeSlice.signedValue, display.locale)
     : compactTotal
+  const activeDisplay = { ...display, currency: activeCurrency }
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 px-2">
-        <div className="flex items-center gap-1">
-          <p className={HERO_LABEL_CLASS}>Patrimonio neto</p>
-          <GlossaryHelpButton slug="patrimonio" />
-        </div>
-        {currencyTotals.length > 1 ? (
-          <HeroCurrencyToggle
-            currencyTotals={currencyTotals}
-            activeCurrency={activeCurrency}
-            onPick={pickCurrency}
+    <>
+      <div className="flex flex-col gap-3">
+        <HeroHeader
+          currency={activeCurrency}
+          hasCurrencies={currencyTotals.length > 0}
+          sheetOpen={currencySheet.open}
+          onOpenSheet={() => currencySheet.setOpen(true)}
+        />
+
+        {hasChart ? (
+          // A new currency mounts a fresh chart so it enters clockwise.
+          <HeroRing
+            key={activeCurrency}
+            slices={slices}
+            activeKey={activeKey}
+            onSelect={toggleSlice}
+            center={{
+              label: activeSlice ? activeSlice.name : "Total",
+              value: centerValue,
+              debt: activeSlice?.debtLabel ?? null,
+              href: netWorthHref,
+            }}
+            isComplete={netWorthComplete}
+            receivables={activeReceivables}
+            rootRef={heroRef}
+            display={activeDisplay}
           />
-        ) : null}
+        ) : (
+          <HeroNetWorthFallback
+            label={netWorthLabel({ ...summary, currency: activeCurrency })}
+            href={netWorthHref}
+            hasSlices={slices.length > 0}
+            receivables={activeReceivables}
+          />
+        )}
       </div>
 
-      {hasChart ? (
-        // A new currency mounts a fresh chart so it enters clockwise.
-        <HeroRing
-          key={activeCurrency}
-          slices={slices}
-          activeKey={activeKey}
-          onSelect={toggleSlice}
-          center={{
-            label: activeSlice ? activeSlice.name : "Total",
-            value: centerValue,
-            debt: activeSlice?.debtLabel ?? null,
-            href: netWorthHref,
-          }}
-          isComplete={netWorthComplete}
-          receivables={activeReceivables}
-          rootRef={heroRef}
-        />
-      ) : (
-        <HeroNetWorthFallback
-          label={netWorthLabel({ ...summary, currency: activeCurrency })}
-          href={netWorthHref}
-          hasSlices={slices.length > 0}
-          receivables={activeReceivables}
-        />
-      )}
-
-      {showsCurrencyCards(currencyTotals, display.currency) ? (
-        <HeroCurrencyCards
-          currencyTotals={currencyTotals}
-          display={display}
-          netWorthHref={netWorthHref}
-        />
-      ) : null}
-    </div>
+      <CurrencyPickerSheet
+        open={currencySheet.open}
+        onOpenChange={currencySheet.setOpen}
+        value={activeCurrency}
+        enabled
+        codes={currencyTotals.map((group) => group.currency)}
+        showNames
+        title="Monedas"
+        onSelect={pickCurrency}
+      />
+    </>
   )
 }

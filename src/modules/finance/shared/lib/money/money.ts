@@ -268,7 +268,9 @@ export function signedFinanceMoney(
 
 /**
  * Compact amount without the currency code, for the narrow centre of a chart
- * where the currency is already spelled out beside every row.
+ * where the currency is already spelled out beside every row. It keeps one
+ * decimal and cuts it instead of rounding to the next unit: 1,589,341 is
+ * `1.5 M`, not `2 M`.
  */
 export function formatCompactFinanceAmount(
   value: string | number | null | undefined,
@@ -278,9 +280,11 @@ export function formatCompactFinanceAmount(
   if (amount === null) {
     return "—"
   }
-  return new Intl.NumberFormat(locale, {
+  const formatted = new Intl.NumberFormat(locale, {
     style: "decimal",
     notation: "compact",
-    maximumFractionDigits: 0,
-  }).format(amount)
+    maximumFractionDigits: 1,
+    roundingMode: "trunc",
+  }).format(Math.abs(amount))
+  return amount < 0 ? `−${formatted}` : formatted
 }

@@ -109,4 +109,20 @@ describe("DonutChart", () => {
 
     assert.match(markup, />45 h</)
   })
+
+  it("highlights the selected segment and lets each one be selected", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: ITEMS,
+        selectedIndex: 1,
+        onSelect: () => {},
+        animate: false,
+      })
+    )
+
+    assert.match(markup, /aria-pressed="true"/)
+    assert.match(markup, /aria-pressed="false"/)
+    assert.match(markup, /role="button"/)
+    assert.match(markup, /stroke-width="20"/)
+  })
 })

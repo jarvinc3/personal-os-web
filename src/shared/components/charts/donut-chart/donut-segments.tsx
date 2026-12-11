@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactElement } from "react"
+import type { KeyboardEvent, ReactElement } from "react"
 
 import { progressLabel } from "@/src/shared/components/charts/shared/accessibility"
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
@@ -27,8 +27,34 @@ type DonutSegmentProps = {
   animate: boolean
   replayKey: unknown
   hover: ChartItemHover
+  selected: boolean
   targetTotal: number
   interactive: boolean
+  onSelect?: () => void
+}
+
+function segmentRole(
+  interactive: boolean,
+  selectable: boolean
+): "button" | "img" | undefined {
+  if (!interactive) {
+    return undefined
+  }
+  return selectable ? "button" : "img"
+}
+
+function selectOnActivationKey(
+  event: KeyboardEvent<SVGCircleElement>,
+  onSelect: (() => void) | undefined
+): void {
+  if (!onSelect) {
+    return
+  }
+  if (event.key !== "Enter" && event.key !== " ") {
+    return
+  }
+  event.preventDefault()
+  onSelect()
 }
 
 function DonutSegment({
@@ -45,8 +71,10 @@ function DonutSegment({
   animate,
   replayKey,
   hover,
+  selected,
   targetTotal,
   interactive,
+  onSelect,
 }: DonutSegmentProps): ReactElement {
   const progress = useProgress(1000, index * 120, replayKey)
   const shownProgress = animate ? progress : 1
@@ -67,9 +95,12 @@ function DonutSegment({
       strokeDashoffset={-(start + inset)}
       transform={`rotate(-90 ${center} ${center})`}
       tabIndex={interactive ? 0 : undefined}
-      role={interactive ? "img" : undefined}
+      role={segmentRole(interactive, onSelect !== undefined)}
+      aria-pressed={onSelect ? selected : undefined}
       aria-hidden={interactive ? undefined : true}
       aria-label={interactive ? `${item.label}: ${percent}` : undefined}
+      onClick={onSelect}
+      onKeyDown={(event) => selectOnActivationKey(event, onSelect)}
       className={interactive ? CHART_HOVER_TRANSITION_CLASS : undefined}
       style={interactive ? chartHoverStyle({ hover }) : undefined}
     />
@@ -92,6 +123,8 @@ type DonutSegmentsProps = {
   hoveredIndex: number | null
   targetTotal: number
   interactive: boolean
+  selectedIndex?: number | null
+  onSelect?: (index: number) => void
 }
 
 export function DonutSegments({
@@ -110,7 +143,11 @@ export function DonutSegments({
   hoveredIndex,
   targetTotal,
   interactive,
+  selectedIndex,
+  onSelect,
 }: DonutSegmentsProps): ReactElement[] {
+  const selected = selectedIndex ?? null
+  const emphasisIndex = hoveredIndex ?? selected
   return items.map((item, index) => {
     const length = ((tweened[index] ?? 0) / total) * circumference
     return (
@@ -128,9 +165,11 @@ export function DonutSegments({
         thickness={thickness}
         animate={animate}
         replayKey={replayKey}
-        hover={chartItemHover(hoveredIndex, index)}
+        hover={chartItemHover(emphasisIndex, index)}
+        selected={selected === index}
         targetTotal={targetTotal}
         interactive={interactive}
+        onSelect={onSelect ? () => onSelect(index) : undefined}
       />
     )
   })

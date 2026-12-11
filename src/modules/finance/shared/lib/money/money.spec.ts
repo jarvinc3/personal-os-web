@@ -5,6 +5,7 @@ import {
   currencyGlyph,
   financeMoneyDifference,
   formatAmountInput,
+  formatCompactFinanceAmount,
   formatCompactFinanceMoney,
   formatFinanceAmount,
   formatFinanceMoney,
@@ -233,6 +234,20 @@ describe("formatFinanceMoney", () => {
     assert.equal(formatFinanceMoney("491.00", display), "+DOP $491.00")
     assert.equal(formatFinanceMoney("-159.00", display), "−DOP $159.00")
     assert.equal(formatFinanceMoney("0", display), "DOP $0.00")
+  })
+})
+
+describe("formatCompactFinanceAmount", () => {
+  it("keeps one decimal instead of rounding to the next unit", () => {
+    assert.equal(formatCompactFinanceAmount("1589341", "es-DO"), "1.5\u00a0M")
+  })
+
+  it("keeps the minus sign of a negative amount", () => {
+    assert.equal(formatCompactFinanceAmount("-1589341", "es-DO"), "−1.5\u00a0M")
+  })
+
+  it("returns an em dash for an amount that cannot be read", () => {
+    assert.equal(formatCompactFinanceAmount("nope", "es-DO"), "—")
   })
 })
 

@@ -122,6 +122,10 @@ export type DonutChartProps = ChartBaseProps & {
   animate?: boolean
   trackColor?: string
   valueFormat?: (value: number) => string
+  /** Segment that stays highlighted; the rest dims. */
+  selectedIndex?: number | null
+  /** When set, every segment becomes a button that selects itself. */
+  onSelect?: (index: number) => void
 }
 
 export type SectorChartProps = ChartBaseProps & {

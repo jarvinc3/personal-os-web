@@ -2,11 +2,6 @@
 
 import { InstitutionDeck } from "@/src/modules/finance/products/components/institution-deck"
 import { InstitutionDeckControls } from "@/src/modules/finance/products/components/institution-deck-controls"
-import {
-  readInstitutionView,
-  writeInstitutionView,
-  type InstitutionView,
-} from "@/src/modules/finance/products/lib/institution-view"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
@@ -19,14 +14,14 @@ import {
   walletFrontIndex,
   walletWrapDirection,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
-import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
-import { GalleryHorizontalIcon, LayersIcon } from "lucide-react"
 import { useState } from "react"
 
 type InstitutionSwapStackProps = {
   items: InstitutionStackItem[]
   display: FinanceMoneyDisplay
+  /** Deployed row of cards; `false` keeps the stack. */
+  deployed: boolean
   onSelect: (item: InstitutionStackItem) => void
   className?: string
 }
@@ -38,10 +33,10 @@ function initialCycleOffset(items: InstitutionStackItem[]): number {
 export function InstitutionSwapStack({
   items,
   display,
+  deployed,
   onSelect,
   className,
 }: InstitutionSwapStackProps) {
-  const [view, setView] = useState<InstitutionView>(() => readInstitutionView())
   const [cycleOffset, setCycleOffset] = useState(() =>
     initialCycleOffset(items)
   )
@@ -65,7 +60,6 @@ export function InstitutionSwapStack({
 
   const frontIndex = walletFrontIndex(cycleOffset, items.length)
   const showCycleChrome = items.length > 1
-  const isDeployed = view === "carousel"
 
   function persistFront(nextOffset: number) {
     const nextFront = items[walletFrontIndex(nextOffset, items.length)]
@@ -88,38 +82,13 @@ export function InstitutionSwapStack({
     persistFront(index)
   }
 
-  function toggleView() {
-    const next: InstitutionView = view === "stacked" ? "carousel" : "stacked"
-    writeInstitutionView(next)
-    setView(next)
-  }
-
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      {showCycleChrome ? (
-        <div className="flex items-center justify-end">
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            aria-expanded={isDeployed}
-            onClick={toggleView}
-          >
-            {isDeployed ? (
-              <LayersIcon className="size-4 shrink-0" />
-            ) : (
-              <GalleryHorizontalIcon className="size-4 shrink-0" />
-            )}
-            {isDeployed ? "Apilar" : "Desplegar"}
-          </Button>
-        </div>
-      ) : null}
-
       <InstitutionDeck
         items={items}
         display={display}
         cycleOffset={cycleOffset}
-        deployed={isDeployed}
+        deployed={deployed}
         bouncing={bouncing}
         onCycle={cycleBy}
         onSelect={onSelect}

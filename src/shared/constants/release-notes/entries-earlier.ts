@@ -2,6 +2,20 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.4",
+    highlights: [
+      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
+      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
+      "Los issues y los PRs nuevos se agregan solos al Project 3.",
+    ],
+  },
+  {
+    version: "0.100.3",
+    highlights: [
+      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
+    ],
+  },
+  {
     version: "0.100.2",
     highlights: [
       "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",

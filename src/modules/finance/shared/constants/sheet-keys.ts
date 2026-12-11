@@ -32,6 +32,7 @@ export const FINANCE_SHEET_KEYS = {
   budgetOptions: "budget-options-sheet",
   publicReceivableDetail: "public-receivable-detail-sheet",
   category: "category-sheet",
+  productsCurrency: "products-currency-sheet",
   transactionOptions: "transaction-options-sheet",
   savings: "savings-sheet",
   savingsContribution: "savings-contribution-sheet",

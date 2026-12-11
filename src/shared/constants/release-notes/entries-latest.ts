@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.118.2",
+    highlights: [
+      "Productos estrena una dona segmentada para el patrimonio: toca un sector o una institución de la leyenda para ver su monto en el centro, y cambia de moneda con el botón junto al título.",
+      "El monto del centro ya no redondea de más: 1.589.341 se muestra como 1.5 M.",
+      "Las sugerencias se leen mejor sobre el contenido y el fondo se desvanece bajo la barra de pestañas; Instituciones y Atajos usan el mismo título que Patrimonio neto.",
+    ],
+  },
+  {
     version: "0.118.1",
     highlights: [
       "Las gráficas se sienten más pulidas: el resaltado vuelve suave al salir, el tooltip queda donde tocás en el móvil, se lee bien en claro y oscuro y cambiar los datos de la galería ya no reinicia la animación.",
@@ -280,20 +288,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.5",
     highlights: [
       "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
-    ],
-  },
-  {
-    version: "0.100.4",
-    highlights: [
-      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
-      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
-      "Los issues y los PRs nuevos se agregan solos al Project 3.",
-    ],
-  },
-  {
-    version: "0.100.3",
-    highlights: [
-      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
     ],
   },
 ]

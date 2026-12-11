@@ -80,6 +80,8 @@ export function DonutChart({
   animate = true,
   trackColor,
   valueFormat,
+  selectedIndex,
+  onSelect,
   className,
   ariaLabel,
   replayKey,
@@ -112,6 +114,8 @@ export function DonutChart({
       hoveredIndex={hover.active}
       targetTotal={targetTotal}
       interactive={interactive}
+      selectedIndex={selectedIndex}
+      onSelect={onSelect}
     />
   )
   const track = trackColor ? (
