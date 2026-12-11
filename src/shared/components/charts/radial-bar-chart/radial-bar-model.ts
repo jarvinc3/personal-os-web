@@ -3,8 +3,8 @@ import type { ChartTooltipContent } from "@/src/shared/components/charts/shared/
 import type { RadialCategory } from "@/src/shared/components/charts/shared/types"
 
 /** Row items live above `ROW_BASE`; segments use `row * SEGMENT_STRIDE + column`. */
-export const ROW_BASE = 1000
-export const SEGMENT_STRIDE = 10
+const ROW_BASE = 1000
+const SEGMENT_STRIDE = 10
 
 export function itemIdOfRow(rowIndex: number): number {
   return ROW_BASE + rowIndex

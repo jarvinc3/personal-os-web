@@ -23,7 +23,7 @@ import {
 } from "./interaction"
 
 /** Items with this attribute answer the pointer and the keyboard. */
-export const CHART_ITEM_ATTRIBUTE = "data-chart-item"
+const CHART_ITEM_ATTRIBUTE = "data-chart-item"
 
 type ChartHoverHandlers = {
   onPointerMove: (event: ReactPointerEvent<HTMLDivElement>) => void
