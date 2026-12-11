@@ -134,6 +134,7 @@ export function FinanceHeroSection({
       </div>
 
       {hasChart ? (
+        // A new currency mounts a fresh chart so it enters clockwise.
         <HeroRing
           key={activeCurrency}
           slices={slices}

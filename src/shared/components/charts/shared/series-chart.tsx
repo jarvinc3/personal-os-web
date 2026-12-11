@@ -194,6 +194,8 @@ export function SeriesChart({
   })
   const domainMin = yDomain ? Math.min(...yDomain) : 0
   const domainMax = yDomain ? Math.max(...yDomain) : 0
+  // Tween an explicit domain with the series; otherwise a shrinking domain
+  // would leave the old points outside the plot.
   const tweenedDomainMin = useTweenValue(domainMin)
   const tweenedDomainMax = useTweenValue(domainMax)
   const layout = buildSeriesLayout({

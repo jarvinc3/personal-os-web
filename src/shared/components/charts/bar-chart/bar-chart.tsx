@@ -59,6 +59,7 @@ export function BarChart({
     }
   )
   const scaled = flat.map((value) => value * progress)
+  // Tween the scale with the values so bars never outgrow a shrinking maximum.
   const scaleMax = useTweenValue(horizontal ? dataMax : maxValue)
   const hover = useChartHover({
     contentAt: (itemId) => {

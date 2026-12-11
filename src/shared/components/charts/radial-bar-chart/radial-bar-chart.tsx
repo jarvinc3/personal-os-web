@@ -197,6 +197,8 @@ export function RadialBarChart({
     )
   )
   const tweenedMax = useTweenValue(max)
+  // Tween the scale with the values so a currency change cannot stretch old
+  // arcs beyond the track.
   const offsets = prefixSums(
     categories.map((category) => category.segments.length)
   )
