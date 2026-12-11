@@ -2,6 +2,21 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.118.2",
+    highlights: [
+      "Productos estrena una dona segmentada para el patrimonio: toca un sector o una institución de la leyenda para ver su monto en el centro, y cambia de moneda con el botón junto al título.",
+      "El monto del centro ya no redondea de más: 1.589.341 se muestra como 1.5 M.",
+      "Las sugerencias se leen mejor sobre el contenido y el fondo se desvanece bajo la barra de pestañas; Instituciones y Atajos usan el mismo título que Patrimonio neto.",
+    ],
+  },
+  {
+    version: "0.118.1",
+    highlights: [
+      "Las gráficas se sienten más pulidas: el resaltado vuelve suave al salir, el tooltip queda donde tocás en el móvil, se lee bien en claro y oscuro y cambiar los datos de la galería ya no reinicia la animación.",
+      "El anillo de patrimonio ya no se desarma al cambiar de moneda, y las barras y líneas ajustan su escala sin salirse de su espacio.",
+    ],
+  },
+  {
     version: "0.118.0",
     highlights: [
       "Las gráficas siguen al puntero: el tooltip viaja con el cursor y se fija con un toque, el resto del gráfico se atenúa y el elemento que mirás crece. También entran en cascada cuando cambiás los datos o repetís la animación en Apariencia.",
@@ -273,29 +288,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.5",
     highlights: [
       "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
-    ],
-  },
-  {
-    version: "0.100.4",
-    highlights: [
-      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
-      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
-      "Los issues y los PRs nuevos se agregan solos al Project 3.",
-    ],
-  },
-  {
-    version: "0.100.3",
-    highlights: [
-      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
-    ],
-  },
-  {
-    version: "0.100.2",
-    highlights: [
-      "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
-      "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
-      "El color propio se elige con un círculo limpio en vez de un cuadro.",
-      "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
     ],
   },
 ]

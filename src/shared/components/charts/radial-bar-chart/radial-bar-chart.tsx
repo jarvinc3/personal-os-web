@@ -22,6 +22,7 @@ import {
 import { cn } from "@/src/shared/lib/utils"
 import {
   useProgress,
+  useTweenValue,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
 import type {
@@ -32,6 +33,7 @@ import type {
 import {
   itemIdOfRow,
   itemIdOfSegment,
+  radialBarFraction,
   radialBarTooltip,
   rowOfItem,
 } from "./radial-bar-model"
@@ -118,8 +120,10 @@ function RadialRow({
       {category.segments.map((segment, index) => {
         const before = starts[index] ?? 0
         const after = before + (values[index] ?? 0)
-        const start = START + (before / max) * SPAN * shownProgress + pad
-        const end = START + (after / max) * SPAN * shownProgress - pad
+        const startFraction = radialBarFraction(before, max)
+        const endFraction = radialBarFraction(after, max)
+        const start = START + startFraction * SPAN * shownProgress + pad
+        const end = START + endFraction * SPAN * shownProgress - pad
         const color = resolveChartColor(segment.color, index)
         if (end <= start) {
           return null
@@ -192,6 +196,9 @@ export function RadialBarChart({
       category.segments.map((segment) => segment.value)
     )
   )
+  const tweenedMax = useTweenValue(max)
+  // Tween the scale with the values so a currency change cannot stretch old
+  // arcs beyond the track.
   const offsets = prefixSums(
     categories.map((category) => category.segments.length)
   )
@@ -203,6 +210,13 @@ export function RadialBarChart({
     contentAt: (itemId) =>
       radialBarTooltip({ categories, itemId, valueFormat }),
   })
+  const selectionKey =
+    activeKey !== null &&
+    categories.some(
+      (category) => (category.key ?? category.label) === activeKey
+    )
+      ? activeKey
+      : null
 
   return (
     <div className={cn("relative", className)}>
@@ -213,6 +227,7 @@ export function RadialBarChart({
             ariaLabel ??
             `Barras radiales. ${ariaValues.map((item) => `${item.label} ${formatChartValue(item.value)}`).join(", ")}.`
           }
+          className="overflow-hidden"
         >
           {categories.map((category, index) => {
             const values = flat.slice(
@@ -227,13 +242,13 @@ export function RadialBarChart({
                 values={values}
                 radius={radius}
                 thickness={thickness}
-                max={max}
+                max={tweenedMax}
                 delay={index * 140}
                 replayKey={replayKey}
                 valueFormat={valueFormat}
                 dimmed={
-                  Boolean(activeKey) &&
-                  activeKey !== (category.key ?? category.label)
+                  Boolean(selectionKey) &&
+                  selectionKey !== (category.key ?? category.label)
                 }
                 animate={animate}
                 showLabels={showLabels}

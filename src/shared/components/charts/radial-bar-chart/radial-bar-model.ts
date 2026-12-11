@@ -1,4 +1,5 @@
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
+import { clamp } from "@/src/shared/components/charts/shared/geometry"
 import type { ChartTooltipContent } from "@/src/shared/components/charts/shared/interaction"
 import type { RadialCategory } from "@/src/shared/components/charts/shared/types"
 
@@ -8,6 +9,11 @@ const SEGMENT_STRIDE = 10
 
 export function itemIdOfRow(rowIndex: number): number {
   return ROW_BASE + rowIndex
+}
+
+/** Share of the radial track, capped when a value outgrows a new scale. */
+export function radialBarFraction(value: number, max: number): number {
+  return clamp(value / Math.max(max, 1))
 }
 
 export function itemIdOfSegment(rowIndex: number, columnIndex: number): number {

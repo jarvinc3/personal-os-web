@@ -99,6 +99,21 @@ describe("DonutChart", () => {
     assert.doesNotMatch(markup, /stroke-dasharray="0 /)
   })
 
+  it("does not offer selection when it is not interactive", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: ITEMS,
+        interactive: false,
+        onSelect: () => {},
+        animate: false,
+        max: 100,
+      })
+    )
+
+    assert.doesNotMatch(markup, /aria-pressed/)
+    assert.doesNotMatch(markup, /role="button"/)
+  })
+
   it("formats tooltip and legend values when a formatter is provided", () => {
     const markup = renderChart(
       createElement(DonutChart, {
@@ -108,5 +123,21 @@ describe("DonutChart", () => {
     )
 
     assert.match(markup, />45 h</)
+  })
+
+  it("highlights the selected segment and lets each one be selected", () => {
+    const markup = renderChart(
+      createElement(DonutChart, {
+        items: ITEMS,
+        selectedIndex: 1,
+        onSelect: () => {},
+        animate: false,
+      })
+    )
+
+    assert.match(markup, /aria-pressed="true"/)
+    assert.match(markup, /aria-pressed="false"/)
+    assert.match(markup, /role="button"/)
+    assert.match(markup, /stroke-width="20"/)
   })
 })

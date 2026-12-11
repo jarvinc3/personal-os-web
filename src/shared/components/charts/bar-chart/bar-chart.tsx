@@ -10,6 +10,7 @@ import {
 } from "@/src/shared/components/charts/shared/interactive-box"
 import {
   useProgress,
+  useTweenValue,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
 import type { BarChartProps } from "@/src/shared/components/charts/shared/types"
@@ -58,6 +59,8 @@ export function BarChart({
     }
   )
   const scaled = flat.map((value) => value * progress)
+  // Tween the scale with the values so bars never outgrow a shrinking maximum.
+  const scaleMax = useTweenValue(horizontal ? dataMax : maxValue)
   const hover = useChartHover({
     contentAt: (itemId) => {
       const datum = items[itemId]
@@ -108,6 +111,7 @@ export function BarChart({
             valueFormat={valueFormat}
             unit={unit}
             activeId={hover.active}
+            maxValue={scaleMax}
           />
         ) : (
           <>
@@ -129,7 +133,7 @@ export function BarChart({
               unit={unit}
               valueFormat={valueFormat}
               left={left}
-              maxValue={maxValue}
+              maxValue={scaleMax}
               activeId={hover.active}
               replayKey={replayKey}
             />
