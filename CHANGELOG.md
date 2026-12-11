@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.118.1] - 2026-12-11
+
+### Corregido
+
+- El resaltado de una gráfica vuelve suave a su tamaño y posición al salir del bloque; ya no muestra el anillo de foco del navegador después de un clic y las partes interactivas usan cursor de mano (#727).
+- El tooltip conserva la posición del toque en móvil, usa el color de texto correcto en claro y oscuro y se actualiza al cambiar los datos sin volver a entrar (#727).
+- La galería cambia los datos sin reiniciar la animación de entrada. La guía de área y línea se ve mejor en modo claro y la ridgeline anima también el relleno y el grosor del trazo (#727).
+
 ## [0.118.0] - 2026-12-10
 
 ### Agregado
