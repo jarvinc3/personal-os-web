@@ -10,7 +10,7 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
     version: "0.116.1",
     highlights: [
-      "Sin cambios visibles: esta versión estabiliza una prueba del agente y ordena el número de versión del release anterior.",
+      "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle, y estabiliza una prueba del agente.",
     ],
   },
   {

@@ -13,7 +13,10 @@ Las acciones de una entidad se pintan en el pie de la hoja o en el menú del enc
 - El pie es `DrawerFooter` con `SHEET_FOOTER_CLASS`: **Cancelar** a la izquierda y la acción primaria a la derecha (Guardar, Crear, Confirmar, Aplicar). No se va con el scroll: el `SheetBody` es lo único que rueda.
 - Cualquier otra acción de la hoja (duplicar, archivar, exportar, compartir, eliminar) va en el menú de tres puntos a la derecha del título, dentro de `actions` de `SheetHeader`. El menú abre la hoja de acciones del registro o un `DropdownMenu`, según lo que ya use la entidad.
 - Una acción destructiva del menú pide confirmación con `AlertDialog` antes de ejecutarse ([`confirm-important-changes.mdc`](./confirm-important-changes.mdc)).
+- Una hoja de solo lectura, sin acción primaria, cierra con un único «Cerrar» en el pie. Ese es su pie válido.
 - Prohibido: botones de acción dentro del `SheetBody`, un segundo pie de acciones en el contenido, o la misma acción en el pie y en el menú.
+
+**Excepción escrita**: el repaso de un correo decide un solo dato con tres valores (Confirmar, Corregir y Rechazar). Ese pie mantiene las tres salidas, con la destructiva al final y en rojo, y sin Cancelar porque se cierra con la X del encabezado. No es permiso para otros pies de tres: cualquier otro flujo deja una primaria en el pie y mueve el resto al menú.
 
 ```tsx
 <SheetHeader
@@ -43,5 +46,9 @@ Las acciones de una entidad se pintan en el pie de la hoja o en el menú del enc
 - Las acciones se definen una vez por entidad, junto a su dominio (`account-detail-options.ts`, `card-detail-options.tsx`, `merchant-detail-options.ts` en Finanzas), y esa misma lista alimenta el menú ⋮ del detalle, el menú contextual del registro y el gesto de deslizar.
 - Cada acción de la lista trae su etiqueta, icono, si está disponible y si es destructiva; la superficie que la pinta no decide el orden ni el color.
 - Si una superficie necesita una acción nueva, se agrega a la lista. No se declara en la vista ni se duplica en otra lista.
+
+## Qué no cubre
+
+Las utilidades de una fila (copiar un dato, expandir, seleccionar) no son acciones de la hoja ni de la entidad: se quedan en la fila. La regla aplica a lo que cambia el registro o la hoja, no a los controles de lectura de cada fila.
 
 Incorrecto: un botón «Eliminar» al final del `SheetBody` y otro «Borrar» en el menú del encabezado, cada uno con su propia confirmación.

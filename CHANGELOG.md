@@ -19,6 +19,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 ## [0.116.1] - 2026-12-10
 
+### Cambiado
+
+- La regla de acciones de hojas y detalles cierra las tres dudas que quedaron abiertas: el repaso de correo conserva sus tres veredictos como excepción escrita, las utilidades de una fila quedan fuera de la regla y una hoja de solo lectura cierra con un único «Cerrar» (`entity-actions.mdc`). Sin cambios visibles (#706, #707).
+
 ### Corregido
 
 - La prueba que comprueba el descarte de una propuesta del agente deja de fallar al azar: ya no da por hecho que la petición de descartar sea la primera del archivo, porque la tarjeta pide el perfil al montar y ese pedido puede llegar antes. Sigue fallando si la tarjeta deja de llamar a la ruta de cancelación (#719).
