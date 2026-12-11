@@ -5,6 +5,7 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.118.1",
     highlights: [
       "Las gráficas se sienten más pulidas: el resaltado vuelve suave al salir, el tooltip queda donde tocás en el móvil, se lee bien en claro y oscuro y cambiar los datos de la galería ya no reinicia la animación.",
+      "El anillo de patrimonio ya no se desarma al cambiar de moneda, y las barras y líneas ajustan su escala sin salirse de su espacio.",
     ],
   },
   {
@@ -293,15 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.3",
     highlights: [
       "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
-    ],
-  },
-  {
-    version: "0.100.2",
-    highlights: [
-      "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
-      "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
-      "El color propio se elige con un círculo limpio en vez de un cuadro.",
-      "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
     ],
   },
 ]

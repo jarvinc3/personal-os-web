@@ -9,6 +9,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - El resaltado de una gráfica vuelve suave a su tamaño y posición al salir del bloque; ya no muestra el anillo de foco del navegador después de un clic y las partes interactivas usan cursor de mano (#727).
 - El tooltip conserva la posición del toque en móvil, usa el color de texto correcto en claro y oscuro y se actualiza al cambiar los datos sin volver a entrar (#727).
 - La galería cambia los datos sin reiniciar la animación de entrada. La guía de área y línea se ve mejor en modo claro y la ridgeline anima también el relleno y el grosor del trazo (#727).
+- El anillo de patrimonio ajusta sus arcos de forma progresiva al cambiar de moneda y los mantiene dentro del SVG; ya no se desborda sobre la pantalla (#727).
+- Las barras y las áreas o líneas interpolan también su escala cuando cambian los datos, para que ningún trazo salga del área de la gráfica (#727).
 
 ## [0.118.0] - 2026-12-10
 
