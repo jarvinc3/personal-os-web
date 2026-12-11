@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.1",
+    highlights: [
+      "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
+      "La cifra grande de la calculadora agrupa los miles, como el total.",
+      "Las tarjetas de cuenta y de tarjeta mantienen legible el monto sobre su decoración.",
+    ],
+  },
+  {
     version: "0.61.0",
     highlights: [
       "Las suscripciones se ven compactas en los pagos próximos, las alertas y el calendario.",

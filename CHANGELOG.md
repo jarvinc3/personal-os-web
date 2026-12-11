@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.117.1] - 2026-12-10
+
+### Cambiado
+
+- Una prueba revisa las notas publicadas de Novedades: ninguna versión se repite, el orden va de la más nueva a la más vieja y la primera coincide con `package.json` (#725). Sin cambios visibles.
+
 ## [0.117.0] - 2026-12-10
 
 ### Cambiado

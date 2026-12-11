@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.117.1",
+    highlights: [
+      "Sin cambios visibles: esta versión agrega una prueba que vigila el orden y la numeración de las notas de Novedades.",
+    ],
+  },
+  {
     version: "0.117.0",
     highlights: [
       "Las gráficas de la app usan el set propio: Uso, suscripciones, presupuestos, metas, préstamos, cobros, tarjetas, conciliación, agente y Productos. Productos pasa a barras radiales y la galería de Apariencia ya abre cada tipo.",
@@ -284,14 +290,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
       "El color propio se elige con un círculo limpio en vez de un cuadro.",
       "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
-    ],
-  },
-  {
-    version: "0.100.1",
-    highlights: [
-      "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
-      "La cifra grande de la calculadora agrupa los miles, como el total.",
-      "Las tarjetas de cuenta y de tarjeta mantienen legible el monto sobre su decoración.",
     ],
   },
 ]
