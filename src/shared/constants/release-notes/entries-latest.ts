@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.118.0",
+    highlights: [
+      "Las gráficas siguen al puntero: el tooltip viaja con el cursor y se fija con un toque, el resto del gráfico se atenúa y el elemento que mirás crece. También entran en cascada cuando cambiás los datos o repetís la animación en Apariencia.",
+    ],
+  },
+  {
     version: "0.117.1",
     highlights: [
       "Sin cambios visibles: esta versión agrega una prueba que vigila el orden y la numeración de las notas de Novedades.",

@@ -9,16 +9,32 @@ import {
   TAU,
 } from "@/src/shared/components/charts/shared/geometry"
 import { ChartLegend } from "@/src/shared/components/charts/shared/legend"
+import {
+  CHART_HOVER_DIMMED_OPACITY,
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
 import { cn } from "@/src/shared/lib/utils"
 import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   RadialBarChartProps,
   RadialCategory,
 } from "@/src/shared/components/charts/shared/types"
+
+import {
+  itemIdOfRow,
+  itemIdOfSegment,
+  radialBarTooltip,
+  rowOfItem,
+} from "./radial-bar-model"
 
 const SIZE = 300
 const CENTER = SIZE / 2
@@ -39,6 +55,8 @@ type RadialRowProps = {
   onSelect?: () => void
   animate: boolean
   showLabels: boolean
+  rowIndex: number
+  activeId: number | null
 }
 
 function RadialRow({
@@ -54,6 +72,8 @@ function RadialRow({
   onSelect,
   animate,
   showLabels,
+  rowIndex,
+  activeId,
 }: RadialRowProps) {
   const progress = useProgress(1100, delay, replayKey)
   const shownProgress = animate ? progress : 1
@@ -66,34 +86,35 @@ function RadialRow({
     endAngle: START + SPAN - pad,
   })
   const starts = prefixSums(values)
-  const rows = category.segments.map((segment, index) => ({
-    label: segment.label,
-    value: `${valueFormat(values[index] ?? 0)}`,
-    color: resolveChartColor(segment.color, index),
-  }))
+  const activeRow = rowOfItem(activeId)
+  const rowHover = chartItemHover(activeRow, rowIndex)
+  const groupOpacity =
+    dimmed || rowHover.dimmed ? CHART_HOVER_DIMMED_OPACITY : 1
 
   return (
     <g
-      className={onSelect ? "cursor-pointer" : undefined}
+      className={cn(CHART_HOVER_TRANSITION_CLASS, onSelect && "cursor-pointer")}
       onClick={onSelect}
-      style={{ opacity: dimmed ? 0.45 : 1 }}
+      style={{ opacity: groupOpacity }}
     >
-      <ChartTooltip label={category.label} rows={rows}>
-        <path
-          d={track}
-          fill="none"
-          stroke="currentColor"
-          className="text-border"
-          strokeOpacity={0.25}
-          strokeWidth={thickness}
-          strokeLinecap="round"
-          tabIndex={0}
-          role="img"
-          aria-label={`${category.label}: ${rows
-            .map((row) => `${row.label} ${row.value}`)
-            .join(", ")}`}
-        />
-      </ChartTooltip>
+      <path
+        data-chart-item={itemIdOfRow(rowIndex)}
+        d={track}
+        fill="none"
+        stroke="currentColor"
+        className="text-border"
+        strokeOpacity={0.25}
+        strokeWidth={thickness}
+        strokeLinecap="round"
+        tabIndex={0}
+        role="img"
+        aria-label={`${category.label}: ${category.segments
+          .map(
+            (segment, index) =>
+              `${segment.label} ${valueFormat(values[index] ?? 0)}`
+          )
+          .join(", ")}`}
+      />
       {category.segments.map((segment, index) => {
         const before = starts[index] ?? 0
         const after = before + (values[index] ?? 0)
@@ -103,30 +124,33 @@ function RadialRow({
         if (end <= start) {
           return null
         }
+        const active =
+          activeId === itemIdOfSegment(rowIndex, index) ||
+          activeId === itemIdOfRow(rowIndex)
         return (
-          <ChartTooltip
+          <path
             key={segment.label}
-            label={`${category.label}, ${segment.label}`}
-            value={`${valueFormat(values[index] ?? 0)}`}
-          >
-            <path
-              d={arcPath({
-                centerX: CENTER,
-                centerY: CENTER,
-                radius,
-                startAngle: start,
-                endAngle: end,
-              })}
-              fill="none"
-              stroke={color}
-              strokeWidth={thickness}
-              strokeLinecap="round"
-              strokeOpacity={segment.opacity ?? 1}
-              tabIndex={0}
-              role="img"
-              aria-label={`${segment.label}: ${valueFormat(values[index] ?? 0)}`}
-            />
-          </ChartTooltip>
+            data-chart-item={itemIdOfSegment(rowIndex, index)}
+            d={arcPath({
+              centerX: CENTER,
+              centerY: CENTER,
+              radius,
+              startAngle: start,
+              endAngle: end,
+            })}
+            fill="none"
+            stroke={color}
+            strokeWidth={active ? thickness + 3 : thickness}
+            strokeLinecap="round"
+            strokeOpacity={segment.opacity ?? 1}
+            tabIndex={0}
+            role="img"
+            aria-label={`${segment.label}: ${valueFormat(values[index] ?? 0)}`}
+            className={CHART_HOVER_TRANSITION_CLASS}
+            style={chartHoverStyle({
+              hover: chartItemHover(activeId, itemIdOfSegment(rowIndex, index)),
+            })}
+          />
         )
       })}
       {showLabels ? (
@@ -175,48 +199,56 @@ export function RadialBarChart({
     label: category.label,
     value: category.segments.reduce((sum, segment) => sum + segment.value, 0),
   }))
+  const hover = useChartHover({
+    contentAt: (itemId) =>
+      radialBarTooltip({ categories, itemId, valueFormat }),
+  })
 
   return (
     <div className={cn("relative", className)}>
-      <ChartSvg
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        label={
-          ariaLabel ??
-          `Barras radiales. ${ariaValues.map((item) => `${item.label} ${formatChartValue(item.value)}`).join(", ")}.`
-        }
-      >
-        {categories.map((category, index) => {
-          const values = flat.slice(
-            offsets[index],
-            offsets[index]! + category.segments.length
-          )
-          const radius = outerRadius - index * (thickness + gap)
-          return (
-            <RadialRow
-              key={category.label}
-              category={category}
-              values={values}
-              radius={radius}
-              thickness={thickness}
-              max={max}
-              delay={index * 140}
-              replayKey={replayKey}
-              valueFormat={valueFormat}
-              dimmed={
-                Boolean(activeKey) &&
-                activeKey !== (category.key ?? category.label)
-              }
-              animate={animate}
-              showLabels={showLabels}
-              onSelect={
-                onSelect
-                  ? () => onSelect(category.key ?? category.label)
-                  : undefined
-              }
-            />
-          )
-        })}
-      </ChartSvg>
+      <ChartHoverBox hover={hover}>
+        <ChartSvg
+          viewBox={`0 0 ${SIZE} ${SIZE}`}
+          label={
+            ariaLabel ??
+            `Barras radiales. ${ariaValues.map((item) => `${item.label} ${formatChartValue(item.value)}`).join(", ")}.`
+          }
+        >
+          {categories.map((category, index) => {
+            const values = flat.slice(
+              offsets[index],
+              offsets[index]! + category.segments.length
+            )
+            const radius = outerRadius - index * (thickness + gap)
+            return (
+              <RadialRow
+                key={category.label}
+                category={category}
+                values={values}
+                radius={radius}
+                thickness={thickness}
+                max={max}
+                delay={index * 140}
+                replayKey={replayKey}
+                valueFormat={valueFormat}
+                dimmed={
+                  Boolean(activeKey) &&
+                  activeKey !== (category.key ?? category.label)
+                }
+                animate={animate}
+                showLabels={showLabels}
+                rowIndex={index}
+                activeId={hover.active}
+                onSelect={
+                  onSelect
+                    ? () => onSelect(category.key ?? category.label)
+                    : undefined
+                }
+              />
+            )
+          })}
+        </ChartSvg>
+      </ChartHoverBox>
       {center ? (
         <span
           className={cn(

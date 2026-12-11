@@ -11,21 +11,27 @@ import {
   smoothPath,
   type Point,
 } from "@/src/shared/components/charts/shared/geometry"
+import { CHART_HOVER_TRANSITION_CLASS } from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
 import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
+import { seriesTooltip } from "@/src/shared/components/charts/shared/series-tooltip"
 import {
   buildSeriesLayout,
   columnWidth,
   type SeriesLayout,
 } from "@/src/shared/components/charts/shared/series-geometry"
 import { SeriesAxes } from "@/src/shared/components/charts/shared/series-axes"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   ChartSeries,
   SeriesChartProps,
 } from "@/src/shared/components/charts/shared/types"
+import { cn } from "@/src/shared/lib/utils"
 
 const WIDTH = 320
 
@@ -38,6 +44,7 @@ type SeriesPathProps = {
   layout: SeriesLayout
   tweened: number[]
   showDots: boolean
+  activeIndex: number | null
 }
 
 function SeriesPath({
@@ -47,6 +54,7 @@ function SeriesPath({
   layout,
   tweened,
   showDots,
+  activeIndex,
 }: SeriesPathProps) {
   const color = resolveChartColor(series.color, index)
   const topPoints: Point[] = tweened.map((value, pointIndex) => {
@@ -88,9 +96,9 @@ function SeriesPath({
               key={`${series.label}-${pointIndex}`}
               cx={pointX}
               cy={pointY}
-              r={3.5}
+              r={activeIndex === pointIndex ? 5.5 : 3.5}
               fill={color}
-              className="stroke-card"
+              className={cn("stroke-card", CHART_HOVER_TRANSITION_CLASS)}
               strokeWidth={1.5}
             />
           ))
@@ -131,20 +139,20 @@ function SeriesHits({
       }
     })
     return (
-      <ChartTooltip key={label} label={label} rows={rows}>
-        <rect
-          x={layout.xAt(index) - hitWidth / 2}
-          y={0}
-          width={hitWidth}
-          height={height}
-          fill="transparent"
-          tabIndex={0}
-          role="img"
-          aria-label={`${label}: ${rows
-            .map((row) => `${row.label} ${row.value}`)
-            .join(", ")}`}
-        />
-      </ChartTooltip>
+      <rect
+        key={label}
+        data-chart-item={index}
+        x={layout.xAt(index) - hitWidth / 2}
+        y={0}
+        width={hitWidth}
+        height={height}
+        fill="transparent"
+        tabIndex={0}
+        role="img"
+        aria-label={`${label}: ${rows
+          .map((row) => `${row.label} ${row.value}`)
+          .join(", ")}`}
+      />
     )
   })
 }
@@ -197,50 +205,68 @@ export function SeriesChart({
   })
   const progress = useProgress(1100, 0, replayKey)
   const title = kind === "area" ? "Gráfica de área" : "Gráfica de líneas"
+  const hover = useChartHover({
+    contentAt: (itemId) =>
+      seriesTooltip({ labels, series, unit, valueFormat, itemId }),
+  })
+  const crosshairX = hover.active === null ? null : layout.xAt(hover.active)
 
   return (
-    <ChartSvg
-      viewBox={`0 0 ${WIDTH} ${height}`}
-      label={ariaLabel ?? describeSeries({ title, labels, series, unit })}
-      className={className}
-    >
-      <defs>
-        <clipPath id={clipId}>
-          <rect x={0} y={0} width={WIDTH * progress} height={height} />
-        </clipPath>
-      </defs>
-      <SeriesAxes
-        labels={labels}
-        layout={layout}
-        height={height}
-        showGrid={showGrid}
-        showLabels={showLabels}
-        showYAxis={showYAxis}
-        yAxisFormatter={yAxisFormatter}
-        xTickEvery={xTickEvery}
-      />
-      <g clipPath={`url(#${clipId})`}>
-        {tweenedSeries.map((entry, index) => (
-          <SeriesPath
-            key={entry.label}
-            kind={kind}
-            series={entry}
-            index={index}
-            layout={layout}
-            tweened={entry.values}
-            showDots={showDots}
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${WIDTH} ${height}`}
+        label={ariaLabel ?? describeSeries({ title, labels, series, unit })}
+        className={className}
+      >
+        <defs>
+          <clipPath id={clipId}>
+            <rect x={0} y={0} width={WIDTH * progress} height={height} />
+          </clipPath>
+        </defs>
+        <SeriesAxes
+          labels={labels}
+          layout={layout}
+          height={height}
+          showGrid={showGrid}
+          showLabels={showLabels}
+          showYAxis={showYAxis}
+          yAxisFormatter={yAxisFormatter}
+          xTickEvery={xTickEvery}
+        />
+        <g clipPath={`url(#${clipId})`}>
+          {tweenedSeries.map((entry, index) => (
+            <SeriesPath
+              key={entry.label}
+              kind={kind}
+              series={entry}
+              index={index}
+              layout={layout}
+              tweened={entry.values}
+              showDots={showDots}
+              activeIndex={hover.active}
+            />
+          ))}
+        </g>
+        {crosshairX === null ? null : (
+          <line
+            x1={crosshairX}
+            x2={crosshairX}
+            y1={14}
+            y2={showLabels ? height - 30 : height - 6}
+            strokeDasharray="3 3"
+            className="stroke-border"
           />
-        ))}
-      </g>
-      <SeriesHits
-        labels={labels}
-        series={series}
-        values={tweenedSeries.map((entry) => entry.values)}
-        layout={layout}
-        height={height}
-        unit={unit}
-        formatValue={valueFormat}
-      />
-    </ChartSvg>
+        )}
+        <SeriesHits
+          labels={labels}
+          series={series}
+          values={tweenedSeries.map((entry) => entry.values)}
+          layout={layout}
+          height={height}
+          unit={unit}
+          formatValue={valueFormat}
+        />
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

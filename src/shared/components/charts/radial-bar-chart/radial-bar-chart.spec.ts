@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { TooltipProvider } from "@/src/shared/components/ui/tooltip"
 
 import { RadialBarChart } from "./radial-bar-chart"
+import { radialBarTooltip } from "./radial-bar-model"
 
 function renderChart(element: ReactElement): string {
   return renderToStaticMarkup(createElement(TooltipProvider, null, element))
@@ -42,7 +43,7 @@ describe("RadialBarChart", () => {
       })
     )
 
-    assert.match(markup, /opacity:0.45/)
+    assert.match(markup, /opacity:0.4/)
     assert.match(markup, /stroke-opacity="0.3"/)
     assert.match(markup, />Centro</)
   })
@@ -57,5 +58,42 @@ describe("RadialBarChart", () => {
     )
 
     assert.doesNotMatch(markup, /<ul/)
+  })
+})
+
+describe("radialBarTooltip", () => {
+  const valueFormat = (value: number) => `${value}`
+
+  it("describes one segment", () => {
+    const content = radialBarTooltip({
+      categories: CATEGORIES,
+      itemId: 1,
+      valueFormat,
+    })
+
+    assert.equal(content?.title, "Banco A, Deuda")
+    assert.equal(content?.value, "20")
+  })
+
+  it("describes the whole row on its track", () => {
+    const content = radialBarTooltip({
+      categories: CATEGORIES,
+      itemId: 1000,
+      valueFormat,
+    })
+
+    assert.equal(content?.title, "Banco A")
+    assert.equal(content?.rows?.length, 2)
+  })
+
+  it("is empty outside the rows it knows", () => {
+    assert.equal(
+      radialBarTooltip({ categories: CATEGORIES, itemId: 1009, valueFormat }),
+      null
+    )
+    assert.equal(
+      radialBarTooltip({ categories: CATEGORIES, itemId: 70, valueFormat }),
+      null
+    )
   })
 })

@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.118.0] - 2026-12-10
+
+### Agregado
+
+- Las quince gráficas del set propio responden al puntero como la referencia: el tooltip sigue al cursor, se separa 14 px, se voltea al pasar la mitad del ancho y se fija con un clic o un toque hasta el siguiente clic fuera (#727).
+- Al pasar el puntero, el resto del gráfico baja a 0.4 de opacidad y el elemento activo crece o engorda: sectores, rosa, celdas del mapa y del waffle, dona, barras radiales, zonas del medidor, puntos de línea y ridgeline (#727).
+- Área y línea dibujan una guía vertical en la columna activa. Ridgeline muestra el valor de la columna bajo el puntero, y el medidor y las barras radiales responden por zona y por segmento (#727).
+
+### Cambiado
+
+- La entrada de cada gráfica escalona sus elementos con el retraso de su tipo y los anillos y barras de progreso animan su entrada. Un indicador dentro de un control sigue completo (#727).
+- El tooltip de las gráficas deja de usar `ui/tooltip.tsx` y vive en el set, en un portal que ninguna card recorta. Los elementos conservan su `aria-label` y su foco de teclado; con `prefers-reduced-motion` no hay entrada ni transición (#727).
+
 ## [0.117.1] - 2026-12-10
 
 ### Cambiado

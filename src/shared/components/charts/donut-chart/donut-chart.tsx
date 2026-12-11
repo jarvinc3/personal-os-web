@@ -1,149 +1,25 @@
 "use client"
 
-import type { ReactElement, ReactNode } from "react"
+import type { ReactNode } from "react"
 
 import { progressLabel } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
 import { TAU } from "@/src/shared/components/charts/shared/geometry"
-import { ChartLegend } from "@/src/shared/components/charts/shared/legend"
 import {
-  useProgress,
-  useTweened,
-} from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import { ChartLegend } from "@/src/shared/components/charts/shared/legend"
+import { useTweened } from "@/src/shared/components/charts/shared/replay"
 import type {
   ChartDatum,
   DonutChartProps,
 } from "@/src/shared/components/charts/shared/types"
 import { cn } from "@/src/shared/lib/utils"
 
-import { donutLabel, donutTotals } from "./donut-model"
-
-type DonutSegmentProps = {
-  item: ChartDatum
-  index: number
-  center: number
-  radius: number
-  circumference: number
-  start: number
-  length: number
-  inset: number
-  gap: number
-  thickness: number
-  progress: number
-  targetTotal: number
-  valueFormat?: (value: number) => string
-  interactive: boolean
-}
-
-function DonutSegment({
-  item,
-  index,
-  center,
-  radius,
-  circumference,
-  start,
-  length,
-  inset,
-  gap,
-  thickness,
-  progress,
-  targetTotal,
-  valueFormat,
-  interactive,
-}: DonutSegmentProps): ReactElement {
-  const percent = progressLabel(item.value, targetTotal)
-  const dash = Math.max(length * progress - gap - thickness, 0)
-  const circle = (
-    <circle
-      cx={center}
-      cy={center}
-      r={radius}
-      fill="none"
-      stroke={resolveChartColor(item.color, index)}
-      strokeWidth={thickness}
-      strokeLinecap="round"
-      strokeDasharray={`${dash} ${circumference}`}
-      strokeDashoffset={-(start + inset)}
-      transform={`rotate(-90 ${center} ${center})`}
-      tabIndex={interactive ? 0 : undefined}
-      role={interactive ? "img" : undefined}
-      aria-hidden={interactive ? undefined : true}
-      aria-label={interactive ? `${item.label}: ${percent}` : undefined}
-    />
-  )
-
-  if (!interactive) {
-    return circle
-  }
-
-  return (
-    <ChartTooltip
-      label={item.label}
-      value={valueFormat ? valueFormat(item.value) : percent}
-    >
-      {circle}
-    </ChartTooltip>
-  )
-}
-
-type DonutSegmentsProps = {
-  items: ChartDatum[]
-  tweened: number[]
-  starts: number[]
-  total: number
-  center: number
-  radius: number
-  circumference: number
-  inset: number
-  gap: number
-  thickness: number
-  progress: number
-  targetTotal: number
-  valueFormat?: (value: number) => string
-  interactive: boolean
-}
-
-function DonutSegments({
-  items,
-  tweened,
-  starts,
-  total,
-  center,
-  radius,
-  circumference,
-  inset,
-  gap,
-  thickness,
-  progress,
-  targetTotal,
-  valueFormat,
-  interactive,
-}: DonutSegmentsProps) {
-  return items.map((item, index) => {
-    const length = ((tweened[index] ?? 0) / total) * circumference
-    return (
-      <DonutSegment
-        key={item.label}
-        item={item}
-        index={index}
-        center={center}
-        radius={radius}
-        circumference={circumference}
-        start={((starts[index] ?? 0) / total) * circumference}
-        length={length}
-        inset={inset}
-        gap={gap}
-        thickness={thickness}
-        progress={progress}
-        targetTotal={targetTotal}
-        valueFormat={valueFormat}
-        interactive={interactive}
-      />
-    )
-  })
-}
+import { donutLabel, donutTooltip, donutTotals } from "./donut-model"
+import { DonutSegments } from "./donut-segments"
 
 function DonutCenter({
   center,
@@ -213,10 +89,12 @@ export function DonutChart({
   const circumference = TAU * radius
   const tweened = useTweened(items.map((item) => item.value))
   const { total, targetTotal, starts } = donutTotals(items, tweened, max)
-  const progress = useProgress(1000, 0, replayKey)
-  const shownProgress = animate ? progress : 1
   const inset = gap / 2 + thickness / 2
   const label = donutLabel(items, targetTotal, ariaLabel)
+  const hover = useChartHover({
+    contentAt: (itemId) =>
+      donutTooltip({ items, itemId, targetTotal, valueFormat }),
+  })
   const segments = (
     <DonutSegments
       items={items}
@@ -229,9 +107,10 @@ export function DonutChart({
       inset={inset}
       gap={gap}
       thickness={thickness}
-      progress={shownProgress}
+      animate={animate}
+      replayKey={replayKey}
+      hoveredIndex={hover.active}
       targetTotal={targetTotal}
-      valueFormat={valueFormat}
       interactive={interactive}
     />
   )
@@ -245,6 +124,17 @@ export function DonutChart({
       strokeWidth={thickness}
     />
   ) : null
+  const chart = (
+    <ChartSvg
+      viewBox={`0 0 ${size} ${size}`}
+      label={label}
+      interactive={interactive}
+      className="absolute inset-0"
+    >
+      {track}
+      {segments}
+    </ChartSvg>
+  )
 
   if (inline) {
     return (
@@ -252,15 +142,7 @@ export function DonutChart({
         className={cn("relative inline-flex shrink-0", className)}
         style={{ width: size, height: size }}
       >
-        <ChartSvg
-          viewBox={`0 0 ${size} ${size}`}
-          label={label}
-          interactive={interactive}
-          className="absolute inset-0"
-        >
-          {track}
-          {segments}
-        </ChartSvg>
+        {chart}
         <DonutCenter center={center} showLegend={false} total={targetTotal} />
       </span>
     )
@@ -269,15 +151,11 @@ export function DonutChart({
   return (
     <div className={cn("flex w-full min-w-0 flex-col gap-2", className)}>
       <div className="relative mx-auto" style={{ width: size, height: size }}>
-        <ChartSvg
-          viewBox={`0 0 ${size} ${size}`}
-          label={label}
-          interactive={interactive}
-          className="absolute inset-0"
-        >
-          {track}
-          {segments}
-        </ChartSvg>
+        {interactive ? (
+          <ChartHoverBox hover={hover}>{chart}</ChartHoverBox>
+        ) : (
+          chart
+        )}
         <DonutCenter
           center={center}
           showLegend={showLegend}

@@ -118,6 +118,7 @@ export function PlanningProgressCompact({
               max={100}
               showRows={false}
               interactive={false}
+              animate={false}
               totalBarHeight={8}
               trackColor={tinted ? "rgb(255 255 255 / 20%)" : "var(--muted)"}
               ariaLabel="Avance"

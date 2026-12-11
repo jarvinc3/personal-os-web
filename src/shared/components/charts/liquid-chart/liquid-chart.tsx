@@ -6,11 +6,19 @@ import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { chartColor } from "@/src/shared/components/charts/shared/colors"
 import { clamp } from "@/src/shared/components/charts/shared/geometry"
 import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import {
   useClock,
   useProgress,
   useTweenValue,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type { LiquidChartProps } from "@/src/shared/components/charts/shared/types"
 
 function wavePath({
@@ -65,17 +73,27 @@ export function LiquidChart({
     fontWeight: 500,
   }
   const stroke = color ?? chartColor(0)
+  const hover = useChartHover({
+    contentAt: () => ({
+      title: "Nivel",
+      value: `${Math.round(tweened)}%`,
+      color: stroke,
+    }),
+  })
+  const itemHover = chartItemHover(hover.active, 0)
 
   return (
     <div className={className}>
-      <ChartTooltip label="Nivel" value={`${Math.round(tweened)}%`}>
+      <ChartHoverBox hover={hover}>
         <div
+          data-chart-item={0}
           tabIndex={0}
           role="img"
           aria-label={
             ariaLabel ?? `Nivel de líquido en ${Math.round(tweened)}%`
           }
-          className="block"
+          className={CHART_HOVER_TRANSITION_CLASS}
+          style={chartHoverStyle({ hover: itemHover, scale: 1.04 })}
         >
           <ChartSvg
             viewBox={`0 0 ${size} ${size}`}
@@ -139,7 +157,7 @@ export function LiquidChart({
             </text>
           </ChartSvg>
         </div>
-      </ChartTooltip>
+      </ChartHoverBox>
     </div>
   )
 }

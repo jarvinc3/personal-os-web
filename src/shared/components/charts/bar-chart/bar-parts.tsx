@@ -1,7 +1,13 @@
 "use client"
 
 import { chartColor } from "@/src/shared/components/charts/shared/colors"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
+import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartItemHover,
+} from "@/src/shared/components/charts/shared/interaction"
+import { useProgress } from "@/src/shared/components/charts/shared/replay"
 import type { BarDatum } from "@/src/shared/components/charts/shared/types"
 
 export const BAR_WIDTH = 320
@@ -61,6 +67,111 @@ export function tooltipRows({
   return rows
 }
 
+type VerticalBarProps = {
+  datum: BarDatum
+  index: number
+  columnWidth: number
+  barWidth: number
+  values: number[]
+  grouped: boolean
+  stackGap: number
+  colors: readonly BarColors[]
+  seriesLabels: readonly [string, string]
+  unit: string
+  valueFormat: (value: number) => string
+  left: number
+  maxValue: number
+  hover: ChartItemHover
+  replayKey: unknown
+}
+
+function VerticalBar({
+  datum,
+  index,
+  columnWidth,
+  barWidth,
+  values,
+  grouped,
+  stackGap,
+  colors,
+  seriesLabels,
+  unit,
+  valueFormat,
+  left,
+  maxValue,
+  hover,
+  replayKey,
+}: VerticalBarProps) {
+  const progress = useProgress(900, index * 70, replayKey)
+  const plotHeight = BAR_BOTTOM - BAR_TOP
+  const baseValue = (values[index * 2] ?? 0) * progress
+  const capValue = (values[index * 2 + 1] ?? 0) * progress
+  const baseHeight = (baseValue / maxValue) * plotHeight
+  const capHeight = (capValue / maxValue) * plotHeight
+  const columnX = left + index * columnWidth
+  const groupX = columnX + columnWidth / 2 - barWidth / 2
+  const capGap = capHeight > 0 ? stackGap : 0
+  const radius = Math.min(barWidth / 2, grouped ? 8 : 10)
+  const color = colors[index]!
+  const rows = tooltipRows({
+    datum,
+    baseColor: color.base,
+    capColor: color.cap,
+    seriesLabels,
+    unit,
+    valueFormat,
+    baseValue: datum.value,
+    capValue: datum.extra ?? 0,
+  })
+
+  return (
+    <g
+      data-chart-item={index}
+      tabIndex={0}
+      role="img"
+      aria-label={`${datum.label}: ${rows.map((row) => row.value).join(", ")}`}
+      className={CHART_HOVER_TRANSITION_CLASS}
+      style={chartHoverStyle({ hover })}
+    >
+      <rect
+        x={columnX}
+        y={BAR_TOP}
+        width={columnWidth}
+        height={plotHeight}
+        fill="transparent"
+      />
+      <rect
+        x={groupX}
+        y={BAR_BOTTOM - baseHeight}
+        width={barWidth}
+        height={Math.max(baseHeight, 0)}
+        rx={radius}
+        fill={color.base}
+      />
+      {datum.extra !== undefined && grouped ? (
+        <rect
+          x={groupX + barWidth + 3}
+          y={BAR_BOTTOM - capHeight}
+          width={barWidth}
+          height={Math.max(capHeight, 0)}
+          rx={radius}
+          fill={color.cap}
+        />
+      ) : null}
+      {datum.extra !== undefined && !grouped ? (
+        <rect
+          x={groupX}
+          y={BAR_BOTTOM - baseHeight - capGap - capHeight}
+          width={barWidth}
+          height={Math.max(capHeight, 0)}
+          rx={radius}
+          fill={color.cap}
+        />
+      ) : null}
+    </g>
+  )
+}
+
 type VerticalBarsProps = {
   items: BarDatum[]
   values: number[]
@@ -72,6 +183,8 @@ type VerticalBarsProps = {
   valueFormat: (value: number) => string
   left: number
   maxValue: number
+  activeId: number | null
+  replayKey: unknown
 }
 
 export function VerticalBars({
@@ -85,6 +198,8 @@ export function VerticalBars({
   valueFormat,
   left,
   maxValue,
+  activeId,
+  replayKey,
 }: VerticalBarsProps) {
   const columnWidth = (BAR_WIDTH - left - 12) / Math.max(items.length, 1)
   const hasExtra = items.some((datum) => datum.extra !== undefined)
@@ -92,77 +207,27 @@ export function VerticalBars({
   const barWidth = grouped
     ? Math.min((columnWidth * 0.72 - (barCount - 1) * 3) / barCount, 22)
     : Math.min(columnWidth * 0.5, 24)
-  const plotHeight = BAR_BOTTOM - BAR_TOP
 
-  return items.map((datum, index) => {
-    const baseValue = values[index * 2] ?? 0
-    const capValue = values[index * 2 + 1] ?? 0
-    const baseHeight = (baseValue / maxValue) * plotHeight
-    const capHeight = (capValue / maxValue) * plotHeight
-    const columnX = left + index * columnWidth
-    const groupX = columnX + columnWidth / 2 - barWidth / 2
-    const capGap = capHeight > 0 ? stackGap : 0
-    const radius = Math.min(barWidth / 2, grouped ? 8 : 10)
-    const color = colors[index]!
-    const rows = tooltipRows({
-      datum,
-      baseColor: color.base,
-      capColor: color.cap,
-      seriesLabels,
-      unit,
-      valueFormat,
-      baseValue: datum.value,
-      capValue: datum.extra ?? 0,
-    })
-
-    return (
-      <ChartTooltip key={datum.label} label={datum.label} rows={rows}>
-        <g
-          tabIndex={0}
-          role="img"
-          aria-label={`${datum.label}: ${rows
-            .map((row) => row.value)
-            .join(", ")}`}
-        >
-          <rect
-            x={columnX}
-            y={BAR_TOP}
-            width={columnWidth}
-            height={plotHeight}
-            fill="transparent"
-          />
-          <rect
-            x={groupX}
-            y={BAR_BOTTOM - baseHeight}
-            width={barWidth}
-            height={Math.max(baseHeight, 0)}
-            rx={radius}
-            fill={color.base}
-          />
-          {datum.extra !== undefined && grouped ? (
-            <rect
-              x={groupX + barWidth + 3}
-              y={BAR_BOTTOM - capHeight}
-              width={barWidth}
-              height={Math.max(capHeight, 0)}
-              rx={radius}
-              fill={color.cap}
-            />
-          ) : null}
-          {datum.extra !== undefined && !grouped ? (
-            <rect
-              x={groupX}
-              y={BAR_BOTTOM - baseHeight - capGap - capHeight}
-              width={barWidth}
-              height={Math.max(capHeight, 0)}
-              rx={radius}
-              fill={color.cap}
-            />
-          ) : null}
-        </g>
-      </ChartTooltip>
-    )
-  })
+  return items.map((datum, index) => (
+    <VerticalBar
+      key={datum.label}
+      datum={datum}
+      index={index}
+      columnWidth={columnWidth}
+      barWidth={barWidth}
+      values={values}
+      grouped={grouped}
+      stackGap={stackGap}
+      colors={colors}
+      seriesLabels={seriesLabels}
+      unit={unit}
+      valueFormat={valueFormat}
+      left={left}
+      maxValue={maxValue}
+      hover={chartItemHover(activeId, index)}
+      replayKey={replayKey}
+    />
+  ))
 }
 
 export function VerticalLabels({
