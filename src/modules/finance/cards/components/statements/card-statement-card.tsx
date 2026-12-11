@@ -90,6 +90,7 @@ export function CardStatementCard({
         totalBarHeight={8}
         trackColor="var(--muted)"
         interactive={false}
+        animate={false}
         ariaLabel="Pagado del estado de cuenta"
       />
 

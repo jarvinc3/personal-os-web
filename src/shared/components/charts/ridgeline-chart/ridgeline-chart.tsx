@@ -3,10 +3,19 @@
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
 import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartTooltipContent,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   RidgeRow,
   RidgelineChartProps,
@@ -17,6 +26,8 @@ const RIGHT_PADDING = 20
 const FIRST_BASE = 60
 const ROW_STEP = 40
 const AMPLITUDE = 46
+/** Item ids are `row * RIDGE_ROW_OFFSET + column`; a chart has fewer columns. */
+const RIDGE_ROW_OFFSET = 1000
 
 function ridgeSummary(values: readonly number[]): string {
   const min = Math.min(...values)
@@ -29,11 +40,13 @@ function RidgePath({
   index,
   width,
   replayKey,
+  activeId,
 }: {
   row: RidgeRow
   index: number
   width: number
   replayKey: unknown
+  activeId: number | null
 }) {
   const progress = useProgress(1000, index * 120, replayKey)
   const values = useTweened(row.values)
@@ -41,6 +54,10 @@ function RidgePath({
   const plotWidth = width - START_X - RIGHT_PADDING
   const color = resolveChartColor(row.color, index)
   const lastIndex = Math.max(values.length - 1, 1)
+  const columnWidth = Math.max(plotWidth / lastIndex, 1)
+  const activeRow =
+    activeId === null ? null : Math.floor(activeId / RIDGE_ROW_OFFSET)
+  const hover = chartItemHover(activeRow, index)
 
   let path = `M${START_X} ${base}`
   values.forEach((value, pointIndex) => {
@@ -51,27 +68,44 @@ function RidgePath({
   path += `L${START_X + plotWidth} ${base}Z`
 
   return (
-    <g>
+    <g
+      className={CHART_HOVER_TRANSITION_CLASS}
+      style={chartHoverStyle({ hover })}
+    >
       <path
         d={path}
         fill={color}
-        fillOpacity={0.3}
+        fillOpacity={hover.active ? 0.6 : 0.3}
         stroke={color}
-        strokeWidth={1.5}
+        strokeWidth={hover.active ? 2.5 : 1.5}
         strokeLinejoin="round"
       />
-      <ChartTooltip label={row.label} value={ridgeSummary(row.values)}>
+      <rect
+        data-chart-item={index * RIDGE_ROW_OFFSET}
+        x={START_X}
+        y={base - AMPLITUDE}
+        width={plotWidth}
+        height={AMPLITUDE}
+        fill="transparent"
+        tabIndex={0}
+        role="img"
+        aria-label={`${row.label}: ${ridgeSummary(row.values)}`}
+        className="pointer-events-none"
+      />
+      {row.values.map((_, pointIndex) => (
         <rect
-          x={START_X}
+          key={pointIndex}
+          data-chart-item={index * RIDGE_ROW_OFFSET + pointIndex}
+          x={Math.max(
+            START_X + pointIndex * columnWidth - columnWidth / 2,
+            START_X
+          )}
           y={base - AMPLITUDE}
-          width={plotWidth}
+          width={columnWidth}
           height={AMPLITUDE}
           fill="transparent"
-          tabIndex={0}
-          role="img"
-          aria-label={`${row.label}: ${ridgeSummary(row.values)}`}
         />
-      </ChartTooltip>
+      ))}
       <text
         x={START_X - 8}
         y={base - 2}
@@ -94,26 +128,47 @@ export function RidgelineChart({
   ariaLabel,
   replayKey,
 }: RidgelineChartProps) {
-  return (
-    <ChartSvg
-      viewBox={`0 0 ${width} ${height}`}
-      label={
-        ariaLabel ??
-        `Ridgeline. ${rows
-          .map((row) => `${row.label} ${ridgeSummary(row.values)}`)
-          .join(", ")}.`
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const row = rows[Math.floor(itemId / RIDGE_ROW_OFFSET)]
+      const value = row?.values[itemId % RIDGE_ROW_OFFSET]
+      if (!row || value === undefined) {
+        return null
       }
-      className={className}
-    >
-      {rows.map((row, index) => (
-        <RidgePath
-          key={row.label}
-          row={row}
-          index={index}
-          width={width}
-          replayKey={replayKey}
-        />
-      ))}
-    </ChartSvg>
+      return {
+        title: row.label,
+        value: `${Math.round(value * 100)}`,
+        color: resolveChartColor(
+          row.color,
+          Math.floor(itemId / RIDGE_ROW_OFFSET)
+        ),
+      } satisfies ChartTooltipContent
+    },
+  })
+
+  return (
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${width} ${height}`}
+        label={
+          ariaLabel ??
+          `Ridgeline. ${rows
+            .map((row) => `${row.label} ${ridgeSummary(row.values)}`)
+            .join(", ")}.`
+        }
+        className={className}
+      >
+        {rows.map((row, index) => (
+          <RidgePath
+            key={row.label}
+            row={row}
+            index={index}
+            width={width}
+            replayKey={replayKey}
+            activeId={hover.active}
+          />
+        ))}
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

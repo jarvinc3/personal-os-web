@@ -1,7 +1,5 @@
 "use client"
 
-import { useState } from "react"
-
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import {
   chartColor,
@@ -13,10 +11,19 @@ import {
   formatChartValue,
 } from "@/src/shared/components/charts/shared/geometry"
 import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartTooltipContent,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import {
   useProgress,
   useTweenValue,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type { GaugeChartProps } from "@/src/shared/components/charts/shared/types"
 
 const WIDTH = 260
@@ -37,37 +44,53 @@ export function GaugeChart({
   ariaLabel,
   replayKey,
 }: GaugeChartProps) {
-  const [activeZone, setActiveZone] = useState<number | null>(null)
   const progress = useProgress(1400, 0, replayKey)
   const tweenedValue = useTweenValue(value)
   const fraction = clamp(tweenedValue / max)
   const pad = (STROKE / 2 + 3) / RADIUS
   const stroke = color ?? chartColor(2)
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const zone = zones[itemId]
+      if (!zone) {
+        return itemId === zones.length
+          ? {
+              title: "Valor",
+              value: `${valueFormat(value)} de ${valueFormat(max)}`,
+              color: stroke,
+            }
+          : null
+      }
+      return {
+        title: zone.label,
+        value: `${valueFormat(zone.to)} de ${valueFormat(max)}`,
+        color: resolveChartColor(zone.color, itemId),
+      } satisfies ChartTooltipContent
+    },
+  })
 
   return (
-    <ChartSvg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      label={
-        ariaLabel ??
-        `Medidor. ${valueFormat(value)} de ${valueFormat(max)}. ${zones
-          .map((zone) => zone.label)
-          .join(", ")}.`
-      }
-      className={className}
-    >
-      {zones.map((zone, index) => {
-        const before = index === 0 ? 0 : (zones[index - 1]?.to ?? 0)
-        const start = Math.PI + (before / max) * Math.PI + pad
-        const end = Math.PI + (zone.to / max) * Math.PI - pad
-        const zoneColor = resolveChartColor(zone.color, index)
-        const isActive = activeZone === index
-        return (
-          <ChartTooltip
-            key={zone.to}
-            label={zone.label}
-            value={`${valueFormat(zone.to)} de ${valueFormat(max)}`}
-          >
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        label={
+          ariaLabel ??
+          `Medidor. ${valueFormat(value)} de ${valueFormat(max)}. ${zones
+            .map((zone) => zone.label)
+            .join(", ")}.`
+        }
+        className={className}
+      >
+        {zones.map((zone, index) => {
+          const before = index === 0 ? 0 : (zones[index - 1]?.to ?? 0)
+          const start = Math.PI + (before / max) * Math.PI + pad
+          const end = Math.PI + (zone.to / max) * Math.PI - pad
+          const zoneColor = resolveChartColor(zone.color, index)
+          const isActive = hover.active === index
+          return (
             <path
+              key={zone.to}
+              data-chart-item={index}
               d={arcPath({
                 centerX: CENTER_X,
                 centerY: CENTER_Y,
@@ -83,17 +106,15 @@ export function GaugeChart({
               tabIndex={0}
               role="img"
               aria-label={`${zone.label}: hasta ${valueFormat(zone.to)} de ${valueFormat(max)}`}
-              onPointerEnter={() => setActiveZone(index)}
-              onPointerLeave={() => setActiveZone(null)}
+              className={CHART_HOVER_TRANSITION_CLASS}
+              style={chartHoverStyle({
+                hover: chartItemHover(hover.active, index),
+              })}
             />
-          </ChartTooltip>
-        )
-      })}
-      <ChartTooltip
-        label="Valor"
-        value={`${valueFormat(value)} de ${valueFormat(max)}`}
-      >
+          )
+        })}
         <path
+          data-chart-item={zones.length}
           d={arcPath({
             centerX: CENTER_X,
             centerY: CENTER_Y,
@@ -108,18 +129,19 @@ export function GaugeChart({
           tabIndex={0}
           role="img"
           aria-label={`${valueFormat(value)} de ${valueFormat(max)}`}
+          className="pointer-events-none"
         />
-      </ChartTooltip>
-      <text
-        x={CENTER_X}
-        y={CENTER_Y - 8}
-        textAnchor="middle"
-        fontSize={36}
-        fontWeight={500}
-        className="fill-foreground"
-      >
-        {Math.round(tweenedValue * progress)}
-      </text>
-    </ChartSvg>
+        <text
+          x={CENTER_X}
+          y={CENTER_Y - 8}
+          textAnchor="middle"
+          fontSize={36}
+          fontWeight={500}
+          className="fill-foreground"
+        >
+          {Math.round(tweenedValue * progress)}
+        </text>
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

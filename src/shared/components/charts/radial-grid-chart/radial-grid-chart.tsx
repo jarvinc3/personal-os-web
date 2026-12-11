@@ -9,10 +9,20 @@ import {
   TAU,
 } from "@/src/shared/components/charts/shared/geometry"
 import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartItemHover,
+  type ChartTooltipContent,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   GridItem,
   RadialGridChartProps,
@@ -30,6 +40,8 @@ function RadialGridCell({
   value,
   replayKey,
   valueFormat,
+  hover,
+  itemId,
 }: {
   item: GridItem
   index: number
@@ -37,6 +49,8 @@ function RadialGridCell({
   value: number
   replayKey: unknown
   valueFormat: (value: number) => string
+  hover: ChartItemHover
+  itemId: number
 }) {
   const progress = useProgress(1000, index * 90, replayKey)
   const fraction = clamp(value / item.max) * progress
@@ -48,67 +62,65 @@ function RadialGridCell({
   const color = resolveChartColor(item.color, index)
 
   return (
-    <ChartTooltip
-      label={item.label}
-      value={`${valueFormat(value)} de ${valueFormat(item.max)}`}
+    <g
+      data-chart-item={itemId}
+      tabIndex={0}
+      role="img"
+      aria-label={`${item.label}: ${valueFormat(value)} de ${valueFormat(item.max)}`}
+      className={CHART_HOVER_TRANSITION_CLASS}
+      style={chartHoverStyle({ hover })}
     >
-      <g
-        tabIndex={0}
-        role="img"
-        aria-label={`${item.label}: ${valueFormat(value)} de ${valueFormat(item.max)}`}
-      >
-        <rect
-          x={column * CELL_WIDTH}
-          y={row * CELL_HEIGHT}
-          width={CELL_WIDTH}
-          height={CELL_HEIGHT}
-          fill="transparent"
-        />
-        <circle
-          cx={centerX}
-          cy={centerY}
-          r={RADIUS}
+      <rect
+        x={column * CELL_WIDTH}
+        y={row * CELL_HEIGHT}
+        width={CELL_WIDTH}
+        height={CELL_HEIGHT}
+        fill="transparent"
+      />
+      <circle
+        cx={centerX}
+        cy={centerY}
+        r={RADIUS}
+        fill="none"
+        strokeWidth={THICKNESS}
+        strokeOpacity={0.2}
+        className="stroke-border"
+      />
+      {fraction > 0.001 ? (
+        <path
+          d={arcPath({
+            centerX,
+            centerY,
+            radius: RADIUS,
+            startAngle: -Math.PI / 2,
+            endAngle: end,
+          })}
           fill="none"
+          stroke={color}
           strokeWidth={THICKNESS}
-          strokeOpacity={0.2}
-          className="stroke-border"
+          strokeLinecap="round"
         />
-        {fraction > 0.001 ? (
-          <path
-            d={arcPath({
-              centerX,
-              centerY,
-              radius: RADIUS,
-              startAngle: -Math.PI / 2,
-              endAngle: end,
-            })}
-            fill="none"
-            stroke={color}
-            strokeWidth={THICKNESS}
-            strokeLinecap="round"
-          />
-        ) : null}
-        <text
-          x={centerX}
-          y={centerY + 6}
-          textAnchor="middle"
-          fontSize={18}
-          fontWeight={500}
-          className="fill-foreground"
-        >
-          {Math.round(value * progress)}
-        </text>
-        <text
-          x={centerX}
-          y={centerY + 74}
-          textAnchor="middle"
-          fontSize={12}
-          className="fill-muted-foreground"
-        >
-          {item.label}
-        </text>
-      </g>
-    </ChartTooltip>
+      ) : null}
+      <text
+        x={centerX}
+        y={centerY + 6}
+        textAnchor="middle"
+        fontSize={18}
+        fontWeight={500}
+        className="fill-foreground"
+      >
+        {Math.round(value * progress)}
+      </text>
+      <text
+        x={centerX}
+        y={centerY + 74}
+        textAnchor="middle"
+        fontSize={12}
+        className="fill-muted-foreground"
+      >
+        {item.label}
+      </text>
+    </g>
   )
 }
 
@@ -133,24 +145,41 @@ export function RadialGridChart({
           `${item.label} ${valueFormat(item.value)} de ${valueFormat(item.max)}`
       )
       .join(", ")}.`
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const item = items[itemId]
+      if (!item) {
+        return null
+      }
+      return {
+        title: item.label,
+        value: `${valueFormat(item.value)} de ${valueFormat(item.max)}`,
+        color: resolveChartColor(item.color, itemId),
+      } satisfies ChartTooltipContent
+    },
+  })
 
   return (
-    <ChartSvg
-      viewBox={`0 0 ${width} ${height}`}
-      label={label}
-      className={className}
-    >
-      {items.map((item, index) => (
-        <RadialGridCell
-          key={item.label}
-          item={item}
-          index={index}
-          cols={cols}
-          value={tweened[index] ?? 0}
-          replayKey={replayKey}
-          valueFormat={valueFormat}
-        />
-      ))}
-    </ChartSvg>
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${width} ${height}`}
+        label={label}
+        className={className}
+      >
+        {items.map((item, index) => (
+          <RadialGridCell
+            key={item.label}
+            item={item}
+            index={index}
+            cols={cols}
+            value={tweened[index] ?? 0}
+            replayKey={replayKey}
+            valueFormat={valueFormat}
+            hover={chartItemHover(hover.active, index)}
+            itemId={index}
+          />
+        ))}
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

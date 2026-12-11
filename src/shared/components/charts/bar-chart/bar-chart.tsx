@@ -3,6 +3,11 @@
 import { describeChart } from "@/src/shared/components/charts/shared/accessibility"
 import { ChartSvg } from "@/src/shared/components/charts/shared/chart-svg"
 import { formatChartValue } from "@/src/shared/components/charts/shared/geometry"
+import type { ChartTooltipContent } from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
 import {
   useProgress,
   useTweened,
@@ -11,7 +16,13 @@ import type { BarChartProps } from "@/src/shared/components/charts/shared/types"
 
 import { HorizontalBars } from "./bar-horizontal"
 import { barChartModel } from "./bar-model"
-import { BAR_WIDTH, BarYAxis, VerticalBars, VerticalLabels } from "./bar-parts"
+import {
+  BAR_WIDTH,
+  BarYAxis,
+  tooltipRows,
+  VerticalBars,
+  VerticalLabels,
+} from "./bar-parts"
 
 /** Bars in vertical, grouped or horizontal form. */
 export function BarChart({
@@ -47,59 +58,85 @@ export function BarChart({
     }
   )
   const scaled = flat.map((value) => value * progress)
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const datum = items[itemId]
+      const color = colors[itemId]
+      if (!datum || !color) {
+        return null
+      }
+      return {
+        title: datum.label,
+        rows: tooltipRows({
+          datum,
+          baseColor: color.base,
+          capColor: color.cap,
+          seriesLabels,
+          unit,
+          valueFormat,
+          baseValue: datum.value,
+          capValue: datum.extra ?? 0,
+        }),
+      } satisfies ChartTooltipContent
+    },
+  })
 
   return (
-    <ChartSvg
-      viewBox={`0 0 ${BAR_WIDTH} ${height}`}
-      label={
-        ariaLabel ??
-        describeChart(
-          "Gráfica de barras",
-          items.map((item) => ({
-            label: item.label,
-            value: item.value + (item.extra ?? 0),
-          })),
-          unit
-        )
-      }
-      className={className}
-    >
-      {horizontal ? (
-        <HorizontalBars
-          items={items}
-          values={scaled}
-          colors={colors}
-          showValues={showValues}
-          valueGutter={valueGutter}
-          valueFormat={valueFormat}
-          unit={unit}
-          seriesLabels={seriesLabels}
-        />
-      ) : (
-        <>
-          {showYAxis ? (
-            <BarYAxis
-              maxValue={dataMax}
-              left={left}
-              tickCount={yTickCount}
-              formatter={yAxisFormatter}
-            />
-          ) : null}
-          <VerticalBars
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${BAR_WIDTH} ${height}`}
+        label={
+          ariaLabel ??
+          describeChart(
+            "Gráfica de barras",
+            items.map((item) => ({
+              label: item.label,
+              value: item.value + (item.extra ?? 0),
+            })),
+            unit
+          )
+        }
+        className={className}
+      >
+        {horizontal ? (
+          <HorizontalBars
             items={items}
             values={scaled}
-            grouped={variant === "grouped"}
-            stackGap={stackGap}
             colors={colors}
-            seriesLabels={seriesLabels}
-            unit={unit}
+            showValues={showValues}
+            valueGutter={valueGutter}
             valueFormat={valueFormat}
-            left={left}
-            maxValue={maxValue}
+            unit={unit}
+            activeId={hover.active}
           />
-          <VerticalLabels items={items} left={left} xTickEvery={xTickEvery} />
-        </>
-      )}
-    </ChartSvg>
+        ) : (
+          <>
+            {showYAxis ? (
+              <BarYAxis
+                maxValue={dataMax}
+                left={left}
+                tickCount={yTickCount}
+                formatter={yAxisFormatter}
+              />
+            ) : null}
+            <VerticalBars
+              items={items}
+              values={flat}
+              grouped={variant === "grouped"}
+              stackGap={stackGap}
+              colors={colors}
+              seriesLabels={seriesLabels}
+              unit={unit}
+              valueFormat={valueFormat}
+              left={left}
+              maxValue={maxValue}
+              activeId={hover.active}
+              replayKey={replayKey}
+            />
+            <VerticalLabels items={items} left={left} xTickEvery={xTickEvery} />
+          </>
+        )}
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

@@ -176,6 +176,7 @@ function ContextContentHeader({ className, ...props }: ComponentProps<"div">) {
         totalBarHeight={8}
         trackColor="var(--muted)"
         interactive={false}
+        animate={false}
         ariaLabel={label}
       />
     </div>

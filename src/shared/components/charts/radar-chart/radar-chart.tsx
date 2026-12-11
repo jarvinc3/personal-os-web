@@ -13,10 +13,19 @@ import {
   TOP_ANGLE,
 } from "@/src/shared/components/charts/shared/geometry"
 import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartTooltipContent,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
+import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type { RadarChartProps } from "@/src/shared/components/charts/shared/types"
 
 const RING_FRACTIONS = [0.25, 0.5, 0.75, 1] as const
@@ -98,6 +107,8 @@ function RadarHits({
   radius,
   angleAt,
   valueFormat,
+  activeId,
+  color,
 }: {
   axes: string[]
   values: number[]
@@ -105,30 +116,32 @@ function RadarHits({
   radius: number
   angleAt: (index: number) => number
   valueFormat?: (value: number) => string
+  activeId: number | null
+  color: string
 }) {
   return axes.map((axis, index) => {
     const value = values[index] ?? 0
+    const hover = chartItemHover(activeId, index)
     return (
-      <ChartTooltip
+      <path
         key={`hit-${axis}`}
-        label={axis}
-        value={valueFormat ? valueFormat(value) : `${Math.round(value)}`}
-      >
-        <path
-          d={sectorPath({
-            centerX: center,
-            centerY: center,
-            innerRadius: 0,
-            outerRadius: radius + 10,
-            startAngle: angleAt(index) - Math.PI / Math.max(axes.length, 1),
-            endAngle: angleAt(index) + Math.PI / Math.max(axes.length, 1),
-          })}
-          fill="transparent"
-          tabIndex={0}
-          role="img"
-          aria-label={`${axis}: ${Math.round(value)}`}
-        />
-      </ChartTooltip>
+        data-chart-item={index}
+        d={sectorPath({
+          centerX: center,
+          centerY: center,
+          innerRadius: 0,
+          outerRadius: radius + 10,
+          startAngle: angleAt(index) - Math.PI / Math.max(axes.length, 1),
+          endAngle: angleAt(index) + Math.PI / Math.max(axes.length, 1),
+        })}
+        fill={color}
+        fillOpacity={hover.active ? 0.12 : 0}
+        tabIndex={0}
+        role="img"
+        aria-label={`${axis}: ${valueFormat ? valueFormat(value) : Math.round(value)}`}
+        className={CHART_HOVER_TRANSITION_CLASS}
+        style={chartHoverStyle({ hover })}
+      />
     )
   })
 }
@@ -157,61 +170,80 @@ export function RadarChart({
     label: axis,
     value: values[index] ?? 0,
   }))
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const axis = axes[itemId]
+      if (axis === undefined) {
+        return null
+      }
+      const value = values[itemId] ?? 0
+      return {
+        title: axis,
+        value: valueFormat ? valueFormat(value) : `${Math.round(value)}`,
+        color: stroke,
+      } satisfies ChartTooltipContent
+    },
+  })
 
   return (
-    <ChartSvg
-      viewBox={`0 0 ${size} ${size}`}
-      label={ariaLabel ?? describeChart("Gráfica de radar", items)}
-      className={className}
-    >
-      <RadarAxes
-        axes={axes}
-        center={center}
-        radius={radius}
-        angleAt={angleAt}
-      />
-      <polygon
-        points={pointsAttribute(
-          shown.map((value, index) =>
-            polar({
-              radius: radius * value,
-              angle: angleAt(index),
-              centerX: center,
-              centerY: center,
-            })
+    <ChartHoverBox hover={hover}>
+      <ChartSvg
+        viewBox={`0 0 ${size} ${size}`}
+        label={ariaLabel ?? describeChart("Gráfica de radar", items)}
+        className={className}
+      >
+        <RadarAxes
+          axes={axes}
+          center={center}
+          radius={radius}
+          angleAt={angleAt}
+        />
+        <polygon
+          points={pointsAttribute(
+            shown.map((value, index) =>
+              polar({
+                radius: radius * value,
+                angle: angleAt(index),
+                centerX: center,
+                centerY: center,
+              })
+            )
+          )}
+          fill={stroke}
+          fillOpacity={0.25}
+          stroke={stroke}
+          strokeWidth={2}
+          strokeLinejoin="round"
+        />
+        {shown.map((value, index) => {
+          const [pointX, pointY] = polar({
+            radius: radius * value,
+            angle: angleAt(index),
+            centerX: center,
+            centerY: center,
+          })
+          return (
+            <circle
+              key={axes[index]}
+              cx={pointX}
+              cy={pointY}
+              r={hover.active === index ? 7 : 4}
+              fill={stroke}
+              className={CHART_HOVER_TRANSITION_CLASS}
+            />
           )
-        )}
-        fill={stroke}
-        fillOpacity={0.25}
-        stroke={stroke}
-        strokeWidth={2}
-        strokeLinejoin="round"
-      />
-      {shown.map((value, index) => {
-        const [pointX, pointY] = polar({
-          radius: radius * value,
-          angle: angleAt(index),
-          centerX: center,
-          centerY: center,
-        })
-        return (
-          <circle
-            key={axes[index]}
-            cx={pointX}
-            cy={pointY}
-            r={4}
-            fill={stroke}
-          />
-        )
-      })}
-      <RadarHits
-        axes={axes}
-        values={values}
-        center={center}
-        radius={radius}
-        angleAt={angleAt}
-        valueFormat={valueFormat}
-      />
-    </ChartSvg>
+        })}
+        <RadarHits
+          axes={axes}
+          values={values}
+          center={center}
+          radius={radius}
+          angleAt={angleAt}
+          valueFormat={valueFormat}
+          activeId={hover.active}
+          color={stroke}
+        />
+      </ChartSvg>
+    </ChartHoverBox>
   )
 }

@@ -87,6 +87,7 @@ describe("ProgressChart", () => {
         max: 100,
         showRows: false,
         interactive: false,
+        animate: false,
       })
     )
 

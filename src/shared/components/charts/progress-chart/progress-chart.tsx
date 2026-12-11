@@ -6,17 +6,28 @@ import { resolveChartColor } from "@/src/shared/components/charts/shared/colors"
 import {
   formatChartValue,
   percentage,
-  prefixSums,
 } from "@/src/shared/components/charts/shared/geometry"
+import {
+  CHART_HOVER_TRANSITION_CLASS,
+  chartHoverStyle,
+  chartItemHover,
+  type ChartItemHover,
+  type ChartTooltipContent,
+} from "@/src/shared/components/charts/shared/interaction"
+import {
+  ChartHoverBox,
+  useChartHover,
+} from "@/src/shared/components/charts/shared/interactive-box"
 import {
   useProgress,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
-import { ChartTooltip } from "@/src/shared/components/charts/shared/tooltip"
 import type {
   ProgressChartProps,
   ProgressItem,
 } from "@/src/shared/components/charts/shared/types"
+
+import { progressTotals } from "./progress-model"
 
 const WIDTH = 320
 const ROWS_TOP = 52
@@ -33,7 +44,9 @@ function ProgressRow({
   barHeight,
   valueFormat,
   interactive,
-  progress,
+  animate,
+  replayKey,
+  hover,
 }: {
   item: ProgressItem
   index: number
@@ -43,18 +56,25 @@ function ProgressRow({
   barHeight: number
   valueFormat: (value: number) => string
   interactive: boolean
-  progress: number
+  animate: boolean
+  replayKey: unknown
+  hover: ChartItemHover
 }) {
   const y = ROWS_TOP + index * ROW_HEIGHT
   const color = resolveChartColor(item.color, index)
   const label = `${valueFormat(value)}${unit}`
+  const progress = useProgress(1000, 180 + index * 120, replayKey)
+  const shownProgress = animate ? progress : 1
 
-  const row = (
+  return (
     <g
+      data-chart-item={interactive ? 100 + index : undefined}
       tabIndex={interactive ? 0 : undefined}
       role={interactive ? "img" : undefined}
       aria-hidden={interactive ? undefined : true}
       aria-label={interactive ? `${item.label}: ${label}` : undefined}
+      className={interactive ? CHART_HOVER_TRANSITION_CLASS : undefined}
+      style={interactive ? chartHoverStyle({ hover }) : undefined}
     >
       <rect x={0} y={y - 14} width={WIDTH} height={34} fill="transparent" />
       <text x={0} y={y} fontSize={13} className="fill-foreground">
@@ -81,35 +101,13 @@ function ProgressRow({
       <rect
         x={0}
         y={y + 8}
-        width={Math.max((value / maxValue) * WIDTH * progress, 0)}
+        width={Math.max((value / maxValue) * WIDTH * shownProgress, 0)}
         height={barHeight}
         rx={4}
         fill={color}
       />
     </g>
   )
-
-  return interactive ? (
-    <ChartTooltip label={item.label} value={label}>
-      {row}
-    </ChartTooltip>
-  ) : (
-    row
-  )
-}
-
-function progressTotals(
-  items: ProgressItem[],
-  tweened: number[],
-  max: number | undefined
-) {
-  const total = max ?? (tweened.reduce((sum, value) => sum + value, 0) || 1)
-  return {
-    total,
-    targetTotal: max ?? (items.reduce((sum, item) => sum + item.value, 0) || 1),
-    maxValue: Math.max(1, ...tweened),
-    starts: prefixSums(tweened),
-  }
 }
 
 function progressFrame({
@@ -145,6 +143,7 @@ type ProgressTopSegmentProps = {
   unit: string
   valueFormat: (value: number) => string
   interactive: boolean
+  hover: ChartItemHover
 }
 
 function ProgressTopSegment({
@@ -160,17 +159,20 @@ function ProgressTopSegment({
   unit,
   valueFormat,
   interactive,
+  hover,
 }: ProgressTopSegmentProps) {
   const label = `${valueFormat(item.value)}${unit}`
   const percent = percentage(item.value, targetTotal)
   const segmentGap = count > 1 ? 3 : 0
-  const segment = (
+  const lift = interactive && hover.active ? 4 : 0
+
+  return (
     <rect
-      key={item.label}
+      data-chart-item={interactive ? index : undefined}
       x={start + (index === 0 ? 0 : segmentGap / 2)}
-      y={barTop}
+      y={barTop - lift}
       width={Math.max(length - segmentGap, 0)}
-      height={totalBarHeight}
+      height={totalBarHeight + lift}
       rx={totalBarRadius}
       fill={resolveChartColor(item.color, index)}
       tabIndex={interactive ? 0 : undefined}
@@ -181,18 +183,9 @@ function ProgressTopSegment({
           ? `${item.label}: ${label}, ${Math.round(percent)}%`
           : undefined
       }
+      className={interactive ? CHART_HOVER_TRANSITION_CLASS : undefined}
+      style={interactive ? chartHoverStyle({ hover }) : undefined}
     />
-  )
-
-  return interactive ? (
-    <ChartTooltip
-      label={item.label}
-      value={`${label} · ${Math.round(percent)}%`}
-    >
-      {segment}
-    </ChartTooltip>
-  ) : (
-    segment
   )
 }
 
@@ -202,7 +195,7 @@ export function ProgressChart({
   unit = "",
   showRows = true,
   interactive = true,
-  animate = false,
+  animate = true,
   max,
   trackColor,
   barHeight = 8,
@@ -227,8 +220,20 @@ export function ProgressChart({
     animate,
     progress,
   })
-
-  return (
+  const hover = useChartHover({
+    contentAt: (itemId) => {
+      const item = items[itemId % 100]
+      if (!item) {
+        return null
+      }
+      return {
+        title: item.label,
+        value: `${valueFormat(item.value)}${unit}`,
+        color: resolveChartColor(item.color, itemId % 100),
+      } satisfies ChartTooltipContent
+    },
+  })
+  const chart = (
     <ChartSvg
       viewBox={`0 0 ${WIDTH} ${height}`}
       label={
@@ -265,6 +270,7 @@ export function ProgressChart({
             unit={unit}
             valueFormat={valueFormat}
             interactive={interactive}
+            hover={chartItemHover(hover.active, index)}
           />
         )
       })}
@@ -280,10 +286,18 @@ export function ProgressChart({
               barHeight={barHeight}
               valueFormat={valueFormat}
               interactive={interactive}
-              progress={shownProgress}
+              animate={animate}
+              replayKey={replayKey}
+              hover={chartItemHover(hover.active, 100 + index)}
             />
           ))
         : null}
     </ChartSvg>
   )
+
+  if (!interactive) {
+    return chart
+  }
+
+  return <ChartHoverBox hover={hover}>{chart}</ChartHoverBox>
 }

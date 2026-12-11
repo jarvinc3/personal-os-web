@@ -27,7 +27,7 @@ Cada tipo de gráfica vive en `src/shared/components/charts/<tipo>/` y su entrad
 1. Usa el componente real del set (`BarChart`, `AreaChart`, `DonutChart`, etc.); no hay maquetas.
 2. Añade la variante con `id`, `label`, `code` y `render({ replayKey, dataVersion })`. El `code` es el código exacto que se pinta, sin constantes internas.
 3. Los datos de ejemplo van en `catalog/demo-data.ts`; las series derivadas, en el mismo archivo o en un ayudante del catálogo.
-4. Si la gráfica necesita un componente de shadcn, usa el de `src/shared/components/ui/`; si falta, agrégalo con la CLI de shadcn antes de usarlo. El tooltip del chart es `src/shared/components/ui/tooltip.tsx`.
+4. El tooltip, el hover y la entrada son del set, no de shadcn: [`shared/interactive-box.tsx`](../../../src/shared/components/charts/shared/interactive-box.tsx) dibuja la capa que sigue al puntero, [`shared/interaction.ts`](../../../src/shared/components/charts/shared/interaction.ts) guarda las reglas y [`shared/replay.ts`](../../../src/shared/components/charts/shared/replay.ts) la animación escalonada. Si una gráfica necesita otro control, usa el de `src/shared/components/ui/`.
 5. Comprueba a 360 px y a 768 px, en claro y oscuro, que no hay desbordes y que las etiquetas se leen.
 6. `catalog/index.spec.ts` comprueba que cada tipo tenga variantes, ids únicos y código declarado.
 
