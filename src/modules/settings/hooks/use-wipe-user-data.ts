@@ -1,11 +1,12 @@
 "use client"
 
-import { ApiError, apiPost } from "@/src/config/api-client"
+import { apiPost } from "@/src/config/api-client"
 import { getSupabaseBrowserClient } from "@/src/config/supabase/client"
 import { clearPrefs } from "@/src/modules/keep-awake"
 import { AuthServiceError, translateAuthError } from "@/src/modules/auth"
 import { DATA_BRANCHES_QUERY_KEY } from "@/src/modules/settings/hooks/use-data-branches"
 import { wipeSummary } from "@/src/modules/settings/lib/wipe/wipe-summary"
+import { isWipeCountsChangedError } from "@/src/modules/settings/lib/wipe/wipe-pending-rows"
 import {
   SETTINGS_DEFAULTS_BRANCH,
   type WipeUserDataResult,
@@ -90,7 +91,7 @@ export function useWipeUserData() {
   }
 
   const handleError = (error: unknown): void => {
-    if (error instanceof ApiError && error.status === 409) {
+    if (isWipeCountsChangedError(error)) {
       void queryClient.invalidateQueries({ queryKey: DATA_BRANCHES_QUERY_KEY })
       appToast.warning({
         text1: "Los conteos cambiaron",

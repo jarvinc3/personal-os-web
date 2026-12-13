@@ -1,14 +1,23 @@
 "use client"
 
 import { useAuthGuard } from "@/src/modules/auth"
-import { useWipeUserData } from "@/src/modules/settings/hooks/use-wipe-user-data"
+import { useDataBranches } from "@/src/modules/settings/hooks/use-data-branches"
+import {
+  useWipeUserData,
+  type WipeRequest,
+} from "@/src/modules/settings/hooks/use-wipe-user-data"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { formatBranchCount } from "@/src/modules/settings/lib/wipe/wipe-branches"
 import {
   clearPendingDataWipe,
   readPendingDataWipe,
   type PendingDataWipe,
+  type PendingDataWipeBranch,
 } from "@/src/modules/settings/lib/wipe/pending-data-wipe"
+import {
+  isWipeCountsChangedError,
+  pendingWipeRows,
+} from "@/src/modules/settings/lib/wipe/wipe-pending-rows"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,12 +31,21 @@ import {
 } from "@/src/shared/components/ui/alert-dialog"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { Trash2Icon, XIcon } from "lucide-react"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 
-function expectedCounts(pendingWipe: PendingDataWipe): Record<string, number> {
-  return Object.fromEntries(
-    pendingWipe.branches.map((branch) => [branch.id, branch.count])
-  )
+/** Lo que se pide al API, con los conteos que la persona acaba de ver. */
+function wipeRequestFor(
+  pendingWipe: PendingDataWipe,
+  rows: readonly PendingDataWipeBranch[]
+): WipeRequest {
+  return {
+    branches: rows.map((row) => row.id),
+    expectedCounts: Object.fromEntries(rows.map((row) => [row.id, row.count])),
+    ...(pendingWipe.balanceInstitutionId
+      ? { balanceInstitutionId: pendingWipe.balanceInstitutionId }
+      : {}),
+    branchLabels: Object.fromEntries(rows.map((row) => [row.id, row.label])),
+  }
 }
 
 export function PendingDataWipeHandler() {
@@ -36,6 +54,20 @@ export function PendingDataWipeHandler() {
   const formatLocale = useFormatLocale()
   const [dismissed, setDismissed] = useState(false)
   const [pendingWipe] = useState(() => readPendingDataWipe())
+  // Los conteos del servidor alimentan la lista: si cambian, se ve lo que se va
+  // a borrar ahora y la confirmación vuelve a coincidir.
+  const branchesQuery = useDataBranches(isAuthenticated && pendingWipe !== null)
+  const rows = useMemo(
+    () =>
+      pendingWipe
+        ? pendingWipeRows({
+            branches: pendingWipe.branches,
+            groups: branchesQuery.data ?? [],
+          })
+        : [],
+    [pendingWipe, branchesQuery.data]
+  )
+  const countsChanged = isWipeCountsChangedError(wipeAfterReauth.error)
 
   const confirmOpen = isAuthenticated && pendingWipe !== null && !dismissed
 
@@ -45,23 +77,24 @@ export function PendingDataWipeHandler() {
   }
 
   const handleConfirm = () => {
-    if (!pendingWipe) {
+    if (!pendingWipe || rows.length === 0) {
       return
     }
-    clearPendingDataWipe()
-    wipeAfterReauth.mutate(
-      {
-        branches: pendingWipe.branches.map((branch) => branch.id),
-        expectedCounts: expectedCounts(pendingWipe),
-        ...(pendingWipe.balanceInstitutionId
-          ? { balanceInstitutionId: pendingWipe.balanceInstitutionId }
-          : {}),
-        branchLabels: Object.fromEntries(
-          pendingWipe.branches.map((branch) => [branch.id, branch.label])
-        ),
+    wipeAfterReauth.mutate(wipeRequestFor(pendingWipe, rows), {
+      // El pendiente se guarda hasta el final: con los conteos cambiados el
+      // diálogo sigue abierto y se confirma otra vez sin empezar de cero.
+      onSuccess: () => {
+        clearPendingDataWipe()
+        setDismissed(true)
       },
-      { onSettled: () => setDismissed(true) }
-    )
+      onError: (error) => {
+        if (isWipeCountsChangedError(error)) {
+          return
+        }
+        clearPendingDataWipe()
+        setDismissed(true)
+      },
+    })
   }
 
   return (
@@ -85,17 +118,23 @@ export function PendingDataWipeHandler() {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <ul className="flex max-h-60 flex-col gap-2 overflow-y-auto pr-1">
-          {pendingWipe?.branches.map((branch) => (
-            <li key={branch.id} className="text-sm text-muted-foreground">
-              • {branch.label} ·{" "}
+          {rows.map((row) => (
+            <li key={row.id} className="text-sm text-muted-foreground">
+              • {row.label} ·{" "}
               {formatBranchCount({
-                branchId: branch.id,
-                count: branch.count,
+                branchId: row.id,
+                count: row.count,
                 locale: formatLocale,
               })}
             </li>
           ))}
         </ul>
+        {countsChanged ? (
+          <p className="text-xs text-muted-foreground" role="status">
+            Los conteos cambiaron. Esta es la lista nueva: revisa cuánto se
+            borrará y confirma otra vez.
+          </p>
+        ) : null}
         <AlertDialogFooter>
           <AlertDialogCancel disabled={wipeAfterReauth.isPending}>
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
