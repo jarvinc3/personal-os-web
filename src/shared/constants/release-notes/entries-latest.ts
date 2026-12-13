@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.121.0",
+    highlights: [
+      "Al elegir varios cobros aparece una barra flotante que dice cuántos llevas, cuánto falta y ofrece «Compartir», con el mismo estilo de la barra de pestañas.",
+      "Un botón de la barra te saca de la selección; al deseleccionar todo también se va sola.",
+    ],
+  },
+  {
     version: "0.118.3",
     highlights: [
       "El texto de los detalles de Finanzas se lee sobre cualquier color: si el fondo es claro, va en negro.",

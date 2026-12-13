@@ -5,9 +5,9 @@ import {
   buttonGroupVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/acciones/button-group"
 import {
-  receivableShareBarDemos,
-  receivableShareBarVariantDemos,
-} from "@/src/modules/galleries/ui-gallery/catalog/demos/acciones/receivable-share-bar"
+  selectionActionBarDemos,
+  selectionActionBarVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/acciones/selection-action-bar"
 import {
   toggleDemos,
   toggleVariantDemos,
@@ -29,7 +29,7 @@ import type {
 export const accionesDemoMap: GalleryDemoMap = {
   button: buttonDemos,
   "button-group": buttonGroupDemos,
-  "receivable-share-bar": receivableShareBarDemos,
+  "selection-action-bar": selectionActionBarDemos,
   toggle: toggleDemos,
   "toggle-group": toggleGroupDemos,
   "pending-surface": pendingSurfaceDemos,
@@ -38,7 +38,7 @@ export const accionesDemoMap: GalleryDemoMap = {
 export const accionesVariantDemoMap: GalleryVariantDemoMap = {
   button: buttonVariantDemos,
   "button-group": buttonGroupVariantDemos,
-  "receivable-share-bar": receivableShareBarVariantDemos,
+  "selection-action-bar": selectionActionBarVariantDemos,
   toggle: toggleVariantDemos,
   "toggle-group": toggleGroupVariantDemos,
   "pending-surface": pendingSurfaceVariantDemos,

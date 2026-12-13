@@ -4,7 +4,6 @@ import { usePlanningList } from "@/src/modules/finance/planning/hooks/use-planni
 import { PlanningCreateFab } from "@/src/modules/finance/planning/components/planning-create-fab"
 import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
 import { PlanningTabsPanels } from "@/src/modules/finance/planning/components/planning-tabs-panels"
-import { ReceivableShareBar } from "@/src/modules/finance/planning/components/receivable-share-bar"
 import type { PlanningTab } from "@/src/modules/finance/planning/lib/planning-tabs"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
@@ -13,8 +12,13 @@ import {
 } from "@/src/modules/finance/receivables"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import {
+  SelectionActionBar,
+  type SelectionAction,
+} from "@/src/shared/components/shell/selection-action-bar"
 import { Tabs } from "@/src/shared/components/ui/tabs"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
+import { Share2Icon } from "lucide-react"
 
 type FinancePlanningListProps = {
   enabled: boolean
@@ -33,6 +37,14 @@ export function FinancePlanningList({
 }: FinancePlanningListProps) {
   const planning = usePlanningList({ enabled, display, tab, onTabChange })
   const share = planning.share
+  const shareSelectedCount = share.selectedForShare.length
+  const shareAction: SelectionAction = {
+    id: "share",
+    label: "Compartir",
+    icon: Share2Icon,
+    disabled: shareSelectedCount === 0,
+    onSelect: () => planning.sheets.setOpenShareSheet(true),
+  }
 
   return (
     <>
@@ -44,7 +56,15 @@ export function FinancePlanningList({
         />
       ) : null}
 
-      <Tabs {...planning.tabsBehavior} className="w-full gap-6">
+      {/* Con la barra de selección fija, la lista deja espacio para que no tape la última fila. */}
+      <Tabs
+        {...planning.tabsBehavior}
+        className={
+          share.shareMode.active
+            ? "w-full gap-6 pb-32 md:pb-24"
+            : "w-full gap-6"
+        }
+      >
         <PlanningTabsList tab={tab} />
         <PlanningTabsPanels
           enabled={enabled}
@@ -81,10 +101,13 @@ export function FinancePlanningList({
       )}
 
       {share.shareMode.active ? (
-        <ReceivableShareBar
-          pendingLabel={share.sharePendingLabel}
-          disabled={share.selectedForShare.length === 0}
-          onShare={() => planning.sheets.setOpenShareSheet(true)}
+        <SelectionActionBar
+          selection={{
+            count: shareSelectedCount,
+            detail: { label: "Pendiente", value: share.sharePendingLabel },
+          }}
+          actions={[shareAction]}
+          onClear={() => share.shareMode.exit()}
         />
       ) : null}
 
