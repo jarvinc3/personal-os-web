@@ -22,6 +22,7 @@ type FileUploaderPreviewProps = {
   canRemove: boolean
   onPick: () => void
   onRemove: () => void
+  onPreview: () => void
 }
 
 /** La variante de una imagen a lo ancho: se ve la foto y se cambia o se quita. */
@@ -31,6 +32,7 @@ export function FileUploaderPreview({
   canRemove,
   onPick,
   onRemove,
+  onPreview,
 }: FileUploaderPreviewProps) {
   const isBusy = entryIsBusy(entry)
 
@@ -39,12 +41,20 @@ export function FileUploaderPreview({
       {(dismiss) => (
         <div className="group relative h-full w-full overflow-hidden rounded-3xl bg-foreground shadow-sm ring-1 ring-border transition-shadow duration-300 hover:shadow-xl motion-reduce:transition-none">
           {entry.previewUrl ? (
-            <FileUploaderPreviewImage
-              src={entry.previewUrl}
-              alt={entry.name}
-              sizes="(min-width: 640px) 60vw, 100vw"
-              className="transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            />
+            <button
+              type="button"
+              onClick={onPreview}
+              disabled={disabled}
+              aria-label={`Ver ${entry.name} a pantalla completa`}
+              className="absolute inset-0 cursor-zoom-in focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <FileUploaderPreviewImage
+                src={entry.previewUrl}
+                alt={entry.name}
+                sizes="(min-width: 640px) 60vw, 100vw"
+                className="transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </button>
           ) : (
             <FileUploaderCategoryIcon category={entry.category} />
           )}

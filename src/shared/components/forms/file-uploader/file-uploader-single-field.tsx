@@ -11,6 +11,7 @@ type FileUploaderSingleFieldProps = {
   canRemove: boolean
   onPick: () => void
   onRemove: () => void
+  onPreview: (entry: FileUploaderEntry) => void
 }
 
 /** Las dos variantes que muestran un solo archivo: la marca y la foto ancha. */
@@ -23,6 +24,7 @@ export function FileUploaderSingleField({
   canRemove,
   onPick,
   onRemove,
+  onPreview,
 }: FileUploaderSingleFieldProps) {
   if (variant === "avatar") {
     return (
@@ -46,6 +48,7 @@ export function FileUploaderSingleField({
       canRemove={canRemove}
       onPick={onPick}
       onRemove={onRemove}
+      onPreview={onPreview}
     />
   )
 }

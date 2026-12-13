@@ -10,6 +10,7 @@ type FileUploaderImagesViewProps = {
   disabled: boolean
   onPick: () => void
   onRemove: (entry: FileUploaderEntry) => void
+  onPreview: (entry: FileUploaderEntry) => void
   canRemoveEntry: (entry: FileUploaderEntry) => boolean
 }
 
@@ -21,6 +22,7 @@ export function FileUploaderImagesView({
   disabled,
   onPick,
   onRemove,
+  onPreview,
   canRemoveEntry,
 }: FileUploaderImagesViewProps) {
   const countLabel = limit > 1 ? ` · ${entries.length}/${limit}` : ""
@@ -46,6 +48,7 @@ export function FileUploaderImagesView({
               entry={entry}
               canRemove={canRemoveEntry(entry)}
               onRemove={() => onRemove(entry)}
+              onPreview={() => onPreview(entry)}
             />
           ))}
         </FileUploaderGrid>

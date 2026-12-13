@@ -1,23 +1,24 @@
 import { DownloadIcon, XIcon } from "lucide-react"
 
 import { FileUploaderAudioPlayer } from "./file-uploader-audio-player"
-import {
-  FileUploaderCategoryBadge,
-  fileUploaderCategoryLabel,
-} from "./file-uploader-category-icon"
+import { FileUploaderCategoryBadge } from "./file-uploader-category-icon"
 import { FileUploaderPreviewImage } from "./file-uploader-preview-image"
 import {
   FileUploaderProgressBar,
   FileUploaderStatusIcon,
 } from "./file-uploader-progress"
 import { entryIsBusy } from "./lib/file-uploader-items"
-import { formatFileSize } from "./lib/file-uploader-categories"
+import {
+  fileUploaderCategoryLabel,
+  formatFileSize,
+} from "./lib/file-uploader-categories"
 import type { FileUploaderEntry } from "./file-uploader.types"
 
 type FileUploaderEntryRowProps = {
   entry: FileUploaderEntry
   canRemove: boolean
   onRemove: () => void
+  onPreview: () => void
 }
 
 function downloadEntry(entry: FileUploaderEntry): void {
@@ -66,6 +67,7 @@ export function FileUploaderEntryRow({
   entry,
   canRemove,
   onRemove,
+  onPreview,
 }: FileUploaderEntryRowProps) {
   const isBusy = entryIsBusy(entry)
   return (
@@ -86,22 +88,29 @@ export function FileUploaderEntryRow({
         </>
       ) : (
         <>
-          {entry.category === "image" && entry.previewUrl !== null ? (
-            <span className="relative size-10 shrink-0 overflow-hidden rounded-xl">
-              <FileUploaderPreviewImage
-                src={entry.previewUrl}
-                alt=""
-                sizes="40px"
-              />
-            </span>
-          ) : (
-            <FileUploaderCategoryBadge category={entry.category} />
-          )}
+          <button
+            type="button"
+            onClick={onPreview}
+            aria-label={`Ver ${entry.name} a pantalla completa`}
+            className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            {entry.category === "image" && entry.previewUrl !== null ? (
+              <span className="relative size-10 shrink-0 overflow-hidden rounded-xl">
+                <FileUploaderPreviewImage
+                  src={entry.previewUrl}
+                  alt=""
+                  sizes="40px"
+                />
+              </span>
+            ) : (
+              <FileUploaderCategoryBadge category={entry.category} />
+            )}
 
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{entry.name}</p>
-            <RowCaption entry={entry} />
-          </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-medium">{entry.name}</p>
+              <RowCaption entry={entry} />
+            </div>
+          </button>
 
           {entry.status === "done" && entry.file !== null ? (
             <button
