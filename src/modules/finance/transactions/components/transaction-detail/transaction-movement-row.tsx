@@ -27,6 +27,8 @@ type TransactionMovementRowProps = {
   href?: string
   /** Account or card the movement is read from; signs transfers from its side. */
   instrument?: FinanceInstrumentRef
+  /** Presente mientras la lista elige movimientos; agrega la marca redonda. */
+  selection?: { selected: boolean }
   /** Variante de la card; la galería /settings/appearance/cards la pinta (#272). */
   variant?: "default" | "compact" | "inline"
 }
@@ -46,6 +48,7 @@ export function TransactionMovementRow({
   onPress,
   href,
   instrument,
+  selection,
   variant = "default",
 }: TransactionMovementRowProps) {
   const model = transactionMovementModel({
@@ -125,6 +128,7 @@ export function TransactionMovementRow({
       showChevron={showChevron}
       href={href}
       onPress={onPress}
+      selection={selection}
     />
   )
 }

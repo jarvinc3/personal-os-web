@@ -8,6 +8,7 @@ import type { FinanceCategory } from "@/src/modules/finance/shared/types/entitie
 import { MonthBanner } from "@/src/modules/finance/transactions/components/transactions-list/month-banner"
 import { MonthDay } from "@/src/modules/finance/transactions/components/transactions-list/month-day"
 import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
+import type { TransactionSelectionMode } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import type { ScheduledCommitment } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -17,6 +18,7 @@ type FinanceMonthSectionProps = {
   display: FinanceMoneyDisplay
   isActive: boolean
   scheduled: readonly ScheduledCommitment[]
+  selection: TransactionSelectionMode
   stickyOffset: number
 }
 
@@ -26,6 +28,7 @@ export function FinanceMonthSection({
   display,
   isActive,
   scheduled,
+  selection,
   stickyOffset,
 }: FinanceMonthSectionProps) {
   const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(new Set())
@@ -81,6 +84,7 @@ export function FinanceMonthSection({
               day={day}
               categories={categories}
               display={display}
+              selection={selection}
               isExpanded={(transactionId) => expandedIds.has(transactionId)}
               onToggleExpanded={toggleExpanded}
             />
