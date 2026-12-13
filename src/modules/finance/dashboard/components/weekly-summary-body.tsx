@@ -6,10 +6,8 @@ import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
-  FinanceCard,
-} from "@/src/modules/finance/shared/types/entities.types"
-import type {
   FinanceBudget,
+  FinanceCard,
   FinanceLoan,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { WeeklySummaryCategories } from "@/src/modules/finance/dashboard/components/weekly-summary-categories"

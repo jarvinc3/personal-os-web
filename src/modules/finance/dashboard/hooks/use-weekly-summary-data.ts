@@ -23,6 +23,7 @@ export function useWeeklySummaryData() {
     limit: FINANCE_LIST_PAGE_SIZE,
   })
   const summary = summaryQuery.data
+  const refetchSummary = summaryQuery.refetch
   const display = summary
     ? {
         currency: summary.currency,
@@ -32,8 +33,8 @@ export function useWeeklySummaryData() {
       }
     : null
   const retry = useCallback(() => {
-    void summaryQuery.refetch()
-  }, [summaryQuery])
+    void refetchSummary()
+  }, [refetchSummary])
 
   return {
     isEnabled,
