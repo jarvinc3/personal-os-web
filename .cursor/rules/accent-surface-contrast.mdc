@@ -1,0 +1,18 @@
+---
+description: Text and controls over an entity color pick black or white by contrast; never a fixed white.
+globs: "**/*.{tsx}"
+alwaysApply: true
+---
+
+# Texto sobre el color de una entidad
+
+El color de una cuenta, tarjeta, institución, préstamo, cobro, meta, presupuesto o categoría lo elige la persona y puede ser claro. El texto y los controles que van encima no son blancos fijos: toman el color que contrasta con ese fondo, con 4.5:1 mínimo.
+
+- Un acento claro pinta el texto en negro; uno oscuro, en blanco. El criterio ya vive en `needsWhiteTextShadow()` / `readableTextColor()` de `src/shared/appearance/color.ts`.
+- Superficies que ya lo cumplen: `FinanceProgressHero`, `CardVisual`, el encabezado de secundaria que recibe `accentColor` y los heroes de cuenta e institución (`accentSurface` + `ACCENT_SURFACE_CLASS`).
+- Un panel interior con `bg-black/20` sigue igual en los dos tonos; lo que cambia es el color del texto.
+- Toda etiqueta, monto e icono de la misma superficie usa el mismo tono: no se mezcla blanco y negro en un mismo fondo.
+
+Incorrecto: `style={{ background: account.color }}` con `text-white` fijo en el header o en el hero.
+
+Referencia: [docs/architecture/ui-components.md](../../docs/architecture/ui-components.md).

@@ -5,6 +5,10 @@ import { GlossaryHelpButton } from "@/src/modules/help"
 import type { InstitutionStackCounts } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { ProductCountItem } from "@/src/modules/finance/products"
+import {
+  ACCENT_SURFACE_CLASS,
+  accentSurface,
+} from "@/src/modules/finance/shared/components/layout/accent-surface"
 import { DetailHeader } from "@/src/modules/finance/shared/components/layout/progress-hero"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
@@ -37,9 +41,12 @@ export function InstitutionDetailHero({
   incompleteCardName,
   onCompleteLimit,
 }: InstitutionDetailHeroProps) {
+  const tone = accentSurface(accent)
+  const surface = ACCENT_SURFACE_CLASS[tone]
+
   return (
     <div
-      className="rounded-b-3xl p-4 text-white md:p-6"
+      className={cn("rounded-b-3xl p-4 md:p-6", surface.strong)}
       style={{ background: accent }}
     >
       <DetailHeader
@@ -51,8 +58,14 @@ export function InstitutionDetailHero({
           />
         }
         title={institution.name}
+        onLightSurface={tone === "light"}
         subtitle={
-          <div className="flex items-center gap-3 text-base font-semibold text-white tabular-nums">
+          <div
+            className={cn(
+              "flex items-center gap-3 text-base font-semibold tabular-nums",
+              surface.strong
+            )}
+          >
             <ProductCountItem
               icon={LandmarkIcon}
               count={counts.accounts}
@@ -60,7 +73,7 @@ export function InstitutionDetailHero({
             />
             {!isCash ? (
               <>
-                <span className="h-4 w-px bg-white/40" />
+                <span className={cn("h-4 w-px", surface.divider)} />
                 <ProductCountItem
                   icon={CreditCardIcon}
                   count={counts.cards}
@@ -68,7 +81,7 @@ export function InstitutionDetailHero({
                 />
               </>
             ) : null}
-            <span className="h-4 w-px bg-white/40" />
+            <span className={cn("h-4 w-px", surface.divider)} />
             <ProductCountItem
               icon={HandCoinsIcon}
               count={counts.loans}
@@ -80,11 +93,8 @@ export function InstitutionDetailHero({
 
       <div className="mt-8 flex flex-col gap-1 rounded-xl bg-black/20 px-3 py-2">
         <div className="flex items-center gap-1">
-          <Label className="text-sm text-white">Patrimonio</Label>
-          <GlossaryHelpButton
-            slug="patrimonio"
-            className="text-white/70 hover:text-white"
-          />
+          <Label className={cn("text-sm", surface.strong)}>Patrimonio</Label>
+          <GlossaryHelpButton slug="patrimonio" className={surface.help} />
         </div>
         {balanceLines.length === 0 ? (
           <p className="text-3xl font-bold tracking-tight tabular-nums">
@@ -97,7 +107,9 @@ export function InstitutionDetailHero({
               className="flex items-baseline justify-between gap-2"
             >
               {balanceLines.length > 1 ? (
-                <span className="text-xs text-white/70">{line.currency}</span>
+                <span className={cn("text-xs", surface.muted)}>
+                  {line.currency}
+                </span>
               ) : null}
               <span
                 className={cn(
@@ -116,7 +128,7 @@ export function InstitutionDetailHero({
         <Button
           type="button"
           variant="secondary"
-          className="mt-4 bg-white/15 text-white hover:bg-white/25"
+          className={cn("mt-4", surface.softButton)}
           onClick={onCompleteLimit}
         >
           <PencilIcon className="size-4 shrink-0" />
