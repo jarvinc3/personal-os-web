@@ -15,6 +15,10 @@ import type {
   FinanceTransaction,
   FinanceTransferResult,
 } from "@/src/modules/finance/shared/types/entities.types"
+import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
@@ -132,8 +136,10 @@ export function useReverseTransaction() {
 export function useDeleteTransaction() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) =>
-      apiDelete(API_ENDPOINTS.FINANCE.TRANSACTION(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.TRANSACTION(id), permanent })
+      ),
     onSuccess: () => invalidateFinancePositionLists(queryClient),
   })
 }

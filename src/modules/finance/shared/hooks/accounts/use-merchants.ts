@@ -11,6 +11,10 @@ import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query
 import { FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/timings"
 import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
+import {
   FINANCE_MERCHANTS_QUERY_KEY,
   FINANCE_RECURRING_QUERY_KEY,
   FINANCE_TRANSACTIONS_QUERY_KEY,
@@ -114,7 +118,10 @@ export function useMergeMerchant() {
 
 export function useDeleteMerchant() {
   return useMutation({
-    mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.MERCHANT(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.MERCHANT(id), permanent })
+      ),
   })
 }
 

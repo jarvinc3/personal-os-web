@@ -8,6 +8,7 @@ import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { FINANCE_TRANSACTION_LIST_QUERY_KEYS } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities.types"
 import {
   FINANCE_MERCHANTS_QUERY_KEY,
@@ -30,21 +31,22 @@ export function useMerchantRemoval({ merchant }: MerchantRemovalOptions) {
   const deleteMerchant = useDeleteMerchant()
   const restoreMerchant = useRestoreMerchant()
   const [deleteOpen, setDeleteOpen] = useState(false)
-
-  async function onDelete() {
-    if (!merchant) {
-      return
-    }
-    try {
-      const deletedMerchantId = merchant.id
-      await deleteMerchant.mutateAsync(deletedMerchantId)
-      setDeleteOpen(false)
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: () => setDeleteOpen(false),
+    deleteRecord: async (permanent) => {
+      if (!merchant) {
+        throw new Error("No hay comercio que eliminar")
+      }
+      await deleteMerchant.mutateAsync({ id: merchant.id, permanent })
+      return merchant
+    },
+    onDeleted: async (deletedMerchant, permanent) => {
       await afterEntityDeleted({
         queryClient,
         replace: (href) => router.replace(href),
         detailKeys: [
-          [...FINANCE_MERCHANTS_QUERY_KEY, "detail", deletedMerchantId],
-          [...FINANCE_MERCHANTS_QUERY_KEY, "duplicates", deletedMerchantId],
+          [...FINANCE_MERCHANTS_QUERY_KEY, "detail", deletedMerchant.id],
+          [...FINANCE_MERCHANTS_QUERY_KEY, "duplicates", deletedMerchant.id],
         ],
         listKeys: [
           { queryKey: [...FINANCE_MERCHANTS_QUERY_KEY, "list"] },
@@ -53,26 +55,33 @@ export function useMerchantRemoval({ merchant }: MerchantRemovalOptions) {
         ],
         href: APP_ROUTES.app.financeMerchants,
       })
+      if (permanent) {
+        appToast.success({ text1: "Comercio eliminado" })
+        return
+      }
       showUndoToast("Comercio borrado", () =>
-        restoreMerchant.mutate(deletedMerchantId, {
+        restoreMerchant.mutate(deletedMerchant.id, {
           onError: (error) =>
             appToast.error({ text1: financeErrorMessage(error) }),
         })
       )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
 
   const deleteDialog: RecordRemovalDialog = {
     open: deleteOpen,
     onOpenChange: setDeleteOpen,
     pending: deleteMerchant.isPending,
-    onConfirm: onDelete,
+    onConfirm: deletion.confirmDelete,
   }
 
   return {
-    dialogs: { name: merchant?.name ?? "", deleteDialog },
+    dialogs: {
+      name: merchant?.name ?? "",
+      deleteDialog,
+      permanentDeleteDialog: deletion.permanentDialog,
+    },
     busy: deleteMerchant.isPending,
     requestDelete() {
       setDeleteOpen(true)

@@ -1,6 +1,7 @@
 "use client"
 
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import {
   useArchiveInstitution,
@@ -35,6 +36,36 @@ export function useInstitutionRemoval({
   const unarchiveInstitution = useUnarchiveInstitution()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: () => setDeleteOpen(false),
+    deleteRecord: async (permanent) => {
+      if (!institution) {
+        throw new Error("No hay institución que eliminar")
+      }
+      await deleteInstitution.mutateAsync({ id: institution.id, permanent })
+      return institution
+    },
+    onDeleted: async (deletedInstitution, permanent) => {
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [],
+        listKeys: INSTITUTION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
+      if (permanent) {
+        appToast.success({ text1: "Institución eliminada" })
+        return
+      }
+      showUndoToast("Institución eliminada", () =>
+        restoreInstitution.mutate(deletedInstitution.id, {
+          onError: (error) =>
+            appToast.error({ text1: financeErrorMessage(error) }),
+        })
+      )
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
 
   async function onArchive() {
     if (!institution) {
@@ -56,37 +87,11 @@ export function useInstitutionRemoval({
     }
   }
 
-  async function onDelete() {
-    if (!institution) {
-      return
-    }
-    try {
-      const deletedInstitutionId = institution.id
-      await deleteInstitution.mutateAsync(deletedInstitutionId)
-      setDeleteOpen(false)
-      await afterEntityDeleted({
-        queryClient,
-        replace: (href) => router.replace(href),
-        detailKeys: [],
-        listKeys: INSTITUTION_LIST_QUERY_KEYS,
-        href: APP_ROUTES.app.financeProducts,
-      })
-      showUndoToast("Institución eliminada", () =>
-        restoreInstitution.mutate(deletedInstitutionId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
   const deleteDialog: RecordRemovalDialog = {
     open: deleteOpen,
     onOpenChange: setDeleteOpen,
     pending: deleteInstitution.isPending,
-    onConfirm: onDelete,
+    onConfirm: deletion.confirmDelete,
   }
   const archiveDialog: RecordRemovalDialog = {
     open: archiveOpen,
@@ -96,7 +101,12 @@ export function useInstitutionRemoval({
   }
 
   return {
-    dialogs: { name: institution?.name ?? "", deleteDialog, archiveDialog },
+    dialogs: {
+      name: institution?.name ?? "",
+      deleteDialog,
+      archiveDialog,
+      permanentDeleteDialog: deletion.permanentDialog,
+    },
     busy: archiveInstitution.isPending || deleteInstitution.isPending,
     requestDelete() {
       setDeleteOpen(true)

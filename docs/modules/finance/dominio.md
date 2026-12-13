@@ -28,6 +28,7 @@ Contexto: bancos dominicanos (BHD, Popular, Qik), moneda principal DOP (RD$).
 - Una reversa queda `REVERSED`, enlazada a su original por `linkedTransactionId`. La lista muestra una sola fila por par, en la fecha del original, con la insignia "Revertido" y ambas patas (original y reversa) al desplegarla. Una reversa parcial (monto distinto) deja dos filas con la insignia "Reversa parcial". El par no suma en los totales y el detalle enlaza al otro movimiento.
 - Los ajustes de saldo (`POST /balance-adjustments`, tipo `ADJUSTMENT`) quedan fuera del tablero (`includeAdjustments=false` por defecto) y se ven en el historial de la entidad (`instrument-history-sheet.tsx`).
 - Borrar guarda un snapshot en el diario: el toast "Deshacer" llama a `POST <entidad>/:id/restore`, y `/finance/recycle-bin` lista archivados y eliminados.
+- Si el snapshot supera el tope del diario, el back responde 422 `DELETION_TOO_LARGE` sin decir el valor. La app pide confirmación con un `AlertDialog` y repite el mismo `DELETE` con `?permanent=true`: se borra sin entrada en el diario, así que no hay «Deshacer» ni vuelta atrás. Cancelar no borra nada.
 
 ## Flujos principales
 

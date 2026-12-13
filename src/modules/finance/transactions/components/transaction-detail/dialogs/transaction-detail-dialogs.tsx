@@ -11,6 +11,7 @@ import {
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { PermanentDeletionDialog } from "@/src/modules/finance/shared/components/permanent-deletion-dialog"
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionActionDialog } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-action-dialog"
@@ -131,6 +132,11 @@ export function TransactionDetailDialogs({
         pending={resolution.pending.deleting}
         destructive
         onConfirm={() => void resolution.onDelete()}
+      />
+
+      <PermanentDeletionDialog
+        name={transaction.description ?? transaction.merchant ?? "Movimiento"}
+        dialog={resolution.permanentDialog}
       />
 
       <TransactionActionDialog

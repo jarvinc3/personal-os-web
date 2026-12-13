@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation"
 import { useQueryClient } from "@tanstack/react-query"
 
+import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import {
   useDeleteTransaction,
@@ -30,7 +32,8 @@ export type TransactionResolutionActions = {
   onMerge: () => Promise<void>
   onNotDuplicate: () => Promise<void>
   onUnlink: () => Promise<void>
-  onDelete: () => Promise<void>
+  onDelete: () => void
+  permanentDialog: RecordRemovalDialog
   pending: {
     merging: boolean
     markingNotDuplicate: boolean
@@ -50,6 +53,37 @@ export function useTransactionResolutionActions({
   const unlinkMutation = useUnlinkTransaction()
   const deleteMutation = useDeleteTransaction()
   const restoreMutation = useRestoreTransaction()
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: onDeleted,
+    deleteRecord: async (permanent) => {
+      if (!transaction) {
+        throw new Error("No hay movimiento que eliminar")
+      }
+      await deleteMutation.mutateAsync({ id: transaction.id, permanent })
+      return transaction
+    },
+    onDeleted: async (deletedTransaction, permanent) => {
+      onDeleted()
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [transactionDetailQueryKey(deletedTransaction.id)],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeTransactions,
+      })
+      if (permanent) {
+        appToast.success({ text1: "Movimiento eliminado" })
+        return
+      }
+      showUndoToast("Movimiento eliminado", () =>
+        restoreMutation.mutate(deletedTransaction.id, {
+          onError: (error) =>
+            appToast.error({ text1: financeErrorMessage(error) }),
+        })
+      )
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
 
   async function onMerge() {
     if (!transaction?.possibleDuplicateOfId) {
@@ -91,37 +125,12 @@ export function useTransactionResolutionActions({
     }
   }
 
-  async function onDelete() {
-    if (!transaction) {
-      return
-    }
-    const transactionId = transaction.id
-    try {
-      await deleteMutation.mutateAsync(transactionId)
-      onDeleted()
-      await afterEntityDeleted({
-        queryClient,
-        replace: (href) => router.replace(href),
-        detailKeys: [transactionDetailQueryKey(transactionId)],
-        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
-        href: APP_ROUTES.app.financeTransactions,
-      })
-      showUndoToast("Movimiento eliminado", () =>
-        restoreMutation.mutate(transactionId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
   return {
     onMerge,
     onNotDuplicate,
     onUnlink,
-    onDelete,
+    onDelete: deletion.confirmDelete,
+    permanentDialog: deletion.permanentDialog,
     pending: {
       merging: mergeMutation.isPending,
       markingNotDuplicate: notDuplicateMutation.isPending,

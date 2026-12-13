@@ -14,6 +14,7 @@ import {
   buildUpdateCategoryBody,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import type { CategoryFormValues } from "@/src/modules/finance/catalog/lib/category-form"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
@@ -36,6 +37,30 @@ export function useCategorySheetActions({
   const deleteMutation = useDeleteCategory()
   const restoreMutation = useRestoreCategory()
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: () => setConfirmOpen(false),
+    deleteRecord: async (permanent) => {
+      if (!category) {
+        throw new Error("No hay categoría que eliminar")
+      }
+      await deleteMutation.mutateAsync({ id: category.id, permanent })
+      return category
+    },
+    onDeleted: (deletedCategory, permanent) => {
+      onOpenChange(false)
+      if (permanent) {
+        appToast.success({ text1: "Categoría eliminada" })
+        return
+      }
+      showUndoToast("Categoría eliminada", () =>
+        restoreMutation.mutate(deletedCategory.id, {
+          onError: (error) =>
+            appToast.error({ text1: financeErrorMessage(error) }),
+        })
+      )
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
   const isPending =
     createMutation.isPending ||
     updateMutation.isPending ||
@@ -78,32 +103,13 @@ export function useCategorySheetActions({
     }
   })
 
-  async function onDelete() {
-    if (!category) {
-      return
-    }
-    try {
-      const categoryId = category.id
-      await deleteMutation.mutateAsync(categoryId)
-      setConfirmOpen(false)
-      onOpenChange(false)
-      showUndoToast("Categoría eliminada", () =>
-        restoreMutation.mutate(categoryId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
   return {
     onSubmit,
-    onDelete,
+    onDelete: deletion.confirmDelete,
     confirmOpen,
     setConfirmOpen,
     isPending,
     isDeleting: deleteMutation.isPending,
+    permanentDialog: deletion.permanentDialog,
   }
 }

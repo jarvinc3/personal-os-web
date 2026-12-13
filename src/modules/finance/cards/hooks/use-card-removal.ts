@@ -1,6 +1,7 @@
 "use client"
 
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import {
   useArchiveCard,
@@ -36,6 +37,39 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
   const unarchiveCard = useUnarchiveCard()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: () => setDeleteOpen(false),
+    deleteRecord: async (permanent) => {
+      if (!card) {
+        throw new Error("No hay tarjeta que eliminar")
+      }
+      await deleteCard.mutateAsync({ id: card.id, permanent })
+      return card
+    },
+    onDeleted: async (deletedCard, permanent) => {
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          instrumentHistoryQueryKey({ kind: "card", id: deletedCard.id }),
+          cardStatementsQueryKey(deletedCard.id),
+        ],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
+      if (permanent) {
+        appToast.success({ text1: "Tarjeta eliminada" })
+        return
+      }
+      showUndoToast("Tarjeta eliminada", () =>
+        restoreCard.mutate(deletedCard.id, {
+          onError: (error) =>
+            appToast.error({ text1: financeErrorMessage(error) }),
+        })
+      )
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
 
   async function onArchive() {
     if (!card) {
@@ -57,40 +91,11 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
     }
   }
 
-  async function onDelete() {
-    if (!card) {
-      return
-    }
-    try {
-      const deletedCardId = card.id
-      await deleteCard.mutateAsync(deletedCardId)
-      setDeleteOpen(false)
-      await afterEntityDeleted({
-        queryClient,
-        replace: (href) => router.replace(href),
-        detailKeys: [
-          instrumentHistoryQueryKey({ kind: "card", id: deletedCardId }),
-          cardStatementsQueryKey(deletedCardId),
-        ],
-        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
-        href: APP_ROUTES.app.financeProducts,
-      })
-      showUndoToast("Tarjeta eliminada", () =>
-        restoreCard.mutate(deletedCardId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
   const deleteDialog: RecordRemovalDialog = {
     open: deleteOpen,
     onOpenChange: setDeleteOpen,
     pending: deleteCard.isPending,
-    onConfirm: onDelete,
+    onConfirm: deletion.confirmDelete,
   }
   const archiveDialog: RecordRemovalDialog = {
     open: archiveOpen,
@@ -100,7 +105,12 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
   }
 
   return {
-    dialogs: { name: card?.name ?? "", deleteDialog, archiveDialog },
+    dialogs: {
+      name: card?.name ?? "",
+      deleteDialog,
+      archiveDialog,
+      permanentDeleteDialog: deletion.permanentDialog,
+    },
     busy: archiveCard.isPending || deleteCard.isPending,
     requestDelete() {
       setDeleteOpen(true)

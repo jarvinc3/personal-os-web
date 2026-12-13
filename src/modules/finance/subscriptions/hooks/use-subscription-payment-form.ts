@@ -115,7 +115,7 @@ export function useSubscriptionPaymentForm({
         })
       } catch (error) {
         try {
-          await deleteExpense.mutateAsync(created.id)
+          await deleteExpense.mutateAsync({ id: created.id })
         } catch (rollbackError) {
           void rollbackError
           appToast.error({

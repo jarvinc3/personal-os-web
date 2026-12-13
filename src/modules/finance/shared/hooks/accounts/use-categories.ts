@@ -6,6 +6,10 @@ import type {
   UpdateCategoryBody,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { categoriesQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
 import { FINANCE_CATEGORIES_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
@@ -48,7 +52,10 @@ export function useUpdateCategory() {
 export function useDeleteCategory() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.CATEGORY(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.CATEGORY(id), permanent })
+      ),
     onSuccess: () => invalidateCategories(queryClient),
   })
 }
