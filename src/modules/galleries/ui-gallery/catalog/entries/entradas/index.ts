@@ -10,6 +10,7 @@ import { selectDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/en
 import { attachmentDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/attachment"
 import { questionnaireDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/questionnaire"
 import { fileUploaderDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/file-uploader"
+import { avatarCropDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/entradas/avatar-crop"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
@@ -26,4 +27,5 @@ export const entradasDocs: readonly GalleryComponentMeta[] = [
   attachmentDoc,
   questionnaireDoc,
   fileUploaderDoc,
+  avatarCropDoc,
 ]

@@ -1,7 +1,15 @@
 "use client"
 
-import type { ChangeEvent, DragEvent, RefObject } from "react"
+import {
+  useCallback,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type RefObject,
+} from "react"
 
+import { rejectionForFile } from "@/src/shared/components/forms/file-uploader/lib/file-uploader-selection"
+import type { AvatarCropPhoto } from "@/src/shared/components/media/avatar-crop"
 import { resolveFileUploaderConfig } from "@/src/shared/components/forms/file-uploader/lib/file-uploader-config"
 import type {
   FileUploaderConfig,
@@ -52,6 +60,17 @@ type FileUploaderField = {
   handleInputChange: (event: ChangeEvent<HTMLInputElement>) => void
   removeEntry: (entry: FileUploaderEntry) => void
   removeCurrent: () => void
+  /** La foto elegida para el avatar, esperando a que la encuadren. */
+  pendingPhoto: AvatarCropPhoto | null
+  confirmCrop: (croppedPhoto: File) => void
+  cancelCrop: () => void
+}
+
+/** La vista previa del recorte vive mientras el encuadre está abierto. */
+function releasePendingPhoto(photo: AvatarCropPhoto | null): void {
+  if (photo !== null) {
+    URL.revokeObjectURL(photo.url)
+  }
 }
 
 /**
@@ -84,8 +103,30 @@ export function useFileUploaderField({
     onChange,
     onError,
   })
+  const [pendingPhoto, setPendingPhoto] = useState<AvatarCropPhoto | null>(null)
   const stored = useStoredFiles({ storedFiles, onRemoveStored })
-  const drop = useFileDrop({ disabled, onFiles: session.addFiles })
+  const { addFiles: addSessionFiles, reject } = session
+  const isAvatar = variant === "avatar"
+
+  const addFiles = useCallback(
+    (files: readonly File[]) => {
+      const photo = files[0]
+      if (!isAvatar || photo === undefined) {
+        addSessionFiles(files)
+        return
+      }
+      const rejection = rejectionForFile({ file: photo, config })
+      if (rejection !== null) {
+        reject(rejection, photo)
+        return
+      }
+      releasePendingPhoto(pendingPhoto)
+      setPendingPhoto({ file: photo, url: URL.createObjectURL(photo) })
+    },
+    [addSessionFiles, config, isAvatar, pendingPhoto, reject]
+  )
+
+  const drop = useFileDrop({ disabled, onFiles: addFiles })
   const entries: readonly FileUploaderEntry[] = [
     ...stored.entries,
     ...session.entries,
@@ -101,7 +142,7 @@ export function useFileUploaderField({
   function handleInputChange(event: ChangeEvent<HTMLInputElement>): void {
     const files =
       event.target.files === null ? [] : Array.from(event.target.files)
-    session.addFiles(files)
+    addFiles(files)
     event.target.value = ""
   }
 
@@ -116,6 +157,18 @@ export function useFileUploaderField({
     if (currentEntry !== null) {
       removeEntry(currentEntry)
     }
+  }
+
+  /** La imagen recortada es la que entra a la lista y se sube. */
+  function confirmCrop(croppedPhoto: File): void {
+    releasePendingPhoto(pendingPhoto)
+    setPendingPhoto(null)
+    addSessionFiles([croppedPhoto])
+  }
+
+  function cancelCrop(): void {
+    releasePendingPhoto(pendingPhoto)
+    setPendingPhoto(null)
   }
 
   return {
@@ -133,5 +186,8 @@ export function useFileUploaderField({
     handleInputChange,
     removeEntry,
     removeCurrent,
+    pendingPhoto,
+    confirmCrop,
+    cancelCrop,
   }
 }

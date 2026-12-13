@@ -9,6 +9,7 @@ import { FileUploaderSingleField } from "./file-uploader-single-field"
 import type { FileUploaderProps } from "./file-uploader.types"
 import { describeAccept } from "./lib/file-uploader-categories"
 import { useFileUploaderField } from "@/src/shared/components/forms/file-uploader/hooks/use-file-uploader-field"
+import { AvatarCropDialog } from "@/src/shared/components/media/avatar-crop"
 import { cn } from "@/src/shared/lib/utils"
 
 const HINT_CLASS = "mt-3 text-xs text-muted-foreground"
@@ -128,6 +129,14 @@ export function FileUploader({
       >
         {hintText}
       </p>
+
+      {field.variant === "avatar" ? (
+        <AvatarCropDialog
+          photo={field.pendingPhoto}
+          onCancel={field.cancelCrop}
+          onConfirm={field.confirmCrop}
+        />
+      ) : null}
     </div>
   )
 }
