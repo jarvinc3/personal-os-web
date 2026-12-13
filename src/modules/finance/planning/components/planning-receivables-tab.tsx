@@ -8,6 +8,7 @@ import {
   ReceivableTotalsStrip,
 } from "@/src/modules/finance/receivables"
 import type { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
+import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import {
@@ -78,7 +79,7 @@ export function PlanningReceivablesTab({
             share.active &&
             shareDebtor !== null &&
             item.debtorName !== shareDebtor
-          return (
+          const card = (
             <ReceivableCard
               key={item.id}
               source={{ kind: "receivable", receivable: item }}
@@ -101,10 +102,26 @@ export function PlanningReceivablesTab({
                     }
                   : undefined
               }
-              onLongPress={() =>
-                share.active ? share.toggle(item.id) : share.selectOnly(item.id)
+              onLongPress={
+                share.active ? () => share.toggle(item.id) : undefined
               }
             />
+          )
+
+          if (share.active) {
+            return card
+          }
+
+          // Fuera de la selección, mantener presionado abre el menú de la card
+          // y «Seleccionar» empieza la selección con este cobro marcado.
+          return (
+            <RowContextMenu
+              key={item.id}
+              actions={[]}
+              onSelectRow={() => share.selectOnly(item.id)}
+            >
+              {card}
+            </RowContextMenu>
           )
         })}
       </AsyncRegion>
