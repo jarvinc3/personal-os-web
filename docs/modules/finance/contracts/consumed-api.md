@@ -20,7 +20,7 @@ Propuestas de producto en correos (`/finance/products/email-proposals`): base `i
 
 Listas cursor-paginadas `{items, nextCursor, hasMore}` (hook `useInfiniteFinanceList` + `InfiniteListSentinel`, carga al hacer scroll): `transactions`, `budgets`, `budgets/:id/transactions`, `cards/:id/statements`, `accounts/:id/history`, `cards/:id/history`, `loans/:id/installments`, `receivables/:id/payments`, `savings-goals/:id/allocations`, `email-sync/pending`, `email-sync/messages`, `merchants`, `recurring`, `subscriptions`, `subscriptions/:id/payments` y los eliminados de `recycle-bin` (`{ archived, items, nextCursor, hasMore }`). También paginan `accounts`, `cards`, `institutions`, `loans`, `savings-goals` y `receivables`: la web los lee como lookups (`limit=100` y se toma `items`) porque se usan en selects, filtros y cruces, no como listas con scroll. El resto de listas sigue devolviendo arrays.
 
-Cada `DELETE` de una entidad devuelve `undoId` y guarda un snapshot en `fin_deletion_journal`; `POST /finance/<entidad>/:id/restore` deshace el borrado y repone filas, enlaces y saldos. El toast de la app ofrece "Deshacer" durante unos segundos.
+Cada `DELETE` de una entidad devuelve `undoId` y guarda un snapshot en `fin_deletion_journal`; `POST /finance/<entidad>/:id/restore` deshace el borrado y repone filas, enlaces y saldos. El toast de la app ofrece "Deshacer" durante unos segundos. Desde el back #709 cada `DELETE` acepta `?permanent=true`, que borra sin snapshot: en ese caso la respuesta trae `success` y no trae `undoId`. La web todavía no envía el parámetro y su flujo de deshacer no cambia.
 
 Presupuestos: el listado vive en `/finance/planning` (REV-WEB-012); el detalle sí tiene ruta. Cuentas y cobros se reciclan con archivar / `CANCELLED`; no hay DELETE.
 
