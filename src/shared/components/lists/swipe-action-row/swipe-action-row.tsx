@@ -2,6 +2,7 @@
 
 import { motion, useAnimationControls, useReducedMotion } from "framer-motion"
 import {
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -14,6 +15,9 @@ import { shouldOpenSwipeRow, swipeRowActionsWidth } from "./lib/swipe-row"
 import { cn } from "@/src/shared/lib/utils"
 
 const EASE = [0.22, 1, 0.36, 1] as const
+
+/** Dónde queda la fila cuando el gesto termina. */
+type SwipeRowPosition = "open" | "closed"
 
 /** La fila admite una o dos acciones rápidas, nunca más. */
 export type SwipeActions =
@@ -40,13 +44,18 @@ export function SwipeActionRow({
   const controls = useAnimationControls()
   const containerRef = useRef<HTMLDivElement>(null)
   const didDragRef = useRef(false)
-  const width = swipeRowActionsWidth(actions.length)
-  const transition = { duration: reduceMotion ? 0 : 0.2, ease: EASE }
+  const actionsWidth = swipeRowActionsWidth(actions.length)
 
-  async function settle(open: boolean): Promise<void> {
-    setIsOpen(open)
-    await controls.start({ x: open ? -width : 0, transition })
-  }
+  const settle = useCallback(
+    (position: SwipeRowPosition) => {
+      setIsOpen(position === "open")
+      void controls.start({
+        x: position === "open" ? -actionsWidth : 0,
+        transition: { duration: reduceMotion ? 0 : 0.2, ease: EASE },
+      })
+    },
+    [actionsWidth, controls, reduceMotion]
+  )
 
   useEffect(() => {
     if (!isOpen) {
@@ -54,19 +63,18 @@ export function SwipeActionRow({
     }
     function closeOnOutside(event: PointerEvent): void {
       if (!containerRef.current?.contains(event.target as Node)) {
-        setIsOpen(false)
-        void controls.start({ x: 0, transition })
+        settle("closed")
       }
     }
     document.addEventListener("pointerdown", closeOnOutside)
     return () => document.removeEventListener("pointerdown", closeOnOutside)
-  })
+  }, [isOpen, settle])
 
   const revealedActions = actions.map((action) => ({
     ...action,
     onSelect: () => {
       action.onSelect()
-      void settle(false)
+      settle("closed")
     },
   }))
 
@@ -78,7 +86,7 @@ export function SwipeActionRow({
     event.preventDefault()
     event.stopPropagation()
     if (isOpen) {
-      void settle(false)
+      settle("closed")
     }
   }
 
@@ -97,19 +105,21 @@ export function SwipeActionRow({
         dragDirectionLock
         dragMomentum={false}
         dragElastic={0.04}
-        dragConstraints={{ left: -width, right: 0 }}
+        dragConstraints={{ left: -actionsWidth, right: 0 }}
         animate={controls}
         style={{ touchAction: "pan-y" }}
         onDragStart={() => {
           didDragRef.current = true
         }}
         onDragEnd={(_event, gesture) => {
-          void settle(
+          settle(
             shouldOpenSwipeRow({
               offsetX: gesture.offset.x,
               velocityX: gesture.velocity.x,
               actionCount: actions.length,
             })
+              ? "open"
+              : "closed"
           )
         }}
         onClickCapture={handleClickCapture}

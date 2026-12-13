@@ -4,6 +4,7 @@ import { ArchiveIcon, Trash2Icon, WalletIcon } from "lucide-react"
 import { simulatedTap } from "@/src/modules/galleries/ui-gallery/simulated-tap"
 import {
   SwipeActionRow,
+  type SwipeAction,
   type SwipeActions,
 } from "@/src/shared/components/lists/swipe-action-row"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
@@ -24,14 +25,14 @@ const ROWS: readonly DemoRow[] = [
   { id: "ahorros", title: "Ahorros", caption: "Banco BHD" },
 ]
 
-const ARCHIVE_ACTION: SwipeActions[number] = {
+const ARCHIVE_ACTION: SwipeAction = {
   id: "archive",
   label: "Archivar",
   icon: ArchiveIcon,
   onSelect: () => {},
 }
 
-const DELETE_ACTION: SwipeActions[number] = {
+const DELETE_ACTION: SwipeAction = {
   id: "delete",
   label: "Eliminar",
   icon: Trash2Icon,
@@ -39,7 +40,6 @@ const DELETE_ACTION: SwipeActions[number] = {
   onSelect: () => {},
 }
 
-/** La card de ejemplo: lo que va dentro de la fila deslizable. */
 function DemoCard({ row }: { row: DemoRow }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm">
@@ -60,7 +60,6 @@ type SwipeRowDemoProps = {
   withDelete?: boolean
 }
 
-/** La lista real con sus filas deslizables y el toast de deshacer. */
 function SwipeRowDemo({ withDelete = false }: SwipeRowDemoProps) {
   const [rows, setRows] = useState(ROWS)
 
