@@ -8,8 +8,10 @@ import { FileUploaderNotice } from "./file-uploader-notice"
 import { FileUploaderSingleField } from "./file-uploader-single-field"
 import type { FileUploaderProps } from "./file-uploader.types"
 import { describeAccept } from "./lib/file-uploader-categories"
+import { fileUploaderLightboxItems } from "./lib/file-uploader-lightbox"
 import { useFileUploaderField } from "@/src/shared/components/forms/file-uploader/hooks/use-file-uploader-field"
 import { AvatarCropDialog } from "@/src/shared/components/media/avatar-crop"
+import { FileLightbox } from "@/src/shared/components/media/file-lightbox"
 import { cn } from "@/src/shared/lib/utils"
 
 const HINT_CLASS = "mt-3 text-xs text-muted-foreground"
@@ -83,6 +85,7 @@ export function FileUploader({
             canRemove={field.canRemoveCurrent}
             onPick={field.openPicker}
             onRemove={field.removeCurrent}
+            onPreview={field.openPreview}
           />
         )}
 
@@ -94,6 +97,7 @@ export function FileUploader({
             disabled={disabled}
             onPick={field.openPicker}
             onRemove={field.removeEntry}
+            onPreview={field.openPreview}
             canRemoveEntry={field.canRemoveEntry}
           />
         ) : null}
@@ -107,6 +111,7 @@ export function FileUploader({
             disabled={disabled}
             onPick={field.openPicker}
             onRemove={field.removeEntry}
+            onPreview={field.openPreview}
             canRemoveEntry={field.canRemoveEntry}
           />
         ) : null}
@@ -120,6 +125,12 @@ export function FileUploader({
           />
         </div>
       )}
+
+      <FileLightbox
+        items={fileUploaderLightboxItems(field.entries)}
+        openId={field.previewId}
+        onClose={field.closePreview}
+      />
 
       <p
         className={cn(

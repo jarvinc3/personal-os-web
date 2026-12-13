@@ -27,21 +27,6 @@ const CATEGORY_TINTS = {
   other: "bg-muted text-muted-foreground",
 } satisfies Record<FileUploaderCategory, string>
 
-const CATEGORY_LABELS = {
-  image: "Imagen",
-  video: "Video",
-  audio: "Audio",
-  pdf: "PDF",
-  document: "Documento",
-  other: "Archivo",
-} satisfies Record<FileUploaderCategory, string>
-
-export function fileUploaderCategoryLabel(
-  category: FileUploaderCategory
-): string {
-  return CATEGORY_LABELS[category]
-}
-
 type CategoryIconProps = {
   category: FileUploaderCategory
   className?: string

@@ -31,6 +31,22 @@ const EXTENSION_CATEGORIES: Readonly<Record<string, FileUploaderCategory>> = {
   ods: "document",
 }
 
+/** La familia de un archivo como se lee en la lista y en su ficha. */
+const CATEGORY_LABELS = {
+  image: "Imagen",
+  video: "Video",
+  audio: "Audio",
+  pdf: "PDF",
+  document: "Documento",
+  other: "Archivo",
+} satisfies Record<FileUploaderCategory, string>
+
+export function fileUploaderCategoryLabel(
+  category: FileUploaderCategory
+): string {
+  return CATEGORY_LABELS[category]
+}
+
 const ACCEPT_LABELS: Readonly<Record<string, string>> = {
   "image/*": "Imágenes",
   "video/*": "Videos",

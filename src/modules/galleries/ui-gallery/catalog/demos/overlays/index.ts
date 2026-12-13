@@ -31,6 +31,10 @@ import {
   contextMenuDemos,
   contextMenuVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/context-menu"
+import {
+  fileLightboxDemos,
+  fileLightboxVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/file-lightbox"
 
 import type {
   GalleryDemoMap,
@@ -46,6 +50,7 @@ export const overlaysDemoMap: GalleryDemoMap = {
   tooltip: tooltipDemos,
   sidebar: sidebarDemos,
   "context-menu": contextMenuDemos,
+  "file-lightbox": fileLightboxDemos,
 }
 
 export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
@@ -57,4 +62,5 @@ export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
   tooltip: tooltipVariantDemos,
   sidebar: sidebarVariantDemos,
   "context-menu": contextMenuVariantDemos,
+  "file-lightbox": fileLightboxVariantDemos,
 }

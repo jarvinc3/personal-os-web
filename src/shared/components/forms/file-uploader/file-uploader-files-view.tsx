@@ -16,6 +16,7 @@ type FileUploaderFilesViewProps = {
   disabled: boolean
   onPick: () => void
   onRemove: (entry: FileUploaderEntry) => void
+  onPreview: (entry: FileUploaderEntry) => void
   canRemoveEntry: (entry: FileUploaderEntry) => boolean
 }
 
@@ -28,6 +29,7 @@ export function FileUploaderFilesView({
   disabled,
   onPick,
   onRemove,
+  onPreview,
   canRemoveEntry,
 }: FileUploaderFilesViewProps) {
   const groups = groupEntries(entries)
@@ -60,6 +62,7 @@ export function FileUploaderFilesView({
                 entry={entry}
                 canRemove={canRemoveEntry(entry)}
                 onRemove={() => onRemove(entry)}
+                onPreview={() => onPreview(entry)}
               />
             ))}
           </FileUploaderGrid>
@@ -80,6 +83,7 @@ export function FileUploaderFilesView({
                 entry={entry}
                 canRemove={canRemoveEntry(entry)}
                 onRemove={() => onRemove(entry)}
+                onPreview={() => onPreview(entry)}
               />
             ))}
           </div>
@@ -100,6 +104,7 @@ export function FileUploaderFilesView({
                 entry={entry}
                 canRemove={canRemoveEntry(entry)}
                 onRemove={() => onRemove(entry)}
+                onPreview={() => onPreview(entry)}
               />
             ))}
           </div>

@@ -10,6 +10,7 @@ type FileUploaderSingleImageProps = {
   canRemove: boolean
   onPick: () => void
   onRemove: () => void
+  onPreview: (entry: FileUploaderEntry) => void
 }
 
 /** Variante `single-image`: una imagen a lo ancho, o la zona para elegirla. */
@@ -21,6 +22,7 @@ export function FileUploaderSingleImage({
   canRemove,
   onPick,
   onRemove,
+  onPreview,
 }: FileUploaderSingleImageProps) {
   return (
     <div className="aspect-[4/3] w-full sm:aspect-video">
@@ -43,6 +45,7 @@ export function FileUploaderSingleImage({
           canRemove={canRemove}
           onPick={onPick}
           onRemove={onRemove}
+          onPreview={() => onPreview(entry)}
         />
       )}
     </div>

@@ -13,6 +13,7 @@ type FileUploaderEntryTileProps = {
   entry: FileUploaderEntry
   canRemove: boolean
   onRemove: () => void
+  onPreview: () => void
 }
 
 /** Progreso mientras sube; después, el tamaño del archivo. */
@@ -31,6 +32,7 @@ export function FileUploaderEntryTile({
   entry,
   canRemove,
   onRemove,
+  onPreview,
 }: FileUploaderEntryTileProps) {
   const isBusy = entryIsBusy(entry)
 
@@ -39,11 +41,18 @@ export function FileUploaderEntryTile({
       {(dismiss) => (
         <div className="group relative aspect-square overflow-hidden rounded-2xl bg-muted ring-1 ring-border transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:ring-muted-foreground active:scale-[0.98] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
           {entry.previewUrl ? (
-            <FileUploaderPreviewImage
-              src={entry.previewUrl}
-              alt={entry.name}
-              className="transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            />
+            <button
+              type="button"
+              onClick={onPreview}
+              aria-label={`Ver ${entry.name} a pantalla completa`}
+              className="absolute inset-0 cursor-zoom-in focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <FileUploaderPreviewImage
+                src={entry.previewUrl}
+                alt={entry.name}
+                className="transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </button>
           ) : (
             <FileUploaderCategoryIcon category={entry.category} />
           )}

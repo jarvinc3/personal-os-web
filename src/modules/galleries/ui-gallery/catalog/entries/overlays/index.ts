@@ -6,6 +6,7 @@ import { dropdownMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entr
 import { tooltipDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/tooltip"
 import { sidebarDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/sidebar"
 import { contextMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/context-menu"
+import { fileLightboxDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/file-lightbox"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
@@ -18,4 +19,5 @@ export const overlaysDocs: readonly GalleryComponentMeta[] = [
   tooltipDoc,
   sidebarDoc,
   contextMenuDoc,
+  fileLightboxDoc,
 ]
