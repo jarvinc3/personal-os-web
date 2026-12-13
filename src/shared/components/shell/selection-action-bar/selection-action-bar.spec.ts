@@ -132,6 +132,26 @@ describe("SelectionActionBar", () => {
     assert.deepEqual(cleared, [1])
   })
 
+  it("bloquea la salida mientras la tanda está en curso", async () => {
+    await renderBar(
+      createElement(bar.SelectionActionBar, {
+        selection: { count: 2 },
+        actions: [action("share", "Compartir", () => {})],
+        onClear: () => {},
+        clearDisabled: true,
+      })
+    )
+
+    await dom.waitForScreen(() => {
+      assert.match(bodyText(), /2 seleccionados/)
+    })
+    const exit = dom.container.ownerDocument.querySelector<HTMLButtonElement>(
+      'button[aria-label="Salir de la selección"]'
+    )
+    assert.ok(exit, "falta la salida de la selección")
+    assert.equal(exit.disabled, true)
+  })
+
   it("muestra el detalle de la selección cuando lo recibe", async () => {
     await renderBar(
       createElement(bar.SelectionActionBar, {

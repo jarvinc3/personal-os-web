@@ -87,11 +87,11 @@ Un `Input type="number"` para cantidades **sí** es válido; no es fecha/hora. D
 
 Una lista con modo selección pinta `SelectionActionBar` al final del contenido. La barra flota fija sobre el contenido —en móvil queda por encima de `ModuleTabBar`— y solo se ve mientras hay algo elegido: la cuenta, un dato extra y las acciones de esa lista, cada una como `Button`. La pantalla deja un relleno inferior mientras la barra está visible para que no tape la última fila.
 
-| Vista                  | Cómo se selecciona                                  | Acciones de la barra                                  |
-| ---------------------- | --------------------------------------------------- | ----------------------------------------------------- |
-| Planificación → Cobros | mantener presionada una card; los ids van en la URL | pendiente de la selección y «Compartir»               |
-| Transacciones          | pendiente de su issue (llega con la selección)      | eliminar, confirmar, marcar como pendiente y reversar |
-| Evidencia de IA        | su propia barra en la tarjeta                       | fuera: la llevan los refactors de IA                  |
+| Vista                  | Cómo se selecciona                                                  | Acciones de la barra                             |
+| ---------------------- | ------------------------------------------------------------------- | ------------------------------------------------ |
+| Planificación → Cobros | mantener presionada una card; los ids van en la URL                 | pendiente de la selección y «Compartir»          |
+| Transacciones          | mantener presionada una fila; los ids van en la URL (`?seleccion=`) | confirmar, marcar pendiente, reversar y eliminar |
+| Evidencia de IA        | su propia barra en la tarjeta                                       | fuera: la llevan los refactors de IA             |
 
 ## Sheets, listas y vacíos
 

@@ -22,6 +22,8 @@ La lista de Movimientos suma a cada mes una sección **Programados** con la pró
 
 Cada mes pinta su imagen con el nombre encima; si no hay movimientos ni compromisos programados, la imagen dice «Sin movimientos».
 
+En la lista, mantener presionada una fila abre su menú y «Seleccionar» entra al modo selección con ese movimiento marcado. Los ids quedan en la URL (`?seleccion=`) como en Cobros, así que recargar no los pierde. La cabecera dice cuántos hay y ofrece salir; la barra fija trae Confirmar, Marcar pendiente, Reversar y Eliminar. Cada acción se habilita solo si todos los elegidos la aceptan, con la misma regla del detalle del movimiento, y todas quedan deshabilitadas hasta que termina la última llamada. Reversar y Eliminar piden confirmación con `AlertDialog`. Cada movimiento viaja en su propia llamada: si una falla, el aviso dice cuáles quedaron sin aplicar y las demás ya se guardaron, y solo los fallidos siguen seleccionados. Eliminar mueve a la papelera.
+
 Un movimiento `REVERSED` lleva la etiqueta “Revertido” en la lista y el detalle, sin sumar a los totales; si tiene un movimiento vinculado, el detalle enlaza al original.
 
 El detalle pinta la fila de la cuenta o de la tarjeta solo cuando el movimiento la tiene: un movimiento con tarjeta no muestra «Cuenta: Sin cuenta» ni uno con cuenta muestra «Tarjeta: Sin tarjeta». Si el producto no está en el catálogo cargado, la fila usa el nombre que trae el movimiento.

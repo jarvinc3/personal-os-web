@@ -8,10 +8,12 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { ReversalLeg } from "@/src/modules/finance/transactions/components/transactions-list/reversal-leg"
+import type { TransactionSelectionMode } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import {
   clusterDayRows,
   type ReversalGroup,
 } from "@/src/modules/finance/transactions/lib/transaction/group-reversals"
+import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { cn } from "@/src/shared/lib/utils"
@@ -21,6 +23,15 @@ type MonthDayProps = {
   day: TimelineDay
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
+  selection: TransactionSelectionMode
+  isExpanded: (transactionId: string) => boolean
+  onToggleExpanded: (transactionId: string) => void
+}
+
+type RowHandlers = {
+  categories: readonly FinanceCategory[]
+  display: FinanceMoneyDisplay
+  selection: TransactionSelectionMode
   isExpanded: (transactionId: string) => boolean
   onToggleExpanded: (transactionId: string) => void
 }
@@ -38,74 +49,109 @@ function OrphanOriginalLink({ transactionId }: { transactionId: string }) {
   )
 }
 
-function DayCluster({
-  cluster,
+/**
+ * Una fila del día: el movimiento, o el par original y reversa cuando se
+ * expande. Elegida, la fila no navega ni se expande: marca el movimiento.
+ */
+function DayClusterRow({
+  group,
   categories,
   display,
+  selection,
   isExpanded,
   onToggleExpanded,
-}: {
-  cluster: readonly ReversalGroup[]
-  categories: readonly FinanceCategory[]
-  display: FinanceMoneyDisplay
-  isExpanded: (transactionId: string) => boolean
-  onToggleExpanded: (transactionId: string) => void
-}) {
+}: RowHandlers & { group: ReversalGroup }) {
+  const transaction = group.original
+  const isPair = Boolean(group.reversal)
+  const expanded = isExpanded(transaction.id)
+  const selecting = selection.active
+  // En modo selección la fila no ofrece enlaces ni expande el par.
+  const orphanLinkId =
+    !selecting && group.isOrphan ? transaction.linkedTransactionId : null
+  const orphanLink = orphanLinkId ? (
+    <OrphanOriginalLink transactionId={orphanLinkId} />
+  ) : undefined
+  const reversalLeg = !selecting && expanded ? group.reversal : undefined
+
+  let onPress: (() => void) | undefined
+  let href: string | undefined
+  if (selecting) {
+    onPress = () => selection.toggle(transaction.id)
+  } else if (isPair) {
+    onPress = () => onToggleExpanded(transaction.id)
+  } else {
+    href = APP_ROUTES.app.financeTransaction(transaction.id)
+  }
+
+  const row = (
+    <TransactionMovementRow
+      transaction={transaction}
+      categories={categories}
+      display={display}
+      partial={group.isPartial}
+      paired={isPair}
+      showChevron={isPair && !selecting}
+      trailing={orphanLink}
+      onPress={onPress}
+      href={href}
+      selection={
+        selecting
+          ? { selected: selection.selectedIds.includes(transaction.id) }
+          : undefined
+      }
+    />
+  )
+
+  return (
+    <>
+      {selecting ? (
+        row
+      ) : (
+        // Mantener presionada la fila abre su menú; «Seleccionar» empieza la
+        // selección con este movimiento ya marcado.
+        <RowContextMenu
+          actions={[]}
+          onSelectRow={() => selection.startWith(transaction.id)}
+        >
+          {row}
+        </RowContextMenu>
+      )}
+      {reversalLeg ? (
+        <div className="flex flex-col gap-1 px-2 pb-2">
+          <ReversalLeg
+            leg={transaction}
+            roleLabel="Original"
+            display={display}
+            isLast={false}
+          />
+          <ReversalLeg
+            leg={reversalLeg}
+            roleLabel="Reversa"
+            display={display}
+            isLast={true}
+          />
+        </div>
+      ) : null}
+    </>
+  )
+}
+
+function DayCluster({
+  cluster,
+  ...handlers
+}: RowHandlers & { cluster: readonly ReversalGroup[] }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-border">
-      {cluster.map((group: ReversalGroup, index) => {
-        const transaction = group.original
-        const isPair = Boolean(group.reversal)
-        const expanded = isExpanded(transaction.id)
-        const isLastRow = index === cluster.length - 1
-
-        return (
-          <div
-            key={transaction.id}
-            className={cn(!isLastRow && "border-b border-border/60")}
-          >
-            <TransactionMovementRow
-              transaction={transaction}
-              categories={categories}
-              display={display}
-              partial={group.isPartial}
-              paired={isPair}
-              showChevron={isPair}
-              trailing={
-                group.isOrphan && transaction.linkedTransactionId ? (
-                  <OrphanOriginalLink
-                    transactionId={transaction.linkedTransactionId}
-                  />
-                ) : undefined
-              }
-              onPress={
-                isPair ? () => onToggleExpanded(transaction.id) : undefined
-              }
-              href={
-                isPair
-                  ? undefined
-                  : APP_ROUTES.app.financeTransaction(transaction.id)
-              }
-            />
-            {isPair && group.reversal && expanded ? (
-              <div className="flex flex-col gap-1 px-2 pb-2">
-                <ReversalLeg
-                  leg={transaction}
-                  roleLabel="Original"
-                  display={display}
-                  isLast={false}
-                />
-                <ReversalLeg
-                  leg={group.reversal}
-                  roleLabel="Reversa"
-                  display={display}
-                  isLast={true}
-                />
-              </div>
-            ) : null}
-          </div>
-        )
-      })}
+      {cluster.map((group, index) => (
+        <div
+          key={group.original.id}
+          className={cn(
+            index < cluster.length - 1 && "border-b border-border/60"
+          )}
+        >
+          <DayClusterRow group={group} {...handlers} />
+        </div>
+      ))}
     </div>
   )
 }
@@ -114,6 +160,7 @@ export function MonthDay({
   day,
   categories,
   display,
+  selection,
   isExpanded,
   onToggleExpanded,
 }: MonthDayProps) {
@@ -141,6 +188,7 @@ export function MonthDay({
             cluster={cluster}
             categories={categories}
             display={display}
+            selection={selection}
             isExpanded={isExpanded}
             onToggleExpanded={onToggleExpanded}
           />

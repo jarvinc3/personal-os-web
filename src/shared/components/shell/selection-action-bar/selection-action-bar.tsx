@@ -33,6 +33,8 @@ export type SelectionActionBarProps = {
   actions: readonly SelectionAction[]
   /** Sale del modo selección y vacía la selección. */
   onClear: () => void
+  /** Bloquea la salida mientras una tanda está en curso. */
+  clearDisabled?: boolean
 }
 
 /**
@@ -46,6 +48,7 @@ export function SelectionActionBar({
   selection,
   actions,
   onClear,
+  clearDisabled = false,
 }: SelectionActionBarProps) {
   const reduceMotion = useReducedMotion() === true
   const duration = reduceMotion ? 0 : 0.2
@@ -100,6 +103,7 @@ export function SelectionActionBar({
                 variant="ghost"
                 size="icon-sm"
                 aria-label="Salir de la selección"
+                disabled={clearDisabled}
                 onClick={onClear}
               >
                 <XIcon aria-hidden="true" />
