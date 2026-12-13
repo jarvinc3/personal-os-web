@@ -25,11 +25,15 @@ export async function proxy(request: NextRequest) {
   request.headers.set(CSP_NONCE_HEADER, nonce)
   request.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
 
-  const { pathname } = request.nextUrl
+  const { pathname, search } = request.nextUrl
   const { response, claims } = await updateSession(request)
   response.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
 
-  const targetPath = resolveRouteRedirect(pathname, Boolean(claims))
+  const targetPath = resolveRouteRedirect({
+    pathname,
+    search,
+    hasUser: Boolean(claims),
+  })
   if (!targetPath) {
     return response
   }

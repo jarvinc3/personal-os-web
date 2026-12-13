@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { resolveCallbackRedirectTarget } from "./callback-redirect.ts"
+import {
+  resolveCallbackRedirectTarget,
+  resolveLoginNextTarget,
+} from "./auth-redirect.ts"
 
 const ORIGIN = "https://app.personal-os.test"
 
@@ -57,5 +60,47 @@ describe("resolveCallbackRedirectTarget", () => {
   it("rejects a non-http scheme", () => {
     assert.equal(resolve("javascript:alert(1)"), "/home")
     assert.equal(resolve("data:text/html,<h1>x</h1>"), "/home")
+  })
+})
+
+describe("resolveLoginNextTarget", () => {
+  function login(next: string | null): string {
+    return resolveLoginNextTarget({ next, origin: ORIGIN })
+  }
+
+  it("vuelve a la vista interna que se había pedido", () => {
+    assert.equal(login("/finance/transactions"), "/finance/transactions")
+    assert.equal(login("/settings/ai"), "/settings/ai")
+    assert.equal(login("/finance/cash/acc-1"), "/finance/cash/acc-1")
+  })
+
+  it("conserva la query de la vista pedida", () => {
+    assert.equal(
+      login("/finance/transactions?tab=pending"),
+      "/finance/transactions?tab=pending"
+    )
+  })
+
+  it("sin destino cae en Inicio", () => {
+    assert.equal(login(null), "/home")
+    assert.equal(login(""), "/home")
+  })
+
+  it("no sale de la app con otro origen, doble barra ni barra invertida", () => {
+    assert.equal(login("https://otro-dominio.test/x"), "/home")
+    assert.equal(login("//otro-dominio.test/x"), "/home")
+    assert.equal(login("\\otro-dominio.test"), "/home")
+  })
+
+  it("no vuelve a una pantalla de acceso", () => {
+    assert.equal(login("/login"), "/home")
+    assert.equal(login("/verify-email?email=a%40b.test"), "/home")
+    assert.equal(login("/auth/callback?code=1"), "/home")
+    assert.equal(login("/"), "/home")
+  })
+
+  it("una ruta que ya no existe cae en Inicio", () => {
+    assert.equal(login("/settings/no-existe"), "/home")
+    assert.equal(login("/finance/transactions/abc/extra"), "/home")
   })
 })

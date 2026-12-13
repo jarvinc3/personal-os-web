@@ -35,6 +35,13 @@ export const APP_ROUTES = {
     settingsPrivacy: "/settings/privacy",
     settingsModules: "/settings/modules",
     settingsWipeData: "/settings/wipe-data",
+    // Ajustes de cada módulo: son páginas propias, no una sola con el módulo en
+    // la URL. `settingsModuleHref` arma la ruta del módulo que se pide.
+    settingsAgenda: "/settings/agenda",
+    settingsFinance: "/settings/finance",
+    settingsHealth: "/settings/health",
+    settingsProjects: "/settings/projects",
+    settingsSubscriptions: "/settings/subscriptions",
     help: "/help",
     helpGlossary: "/help/glossary",
     helpGuides: "/help/guides",
@@ -48,6 +55,7 @@ export const APP_ROUTES = {
     intelligence: "/intelligence",
     intelligenceKnowledge: "/intelligence/knowledge",
     intelligenceAdminRoles: "/intelligence/admin/roles",
+    intelligenceRoles: "/intelligence/roles",
     intelligenceAdminKnowledge: "/intelligence/admin/knowledge",
     finance: "/finance",
     financeOverview: "/finance/overview",

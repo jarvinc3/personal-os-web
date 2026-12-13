@@ -9,6 +9,7 @@ import {
   hydrateAuthUser,
   PROFILE_QUERY_KEY,
 } from "@/src/modules/auth/lib/hydrate-auth-user"
+import { loginNextTarget } from "@/src/modules/auth/lib/auth-redirect"
 import { revokeAuthSession } from "@/src/modules/auth/lib/revoke-auth-session"
 import { supabaseAuthService } from "@/src/modules/auth/services/supabase-auth.service"
 import type {
@@ -56,7 +57,7 @@ export function useAuth() {
         text1: "Sesión iniciada",
         text2: "Bienvenido de nuevo",
       })
-      router.push(APP_ROUTES.app.home)
+      router.push(loginNextTarget())
     },
     onError: (error) => {
       if (isProfileUnavailableFailure(error)) {
@@ -74,7 +75,7 @@ export function useAuth() {
       supabaseAuthService.register(payload),
     onSuccess: async (payload) => {
       await applySessionWithProfile(payload)
-      router.push(APP_ROUTES.app.home)
+      router.push(loginNextTarget())
     },
     onError: (error, variables) => {
       const action = resolveRegisterFailure(error, variables.email)
@@ -95,7 +96,9 @@ export function useAuth() {
 
   const loginWithGoogleMutation = useMutation({
     mutationFn: (options?: { next?: string }) =>
-      supabaseAuthService.loginWithGoogle?.(options) ?? Promise.resolve(),
+      supabaseAuthService.loginWithGoogle?.({
+        next: options?.next ?? loginNextTarget(),
+      }) ?? Promise.resolve(),
     onError: (error) => {
       appToast.error({
         text1: "No se pudo iniciar el flujo con Google",

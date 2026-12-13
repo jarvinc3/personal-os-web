@@ -1,13 +1,13 @@
 "use client"
 
 import { useAuth, useAuthGuard } from "@/src/modules/auth"
+import { loginNextTarget } from "@/src/modules/auth/lib/auth-redirect"
 import { AuthPageHeader } from "@/src/modules/auth/components/auth-page-header"
 import { DesktopAuthEntry } from "@/src/modules/auth/components/desktop-auth-entry"
 import { MobileAuthEntry } from "@/src/modules/auth/components/mobile-auth-entry"
 import { WelcomePagination } from "@/src/modules/auth/components/welcome-pagination"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { appAssets } from "@/src/shared/constants/app-assets"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { Suspense, useEffect } from "react"
@@ -23,7 +23,7 @@ function LoginScreenBody() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      router.replace(APP_ROUTES.app.home)
+      router.replace(loginNextTarget())
     }
   }, [isAuthenticated, router])
 
