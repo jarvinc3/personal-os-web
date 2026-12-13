@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.121.1",
+    highlights: [
+      "Sin cambios visibles: la app ya reconoce el borrado definitivo que publica el servidor, sin usarlo todavía en ninguna pantalla.",
+    ],
+  },
+  {
     version: "0.121.0",
     highlights: [
       "Al elegir varios cobros aparece una barra flotante que dice cuántos llevas, cuánto falta y ofrece «Compartir», con el mismo estilo de la barra de pestañas.",

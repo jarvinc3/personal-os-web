@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.121.1] - 2026-12-13
+
+### Cambiado
+
+- El contrato versionado del API sigue al back: los seis `DELETE` de Finanzas aceptan `?permanent=true` y `DeleteResponseDto.undoId` pasa a opcional, con los tipos regenerados en `src/config/api-contract/api-schema.ts`. La app todavía no envía el parámetro, así que borrar y deshacer se comportan igual (#744).
+
 ## [0.121.0] - 2026-12-13
 
 ### Agregado
