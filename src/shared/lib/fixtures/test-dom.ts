@@ -125,6 +125,12 @@ function installBrowserGlobals(window: DOMWindow): void {
     cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
     ResizeObserver: window.ResizeObserver,
     IntersectionObserver: window.IntersectionObserver,
+    // Los menús y los popovers de Base UI miden el disparador y cancelan con
+    // `AbortSignal`: ambos tienen que ser los de jsdom, no los de Node.
+    DOMRect: window.DOMRect,
+    DOMRectReadOnly: window.DOMRectReadOnly,
+    AbortSignal: window.AbortSignal,
+    AbortController: window.AbortController,
   }
 
   for (const [key, value] of Object.entries(globalValues)) {

@@ -1,3 +1,5 @@
+import { rowContextMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/listas/row-context-menu"
+
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
 export const listasDocs: readonly GalleryComponentMeta[] = [
@@ -234,4 +236,5 @@ import { InboxIcon } from "lucide-react"
       },
     ],
   },
+  rowContextMenuDoc,
 ]

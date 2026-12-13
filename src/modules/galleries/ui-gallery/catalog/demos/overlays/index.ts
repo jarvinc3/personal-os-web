@@ -27,6 +27,11 @@ import {
   sidebarVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/sidebar"
 
+import {
+  contextMenuDemos,
+  contextMenuVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/context-menu"
+
 import type {
   GalleryDemoMap,
   GalleryVariantDemoMap,
@@ -40,6 +45,7 @@ export const overlaysDemoMap: GalleryDemoMap = {
   "dropdown-menu": dropdownMenuDemos,
   tooltip: tooltipDemos,
   sidebar: sidebarDemos,
+  "context-menu": contextMenuDemos,
 }
 
 export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
@@ -50,4 +56,5 @@ export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
   "dropdown-menu": dropdownMenuVariantDemos,
   tooltip: tooltipVariantDemos,
   sidebar: sidebarVariantDemos,
+  "context-menu": contextMenuVariantDemos,
 }

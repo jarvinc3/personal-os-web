@@ -5,6 +5,7 @@ import { popoverDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/o
 import { dropdownMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/dropdown-menu"
 import { tooltipDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/tooltip"
 import { sidebarDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/sidebar"
+import { contextMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/context-menu"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
@@ -16,4 +17,5 @@ export const overlaysDocs: readonly GalleryComponentMeta[] = [
   dropdownMenuDoc,
   tooltipDoc,
   sidebarDoc,
+  contextMenuDoc,
 ]

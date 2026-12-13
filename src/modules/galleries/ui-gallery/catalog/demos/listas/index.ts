@@ -13,6 +13,11 @@ import {
   avatarVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/listas/avatar"
 
+import {
+  rowContextMenuDemos,
+  rowContextMenuVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/listas/row-context-menu"
+
 import type {
   GalleryDemoMap,
   GalleryVariantDemoMap,
@@ -23,6 +28,7 @@ export const listasDemoMap: GalleryDemoMap = {
   marker: markerDemos,
   accordion: accordionDemos,
   avatar: avatarDemos,
+  "row-context-menu": rowContextMenuDemos,
 }
 
 export const listasVariantDemoMap: GalleryVariantDemoMap = {
@@ -30,4 +36,5 @@ export const listasVariantDemoMap: GalleryVariantDemoMap = {
   marker: markerVariantDemos,
   accordion: accordionVariantDemos,
   avatar: avatarVariantDemos,
+  "row-context-menu": rowContextMenuVariantDemos,
 }
