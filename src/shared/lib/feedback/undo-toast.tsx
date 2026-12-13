@@ -4,7 +4,7 @@ import { Undo2Icon } from "lucide-react"
 
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
-/** Success toast with a "Deshacer" action that runs the restore call. */
+/** Aviso con «Deshacer» para lo que se puede revertir. */
 export function showUndoToast(text1: string, onUndo: () => void) {
   appToast.success({
     text1,

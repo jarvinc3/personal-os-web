@@ -4,7 +4,7 @@ import { ScaleIcon } from "lucide-react"
 
 import { ReconciliationHistoryList } from "@/src/modules/finance/reconciliation/components/reconciliation-history-list"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import type { ReconciliationTarget } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import {
   useDeleteReconciliation,

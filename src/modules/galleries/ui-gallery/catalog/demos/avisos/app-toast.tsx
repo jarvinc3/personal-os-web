@@ -5,7 +5,7 @@ import {
   TriangleAlertIcon,
 } from "lucide-react"
 
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { Button } from "@/src/shared/components/ui/button"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
