@@ -9,18 +9,15 @@ const APP_DIRECTORY = join(process.cwd(), "app", "(app)")
 /** Un identificador cualquiera: cualquier segmento sirve en una ruta propia. */
 const ANY_ID = "abc123"
 
-function pageRoutes(directory: string, routes: string[]): string[] {
-  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+function pageRoutes(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const path = join(directory, entry.name)
     if (entry.isDirectory()) {
-      pageRoutes(path, routes)
-      continue
+      return pageRoutes(path)
     }
-    if (entry.name === "page.tsx") {
-      routes.push(routeOf(directory))
-    }
-  }
-  return routes
+
+    return entry.name === "page.tsx" ? [routeOf(directory)] : []
+  })
 }
 
 function routeOf(directory: string): string {
@@ -34,7 +31,7 @@ function routeOf(directory: string): string {
 
 describe("isKnownAppPath", () => {
   it("reconoce cada pantalla que existe en app/(app)", () => {
-    const routes = pageRoutes(APP_DIRECTORY, [])
+    const routes = pageRoutes(APP_DIRECTORY)
 
     assert.ok(routes.length > 0)
     for (const route of routes) {

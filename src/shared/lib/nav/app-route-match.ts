@@ -18,24 +18,22 @@ function buildRoute(value: (...segments: string[]) => string): string {
   return value(...Array.from({ length: value.length }, () => ROUTE_PROBE))
 }
 
-function collectRoutes(value: unknown, routes: string[]): void {
+function collectRoutes(value: unknown): string[] {
   if (typeof value === "string") {
-    routes.push(value)
-    return
+    return [value]
   }
 
   if (typeof value === "function") {
     // `APP_ROUTES` solo guarda constructores que juntan segmentos de una ruta.
     const builder = value as (...segments: string[]) => string
-    routes.push(buildRoute(builder))
-    return
+    return [buildRoute(builder)]
   }
 
   if (value && typeof value === "object") {
-    for (const nested of Object.values(value)) {
-      collectRoutes(nested, routes)
-    }
+    return Object.values(value).flatMap(collectRoutes)
   }
+
+  return []
 }
 
 function routePattern(route: string): RegExp {
@@ -49,11 +47,7 @@ function routePattern(route: string): RegExp {
   return new RegExp(`^${segments.join("/")}/?$`)
 }
 
-const KNOWN_ROUTE_PATTERNS = (() => {
-  const routes: string[] = []
-  collectRoutes(APP_ROUTES, routes)
-  return routes.map(routePattern)
-})()
+const KNOWN_ROUTE_PATTERNS = collectRoutes(APP_ROUTES).map(routePattern)
 
 /**
  * Si la ruta existe en la app: se compara con las rutas declaradas en
