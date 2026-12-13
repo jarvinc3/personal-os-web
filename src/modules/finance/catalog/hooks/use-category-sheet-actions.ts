@@ -18,7 +18,7 @@ import type { FinanceCategory } from "@/src/modules/finance/shared/types/entitie
 import type { CategoryFormValues } from "@/src/modules/finance/catalog/lib/category-form"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 
 export function useCategorySheetActions({
   category,

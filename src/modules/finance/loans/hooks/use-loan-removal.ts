@@ -1,7 +1,7 @@
 "use client"
 
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import {
   LOAN_LIST_QUERY_KEYS,
   loanInstallmentsQueryKey,

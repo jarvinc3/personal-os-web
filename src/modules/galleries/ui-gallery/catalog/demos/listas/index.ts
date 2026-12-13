@@ -12,6 +12,10 @@ import {
   avatarDemos,
   avatarVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/listas/avatar"
+import {
+  swipeActionRowDemos,
+  swipeActionRowVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/listas/swipe-action-row"
 
 import {
   rowContextMenuDemos,
@@ -29,6 +33,7 @@ export const listasDemoMap: GalleryDemoMap = {
   accordion: accordionDemos,
   avatar: avatarDemos,
   "row-context-menu": rowContextMenuDemos,
+  "swipe-action-row": swipeActionRowDemos,
 }
 
 export const listasVariantDemoMap: GalleryVariantDemoMap = {
@@ -37,4 +42,5 @@ export const listasVariantDemoMap: GalleryVariantDemoMap = {
   accordion: accordionVariantDemos,
   avatar: avatarVariantDemos,
   "row-context-menu": rowContextMenuVariantDemos,
+  "swipe-action-row": swipeActionRowVariantDemos,
 }

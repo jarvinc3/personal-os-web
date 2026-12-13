@@ -24,7 +24,7 @@ import {
   budgetTransactionsQueryKey,
 } from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,

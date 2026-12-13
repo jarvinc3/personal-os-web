@@ -1,4 +1,5 @@
 import { rowContextMenuDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/listas/row-context-menu"
+import { swipeActionRowDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/listas/swipe-action-row"
 
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
@@ -237,4 +238,5 @@ import { InboxIcon } from "lucide-react"
     ],
   },
   rowContextMenuDoc,
+  swipeActionRowDoc,
 ]

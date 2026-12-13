@@ -1,6 +1,6 @@
 "use client"
 
-import { showUndoToast } from "@/src/modules/finance/shared/components/undo-toast"
+import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import {
   useDismissMerchantDuplicate,
