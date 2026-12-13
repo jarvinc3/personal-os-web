@@ -6,6 +6,10 @@ import type {
   CreateCardBody,
 } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { cardsQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
 import { FINANCE_CARDS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceCard,
@@ -80,7 +84,10 @@ export function useUnarchiveCard() {
 
 export function useDeleteCard() {
   return useMutation({
-    mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.CARD(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.CARD(id), permanent })
+      ),
   })
 }
 

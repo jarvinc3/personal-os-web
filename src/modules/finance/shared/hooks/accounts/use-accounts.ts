@@ -2,6 +2,10 @@
 
 import { apiDelete, apiPatch, apiPost } from "@/src/config/api-client"
 import type { CreateAccountBody } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
+import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
 import { accountsQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   FINANCE_ACCOUNTS_QUERY_KEY,
@@ -78,7 +82,10 @@ export function useUnarchiveAccount() {
 
 export function useDeleteAccount() {
   return useMutation({
-    mutationFn: (id: string) => apiDelete(API_ENDPOINTS.FINANCE.ACCOUNT(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.ACCOUNT(id), permanent })
+      ),
   })
 }
 

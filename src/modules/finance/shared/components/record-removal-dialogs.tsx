@@ -1,5 +1,6 @@
 "use client"
 
+import { PermanentDeletionDialog } from "@/src/modules/finance/shared/components/permanent-deletion-dialog"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -29,6 +30,7 @@ export type RecordRemovalDialogsProps = {
   deleteDescription: ReactNode
   deleteDialog: RecordRemovalDialog
   archiveDialog?: RecordRemovalDialog
+  permanentDeleteDialog?: RecordRemovalDialog
 }
 
 export function RecordRemovalDialogs({
@@ -36,6 +38,7 @@ export function RecordRemovalDialogs({
   deleteDescription,
   deleteDialog,
   archiveDialog,
+  permanentDeleteDialog,
 }: RecordRemovalDialogsProps) {
   return (
     <>
@@ -87,6 +90,10 @@ export function RecordRemovalDialogs({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      {permanentDeleteDialog ? (
+        <PermanentDeletionDialog name={name} dialog={permanentDeleteDialog} />
+      ) : null}
 
       {archiveDialog ? (
         <AlertDialog

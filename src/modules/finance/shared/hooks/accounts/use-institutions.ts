@@ -13,6 +13,10 @@ import {
 } from "./use-balance-sheet"
 import { institutionsQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
+  type DeletionRequest,
+  deletionPath,
+} from "@/src/modules/finance/shared/lib/query/permanent-deletion"
+import {
   FINANCE_ACCOUNTS_QUERY_KEY,
   FINANCE_CARDS_QUERY_KEY,
   FINANCE_INSTITUTIONS_QUERY_KEY,
@@ -95,8 +99,10 @@ export function useUploadInstitutionLogo() {
 
 export function useDeleteInstitution() {
   return useMutation({
-    mutationFn: (id: string) =>
-      apiDelete(API_ENDPOINTS.FINANCE.INSTITUTION(id)),
+    mutationFn: ({ id, permanent }: DeletionRequest) =>
+      apiDelete(
+        deletionPath({ path: API_ENDPOINTS.FINANCE.INSTITUTION(id), permanent })
+      ),
   })
 }
 

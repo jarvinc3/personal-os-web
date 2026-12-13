@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.122.0] - 2026-12-13
+
+### Agregado
+
+- Cuando un borrado supera el límite de la papelera, la app avisa con un diálogo de que no se eliminó nada y de que continuar no se podrá restaurar; al confirmar, repite el borrado definitivo sin papelera. Cubre cuentas, tarjetas, instituciones, comercios, categorías y movimientos, y se puede confirmar o cancelar con el teclado (#732).
+
 ## [0.121.1] - 2026-12-13
 
 ### Cambiado

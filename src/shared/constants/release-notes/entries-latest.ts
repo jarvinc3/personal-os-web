@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.122.0",
+    highlights: [
+      "Si un borrado es demasiado grande para la papelera, la app te avisa y te deja confirmar el borrado definitivo: continuar no se puede restaurar, y cancelar no borra nada.",
+      "Vale para cuentas, tarjetas, instituciones, comercios, categorías y movimientos, y se confirma o se cancela con el teclado.",
+    ],
+  },
+  {
     version: "0.121.1",
     highlights: [
       "Sin cambios visibles: la app ya reconoce el borrado definitivo que publica el servidor, sin usarlo todavía en ninguna pantalla.",
@@ -284,18 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
       "Un mes sin movimientos lo dice sobre la imagen del mes.",
       "Las pestañas de Planificación se anuncian con su nombre aunque en móvil solo se vea el icono.",
-    ],
-  },
-  {
-    version: "0.100.10",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
-    ],
-  },
-  {
-    version: "0.100.9",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
     ],
   },
 ]

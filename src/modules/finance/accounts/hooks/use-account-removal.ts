@@ -1,6 +1,7 @@
 "use client"
 
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { useRecordDeletion } from "@/src/modules/finance/shared/hooks/deletion/use-record-deletion"
 import {
   FINANCE_POSITION_LIST_QUERY_KEYS,
   instrumentHistoryQueryKey,
@@ -39,6 +40,38 @@ export function useAccountRemoval({
   const unarchiveAccount = useUnarchiveAccount()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const deletion = useRecordDeletion({
+    closeDeleteDialog: () => setDeleteOpen(false),
+    deleteRecord: async (permanent) => {
+      if (!account) {
+        throw new Error("No hay cuenta que eliminar")
+      }
+      await deleteAccount.mutateAsync({ id: account.id, permanent })
+      return account
+    },
+    onDeleted: async (deletedAccount, permanent) => {
+      await afterEntityDeleted({
+        queryClient,
+        replace: (href) => router.replace(href),
+        detailKeys: [
+          instrumentHistoryQueryKey({ kind: "account", id: deletedAccount.id }),
+        ],
+        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
+        href: APP_ROUTES.app.financeProducts,
+      })
+      if (permanent) {
+        appToast.success({ text1: "Cuenta eliminada" })
+        return
+      }
+      showUndoToast("Cuenta borrada", () =>
+        restoreAccount.mutate(deletedAccount.id, {
+          onError: (error) =>
+            appToast.error({ text1: financeErrorMessage(error) }),
+        })
+      )
+    },
+    onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
+  })
 
   async function onArchive() {
     if (!account) {
@@ -60,42 +93,11 @@ export function useAccountRemoval({
     }
   }
 
-  async function onDelete() {
-    if (!account) {
-      return
-    }
-    try {
-      const deletedAccountId = account.id
-      await deleteAccount.mutateAsync(deletedAccountId)
-      setDeleteOpen(false)
-      await afterEntityDeleted({
-        queryClient,
-        replace: (href) => router.replace(href),
-        detailKeys: [
-          instrumentHistoryQueryKey({
-            kind: "account",
-            id: deletedAccountId,
-          }),
-        ],
-        listKeys: FINANCE_POSITION_LIST_QUERY_KEYS,
-        href: APP_ROUTES.app.financeProducts,
-      })
-      showUndoToast("Cuenta borrada", () =>
-        restoreAccount.mutate(deletedAccountId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
   const deleteDialog: RecordRemovalDialog = {
     open: deleteOpen,
     onOpenChange: setDeleteOpen,
     pending: deleteAccount.isPending,
-    onConfirm: onDelete,
+    onConfirm: deletion.confirmDelete,
   }
   const archiveDialog: RecordRemovalDialog = {
     open: archiveOpen,
@@ -105,7 +107,12 @@ export function useAccountRemoval({
   }
 
   return {
-    dialogs: { name: account?.name ?? "", deleteDialog, archiveDialog },
+    dialogs: {
+      name: account?.name ?? "",
+      deleteDialog,
+      archiveDialog,
+      permanentDeleteDialog: deletion.permanentDialog,
+    },
     busy: archiveAccount.isPending || deleteAccount.isPending,
     requestDelete() {
       setDeleteOpen(true)

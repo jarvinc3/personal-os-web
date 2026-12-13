@@ -3,6 +3,7 @@
 import { SaveIcon, TrashIcon, XIcon } from "lucide-react"
 
 import { CategoryPickerSheet } from "@/src/modules/finance/shared/components/pickers/category-picker-sheet"
+import { PermanentDeletionDialog } from "@/src/modules/finance/shared/components/permanent-deletion-dialog"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import {
   FINANCE_CATEGORY_TYPE_LABEL,
@@ -146,7 +147,11 @@ export function CategorySheet({
           isDeleting={actions.isDeleting}
           categoryName={category?.name ?? "esta categoría"}
           onOpenChange={actions.setConfirmOpen}
-          onDelete={() => void actions.onDelete()}
+          onDelete={actions.onDelete}
+        />
+        <PermanentDeletionDialog
+          name={category?.name ?? "esta categoría"}
+          dialog={actions.permanentDialog}
         />
         <CategoryPickerSheet
           open={sheet.picker === "parent"}
