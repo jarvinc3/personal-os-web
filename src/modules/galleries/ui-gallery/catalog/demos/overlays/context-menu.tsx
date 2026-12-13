@@ -14,7 +14,6 @@ import type {
   GalleryVariantGroupDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
-/** La card de ejemplo: lo que se mantiene presionado. */
 function MenuCard({ title, caption }: { title: string; caption: string }) {
   return (
     <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-3 shadow-sm">

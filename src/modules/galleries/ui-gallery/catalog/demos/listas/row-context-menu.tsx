@@ -26,7 +26,6 @@ const DELETE_ACTION: RowContextAction = {
   onSelect: () => simulatedTap("Eliminar el cobro"),
 }
 
-/** La card de ejemplo: lo que se mantiene presionado. */
 function DemoCard() {
   return (
     <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-3 shadow-sm">
