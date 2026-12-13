@@ -15,12 +15,20 @@ Montado en raíz (`AuthBootstrapProvider` → `useAuthBootstrap`):
 
 | Flujo                                    | Resultado                                                               |
 | ---------------------------------------- | ----------------------------------------------------------------------- |
-| Login OK                                 | Hidrata perfil → toast → `/home`                                        |
-| Registro con sesión inmediata            | Igual, `/home`                                                          |
+| Login OK                                 | Hidrata perfil → toast → la vista pedida (`next`) o `/home`             |
+| Registro con sesión inmediata            | Igual: la vista pedida (`next`) o `/home`                               |
 | Registro pendiente de email              | code `REGISTER_PENDING_VERIFICATION` → `/verify-email?email=`           |
 | Perfil backend inválido o error HTTP/red | `BackendProfileUnavailableError` → `revokeAuthSession`; no entra al app |
 
 Google: `loginWithGoogle({ next })` → redirect IdP → `GET /auth/callback?code&next=`. `next` se usa tal cual en el redirect post-exchange (p. ej. `/settings` en delete). Sin `code` o error de exchange → `/login`.
+
+## Volver a la vista pedida
+
+Un enlace a una vista interna sin sesión no se pierde. La guarda manda a `/login?next=<ruta>` y el login devuelve a esa ruta, con correo y contraseña, registro o Google.
+
+- El `next` se lee de la URL al iniciar sesión (`loginNextTarget`), no con `useSearchParams`: así el formulario sigue saliendo completo en el HTML (#345).
+- Solo se acepta una ruta propia del mismo origen, que esté detrás de la sesión y que exista en `app/` (`resolveLoginNextTarget` en `auth-redirect.ts` + `isKnownAppPath`). Con otro origen, `//`, `\`, una pantalla de acceso o una ruta que ya no existe se entra a `/home`.
+- `/login` abierto a mano, sin `next`, entra a `/home`.
 
 El formulario se pinta desde el HTML: la pantalla no lee la URL y los sheets de móvil viven en su propio `Suspense` con `useSheetParam`. Mientras React hidrata, campos y botones están deshabilitados y el botón principal dice «Preparando…» (`useHydrated` + `resolveAuthFormGate`); antes el formulario no existía en el primer pintado y un clic en ese hueco se perdía sin error (#345). `LoginForm` y `RegisterForm` son `<form>` reales con `type="submit"`, así Enter envía desde la contraseña y el correo solo mueve el foco a la contraseña.
 
@@ -61,7 +69,8 @@ Evidencia: `password-recovery.ts`, `use-password-recovery.ts`, `forgot-password-
 
 ## Criterios
 
-- `AC-AUTH-001` — Given JWT válido y fila `users`, When login, Then store tiene `user.profile` y navegación a `/home`.
+- `AC-AUTH-001` — Given JWT válido y fila `users`, When login, Then store tiene `user.profile` y navegación a la vista pedida (`next`) o a `/home`.
+- `AC-AUTH-005` — Given un `next` que sale de la app o apunta a una ruta que no existe, When login, Then navegación a `/home`.
 - `AC-AUTH-002` — Given 401 del API sin `suppressUnauthorizedEvent`, When `apiGet`/`apiPost`, Then sign-out + toast “Sesión expirada”.
 - `AC-AUTH-003` — Given `/users/me` 404/4xx/5xx o body sin `id`+`email`, When hidratar, Then no queda sesión de app.
 - `AC-AUTH-004` — Given el HTML de `/login` antes de hidratar, When el usuario intenta escribir o enviar, Then los controles están deshabilitados y el envío no se pierde en silencio.

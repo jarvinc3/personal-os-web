@@ -1,5 +1,5 @@
 import { createSupabaseServerClient } from "@/src/config/supabase/server"
-import { resolveCallbackRedirectTarget } from "@/src/modules/auth/lib/callback-redirect"
+import { resolveCallbackRedirectTarget } from "@/src/modules/auth/lib/auth-redirect"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { NextResponse } from "next/server"
 

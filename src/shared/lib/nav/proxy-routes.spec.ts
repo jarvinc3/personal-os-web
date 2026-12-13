@@ -3,37 +3,64 @@ import { describe, it } from "node:test"
 
 import { isProtectedAppPath, resolveRouteRedirect } from "./proxy-routes.ts"
 
+const LOGIN = "/login"
+
+function redirect(
+  pathname: string,
+  hasUser: boolean,
+  search = ""
+): string | null {
+  return resolveRouteRedirect({ pathname, search, hasUser })
+}
+
+function loginHref(next: string): string {
+  return `${LOGIN}?next=${encodeURIComponent(next)}`
+}
+
 describe("resolveRouteRedirect", () => {
   it("sends the root to login without a session", () => {
-    assert.equal(resolveRouteRedirect("/", false), "/login")
+    assert.equal(redirect("/", false), "/login")
   })
 
   it("sends the root to home with a session", () => {
-    assert.equal(resolveRouteRedirect("/", true), "/home")
+    assert.equal(redirect("/", true), "/home")
   })
 
   it("bounces the login screen to home when a session exists", () => {
-    assert.equal(resolveRouteRedirect("/login", true), "/home")
-    assert.equal(resolveRouteRedirect("/login", false), null)
+    assert.equal(redirect("/login", true), "/home")
+    assert.equal(redirect("/login", false), null)
   })
 
-  it("sends protected routes to login without a session", () => {
-    assert.equal(resolveRouteRedirect("/home", false), "/login")
-    assert.equal(resolveRouteRedirect("/finance/transactions", false), "/login")
-    assert.equal(resolveRouteRedirect("/settings/profile", false), "/login")
-    assert.equal(resolveRouteRedirect("/agenda", false), "/login")
-    assert.equal(resolveRouteRedirect("/intelligence", false), "/login")
+  it("sends protected routes to login without a session, con la vista pedida", () => {
+    assert.equal(redirect("/home", false), loginHref("/home"))
     assert.equal(
-      resolveRouteRedirect("/intelligence/admin/roles", false),
-      "/login"
+      redirect("/finance/transactions", false),
+      loginHref("/finance/transactions")
+    )
+    assert.equal(
+      redirect("/settings/profile", false),
+      loginHref("/settings/profile")
+    )
+    assert.equal(redirect("/agenda", false), loginHref("/agenda"))
+    assert.equal(redirect("/intelligence", false), loginHref("/intelligence"))
+    assert.equal(
+      redirect("/intelligence/admin/roles", false),
+      loginHref("/intelligence/admin/roles")
+    )
+  })
+
+  it("guarda la query de la vista pedida en el login", () => {
+    assert.equal(
+      redirect("/finance/transactions", false, "?tab=pending"),
+      loginHref("/finance/transactions?tab=pending")
     )
   })
 
   it("leaves protected routes and public routes untouched", () => {
-    assert.equal(resolveRouteRedirect("/home", true), null)
-    assert.equal(resolveRouteRedirect("/verify-email", false), null)
-    assert.equal(resolveRouteRedirect("/verify-email", true), null)
-    assert.equal(resolveRouteRedirect("/unknown", false), null)
+    assert.equal(redirect("/home", true), null)
+    assert.equal(redirect("/verify-email", false), null)
+    assert.equal(redirect("/verify-email", true), null)
+    assert.equal(redirect("/unknown", false), null)
   })
 })
 

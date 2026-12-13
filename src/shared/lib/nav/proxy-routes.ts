@@ -20,15 +20,26 @@ export function isProtectedAppPath(pathname: string): boolean {
   )
 }
 
+/** Login que recuerda la vista pedida: la guarda no se la puede quedar. */
+function loginHrefFor(pathname: string, search: string): string {
+  const next = `${pathname}${search}`
+  return `${APP_ROUTES.auth.login}?next=${encodeURIComponent(next)}`
+}
+
 /**
  * Ruta a la que `proxy.ts` debe mandar una petición, o `null` si sigue su
  * curso. Sin sesión, `/` va a `/login`; con sesión, `/` y `/login` van a
- * `/home`; las rutas protegidas sin sesión van a `/login`.
+ * `/home`; una ruta protegida sin sesión va a `/login` con `next`.
  */
-export function resolveRouteRedirect(
-  pathname: string,
+export function resolveRouteRedirect({
+  pathname,
+  search = "",
+  hasUser,
+}: {
+  pathname: string
+  search?: string
   hasUser: boolean
-): string | null {
+}): string | null {
   if (pathname === APP_ROUTES.root) {
     return hasUser ? APP_ROUTES.app.home : APP_ROUTES.auth.login
   }
@@ -38,7 +49,7 @@ export function resolveRouteRedirect(
   }
 
   if (isProtectedAppPath(pathname) && !hasUser) {
-    return APP_ROUTES.auth.login
+    return loginHrefFor(pathname, search)
   }
 
   return null
