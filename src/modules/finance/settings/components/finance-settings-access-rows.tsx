@@ -19,7 +19,8 @@ import {
   Tags,
   type LucideIcon,
 } from "lucide-react"
-import { useRouter } from "next/navigation"
+import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
+import Link from "next/link"
 
 const MODULE_ACCENT = getModule("finance").accent
 
@@ -56,8 +57,6 @@ const ACCESS_ROWS: readonly AccessRow[] = [
 ]
 
 export function FinanceSettingsAccessRows() {
-  const router = useRouter()
-
   return (
     <section className="flex flex-col gap-2">
       <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -70,9 +69,7 @@ export function FinanceSettingsAccessRows() {
               key={key}
               variant="plain"
               className="min-h-[52px] px-3 py-3"
-              render={
-                <button type="button" onClick={() => router.push(href)} />
-              }
+              render={<Link href={href} className="relative" />}
             >
               <ItemMedia
                 className="size-9 rounded-md"
@@ -90,6 +87,7 @@ export function FinanceSettingsAccessRows() {
               </ItemContent>
               <ItemActions>
                 <ChevronRightIcon className="size-4.5 text-muted-foreground" />
+                <LinkPendingOverlay />
               </ItemActions>
             </Item>
           ))}

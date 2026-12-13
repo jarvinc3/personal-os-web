@@ -1,31 +1,20 @@
 "use client"
 
+import { GuideMissingState } from "@/src/modules/help/components/guide-missing-state"
 import { HelpRichText } from "@/src/modules/help/components/help-rich-text"
 import { HelpPage } from "@/src/modules/help/components/layout/help-page"
 import { HELP_ACCENT } from "@/src/modules/help/constants/help-ui"
 import { HELP_GUIDES } from "@/src/modules/help/constants/guides"
 import { useHelpBack } from "@/src/modules/help/hooks/use-help-back"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/src/shared/components/ui/empty"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
-import { BookOpenIcon } from "lucide-react"
-import { useRouter } from "next/navigation"
 
 type HelpGuideScreenProps = {
   slug: string
 }
 
 export function HelpGuideScreen({ slug }: HelpGuideScreenProps) {
-  const router = useRouter()
   const guide = HELP_GUIDES.find((item) => item.slug === slug) ?? null
   const back = useHelpBack(APP_ROUTES.app.helpGuides)
 
@@ -42,26 +31,7 @@ export function HelpGuideScreen({ slug }: HelpGuideScreenProps) {
   if (!guide) {
     return (
       <HelpPage>
-        <Empty>
-          <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <BookOpenIcon />
-            </EmptyMedia>
-            <EmptyTitle>Esta guía no existe</EmptyTitle>
-            <EmptyDescription>
-              Puede que haya cambiado de nombre o que el enlace esté incompleto.
-            </EmptyDescription>
-          </EmptyHeader>
-          <EmptyContent>
-            <Button
-              type="button"
-              onClick={() => router.push(APP_ROUTES.app.helpGuides)}
-            >
-              <BookOpenIcon className="size-4 shrink-0" />
-              Ver todas las guías
-            </Button>
-          </EmptyContent>
-        </Empty>
+        <GuideMissingState />
       </HelpPage>
     )
   }
