@@ -4,7 +4,10 @@ import { describe, it } from "node:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
-import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import {
+  DetailHeader,
+  FinanceProgressHero,
+} from "@/src/modules/finance/shared/components/layout/progress-hero"
 
 const LIGHT_ACCENT = "#22C55E"
 const DARK_ACCENT = "#1B4332"
@@ -89,5 +92,34 @@ describe("FinanceProgressHero", () => {
     assert.match(markup, /aria-label="Cobrado en USD"/)
     assert.match(markup, /aria-label="Cobrado en DOP: 25, 25%"/)
     assert.match(markup, /aria-label="Cobrado en USD: 60, 60%"/)
+  })
+})
+
+describe("DetailHeader", () => {
+  function renderDetailHeader(onLightSurface?: boolean): string {
+    return renderToStaticMarkup(
+      createElement(DetailHeader, {
+        media: createElement("span", null, "M"),
+        title: "Ahorros viaje",
+        subtitle: "Ahorros · DOP",
+        onLightSurface,
+      })
+    )
+  }
+
+  it("por defecto pinta el título y el subtítulo en blanco", () => {
+    const markup = renderDetailHeader()
+
+    assert.match(markup, /<h1[^>]*text-white/)
+    assert.match(markup, /text-white\/70/)
+    assert.doesNotMatch(markup, /text-black/)
+  })
+
+  it("sobre un acento claro cambia a negro sin mezclar blanco", () => {
+    const markup = renderDetailHeader(true)
+
+    assert.match(markup, /<h1[^>]*text-black/)
+    assert.match(markup, /<p[^>]*text-black/)
+    assert.doesNotMatch(markup, /text-white/)
   })
 })

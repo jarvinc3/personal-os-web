@@ -1,6 +1,10 @@
 "use client"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
+import {
+  ACCENT_SURFACE_CLASS,
+  accentSurface,
+} from "@/src/modules/finance/shared/components/layout/accent-surface"
 import { DetailHeader } from "@/src/modules/finance/shared/components/layout/progress-hero"
 import { FINANCE_ACCOUNT_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
@@ -8,6 +12,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { GlossaryHelpButton } from "@/src/modules/help"
 import { Label } from "@/src/shared/components/ui/label"
+import { cn } from "@/src/shared/lib/utils"
 
 type AccountDetailHeroProps = {
   account: FinanceAccount
@@ -24,10 +29,16 @@ export function AccountDetailHero({
   monthChip,
   monthTotals,
 }: AccountDetailHeroProps) {
+  const tone = accentSurface(accent)
+  const surface = ACCENT_SURFACE_CLASS[tone]
+
   return (
     <div className="-mx-4 -mt-4 overflow-hidden md:-mx-6">
       <div
-        className="relative overflow-hidden rounded-b-3xl p-4 text-white md:p-6"
+        className={cn(
+          "relative overflow-hidden rounded-b-3xl p-4 md:p-6",
+          surface.strong
+        )}
         style={{
           background: accent,
         }}
@@ -47,19 +58,22 @@ export function AccountDetailHero({
             }
             title={account.name}
             subtitle={`${FINANCE_ACCOUNT_TYPE_LABEL[account.type]} · ${account.currency}`}
+            onLightSurface={tone === "light"}
           />
           <div className="mt-8 flex flex-col gap-1 rounded-xl bg-black/20 px-3 py-2">
             <div className="flex items-center gap-1">
-              <Label className="text-sm text-foreground">Saldo</Label>
-              <GlossaryHelpButton
-                slug="saldo"
-                className="text-white/70 hover:text-white"
-              />
+              <Label className={cn("text-sm", surface.strong)}>Saldo</Label>
+              <GlossaryHelpButton slug="saldo" className={surface.help} />
             </div>
             <p className="text-3xl font-bold tracking-tight tabular-nums">
               {formatFinanceMoney(account.balance, money)}
             </p>
-            <div className="flex items-center justify-between text-sm text-white/70">
+            <div
+              className={cn(
+                "flex items-center justify-between text-sm",
+                surface.muted
+              )}
+            >
               <span>
                 Libre {formatFinanceMoney(account.freeBalance, money)}
               </span>
@@ -70,23 +84,43 @@ export function AccountDetailHero({
           </div>
           <div className="mt-6 grid grid-cols-2 gap-3">
             <div className="rounded-xl bg-black/20 px-3 py-2">
-              <p className="text-[11px] tracking-wide text-white/70 uppercase">
+              <p
+                className={cn(
+                  "text-[11px] tracking-wide uppercase",
+                  surface.muted
+                )}
+              >
                 Ingresos -{monthChip}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[color-mix(in_srgb,var(--success)_42%,white)] tabular-nums">
+              <p
+                className={cn(
+                  "mt-1 text-sm font-semibold tabular-nums",
+                  surface.positive
+                )}
+              >
                 + {formatFinanceMoney(monthTotals.income, money)}
               </p>
             </div>
             <div className="rounded-xl bg-black/20 px-3 py-2">
-              <p className="text-[11px] tracking-wide text-white/70 uppercase">
+              <p
+                className={cn(
+                  "text-[11px] tracking-wide uppercase",
+                  surface.muted
+                )}
+              >
                 Egresos -{monthChip}
               </p>
-              <p className="mt-1 text-sm font-semibold text-[color-mix(in_srgb,var(--destructive)_55%,white)] tabular-nums">
+              <p
+                className={cn(
+                  "mt-1 text-sm font-semibold tabular-nums",
+                  surface.negative
+                )}
+              >
                 − {formatFinanceMoney(monthTotals.expenses, money)}
               </p>
             </div>
           </div>
-          <p className="mt-2 text-[11px] text-white/60">
+          <p className={cn("mt-2 text-[11px]", surface.faint)}>
             Los totales no incluyen transferencias.
           </p>
         </div>
