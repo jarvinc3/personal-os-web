@@ -4,6 +4,7 @@ import { FinanceExpenseTrendBadge } from "@/src/modules/finance/shared/component
 import { MonthFlowSummary } from "@/src/modules/finance/shared/components/month-flow-summary"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useMonthExpenseTrend } from "@/src/modules/finance/shared/hooks/query/use-month-expense-trend"
+import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { buttonVariants } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
@@ -16,6 +17,7 @@ import Link from "next/link"
 import { useMemo } from "react"
 import { MODULE_REGISTRY } from "@/src/shared/constants/module-registry"
 import { Badge } from "@/src/shared/components/ui/badge"
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
 
 export function FinanceHomeMonthSummary() {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
@@ -57,12 +59,20 @@ export function FinanceHomeMonthSummary() {
         </>
       }
     >
-      <MonthFlowSummary
-        income={currentQuery.data?.totals.income}
-        expenses={currentQuery.data?.totals.expenses}
-        display={display}
-        pending={currentQuery.isPending}
-      />
+      {currentQuery.isError ? (
+        <ErrorState
+          message={financeLoadErrorMessage(currentQuery.error)}
+          onRetry={() => void currentQuery.refetch()}
+          isRetrying={currentQuery.isFetching}
+        />
+      ) : (
+        <MonthFlowSummary
+          income={currentQuery.data?.totals.income}
+          expenses={currentQuery.data?.totals.expenses}
+          display={display}
+          pending={currentQuery.isPending}
+        />
+      )}
       <div>
         <Badge variant="outline" className="text-xs">
           <CalendarDaysIcon className="size-4" />

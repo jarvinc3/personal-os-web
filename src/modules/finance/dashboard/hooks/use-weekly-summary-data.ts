@@ -1,5 +1,7 @@
 "use client"
 
+import { useCallback } from "react"
+
 import { useWeeklySummary } from "@/src/modules/finance/dashboard/hooks/use-weekly-summary"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useBudgets } from "@/src/modules/finance/shared/hooks/planning/use-budgets"
@@ -29,11 +31,18 @@ export function useWeeklySummaryData() {
         locale: formatLocale,
       }
     : null
+  const retry = useCallback(() => {
+    void summaryQuery.refetch()
+  }, [summaryQuery])
 
   return {
     isEnabled,
     summary,
     display,
+    isPending: summaryQuery.isPending,
+    isRetrying: summaryQuery.isFetching,
+    error: summaryQuery.error,
+    retry,
     cards: cardsQuery.data ?? [],
     accounts: accountsQuery.data ?? [],
     loans: loansQuery.data ?? [],

@@ -5,6 +5,7 @@ import {
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
+import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { BanknoteArrowDownIcon, BanknoteArrowUpIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
@@ -19,7 +20,7 @@ type MonthFlowSummaryProps = {
   income: string | number | null | undefined
   expenses: string | number | null | undefined
   display: FinanceMoneyDisplay
-  /** While the summary loads, both amounts show an ellipsis. */
+  /** While the summary loads, both amounts show a skeleton of their size. */
   pending?: boolean
 }
 
@@ -118,9 +119,9 @@ export function MonthFlowSummary({
       >
         <div className="flex flex-col gap-1">
           <p className="text-xs text-muted-foreground">Ingresos</p>
-          <p className="text-sm font-semibold tabular-nums">
+          <div className="text-sm font-semibold tabular-nums">
             {pending ? (
-              "…"
+              <Skeleton className="h-4 w-16" aria-hidden />
             ) : (
               <Money
                 value={shown.income}
@@ -129,7 +130,7 @@ export function MonthFlowSummary({
                 tone="auto"
               />
             )}
-          </p>
+          </div>
         </div>
         <BanknoteArrowUpIcon
           className="absolute top-1/2 right-2 size-4 -translate-y-1/2 text-success"
@@ -146,9 +147,9 @@ export function MonthFlowSummary({
         />
         <div className="flex flex-col gap-1">
           <p className="text-xs text-muted-foreground">Gastos</p>
-          <p className="text-sm font-semibold tabular-nums">
+          <div className="flex justify-end text-sm font-semibold tabular-nums">
             {pending ? (
-              "…"
+              <Skeleton className="h-4 w-16" aria-hidden />
             ) : (
               <Money
                 value={negateMoney(shown.expenses)}
@@ -157,7 +158,7 @@ export function MonthFlowSummary({
                 tone="auto"
               />
             )}
-          </p>
+          </div>
         </div>
       </div>
     </div>
