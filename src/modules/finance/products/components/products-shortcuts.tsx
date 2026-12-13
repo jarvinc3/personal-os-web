@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { LandmarkIcon, StoreIcon, TagsIcon, Trash2Icon } from "lucide-react"
 
 import { ProductsShortcut } from "@/src/modules/finance/products/components/products-shortcut"
+import { PRODUCTS_SECTION_LABEL_CLASS } from "@/src/modules/finance/products/lib/section-label"
 import { bankChargesQuery } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { prefetchFinanceCategories } from "@/src/modules/finance/shared/lib/query/finance-prefetch"
@@ -15,7 +16,7 @@ export function ProductsShortcuts() {
 
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-sm text-muted-foreground">Atajos</span>
+      <p className={PRODUCTS_SECTION_LABEL_CLASS}>Atajos</p>
       <ProductsShortcut
         href={APP_ROUTES.app.financeBankCharges}
         title="Cargos bancarios"

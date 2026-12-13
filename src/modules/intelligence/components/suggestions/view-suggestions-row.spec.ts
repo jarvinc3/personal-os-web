@@ -132,11 +132,19 @@ describe("ViewSuggestionsRow", () => {
 
   it("difumina solo el borde por el que sigue habiendo contenido", async () => {
     await renderRow({})
-    const scroller = dom.container.querySelector<HTMLElement>(
+    const wrapper = dom.container.querySelector<HTMLElement>(
       '[role="group"] > div'
     )
+    const scroller = wrapper?.firstElementChild as HTMLElement | null
+    assert.ok(wrapper)
     assert.ok(scroller)
     assert.equal(scroller.getAttribute("style"), null)
+
+    const edgeClasses = () =>
+      Array.from(wrapper.children)
+        .filter((child) => child.tagName === "SPAN")
+        .map((child) => child.className)
+        .join(" ")
 
     const scrollTo = async (position: {
       scrollLeft: number
@@ -149,7 +157,7 @@ describe("ViewSuggestionsRow", () => {
       await act(async () => {
         scroller.dispatchEvent(new Event("scroll"))
       })
-      return scroller.getAttribute("style") ?? ""
+      return edgeClasses()
     }
 
     const bothEdges = await scrollTo({
@@ -157,24 +165,24 @@ describe("ViewSuggestionsRow", () => {
       clientWidth: 100,
       scrollWidth: 300,
     })
-    assert.match(
-      bothEdges,
-      /transparent, black 1rem, black calc\(100% - 1rem\), transparent/
-    )
+    assert.match(bothEdges, /bg-gradient-to-r/)
+    assert.match(bothEdges, /bg-gradient-to-l/)
 
     const rightEdge = await scrollTo({
       scrollLeft: 0,
       clientWidth: 100,
       scrollWidth: 300,
     })
-    assert.match(rightEdge, /black calc\(100% - 1rem\), transparent/)
+    assert.match(rightEdge, /bg-gradient-to-l/)
+    assert.doesNotMatch(rightEdge, /bg-gradient-to-r/)
 
     const leftEdge = await scrollTo({
       scrollLeft: 250,
       clientWidth: 100,
       scrollWidth: 300,
     })
-    assert.match(leftEdge, /transparent, black 1rem\)/)
+    assert.match(leftEdge, /bg-gradient-to-r/)
+    assert.doesNotMatch(leftEdge, /bg-gradient-to-l/)
   })
 
   it("pinta la variante de superposición con su relleno lateral", async () => {

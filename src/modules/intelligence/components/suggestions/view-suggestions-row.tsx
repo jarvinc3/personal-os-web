@@ -1,33 +1,73 @@
 "use client"
 
 import { SparklesIcon, XIcon } from "lucide-react"
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { formatFinanceMoney } from "@/src/modules/finance"
 import { viewSuggestionText } from "@/src/modules/intelligence/lib/suggestions/view-suggestion-label"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { cn } from "@/src/shared/lib/utils"
 
-const FADE_SIZE = "1rem"
+type SuggestionChipProps = {
+  suggestion: ViewSuggestion
+  selected: boolean
+  locale: string
+  onSelect: (suggestion: ViewSuggestion) => void
+  onRequestDismiss?: (suggestion: ViewSuggestion) => void
+}
 
-function maskForEdges(left: boolean, right: boolean): string | undefined {
-  if (left && right) {
-    return `linear-gradient(to right, transparent, black ${FADE_SIZE}, black calc(100% - ${FADE_SIZE}), transparent)`
-  }
-  if (left) {
-    return `linear-gradient(to right, transparent, black ${FADE_SIZE})`
-  }
-  if (right) {
-    return `linear-gradient(to right, black calc(100% - ${FADE_SIZE}), transparent)`
-  }
-  return undefined
+function SuggestionChip({
+  suggestion,
+  selected,
+  locale,
+  onSelect,
+  onRequestDismiss,
+}: SuggestionChipProps) {
+  const label = viewSuggestionText(suggestion, (limit, currency) =>
+    formatFinanceMoney(limit, {
+      currency,
+      showCents: false,
+      compactNumbers: false,
+      locale,
+    })
+  )
+
+  return (
+    <div
+      data-suggestion-id={suggestion.id}
+      className={cn(
+        "relative flex shrink-0 items-center rounded-full border border-success/30 text-success shadow-lg backdrop-blur-lg",
+        selected && "ring-2 ring-success/40"
+      )}
+    >
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-background/70"
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 rounded-full bg-success/15"
+      />
+      <button
+        type="button"
+        onClick={() => onSelect(suggestion)}
+        className="relative flex min-h-8 max-w-[17rem] min-w-0 items-center gap-1.5 rounded-l-full py-1.5 pr-1.5 pl-2.5 text-xs font-semibold transition-colors hover:bg-success/15 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        <SparklesIcon className="size-3.5 shrink-0" aria-hidden />
+        <span className="truncate">{label}</span>
+      </button>
+      {onRequestDismiss ? (
+        <button
+          type="button"
+          aria-label={`Descartar ${label}`}
+          onClick={() => onRequestDismiss(suggestion)}
+          className="relative mr-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-background/60 text-success transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          <XIcon className="size-3" aria-hidden />
+        </button>
+      ) : null}
+    </div>
+  )
 }
 
 type ViewSuggestionsRowProps = {
@@ -89,14 +129,6 @@ export function ViewSuggestionsRow({
     element?.scrollIntoView({ block: "nearest", inline: "center" })
   }, [selectedId])
 
-  const maskImage = useMemo(
-    () => maskForEdges(edges.left, edges.right),
-    [edges.left, edges.right]
-  )
-  const maskStyle: CSSProperties | undefined = maskImage
-    ? { maskImage, WebkitMaskImage: maskImage }
-    : undefined
-
   if (suggestions.length === 0) {
     return null
   }
@@ -107,54 +139,37 @@ export function ViewSuggestionsRow({
       role="group"
       aria-label="Sugerencias del agente"
     >
-      <div
-        ref={scrollRef}
-        className={cn(
-          "scrollbar-hide flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overscroll-x-contain py-0.5",
-          variant === "overlay" && "px-1"
-        )}
-        style={maskStyle}
-      >
-        {suggestions.map((suggestion) => {
-          const selected = suggestion.id === selectedId
-          const label = viewSuggestionText(suggestion, (limit, currency) =>
-            formatFinanceMoney(limit, {
-              currency,
-              showCents: false,
-              compactNumbers: false,
-              locale,
-            })
-          )
-          return (
-            <div
+      <div className="relative min-w-0 flex-1">
+        <div
+          ref={scrollRef}
+          className={cn(
+            "scrollbar-hide flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto overscroll-x-contain py-0.5",
+            variant === "overlay" && "px-1"
+          )}
+        >
+          {suggestions.map((suggestion) => (
+            <SuggestionChip
               key={suggestion.id}
-              data-suggestion-id={suggestion.id}
-              className={cn(
-                "flex shrink-0 items-center rounded-full border border-success/30 bg-success/10 text-success shadow-sm",
-                selected && "ring-2 ring-success/40"
-              )}
-            >
-              <button
-                type="button"
-                onClick={() => onSelect(suggestion)}
-                className="flex min-h-8 max-w-[17rem] min-w-0 items-center gap-1.5 rounded-l-full py-1.5 pr-1.5 pl-2.5 text-xs font-semibold transition-colors hover:bg-success/15 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-              >
-                <SparklesIcon className="size-3.5 shrink-0" aria-hidden />
-                <span className="truncate">{label}</span>
-              </button>
-              {onRequestDismiss ? (
-                <button
-                  type="button"
-                  aria-label={`Descartar ${label}`}
-                  onClick={() => onRequestDismiss(suggestion)}
-                  className="mr-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-background/60 text-success transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                >
-                  <XIcon className="size-3" aria-hidden />
-                </button>
-              ) : null}
-            </div>
-          )
-        })}
+              suggestion={suggestion}
+              selected={suggestion.id === selectedId}
+              locale={locale}
+              onSelect={onSelect}
+              onRequestDismiss={onRequestDismiss}
+            />
+          ))}
+        </div>
+        {edges.left ? (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-background to-transparent"
+          />
+        ) : null}
+        {edges.right ? (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-background to-transparent"
+          />
+        ) : null}
       </div>
     </div>
   )

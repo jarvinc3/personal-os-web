@@ -23,6 +23,7 @@ type HorizontalBarsProps = {
   valueFormat: (value: number) => string
   unit: string
   activeId: number | null
+  maxValue: number
 }
 
 export function HorizontalBars({
@@ -34,15 +35,12 @@ export function HorizontalBars({
   valueFormat,
   unit,
   activeId,
+  maxValue,
 }: HorizontalBarsProps) {
   const valueSpace = showValues ? valueGutter : 0
   const startX = BAR_LABEL_WIDTH + 8
   const endX = BAR_WIDTH - 6 - valueSpace
-  const maxValue = Math.max(
-    1,
-    ...items.map((datum) => datum.value + (datum.extra ?? 0))
-  )
-  const scale = (endX - startX) / maxValue
+  const scale = (endX - startX) / Math.max(maxValue, 1)
 
   return items.map((datum, index) => {
     const baseValue = values[index * 2] ?? 0

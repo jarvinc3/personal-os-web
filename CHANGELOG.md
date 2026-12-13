@@ -2,6 +2,33 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.118.2] - 2026-12-11
+
+### Cambiado
+
+- Productos dibuja el patrimonio como una dona segmentada, con selección al tocar un sector o una institución de la leyenda y el monto de esa institución en el centro.
+- El selector de moneda pasa a un solo botón junto al título de «Patrimonio neto»; abre la hoja de monedas por ruta y ya no ocupa una fila propia.
+- «Instituciones» y «Atajos» usan el mismo título que «Patrimonio neto», y el botón **Desplegar/Apilar** comparte la fila con el título de Instituciones.
+- Los chips de sugerencias llevan blur y sombra, y el contenido se desvanece al pasar por debajo de la barra de pestañas.
+
+### Corregido
+
+- El monto del centro del patrimonio ya no redondea a la unidad compacta: 1.589.341 se muestra como 1.5 M, no como 2 M.
+
+### Eliminado
+
+- La sección «Por moneda» del hero de Productos: el monto vive en el centro de la dona y la moneda se elige en el botón del título.
+
+## [0.118.1] - 2026-12-11
+
+### Corregido
+
+- El resaltado de una gráfica vuelve suave a su tamaño y posición al salir del bloque; ya no muestra el anillo de foco del navegador después de un clic y las partes interactivas usan cursor de mano (#727).
+- El tooltip conserva la posición del toque en móvil, usa el color de texto correcto en claro y oscuro y se actualiza al cambiar los datos sin volver a entrar (#727).
+- La galería cambia los datos sin reiniciar la animación de entrada. La guía de área y línea se ve mejor en modo claro y la ridgeline anima también el relleno y el grosor del trazo (#727).
+- El anillo de patrimonio ajusta sus arcos de forma progresiva al cambiar de moneda y los mantiene dentro del SVG; ya no se desborda sobre la pantalla (#727).
+- Las barras y las áreas o líneas interpolan también su escala cuando cambian los datos, para que ningún trazo salga del área de la gráfica (#727).
+
 ## [0.118.0] - 2026-12-10
 
 ### Agregado

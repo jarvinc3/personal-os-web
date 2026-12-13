@@ -18,6 +18,7 @@ import {
 } from "@/src/shared/components/charts/shared/interactive-box"
 import {
   useProgress,
+  useTweenValue,
   useTweened,
 } from "@/src/shared/components/charts/shared/replay"
 import { seriesTooltip } from "@/src/shared/components/charts/shared/series-tooltip"
@@ -191,6 +192,12 @@ export function SeriesChart({
       values: flat.slice(index * labels.length, (index + 1) * labels.length),
     }
   })
+  const domainMin = yDomain ? Math.min(...yDomain) : 0
+  const domainMax = yDomain ? Math.max(...yDomain) : 0
+  // Tween an explicit domain with the series; otherwise a shrinking domain
+  // would leave the old points outside the plot.
+  const tweenedDomainMin = useTweenValue(domainMin)
+  const tweenedDomainMax = useTweenValue(domainMax)
   const layout = buildSeriesLayout({
     labels,
     series: tweenedSeries,
@@ -201,7 +208,7 @@ export function SeriesChart({
     bottom: showLabels ? height - 30 : height - 6,
     paddingLeft: paddingX + (showYAxis ? yAxisWidth : 0),
     paddingRight: paddingX,
-    yDomain,
+    yDomain: yDomain ? [tweenedDomainMin, tweenedDomainMax] : undefined,
   })
   const progress = useProgress(1100, 0, replayKey)
   const title = kind === "area" ? "Gráfica de área" : "Gráfica de líneas"
@@ -254,7 +261,7 @@ export function SeriesChart({
             y1={14}
             y2={showLabels ? height - 30 : height - 6}
             strokeDasharray="3 3"
-            className="stroke-border"
+            className="stroke-muted-foreground"
           />
         )}
         <SeriesHits

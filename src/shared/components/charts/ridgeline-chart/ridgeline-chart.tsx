@@ -86,6 +86,7 @@ function RidgePath({
         stroke={color}
         strokeWidth={hover.active ? 2.5 : 1.5}
         strokeLinejoin="round"
+        className={CHART_HOVER_TRANSITION_CLASS}
       />
       <rect
         data-chart-item={index * RIDGE_ROW_OFFSET}

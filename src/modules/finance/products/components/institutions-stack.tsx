@@ -1,11 +1,23 @@
 "use client"
 
-import { Building2Icon, PlusIcon } from "lucide-react"
+import {
+  Building2Icon,
+  GalleryHorizontalIcon,
+  LayersIcon,
+  PlusIcon,
+} from "lucide-react"
+import { useState } from "react"
 
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FinanceExpenseTrendBadge } from "@/src/modules/finance/shared/components/expense-trend-badge"
 import { InstitutionSwapStack } from "@/src/modules/finance/products/components/institution-swap-stack"
+import {
+  readInstitutionView,
+  writeInstitutionView,
+  type InstitutionView,
+} from "@/src/modules/finance/products/lib/institution-view"
+import { PRODUCTS_SECTION_LABEL_CLASS } from "@/src/modules/finance/products/lib/section-label"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -36,6 +48,15 @@ export function InstitutionsStack({
   onCreate,
   onSelect,
 }: InstitutionsStackProps) {
+  const [view, setView] = useState<InstitutionView>(() => readInstitutionView())
+  const isDeployed = view === "carousel"
+
+  function toggleView() {
+    const next: InstitutionView = isDeployed ? "stacked" : "carousel"
+    writeInstitutionView(next)
+    setView(next)
+  }
+
   return (
     <AsyncRegion
       pending={isPending}
@@ -75,12 +96,31 @@ export function InstitutionsStack({
     >
       <div className="relative z-10 flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-lg font-medium text-foreground">Instituciones</p>
-          {trend ? <FinanceExpenseTrendBadge trend={trend} /> : null}
+          <p className={PRODUCTS_SECTION_LABEL_CLASS}>Instituciones</p>
+          <div className="flex shrink-0 items-center gap-2">
+            {trend ? <FinanceExpenseTrendBadge trend={trend} /> : null}
+            {items.length > 1 ? (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-expanded={isDeployed}
+                onClick={toggleView}
+              >
+                {isDeployed ? (
+                  <LayersIcon className="size-4 shrink-0" />
+                ) : (
+                  <GalleryHorizontalIcon className="size-4 shrink-0" />
+                )}
+                {isDeployed ? "Apilar" : "Desplegar"}
+              </Button>
+            ) : null}
+          </div>
         </div>
         <InstitutionSwapStack
           items={items}
           display={display}
+          deployed={isDeployed}
           onSelect={onSelect}
         />
       </div>

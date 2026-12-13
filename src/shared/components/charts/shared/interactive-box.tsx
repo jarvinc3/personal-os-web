@@ -16,6 +16,8 @@ import { createPortal } from "react-dom"
 import { cn } from "@/src/shared/lib/utils"
 
 import {
+  CHART_ITEM_CURSOR_CLASS,
+  CHART_ITEM_OUTLINE_CLASS,
   CHART_TOOLTIP_OFFSET_PX,
   tooltipPlacement,
   type ChartPointer,
@@ -36,13 +38,13 @@ type ChartHoverHandlers = {
 
 export type ChartHoverController = {
   boxRef: RefObject<HTMLDivElement | null>
-  tooltip: ChartTooltipContent | null
   pointer: ChartPointer | null
   handlers: ChartHoverHandlers
 }
 
 export type ChartHover = {
   active: number | null
+  content: ChartTooltipContent | null
   controller: ChartHoverController
 }
 
@@ -130,32 +132,30 @@ function useClearWhenPinnedOutside({
  */
 export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
   const boxRef = useRef<HTMLDivElement>(null)
-  const activeRef = useRef<number | null>(null)
   const pinnedRef = useRef(false)
+  const pointerDownItemRef = useRef<number | null>(null)
   const [active, setActive] = useState<number | null>(null)
-  const [tooltip, setTooltip] = useState<ChartTooltipContent | null>(null)
   const [pointer, setPointer] = useState<ChartPointer | null>(null)
 
   const clear = useCallback(() => {
-    activeRef.current = null
     setActive(null)
-    setTooltip(null)
   }, [])
 
   useClearWhenPinnedOutside({ boxRef, pinnedRef, clear })
 
-  const show = (itemId: number, nextPointer: ChartPointer | null) => {
-    const content = contentAt(itemId)
-    if (!content) {
+  const activateItem = (
+    itemId: number,
+    nextPointer: ChartPointer | null
+  ): boolean => {
+    if (!contentAt(itemId)) {
       clear()
-      return
+      return false
     }
-    activeRef.current = itemId
     setActive(itemId)
-    setTooltip(content)
     if (nextPointer) {
       setPointer(nextPointer)
     }
+    return true
   }
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -177,7 +177,7 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
       clear()
       return
     }
-    show(itemId, pointerInside(boxRef.current, event))
+    activateItem(itemId, pointerInside(boxRef.current, event))
   }
 
   const handlePointerLeave = () => {
@@ -189,13 +189,16 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
 
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const itemId = readItemId(event.target)
-    if (itemId === null || activeRef.current === null) {
+    if (itemId === null) {
+      pointerDownItemRef.current = null
       pinnedRef.current = false
       clear()
       return
     }
-    pinnedRef.current = true
-    show(itemId, pointerInside(boxRef.current, event))
+    const shown = activateItem(itemId, pointerInside(boxRef.current, event))
+    // The focus that follows a tap must keep the pointer position of the tap.
+    pointerDownItemRef.current = shown ? itemId : null
+    pinnedRef.current = shown
   }
 
   const handleFocus = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -203,7 +206,14 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
     if (itemId === null) {
       return
     }
-    show(itemId, pointerOnElement(boxRef.current, event.target as Element))
+    const fromPointer = pointerDownItemRef.current === itemId
+    pointerDownItemRef.current = null
+    activateItem(
+      itemId,
+      fromPointer
+        ? null
+        : pointerOnElement(boxRef.current, event.target as Element)
+    )
   }
 
   const handleBlur = (event: ReactFocusEvent<HTMLDivElement>) => {
@@ -218,9 +228,10 @@ export function useChartHover({ contentAt }: ChartHoverOptions): ChartHover {
 
   return {
     active,
+    // Resolved on every render so a data update refreshes an open tooltip.
+    content: active === null ? null : contentAt(active),
     controller: {
       boxRef,
-      tooltip,
       pointer,
       handlers: {
         onPointerMove: handlePointerMove,
@@ -248,7 +259,7 @@ function ChartTooltipLayer({
   return createPortal(
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed z-50 max-w-64 rounded-lg border border-border bg-popover px-2.5 py-1.5 text-background shadow-md"
+      className="pointer-events-none fixed z-50 max-w-64 rounded-lg border border-border bg-popover px-2.5 py-1.5 text-popover-foreground shadow-md"
       style={{
         left: pointer.left + placement.left,
         top: pointer.top + placement.top,
@@ -297,17 +308,22 @@ export function ChartHoverBox({
   className,
   children,
 }: ChartHoverBoxProps): ReactElement {
-  const { boxRef, handlers, tooltip, pointer } = hover.controller
+  const { boxRef, handlers, pointer } = hover.controller
 
   return (
     <div
       ref={boxRef}
-      className={cn("relative min-w-0", className)}
+      className={cn(
+        "relative min-w-0",
+        CHART_ITEM_CURSOR_CLASS,
+        CHART_ITEM_OUTLINE_CLASS,
+        className
+      )}
       {...handlers}
     >
       {children}
-      {tooltip && pointer ? (
-        <ChartTooltipLayer content={tooltip} pointer={pointer} />
+      {hover.content && pointer ? (
+        <ChartTooltipLayer content={hover.content} pointer={pointer} />
       ) : null}
     </div>
   )

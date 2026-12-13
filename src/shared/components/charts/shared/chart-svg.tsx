@@ -2,6 +2,8 @@ import type { ReactNode } from "react"
 
 import { cn } from "@/src/shared/lib/utils"
 
+import { CHART_ITEM_OUTLINE_CLASS } from "./interaction"
+
 type ChartSvgProps = {
   viewBox: string
   label: string
@@ -28,6 +30,7 @@ export function ChartSvg({
       aria-label={label}
       className={cn(
         "block h-auto w-full max-w-full min-w-0 overflow-visible",
+        CHART_ITEM_OUTLINE_CLASS,
         className
       )}
     >

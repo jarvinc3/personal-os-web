@@ -92,6 +92,12 @@ function ModuleSectionContent({
     >
       {children}
       {hideTabBar ? null : (
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[calc(6rem+var(--view-suggestions-offset,0px)+env(safe-area-inset-bottom))] bg-gradient-to-t from-background via-background/80 to-transparent md:hidden"
+        />
+      )}
+      {hideTabBar ? null : (
         <ModuleTabBar
           items={items}
           ariaLabel={ariaLabel}

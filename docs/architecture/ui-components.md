@@ -178,6 +178,7 @@ Las quince gráficas del set viven en [`src/shared/components/charts/`](../../sr
 - Cada elemento interactivo lleva `data-chart-item`; el contenedor resuelve cuál está bajo el puntero por ese atributo, y el foco de teclado usa el mismo camino. Las etiquetas `aria-label` de cada elemento siguen siendo la fuente para el lector de pantalla, y la capa visual va `aria-hidden`.
 - Al pasar el puntero, el resto del gráfico baja a 0.4 de opacidad y el activo crece o engorda según su tipo. Con `prefers-reduced-motion` no hay transición ni entrada animada.
 - La entrada escalona los elementos con el retraso de cada tipo y `replayKey` la repite desde la galería. `ProgressChart` anima por defecto; un indicador dentro de un control pasa `animate={false}` y sigue completo.
+- `DonutChart` acepta `selectedIndex` y `onSelect`: el sector elegido queda resaltado, el resto baja a 0.4 y tocarlo selecciona. Productos lo usa para mostrar la institución elegida en el centro.
 
 Una gráfica no interactiva (`interactive={false}`, por ejemplo un anillo dentro de un botón) no monta la capa: sin tooltip, sin `tabIndex` y sin `data-chart-item`.
 

@@ -82,6 +82,17 @@ describe("chartHoverStyle", () => {
     assert.equal(style.transformOrigin, "center")
   })
 
+  it("returns to scale(1) with the same origin when the pointer leaves", () => {
+    const style = chartHoverStyle({
+      hover: { active: false, dimmed: false },
+      scale: 1.12,
+    })
+
+    assert.equal(style.transform, "scale(1)")
+    assert.equal(style.transformBox, "fill-box")
+    assert.equal(style.transformOrigin, "center")
+  })
+
   it("does not transform when the chart keeps its size", () => {
     const style = chartHoverStyle({ hover: { active: true, dimmed: false } })
 

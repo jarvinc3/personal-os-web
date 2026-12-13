@@ -7,7 +7,11 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { TooltipProvider } from "@/src/shared/components/ui/tooltip"
 
 import { RadialBarChart } from "./radial-bar-chart"
-import { radialBarTooltip } from "./radial-bar-model"
+import {
+  radialBarFraction,
+  radialBarTooltip,
+  rowOfItem,
+} from "./radial-bar-model"
 
 function renderChart(element: ReactElement): string {
   return renderToStaticMarkup(createElement(TooltipProvider, null, element))
@@ -58,6 +62,56 @@ describe("RadialBarChart", () => {
     )
 
     assert.doesNotMatch(markup, /<ul/)
+  })
+
+  it("does not dim every row when the selected key is gone", () => {
+    const markup = renderChart(
+      createElement(RadialBarChart, {
+        categories: CATEGORIES,
+        legend: [],
+        max: 100,
+        activeKey: "gone",
+        animate: false,
+      })
+    )
+
+    assert.doesNotMatch(markup, /opacity:0.4/)
+  })
+
+  it("hides the row labels when asked", () => {
+    const markup = renderChart(
+      createElement(RadialBarChart, {
+        categories: CATEGORIES,
+        legend: [],
+        max: 100,
+        showLabels: false,
+        animate: false,
+      })
+    )
+
+    assert.doesNotMatch(markup, /text-anchor="end"/)
+  })
+})
+
+describe("rowOfItem", () => {
+  it("maps a row, a segment and no item", () => {
+    assert.equal(rowOfItem(null), null)
+    assert.equal(rowOfItem(1002), 2)
+    assert.equal(rowOfItem(23), 2)
+  })
+})
+
+describe("radialBarFraction", () => {
+  it("keeps the arc inside its track when the scale changes", () => {
+    assert.equal(radialBarFraction(80, 100), 0.8)
+    assert.equal(radialBarFraction(800, 100), 1)
+    assert.equal(radialBarFraction(-10, 100), 0)
+    assert.equal(radialBarFraction(Number.NaN, 100), 0)
+  })
+
+  it("never divides by a zero or negative scale", () => {
+    assert.equal(radialBarFraction(10, 0), 1)
+    assert.equal(radialBarFraction(0.5, -20), 0.5)
   })
 })
 
