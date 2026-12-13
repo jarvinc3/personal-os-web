@@ -1,6 +1,9 @@
 import type { SlideImage } from "yet-another-react-lightbox"
 
-import type { FileLightboxDocumentSlide } from "@/src/shared/components/media/file-lightbox/file-lightbox-slide"
+import {
+  FILE_LIGHTBOX_DOCUMENT_SLIDE,
+  type FileLightboxDocumentSlide,
+} from "@/src/shared/components/media/file-lightbox/file-lightbox-slide"
 
 /** Un archivo de la galería: la imagen o, si no lo es, su ficha. */
 export type FileLightboxItem = {
@@ -13,8 +16,6 @@ export type FileLightboxItem = {
 }
 
 export type FileLightboxSlide = SlideImage | FileLightboxDocumentSlide
-
-const DOCUMENT_SLIDE_TYPE = "file-document"
 
 /** Dónde está el archivo dentro de la galería; -1 si ya no está. */
 export function fileLightboxItemIndex(
@@ -38,7 +39,7 @@ export function fileLightboxSlides(
   return items.map((item) => {
     if (item.url === null) {
       return {
-        type: DOCUMENT_SLIDE_TYPE,
+        type: FILE_LIGHTBOX_DOCUMENT_SLIDE,
         name: item.name,
         fileLabel: item.fileLabel,
       }

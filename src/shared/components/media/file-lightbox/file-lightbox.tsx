@@ -5,6 +5,7 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom"
 import "yet-another-react-lightbox/styles.css"
 
 import { FileLightboxDocument } from "./file-lightbox-document"
+import { FILE_LIGHTBOX_DOCUMENT_SLIDE } from "./file-lightbox-slide"
 import {
   fileLightboxItemIndex,
   fileLightboxSlides,
@@ -68,7 +69,7 @@ export function FileLightbox({ items, openId, onClose }: FileLightboxProps) {
       carousel={{ finite: true }}
       render={{
         slide: ({ slide }) =>
-          slide.type === "file-document" ? (
+          slide.type === FILE_LIGHTBOX_DOCUMENT_SLIDE ? (
             <FileLightboxDocument slide={slide} />
           ) : undefined,
       }}
