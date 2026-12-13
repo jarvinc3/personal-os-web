@@ -40,6 +40,26 @@ function roomMessage({ limit }: { limit: number }): string {
 }
 
 /**
+ * Por qué un archivo no entra, o `null` si entra. Lo comparten la selección y
+ * el recorte de avatar, que valida la foto antes de encuadrarla.
+ */
+export function rejectionForFile({
+  file,
+  config,
+}: {
+  file: File
+  config: FileUploaderConfig
+}): string | null {
+  if (!matchesAccept(file, config.accept)) {
+    return `"${file.name}" no es un tipo permitido.`
+  }
+  if (file.size > config.maxSizeBytes) {
+    return `"${file.name}" supera ${formatFileSize(config.maxSizeBytes)}.`
+  }
+  return null
+}
+
+/**
  * Qué archivos entran y por qué se rechaza el resto. Recibe la vista previa ya
  * creada para que la regla no toque el navegador.
  */
@@ -60,18 +80,9 @@ export function selectFiles({
       rejected.push({ message: roomMessage({ limit: config.maxFiles }), file })
       break
     }
-    if (!matchesAccept(file, config.accept)) {
-      rejected.push({
-        message: `"${file.name}" no es un tipo permitido.`,
-        file,
-      })
-      continue
-    }
-    if (file.size > config.maxSizeBytes) {
-      rejected.push({
-        message: `"${file.name}" supera ${formatFileSize(config.maxSizeBytes)}.`,
-        file,
-      })
+    const rejection = rejectionForFile({ file, config })
+    if (rejection !== null) {
+      rejected.push({ message: rejection, file })
       continue
     }
     accepted.push(

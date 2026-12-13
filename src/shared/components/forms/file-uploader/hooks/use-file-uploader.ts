@@ -30,6 +30,8 @@ type FileUploaderState = {
   entries: readonly FileUploaderEntry[]
   notice: string | null
   addFiles: (files: readonly File[]) => void
+  /** Avisa de un archivo rechazado antes de llegar a la lista. */
+  reject: (message: string, file: File) => void
   remove: (entry: FileUploaderEntry) => void
   dismissNotice: () => void
 }
@@ -144,5 +146,12 @@ export function useFileUploader({
 
   const dismissNotice = useCallback(() => setNotice(null), [])
 
-  return { entries, notice, addFiles, remove, dismissNotice }
+  return {
+    entries,
+    notice,
+    addFiles,
+    reject: reportError,
+    remove,
+    dismissNotice,
+  }
 }
