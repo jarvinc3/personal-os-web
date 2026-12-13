@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.10",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
+    ],
+  },
+  {
+    version: "0.100.9",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
+    ],
+  },
+  {
     version: "0.100.6",
     highlights: [
       "El chat con el agente se ve como el mockup: el tab bar se convierte en el campo de texto y en escritorio abre como una ventana centrada.",
