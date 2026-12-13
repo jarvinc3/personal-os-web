@@ -7,12 +7,11 @@ import {
 import { useNotificationPreferences } from "@/src/modules/notifications/hooks/use-notification-preferences"
 import { useNotificationPreferenceToggle } from "@/src/modules/notifications/hooks/use-notification-preference-toggle"
 import { useNotifications } from "@/src/modules/notifications/hooks/use-notifications"
+import { useUnreadNotificationCount } from "@/src/modules/notifications/hooks/use-unread-notification-count"
 import { groupNotificationsByDate } from "@/src/modules/notifications/lib/group-notifications-by-date"
 import {
-  countReadNotifications,
-  countUnreadNotifications,
+  NOTIFICATION_MODULE_OPTIONS,
   notificationModuleFilter,
-  notificationModuleOptions,
   notificationsForModule,
   notificationsForReadFilter,
 } from "@/src/modules/notifications/lib/notifications-view"
@@ -30,7 +29,7 @@ import { useCallback, useState } from "react"
 export function useNotificationsScreen() {
   const locale = useFormatLocale()
   const { isInAppEnabled } = useNotificationPreferences()
-  const notificationsQuery = useNotifications()
+  const unreadQuery = useUnreadNotificationCount()
   const markReadMutation = useMarkNotificationRead()
   const { mutateAsync: markAllAsRead, isPending: isMarkAllPending } =
     useMarkAllNotificationsRead()
@@ -45,13 +44,15 @@ export function useNotificationsScreen() {
   const [requestedModuleFilter, setRequestedModuleFilter] =
     useState<ModuleSlug | null>(null)
 
+  // La lista cambia con la pestaña: «No leídas» la filtra el servidor.
+  const notificationsQuery = useNotifications(readFilter)
   const notifications =
     notificationsQuery.data?.pages.flatMap((page) => page.items) ?? []
   const notificationsErrorState = resolveInfiniteListErrorState({
     hasError: notificationsQuery.isError,
     itemCount: notifications.length,
   })
-  const moduleOptions = notificationModuleOptions(notifications)
+  const moduleOptions = NOTIFICATION_MODULE_OPTIONS
   const moduleFilter = notificationModuleFilter(
     requestedModuleFilter,
     moduleOptions
@@ -94,8 +95,7 @@ export function useNotificationsScreen() {
     moduleOptions,
     moduleFilter,
     handleModuleFilterChange,
-    unreadCount: countUnreadNotifications(scopedNotifications),
-    readCount: countReadNotifications(scopedNotifications),
+    unreadCount: isInAppEnabled ? (unreadQuery.data?.count ?? 0) : 0,
     handleNotificationPress,
     handleMarkAllRead,
     markAllPending: isMarkAllPending,

@@ -8,18 +8,15 @@ import {
   parseModuleSlugFromNotificationData,
 } from "@/src/shared/constants/module-registry"
 
-export function notificationModuleOptions(
-  notifications: readonly NotificationRecord[]
-): ModuleSlug[] {
-  const present = new Set<ModuleSlug>()
-  for (const notification of notifications) {
-    const slug = parseModuleSlugFromNotificationData(notification.data)
-    if (slug) {
-      present.add(slug)
-    }
-  }
-  return MODULE_SLUGS_ORDER.filter((slug) => present.has(slug))
-}
+/** Cuántas notificaciones trae cada tanda de la lista. */
+export const NOTIFICATION_PAGE_SIZE = 20
+
+/**
+ * Las apps que se pueden filtrar: todas las del registro, no solo las que ya
+ * trajo la primera tanda, para que un aviso viejo de otra app sea alcanzable.
+ */
+export const NOTIFICATION_MODULE_OPTIONS: readonly ModuleSlug[] =
+  MODULE_SLUGS_ORDER
 
 export function notificationModuleFilter(
   requestedModule: ModuleSlug | null,
@@ -43,6 +40,7 @@ export function notificationsForModule(
   )
 }
 
+/** La pestaña «No leídas» ya viene filtrada del servidor; el resto se filtra aquí. */
 export function notificationsForReadFilter(
   notifications: readonly NotificationRecord[],
   readFilter: NotificationReadFilter
@@ -56,14 +54,27 @@ export function notificationsForReadFilter(
   return [...notifications]
 }
 
-export function countUnreadNotifications(
-  notifications: readonly NotificationRecord[]
-): number {
-  return notifications.filter((notification) => !notification.isRead).length
-}
-
-export function countReadNotifications(
-  notifications: readonly NotificationRecord[]
-): number {
-  return notifications.filter((notification) => notification.isRead).length
+/**
+ * Los parámetros de la lista. La pestaña «No leídas» la filtra el servidor
+ * (`unreadOnly`), así que trae las no leídas aunque no estén en la primera
+ * tanda; el resto de pestañas pide la lista completa.
+ */
+export function notificationListParams({
+  readFilter,
+  cursor,
+}: {
+  readFilter: NotificationReadFilter
+  cursor: string | undefined
+}): URLSearchParams {
+  const params = new URLSearchParams({
+    channel: "IN_APP",
+    limit: String(NOTIFICATION_PAGE_SIZE),
+  })
+  if (readFilter === "unread") {
+    params.set("unreadOnly", "true")
+  }
+  if (cursor) {
+    params.set("cursor", cursor)
+  }
+  return params
 }

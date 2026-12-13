@@ -2,10 +2,9 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
-  countReadNotifications,
-  countUnreadNotifications,
+  NOTIFICATION_MODULE_OPTIONS,
+  notificationListParams,
   notificationModuleFilter,
-  notificationModuleOptions,
   notificationsForModule,
   notificationsForReadFilter,
 } from "./notifications-view.ts"
@@ -38,11 +37,19 @@ const NOTIFICATIONS = [
   notification("4", { data: {} }),
 ]
 
-describe("notificationModuleOptions", () => {
-  it("lists the modules of the loaded notifications in registry order", () => {
-    assert.deepEqual(notificationModuleOptions(NOTIFICATIONS), [
+describe("NOTIFICATION_MODULE_OPTIONS", () => {
+  it("ofrece todas las apps, no solo las de la tanda cargada", () => {
+    assert.ok(NOTIFICATION_MODULE_OPTIONS.includes("projects"))
+    assert.ok(NOTIFICATION_MODULE_OPTIONS.includes("finance"))
+  })
+
+  it("mantiene el orden del registro de módulos", () => {
+    assert.deepEqual(NOTIFICATION_MODULE_OPTIONS, [
       "finance",
       "agenda",
+      "projects",
+      "health",
+      "keepAwake",
     ])
   })
 })
@@ -81,9 +88,31 @@ describe("notificationsForReadFilter", () => {
   })
 })
 
-describe("notification counts", () => {
-  it("counts each read state", () => {
-    assert.equal(countUnreadNotifications(NOTIFICATIONS), 2)
-    assert.equal(countReadNotifications(NOTIFICATIONS), 2)
+describe("notificationListParams", () => {
+  it("pide al servidor solo las no leídas en esa pestaña", () => {
+    const params = notificationListParams({
+      readFilter: "unread",
+      cursor: undefined,
+    })
+
+    assert.equal(params.get("unreadOnly"), "true")
+    assert.equal(params.get("channel"), "IN_APP")
+  })
+
+  it("no filtra por leídas donde el contrato no lo permite", () => {
+    for (const readFilter of ["all", "read"] as const) {
+      const params = notificationListParams({ readFilter, cursor: undefined })
+
+      assert.equal(params.get("unreadOnly"), null)
+    }
+  })
+
+  it("lleva el cursor de la tanda siguiente", () => {
+    const params = notificationListParams({
+      readFilter: "all",
+      cursor: "aviso-20",
+    })
+
+    assert.equal(params.get("cursor"), "aviso-20")
   })
 })

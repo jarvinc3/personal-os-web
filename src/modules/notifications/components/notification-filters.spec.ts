@@ -15,7 +15,6 @@ function renderFilters(
     createElement(NotificationFilters, {
       readFilter: "all",
       unreadCount: 3,
-      readCount: 7,
       moduleOptions: [...MODULES],
       moduleFilter: null,
       onReadFilterChange: () => {},
@@ -26,19 +25,24 @@ function renderFilters(
 }
 
 describe("NotificationFilters", () => {
-  it("cuenta las no leídas y las leídas", () => {
+  it("cuenta las no leídas con el total del servidor", () => {
     const html = renderFilters()
 
     assert.match(html, /Todas/)
     assert.match(html, /No leídas \(3\)/)
-    assert.match(html, /Leídas \(7\)/)
+  })
+
+  it("no inventa un total de leídas: solo nombra la pestaña", () => {
+    const html = renderFilters()
+
+    assert.match(html, /Leídas/)
+    assert.doesNotMatch(html, /Leídas \(/)
   })
 
   it("no repite el contador cuando no hay avisos", () => {
     const html = renderFilters({
       readFilter: "unread",
       unreadCount: 0,
-      readCount: 0,
       moduleFilter: "finance",
     })
 

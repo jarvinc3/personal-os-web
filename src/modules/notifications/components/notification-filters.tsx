@@ -13,8 +13,7 @@ import { BellDot, CheckCheckIcon, ListIcon } from "lucide-react"
 type NotificationFiltersProps = {
   readFilter: NotificationReadFilter
   unreadCount: number
-  readCount: number
-  moduleOptions: ModuleSlug[]
+  moduleOptions: readonly ModuleSlug[]
   moduleFilter: ModuleSlug | null
   onReadFilterChange: (filter: NotificationReadFilter) => void
   onModuleFilterChange: (slug: ModuleSlug) => void
@@ -23,7 +22,6 @@ type NotificationFiltersProps = {
 export function NotificationFilters({
   readFilter,
   unreadCount,
-  readCount,
   moduleOptions,
   moduleFilter,
   onReadFilterChange,
@@ -36,11 +34,7 @@ export function NotificationFilters({
       label: unreadCount > 0 ? `No leídas (${unreadCount})` : "No leídas",
       icon: BellDot,
     },
-    {
-      value: "read",
-      label: readCount > 0 ? `Leídas (${readCount})` : "Leídas",
-      icon: CheckCheckIcon,
-    },
+    { value: "read", label: "Leídas", icon: CheckCheckIcon },
   ] as const
 
   return (

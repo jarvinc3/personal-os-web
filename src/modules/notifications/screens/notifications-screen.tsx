@@ -42,7 +42,6 @@ function NotificationsScreenBody() {
     moduleFilter,
     handleModuleFilterChange,
     unreadCount,
-    readCount,
     handleNotificationPress,
     handleMarkAllRead,
     markAllPending,
@@ -114,7 +113,6 @@ function NotificationsScreenBody() {
       <NotificationFilters
         readFilter={readFilter}
         unreadCount={unreadCount}
-        readCount={readCount}
         moduleOptions={moduleOptions}
         moduleFilter={moduleFilter}
         onReadFilterChange={setReadFilter}
