@@ -82,7 +82,7 @@ export function RecordRemovalDialogs({
               ) : (
                 <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
               )}
-              {deleteDialog.pending ? "Eliminando..." : "Eliminar"}
+              {deleteDialog.pending ? "Eliminando…" : "Eliminar"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -122,7 +122,7 @@ export function RecordRemovalDialogs({
                 ) : (
                   <ArchiveIcon className="size-4 shrink-0" aria-hidden="true" />
                 )}
-                {archiveDialog.pending ? "Archivando..." : "Archivar"}
+                {archiveDialog.pending ? "Archivando…" : "Archivar"}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>

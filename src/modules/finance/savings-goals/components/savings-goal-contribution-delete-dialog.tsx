@@ -65,7 +65,7 @@ export function SavingsGoalContributionDeleteDialog({
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {contributionDelete.pending ? "Eliminando..." : "Eliminar"}
+            {contributionDelete.pending ? "Eliminando…" : "Eliminar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

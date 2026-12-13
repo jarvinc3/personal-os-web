@@ -161,7 +161,7 @@ export function CardPaymentDuplicateDialog({
             ) : (
               <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {actions.isPending ? "Registrando..." : "Registrar igual"}
+            {actions.isPending ? "Registrando…" : "Registrar igual"}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

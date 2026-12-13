@@ -64,7 +64,7 @@ describe("AuthFormFooter", () => {
   it("cuenta que ya está conectando con Google", async () => {
     await renderFooter({ isGooglePending: true })
 
-    assert.match(dom.container.innerHTML, /Conectando\.\.\./)
+    assert.match(dom.container.innerHTML, /Conectando…/)
     assert.doesNotMatch(dom.container.innerHTML, /Continuar con Google/)
     assert.equal(
       dom.container.querySelectorAll<HTMLButtonElement>("button")[1]?.disabled,

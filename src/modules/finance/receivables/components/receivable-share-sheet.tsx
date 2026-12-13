@@ -108,7 +108,7 @@ export function ReceivableShareSheet({
                 ) : (
                   <LinkIcon className="size-4 shrink-0" />
                 )}
-                {shareForm.isPending ? "Generando link..." : "Generar link"}
+                {shareForm.isPending ? "Generando link…" : "Generar link"}
               </Button>
             )}
           </DrawerFooter>

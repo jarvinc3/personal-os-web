@@ -46,7 +46,7 @@ export function RegisterSheet({
             isGooglePending={loginWithGoogleMutation.isPending}
             isPrimaryPending={registerMutation.isPending}
             primaryLabel="Crear cuenta"
-            primaryPendingLabel="Creando cuenta..."
+            primaryPendingLabel="Creando cuenta…"
             switchAction="Iniciar sesión"
             switchPrompt="¿Ya tienes una cuenta?"
             onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}

@@ -150,7 +150,7 @@ export function PendingDataWipeHandler() {
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {wipeAfterReauth.isPending ? "Vaciando..." : "Vaciar datos"}
+            {wipeAfterReauth.isPending ? "Vaciando…" : "Vaciar datos"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

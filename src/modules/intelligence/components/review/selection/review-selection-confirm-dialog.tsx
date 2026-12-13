@@ -67,7 +67,7 @@ export function ReviewSelectionConfirmDialog({
             ) : (
               <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {pending ? "Verificando..." : "Verificar"}
+            {pending ? "Verificando…" : "Verificar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

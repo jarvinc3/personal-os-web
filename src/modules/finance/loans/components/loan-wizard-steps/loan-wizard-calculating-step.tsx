@@ -13,7 +13,7 @@ export function LoanWizardCalculatingStep() {
   return (
     <div className="flex flex-col items-center gap-6 py-12">
       <div className="flex size-24 items-center justify-center rounded-full border-4 border-muted border-t-primary motion-safe:animate-spin" />
-      <p className="text-lg font-medium">Calculando...</p>
+      <p className="text-lg font-medium">Calculando…</p>
       <ul className="flex flex-col gap-2">
         {CALCULATING_STEPS.map((item) => (
           <li

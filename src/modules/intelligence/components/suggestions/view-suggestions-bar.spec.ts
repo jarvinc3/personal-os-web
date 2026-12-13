@@ -29,11 +29,15 @@ type SuggestionsApi = {
 }
 
 const SUGGESTIONS: ViewSuggestion[] = [
-  { id: "suggestion-1", label: "¿Cómo voy con Alimentación?", prompt: "..." },
+  {
+    id: "suggestion-1",
+    label: "¿Cómo voy con Alimentación?",
+    prompt: "Ver el detalle",
+  },
   {
     id: "suggestion-2",
     label: "Tope del mes",
-    prompt: "...",
+    prompt: "Ver el detalle",
     badge: { kind: "budget_limit", limit: "6500.00", currency: "DOP" },
   },
 ]

@@ -1,0 +1,20 @@
+---
+description: Interface text uses the single ellipsis character, never three dots.
+globs: "**/*.{ts,tsx}"
+alwaysApply: true
+---
+
+# Puntos suspensivos
+
+Los textos de la interfaz usan el carácter `…` de la tipografía, una sola forma en toda la app: etiquetas de espera, placeholders y avisos. Tres puntos (`...`) dejan otro hueco y otro ancho según la letra, así que dos botones que hacen lo mismo no se ven igual.
+
+- Vale para `src/modules/**`, `src/shared/**` y `app/**`, en español.
+- Al carácter no le precede un espacio: `Guardando…`, no `Guardando …`.
+- El texto de espera de un botón cambia la etiqueta y no agrega un elemento aparte; la pausa se anuncia igual en todos.
+- No aplica a comentarios de código ni al texto de la galería de componentes.
+
+`eslint.config.mjs` rechaza cualquier cadena o texto JSX con `...` (regla `no-restricted-syntax`).
+
+Incorrecto: `{isPending ? "Guardando..." : "Guardar"}`
+
+Correcto: `{isPending ? "Guardando…" : "Guardar"}`

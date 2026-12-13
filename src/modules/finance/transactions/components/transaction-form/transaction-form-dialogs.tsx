@@ -36,7 +36,7 @@ export function TransactionFormDialogs({
             : ""
         }
         actionLabel="Registrar igual"
-        pendingLabel="Registrando..."
+        pendingLabel="Registrando…"
         pending={submit.isSubmitting}
         onConfirm={() => {
           const pending = overage
@@ -67,7 +67,7 @@ export function TransactionFormDialogs({
             : ""
         }
         actionLabel={overdraftConfirmLabel}
-        pendingLabel="Guardando..."
+        pendingLabel="Guardando…"
         pending={submit.isSubmitting}
         onConfirm={() => {
           const pending = overdraft

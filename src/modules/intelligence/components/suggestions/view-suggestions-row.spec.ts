@@ -8,11 +8,15 @@ import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-sugge
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 const SUGGESTIONS: ViewSuggestion[] = [
-  { id: "suggestion-1", label: "¿Cómo voy con Alimentación?", prompt: "..." },
+  {
+    id: "suggestion-1",
+    label: "¿Cómo voy con Alimentación?",
+    prompt: "Ver el detalle",
+  },
   {
     id: "suggestion-2",
     label: "Tope del mes",
-    prompt: "...",
+    prompt: "Ver el detalle",
     badge: {
       kind: "budget_limit",
       limit: "6500.00",

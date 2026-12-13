@@ -44,7 +44,7 @@ export function WipeDataConfirmAction({
         ) : (
           <Trash2 data-icon="inline-start" />
         )}
-        {isGooglePending ? "Confirmando con Google..." : "Confirmar con Google"}
+        {isGooglePending ? "Confirmando con Google…" : "Confirmar con Google"}
       </Button>
     )
   }

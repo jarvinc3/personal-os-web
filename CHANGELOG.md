@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.118.3] - 2026-12-13
+
+### Corregido
+
+- El encabezado de un detalle de Finanzas, el hero de una cuenta y el de una institución leen el texto y los controles con el color que contrasta con el de la entidad: negro sobre un color claro y blanco sobre uno oscuro (#686).
+- Inicio muestra el error y el reintento de los resúmenes de Finanzas en vez de un hueco: cada sección conserva su esqueleto mientras carga, su aviso si falla y su botón «Reintentar» (#687).
+- Al iniciar sesión desde un enlace directo se vuelve a esa vista, con correo y contraseña, registro o Google; una ruta que ya no existe entra a Inicio (#688).
+- Categorías, Monedas, Conciliación y «Ver todas las guías» muestran el pending mientras abren la vista y ya no encolan una segunda navegación (#690).
+- Cuando los conteos cambian al vaciar datos, el diálogo sigue abierto con la lista nueva y su botón para confirmar otra vez, sin repetir la confirmación con Google (#691).
+- Los textos de la interfaz usan el carácter … y no tres puntos, en toda la app (#692).
+
 ## [0.118.2] - 2026-12-11
 
 ### Cambiado

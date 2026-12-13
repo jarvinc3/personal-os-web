@@ -121,7 +121,7 @@ export function EditLocaleSheet({ open, onOpenChange }: SettingsSheetProps) {
               {updateProfileMutation.isPending ? (
                 <Spinner data-icon="inline-start" />
               ) : null}
-              {updateProfileMutation.isPending ? "Guardando..." : "Guardar"}
+              {updateProfileMutation.isPending ? "Guardando…" : "Guardar"}
             </Button>
           </DrawerFooter>
         ) : null}

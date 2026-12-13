@@ -21,7 +21,7 @@ function verifyLabel({
     return "Contraseña verificada"
   }
   if (isVerifying) {
-    return "Verificando..."
+    return "Verificando…"
   }
   return "Verificar"
 }

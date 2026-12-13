@@ -128,7 +128,7 @@ export function ReconciliationSheet({
               ) : (
                 <SaveIcon className="size-4 shrink-0" />
               )}
-              {createMutation.isPending ? "Guardando..." : "Conciliar"}
+              {createMutation.isPending ? "Guardando…" : "Conciliar"}
             </Button>
           </DrawerFooter>
         )}

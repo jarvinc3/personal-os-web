@@ -141,7 +141,7 @@ export function EditThemeSheet({ open, onOpenChange }: SettingsSheetProps) {
               ) : (
                 <SaveIcon className="size-4 shrink-0" />
               )}
-              {updateProfileMutation.isPending ? "Guardando..." : "Guardar"}
+              {updateProfileMutation.isPending ? "Guardando…" : "Guardar"}
             </Button>
           </DrawerFooter>
         ) : null}

@@ -89,7 +89,7 @@ export function resolveDevicePushRow(input: DevicePushRowInput): DevicePushRow {
     case "retry-registration":
       return {
         state,
-        value: input.isRequesting ? "Registrando..." : "Reintentar registro",
+        value: input.isRequesting ? "Registrando…" : "Reintentar registro",
         disabled: input.isRequesting,
         showChevron: true,
       }
@@ -103,9 +103,7 @@ export function resolveDevicePushRow(input: DevicePushRowInput): DevicePushRow {
     case "request":
       return {
         state,
-        value: input.isRequesting
-          ? "Solicitando..."
-          : "Activar en el navegador",
+        value: input.isRequesting ? "Solicitando…" : "Activar en el navegador",
         disabled: input.isRequesting,
         showChevron: true,
       }

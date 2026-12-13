@@ -72,7 +72,7 @@ function VerifyEmailScreenBody() {
 
       <Button disabled={isResending} onClick={() => void handleResend()}>
         <MailIcon className="size-4 shrink-0" />
-        {isResending ? "Enviando..." : "Reenviar correo"}
+        {isResending ? "Enviando…" : "Reenviar correo"}
       </Button>
 
       <Link

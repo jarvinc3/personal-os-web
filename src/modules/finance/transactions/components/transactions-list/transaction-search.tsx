@@ -48,7 +48,7 @@ export function FinanceTransactionSearch({
         <SearchIcon className="pointer-events-none absolute top-1/2 left-4 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="search"
-          placeholder="Buscar comercio o descripción..."
+          placeholder="Buscar comercio o descripción…"
           value={panel.search}
           onChange={(event) => panel.setSearch(event.target.value)}
           onFocus={panel.reopen}

@@ -34,7 +34,7 @@ export function DesktopAuthEntry({ auth }: { auth: AuthActions }) {
             isGooglePending={loginWithGoogleMutation.isPending}
             isPrimaryPending={loginMutation.isPending}
             primaryLabel="Iniciar sesión"
-            primaryPendingLabel="Ingresando..."
+            primaryPendingLabel="Ingresando…"
             switchAction="Regístrate"
             switchPrompt="¿No tienes una cuenta?"
             onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
@@ -56,7 +56,7 @@ export function DesktopAuthEntry({ auth }: { auth: AuthActions }) {
             isGooglePending={loginWithGoogleMutation.isPending}
             isPrimaryPending={registerMutation.isPending}
             primaryLabel="Crear cuenta"
-            primaryPendingLabel="Creando cuenta..."
+            primaryPendingLabel="Creando cuenta…"
             switchAction="Iniciar sesión"
             switchPrompt="¿Ya tienes una cuenta?"
             onGooglePress={() => loginWithGoogleMutation.mutate(undefined)}
