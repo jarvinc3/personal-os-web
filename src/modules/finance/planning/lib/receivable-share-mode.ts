@@ -76,10 +76,6 @@ export function selectedReceivables(
   return receivables.filter((receivable) => selectedIds.includes(receivable.id))
 }
 
-export function shareSelectionTitle(count: number): string {
-  return count === 1 ? "1 seleccionado" : `${count} seleccionados`
-}
-
 /** Every listed cobro of the debtor that is already part of the selection. */
 export function debtorSelectionIds({
   receivables,

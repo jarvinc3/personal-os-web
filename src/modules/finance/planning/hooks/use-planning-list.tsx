@@ -8,16 +8,14 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { usePlanningQueries } from "@/src/modules/finance/planning/hooks/use-planning-queries"
 import { usePlanningSheets } from "@/src/modules/finance/planning/hooks/use-planning-sheets"
 import { usePlanningShareSelection } from "@/src/modules/finance/planning/hooks/use-planning-share-selection"
-import {
-  SHARE_ALL_LABEL,
-  shareSelectionTitle,
-} from "@/src/modules/finance/planning/lib/receivable-share-mode"
+import { SHARE_ALL_LABEL } from "@/src/modules/finance/planning/lib/receivable-share-mode"
 import {
   isPlanningTab,
   type PlanningTab,
 } from "@/src/modules/finance/planning/lib/planning-tabs"
 import { debtorFirstName } from "@/src/modules/finance/receivables"
 import { usePendingNavigation } from "@/src/shared/components/shell/navigation-pending"
+import { selectionCountLabel } from "@/src/shared/components/shell/selection-action-bar"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
@@ -68,7 +66,7 @@ export function usePlanningList({
     share.shareMode.active
       ? {
           variant: "secondary",
-          title: shareSelectionTitle(share.selectedForShare.length),
+          title: selectionCountLabel(share.selectedForShare.length),
           onBack: exitShareMode,
           backIcon: XIcon,
           backLabel: "Salir de la selección",

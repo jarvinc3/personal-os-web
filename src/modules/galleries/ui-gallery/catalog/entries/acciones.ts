@@ -88,52 +88,64 @@ import { SaveIcon } from "lucide-react"
     ],
   },
   {
-    id: "receivable-share-bar",
-    name: "ReceivableShareBar",
+    id: "selection-action-bar",
+    name: "SelectionActionBar",
     category: "acciones",
-    kind: "domain",
+    kind: "ui",
     description:
-      "Pie de la selección de cobros: el pendiente y el botón de compartir, unidos en una sola pieza.",
+      "Barra flotante que aparece al elegir elementos de una lista: cuenta los seleccionados y ofrece las acciones de esa lista.",
     whenToUse:
-      "Compartir una selección de cobros, con el total pendiente a la vista.",
+      "Una lista con modo selección: compartir cobros, borrar o mover varios elementos a la vez.",
     whenNotToUse:
-      "Una barra con varias acciones: ButtonGroup con un Button por acción. Un total que solo se lee: Money en una fila.",
-    importPath: "@/src/modules/finance/planning",
-    snippet: `import { ReceivableShareBar } from "@/src/modules/finance/planning"
+      "Una acción suelta sobre un solo elemento: el menú de tres puntos de su card. Navegación entre secciones: ModuleTabBar.",
+    importPath: "@/src/shared/components/shell/selection-action-bar",
+    snippet: `import { SelectionActionBar } from "@/src/shared/components/shell/selection-action-bar"
 
-<ReceivableShareBar
-  pendingLabel="RD$ 4,250.00"
-  disabled={selectedIds.length === 0}
-  onShare={openShareSheet}
+<SelectionActionBar
+  selection={{ count: selectedIds.length }}
+  actions={[{ id: "share", label: "Compartir", icon: Share2Icon, onSelect: share }]}
+  onClear={exitSelection}
 />`,
     subcomponents: [],
     anatomy: [
       {
-        name: "ReceivableShareBar",
+        name: "SelectionActionBar",
         children: [
-          {
-            name: "ButtonGroup",
-            children: [{ name: "ButtonGroupText" }, { name: "Button" }],
-          },
+          { name: "Cuenta de seleccionados" },
+          { name: "Acciones", children: [{ name: "Button" }] },
+          { name: "Salir de la selección" },
         ],
       },
     ],
-    variants: [{ name: "states", values: "normal, deshabilitado" }],
+    variants: [
+      { name: "selection", values: "sin selección, uno, varios" },
+      {
+        name: "detail",
+        values: "con un dato extra, como el pendiente de cobros",
+      },
+      {
+        name: "states",
+        values: "oculta, visible y con una acción deshabilitada",
+      },
+    ],
     props: [
       {
-        name: "pendingLabel",
-        type: "string",
-        description: "Total pendiente de la selección, ya formateado.",
+        name: "selection",
+        type: "{ count: number; detail?: { label: string; value: string } }",
+        description:
+          "Cuántos hay y, si hace falta, un dato de la selección como el pendiente.",
       },
       {
-        name: "disabled",
-        type: "boolean",
-        description: "Sin cobros elegidos, el botón no comparte.",
+        name: "actions",
+        type: "readonly SelectionAction[]",
+        description:
+          "Las acciones de esa lista: `id`, `label`, `icon`, `disabled` y `onSelect`. Se pintan como botones.",
       },
       {
-        name: "onShare",
+        name: "onClear",
         type: "() => void",
-        description: "Abre el compartir de la selección.",
+        description:
+          "Sale del modo selección. La barra también se oculta sola cuando no queda nada elegido.",
       },
     ],
   },

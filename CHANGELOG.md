@@ -2,6 +2,21 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.121.0] - 2026-12-13
+
+### Agregado
+
+- La selección de cobros de Planificación usa la barra flotante compartida: cuenta los seleccionados, muestra el pendiente y ofrece «Compartir», además de salir de la selección con la misma animación de la barra de pestañas (#705).
+- `SelectionActionBar` en `src/shared/components/shell/selection-action-bar/`, con su entrada en la galería de componentes: cuenta la selección, admite un dato extra y pinta un botón por acción, alcanzables con teclado y lector de pantalla (#705).
+
+### Cambiado
+
+- «Salir de la selección» también deja la barra oculta cuando no queda nada elegido, y la lista de cobros deja un relleno inferior mientras la barra está visible para que no tape la última fila (#705).
+
+### Eliminado
+
+- `ReceivableShareBar`: la barra de la selección de cobros pasa a `SelectionActionBar` (#705).
+
 ## [0.118.3] - 2026-12-13
 
 ### Corregido

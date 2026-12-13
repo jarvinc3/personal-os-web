@@ -9,7 +9,6 @@ import {
   selectedReceivables,
   SHARE_MODE_QUERY_KEY,
   shareModeUrl,
-  shareSelectionTitle,
   toggleShareSelection,
 } from "./receivable-share-mode.ts"
 
@@ -185,13 +184,6 @@ describe("selectedReceivables", () => {
       selectedReceivables([receivable("a", "Carlos")], ["gone"]),
       []
     )
-  })
-})
-
-describe("shareSelectionTitle", () => {
-  it("keeps the singular for one cobro", () => {
-    assert.equal(shareSelectionTitle(1), "1 seleccionado")
-    assert.equal(shareSelectionTitle(3), "3 seleccionados")
   })
 })
 
