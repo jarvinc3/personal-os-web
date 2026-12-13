@@ -79,7 +79,7 @@ export function AccountBalanceSheet({
                 ) : (
                   <SaveIcon className="size-4 shrink-0" />
                 )}
-                {form.isPending ? "Guardando..." : "Guardar"}
+                {form.isPending ? "Guardando…" : "Guardar"}
               </Button>
             </DrawerFooter>
           )}

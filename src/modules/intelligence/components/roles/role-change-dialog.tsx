@@ -77,7 +77,7 @@ export function RoleChangeDialog({ roles }: RoleChangeDialogProps) {
             ) : (
               <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {roles.pending ? "Cambiando..." : "Cambiar rol"}
+            {roles.pending ? "Cambiando…" : "Cambiar rol"}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

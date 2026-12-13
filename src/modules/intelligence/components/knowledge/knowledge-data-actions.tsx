@@ -57,7 +57,7 @@ export function KnowledgeDataActions({
           ) : (
             <Download data-icon="inline-start" />
           )}
-          {exportMutation.isPending ? "Exportando..." : "Exportar conocimiento"}
+          {exportMutation.isPending ? "Exportando…" : "Exportar conocimiento"}
         </Button>
         <Button
           type="button"
@@ -122,7 +122,7 @@ export function KnowledgeDataActions({
               ) : (
                 <Trash2 className="size-4 shrink-0" aria-hidden="true" />
               )}
-              {deleteMutation.isPending ? "Borrando..." : "Borrar datos de IA"}
+              {deleteMutation.isPending ? "Borrando…" : "Borrar datos de IA"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -64,7 +64,7 @@ export function BudgetDeleteDialog({
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isDeleting ? "Eliminando..." : "Eliminar"}
+            {isDeleting ? "Eliminando…" : "Eliminar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

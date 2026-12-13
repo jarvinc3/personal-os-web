@@ -62,7 +62,7 @@ export function MerchantMergeDialog({
             ) : (
               <GitMergeIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {merge.pending ? "Uniendo..." : "Unir"}
+            {merge.pending ? "Uniendo…" : "Unir"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

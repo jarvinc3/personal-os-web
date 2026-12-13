@@ -62,7 +62,7 @@ export function SubscriptionPauseDialog({
             ) : (
               <PauseIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isPending ? "Pausando..." : "Pausar suscripción"}
+            {isPending ? "Pausando…" : "Pausar suscripción"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

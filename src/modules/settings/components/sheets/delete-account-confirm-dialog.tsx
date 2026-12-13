@@ -120,7 +120,7 @@ export function DeleteAccountConfirmDialog({
             ) : (
               <Trash2 className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {deletePending ? "Eliminando..." : "Eliminar cuenta"}
+            {deletePending ? "Eliminando…" : "Eliminar cuenta"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -56,7 +56,7 @@ export function FinanceBaseCurrencyDialog({
             ) : (
               <RefreshCwIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isPending ? "Cambiando..." : "Cambiar"}
+            {isPending ? "Cambiando…" : "Cambiar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

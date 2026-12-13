@@ -93,7 +93,7 @@ export function WipeDataConfirmDialog({
             ) : (
               <Trash2 className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {pending ? "Vaciando..." : "Vaciar datos"}
+            {pending ? "Vaciando…" : "Vaciar datos"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

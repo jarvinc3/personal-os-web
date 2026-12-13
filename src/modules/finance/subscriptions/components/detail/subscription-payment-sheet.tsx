@@ -75,7 +75,7 @@ export function SubscriptionPaymentSheet({
               ) : (
                 <SaveIcon className="size-4 shrink-0" />
               )}
-              {form.saving ? "Guardando..." : "Guardar"}
+              {form.saving ? "Guardando…" : "Guardar"}
             </Button>
           </DrawerFooter>
         ) : null}

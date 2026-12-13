@@ -124,8 +124,8 @@ function GmailConnectSheetForm({
               )}
               {pending
                 ? reconnect
-                  ? "Reconectando..."
-                  : "Conectando..."
+                  ? "Reconectando…"
+                  : "Conectando…"
                 : reconnect
                   ? "Reconectar"
                   : "Conectar"}

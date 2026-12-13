@@ -57,7 +57,7 @@ export function FinanceCurrencyRemovalDialog({
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isPending ? "Quitando..." : "Quitar"}
+            {isPending ? "Quitando…" : "Quitar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

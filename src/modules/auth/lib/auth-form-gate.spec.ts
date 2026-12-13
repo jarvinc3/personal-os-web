@@ -5,7 +5,7 @@ import { isAuthFormLocked, resolveAuthFormGate } from "./auth-form-gate.ts"
 
 const LABELS = {
   idleLabel: "Iniciar sesión",
-  pendingLabel: "Ingresando...",
+  pendingLabel: "Ingresando…",
 }
 
 describe("isAuthFormLocked", () => {

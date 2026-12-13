@@ -85,7 +85,7 @@ export function PendingAccountDeletionHandler() {
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {deleteAfterReauth.isPending ? "Eliminando..." : "Eliminar cuenta"}
+            {deleteAfterReauth.isPending ? "Eliminando…" : "Eliminar cuenta"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

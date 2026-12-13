@@ -144,7 +144,7 @@ function CardBalanceSheetForm({
                 ) : (
                   <SaveIcon className="size-4 shrink-0" />
                 )}
-                {save.saving ? "Guardando..." : "Guardar"}
+                {save.saving ? "Guardando…" : "Guardar"}
               </Button>
             </DrawerFooter>
           )}

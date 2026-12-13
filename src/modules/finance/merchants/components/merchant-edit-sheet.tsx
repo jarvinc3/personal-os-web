@@ -173,7 +173,7 @@ function MerchantEditFooter({
         ) : (
           <SaveIcon className="size-4 shrink-0" />
         )}
-        {isPending ? "Guardando..." : "Guardar"}
+        {isPending ? "Guardando…" : "Guardar"}
       </Button>
     </DrawerFooter>
   )

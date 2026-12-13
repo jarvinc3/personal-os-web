@@ -36,7 +36,7 @@ export function PlanningCreateFab({
         },
         {
           icon: <ChartPieIcon className="size-5" />,
-          label: "Presup...",
+          label: "Presup…",
           onClick: () => onOpenCreate("budgets"),
           disabled: !enabled || !hasExpenseCategories,
           color: "bg-violet-600",

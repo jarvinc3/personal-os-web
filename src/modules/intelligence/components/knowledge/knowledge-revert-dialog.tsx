@@ -58,7 +58,7 @@ export function KnowledgeRevertDialog({ admin }: KnowledgeRevertDialogProps) {
             ) : (
               <Undo2 className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {admin.revertPending ? "Revirtiendo..." : "Revertir"}
+            {admin.revertPending ? "Revirtiendo…" : "Revertir"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

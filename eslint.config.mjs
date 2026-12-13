@@ -22,6 +22,10 @@ const NATIVE_DATE_INPUT_TYPES = ["date", "time", "datetime-local"]
 const NATIVE_DATE_INPUT_MESSAGE =
   "Regla de UI: usa TimePairWheels, DurationWheels o DateWheels en vez de un input nativo de fecha u hora (.cursor/rules/ui-shared-components.mdc)."
 
+// Detectable check of .cursor/rules/text-ellipsis.mdc: los textos de la interfaz usan … y no tres puntos.
+const ELLIPSIS_MESSAGE =
+  "Regla de UI: usa el carácter … y no tres puntos en los textos de la interfaz (.cursor/rules/text-ellipsis.mdc)."
+
 // Detectable check of .cursor/rules/form-submit-disabled.mdc: no formState.isValid to gate the submit button.
 const FORM_VALIDITY_MESSAGE =
   "Regla de UI: el botón de envío no se apoya en formState.isValid (marca true al montar); usa schema.safeParse(useWatch({ control })).success (.cursor/rules/form-submit-disabled.mdc)."
@@ -157,6 +161,14 @@ const financeCapabilityBlocks = FINANCE_CAPABILITIES.map((capability) => ({
 
 const UI_SYNTAX_RESTRICTIONS = [
   {
+    selector: "Literal[value=/\\.\\.\\./]",
+    message: ELLIPSIS_MESSAGE,
+  },
+  {
+    selector: "JSXText[value=/\\.\\.\\./]",
+    message: ELLIPSIS_MESSAGE,
+  },
+  {
     selector: `JSXAttribute[name.name="type"][value.value=/^(${NATIVE_DATE_INPUT_TYPES.join("|")})$/]`,
     message: NATIVE_DATE_INPUT_MESSAGE,
   },
@@ -174,7 +186,7 @@ const UI_SYNTAX_RESTRICTIONS = [
 
 // Import absolutos: subir de carpeta con ../ queda prohibido, salvo en .spec.ts.
 const PARENT_IMPORT_MESSAGE =
-  "Regla de imports: usa la ruta absoluta @/src/... en vez de subir con ../ (.cursor/rules/absolute-imports.mdc)."
+  "Regla de imports: usa la ruta absoluta @/src en vez de subir con ../ (.cursor/rules/absolute-imports.mdc)."
 const PARENT_IMPORT_SYNTAX_RESTRICTIONS = [
   "ImportDeclaration",
   "ExportNamedDeclaration",

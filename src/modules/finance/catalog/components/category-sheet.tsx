@@ -196,7 +196,7 @@ function CategorySheetFooter({
           ) : (
             <SaveIcon className="size-4 shrink-0" />
           )}
-          {isPending ? "Guardando..." : "Guardar"}
+          {isPending ? "Guardando…" : "Guardar"}
         </Button>
       )}
     </DrawerFooter>
@@ -230,7 +230,7 @@ function CategorySheetDeleteButton({
         ) : (
           <TrashIcon className="size-4" />
         )}
-        {isPending ? "Eliminando..." : "Eliminar categoría"}
+        {isPending ? "Eliminando…" : "Eliminar categoría"}
       </Button>
     </>
   )

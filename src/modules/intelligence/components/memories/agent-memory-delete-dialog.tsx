@@ -80,7 +80,7 @@ export function AgentMemoryDeleteDialog({
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isPending ? "Borrando..." : "Borrar"}
+            {isPending ? "Borrando…" : "Borrar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

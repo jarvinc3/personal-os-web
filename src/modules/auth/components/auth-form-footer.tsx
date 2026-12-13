@@ -63,7 +63,7 @@ export function AuthFormFooter({
         ) : (
           <ExternalLink className="size-4.5" />
         )}
-        {isGooglePending ? "Conectando..." : "Continuar con Google"}
+        {isGooglePending ? "Conectando…" : "Continuar con Google"}
       </Button>
 
       <Button

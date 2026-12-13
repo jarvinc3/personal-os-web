@@ -65,7 +65,7 @@ export function SubscriptionCancelDialog({
             ) : (
               <CircleSlashIcon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {isPending ? "Cancelando..." : "Cancelar suscripción"}
+            {isPending ? "Cancelando…" : "Cancelar suscripción"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

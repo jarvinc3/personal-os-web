@@ -54,7 +54,7 @@ function ConfirmCompositionExample({ pending = false }: { pending?: boolean }) {
             ) : (
               <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {pending ? "Eliminando..." : "Eliminar"}
+            {pending ? "Eliminando…" : "Eliminar"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -189,7 +189,7 @@ export const alertDialogDemos: readonly GalleryDemoItem[] = [
         ) : (
           <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
         )}
-        {pending ? "Eliminando..." : "Eliminar"}
+        {pending ? "Eliminando…" : "Eliminar"}
       </AlertDialogAction>
     </AlertDialogFooter>
   </AlertDialogContent>

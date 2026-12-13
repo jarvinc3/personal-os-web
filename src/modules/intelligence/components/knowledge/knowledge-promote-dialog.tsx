@@ -57,7 +57,7 @@ export function KnowledgePromoteDialog({ admin }: KnowledgePromoteDialogProps) {
             ) : (
               <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
             )}
-            {admin.promotePending ? "Promoviendo..." : "Promover"}
+            {admin.promotePending ? "Promoviendo…" : "Promover"}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

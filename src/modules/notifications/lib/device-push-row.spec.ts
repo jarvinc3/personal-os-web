@@ -117,7 +117,7 @@ describe("resolveDevicePushRow", () => {
   it("offers a retry while the token registers", () => {
     assert.deepEqual(row({ permissionStatus: "granted", isRequesting: true }), {
       state: "retry-registration",
-      value: "Registrando...",
+      value: "Registrando…",
       disabled: true,
       showChevron: true,
     })
@@ -145,7 +145,7 @@ describe("resolveDevicePushRow", () => {
     })
     assert.deepEqual(row({ permissionStatus: "default", isRequesting: true }), {
       state: "request",
-      value: "Solicitando...",
+      value: "Solicitando…",
       disabled: true,
       showChevron: true,
     })

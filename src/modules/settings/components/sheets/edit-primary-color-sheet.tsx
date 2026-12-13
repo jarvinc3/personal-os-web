@@ -95,7 +95,7 @@ export function EditPrimaryColorSheet({
               ) : (
                 <SaveIcon className="size-4 shrink-0" />
               )}
-              {updateProfileMutation.isPending ? "Guardando..." : "Guardar"}
+              {updateProfileMutation.isPending ? "Guardando…" : "Guardar"}
             </Button>
           </DrawerFooter>
         ) : null}

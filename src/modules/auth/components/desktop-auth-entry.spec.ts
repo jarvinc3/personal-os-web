@@ -132,6 +132,6 @@ describe("DesktopAuthEntry", () => {
       dom.container.querySelector("form")?.getAttribute("aria-busy"),
       "true"
     )
-    assert.match(dom.container.innerHTML, /Ingresando\.\.\./)
+    assert.match(dom.container.innerHTML, /Ingresando…/)
   })
 })

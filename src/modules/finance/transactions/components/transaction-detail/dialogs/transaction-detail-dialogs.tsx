@@ -74,7 +74,7 @@ export function TransactionDetailDialogs({
             : `${formattedAmount} pasa a contar en el saldo de ${affectedAccountLabel}.`
         }
         actionLabel="Confirmar"
-        pendingLabel="Confirmando..."
+        pendingLabel="Confirmando…"
         pending={status.pending.confirming}
         onConfirm={() => {
           onOpenChange(null)
@@ -88,7 +88,7 @@ export function TransactionDetailDialogs({
         title="¿Marcar como pendiente?"
         description={`${formattedAmount} deja de contar en el saldo de ${affectedAccountLabel} hasta que se confirme otra vez.`}
         actionLabel="Marcar pendiente"
-        pendingLabel="Marcando..."
+        pendingLabel="Marcando…"
         pending={status.pending.unconfirming}
         onConfirm={() => {
           onOpenChange(null)
@@ -102,7 +102,7 @@ export function TransactionDetailDialogs({
         title="¿Reversar el movimiento?"
         description={`Se crea el asiento contrario de ${formattedAmount}. El saldo de ${affectedAccountLabel} se corrige y no se puede deshacer.`}
         actionLabel="Reversar"
-        pendingLabel="Reversando..."
+        pendingLabel="Reversando…"
         pending={status.pending.reversing}
         onConfirm={() => {
           onOpenChange(null)
@@ -116,7 +116,7 @@ export function TransactionDetailDialogs({
         title="¿Unir los movimientos?"
         description="Los dos movimientos se unen en uno. No se puede deshacer."
         actionLabel="Unir"
-        pendingLabel="Uniendo..."
+        pendingLabel="Uniendo…"
         pending={resolution.pending.merging}
         onConfirm={() => void resolution.onMerge()}
       />
@@ -127,7 +127,7 @@ export function TransactionDetailDialogs({
         title={`¿Eliminar “${transaction.description ?? transaction.merchant ?? "Movimiento"}”?`}
         description={`Se elimina ${formattedAmount}. El saldo de la cuenta se corrige y no se puede deshacer.`}
         actionLabel="Eliminar"
-        pendingLabel="Eliminando..."
+        pendingLabel="Eliminando…"
         pending={resolution.pending.deleting}
         destructive
         onConfirm={() => void resolution.onDelete()}
@@ -139,7 +139,7 @@ export function TransactionDetailDialogs({
         title="¿Quitar el vínculo?"
         description="El movimiento deja de estar ligado a la planificación."
         actionLabel="Quitar"
-        pendingLabel="Quitando..."
+        pendingLabel="Quitando…"
         pending={resolution.pending.unlinking}
         onConfirm={() => void resolution.onUnlink()}
       />

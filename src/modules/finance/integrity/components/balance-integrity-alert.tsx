@@ -126,7 +126,7 @@ export function BalanceIntegrityAlert({
               ) : (
                 <RefreshCwIcon className="size-4 shrink-0" aria-hidden="true" />
               )}
-              {pending ? "Recalculando..." : "Recalcular"}
+              {pending ? "Recalculando…" : "Recalcular"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
