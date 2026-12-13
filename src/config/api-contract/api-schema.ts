@@ -5320,8 +5320,8 @@ export type components = {
         DeleteResponseDto: {
             /** @example true */
             success: boolean;
-            /** @description Id para deshacer el borrado */
-            undoId: string;
+            /** @description Id para deshacer el borrado; falta cuando se pidió `permanent=true`. */
+            undoId?: string;
         };
         MergeTransactionDto: {
             /** @description Movement to keep */
@@ -9057,7 +9057,10 @@ export interface operations {
     };
     AccountsController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9208,7 +9211,10 @@ export interface operations {
     };
     InstitutionsController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9338,7 +9344,10 @@ export interface operations {
     };
     CardsController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9542,7 +9551,10 @@ export interface operations {
     };
     CategoriesController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -9709,7 +9721,10 @@ export interface operations {
     };
     TransactionsController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -10215,7 +10230,10 @@ export interface operations {
     };
     MerchantsController_remove: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Borra sin guardar la entrada en la papelera. No se puede deshacer. */
+                permanent?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
