@@ -3,10 +3,12 @@ import { describe, it } from "node:test"
 
 import nextConfig from "../../next.config.mjs"
 import {
+  ARCHITECTURE_VIEW_PATH_PREFIX,
   CONTENT_SECURITY_POLICY_HEADER,
   CSP_NONCE_HEADER,
   contentSecurityPolicy,
   createNonce,
+  isArchitectureViewPath,
   staticSecurityHeaders,
 } from "./security-headers.mjs"
 
@@ -162,5 +164,27 @@ describe("createNonce", () => {
 
     assert.match(first, /^[A-Za-z0-9+/]+={0,2}$/)
     assert.notEqual(first, second)
+  })
+})
+
+describe("isArchitectureViewPath", () => {
+  it("reconoce la ruta del HTML del visor y sus diagramas", () => {
+    assert.equal(isArchitectureViewPath(ARCHITECTURE_VIEW_PATH_PREFIX), true)
+    assert.equal(
+      isArchitectureViewPath(`${ARCHITECTURE_VIEW_PATH_PREFIX}/finanzas-atlas`),
+      true
+    )
+  })
+
+  it("deja el resto de la app con la CSP normal", () => {
+    for (const pathname of [
+      "/settings/architecture",
+      "/settings/architecture/view-old/finanzas-atlas",
+      "/settings",
+      "/finance/transactions",
+      "/",
+    ]) {
+      assert.equal(isArchitectureViewPath(pathname), false, pathname)
+    }
   })
 })

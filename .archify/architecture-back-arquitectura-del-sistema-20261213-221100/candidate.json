@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Qué hay detrás de una pantalla",
+    "subtitle": "La API NestJS, sus paquetes de dominio, Postgres con Prisma, Redis para las colas y los servicios externos.",
+    "locale": "es",
+    "output": ".archify/architecture-back-arquitectura-del-sistema-20261213-221100/back-arquitectura-del-sistema.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "components": [
+    {
+      "id": "web",
+      "type": "external",
+      "label": "Cliente web",
+      "sublabel": "personal-os-web",
+      "icon": "person",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API NestJS",
+      "sublabel": "apps/api · prefijo /api",
+      "pos": [
+        240,
+        40
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/api/src/main.ts"
+        },
+        {
+          "path": "apps/api/src/bootstrap/http-application.ts"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Auth",
+      "sublabel": "JWT de Supabase",
+      "pos": [
+        530,
+        40
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/auth/src/infrastructure/strategies/supabase-jwt.strategy.ts"
+        },
+        {
+          "path": "packages/core/src/guards/jwt-auth.guard.ts"
+        }
+      ]
+    },
+    {
+      "id": "gmail",
+      "type": "external",
+      "label": "Gmail API",
+      "sublabel": "correo del banco",
+      "pos": [
+        800,
+        300
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/gmail-sync.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "Prisma · 60 modelos",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma"
+        },
+        {
+          "path": "packages/database/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "messagebus",
+      "label": "Redis + BullMQ",
+      "sublabel": "cinco colas",
+      "pos": [
+        300,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/core/src/queues/queue.constants.ts"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "type": "cloud",
+      "label": "Supabase",
+      "sublabel": "sesiones y archivos",
+      "pos": [
+        790,
+        40
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/auth/src/infrastructure/jwks-secret-provider.spec.ts"
+        }
+      ]
+    },
+    {
+      "id": "resend",
+      "type": "external",
+      "label": "Resend",
+      "sublabel": "correo saliente",
+      "pos": [
+        560,
+        300
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/notifications/src/infrastructure/resend-email.adapter.ts"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "type": "external",
+      "label": "Proveedores de IA",
+      "sublabel": "pool por tarea",
+      "pos": [
+        1040,
+        300
+      ],
+      "size": [
+        200,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/intelligence/src/inference/ai-provider-pool.ts"
+        }
+      ]
+    },
+    {
+      "id": "modulos",
+      "type": "backend",
+      "label": "Paquetes de dominio",
+      "sublabel": "Finance · Intelligence · Users · Notifications · Logos",
+      "pos": [
+        40,
+        170
+      ],
+      "size": [
+        950,
+        64
+      ],
+      "sources": [
+        {
+          "path": "apps/api/src/app.module.ts"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "web-api",
+      "from": "web",
+      "to": "api",
+      "label": "REST",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-auth",
+      "from": "api",
+      "to": "auth",
+      "label": "JWT"
+    },
+    {
+      "id": "auth-supabase",
+      "from": "auth",
+      "to": "supabase",
+      "label": "JWKS"
+    },
+    {
+      "id": "api-modulos",
+      "from": "api",
+      "to": "modulos",
+      "label": "monta"
+    },
+    {
+      "id": "modulos-db",
+      "from": "modulos",
+      "to": "db",
+      "label": "Prisma"
+    },
+    {
+      "id": "modulos-redis",
+      "from": "modulos",
+      "to": "redis",
+      "label": "encola",
+      "variant": "dashed"
+    },
+    {
+      "id": "modulos-resend",
+      "from": "modulos",
+      "to": "resend",
+      "label": "envía"
+    },
+    {
+      "id": "modulos-gmail",
+      "from": "modulos",
+      "to": "gmail",
+      "label": "sync",
+      "variant": "dashed"
+    },
+    {
+      "id": "modulos-ai",
+      "from": "modulos",
+      "to": "ai",
+      "label": "clasifica",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Una sola app, diez paquetes",
+      "items": [
+        "apps/api compone los módulos; cada paquete de packages/ expone su API por index.ts",
+        "Finance, Intelligence, Users, Notifications, Auth, Logos, Core, Config, Contracts y Database",
+        "Un módulo apagado responde 403 por el guard de módulos activos"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dónde vive el estado",
+      "items": [
+        "Postgres es la única fuente de verdad y Prisma el acceso",
+        "Redis transporta cinco colas: correo, notificaciones, estados de cuenta, señales de IA y muestras",
+        "Supabase guarda las sesiones y los archivos; el API solo valida su JWT"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lo que entra de fuera",
+      "items": [
+        "Gmail trae los correos del banco",
+        "Los proveedores de IA clasifican y extraen; el pool elige modelo por tarea",
+        "Resend manda correo saliente y el push va por la cola de notificaciones"
+      ]
+    }
+  ]
+}

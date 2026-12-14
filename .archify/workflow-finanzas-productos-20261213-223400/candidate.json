@@ -1,0 +1,446 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Productos y catálogos: cada vista y cada formulario",
+    "subtitle": "Instituciones, cuentas, tarjetas, estados de cuenta, propuestas del correo, comercios, categorías y papelera.",
+    "locale": "es",
+    "output": ".archify/workflow-finanzas-productos-20261213-223400/finanzas-productos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "lanes": [
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "instituciones",
+      "label": "Instituciones"
+    },
+    {
+      "id": "productos",
+      "label": "Cuentas y tarjetas"
+    },
+    {
+      "id": "estados",
+      "label": "Estados de cuenta"
+    },
+    {
+      "id": "catalogos",
+      "label": "Catálogos"
+    },
+    {
+      "id": "propuestas",
+      "label": "Propuestas del correo"
+    }
+  ],
+  "phases": [
+    {
+      "id": "abrir",
+      "label": "Abrir",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "crear",
+      "label": "Crear y editar",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "cuadrar",
+      "label": "Cuadrar",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "tab",
+    "productos",
+    "instituciones",
+    "institucion_form",
+    "institucion_detalle",
+    "cuenta"
+  ],
+  "nodes": [
+    {
+      "id": "tab",
+      "lane": "entrada",
+      "col": 0,
+      "type": "frontend",
+      "label": "Pestaña Productos",
+      "sublabel": "barra de Finanzas",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "src/modules/finance/shared/constants/nav.ts"
+        }
+      ]
+    },
+    {
+      "id": "productos",
+      "lane": "entrada",
+      "col": 1,
+      "type": "frontend",
+      "label": "Productos",
+      "sublabel": "/finance/products",
+      "sources": [
+        {
+          "path": "src/modules/finance/products/screens/products-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "patrimonio",
+      "lane": "entrada",
+      "col": 2,
+      "type": "frontend",
+      "label": "Patrimonio",
+      "sublabel": "/finance/wealth",
+      "sources": [
+        {
+          "path": "src/modules/finance/wealth/screens/wealth-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "instituciones",
+      "lane": "instituciones",
+      "col": 1,
+      "type": "frontend",
+      "label": "Cartera de instituciones",
+      "sublabel": "carrusel de bancos",
+      "sources": [
+        {
+          "path": "src/modules/finance/institutions/screens/institution-detail-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "institucion_form",
+      "lane": "instituciones",
+      "col": 2,
+      "type": "frontend",
+      "label": "Institución nueva o editada",
+      "sublabel": "/institutions/new y edit",
+      "sources": [
+        {
+          "path": "src/modules/finance/institutions/components/institution-form.tsx"
+        }
+      ]
+    },
+    {
+      "id": "institucion_detalle",
+      "lane": "instituciones",
+      "col": 3,
+      "type": "frontend",
+      "label": "Detalle de institución",
+      "sublabel": "/institutions/[id]",
+      "sources": [
+        {
+          "path": "src/modules/finance/institutions/components/institution-detail-content.tsx"
+        }
+      ]
+    },
+    {
+      "id": "cuenta",
+      "lane": "productos",
+      "col": 3,
+      "type": "frontend",
+      "label": "Cuenta",
+      "sublabel": "alta en hoja, saldo y conciliación",
+      "sources": [
+        {
+          "path": "src/modules/finance/catalog/components/account-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/accounts/screens/account-detail-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "tarjeta",
+      "lane": "productos",
+      "col": 4,
+      "type": "frontend",
+      "label": "Tarjeta",
+      "sublabel": "/cards/new y /[id]/edit",
+      "sources": [
+        {
+          "path": "src/modules/finance/cards/components/card-form.tsx"
+        },
+        {
+          "path": "src/modules/finance/cards/screens/card-detail-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pago_tarjeta",
+      "lane": "productos",
+      "col": 5,
+      "type": "frontend",
+      "label": "Pago y saldo de tarjeta",
+      "sublabel": "hojas de pago y de saldo",
+      "sources": [
+        {
+          "path": "src/modules/finance/cards/components/card-payment-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/catalog/components/balances/card-balance-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "importacion",
+      "lane": "estados",
+      "col": 4,
+      "type": "frontend",
+      "label": "Estado de cuenta",
+      "sublabel": "/statement-imports/[id]",
+      "sources": [
+        {
+          "path": "src/modules/finance/cards/components/statements/card-statement-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "conciliacion",
+      "lane": "estados",
+      "col": 5,
+      "type": "frontend",
+      "label": "Conciliación",
+      "sublabel": "sobra, falta o coincide",
+      "sources": [
+        {
+          "path": "src/modules/finance/integrity/components/irregularities-reconciliation-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "categorias",
+      "lane": "catalogos",
+      "col": 2,
+      "type": "frontend",
+      "label": "Categorías",
+      "sublabel": "/finance/categories",
+      "sources": [
+        {
+          "path": "src/modules/finance/catalog/components/category-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "comercios",
+      "lane": "catalogos",
+      "col": 3,
+      "type": "frontend",
+      "label": "Comercios",
+      "sublabel": "editar y unir duplicados",
+      "sources": [
+        {
+          "path": "src/modules/finance/merchants/components/merchant-merge-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "cargos",
+      "lane": "catalogos",
+      "col": 4,
+      "type": "frontend",
+      "label": "Cargos bancarios",
+      "sublabel": "/finance/bank-charges",
+      "sources": [
+        {
+          "path": "src/modules/finance/reconciliation/screens/bank-charges-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "papelera",
+      "lane": "catalogos",
+      "col": 5,
+      "type": "database",
+      "label": "Papelera",
+      "sublabel": "restaurar o borrar",
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "src/modules/finance/recycle-bin/screens/recycle-bin-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "propuestas",
+      "lane": "propuestas",
+      "col": 2,
+      "type": "frontend",
+      "label": "Propuestas del correo",
+      "sublabel": "/products/email-proposals",
+      "sources": [
+        {
+          "path": "src/modules/finance/product-proposals/screens/proposals-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "aprobacion",
+      "lane": "propuestas",
+      "col": 3,
+      "type": "frontend",
+      "label": "Aprobación",
+      "sublabel": "/[proposalId]/approve",
+      "sources": [
+        {
+          "path": "src/modules/finance/product-proposals/screens/proposal-approval-screen.tsx"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "tab-productos",
+      "from": "tab",
+      "to": "productos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "productos-patrimonio",
+      "from": "productos",
+      "to": "patrimonio",
+      "label": "desglose"
+    },
+    {
+      "id": "productos-instituciones",
+      "from": "productos",
+      "to": "instituciones",
+      "label": "bancos"
+    },
+    {
+      "id": "instituciones-form",
+      "from": "instituciones",
+      "to": "institucion_form",
+      "label": "crear"
+    },
+    {
+      "id": "institucion_form-detalle",
+      "from": "institucion_form",
+      "to": "institucion_detalle",
+      "variant": "emphasis"
+    },
+    {
+      "id": "detalle-cuenta",
+      "from": "institucion_detalle",
+      "to": "cuenta",
+      "label": "cuentas"
+    },
+    {
+      "id": "detalle-tarjeta",
+      "from": "institucion_detalle",
+      "to": "tarjeta",
+      "label": "tarjetas"
+    },
+    {
+      "id": "tarjeta-pago",
+      "from": "tarjeta",
+      "to": "pago_tarjeta",
+      "label": "pagar"
+    },
+    {
+      "id": "tarjeta-importacion",
+      "from": "tarjeta",
+      "to": "importacion",
+      "label": "importar"
+    },
+    {
+      "id": "importacion-conciliacion",
+      "from": "importacion",
+      "to": "conciliacion",
+      "label": "cuadra"
+    },
+    {
+      "id": "productos-categorias",
+      "from": "productos",
+      "to": "categorias",
+      "label": "catálogo",
+      "role": "branch"
+    },
+    {
+      "id": "categorias-comercios",
+      "from": "categorias",
+      "to": "comercios"
+    },
+    {
+      "id": "comercios-cargos",
+      "from": "comercios",
+      "to": "cargos",
+      "label": "bancos"
+    },
+    {
+      "id": "cargos-papelera",
+      "from": "cargos",
+      "to": "papelera",
+      "label": "borra",
+      "variant": "security"
+    },
+    {
+      "id": "productos-propuestas",
+      "from": "productos",
+      "to": "propuestas",
+      "label": "correo",
+      "role": "branch"
+    },
+    {
+      "id": "propuestas-aprobacion",
+      "from": "propuestas",
+      "to": "aprobacion",
+      "label": "aprobar"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alta y edición de una cuenta",
+      "items": [
+        "La hoja pide banco, tipo, moneda, apariencia, saldo inicial y cuenta por defecto",
+        "El saldo inicial abre su propia hoja y la cuenta por defecto se elige con un selector",
+        "El detalle muestra movimientos, historial y avisos de integridad"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Tarjetas y estados de cuenta",
+      "items": [
+        "La tarjeta se crea en /finance/cards/new y se edita en /[cardId]/edit",
+        "El pago, el saldo y el estado de cuenta se abren como hojas desde el detalle",
+        "Cada estado se lista, se edita y se importa con su password"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Catálogos",
+      "items": [
+        "Categorías con tipo, icono, color y jerarquía",
+        "Comercios con logo, alias y unión de duplicados",
+        "Cargos bancarios y papelera cierran el grupo Productos"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Propuestas del correo",
+      "items": [
+        "La lista filtra por estado y abre la aprobación de la propuesta",
+        "Aprobar crea el producto o el movimiento que la propuesta describe",
+        "Una propuesta ya resuelta muestra que dejó de estar pendiente"
+      ]
+    }
+  ]
+}

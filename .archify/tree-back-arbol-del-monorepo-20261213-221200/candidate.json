@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "Cómo se descompone el backend",
+    "locale": "es",
+    "output": ".archify/tree-back-arbol-del-monorepo-20261213-221200/back-arbol-del-monorepo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "layout": {
+    "direction": "right"
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "label": "personal-os-back",
+      "sublabel": "un solo backend desplegable",
+      "sources": [
+        {
+          "path": "docs/architecture/monorepo.md"
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "label": "apps",
+      "parent": "root",
+      "sublabel": "procesos desplegables",
+      "sources": [
+        {
+          "path": "apps/api/src/main.ts"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "label": "api",
+      "parent": "apps",
+      "sublabel": "app Nest: main, app.module, health",
+      "sources": [
+        {
+          "path": "apps/api/src/app.module.ts"
+        }
+      ]
+    },
+    {
+      "id": "packages",
+      "label": "packages",
+      "parent": "root",
+      "sublabel": "10 paquetes del workspace",
+      "sources": [
+        {
+          "path": "docs/architecture/monorepo.md"
+        }
+      ]
+    },
+    {
+      "id": "config",
+      "label": "@personal-os/config",
+      "parent": "packages",
+      "sublabel": "env con Zod y límites de IA",
+      "sources": [
+        {
+          "path": "packages/config/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "database",
+      "label": "@personal-os/database",
+      "parent": "packages",
+      "sublabel": "Prisma, cliente generado, pool pg",
+      "sources": [
+        {
+          "path": "packages/database/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "label": "@personal-os/core",
+      "parent": "packages",
+      "sublabel": "guards, filtros, colas, puerto de IA",
+      "sources": [
+        {
+          "path": "packages/core/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "logos",
+      "label": "@personal-os/logos",
+      "parent": "packages",
+      "sublabel": "LogoService y dominio",
+      "sources": [
+        {
+          "path": "packages/logos/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "@personal-os/auth",
+      "parent": "packages",
+      "sublabel": "JWT de Supabase, admin",
+      "sources": [
+        {
+          "path": "packages/auth/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "users",
+      "label": "@personal-os/users",
+      "parent": "packages",
+      "sublabel": "usuarios, módulos, preferencias",
+      "sources": [
+        {
+          "path": "packages/users/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "@personal-os/finance",
+      "parent": "packages",
+      "sublabel": "ledger, analytics, planificación",
+      "sources": [
+        {
+          "path": "packages/finance/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "label": "@personal-os/notifications",
+      "parent": "packages",
+      "sublabel": "push, websockets, correo",
+      "sources": [
+        {
+          "path": "packages/notifications/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "intelligence",
+      "label": "@personal-os/intelligence",
+      "parent": "packages",
+      "sublabel": "correo, chat, tools, propuestas",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "label": "docs",
+      "parent": "root",
+      "sublabel": "arquitectura, módulos, operaciones",
+      "sources": [
+        {
+          "path": "docs/README.md"
+        }
+      ]
+    },
+    {
+      "id": "contracts",
+      "label": "@personal-os/contracts",
+      "parent": "packages",
+      "sublabel": "tipos y eventos compartidos",
+      "sources": [
+        {
+          "path": "packages/contracts/src/index.ts"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Paquetes, no apps",
+      "items": [
+        "Un módulo nuevo es un paquete del workspace, no un despliegue aparte",
+        "Un paquete importa a otro solo por su barrel; ESLint y tsc -b lo verifican"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Qué comparte el workspace",
+      "items": [
+        "Un esquema Prisma único, con dueño en packages/database",
+        "El guard de idempotencia y el puerto de chat viven en core para romper ciclos"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dónde mirar",
+      "items": [
+        "apps/api compone los módulos Nest y expone la API",
+        "docs/architecture/monorepo.md guarda la regla completa",
+        "Intelligence unifica correo, chat y propuestas en un solo paquete"
+      ]
+    }
+  ]
+}

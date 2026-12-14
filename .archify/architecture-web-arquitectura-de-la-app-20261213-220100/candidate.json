@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "La app web por dentro",
+    "subtitle": "Proxy, shell, rutas, módulos, providers y las dos salidas: el API y Supabase.",
+    "locale": "es",
+    "output": ".archify/architecture-web-arquitectura-de-la-app-20261213-220100/web-arquitectura-de-la-app.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "components": [
+    {
+      "id": "person",
+      "type": "external",
+      "label": "Navegador",
+      "sublabel": "con o sin sesión",
+      "icon": "person",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        160,
+        60
+      ],
+      "sources": [
+        {
+          "path": "app/layout.tsx"
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "security",
+      "label": "proxy.ts",
+      "sublabel": "sesión, CSP y guards",
+      "pos": [
+        240,
+        40
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "sources": [
+        {
+          "path": "proxy.ts"
+        },
+        {
+          "path": "src/shared/lib/nav/proxy-routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "shell",
+      "type": "frontend",
+      "label": "Shell autenticado",
+      "sublabel": "layout, cabecera, sidebar",
+      "pos": [
+        520,
+        40
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "sources": [
+        {
+          "path": "app/(app)/layout.tsx"
+        }
+      ]
+    },
+    {
+      "id": "modules",
+      "type": "frontend",
+      "label": "Módulos de src/modules",
+      "sublabel": "auth · finance · settings · intelligence · home · notifications · architecture",
+      "pos": [
+        300,
+        170
+      ],
+      "size": [
+        690,
+        64
+      ],
+      "sources": [
+        {
+          "path": "src/modules/finance/index.ts"
+        },
+        {
+          "path": "src/modules/intelligence/index.ts"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "type": "cloud",
+      "label": "Supabase",
+      "sublabel": "sesión y archivos",
+      "pos": [
+        40,
+        170
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "src/config/supabase/client.ts"
+        }
+      ]
+    },
+    {
+      "id": "routes",
+      "type": "frontend",
+      "label": "Rutas de app/",
+      "sublabel": "Suspense y screen",
+      "pos": [
+        300,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "app/(app)/finance/transactions/page.tsx"
+        },
+        {
+          "path": "src/shared/constants/app-routes.ts"
+        }
+      ]
+    },
+    {
+      "id": "providers",
+      "type": "frontend",
+      "label": "Providers",
+      "sublabel": "react-query, tema, toasts",
+      "pos": [
+        560,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "src/providers/query-provider.tsx"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "frontend",
+      "label": "Cliente HTTP",
+      "sublabel": "envelope y ApiError",
+      "pos": [
+        820,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "src/config/api-client.request.ts"
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "type": "backend",
+      "label": "API personal-os-back",
+      "sublabel": "NestJS en Railway",
+      "pos": [
+        820,
+        430
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "src/config/api-base-url.ts"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "abre",
+      "from": "person",
+      "to": "proxy",
+      "label": "petición",
+      "variant": "emphasis"
+    },
+    {
+      "id": "sesion",
+      "from": "proxy",
+      "to": "supabase",
+      "label": "cookies",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "monta",
+      "from": "proxy",
+      "to": "shell",
+      "label": "deja pasar"
+    },
+    {
+      "id": "compone",
+      "from": "shell",
+      "to": "modules",
+      "label": "compone",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "modulos-rutas",
+      "from": "modules",
+      "to": "routes",
+      "label": "screen",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "modulos-providers",
+      "from": "modules",
+      "to": "providers",
+      "label": "hooks",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "modulos-api",
+      "from": "modules",
+      "to": "api",
+      "label": "fetch",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api-back",
+      "from": "api",
+      "to": "back",
+      "label": "REST",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Tres capas, una app",
+      "items": [
+        "app/ solo compone rutas: Suspense y la screen del módulo",
+        "src/modules/ tiene una carpeta por app, con su index.ts como única puerta",
+        "src/shared/ guarda rutas, endpoints y primitivas; no importa módulos"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Quién decide qué se ve",
+      "items": [
+        "proxy.ts refresca la sesión y manda a /login si no hay usuario",
+        "Cada gate de módulo comprueba si la app está activa",
+        "El shell pinta la cabecera y la barra del módulo, no cada pantalla"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Dos salidas de red",
+      "items": [
+        "El API va por un cliente único con envelope { data, meta } y ApiError",
+        "Supabase se usa para sesión y archivos, no para leer datos de negocio",
+        "La CSP lleva nonce por petición y se arma en el proxy"
+      ]
+    }
+  ]
+}

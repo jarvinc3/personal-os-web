@@ -1,6 +1,7 @@
 "use client"
 
 import { useAuthGuard } from "@/src/modules/auth"
+import { useIntelligenceRole } from "@/src/modules/intelligence"
 import { SettingsRow } from "@/src/modules/settings/components/layout/settings-row"
 import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
 import { SettingsSessionSection } from "@/src/modules/settings/components/layout/settings-session-section"
@@ -71,10 +72,13 @@ function SettingsScreenBody() {
   const { user } = useAuthGuard()
   const { profileQuery } = useProfile()
   const { navigate, isPending } = usePendingNavigation()
+  const { data: role } = useIntelligenceRole()
   useLegacySheetRedirect()
   const profile = profileQuery.data
   const displayName = profile?.fullName ?? user?.fullName ?? "Usuario"
   const displayEmail = profile?.email ?? user?.email ?? ""
+  const showsDevelopment = role === "ADMIN" && APP_ENV !== "production"
+  const ArchitectureIcon = SETTINGS_REGISTRY.development.rows.architecture.icon
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-4 pb-10 md:px-6">
@@ -107,6 +111,19 @@ function SettingsScreenBody() {
           onPress={() => navigate(APP_ROUTES.app.help)}
         />
       </SettingsSection>
+
+      {showsDevelopment ? (
+        <SettingsSection title="Desarrollo">
+          <SettingsRow
+            label="Arquitectura"
+            description="Diagramas del sistema. Solo en desarrollo y preview."
+            icon={ArchitectureIcon}
+            accent={SETTINGS_REGISTRY.development.accent}
+            disabled={isPending}
+            onPress={() => navigate(APP_ROUTES.app.settingsArchitecture)}
+          />
+        </SettingsSection>
+      ) : null}
 
       <SettingsSection title="Información">
         <LandingLinkRow label="Landing page" icon={LandingPageIcon} />

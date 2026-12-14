@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Los ajustes de Finanzas",
+    "subtitle": "Preferencias del módulo, tipos de cambio, moneda principal y la zona de peligro que vacía los datos.",
+    "locale": "es",
+    "output": ".archify/workflow-finanzas-ajustes-20261213-223700/finanzas-ajustes.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "lanes": [
+    { "id": "entrada", "label": "Entrada" },
+    { "id": "preferencias", "label": "Preferencias" },
+    { "id": "monedas", "label": "Monedas" },
+    { "id": "peligro", "label": "Zona de peligro", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "abrir", "label": "Abrir", "fromCol": 0, "toCol": 1, "variant": "default" },
+    { "id": "editar", "label": "Editar", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "confirmar", "label": "Confirmar", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["ajustes", "finanzas", "hojas"],
+  "nodes": [
+    {
+      "id": "ajustes",
+      "lane": "entrada",
+      "col": 0,
+      "type": "frontend",
+      "label": "Ajustes",
+      "sublabel": "/settings",
+      "icon": "start",
+      "sources": [
+        { "path": "src/modules/settings/screens/settings-screen.tsx" }
+      ]
+    },
+    {
+      "id": "finanzas",
+      "lane": "preferencias",
+      "col": 1,
+      "type": "frontend",
+      "label": "Ajustes de Finanzas",
+      "sublabel": "/settings/finance",
+      "sources": [
+        { "path": "src/modules/finance/settings/screens/finance-module-settings-screen.tsx" }
+      ]
+    },
+    {
+      "id": "hojas",
+      "lane": "preferencias",
+      "col": 2,
+      "type": "frontend",
+      "label": "Seis hojas de preferencia",
+      "sublabel": "visualización, mes, movimientos",
+      "sources": [
+        { "path": "src/modules/finance/settings/components/finance-settings-sheets.tsx" },
+        { "path": "src/modules/finance/shared/constants/sheet-keys.ts" }
+      ]
+    },
+    {
+      "id": "avisos",
+      "lane": "preferencias",
+      "col": 3,
+      "type": "frontend",
+      "label": "Avisos e ingreso fijo",
+      "sublabel": "resumen, suscripciones",
+      "sources": [
+        { "path": "src/modules/finance/settings/components/finance-settings-sheet.tsx" }
+      ]
+    },
+    {
+      "id": "monedas",
+      "lane": "monedas",
+      "col": 3,
+      "type": "frontend",
+      "label": "Tipos de moneda",
+      "sublabel": "/settings/finance/currencies",
+      "sources": [
+        { "path": "src/modules/finance/settings/screens/finance-currencies-settings-screen.tsx" }
+      ]
+    },
+    {
+      "id": "agregar",
+      "lane": "monedas",
+      "col": 4,
+      "type": "frontend",
+      "label": "Agregar moneda",
+      "sublabel": "hoja con buscador",
+      "sources": [
+        { "path": "src/modules/finance/settings/hooks/use-finance-currencies.ts" }
+      ]
+    },
+    {
+      "id": "principal",
+      "lane": "monedas",
+      "col": 5,
+      "type": "frontend",
+      "label": "Cambiar moneda principal",
+      "sublabel": "diálogo con tipo de cambio",
+      "sources": [
+        { "path": "src/modules/finance/settings/components/finance-base-currency-dialog.tsx" }
+      ]
+    },
+    {
+      "id": "vaciar",
+      "lane": "peligro",
+      "col": 4,
+      "type": "security",
+      "label": "Vaciar datos de Finanzas",
+      "sublabel": "diálogo con confirmación",
+      "icon": "failure",
+      "sources": [
+        { "path": "src/modules/finance/settings/components/finance-settings-danger-zone.tsx" }
+      ]
+    },
+    {
+      "id": "quitar",
+      "lane": "peligro",
+      "col": 5,
+      "type": "security",
+      "label": "Quitar moneda",
+      "sublabel": "diálogo de borrado",
+      "sources": [
+        { "path": "src/modules/finance/settings/components/finance-currency-removal-dialog.tsx" }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "ajustes-finanzas", "from": "ajustes", "to": "finanzas", "variant": "emphasis" },
+    { "id": "finanzas-hojas", "from": "finanzas", "to": "hojas", "label": "abre" },
+    { "id": "hojas-avisos", "from": "hojas", "to": "avisos", "label": "más opciones" },
+    { "id": "finanzas-monedas", "from": "finanzas", "to": "monedas", "label": "enlace" },
+    { "id": "monedas-agregar", "from": "monedas", "to": "agregar", "label": "agrega" },
+    { "id": "agregar-principal", "from": "agregar", "to": "principal", "label": "define" },
+    { "id": "monedas-quitar", "from": "monedas", "to": "quitar", "label": "borra", "variant": "security" },
+    { "id": "finanzas-vaciar", "from": "finanzas", "to": "vaciar", "label": "peligro", "variant": "security" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Las seis hojas de preferencia",
+      "items": [
+        "Visualización: formato de cantidades, vista por defecto y agrupación de la lista",
+        "Mes financiero: inicio del mes y período del panel",
+        "Movimientos: cuenta de los movimientos nuevos y cuenta por defecto del ingreso"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Avisos e ingreso fijo",
+      "items": [
+        "Aviso de próximos cobros y día del resumen semanal",
+        "Notificaciones de la app para Finanzas",
+        "Frecuencia del ingreso fijo y su cuenta asignada"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Monedas",
+      "items": [
+        "Se agrega una moneda con buscador por país y moneda",
+        "Cambiar la principal pide el tipo de cambio y convierte los montos mostrados",
+        "Quitar una moneda avisa qué datos dependen de ella"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Zona de peligro",
+      "items": [
+        "Vaciar datos de Finanzas borra productos, movimientos y planificación",
+        "La confirmación es un diálogo aparte y no se puede enlazar por ruta",
+        "La papelera de /finance/recycle-bin es otra cosa: ahí se restaura, aquí se borra todo"
+      ]
+    }
+  ]
+}

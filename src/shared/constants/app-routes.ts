@@ -34,6 +34,9 @@ export const APP_ROUTES = {
     settingsUsage: "/settings/usage",
     settingsPrivacy: "/settings/privacy",
     settingsModules: "/settings/modules",
+    settingsArchitecture: "/settings/architecture",
+    settingsArchitectureView: (slug: string) =>
+      `/settings/architecture/view/${encodeURIComponent(slug)}`,
     settingsWipeData: "/settings/wipe-data",
     // Ajustes de cada módulo: son páginas propias, no una sola con el módulo en
     // la URL. `settingsModuleHref` arma la ruta del módulo que se pide.

@@ -1,0 +1,313 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "De un correo a una propuesta de producto",
+    "subtitle": "Clasificación, evidencia, conocimiento y la propuesta que el usuario aprueba o descarta.",
+    "locale": "es",
+    "output": ".archify/workflow-back-correo-a-propuesta-20261213-222300/back-correo-a-propuesta.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "lanes": [
+    {
+      "id": "correo",
+      "label": "Correo"
+    },
+    {
+      "id": "clasifica",
+      "label": "Clasificación"
+    },
+    {
+      "id": "senal",
+      "label": "Señal y evidencia"
+    },
+    {
+      "id": "conocimiento",
+      "label": "Conocimiento"
+    },
+    {
+      "id": "propuesta",
+      "label": "Propuesta"
+    },
+    {
+      "id": "decision",
+      "label": "Decisión",
+      "variant": "exception"
+    },
+    {
+      "id": "revision",
+      "label": "Revisión"
+    }
+  ],
+  "phases": [
+    {
+      "id": "lee",
+      "label": "Lee",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "aprende",
+      "label": "Aprende",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "decide",
+      "label": "Decide",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "correo",
+    "clasificador",
+    "senal",
+    "evidencia",
+    "revision",
+    "conocimiento"
+  ],
+  "nodes": [
+    {
+      "id": "correo",
+      "lane": "correo",
+      "col": 0,
+      "type": "external",
+      "label": "Correo del banco",
+      "sublabel": "buzón conectado",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/gmail-sync.persister.ts"
+        }
+      ]
+    },
+    {
+      "id": "clasificador",
+      "lane": "clasifica",
+      "col": 1,
+      "type": "backend",
+      "label": "Clasificación",
+      "sublabel": "importe y comercio",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/ai-email-classification.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "presupuesto",
+      "lane": "clasifica",
+      "col": 2,
+      "type": "security",
+      "label": "Presupuesto de IA",
+      "sublabel": "límite por día",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/ai-email-classification-budget.ts"
+        }
+      ]
+    },
+    {
+      "id": "senal",
+      "lane": "senal",
+      "col": 3,
+      "type": "messagebus",
+      "label": "Señal",
+      "sublabel": "cola de enrutado",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-outbox.bridge.ts"
+        }
+      ]
+    },
+    {
+      "id": "evidencia",
+      "lane": "senal",
+      "col": 4,
+      "type": "database",
+      "label": "Evidencia",
+      "sublabel": "fila y verificación",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/evidence/ai-evidence.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "conocimiento",
+      "lane": "conocimiento",
+      "col": 4,
+      "type": "database",
+      "label": "Conocimiento",
+      "sublabel": "observación y promoción",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/knowledge/ai-knowledge.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "propuesta",
+      "lane": "propuesta",
+      "col": 4,
+      "type": "backend",
+      "label": "Propuesta",
+      "sublabel": "producto sugerido",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/email-product-proposals.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "aprobada",
+      "lane": "decision",
+      "col": 5,
+      "type": "frontend",
+      "label": "Aprobada",
+      "sublabel": "crea el producto",
+      "icon": "success",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/email-product-proposals.controller.ts"
+        }
+      ]
+    },
+    {
+      "id": "descartada",
+      "lane": "decision",
+      "col": 4,
+      "type": "frontend",
+      "label": "Descartada",
+      "sublabel": "motivo",
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/email-product-proposals.controller.ts"
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "lane": "revision",
+      "col": 4,
+      "type": "security",
+      "label": "Revisión humana",
+      "sublabel": "confirma o corrige",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/evidence/human-verification.validation.ts"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "correo-clasifica",
+      "from": "correo",
+      "to": "clasificador",
+      "label": "texto y asunto",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clasifica-presupuesto",
+      "from": "clasificador",
+      "to": "presupuesto",
+      "label": "gasta cupo",
+      "variant": "security"
+    },
+    {
+      "id": "clasifica-senal",
+      "from": "clasificador",
+      "to": "senal",
+      "label": "importe y fecha",
+      "variant": "emphasis"
+    },
+    {
+      "id": "senal-evidencia",
+      "from": "senal",
+      "to": "evidencia",
+      "label": "se guarda"
+    },
+    {
+      "id": "evidencia-conocimiento",
+      "from": "evidencia",
+      "to": "conocimiento",
+      "label": "si se confirma",
+      "variant": "dashed"
+    },
+    {
+      "id": "senal-propuesta",
+      "from": "senal",
+      "to": "propuesta",
+      "label": "producto nuevo"
+    },
+    {
+      "id": "evidencia-revision",
+      "from": "evidencia",
+      "to": "revision",
+      "label": "cola de revisión",
+      "variant": "security"
+    },
+    {
+      "id": "revision-conocimiento",
+      "from": "revision",
+      "to": "conocimiento",
+      "label": "corrige",
+      "variant": "dashed"
+    },
+    {
+      "id": "propuesta-aprobada",
+      "from": "propuesta",
+      "to": "aprobada",
+      "label": "aprueba",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propuesta-descartada",
+      "from": "propuesta",
+      "to": "descartada",
+      "label": "descarta",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué aprende el sistema",
+      "items": [
+        "Cada clasificación guarda su evidencia y su confianza",
+        "La revisión humana deja una verificación con veredicto",
+        "El conocimiento se promueve o se revierte desde el panel de admin"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cuándo aparece una propuesta",
+      "items": [
+        "Cuando el correo describe un producto que el usuario no tiene",
+        "El catálogo de propuestas lo compone el API, no la IA",
+        "La propuesta aprobada crea el producto con los datos extraídos"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Los topes",
+      "items": [
+        "El presupuesto diario de IA frena la clasificación sin romper el sync",
+        "Una propuesta ya resuelta no se puede aprobar dos veces",
+        "Descartar exige un motivo y no borra la evidencia"
+      ]
+    }
+  ]
+}

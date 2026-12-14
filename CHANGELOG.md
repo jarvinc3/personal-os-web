@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.123.0] - 2026-12-13
+
+### Agregado
+
+- Ajustes → Desarrollo → Arquitectura abre `/settings/architecture`, una galería de los 23 diagramas del sistema agrupados por Web, Back y Finanzas, con búsqueda y filtro por grupo. Cada fila muestra tipo, repositorio y fecha, y su botón «Abrir» entrega el HTML en una pestaña nueva desde `/settings/architecture/view/[slug]`; el HTML nunca vive en `public/`. La entrada y las dos rutas exigen sesión, rol `ADMIN` leído de `GET /intelligence` y un entorno distinto de producción: en producción responden 404 y, sin sesión, el proxy manda a login (#748).
+- El visor entrega los diagramas con su propia CSP y `Cache-Control: no-store`, y `next.config.mjs` mete los `.archify/**/*.html` en el bundle de la ruta para que Vercel los tenga (#748).
+- Los diagramas se mudan desde `personal-os-back`: los diez temas del back reescritos contra el código actual, un atlas de Finanzas con un mapa general y un workflow por sección, y seis diagramas nuevos de la web y del back (#748).
+
 ## [0.122.0] - 2026-12-13
 
 ### Agregado

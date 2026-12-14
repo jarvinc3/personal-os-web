@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "El viaje de una petición HTTP",
+    "subtitle": "Guards, controller, servicio, Prisma y el envelope de respuesta, con los errores en su sitio.",
+    "locale": "es",
+    "output": ".archify/sequence-back-ciclo-de-una-peticion-20261213-222100/back-ciclo-de-una-peticion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "participants": [
+    { "id": "web", "type": "external", "label": "Cliente web", "sublabel": "fetch del API" },
+    {
+      "id": "guards",
+      "type": "security",
+      "label": "Guards globales",
+      "sublabel": "JWT, módulo y límite",
+      "sources": [
+        { "path": "packages/core/src/core.module.ts" },
+        { "path": "packages/core/src/guards/enabled-module.guard.ts" }
+      ]
+    },
+    {
+      "id": "controller",
+      "type": "backend",
+      "label": "Controller",
+      "sublabel": "ruta y DTO",
+      "sources": [{ "path": "packages/finance/src/analytics/presentation/analytics.controller.ts" }]
+    },
+    {
+      "id": "service",
+      "type": "backend",
+      "label": "Servicio",
+      "sublabel": "regla de negocio",
+      "sources": [{ "path": "packages/finance/src/analytics/application/weekly-summary.service.ts" }]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "Prisma",
+      "sources": [{ "path": "packages/database/prisma/schema.prisma" }]
+    },
+    {
+      "id": "envelope",
+      "type": "backend",
+      "label": "Filtro e interceptores",
+      "sublabel": "errores y { data, meta }",
+      "sources": [
+        { "path": "packages/core/src/interceptors/transform.interceptor.ts" },
+        { "path": "packages/core/src/filters/all-exceptions.filter.ts" }
+      ]
+    }
+  ],
+  "messages": [
+    { "id": "pide", "from": "web", "to": "guards", "y": 200, "label": "GET /api/finance/...", "variant": "emphasis" },
+    {
+      "id": "autoriza",
+      "from": "guards",
+      "to": "controller",
+      "y": 255,
+      "label": "usuario y módulo",
+      "note": "Idempotencia y timeout corren alrededor de la ruta"
+    },
+    { "id": "ejecuta", "from": "controller", "to": "service", "y": 320, "label": "caso de uso" },
+    { "id": "consulta", "from": "service", "to": "db", "y": 370, "label": "consulta Prisma" },
+    { "id": "filas", "from": "db", "to": "service", "y": 415, "label": "filas", "variant": "return" },
+    { "id": "resultado", "from": "service", "to": "controller", "y": 460, "label": "resultado", "variant": "return" },
+    { "id": "envuelve", "from": "controller", "to": "envelope", "y": 505, "label": "respuesta del handler" },
+    { "id": "data", "from": "envelope", "to": "web", "y": 550, "label": "{ data, meta }", "variant": "return" },
+    {
+      "id": "rechaza",
+      "from": "guards",
+      "to": "envelope",
+      "y": 600,
+      "label": "401 o 403",
+      "variant": "security"
+    },
+    { "id": "error", "from": "envelope", "to": "web", "y": 650, "label": "código y mensaje", "variant": "security" }
+  ],
+  "activations": [
+    { "participant": "guards", "from": 200, "to": 255 },
+    { "participant": "controller", "from": 255, "to": 505 },
+    { "participant": "service", "from": 320, "to": 460 },
+    { "participant": "db", "from": 370, "to": 415 },
+    { "participant": "envelope", "from": 505, "to": 650 }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué mira cada guard",
+      "items": [
+        "JwtAuthGuard valida el token de Supabase y deja el usuario en la petición",
+        "EnabledModuleGuard comprueba que la app esté activa para ese usuario",
+        "El límite de peticiones corre por ruta y por usuario"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dónde se arma la respuesta",
+      "items": [
+        "TransformInterceptor envuelve todo en { data, meta }",
+        "AllExceptionsFilter convierte el error en su código HTTP y su mensaje",
+        "El cliente web nunca ve una forma distinta a la del contrato"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Qué no hace el controller",
+      "items": [
+        "No valida reglas de negocio: eso vive en el servicio y en el ledger",
+        "No habla con Prisma directamente",
+        "No decide permisos de rol: eso es del guard de roles cuando aplica"
+      ]
+    }
+  ]
+}

@@ -33,6 +33,7 @@ const FORM_VALIDITY_MESSAGE =
 // Frontera de módulo: otro módulo importa solo el index.ts del feature.
 const MODULE_SLUGS = [
   "agenda",
+  "architecture",
   "auth",
   "finance",
   "galleries",

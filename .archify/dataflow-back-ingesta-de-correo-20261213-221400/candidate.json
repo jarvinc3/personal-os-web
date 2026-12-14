@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "De un correo del banco a la pantalla",
+    "subtitle": "Ingesta, clasificación con IA, señal, evidencia y el movimiento que termina en la base.",
+    "locale": "es",
+    "output": ".archify/dataflow-back-ingesta-de-correo-20261213-221400/back-ingesta-de-correo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "stages": [
+    {
+      "label": "Buzón"
+    },
+    {
+      "label": "Clasificación"
+    },
+    {
+      "label": "Señal"
+    },
+    {
+      "label": "Registro"
+    },
+    {
+      "label": "Lectura"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gmail",
+      "type": "external",
+      "label": "Buzón Gmail",
+      "sublabel": "correos del banco",
+      "tag": "API de Gmail",
+      "stage": 0,
+      "row": 2,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/gmail-sync.runner.ts"
+        }
+      ]
+    },
+    {
+      "id": "sync",
+      "type": "backend",
+      "label": "Sync del correo",
+      "sublabel": "ventana, deduplicación",
+      "tag": "cola email-sync",
+      "stage": 1,
+      "row": 1,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/gmail-sync.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/gmail-sync.persister.ts"
+        }
+      ]
+    },
+    {
+      "id": "ia",
+      "type": "cloud",
+      "label": "Proveedor de IA",
+      "sublabel": "clasifica el correo",
+      "tag": "pool por tarea",
+      "stage": 1,
+      "row": 3,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/ai-email-classification-inference.ts"
+        },
+        {
+          "path": "packages/intelligence/src/inference/ai-provider-pool.ts"
+        }
+      ]
+    },
+    {
+      "id": "clasificacion",
+      "type": "backend",
+      "label": "Clasificación",
+      "sublabel": "importe, fecha, comercio",
+      "tag": "con presupuesto",
+      "stage": 2,
+      "row": 1,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/email/ai-email-classification.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/email-model-input.ts"
+        }
+      ]
+    },
+    {
+      "id": "senal",
+      "type": "messagebus",
+      "label": "Señal",
+      "sublabel": "AiSignal + evidencia",
+      "tag": "cola ai-signal-routing",
+      "stage": 2,
+      "row": 3,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-outbox.bridge.ts"
+        },
+        {
+          "path": "packages/intelligence/src/signals/ai-signals.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Router de señales",
+      "sublabel": "elige el consumidor",
+      "tag": "por dominio",
+      "stage": 3,
+      "row": 3,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-routing.processor.ts"
+        },
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-consumer.registry.ts"
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "backend",
+      "label": "Importación al ledger",
+      "sublabel": "movimiento, saldo y presupuesto",
+      "tag": "una transacción",
+      "stage": 3,
+      "row": 1,
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/application/import-financial-transaction.use-case.ts"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "FinTransaction y evidencia",
+      "tag": "vía Prisma",
+      "stage": 4,
+      "row": 0,
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma"
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "type": "backend",
+      "label": "Revisión",
+      "sublabel": "confirma o corrige",
+      "tag": "GET /intelligence",
+      "stage": 4,
+      "row": 2,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/evidence/ai-evidence.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "Pantallas",
+      "sublabel": "movimientos y revisión",
+      "tag": "React Query",
+      "stage": 4,
+      "row": 4
+    }
+  ],
+  "flows": [
+    {
+      "id": "correos",
+      "from": "gmail",
+      "to": "sync",
+      "label": "mensajes nuevos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "texto",
+      "from": "sync",
+      "to": "ia",
+      "label": "cuerpo y asunto"
+    },
+    {
+      "id": "veredicto",
+      "from": "ia",
+      "to": "clasificacion",
+      "label": "JSON validado"
+    },
+    {
+      "id": "senal-creada",
+      "from": "clasificacion",
+      "to": "senal",
+      "label": "señal con evidencia",
+      "variant": "emphasis"
+    },
+    {
+      "id": "a-la-cola",
+      "from": "senal",
+      "to": "router",
+      "label": "enruta",
+      "variant": "dashed"
+    },
+    {
+      "id": "al-ledger",
+      "from": "router",
+      "to": "ledger",
+      "label": "RoutedSignal",
+      "variant": "emphasis"
+    },
+    {
+      "id": "asiento",
+      "from": "ledger",
+      "to": "postgres",
+      "label": "movimiento y saldo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "evidencia",
+      "from": "senal",
+      "to": "postgres",
+      "label": "fila de evidencia",
+      "variant": "dashed"
+    },
+    {
+      "id": "revisar",
+      "from": "postgres",
+      "to": "revision",
+      "label": "cola de revisión"
+    },
+    {
+      "id": "pantalla",
+      "from": "revision",
+      "to": "web",
+      "label": "envelope data",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué entra y qué se guarda",
+      "items": [
+        "El sync guarda el correo, su huella y el estado de procesamiento",
+        "La clasificación deja importe, fecha, comercio y confianza en AiEmailClassification",
+        "La señal apunta a su evidencia, no al correo entero"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "La frontera del ledger",
+      "items": [
+        "El router no escribe movimientos: el consumidor de finanzas los importa",
+        "La importación resuelve moneda, tasa y destino antes de tocar el saldo",
+        "Sin tasa del día, el movimiento no se escribe"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Lo que el usuario decide",
+      "items": [
+        "La revisión confirma o corrige la clasificación",
+        "Una corrección se guarda como verificación humana y alimenta el conocimiento",
+        "Un correo descartado no llega al ledger"
+      ]
+    }
+  ]
+}

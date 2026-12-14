@@ -8,6 +8,23 @@
 export const CONTENT_SECURITY_POLICY_HEADER = "Content-Security-Policy"
 export const CSP_NONCE_HEADER = "x-nonce"
 
+/** Ruta que entrega el HTML de un diagrama con su propia CSP. */
+export const ARCHITECTURE_VIEW_PATH_PREFIX = "/settings/architecture/view"
+
+/**
+ * `true` para la ruta del HTML de Archify. El visor pone su política: el HTML
+ * lleva scripts y estilos inline que la CSP de la app bloquearía.
+ *
+ * @param {string} pathname
+ * @returns {boolean}
+ */
+export function isArchitectureViewPath(pathname) {
+  return (
+    pathname === ARCHITECTURE_VIEW_PATH_PREFIX ||
+    pathname.startsWith(`${ARCHITECTURE_VIEW_PATH_PREFIX}/`)
+  )
+}
+
 const PRODUCTION_HSTS = "max-age=63072000; includeSubDomains"
 // En desarrollo Vercel Analytics carga su script de depuración desde su CDN;
 // en producción el script es del propio origen.

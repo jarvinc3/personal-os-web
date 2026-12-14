@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Dónde corre cada cosa",
+    "subtitle": "GitHub Actions, Vercel para la web, Railway para el API, Supabase y las migraciones en el pre-deploy.",
+    "locale": "es",
+    "output": ".archify/architecture-back-despliegue-y-entornos-20261213-222200/back-despliegue-y-entornos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "components": [
+    {
+      "id": "github",
+      "type": "external",
+      "label": "GitHub",
+      "sublabel": "develop y master",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        180,
+        60
+      ],
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml"
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "type": "security",
+      "label": "CI",
+      "sublabel": "typecheck, lint y tests",
+      "pos": [
+        260,
+        40
+      ],
+      "size": [
+        240,
+        64
+      ],
+      "sources": [
+        {
+          "path": ".github/workflows/ci.yml"
+        }
+      ]
+    },
+    {
+      "id": "vercel",
+      "type": "cloud",
+      "label": "Vercel",
+      "sublabel": "preview y develop",
+      "pos": [
+        540,
+        40
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "sources": [
+        {
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "id": "railway",
+      "type": "cloud",
+      "label": "Railway",
+      "sublabel": "API de producción",
+      "pos": [
+        800,
+        40
+      ],
+      "size": [
+        220,
+        64
+      ],
+      "sources": [
+        {
+          "path": "railway.json"
+        }
+      ]
+    },
+    {
+      "id": "migrate",
+      "type": "backend",
+      "label": "Migraciones",
+      "sublabel": "pre-deploy",
+      "pos": [
+        800,
+        170
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "railway.json"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "Postgres",
+      "sublabel": "dev y prod",
+      "pos": [
+        540,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma"
+        },
+        {
+          "path": "docs/infrastructure/database.md"
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "type": "messagebus",
+      "label": "Redis",
+      "sublabel": "colas del API",
+      "pos": [
+        260,
+        300
+      ],
+      "size": [
+        220,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/core/src/queues/queue.constants.ts"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "type": "cloud",
+      "label": "Supabase",
+      "sublabel": "auth de dev y prod",
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        180,
+        60
+      ],
+      "sources": [
+        {
+          "path": "packages/auth/src/infrastructure/strategies/supabase-jwt.strategy.ts"
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "push",
+      "from": "github",
+      "to": "ci",
+      "label": "push y PR",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ci-vercel",
+      "from": "ci",
+      "to": "vercel",
+      "label": "preview por PR"
+    },
+    {
+      "id": "ci-railway",
+      "from": "ci",
+      "to": "railway",
+      "label": "deploy en develop",
+      "variant": "emphasis"
+    },
+    {
+      "id": "railway-migrate",
+      "from": "railway",
+      "to": "migrate",
+      "label": "antes de arrancar",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "migrate-postgres",
+      "from": "migrate",
+      "to": "postgres",
+      "label": "SQL",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "railway-postgres",
+      "from": "railway",
+      "to": "postgres",
+      "label": "Prisma",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "railway-redis",
+      "from": "railway",
+      "to": "redis",
+      "label": "colas",
+      "fromSide": "left",
+      "toSide": "top"
+    },
+    {
+      "id": "vercel-supabase",
+      "from": "vercel",
+      "to": "supabase",
+      "label": "sesión",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué despliega cada rama",
+      "items": [
+        "Un PR abre una preview de Vercel y corre el CI",
+        "develop es la rama de integración; master y producción los decide el dueño",
+        "El API se despliega en Railway con su pre-deploy de migraciones"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cómo se aplican las migraciones",
+      "items": [
+        "`pnpm db:migrate:deploy` corre antes de arrancar el proceso nuevo",
+        "Una migración aplicada no se renombra ni se edita",
+        "Las migraciones se ejecutan solo contra DEV desde un agente"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Qué comparte el entorno",
+      "items": [
+        "Supabase autentica la web y el API valida su JWT por JWKS",
+        "Postgres y Redis son servicios gestionados",
+        "El correo saliente sale por Resend y las muestras de IA por la cola"
+      ]
+    }
+  ]
+}

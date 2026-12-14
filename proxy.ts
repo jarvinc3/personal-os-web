@@ -5,29 +5,37 @@ import {
   CSP_NONCE_HEADER,
   contentSecurityPolicy,
   createNonce,
+  isArchitectureViewPath,
 } from "@/src/config/security-headers.mjs"
 import { type NextRequest, NextResponse } from "next/server"
 
 export async function proxy(request: NextRequest) {
-  const nonce = createNonce()
-  const policy = contentSecurityPolicy({
-    nonce,
-    isDevelopment: process.env.NODE_ENV !== "production",
-    isVercelPreview: process.env.VERCEL_ENV === "preview",
-    apiUrl: process.env.NEXT_PUBLIC_API_URL,
-    supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-    sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  })
-
-  // Next.js lee el nonce de esta cabecera de la petición y lo pone en los
-  // scripts que renderiza. La respuesta lleva la política que aplica el
-  // navegador; el resto de cabeceras van en `next.config.mjs`.
-  request.headers.set(CSP_NONCE_HEADER, nonce)
-  request.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
-
   const { pathname, search } = request.nextUrl
+  // El HTML de un diagrama es autocontenido y la ruta lo entrega con su propia
+  // CSP: la política de la app lo bloquearía.
+  const policy = isArchitectureViewPath(pathname)
+    ? null
+    : contentSecurityPolicy({
+        nonce: createNonce(),
+        isDevelopment: process.env.NODE_ENV !== "production",
+        isVercelPreview: process.env.VERCEL_ENV === "preview",
+        apiUrl: process.env.NEXT_PUBLIC_API_URL,
+        supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+        sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+      })
+
+  if (policy) {
+    // Next.js lee el nonce de estas cabeceras de la petición y lo pone en los
+    // scripts que renderiza. La respuesta lleva la política que aplica el
+    // navegador; el resto de cabeceras van en `next.config.mjs`.
+    request.headers.set(CSP_NONCE_HEADER, createNonce())
+    request.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
+  }
+
   const { response, claims } = await updateSession(request)
-  response.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
+  if (policy) {
+    response.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
+  }
 
   const targetPath = resolveRouteRedirect({
     pathname,
@@ -42,7 +50,9 @@ export async function proxy(request: NextRequest) {
   url.pathname = targetPath
 
   const redirect = NextResponse.redirect(url)
-  redirect.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
+  if (policy) {
+    redirect.headers.set(CONTENT_SECURITY_POLICY_HEADER, policy)
+  }
   for (const cookie of response.cookies.getAll()) {
     redirect.cookies.set(cookie)
   }

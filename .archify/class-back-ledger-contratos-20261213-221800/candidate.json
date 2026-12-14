@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "diagram_type": "class",
+  "meta": {
+    "title": "Los contratos que escriben un movimiento",
+    "locale": "es",
+    "output": ".archify/class-back-ledger-contratos-20261213-221800/back-ledger-contratos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "layout": {
+    "mode": "grid"
+  },
+  "types": [
+    {
+      "id": "import_uc",
+      "kind": "class",
+      "label": "ImportFinancialTransactionUseCase",
+      "sublabel": "caso de uso de la importación",
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/application/import-financial-transaction.use-case.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "execute(userId, command)"
+        },
+        {
+          "name": "resolveTarget()"
+        },
+        {
+          "name": "resolveAmounts()"
+        }
+      ],
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "create_uc",
+      "kind": "class",
+      "label": "CreateTransactionUseCase",
+      "sublabel": "alta manual",
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/application/create-transaction.use-case.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "execute(userId, command)"
+        }
+      ],
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "resolve_amounts",
+      "kind": "class",
+      "label": "ResolveAmountsUseCase",
+      "sublabel": "moneda y tasa",
+      "sources": [
+        {
+          "path": "packages/finance/src/fx/application/resolve-amounts.use-case.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "execute()"
+        }
+      ],
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "base_currency",
+      "kind": "class",
+      "label": "ResolveUserBaseCurrencyUseCase",
+      "sublabel": "moneda base del usuario",
+      "sources": [
+        {
+          "path": "packages/finance/src/fx/application/resolve-user-base-currency.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "execute()"
+        }
+      ],
+      "row": 2,
+      "col": 2
+    },
+    {
+      "id": "write_port",
+      "kind": "interface",
+      "label": "LedgerWriteRepositoryPort",
+      "sublabel": "altas y ediciones",
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/application/ports/ledger-write.repository.port.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "createTransaction()"
+        },
+        {
+          "name": "createTransfer()"
+        },
+        {
+          "name": "createBalanceAdjustment()"
+        }
+      ],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "read_port",
+      "kind": "interface",
+      "label": "LedgerQueryRepositoryPort",
+      "sublabel": "lecturas",
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/application/ports/ledger-query.repository.port.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "find()"
+        },
+        {
+          "name": "list()"
+        }
+      ],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "writer",
+      "kind": "class",
+      "label": "PrismaLedgerMovementWriter",
+      "sublabel": "adaptador Prisma",
+      "sources": [
+        {
+          "path": "packages/finance/src/ledger/infrastructure/prisma-ledger-movement-writer.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "createTransaction()"
+        },
+        {
+          "name": "createTransfer()"
+        }
+      ],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "rate_port",
+      "kind": "interface",
+      "label": "ExchangeRatePort",
+      "sublabel": "tasas",
+      "sources": [
+        {
+          "path": "packages/finance/src/fx/application/ports/exchange-rate.port.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "rate()"
+        }
+      ],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "rate_adapter",
+      "kind": "class",
+      "label": "ExchangeRateHostAdapter",
+      "sublabel": "adaptador externo",
+      "sources": [
+        {
+          "path": "packages/finance/src/fx/infrastructure/exchange-rate-host.adapter.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "rate()"
+        }
+      ],
+      "row": 1,
+      "col": 2
+    }
+  ],
+  "relationships": [
+    {
+      "id": "import-write",
+      "from": "import_uc",
+      "to": "write_port",
+      "kind": "dependency"
+    },
+    {
+      "id": "writer-realizes",
+      "from": "writer",
+      "to": "write_port",
+      "kind": "realization"
+    },
+    {
+      "id": "amounts-rate",
+      "from": "resolve_amounts",
+      "to": "rate_port",
+      "kind": "dependency"
+    },
+    {
+      "id": "rate-realizes",
+      "from": "rate_adapter",
+      "to": "rate_port",
+      "kind": "realization"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Por qué hay puertos",
+      "items": [
+        "El caso de uso no conoce Prisma ni el proveedor de tasas",
+        "Las pruebas sustituyen el puerto sin levantar base ni red",
+        "La escritura y la lectura tienen puertos separados"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Quién decide la moneda base",
+      "items": [
+        "La configuración del módulo finance manda",
+        "Si no hay código ISO válido, responde BASE_CURRENCY del entorno"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Conversión sin sorpresas",
+      "items": [
+        "Se resuelve la tasa del día exacto, no la de hoy",
+        "Sin tasa no se escribe el movimiento"
+      ]
+    }
+  ]
+}
