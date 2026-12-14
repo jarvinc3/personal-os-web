@@ -1,7 +1,11 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { isProtectedAppPath, resolveRouteRedirect } from "./proxy-routes.ts"
+import {
+  isProtectedAppPath,
+  resolveRouteRedirect,
+  splitRedirectTarget,
+} from "./proxy-routes.ts"
 
 const LOGIN = "/login"
 
@@ -86,5 +90,24 @@ describe("isProtectedAppPath", () => {
   it("ignores the auth routes", () => {
     assert.equal(isProtectedAppPath("/login"), false)
     assert.equal(isProtectedAppPath("/verify-email"), false)
+  })
+})
+
+describe("splitRedirectTarget", () => {
+  it("separa la ruta de la búsqueda del login", () => {
+    assert.deepEqual(
+      splitRedirectTarget("/login?next=%2Fsettings%2Farchitecture"),
+      {
+        pathname: "/login",
+        search: "?next=%2Fsettings%2Farchitecture",
+      }
+    )
+  })
+
+  it("deja la búsqueda vacía cuando el destino no la trae", () => {
+    assert.deepEqual(splitRedirectTarget("/home"), {
+      pathname: "/home",
+      search: "",
+    })
   })
 })

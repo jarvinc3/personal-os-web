@@ -1,5 +1,8 @@
 import { updateSession } from "@/src/config/supabase/proxy"
-import { resolveRouteRedirect } from "@/src/shared/lib/nav/proxy-routes"
+import {
+  resolveRouteRedirect,
+  splitRedirectTarget,
+} from "@/src/shared/lib/nav/proxy-routes"
 import {
   CONTENT_SECURITY_POLICY_HEADER,
   CSP_NONCE_HEADER,
@@ -46,8 +49,13 @@ export async function proxy(request: NextRequest) {
     return response
   }
 
+  // `targetPath` puede traer `?next=…`; asignarlo a `pathname` lo codifica y
+  // el navegador acaba en una ruta que no existe.
+  const { pathname: targetPathname, search: targetSearch } =
+    splitRedirectTarget(targetPath)
   const url = request.nextUrl.clone()
-  url.pathname = targetPath
+  url.pathname = targetPathname
+  url.search = targetSearch
 
   const redirect = NextResponse.redirect(url)
   if (policy) {

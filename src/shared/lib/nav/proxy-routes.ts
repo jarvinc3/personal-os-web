@@ -54,3 +54,22 @@ export function resolveRouteRedirect({
 
   return null
 }
+
+/**
+ * Parte un destino de redirección en ruta y búsqueda. `proxy.ts` no puede
+ * asignar `?next=…` a `url.pathname`: Next lo codifica y el navegador termina
+ * en `/login%3Fnext%3D…`, que no existe.
+ */
+export function splitRedirectTarget(target: string): {
+  pathname: string
+  search: string
+} {
+  const queryStart = target.indexOf("?")
+  if (queryStart === -1) {
+    return { pathname: target, search: "" }
+  }
+  return {
+    pathname: target.slice(0, queryStart),
+    search: target.slice(queryStart),
+  }
+}
