@@ -1,0 +1,431 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Movimientos: cada vista y cada formulario",
+    "subtitle": "Lista, detalle, alta, transferencias, importación y conciliación, con las confirmaciones que cambian el resultado.",
+    "locale": "es",
+    "output": ".archify/workflow-finanzas-movimientos-20261213-223300/finanzas-movimientos.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "lanes": [
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "lista",
+      "label": "Lista"
+    },
+    {
+      "id": "detalle",
+      "label": "Detalle"
+    },
+    {
+      "id": "formulario",
+      "label": "Formularios"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado"
+    },
+    {
+      "id": "excepcion",
+      "label": "Confirmación y borrado",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "mirar",
+      "label": "Mirar",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "escribir",
+      "label": "Escribir",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "deshacer",
+      "label": "Deshacer",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "tab",
+    "lista",
+    "detalle",
+    "opciones"
+  ],
+  "nodes": [
+    {
+      "id": "tab",
+      "lane": "entrada",
+      "col": 0,
+      "type": "frontend",
+      "label": "Pestaña Movimientos",
+      "sublabel": "barra de Finanzas",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "src/modules/finance/shared/constants/nav.ts"
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "lane": "lista",
+      "col": 0,
+      "type": "frontend",
+      "label": "Filtros",
+      "sublabel": "ingresos o egresos, fechas",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "lista",
+      "lane": "lista",
+      "col": 1,
+      "type": "frontend",
+      "label": "Lista",
+      "sublabel": "scroll, swipe y total",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx"
+        }
+      ]
+    },
+    {
+      "id": "seleccion",
+      "lane": "lista",
+      "col": 2,
+      "type": "frontend",
+      "label": "Selección múltiple",
+      "sublabel": "reversar o eliminar en lote",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/transaction-bulk-action-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "id": "historial",
+      "lane": "lista",
+      "col": 3,
+      "type": "frontend",
+      "label": "Historial del instrumento",
+      "sublabel": "hoja con sus movimientos",
+      "sources": [
+        {
+          "path": "src/modules/finance/shared/components/instrument-history-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "detalle",
+      "lane": "detalle",
+      "col": 2,
+      "type": "frontend",
+      "label": "Detalle",
+      "sublabel": "/transactions/[id]",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/screens/transaction-detail-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "opciones",
+      "lane": "detalle",
+      "col": 3,
+      "type": "frontend",
+      "label": "Opciones del movimiento",
+      "sublabel": "editar, confirmar, reversar",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/transaction-options-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/transaction-detail-options.ts"
+        }
+      ]
+    },
+    {
+      "id": "vincular",
+      "lane": "detalle",
+      "col": 4,
+      "type": "frontend",
+      "label": "Vincular movimiento",
+      "sublabel": "une las dos mitades",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/link-transaction-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "alta",
+      "lane": "formulario",
+      "col": 1,
+      "type": "frontend",
+      "label": "Alta y edición",
+      "sublabel": "/transactions/new y edit",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transaction-form/transaction-form.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/lib/transaction/transaction-form.ts"
+        }
+      ]
+    },
+    {
+      "id": "transferencia",
+      "lane": "formulario",
+      "col": 2,
+      "type": "frontend",
+      "label": "Transferencia",
+      "sublabel": "/transfers/new y edit",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/screens/transfer-create-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/screens/transfer-edit-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "importacion",
+      "lane": "formulario",
+      "col": 4,
+      "type": "frontend",
+      "label": "Importar estado de cuenta",
+      "sublabel": "/statement-imports/[id]",
+      "sources": [
+        {
+          "path": "src/modules/finance/statements/screens/statement-import-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/shared/components/statement-import-password-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "conciliacion",
+      "lane": "formulario",
+      "col": 5,
+      "type": "frontend",
+      "label": "Conciliar",
+      "sublabel": "sobra, falta o coincide",
+      "sources": [
+        {
+          "path": "src/modules/finance/reconciliation/components/reconciliation-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "guardado",
+      "lane": "resultado",
+      "col": 3,
+      "type": "frontend",
+      "label": "Guardado",
+      "sublabel": "toast y vuelta al detalle",
+      "icon": "success",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transaction-form/transaction-form-body.tsx"
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "lane": "resultado",
+      "col": 5,
+      "type": "frontend",
+      "label": "Movimiento original",
+      "sublabel": "trazabilidad importada",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/lib/transaction/transaction-signal-trace.ts"
+        }
+      ]
+    },
+    {
+      "id": "confirmar",
+      "lane": "excepcion",
+      "col": 2,
+      "type": "security",
+      "label": "Confirmaciones",
+      "sublabel": "reversar, desvincular, pendiente",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-detail-dialogs.tsx"
+        }
+      ]
+    },
+    {
+      "id": "papelera",
+      "lane": "excepcion",
+      "col": 3,
+      "type": "database",
+      "label": "Papelera",
+      "sublabel": "restaurar o borrar",
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "src/modules/finance/recycle-bin/screens/recycle-bin-screen.tsx"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "tab-lista",
+      "from": "tab",
+      "to": "lista",
+      "variant": "emphasis"
+    },
+    {
+      "id": "filtros-lista",
+      "from": "filtros",
+      "to": "lista",
+      "label": "acota"
+    },
+    {
+      "id": "lista-detalle",
+      "from": "lista",
+      "to": "detalle",
+      "label": "abre"
+    },
+    {
+      "id": "lista-seleccion",
+      "from": "lista",
+      "to": "seleccion",
+      "label": "long-press"
+    },
+    {
+      "id": "lista-historial",
+      "from": "seleccion",
+      "to": "historial",
+      "label": "swipe"
+    },
+    {
+      "id": "detalle-opciones",
+      "from": "detalle",
+      "to": "opciones",
+      "label": "menú"
+    },
+    {
+      "id": "opciones-vincular",
+      "from": "opciones",
+      "to": "vincular"
+    },
+    {
+      "id": "lista-alta",
+      "from": "lista",
+      "to": "alta",
+      "label": "nuevo",
+      "role": "branch"
+    },
+    {
+      "id": "detalle-transferencia",
+      "from": "detalle",
+      "to": "transferencia"
+    },
+    {
+      "id": "alta-guardado",
+      "from": "alta",
+      "to": "guardado",
+      "variant": "emphasis"
+    },
+    {
+      "id": "transferencia-guardado",
+      "from": "transferencia",
+      "to": "guardado",
+      "variant": "emphasis"
+    },
+    {
+      "id": "importacion-original",
+      "from": "importacion",
+      "to": "original",
+      "label": "enlaza",
+      "variant": "dashed"
+    },
+    {
+      "id": "importacion-conciliacion",
+      "from": "importacion",
+      "to": "conciliacion",
+      "label": "cuadra"
+    },
+    {
+      "id": "opciones-confirmar",
+      "from": "opciones",
+      "to": "confirmar",
+      "label": "acción destructiva",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "confirmar-papelera",
+      "from": "confirmar",
+      "to": "papelera",
+      "label": "borra",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Alta y edición: los campos reales",
+      "items": [
+        "type, amount, currency, transactionDate, destination, categoryId, status, merchant, description y notes",
+        "La moneda exige tres letras y el destino tiene que ser una cuenta o una tarjeta",
+        "La calculadora de monto es una hoja y los detalles opcionales van colapsados"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Variantes de la lista",
+      "items": [
+        "Filtros por ingresos, egresos, todos y rango de fechas",
+        "Selección múltiple con Reversar y Eliminar en lote",
+        "Cada fila abre el menú y el swipe muestra las acciones rápidas"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lo que confirma antes de escribir",
+      "items": [
+        "¿Reversar el movimiento? y ¿quitar el vínculo?",
+        "¿Marcar como pendiente? cambia el estado sin borrar",
+        "¿Registrar un gasto mayor que el saldo? deja el saldo en negativo"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Importación y conciliación",
+      "items": [
+        "El PDF pide su password en una hoja antes de leer las líneas",
+        "Las líneas se emparejan con movimientos existentes y las que sobran quedan en cargos bancarios",
+        "El detalle de un movimiento importado ofrece ver el movimiento original"
+      ]
+    }
+  ]
+}

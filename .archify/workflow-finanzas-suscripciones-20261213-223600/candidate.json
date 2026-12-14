@@ -1,0 +1,362 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Suscripciones: lista, calendario y detalle",
+    "subtitle": "Avisos, filtros, calendario, detalle y las acciones de pausa, cobro y cancelación.",
+    "locale": "es",
+    "output": ".archify/workflow-finanzas-suscripciones-20261213-223600/finanzas-suscripciones.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "lanes": [
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "lista",
+      "label": "Lista"
+    },
+    {
+      "id": "avisos",
+      "label": "Avisos y calendario"
+    },
+    {
+      "id": "calendario",
+      "label": "Calendario"
+    },
+    {
+      "id": "detalle",
+      "label": "Detalle"
+    },
+    {
+      "id": "acciones",
+      "label": "Acciones"
+    },
+    {
+      "id": "castigo",
+      "label": "Pausa y cancelación",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "mirar",
+      "label": "Mirar",
+      "fromCol": 0,
+      "toCol": 2,
+      "variant": "default"
+    },
+    {
+      "id": "decidir",
+      "label": "Decidir",
+      "fromCol": 3,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "cerrar",
+      "label": "Cerrar",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "tab-subs",
+    "lista",
+    "detalle",
+    "editar"
+  ],
+  "nodes": [
+    {
+      "id": "tab-subs",
+      "lane": "entrada",
+      "col": 0,
+      "type": "frontend",
+      "label": "Pestaña Suscripciones",
+      "sublabel": "/subscriptions",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "src/modules/finance/shared/constants/nav.ts"
+        }
+      ]
+    },
+    {
+      "id": "lista",
+      "lane": "lista",
+      "col": 1,
+      "type": "frontend",
+      "label": "Lista de suscripciones",
+      "sublabel": "búsqueda y scroll",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "filtros",
+      "lane": "lista",
+      "col": 2,
+      "type": "frontend",
+      "label": "Filtros",
+      "sublabel": "estado y frecuencia",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/list/subscription-filters-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "alertas",
+      "lane": "avisos",
+      "col": 1,
+      "type": "frontend",
+      "label": "Alertas",
+      "sublabel": "alertas",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/sheets/alerts-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "proximos",
+      "lane": "avisos",
+      "col": 2,
+      "type": "frontend",
+      "label": "Próximos cobros",
+      "sublabel": "próximos cobros",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/sheets/upcoming-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "detectados",
+      "lane": "avisos",
+      "col": 3,
+      "type": "frontend",
+      "label": "Detectados del correo",
+      "sublabel": "del correo",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/sheets/detected-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "calendario",
+      "lane": "calendario",
+      "col": 4,
+      "type": "frontend",
+      "label": "Calendario",
+      "sublabel": "calendario",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/screens/subscriptions-calendar-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "detalle",
+      "lane": "detalle",
+      "col": 3,
+      "type": "frontend",
+      "label": "Detalle",
+      "sublabel": "/subscriptions/[id]",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/screens/subscription-detail-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "editar",
+      "lane": "detalle",
+      "col": 4,
+      "type": "frontend",
+      "label": "Editar suscripción",
+      "sublabel": "hoja con campos",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/sheets/subscription-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pago",
+      "lane": "acciones",
+      "col": 4,
+      "type": "frontend",
+      "label": "Registrar pago",
+      "sublabel": "hoja de pago",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/detail/subscription-payment-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "archivar",
+      "lane": "acciones",
+      "col": 5,
+      "type": "frontend",
+      "label": "Archivar recurrente",
+      "sublabel": "hoja de archivo",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "pausar",
+      "lane": "castigo",
+      "col": 4,
+      "type": "security",
+      "label": "Pausar",
+      "sublabel": "diálogo",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/detail/subscription-pause-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "id": "cancelar",
+      "lane": "castigo",
+      "col": 5,
+      "type": "security",
+      "label": "Cancelar",
+      "sublabel": "diálogo",
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/detail/subscription-cancel-dialog.tsx"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "tab-lista",
+      "from": "tab-subs",
+      "to": "lista",
+      "variant": "emphasis"
+    },
+    {
+      "id": "filtros-lista",
+      "from": "filtros",
+      "to": "lista",
+      "label": "acota"
+    },
+    {
+      "id": "lista-alertas",
+      "from": "lista",
+      "to": "alertas",
+      "label": "avisa"
+    },
+    {
+      "id": "lista-proximos",
+      "from": "lista",
+      "to": "proximos",
+      "label": "próximos"
+    },
+    {
+      "id": "lista-detectados",
+      "from": "lista",
+      "to": "detectados"
+    },
+    {
+      "id": "lista-calendario",
+      "from": "lista",
+      "to": "calendario",
+      "label": "calendario"
+    },
+    {
+      "id": "lista-detalle",
+      "from": "lista",
+      "to": "detalle",
+      "label": "abre"
+    },
+    {
+      "id": "detalle-editar",
+      "from": "detalle",
+      "to": "editar",
+      "label": "edita"
+    },
+    {
+      "id": "detalle-pago",
+      "from": "detalle",
+      "to": "pago",
+      "label": "paga"
+    },
+    {
+      "id": "pago-archivar",
+      "from": "pago",
+      "to": "archivar",
+      "label": "archiva"
+    },
+    {
+      "id": "detalle-pausar",
+      "from": "detalle",
+      "to": "pausar",
+      "label": "pausa",
+      "variant": "security"
+    },
+    {
+      "id": "detalle-cancelar",
+      "from": "detalle",
+      "to": "cancelar",
+      "label": "cancela",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lo que muestra la lista",
+      "items": [
+        "Cada fila trae monto, frecuencia, próxima fecha y estado",
+        "El héroe abre Alertas, Próximos, Detectados y Calendario",
+        "La búsqueda filtra por nombre y los filtros por estado y frecuencia"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Cómo se crea o edita",
+      "items": [
+        "La hoja pide nombre, monto, moneda, frecuencia y día de cobro",
+        "Los detectados del correo se confirman y pasan a suscripción real",
+        "Archivar un recurrente lo saca de la lista sin borrar su historial"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Acciones sobre el ciclo",
+      "items": [
+        "Registrar pago escribe un movimiento en el ledger",
+        "Pausar deja la suscripción sin cobros próximos",
+        "Cancelar cierra la suscripción y pide confirmación"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Estados vacíos",
+      "items": [
+        "Sin suscripciones activas, el calendario explica que no hay cobros que repartir",
+        "La lista vacía invita a crear la primera suscripción"
+      ]
+    }
+  ]
+}

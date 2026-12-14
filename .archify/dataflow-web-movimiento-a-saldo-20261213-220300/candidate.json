@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "De un movimiento a tu saldo",
+    "subtitle": "Lo que manda la web al guardar, lo que escribe el ledger y cómo vuelve el saldo a la pantalla.",
+    "locale": "es",
+    "output": ".archify/dataflow-web-movimiento-a-saldo-20261213-220300/web-movimiento-a-saldo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+    }
+  },
+  "stages": [
+    { "label": "Formulario" },
+    { "label": "Mutación" },
+    { "label": "API" },
+    { "label": "Saldo" },
+    { "label": "Pantalla" }
+  ],
+  "nodes": [
+    {
+      "id": "form",
+      "type": "frontend",
+      "label": "Formulario",
+      "sublabel": "monto, destino y fecha",
+      "tag": "react-hook-form",
+      "stage": 0,
+      "row": 2,
+      "sources": [
+        { "path": "src/modules/finance/transactions/components/transaction-form/transaction-form.tsx" }
+      ]
+    },
+    {
+      "id": "schema",
+      "type": "frontend",
+      "label": "Validación",
+      "sublabel": "Zod antes de enviar",
+      "tag": "transactionSchema",
+      "stage": 0,
+      "row": 0,
+      "sources": [
+        { "path": "src/modules/finance/transactions/lib/transaction/transaction-form.ts" }
+      ]
+    },
+    {
+      "id": "mutation",
+      "type": "frontend",
+      "label": "Mutación",
+      "sublabel": "POST del movimiento",
+      "tag": "react-query",
+      "stage": 1,
+      "row": 2,
+      "sources": [
+        { "path": "src/modules/finance/transactions/components/transaction-form/transaction-form-body.tsx" }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "POST /finance/transactions",
+      "tag": "envelope",
+      "stage": 2,
+      "row": 2,
+      "sources": [
+        { "path": "src/shared/constants/api-endpoints.ts" }
+      ]
+    },
+    {
+      "id": "ledger",
+      "type": "backend",
+      "label": "Ledger",
+      "sublabel": "movimiento y saldo",
+      "tag": "una transacción",
+      "stage": 3,
+      "row": 2,
+      "sources": [
+        { "path": "src/modules/finance/shared/lib/ledger/transactions/transactions-query.ts" }
+      ]
+    },
+    {
+      "id": "invalida",
+      "type": "frontend",
+      "label": "Invalida queries",
+      "sublabel": "lista, saldo y resumen",
+      "tag": "queryClient",
+      "stage": 3,
+      "row": 0,
+      "sources": [
+        { "path": "src/modules/finance/shared/lib/query/finance-prefetch.ts" }
+      ]
+    },
+    {
+      "id": "saldo",
+      "type": "frontend",
+      "label": "Saldo mostrado",
+      "sublabel": "monto y moneda",
+      "tag": "display",
+      "stage": 4,
+      "row": 1,
+      "sources": [
+        { "path": "src/modules/finance/shared/components/money.tsx" }
+      ]
+    },
+    {
+      "id": "lista",
+      "type": "frontend",
+      "label": "Lista y detalle",
+      "sublabel": "con el movimiento nuevo",
+      "tag": "cache",
+      "stage": 4,
+      "row": 3,
+      "sources": [
+        { "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx" }
+      ]
+    }
+  ],
+  "flows": [
+    { "id": "valida", "from": "schema", "to": "form", "label": "si pasa", "variant": "security" },
+    { "id": "envia", "from": "form", "to": "mutation", "label": "onSubmit", "variant": "emphasis" },
+    { "id": "post", "from": "mutation", "to": "api", "label": "cuerpo del movimiento", "variant": "emphasis" },
+    { "id": "escribe", "from": "api", "to": "ledger", "label": "movimiento y saldo", "variant": "emphasis" },
+    { "id": "invalida-queries", "from": "ledger", "to": "invalida", "label": "éxito", "variant": "dashed" },
+    { "id": "trae-saldo", "from": "invalida", "to": "saldo", "label": "refetch", "variant": "dashed" },
+    { "id": "trae-lista", "from": "invalida", "to": "lista", "label": "refetch", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué manda la web",
+      "items": [
+        "Tipo, monto, moneda, fecha, destino, categoría, estado, comercio, descripción y notas",
+        "Los montos viajan como texto decimal, no como número flotante",
+        "El API decide el saldo; la web nunca lo calcula"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Qué vuelve",
+      "items": [
+        "El movimiento creado y, con la invalidación, el saldo del instrumento",
+        "El detalle y la lista se refrescan desde la misma clave de query",
+        "La moneda y el formato salen de la config del módulo, no de la pantalla"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cuándo no se guarda",
+      "items": [
+        "Si el schema no pasa, el botón no envía",
+        "Si el API responde error, el toast lo muestra y el formulario conserva los datos",
+        "Un gasto mayor que el saldo pide confirmación antes de enviar"
+      ]
+    }
+  ]
+}

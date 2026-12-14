@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.123.0",
+    highlights: [
+      "Ajustes → Desarrollo → Arquitectura abre la galería de diagramas del sistema: Web, Back y Finanzas, con búsqueda y filtro por grupo.",
+      "Cada diagrama abre en una pestaña nueva y funciona sin conexión, con sus controles de tema, zoom y exportar.",
+      "Solo lo ve una cuenta ADMIN fuera de producción; en producción la ruta no existe.",
+    ],
+  },
+  {
     version: "0.122.0",
     highlights: [
       "Si un borrado es demasiado grande para la papelera, la app te avisa y te deja confirmar el borrado definitivo: continuar no se puede restaurar, y cancelar no borra nada.",

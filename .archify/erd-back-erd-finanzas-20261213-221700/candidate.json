@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Las tablas del dinero",
+    "subtitle": "Seis tablas del núcleo: productos, estados de cuenta, movimientos y categorías, con sus columnas reales.",
+    "locale": "es",
+    "output": ".archify/erd-back-erd-finanzas-20261213-221700/back-erd-finanzas.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 56,
+    "gapY": 24
+  },
+  "entities": [
+    {
+      "id": "institucion",
+      "label": "FinInstitution",
+      "sublabel": "Instituciones",
+      "tag": "products",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "shortName",
+          "type": "text"
+        },
+        {
+          "name": "sortOrder",
+          "type": "int"
+        },
+        {
+          "name": "domain",
+          "type": "text"
+        },
+        {
+          "name": "logoPath",
+          "type": "text"
+        },
+        {
+          "name": "customLogoPath",
+          "type": "text"
+        },
+        {
+          "name": "logoUrl",
+          "type": "text"
+        },
+        {
+          "name": "color",
+          "type": "text"
+        },
+        {
+          "name": "country",
+          "type": "text"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean"
+        },
+        {
+          "name": "isSystem",
+          "type": "boolean"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinInstitution"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "cuenta",
+      "label": "FinAccount",
+      "sublabel": "Cuentas",
+      "tag": "products",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text"
+        },
+        {
+          "name": "institutionId",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "accountNumber",
+          "type": "text"
+        },
+        {
+          "name": "accountNumberLast4",
+          "type": "text"
+        },
+        {
+          "name": "accountNumberHash",
+          "type": "text"
+        },
+        {
+          "name": "isDefaultForInstitution",
+          "type": "boolean"
+        },
+        {
+          "name": "currency",
+          "type": "text"
+        },
+        {
+          "name": "balance",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "color",
+          "type": "text"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "institutionRef",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinAccount"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "tarjeta",
+      "label": "FinCard",
+      "sublabel": "Tarjetas",
+      "tag": "products",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text"
+        },
+        {
+          "name": "institutionId",
+          "type": "text",
+          "key": "fk",
+          "references": "institucion.id"
+        },
+        {
+          "name": "accountId",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "lastFour",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "network",
+          "type": "text"
+        },
+        {
+          "name": "statementClosingDay",
+          "type": "text"
+        },
+        {
+          "name": "paymentDueDay",
+          "type": "text"
+        },
+        {
+          "name": "color",
+          "type": "text"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "account",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinCard"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "estado",
+      "label": "FinCardStatement",
+      "sublabel": "Estados de cuenta",
+      "tag": "products",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "cardId",
+          "type": "text",
+          "key": "fk",
+          "references": "tarjeta.id"
+        },
+        {
+          "name": "currency",
+          "type": "text"
+        },
+        {
+          "name": "cycleStart",
+          "type": "date"
+        },
+        {
+          "name": "cycleEnd",
+          "type": "date"
+        },
+        {
+          "name": "dueDate",
+          "type": "date"
+        },
+        {
+          "name": "closingBalance",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "minimumPayment",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "minimumSource",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "importedAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinCardStatement"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "movimiento",
+      "label": "FinTransaction",
+      "sublabel": "Movimientos",
+      "tag": "movements",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "accountId",
+          "type": "text"
+        },
+        {
+          "name": "cardId",
+          "type": "text"
+        },
+        {
+          "name": "userId",
+          "type": "text"
+        },
+        {
+          "name": "categoryId",
+          "type": "text"
+        },
+        {
+          "name": "importReference",
+          "type": "text"
+        },
+        {
+          "name": "externalReference",
+          "type": "text"
+        },
+        {
+          "name": "institutionId",
+          "type": "text"
+        },
+        {
+          "name": "possibleDuplicateOfId",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "amount",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "ledgerAmount",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "amountBaseCurrency",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "currency",
+          "type": "text"
+        },
+        {
+          "name": "ledgerCurrency",
+          "type": "text"
+        },
+        {
+          "name": "exchangeRate",
+          "type": "decimal(15,2)"
+        },
+        {
+          "name": "isEstimated",
+          "type": "boolean"
+        },
+        {
+          "name": "merchant",
+          "type": "text"
+        },
+        {
+          "name": "merchantId",
+          "type": "text"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "transactionDate",
+          "type": "timestamptz"
+        },
+        {
+          "name": "transferGroupId",
+          "type": "text"
+        },
+        {
+          "name": "linkedTransactionId",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "isRecurring",
+          "type": "boolean"
+        },
+        {
+          "name": "aiMetadata",
+          "type": "jsonb"
+        },
+        {
+          "name": "notes",
+          "type": "text"
+        },
+        {
+          "name": "source",
+          "type": "text"
+        },
+        {
+          "name": "legRole",
+          "type": "text"
+        },
+        {
+          "name": "rail",
+          "type": "text"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "account",
+          "type": "text"
+        },
+        {
+          "name": "card",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "type": "text"
+        },
+        {
+          "name": "merchantRef",
+          "type": "text"
+        },
+        {
+          "name": "linkedTransaction",
+          "type": "text"
+        },
+        {
+          "name": "receivablePayment",
+          "type": "text"
+        },
+        {
+          "name": "savingsGoalContribution",
+          "type": "text"
+        },
+        {
+          "name": "loanDisbursement",
+          "type": "text"
+        },
+        {
+          "name": "loanInstallment",
+          "type": "text"
+        },
+        {
+          "name": "loanPrepayment",
+          "type": "text"
+        },
+        {
+          "name": "reconciliationAdjustment",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinTransaction"
+        }
+      ],
+      "width": 300
+    },
+    {
+      "id": "categoria",
+      "label": "FinCategory",
+      "sublabel": "Categorías",
+      "tag": "movements",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "text",
+          "key": "pk"
+        },
+        {
+          "name": "userId",
+          "type": "text"
+        },
+        {
+          "name": "name",
+          "type": "text"
+        },
+        {
+          "name": "icon",
+          "type": "text"
+        },
+        {
+          "name": "color",
+          "type": "text"
+        },
+        {
+          "name": "parentId",
+          "type": "text"
+        },
+        {
+          "name": "isSystem",
+          "type": "boolean"
+        },
+        {
+          "name": "systemKind",
+          "type": "text"
+        },
+        {
+          "name": "type",
+          "type": "text"
+        },
+        {
+          "name": "createdAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updatedAt",
+          "type": "timestamptz"
+        },
+        {
+          "name": "parent",
+          "type": "text"
+        },
+        {
+          "name": "user",
+          "type": "text"
+        }
+      ],
+      "sources": [
+        {
+          "path": "packages/database/prisma/schema.prisma",
+          "label": "FinCategory"
+        }
+      ],
+      "width": 300
+    }
+  ],
+  "relationships": [
+    {
+      "id": "cuenta-institucion",
+      "from": "cuenta",
+      "to": "institucion",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "tarjeta-institucion",
+      "from": "tarjeta",
+      "to": "institucion",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "tarjeta-cuenta",
+      "from": "tarjeta",
+      "to": "cuenta",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "estado-tarjeta",
+      "from": "estado",
+      "to": "tarjeta",
+      "fromCardinality": "many",
+      "toCardinality": "one"
+    },
+    {
+      "id": "mov-cuenta",
+      "from": "movimiento",
+      "to": "cuenta",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "mov-tarjeta",
+      "from": "movimiento",
+      "to": "tarjeta",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    },
+    {
+      "id": "mov-categoria",
+      "from": "movimiento",
+      "to": "categoria",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "fromOptional": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué cubre este ERD",
+      "items": [
+        "Las seis tablas que sostienen saldo, tarjeta y movimiento",
+        "Cada columna sale del schema Prisma actual, con su tipo y su clave",
+        "Presupuestos, préstamos, metas, cobros, suscripciones e importaciones existen en el mismo schema y no se dibujan aquí para que el mapa se lea"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dos monedas por movimiento",
+      "items": [
+        "amount y currency son lo que escribió el usuario",
+        "ledgerAmount, ledgerCurrency y exchangeRate son la conversión al libro",
+        "amountBaseCurrency guarda el total en la moneda principal del usuario"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Claves y borrado",
+      "items": [
+        "Toda fila lleva userId: el dueño es el usuario y se borra en cascada",
+        "Las referencias a cuenta, tarjeta, categoría y comercio se anulan al borrar la entidad (SetNull)",
+        "La huella del número de cuenta permite deduplicar sin guardar el número",
+        "Una categoría puede colgar de otra por parentId; el árbol se dibuja en la lista, no aquí"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Estados de cuenta",
+      "items": [
+        "El ciclo tiene inicio, cierre y vencimiento en date",
+        "minimumPayment es nullable: si el banco no lo trae, se estima en 1/36 del saldo",
+        "El estado se calcula al leer, no se guarda como historial"
+      ]
+    }
+  ]
+}

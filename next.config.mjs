@@ -93,6 +93,13 @@ const nextConfig = {
     ]
   },
 
+  // Los HTML de Archify se leen del disco en la ruta del visor: tienen que
+  // entrar en el bundle de esa función para que Vercel los tenga. La clave es
+  // un glob: `[slug]` se leería como clase de caracteres y no coincidiría.
+  outputFileTracingIncludes: {
+    "/settings/architecture/view/**": [".archify/**/*.html"],
+  },
+
   experimental: {
     agentUpgrade: "security",
   },

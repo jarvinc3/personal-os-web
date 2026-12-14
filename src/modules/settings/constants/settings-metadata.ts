@@ -21,6 +21,7 @@ import {
   Mail,
   Monitor,
   Moon,
+  NetworkIcon,
   Pipette,
   ScrollText,
   ShieldCheck,
@@ -162,6 +163,9 @@ export const SETTINGS_REGISTRY = {
   }),
   help: createSection(HELP_ACCENT, {
     center: LifeBuoyIcon,
+  }),
+  development: createSection("#14B8A6", {
+    architecture: NetworkIcon,
   }),
   danger: createSection("#EF4444", {
     wipeData: Eraser,

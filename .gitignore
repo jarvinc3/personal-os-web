@@ -35,3 +35,13 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Diagramas Archify: se entrega el candidato y el HTML; el resto es evidencia local
+/.archify/**/review-*
+/.archify/**/visual-check*
+/.archify/**/*.browser-check.json
+/.archify/**/*.finalize*.json
+/.archify/**/*.delivery.json
+/.archify/**/*.pre-repair.json
+/.archify/.archify-delivery-lock.json
+/.archify/**/*.delivery-pending.json

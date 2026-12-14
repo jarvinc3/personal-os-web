@@ -3,6 +3,7 @@ export { AgentActivitySection } from "./components/activity/agent-activity-secti
 export { AgentUsageSection } from "./components/usage/agent-usage-section"
 export { AgentMemoriesSection } from "./components/memories/agent-memories-section"
 export { useAiConsent } from "./hooks/use-ai-consent"
+export { useIntelligenceRole } from "./hooks/use-intelligence"
 export {
   INTELLIGENCE_SHEET_KEYS,
   MESSAGE_RETURN_TRANSACTION_QUERY_KEY,

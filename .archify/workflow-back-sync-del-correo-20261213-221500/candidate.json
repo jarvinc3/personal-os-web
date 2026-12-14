@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Qué hace el sync de correo en cada corrida",
+    "subtitle": "Del cron al estado que deja la corrida: conexión, ventana de mensajes, filtro de bancos y clasificación.",
+    "locale": "es",
+    "output": ".archify/workflow-back-sync-del-correo-20261213-221500/back-sync-del-correo.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+    }
+  },
+  "lanes": [
+    { "id": "disparo", "label": "Disparo" },
+    { "id": "preparacion", "label": "Preparación" },
+    { "id": "lectura", "label": "Lectura" },
+    { "id": "guardado", "label": "Guardado" },
+    { "id": "resultado", "label": "Resultado" },
+    { "id": "excepcion", "label": "Fallo", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "arranca", "label": "Arranca", "fromCol": 0, "toCol": 1, "variant": "default" },
+    { "id": "trae", "label": "Trae", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "cierra", "label": "Cierra", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["cron", "candado", "conexion", "incremental"],
+  "nodes": [
+    {
+      "id": "cron",
+      "lane": "disparo",
+      "col": 0,
+      "type": "frontend",
+      "label": "Corrida programada",
+      "sublabel": "scheduler",
+      "icon": "start",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.scheduler.ts" }
+      ]
+    },
+    {
+      "id": "candado",
+      "lane": "preparacion",
+      "col": 1,
+      "type": "security",
+      "label": "Candado de corrida",
+      "sublabel": "una por usuario",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.bootstrap.ts" },
+        { "path": "packages/intelligence/src/email/gmail-sync.watchdog.ts" }
+      ]
+    },
+    {
+      "id": "conexion",
+      "lane": "preparacion",
+      "col": 2,
+      "type": "security",
+      "label": "Conexión",
+      "sublabel": "token y alcance",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.connection-registry.ts" },
+        { "path": "packages/intelligence/src/email/gmail-import-scope.ts" }
+      ]
+    },
+    {
+      "id": "incremental",
+      "lane": "lectura",
+      "col": 3,
+      "type": "backend",
+      "label": "Lectura incremental",
+      "sublabel": "desde el último cursor",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.incremental.ts" }
+      ]
+    },
+    {
+      "id": "bancos",
+      "lane": "lectura",
+      "col": 4,
+      "type": "backend",
+      "label": "Filtro de bancos",
+      "sublabel": "remitentes conocidos",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.scoped.ts" }
+      ]
+    },
+    {
+      "id": "guardar",
+      "lane": "guardado",
+      "col": 5,
+      "type": "database",
+      "label": "Guardado",
+      "sublabel": "mensaje y huella",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.persister.ts" }
+      ]
+    },
+    {
+      "id": "clasifica",
+      "lane": "resultado",
+      "col": 4,
+      "type": "backend",
+      "label": "Clasificación",
+      "sublabel": "se encola aparte",
+      "sources": [
+        { "path": "packages/intelligence/src/email/ai-email-classification.service.ts" }
+      ]
+    },
+    {
+      "id": "estado",
+      "lane": "resultado",
+      "col": 5,
+      "type": "frontend",
+      "label": "Estado de la corrida",
+      "sublabel": "progreso y resultado",
+      "icon": "success",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.progress.ts" },
+        { "path": "packages/intelligence/src/email/gmail-sync.attempt-writer.ts" }
+      ]
+    },
+    {
+      "id": "reconectar",
+      "lane": "excepcion",
+      "col": 2,
+      "type": "security",
+      "label": "Reconectar",
+      "sublabel": "token vencido",
+      "icon": "failure",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-reconnect.util.ts" }
+      ]
+    },
+    {
+      "id": "recuperar",
+      "lane": "excepcion",
+      "col": 4,
+      "type": "backend",
+      "label": "Recuperación",
+      "sublabel": "atraso y reintento",
+      "sources": [
+        { "path": "packages/intelligence/src/email/gmail-sync.recovery.ts" },
+        { "path": "packages/intelligence/src/email/gmail-sync.backlog.ts" }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "cron-candado", "from": "cron", "to": "candado", "label": "cada X minutos" },
+    { "id": "candado-conexion", "from": "candado", "to": "conexion", "label": "libre" },
+    { "id": "conexion-incremental", "from": "conexion", "to": "incremental", "label": "conectada", "variant": "emphasis" },
+    { "id": "incremental-bancos", "from": "incremental", "to": "bancos", "label": "mensajes" },
+    { "id": "bancos-guardar", "from": "bancos", "to": "guardar", "label": "del banco", "variant": "emphasis" },
+    { "id": "guardar-clasifica", "from": "guardar", "to": "clasifica", "label": "nuevo" },
+    { "id": "clasifica-estado", "from": "clasifica", "to": "estado", "label": "encolado" },
+    { "id": "conexion-reconectar", "from": "conexion", "to": "reconectar", "label": "sin token", "variant": "security", "role": "error" },
+    { "id": "bancos-recuperar", "from": "bancos", "to": "recuperar", "label": "cae", "variant": "security", "role": "error" },
+    { "id": "recuperar-estado", "from": "recuperar", "to": "estado", "label": "reintenta" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué revisa antes de leer",
+      "items": [
+        "El candado evita dos corridas del mismo usuario a la vez",
+        "El alcance de importación decide qué remitentes cuentan como banco",
+        "Si el token venció, la corrida pide reconectar en vez de fallar en silencio"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Qué guarda",
+      "items": [
+        "El mensaje con su huella y su estado de procesamiento",
+        "El intento de sync, con resultado y momento",
+        "El progreso que ve la pantalla mientras corre"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Qué deja para después",
+      "items": [
+        "La clasificación se encola y no bloquea la corrida",
+        "El atraso se recupera en la siguiente pasada",
+        "Un watchdog cierra las corridas que se quedaron colgadas"
+      ]
+    }
+  ]
+}
