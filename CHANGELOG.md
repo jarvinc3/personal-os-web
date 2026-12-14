@@ -2,6 +2,26 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.123.1] - 2026-12-14
+
+### Agregado
+
+- La cabecera compartida `FinanceHero` (`finance/shared/components/layout/finance-hero.tsx`): fondo de grid, rótulo centrado, importe grande y grupo segmentado de acciones o atajos que se esconde si no queda ninguno. Planificación, Productos y Suscripciones la usan, y tiene su ficha en la galería de componentes.
+
+### Cambiado
+
+- Productos estrena la misma cabecera: patrimonio neto centrado en grande con el selector de moneda en la esquina, y las tarjetas de institución debajo. Los atajos de pendientes (Propuestas, Imports, Descuadres y Sin conciliar) pasan al grupo inferior de la cabecera, cada uno con su contador y solo visible cuando tiene datos.
+- Suscripciones adopta la misma cabecera y los cuatro atajos (Próximos, Alertas, Detectados y Calendario) viven en el grupo segmentado inferior.
+
+### Eliminado
+
+- La dona del patrimonio y la leyenda de instituciones de Productos, con sus piezas (`hero-ring.tsx`, `ring-legend.tsx`, `ring-donut.ts`).
+
+### Corregido
+
+- Los controles del carrusel de instituciones ya no saltan al alternar entre pila y despliegue y quedan a la misma distancia de las tarjetas: el alto de la pila se calcula con las tarjetas visibles y su giro, y cambia con una transición.
+- La cabecera de una institución ya no anida un `div` dentro del subtítulo: el subtítulo pasa a `span` y desaparece el aviso de hidratación.
+
 ## [0.123.0] - 2026-12-13
 
 ### Agregado

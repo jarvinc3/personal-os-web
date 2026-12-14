@@ -60,7 +60,7 @@ export function InstitutionDetailHero({
         title={institution.name}
         onLightSurface={tone === "light"}
         subtitle={
-          <div
+          <span
             className={cn(
               "flex items-center gap-3 text-base font-semibold tabular-nums",
               surface.strong
@@ -87,7 +87,7 @@ export function InstitutionDetailHero({
               count={counts.loans}
               noun="loan"
             />
-          </div>
+          </span>
         }
       />
 

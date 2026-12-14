@@ -81,6 +81,34 @@ export const WALLET_DECK_GUTTER_PX = 16
 /** The dragged card rises above the rest while the finger holds it. */
 export const WALLET_DRAGGING_Z_INDEX = 80
 
+type WalletStackHeightInput = {
+  /** Alto de la tarjeta sin rotar. */
+  cardHeightPx: number
+  /** Ancho de una tarjeta, ya descontados los márgenes del carrusel. */
+  cardWidthPx: number
+  /** Cuántas tarjetas se asoman en la pila, contando la de enfrente. */
+  visibleCount: number
+}
+
+/**
+ * Alto que necesita la pila para que la tarjeta más profunda, con su giro,
+ * quepa entera. Con una sola visible mide lo mismo que la tarjeta.
+ */
+export function walletStackHeightPx({
+  cardHeightPx,
+  cardWidthPx,
+  visibleCount,
+}: WalletStackHeightInput): number {
+  const deepest = Math.max(Math.min(visibleCount, WALLET_VISIBLE_COUNT) - 1, 0)
+  if (deepest === 0) {
+    return cardHeightPx
+  }
+  const scale = 1 - deepest * WALLET_STACK_STEP_SCALE
+  const radians = (deepest * WALLET_STACK_STEP_ROTATE_DEG * Math.PI) / 180
+  const cornerDrop = ((cardWidthPx * scale) / 2) * Math.sin(radians)
+  return Math.ceil(cardHeightPx + deepest * WALLET_STACK_STEP_Y_PX + cornerDrop)
+}
+
 const WALLET_STACK_Z_BASE = 30
 
 export type WalletCardMotion = {

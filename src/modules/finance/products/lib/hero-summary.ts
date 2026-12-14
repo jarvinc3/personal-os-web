@@ -1,5 +1,4 @@
 import {
-  formatCompactFinanceAmount,
   formatFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -26,28 +25,11 @@ export function netWorthLabel({
     return "…"
   }
   if (!complete) {
-    return hasData ? "Balance incompleto" : "—"
+    return "—"
   }
   return formatFinanceMoney(totalAmount, {
     ...display,
     currency,
     leadingSign: true,
   })
-}
-
-/** Compact form of the same figure, for the centre of the ring. */
-export function compactNetWorthLabel({
-  isPending,
-  hasData,
-  complete,
-  totalAmount,
-  display,
-}: Omit<NetWorthLabelInput, "currency">): string {
-  if (isPending && !hasData) {
-    return "…"
-  }
-  if (!complete) {
-    return "—"
-  }
-  return formatCompactFinanceAmount(totalAmount, display.locale)
 }

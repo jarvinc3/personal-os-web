@@ -17,6 +17,8 @@ import { cn } from "@/src/shared/lib/utils"
 
 /** Alto de la tarjeta completa; el carrusel lo iguala para no dejar hueco (#470). */
 export const INSTITUTION_CARD_HEIGHT_CLASS = "h-60"
+/** El mismo alto en píxeles, para calcular el de la pila. */
+export const INSTITUTION_CARD_HEIGHT_PX = 240
 
 type InstitutionWalletCardProps = {
   card: InstitutionCardModel

@@ -12,7 +12,7 @@ type PlanningTabsListProps = {
 
 export function PlanningTabsList({ tab }: PlanningTabsListProps) {
   return (
-    <TabsList className="w-full justify-start overflow-x-auto overflow-y-hidden rounded-2xl">
+    <TabsList className="w-full justify-start overflow-x-auto overflow-y-hidden">
       {PLANNING_TAB_ITEMS.map(({ value, label, icon: Icon, color }) => {
         const isSelected = tab === value
         return (

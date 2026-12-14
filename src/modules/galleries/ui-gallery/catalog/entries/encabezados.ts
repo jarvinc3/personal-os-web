@@ -204,4 +204,89 @@ import {
       },
     ],
   },
+  {
+    id: "finance-hero",
+    name: "FinanceHero",
+    category: "encabezados",
+    kind: "domain",
+    description:
+      "Cabecera de vista de Finanzas: fondo de grid, rótulo centrado, importe grande y grupo segmentado de acciones o atajos al pie.",
+    whenToUse:
+      "La cabecera de una vista de Finanzas (Planificación, Productos, Suscripciones).",
+    whenNotToUse:
+      "El encabezado de un detalle sobre color: FinanceProgressHero o DetailHeader.",
+    importPath: "@/src/modules/finance/shared/components/layout/finance-hero",
+    snippet: `import { FinanceHero } from "@/src/modules/finance/shared/components/layout/finance-hero"
+import { FinanceHeroActions } from "@/src/modules/finance/shared/components/layout/finance-hero-actions"
+import { FinanceHeroHeading } from "@/src/modules/finance/shared/components/layout/finance-hero-heading"
+import { FinanceHeroShortcut } from "@/src/modules/finance/shared/components/layout/finance-hero-shortcut"
+import { FinanceHeroTotal } from "@/src/modules/finance/shared/components/layout/finance-hero-total"
+
+<FinanceHero>
+  <FinanceHeroHeading label="Patrimonio neto" />
+  <FinanceHeroTotal>+RD$ 1,250,000.00</FinanceHeroTotal>
+  <FinanceHeroActions label="Pendientes">
+    <FinanceHeroShortcut
+      href="/finance/products/email-proposals"
+      icon={MailSearchIcon}
+      label="Propuestas"
+      count={3}
+    />
+    <FinanceHeroShortcut
+      icon={ScaleIcon}
+      label="Sin conciliar"
+      tone="warning"
+      count={1}
+      onPress={() => {}}
+    />
+  </FinanceHeroActions>
+</FinanceHero>`,
+    subcomponents: [
+      "FinanceHeroHeading",
+      "FinanceHeroTotal",
+      "FinanceHeroActions",
+      "FinanceHeroShortcut",
+    ],
+    anatomy: [
+      {
+        name: "FinanceHero",
+        children: [
+          { name: "FinanceHeroHeading" },
+          { name: "FinanceHeroTotal" },
+          {
+            name: "FinanceHeroActions",
+            children: [{ name: "FinanceHeroShortcut" }],
+          },
+        ],
+      },
+    ],
+    variants: [
+      { name: "corner", values: "sin control, con botón en la esquina" },
+      { name: "total", values: "cifra suelta o enlace a otra vista" },
+      { name: "shortcut", values: "enlace o botón; con contador o con punto" },
+      { name: "tone", values: "default, success, warning, danger, info" },
+    ],
+    props: [
+      {
+        name: "corner",
+        type: "ReactNode",
+        description: "Control opcional en la esquina superior derecha.",
+      },
+      {
+        name: "label / icon / aside",
+        type: "string / ReactNode / ReactNode",
+        description: "Rótulo centrado de FinanceHeroHeading.",
+      },
+      {
+        name: "href / ariaLabel",
+        type: "string",
+        description: "Enlace opcional del importe grande en FinanceHeroTotal.",
+      },
+      {
+        name: "icon / label / tone / count / dot",
+        type: "LucideIcon / string / tono / number / boolean",
+        description: "Atajo del grupo; además recibe href o onPress.",
+      },
+    ],
+  },
 ]

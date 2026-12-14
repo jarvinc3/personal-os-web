@@ -17,6 +17,7 @@ import {
   WALLET_STACK_STEP_X_PX,
   WALLET_STACK_STEP_Y_PX,
   walletCardMotion,
+  walletStackHeightPx,
 } from "./wallet-stack.ts"
 
 const six = [0, 1, 2, 3, 4, 5]
@@ -204,5 +205,50 @@ describe("walletCardMotion", () => {
 
     assert.ok(Number.isFinite(unmeasured.x))
     assert.equal(unmeasured.scale, 1)
+  })
+})
+
+describe("walletStackHeightPx", () => {
+  it("con una sola tarjeta visible mide lo mismo que la tarjeta", () => {
+    assert.equal(
+      walletStackHeightPx({
+        cardHeightPx: 240,
+        cardWidthPx: 326,
+        visibleCount: 1,
+      }),
+      240
+    )
+  })
+
+  it("suma el escalón y la esquina que baja por el giro de la última", () => {
+    const cardWidthPx = 326
+    const deepest = WALLET_VISIBLE_COUNT - 1
+    const scale = 1 - deepest * WALLET_STACK_STEP_SCALE
+    const radians = (deepest * WALLET_STACK_STEP_ROTATE_DEG * Math.PI) / 180
+    const expected = Math.ceil(
+      240 +
+        deepest * WALLET_STACK_STEP_Y_PX +
+        ((cardWidthPx * scale) / 2) * Math.sin(radians)
+    )
+
+    assert.equal(
+      walletStackHeightPx({
+        cardHeightPx: 240,
+        cardWidthPx,
+        visibleCount: 6,
+      }),
+      expected
+    )
+  })
+
+  it("antes de medir el ancho no depende de un ancho negativo", () => {
+    assert.equal(
+      walletStackHeightPx({
+        cardHeightPx: 240,
+        cardWidthPx: 0,
+        visibleCount: 3,
+      }),
+      284
+    )
   })
 })

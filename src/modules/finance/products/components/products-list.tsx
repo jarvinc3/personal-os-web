@@ -3,14 +3,13 @@
 import { useRouter } from "next/navigation"
 
 import { CategorySheet } from "@/src/modules/finance/catalog"
-import { ImportsReviewEntry } from "@/src/modules/finance/imports-review"
-import { IrregularitiesSection } from "@/src/modules/finance/integrity"
+import { IrregularitiesSheets } from "@/src/modules/finance/integrity"
 import { MerchantEditSheet } from "@/src/modules/finance/merchants"
-import { ProposalsEntry } from "@/src/modules/finance/product-proposals"
+import { FinanceHeroSection } from "@/src/modules/finance/products/components/hero/hero-section"
+import { ProductsHeroShortcuts } from "@/src/modules/finance/products/components/hero/products-hero-shortcuts"
 import { InstitutionsStack } from "@/src/modules/finance/products/components/institutions-stack"
 import { ProductsFab } from "@/src/modules/finance/products/components/products-fab"
 import { ProductsShortcuts } from "@/src/modules/finance/products/components/products-shortcuts"
-import { FinanceHeroSection } from "@/src/modules/finance/products/components/hero/hero-section"
 import { useInstitutionStackItems } from "@/src/modules/finance/products/hooks/use-institution-stack-items"
 import { useProductsOverview } from "@/src/modules/finance/products/hooks/use-products-overview"
 import { useProductsSheets } from "@/src/modules/finance/products/hooks/use-products-sheets"
@@ -18,13 +17,13 @@ import {
   balanceDriftHref,
   reconciliationStatusHref,
 } from "@/src/modules/finance/products/lib/products-hrefs"
-import { useRecalculateBalance } from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
 import { MissingBreakdownNotice } from "@/src/modules/finance/shared/components/layout/missing-breakdown-notice"
+import { useRecalculateBalance } from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { recalculationPayload } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type FinanceProductsListProps = {
@@ -52,6 +51,8 @@ export function FinanceProductsList({
     currency: overview.balanceSheetQuery.data?.baseCurrency ?? display.currency,
   }
   const global = overview.balanceSheetQuery.data?.global
+  const drifts = integrityQuery.data?.drifts ?? []
+  const reconciliationItems = overview.reconciliationItems ?? []
   const targets = {
     accounts: overview.accountsQuery.data ?? [],
     cards: overview.cardsQuery.data ?? [],
@@ -75,7 +76,6 @@ export function FinanceProductsList({
       ) : null}
 
       <FinanceHeroSection
-        items={stackItems}
         display={moneyDisplay}
         isPending={overview.balanceSheetQuery.isPending}
         hasData={Boolean(overview.balanceSheetQuery.data)}
@@ -85,22 +85,28 @@ export function FinanceProductsList({
         currencyTotals={
           overview.balanceSheetQuery.data?.breakdown?.byCurrency ?? []
         }
-      />
+      >
+        <ProductsHeroShortcuts
+          isEnabled={enabled}
+          drifts={drifts}
+          reconciliationItems={reconciliationItems}
+        />
+      </FinanceHeroSection>
 
-      {overview.balanceSheetQuery.data &&
-      !overview.balanceSheetQuery.data.breakdown ? (
-        <MissingBreakdownNotice />
-      ) : null}
-
-      <IrregularitiesSection
-        drifts={integrityQuery.data?.drifts ?? []}
-        reconciliationItems={overview.reconciliationItems ?? []}
+      <IrregularitiesSheets
+        drifts={drifts}
+        reconciliationItems={reconciliationItems}
         display={moneyDisplay}
         driftHref={(drift) => balanceDriftHref(drift, targets)}
         reconciliationHref={(item) => reconciliationStatusHref(item, targets)}
         recalculatePending={recalculateBalance.isPending}
         onRecalculate={recalculate}
       />
+
+      {overview.balanceSheetQuery.data &&
+      !overview.balanceSheetQuery.data.breakdown ? (
+        <MissingBreakdownNotice />
+      ) : null}
 
       <div>
         <InstitutionsStack
@@ -118,10 +124,6 @@ export function FinanceProductsList({
           }}
         />
       </div>
-
-      <ProposalsEntry isEnabled={enabled} />
-
-      <ImportsReviewEntry isEnabled={enabled} />
 
       <ProductsShortcuts />
 

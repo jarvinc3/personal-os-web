@@ -1,14 +1,10 @@
 "use client"
 
-import { useState } from "react"
-
+import { IrregularitiesSheets } from "@/src/modules/finance/integrity/components/irregularities-sheets"
 import { IrregularityIndicators } from "@/src/modules/finance/integrity/components/irregularity-indicators"
-import { IrregularityRecalculateDialog } from "@/src/modules/finance/integrity/components/irregularity-recalculate-dialog"
-import { IrregularitiesDriftsSheet } from "@/src/modules/finance/integrity/components/irregularities-drifts-sheet"
-import { IrregularitiesReconciliationSheet } from "@/src/modules/finance/integrity/components/irregularities-reconciliation-sheet"
+import { irregularityCounts } from "@/src/modules/finance/integrity/lib/irregularity-counts"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { pendingReconciliationItems } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation-pending"
 import type {
   FinanceBalanceDrift,
   FinanceReconciliationStatusItem,
@@ -43,48 +39,33 @@ export function IrregularitiesSection({
   const reconciliationSheet = useSheetParam(
     FINANCE_SHEET_KEYS.pendingReconciliations
   )
-  const [confirmDrift, setConfirmDrift] = useState<FinanceBalanceDrift | null>(
-    null
-  )
-  const pendingReconciliations = pendingReconciliationItems(reconciliationItems)
+  const { driftCount, pendingReconciliationCount } = irregularityCounts({
+    drifts,
+    reconciliationItems,
+  })
 
-  if (drifts.length === 0 && pendingReconciliations.length === 0) {
+  if (driftCount === 0 && pendingReconciliationCount === 0) {
     return null
   }
 
   return (
     <>
       <IrregularityIndicators
-        driftCount={drifts.length}
-        pendingCount={pendingReconciliations.length}
+        driftCount={driftCount}
+        pendingCount={pendingReconciliationCount}
         className={className}
         onOpenDrifts={() => driftSheet.setOpen(true)}
         onOpenReconciliations={() => reconciliationSheet.setOpen(true)}
       />
 
-      <IrregularitiesDriftsSheet
-        open={driftSheet.open}
-        onOpenChange={driftSheet.setOpen}
+      <IrregularitiesSheets
         drifts={drifts}
+        reconciliationItems={reconciliationItems}
         display={display}
         driftHref={driftHref}
-        pending={recalculatePending}
-        onRecalculate={setConfirmDrift}
-      />
-
-      <IrregularitiesReconciliationSheet
-        open={reconciliationSheet.open}
-        onOpenChange={reconciliationSheet.setOpen}
-        items={pendingReconciliations}
-        display={display}
         reconciliationHref={reconciliationHref}
-      />
-
-      <IrregularityRecalculateDialog
-        drift={confirmDrift}
-        pending={recalculatePending}
-        onOpenChange={setConfirmDrift}
-        onConfirm={onRecalculate}
+        onRecalculate={onRecalculate}
+        recalculatePending={recalculatePending}
       />
     </>
   )

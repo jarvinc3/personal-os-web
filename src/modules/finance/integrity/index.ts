@@ -1,3 +1,5 @@
 export { BalanceIntegrityAlert } from "./components/balance-integrity-alert"
 export { FinanceIntegritySettingsSection } from "./components/integrity-settings-section"
 export { IrregularitiesSection } from "./components/irregularities-section"
+export { IrregularitiesSheets } from "./components/irregularities-sheets"
+export { IrregularitiesShortcuts } from "./components/irregularities-shortcuts"
