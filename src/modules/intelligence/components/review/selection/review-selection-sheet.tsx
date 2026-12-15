@@ -105,6 +105,7 @@ function ReviewSelectionSheetBody({
               sheetKey={INTELLIGENCE_SHEET_KEYS.reviewSelection}
             />
           }
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -154,7 +155,6 @@ function ReviewSelectionSheetBody({
           pendingVerdict={pendingVerdict}
           canCorrect={canCorrectReviewSelection(values)}
           hasSelection={messageIds.length > 0}
-          onClose={() => onOpenChange(false)}
           onRequest={setRequestedVerdict}
         />
       </DrawerContent>
