@@ -38,7 +38,7 @@ export function Fab({
         onClick()
       }}
       {...longPress.handlers}
-      className="fixed right-4 bottom-24 z-50 size-12 touch-none rounded-full shadow-xl select-none cursor-pointer"
+      className="fixed right-4 bottom-24 z-50 size-12 cursor-pointer touch-none rounded-full shadow-xl select-none"
     >
       {longPress.progress > 0 ? (
         <ProgressRing
