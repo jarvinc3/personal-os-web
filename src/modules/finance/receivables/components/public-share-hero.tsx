@@ -3,10 +3,8 @@
 import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import type { PublicReceivableShareItem } from "@/src/modules/finance/receivables/lib/public-receivable-share"
 import { publicShareItemProgress } from "@/src/modules/finance/receivables/lib/public-receivable-share"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FINANCE_RECEIVABLE_STATUS_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import { Badge } from "@/src/shared/components/ui/badge"
 import {
@@ -34,7 +32,7 @@ export function PublicShareHero({ item, display }: PublicShareHeroProps) {
             Pendiente
           </span>
           <span className="block text-3xl font-bold tracking-tight tabular-nums">
-            {formatFinanceMoney(item.pending, money)}
+            <Money value={item.pending} display={money} />
           </span>
         </div>
         <Badge
@@ -55,7 +53,7 @@ export function PublicShareHero({ item, display }: PublicShareHeroProps) {
       <div className="flex flex-wrap justify-between gap-x-3 text-xs text-white/70">
         <span>{Math.round(progress)}% pagado</span>
         <span className="tabular-nums">
-          Total {formatFinanceMoney(item.amount, money)}
+          Total <Money value={item.amount} display={money} />
         </span>
       </div>
     </div>

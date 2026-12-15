@@ -1,9 +1,9 @@
 "use client"
 
 import { buildAmortizationPlan } from "@/src/modules/finance/loans/lib/amortization-plan"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -138,13 +138,16 @@ export function LoanAmortizationSheet({
                           {formatCalendarDate(row.dueDate, display.locale)}
                         </td>
                         <td className="py-2 pr-3 text-right tabular-nums">
-                          {formatFinanceMoney(row.principal, display)}
+                          <Money value={row.principal} display={display} />
                         </td>
                         <td className="py-2 pr-3 text-right tabular-nums">
-                          {formatFinanceMoney(row.interest, display)}
+                          <Money value={row.interest} display={display} />
                         </td>
                         <td className="py-2 text-right tabular-nums">
-                          {formatFinanceMoney(row.remainingBalance, display)}
+                          <Money
+                            value={row.remainingBalance}
+                            display={display}
+                          />
                         </td>
                       </tr>
                     ))}

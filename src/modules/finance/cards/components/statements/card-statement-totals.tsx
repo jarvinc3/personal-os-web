@@ -1,9 +1,7 @@
 "use client"
 
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCardStatement } from "@/src/modules/finance/shared/types/entities.types"
 
 type CardStatementTotalsProps = {
@@ -61,7 +59,7 @@ function TotalBox({ label, amount, display }: TotalBoxProps) {
         {label}
       </p>
       <p className="text-lg font-semibold tabular-nums">
-        {formatFinanceMoney(amount, display)}
+        <Money value={amount} display={display} />
       </p>
     </div>
   )

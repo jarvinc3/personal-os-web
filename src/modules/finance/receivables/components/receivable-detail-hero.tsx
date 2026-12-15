@@ -1,9 +1,9 @@
 "use client"
 
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_RECEIVABLE_STATUS_LABEL,
   FINANCE_RECEIVABLE_STATUS_VARIANT,
@@ -42,19 +42,24 @@ export function ReceivableDetailHero({
       }}
       subtitle={receivable.description ?? undefined}
       metricLabel="Cobrado"
-      metricValue={formatFinanceMoney(receivable.paidAmount, money)}
+      metricValue={<Money value={receivable.paidAmount} display={money} />}
       progress={progress}
       progressLabel="Cobrado del total"
       startCaption={`${Math.round(progress)}% cobrado`}
-      endCaption={`Total ${formatFinanceMoney(receivable.amount, money)}`}
+      endCaption={
+        <>
+          Total <Money value={receivable.amount} display={money} />
+        </>
+      }
       footnote={
-        outstanding > 0
-          ? `Queda por cobrar ${formatFinanceMoney(outstanding, money)}${
-              receivable.dueDate
-                ? ` · vence ${formatCalendarDate(receivable.dueDate, locale)}`
-                : ""
-            }`
-          : undefined
+        outstanding > 0 ? (
+          <>
+            Queda por cobrar <Money value={outstanding} display={money} />
+            {receivable.dueDate
+              ? ` · vence ${formatCalendarDate(receivable.dueDate, locale)}`
+              : ""}
+          </>
+        ) : undefined
       }
     />
   )

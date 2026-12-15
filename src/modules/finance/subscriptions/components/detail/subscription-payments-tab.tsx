@@ -2,11 +2,11 @@
 
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { useSubscriptionPayments } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import type { FinanceSubscriptionPaymentSource } from "@/src/modules/finance/shared/types/entities.types"
 import { BanknoteArrowDownIcon, HandCoinsIcon } from "lucide-react"
@@ -120,10 +120,10 @@ export function SubscriptionPaymentsTab({
           >
             <ItemContent>
               <ItemTitle>
-                {formatFinanceMoney(payment.amount, {
-                  ...display,
-                  currency: payment.currency,
-                })}
+                <Money
+                  value={payment.amount}
+                  display={{ ...display, currency: payment.currency }}
+                />
               </ItemTitle>
             </ItemContent>
             <ItemActions>

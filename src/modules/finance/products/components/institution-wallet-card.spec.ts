@@ -80,16 +80,15 @@ function multiCurrencyCard(): InstitutionCardModel {
 function balanceLines(
   html: string
 ): Array<{ className: string; text: string }> {
-  const block =
-    /Patrimonio por moneda:<\/span>((?:<span[^>]*>[^<]*<\/span>)+)<\/div>/.exec(
-      html
-    )
+  const block = /Patrimonio por moneda:<\/span>(.*?)<\/div>/s.exec(html)
 
   assert.ok(block, "la tarjeta muestra el patrimonio por moneda")
 
-  return [...block[1].matchAll(/<span class="([^"]*)">([^<]*)<\/span>/g)].map(
-    (line) => ({ className: line[1] ?? "", text: line[2] ?? "" })
-  )
+  return [
+    ...block[1].matchAll(
+      /<span class="([^"]*)">(?:<span[^>]*>)?([^<]*)(?:<\/span>)?<\/span>/g
+    ),
+  ].map((line) => ({ className: line[1] ?? "", text: line[2] ?? "" }))
 }
 
 describe("InstitutionWalletCard", () => {

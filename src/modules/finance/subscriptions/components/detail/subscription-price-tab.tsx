@@ -6,8 +6,8 @@ import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useSubscriptionPayments } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { billingCycleLabel } from "@/src/modules/finance/subscriptions/lib/subscription-display"
 import {
@@ -109,7 +109,7 @@ export function SubscriptionPriceTab({
       >
         <div className="flex items-baseline justify-between gap-3">
           <span className="text-2xl font-bold tabular-nums">
-            {formatFinanceMoney(subscription.amount, money)}
+            <Money value={subscription.amount} display={money} />
           </span>
           <span className="text-xs text-muted-foreground">
             {billingCycleLabel(
@@ -145,9 +145,15 @@ export function SubscriptionPriceTab({
               </ItemContent>
               <ItemActions>
                 <span className="text-sm font-semibold tabular-nums">
-                  {change.previousAmount === null
-                    ? formatFinanceMoney(change.amount, money)
-                    : `${formatFinanceMoney(change.previousAmount, money)} → ${formatFinanceMoney(change.amount, money)}`}
+                  {change.previousAmount === null ? (
+                    <Money value={change.amount} display={money} />
+                  ) : (
+                    <>
+                      <Money value={change.previousAmount} display={money} />
+                      {" → "}
+                      <Money value={change.amount} display={money} />
+                    </>
+                  )}
                 </span>
               </ItemActions>
             </Item>

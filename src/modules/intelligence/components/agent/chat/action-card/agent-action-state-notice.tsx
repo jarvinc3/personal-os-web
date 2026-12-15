@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import {
   AlertCircleIcon,
   CheckIcon,
@@ -14,7 +15,7 @@ type AgentActionStateNoticeProps = {
   state: AgentActionState
   failure: string | null
   /** Qué cambió al aplicarse: cada propuesta lo cuenta a su manera. */
-  appliedText: string
+  appliedText: ReactNode
   cancelledText: string
   /**
    * El back cerró la propuesta por un fallo (`FAILED`): no se aplica otra vez y

@@ -1,9 +1,6 @@
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import {
-  formatFinanceMoney,
-  parseFinanceMoney,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -18,34 +15,9 @@ export type SavingsGoalDetailView = {
   progress: number
   remaining: number | null
   surplus: number | null
-  footnote: string | undefined
+  targetDateCaption: string | undefined
   title: string
   backHref: string
-}
-
-function goalFootnote({
-  surplus,
-  remaining,
-  targetDate,
-  money,
-  locale,
-}: {
-  surplus: number | null
-  remaining: number | null
-  targetDate: string | null
-  money: FinanceMoneyDisplay
-  locale: string
-}): string | undefined {
-  const targetDateCaption = targetDate
-    ? ` · meta al ${formatCalendarDate(targetDate, locale)}`
-    : ""
-  if (surplus !== null) {
-    return `Excedente ${formatFinanceMoney(surplus, money)}${targetDateCaption}`
-  }
-  if (remaining !== null && remaining > 0) {
-    return `Faltan ${formatFinanceMoney(remaining, money)}${targetDateCaption}`
-  }
-  return undefined
 }
 
 export function buildSavingsGoalDetailView({
@@ -58,7 +30,7 @@ export function buildSavingsGoalDetailView({
       progress: 0,
       remaining: null,
       surplus: null,
-      footnote: undefined,
+      targetDateCaption: undefined,
       title: "Meta",
       backHref: APP_ROUTES.app.financePlanning,
     }
@@ -78,13 +50,9 @@ export function buildSavingsGoalDetailView({
     ),
     remaining,
     surplus,
-    footnote: goalFootnote({
-      surplus,
-      remaining,
-      targetDate: goal.targetDate,
-      money,
-      locale: display.locale,
-    }),
+    targetDateCaption: goal.targetDate
+      ? ` · meta al ${formatCalendarDate(goal.targetDate, display.locale)}`
+      : undefined,
     title: goal.name,
     backHref: APP_ROUTES.app.financePlanning,
   }

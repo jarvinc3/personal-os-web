@@ -22,9 +22,9 @@ type PlanningProgressCompactProps = {
   tinted: boolean
   badge?: PlanningProgressBadge
   currentHint: string
-  currentLabel: string
+  currentLabel: ReactNode
   targetHint: string
-  targetLabel: string
+  targetLabel: ReactNode
   caption?: ReactNode
   decoration?: ReactNode
   barWidth: number

@@ -8,7 +8,7 @@ import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-
 import { useLoanPrepayment } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { defaultLoanPaymentAccountId } from "@/src/modules/finance/shared/lib/instruments/loans/loan-payment"
 import {
-  prepaymentPreviewLines,
+  prepaymentPreviewRows,
   type LoanPrepaymentPreview,
 } from "@/src/modules/finance/shared/lib/instruments/loans/loan-prepayment"
 import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
@@ -70,8 +70,8 @@ export function useLoanPrepaymentForm({
       ),
   })
   const preview = previewQuery.data
-  const previewLines = preview
-    ? prepaymentPreviewLines({ preview, currentInstallments, mode, display })
+  const previewRows = preview
+    ? prepaymentPreviewRows({ preview, currentInstallments, mode, display })
     : []
   const penalty = penaltyPct ? Number(penaltyPct) * (parsedAmount ?? 0) : 0
 
@@ -100,7 +100,7 @@ export function useLoanPrepaymentForm({
     mode,
     setMode,
     display,
-    previewLines,
+    previewRows,
     penalty,
     effectiveAccountId,
     amountError,

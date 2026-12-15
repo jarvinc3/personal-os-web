@@ -1,10 +1,10 @@
 import {
-  importReviewAmountLabel,
   importReviewMovementLabel,
   importReviewReasonLabel,
   importReviewReceivedLabel,
   importReviewRows,
 } from "@/src/modules/finance/imports-review/lib/import-review-view"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entities.types"
 import { Card } from "@/src/shared/components/ui/card"
@@ -28,7 +28,13 @@ type ImportReviewCardProps = {
  * el motivo de la revisión y solo los datos que el candidato trae.
  */
 export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
-  const amount = importReviewAmountLabel(item.candidate, display)
+  const amount =
+    item.candidate.amount !== null && item.candidate.currency ? (
+      <Money
+        value={item.candidate.amount}
+        display={{ ...display, currency: item.candidate.currency }}
+      />
+    ) : null
   const movement = importReviewMovementLabel(item.candidate.movementClass)
   const rows = importReviewRows(item.candidate, display)
   const received = importReviewReceivedLabel(item.createdAt, display.locale)

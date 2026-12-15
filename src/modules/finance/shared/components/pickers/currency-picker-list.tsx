@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { CurrencyOptionRow } from "@/src/modules/finance/shared/components/pickers/currency-option-row"
 import {
   EMPTY_COMPACT_CLASS_NAME,
@@ -18,7 +20,7 @@ type CurrencyPickerListProps = {
   current: string
   showNames: boolean
   showQuotes: boolean
-  quoteLabelFor: (code: string) => string
+  quoteLabelFor: (code: string) => ReactNode
   onChoose: (code: string) => void
 }
 

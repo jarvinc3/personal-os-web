@@ -11,14 +11,37 @@ import {
   ReceivableShareSheet,
 } from "@/src/modules/finance/receivables"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {
   SelectionActionBar,
   type SelectionAction,
+  type SelectionDetail,
 } from "@/src/shared/components/shell/selection-action-bar"
 import { Tabs } from "@/src/shared/components/ui/tabs"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { Share2Icon } from "lucide-react"
+
+function sharePendingDetail(
+  totals: readonly { currency: string; pending: number }[],
+  display: FinanceMoneyDisplay
+): SelectionDetail {
+  return {
+    label: "Pendiente",
+    value:
+      totals.length === 0
+        ? "—"
+        : totals.map((total, index) => (
+            <span key={total.currency}>
+              {index > 0 ? " + " : null}
+              <Money
+                value={total.pending}
+                display={{ ...display, currency: total.currency }}
+              />
+            </span>
+          )),
+  }
+}
 
 type FinancePlanningListProps = {
   enabled: boolean
@@ -104,7 +127,7 @@ export function FinancePlanningList({
         <SelectionActionBar
           selection={{
             count: shareSelectedCount,
-            detail: { label: "Pendiente", value: share.sharePendingLabel },
+            detail: sharePendingDetail(share.sharePendingTotals, display),
           }}
           actions={[shareAction]}
           onClear={() => share.shareMode.exit()}

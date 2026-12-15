@@ -3,8 +3,8 @@
 import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import { CardStatementCycleDates } from "@/src/modules/finance/cards/components/statements/card-statement-cycle-dates"
 import { STATEMENT_CARD_CLASS } from "@/src/modules/finance/cards/components/statements/card-upcoming-cycle-card"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -73,7 +73,7 @@ export function CardStatementCard({
           Balance del estado
         </p>
         <p className="text-2xl font-bold tabular-nums">
-          {formatFinanceMoney(statement.closingBalance, moneyDisplay)}
+          <Money value={statement.closingBalance} display={moneyDisplay} />
         </p>
       </div>
 
@@ -96,17 +96,18 @@ export function CardStatementCard({
 
       <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
         <span>
-          Pagado {formatFinanceMoney(statement.paidAmount, moneyDisplay)}
+          Pagado <Money value={statement.paidAmount} display={moneyDisplay} />
         </span>
         <span>
           Saldo del corte{" "}
-          {formatFinanceMoney(statement.remaining, moneyDisplay)}
+          <Money value={statement.remaining} display={moneyDisplay} />
         </span>
       </div>
 
       <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
         <span>
-          Mínimo {formatFinanceMoney(statement.minimumPayment, moneyDisplay)}
+          Mínimo{" "}
+          <Money value={statement.minimumPayment} display={moneyDisplay} />
         </span>
         <span>
           {statement.minimumSource === "ESTIMATED"

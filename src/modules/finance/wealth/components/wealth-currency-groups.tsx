@@ -8,14 +8,12 @@ import {
   WalletIcon,
 } from "lucide-react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { WealthGroupSection } from "@/src/modules/finance/wealth/components/wealth-group-section"
 import { WealthLineGroup } from "@/src/modules/finance/wealth/components/wealth-line"
 import type { FinanceBalanceSheetCurrencyGroup } from "@/src/modules/finance/shared/types/entities.types"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 
 type WealthCurrencyGroupsProps = {
   group: FinanceBalanceSheetCurrencyGroup
@@ -39,7 +37,7 @@ export function WealthCurrencyGroups({
     <>
       <WealthGroupSection
         title="Activos"
-        totalLabel={formatFinanceMoney(group.totals.assets, money)}
+        totalLabel={<Money value={group.totals.assets} display={money} />}
         isEmpty={!hasAssets}
         emptyLabel={`Sin activos en ${group.currency}.`}
       >
@@ -70,7 +68,7 @@ export function WealthCurrencyGroups({
 
       <WealthGroupSection
         title="Deudas"
-        totalLabel={formatFinanceMoney(group.totals.liabilities, money)}
+        totalLabel={<Money value={group.totals.liabilities} display={money} />}
         isEmpty={!hasLiabilities}
         emptyLabel={`Sin deudas en ${group.currency}.`}
       >

@@ -7,6 +7,7 @@ import { InstitutionProductCounts } from "@/src/modules/finance/products/compone
 import type { InstitutionCardModel } from "@/src/modules/finance/products/lib/institution-card"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { IconBadge } from "@/src/shared/components/data-display/icon-badge"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -85,7 +86,14 @@ export function InstitutionWalletCardFace({
         </span>
         {card.balanceLines.length === 0 ? (
           <span className="text-right font-mono text-2xl font-semibold text-white tabular-nums">
-            {card.balanceAmount}
+            {card.balance && card.balance.value !== null ? (
+              <Money
+                value={card.balance.value}
+                display={card.balance.display}
+              />
+            ) : (
+              card.balanceAmount
+            )}
           </span>
         ) : (
           card.balanceLines.map((line) => (
@@ -96,7 +104,11 @@ export function InstitutionWalletCardFace({
                 hasMultipleCurrencies ? "text-lg" : "text-right text-2xl"
               )}
             >
-              {line.amount}
+              {line.value != null && line.display ? (
+                <Money value={line.value} display={line.display} />
+              ) : (
+                line.amount
+              )}
             </span>
           ))
         )}

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import {
   ArrowDownLeftIcon,
   ArrowRightLeftIcon,
@@ -15,7 +16,7 @@ type FinancePlanningHeroProps = {
   tabLabel: string
   tabIcon: LucideIcon
   tabColor: string
-  totalAmount: string
+  totalAmount: ReactNode
   sendHref: string
   receiveHref: string
   transferHref: string

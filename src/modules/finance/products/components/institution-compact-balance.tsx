@@ -1,6 +1,7 @@
 "use client"
 
 import type { InstitutionCardModel } from "@/src/modules/finance/products/lib/institution-card"
+import { Money } from "@/src/modules/finance/shared/components/money"
 
 type InstitutionCompactBalanceProps = {
   card: InstitutionCardModel
@@ -13,7 +14,11 @@ export function InstitutionCompactBalance({
   if (!first) {
     return (
       <span className="shrink-0 text-right font-mono text-sm font-semibold text-white tabular-nums">
-        {card.balanceAmount}
+        {card.balance && card.balance.value !== null ? (
+          <Money value={card.balance.value} display={card.balance.display} />
+        ) : (
+          card.balanceAmount
+        )}
       </span>
     )
   }
@@ -24,7 +29,13 @@ export function InstitutionCompactBalance({
       <span className="text-[10px] font-medium text-white/60">
         {first.currency}
       </span>
-      <span className="font-mono">{first.amount}</span>
+      <span className="font-mono">
+        {first.value != null && first.display ? (
+          <Money value={first.value} display={first.display} />
+        ) : (
+          first.amount
+        )}
+      </span>
       {extra > 0 ? (
         <span className="text-[10px] font-medium text-white/60">+{extra}</span>
       ) : null}

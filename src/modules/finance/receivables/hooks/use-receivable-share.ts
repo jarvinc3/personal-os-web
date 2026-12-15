@@ -44,9 +44,8 @@ export function useReceivableShare({
     receivableShareSchema.safeParse(formValues).success &&
     !createShare.isPending
   const lines = shareSummaryLines(receivables, display)
-  const pendingLabel = formatSharePendingTotals(
-    shareSelectionTotals(receivables, display)
-  )
+  const totals = shareSelectionTotals(receivables, display)
+  const pendingLabel = formatSharePendingTotals(totals)
 
   const submitForm = useMemo(
     () => createSheetSubmit(handleSubmit),
@@ -76,6 +75,7 @@ export function useReceivableShare({
     errors: formState.errors,
     canGenerate,
     lines,
+    totals,
     pendingLabel,
     share,
     submit,

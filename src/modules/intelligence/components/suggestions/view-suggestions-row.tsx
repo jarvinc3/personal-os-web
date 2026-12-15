@@ -3,8 +3,9 @@
 import { SparklesIcon, XIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { formatFinanceMoney } from "@/src/modules/finance"
+import { formatFinanceMoney, Money } from "@/src/modules/finance"
 import { viewSuggestionText } from "@/src/modules/intelligence/lib/suggestions/view-suggestion-label"
+import type { ReactNode } from "react"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -23,7 +24,7 @@ function SuggestionChip({
   onSelect,
   onRequestDismiss,
 }: SuggestionChipProps) {
-  const label = viewSuggestionText(suggestion, (limit, currency) =>
+  const labelText = viewSuggestionText(suggestion, (limit, currency) =>
     formatFinanceMoney(limit, {
       currency,
       showCents: false,
@@ -31,6 +32,23 @@ function SuggestionChip({
       locale,
     })
   )
+  const label: ReactNode =
+    suggestion.badge?.kind === "budget_limit" ? (
+      <>
+        Tope{" "}
+        <Money
+          value={suggestion.badge.limit}
+          display={{
+            currency: suggestion.badge.currency,
+            showCents: false,
+            compactNumbers: false,
+            locale,
+          }}
+        />
+      </>
+    ) : (
+      labelText
+    )
 
   return (
     <div
@@ -59,7 +77,7 @@ function SuggestionChip({
       {onRequestDismiss ? (
         <button
           type="button"
-          aria-label={`Descartar ${label}`}
+          aria-label={`Descartar ${labelText}`}
           onClick={() => onRequestDismiss(suggestion)}
           className="relative mr-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-background/60 text-success transition-colors hover:bg-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >

@@ -1,10 +1,8 @@
 "use client"
 
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_LOAN_INSTALLMENT_STATUS_LABEL,
   type FinanceLoanInstallment,
@@ -93,7 +91,7 @@ export function InstallmentDetailSheet({
                     </ItemContent>
                     <ItemActions>
                       <span className="text-sm font-semibold tabular-nums">
-                        {formatFinanceMoney(row.value, display)}
+                        <Money value={row.value} display={display} />
                       </span>
                     </ItemActions>
                   </Item>

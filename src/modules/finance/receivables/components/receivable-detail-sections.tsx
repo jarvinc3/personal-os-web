@@ -3,8 +3,8 @@
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceReceivablePayment } from "@/src/modules/finance/shared/types/entities.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
@@ -110,7 +110,7 @@ export function ReceivableDetailSections({
               >
                 <ItemContent>
                   <ItemTitle>
-                    {formatFinanceMoney(payment.amount, money)}
+                    <Money value={payment.amount} display={money} />
                   </ItemTitle>
                 </ItemContent>
                 <ItemActions>

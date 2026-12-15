@@ -2,10 +2,9 @@
 
 import { CheckIcon, HandshakeIcon, ReceiptIcon } from "lucide-react"
 
-import {
-  publicSharePaymentRows,
-  type PublicReceivableShareItem,
-} from "@/src/modules/finance/receivables/lib/public-receivable-share"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { PublicReceivableShareItem } from "@/src/modules/finance/receivables/lib/public-receivable-share"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Badge } from "@/src/shared/components/ui/badge"
@@ -35,7 +34,12 @@ export function PublicSharePayments({
   item,
   display,
 }: PublicSharePaymentsProps) {
-  const payments = publicSharePaymentRows(item, display)
+  const money = { ...display, currency: item.currency }
+  const payments = item.payments.map((payment) => ({
+    key: `${payment.paidAt}-${payment.amount}`,
+    amount: payment.amount,
+    dateLabel: formatCalendarDate(payment.paidAt, display.locale),
+  }))
 
   return (
     <SummarySection title="Historial de pagos" icon={ReceiptIcon}>
@@ -64,7 +68,9 @@ export function PublicSharePayments({
               <CheckIcon className="size-5 text-success" />
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>{payment.amountLabel}</ItemTitle>
+              <ItemTitle>
+                <Money value={payment.amount} display={money} />
+              </ItemTitle>
               <ItemDescription className="truncate text-xs">
                 {payment.dateLabel}
               </ItemDescription>

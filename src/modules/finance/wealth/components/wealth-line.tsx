@@ -6,11 +6,11 @@ import { cn } from "@/src/shared/lib/utils"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { LoanProgressCard } from "@/src/modules/finance/loans"
 import { ReceivableCard } from "@/src/modules/finance/receivables"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import { lineStatus } from "@/src/modules/finance/wealth/components/wealth-line-status"
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
-import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,
@@ -64,47 +64,6 @@ function driftForLine(
     return drifts.find((drift) => drift.accountId === line.id) ?? null
   }
   return null
-}
-
-function lineStatus({
-  line,
-  drift,
-  display,
-}: {
-  line: FinanceBalanceSheetLine
-  drift: FinanceBalanceDrift | null
-  display: FinanceMoneyDisplay
-}): string {
-  if (line.kind === "RECEIVABLE") {
-    if (line.doubtful) {
-      return "Vencido hace más de 90 días"
-    }
-    if (line.dueDate) {
-      return `Vence ${formatCalendarDate(line.dueDate, display.locale)}`
-    }
-    return "Sin fecha de vencimiento"
-  }
-  if (line.kind === "LOAN") {
-    return "Deuda pendiente"
-  }
-  const difference = drift?.difference ?? line.driftDifference
-  const balanceLabel =
-    line.balanceBase === null
-      ? "Sin tasa de cambio"
-      : line.hasDrift || difference !== null
-        ? difference
-          ? `Diferencia ${formatFinanceMoney(difference, {
-              ...display,
-              currency: line.currency,
-            })}`
-          : "Descuadre"
-        : "Cuadra con sus movimientos"
-  if (line.reconciliation === "NOT_APPLICABLE") {
-    return balanceLabel
-  }
-  const reconciliationLabel =
-    line.reconciliation === "PENDING" ? "Sin conciliar" : "Conciliado"
-  return `${balanceLabel} · ${reconciliationLabel}`
 }
 
 function LineMarks({
@@ -167,10 +126,12 @@ function lineCard({ line, display, href, onPress }: LineCardProps): ReactNode {
         display={display}
         variant="compact"
         balance={{
-          amount: formatFinanceMoney(line.balance, {
-            ...display,
-            currency: line.currency,
-          }),
+          amount: (
+            <Money
+              value={line.balance}
+              display={{ ...display, currency: line.currency }}
+            />
+          ),
           label: "Deuda",
         }}
         {...target}
@@ -223,9 +184,13 @@ export function WealthLine({
   const card = lineCard({ line, display, href, onPress })
 
   if (!card) {
-    const description = line.description
-      ? `${line.description} · ${status}`
-      : status
+    const description = line.description ? (
+      <>
+        {line.description} · {status}
+      </>
+    ) : (
+      status
+    )
     return (
       <Item
         variant={href ? "default" : "plain"}
@@ -243,10 +208,10 @@ export function WealthLine({
         </ItemContent>
         <ItemActions>
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(line.balance, {
-              ...display,
-              currency: line.currency,
-            })}
+            <Money
+              value={line.balance}
+              display={{ ...display, currency: line.currency }}
+            />
           </span>
           <LineMarks hasDrift={hasDrift} reconciliation={line.reconciliation} />
           {href ? <LinkPendingOverlay /> : null}

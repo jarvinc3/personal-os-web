@@ -4,7 +4,7 @@ import { ChartPieIcon } from "lucide-react"
 
 import type { BudgetDetailState } from "@/src/modules/finance/budgets/hooks/use-budget-detail"
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 
 type BudgetDetailHeroProps = {
@@ -29,24 +29,41 @@ export function BudgetDetailHero({ state }: BudgetDetailHeroProps) {
       badge={state.badge}
       subtitle={joinPlanningCaption(state.periodLabel, state.periodRange)}
       metricLabel="Gastado"
-      metricValue={formatFinanceMoney(budget.amountSpent, display)}
+      metricValue={<Money value={budget.amountSpent} display={display} />}
       progress={state.progress}
       progressLabel="Gastado del presupuesto"
       startCaption={`${Math.round(state.progress)}% del tope`}
       endCaption={
-        state.carriedOver !== 0
-          ? `Tope efectivo ${formatFinanceMoney(state.effectiveLimit, display)}`
-          : `Tope ${formatFinanceMoney(budget.amountLimit, display)}`
+        state.carriedOver !== 0 ? (
+          <>
+            Tope efectivo{" "}
+            <Money value={state.effectiveLimit} display={display} />
+          </>
+        ) : (
+          <>
+            Tope <Money value={budget.amountLimit} display={display} />
+          </>
+        )
       }
       footnote={
         <>
-          {state.remaining < 0
-            ? `Excedido en ${formatFinanceMoney(Math.abs(state.remaining), display)}`
-            : `Quedan ${formatFinanceMoney(state.remaining, display)}`}
+          {state.remaining < 0 ? (
+            <>
+              Excedido en{" "}
+              <Money value={Math.abs(state.remaining)} display={display} />
+            </>
+          ) : (
+            <>
+              Quedan <Money value={state.remaining} display={display} />
+            </>
+          )}
           {` · alerta al ${budget.alertThresholdPct}%`}
-          {state.carriedOver !== 0
-            ? ` · arrastre ${formatFinanceMoney(state.carriedOver, display)}`
-            : ""}
+          {state.carriedOver !== 0 ? (
+            <>
+              {" · arrastre "}
+              <Money value={state.carriedOver} display={display} />
+            </>
+          ) : null}
         </>
       }
     />

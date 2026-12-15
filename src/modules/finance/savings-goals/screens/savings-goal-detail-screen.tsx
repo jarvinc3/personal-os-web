@@ -109,7 +109,9 @@ function SavingsGoalDetailScreenBody({
         goal={goal}
         money={detail.money}
         progress={detail.progress}
-        footnote={detail.footnote}
+        remaining={detail.remaining}
+        surplus={detail.surplus}
+        targetDateCaption={detail.targetDateCaption}
       />
       <SavingsGoalAccountSummary
         goal={goal}

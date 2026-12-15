@@ -10,10 +10,8 @@ import {
 
 import type { CardBalanceFormValues } from "@/src/modules/finance/catalog/lib/card-balance-form"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Button } from "@/src/shared/components/ui/button"
@@ -81,10 +79,10 @@ export function CardBalanceEditSection({
         <p className="px-1 text-sm text-muted-foreground">
           Ajuste{" "}
           <span className="font-medium text-foreground tabular-nums">
-            {formatFinanceMoney(difference, {
-              ...moneyDisplay,
-              leadingSign: true,
-            })}
+            <Money
+              value={difference}
+              display={{ ...moneyDisplay, leadingSign: true }}
+            />
           </span>
         </p>
       ) : null}

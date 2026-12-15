@@ -1,16 +1,8 @@
 import { differenceInCalendarDays, parseISO, startOfDay } from "date-fns"
 
-import {
-  financeMoneyDifference,
-  formatFinanceMoney,
-  moneySign,
-  signedFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBillingCycle,
   FinanceSubscription,
-  FinanceSubscriptionAlert,
   FinanceSubscriptionAlertKind,
   FinanceSubscriptionStatus,
   FinanceSubscriptionSummary,
@@ -21,6 +13,12 @@ import {
   shortBillingDate,
   subscriptionIsOverdue,
 } from "./subscription-timing.ts"
+
+export {
+  subscriptionAlertView,
+  type SubscriptionAlertPart,
+  type SubscriptionAlertView,
+} from "./subscription-alert-view.ts"
 
 export const BILLING_CYCLE_LABEL: Record<FinanceBillingCycle, string> = {
   WEEKLY: "Semanal",
@@ -205,89 +203,6 @@ export function subscriptionShortcutBadges(input: {
     upcoming: (input.summary?.upcoming.length ?? 0) > 0,
     alerts: input.alertCount,
     detected: input.summary?.pendingDetectedCount ?? 0,
-  }
-}
-
-export type SubscriptionAlertView = {
-  title: string
-  description: string
-  badge: string | null
-  badgeVariant: "danger" | "warning" | "secondary" | "info"
-}
-
-function money(value: string | null, display: FinanceMoneyDisplay): string {
-  return formatFinanceMoney(value, display)
-}
-
-function signedMoney(value: number, display: FinanceMoneyDisplay): string {
-  return signedFinanceMoney(value, display, moneySign(value))
-}
-function countdown(daysUntil: number | null): string | null {
-  if (daysUntil === null) {
-    return null
-  }
-  if (daysUntil <= 0) {
-    return "Hoy"
-  }
-  return daysUntil === 1 ? "Mañana" : `en ${daysUntil} días`
-}
-
-/**
- * Copy of one alert for the Alerts sheet: what happened, the amounts behind it
- * and the badge that stands out on the right.
- */
-export function subscriptionAlertView(input: {
-  alert: FinanceSubscriptionAlert
-  display: FinanceMoneyDisplay
-}): SubscriptionAlertView {
-  const { alert } = input
-  const display = { ...input.display, currency: alert.currency }
-  if (alert.kind === "PRICE_INCREASE") {
-    return {
-      title: `${alert.subscriptionName} subió de precio`,
-      description: `${money(alert.previousAmount, display)} → ${money(
-        alert.amount,
-        display
-      )} · desde el cobro del ${alert.date}`,
-      badge: alert.percent === null ? null : `+${alert.percent}%`,
-      badgeVariant: "danger",
-    }
-  }
-  if (alert.kind === "AMOUNT_MISMATCH") {
-    const expected = money(alert.expectedAmount, display)
-    const charged = money(alert.amount, display)
-    const difference = financeMoneyDifference(
-      alert.expectedAmount,
-      alert.amount
-    )
-    return {
-      title: `${alert.subscriptionName} cobró distinto`,
-      description: `Esperado ${expected} · cobrado ${charged} el ${alert.date}`,
-      badge: difference === null ? null : signedMoney(difference, display),
-      badgeVariant: "warning",
-    }
-  }
-  if (alert.kind === "TRIAL_ENDING") {
-    return {
-      title: `La prueba de ${alert.subscriptionName} termina`,
-      description: `Vence el ${alert.date} · luego ${money(alert.amount, display)}`,
-      badge: countdown(alert.daysUntil),
-      badgeVariant: "warning",
-    }
-  }
-  if (alert.kind === "ANNUAL_RENEWAL") {
-    return {
-      title: `${alert.subscriptionName} se renueva pronto`,
-      description: `${alert.date} · ${money(alert.amount, display)}`,
-      badge: countdown(alert.daysUntil),
-      badgeVariant: "warning",
-    }
-  }
-  return {
-    title: `${alert.subscriptionName}: cobro no registrado`,
-    description: `Esperado el ${alert.date} · ${money(alert.amount, display)}`,
-    badge: "Sin registrar",
-    badgeVariant: "secondary",
   }
 }
 

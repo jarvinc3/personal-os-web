@@ -1,12 +1,15 @@
 "use client"
 
+import { Fragment } from "react"
+
 import { FinancePlanningHero } from "@/src/modules/finance/planning/components/planning-hero"
 import {
   planningTabItem,
   planningTabLabel,
   type PlanningTab,
 } from "@/src/modules/finance/planning/lib/planning-tabs"
-import { formatPlanningTabTotal } from "@/src/modules/finance/planning/lib/planning-totals"
+import { planningTabTotals } from "@/src/modules/finance/planning/lib/planning-totals"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { useBudgetStatus } from "@/src/modules/finance/shared/hooks/query/use-analytics"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
@@ -48,20 +51,32 @@ export function FinancePlanningHeroSection({
     loans: loansQuery,
   }[activeTab]
   const totalAmount =
-    totalSource.isPending && !totalSource.data
-      ? PENDING_TOTAL
-      : totalSource.isError && !totalSource.data
-        ? UNAVAILABLE_TOTAL
-        : formatPlanningTabTotal({
-            tab: activeTab,
-            input: {
-              savings: savingsQuery.data ?? [],
-              budgets: budgetStatusQuery.data ?? [],
-              receivables: receivablesQuery.data ?? [],
-              loans: loansQuery.data ?? [],
-            },
-            display,
-          })
+    totalSource.isPending && !totalSource.data ? (
+      PENDING_TOTAL
+    ) : totalSource.isError && !totalSource.data ? (
+      UNAVAILABLE_TOTAL
+    ) : (
+      <>
+        {planningTabTotals({
+          tab: activeTab,
+          input: {
+            savings: savingsQuery.data ?? [],
+            budgets: budgetStatusQuery.data ?? [],
+            receivables: receivablesQuery.data ?? [],
+            loans: loansQuery.data ?? [],
+          },
+          display,
+        }).map((total, index) => (
+          <Fragment key={total.currency}>
+            {index > 0 ? " + " : null}
+            <Money
+              value={total.amount}
+              display={{ ...display, currency: total.currency }}
+            />
+          </Fragment>
+        ))}
+      </>
+    )
 
   return (
     <FinancePlanningHero

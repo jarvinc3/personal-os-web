@@ -5,10 +5,8 @@ import { Controller, type Control, type UseFormTrigger } from "react-hook-form"
 
 import type { ReceivablePaymentFormValues } from "@/src/modules/finance/receivables/lib/receivable-payment-form"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { Button } from "@/src/shared/components/ui/button"
 
 type ReceivablePaymentAmountProps = {
@@ -60,7 +58,7 @@ export function ReceivablePaymentAmount({
             onClick={() => setAmount(String(outstanding))}
           >
             <CoinsIcon className="size-4 shrink-0" />
-            {`Todo ${formatFinanceMoney(outstanding, display)}`}
+            Todo <Money value={outstanding} display={display} />
           </Button>
           <Button
             type="button"

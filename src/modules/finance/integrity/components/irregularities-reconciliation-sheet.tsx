@@ -2,8 +2,8 @@
 
 import { SheetHelpAction } from "@/src/modules/help"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { reconciliationSubtitle } from "@/src/modules/finance/shared/lib/reconciliation/reconciliation-pending"
 import type { FinanceReconciliationStatusItem } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -27,6 +27,10 @@ function ReconciliationCard({
   display: FinanceMoneyDisplay
   href: string | null
 }) {
+  const institution = item.institutionName?.trim() ?? ""
+  const showsInstitution =
+    institution.length > 0 &&
+    institution.toLowerCase() !== item.name.trim().toLowerCase()
   const content = (
     <>
       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning/15">
@@ -35,7 +39,11 @@ function ReconciliationCard({
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium">{item.name}</span>
         <span className="block truncate text-xs text-muted-foreground tabular-nums">
-          {reconciliationSubtitle(item, display)}
+          {showsInstitution ? `${institution} · ` : null}
+          <Money
+            value={item.balance}
+            display={{ ...display, currency: item.currency }}
+          />
         </span>
       </span>
       {href ? (

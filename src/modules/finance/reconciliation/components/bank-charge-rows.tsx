@@ -2,10 +2,8 @@
 
 import type { LucideIcon } from "lucide-react"
 
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   Item,
@@ -52,7 +50,7 @@ export function BankChargeRows({
           </ItemContent>
           <ItemActions>
             <span className="text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(magnitude(row.total), display)}
+              <Money value={magnitude(row.total)} display={display} />
             </span>
           </ItemActions>
         </Item>

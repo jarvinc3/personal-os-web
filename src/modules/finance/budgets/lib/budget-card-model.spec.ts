@@ -38,7 +38,9 @@ describe("budgetCardModel", () => {
     assert.equal(model.accentColor, "#f97316")
     assert.equal(model.progress, 40)
     assert.equal(model.tone, "info")
-    assert.match(String(model.caption), /Quedan /)
+    assert.equal(model.currentAmount, "4000")
+    assert.equal(model.targetAmount, "10000")
+    assert.equal(model.remaining, 6000)
   })
 
   it("warns at the alert threshold and flags an exceeded budget", () => {
@@ -52,7 +54,7 @@ describe("budgetCardModel", () => {
     )
     assert.equal(exceeded.tone, "danger")
     assert.equal(exceeded.badge.label, "Excedido")
-    assert.match(String(exceeded.caption), /^Excedido /)
+    assert.equal(exceeded.remaining, -2000)
   })
 
   it("prefers the category list over the single category", () => {
@@ -84,7 +86,8 @@ describe("budgetCardModel", () => {
     const model = budgetCardModel({ ...BUDGET, amountSpent: "nope" }, DISPLAY)
 
     assert.equal(model.progress, null)
-    assert.equal(model.currentLabel, "—")
+    assert.equal(model.currentAmount, "nope")
+    assert.equal(model.remaining, null)
     assert.equal(model.tone, "info")
   })
 })
@@ -118,6 +121,6 @@ describe("cabecera del presupuesto", () => {
       DISPLAY
     )
 
-    assert.match(model.caption ?? "", /FORTNIGHTLY/)
+    assert.equal(model.period, "FORTNIGHTLY")
   })
 })

@@ -70,7 +70,8 @@ export function ReceivableShareSheet({
 
             <ReceivableShareSummary
               lines={shareForm.lines}
-              pendingLabel={shareForm.pendingLabel}
+              totals={shareForm.totals}
+              display={display}
               isEmpty={receivables.length === 0}
             />
 

@@ -4,6 +4,7 @@ import {
   BrandLogo,
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { FINANCE_CARD_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import { CardUtilizationPanel } from "@/src/modules/finance/cards/components/card-utilization-panel"
 import {
@@ -12,10 +13,7 @@ import {
   type FinanceCardDisplayBalance,
 } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import { nextCycleNote } from "@/src/modules/finance/shared/lib/instruments/cards/card-credit"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { Badge } from "@/src/shared/components/ui/badge"
@@ -108,12 +106,14 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
                       heroShadowClassName
                     )}
                   >
-                    {hero.amount === null
-                      ? "Sin saldo"
-                      : formatFinanceMoney(hero.amount, {
-                          ...display,
-                          currency: balance.currency,
-                        })}
+                    {hero.amount === null ? (
+                      "Sin saldo"
+                    ) : (
+                      <Money
+                        value={hero.amount}
+                        display={{ ...display, currency: balance.currency }}
+                      />
+                    )}
                   </p>
                 </div>
               )

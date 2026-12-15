@@ -11,9 +11,9 @@ import { cn } from "@/src/shared/lib/utils"
 
 type PlanningProgressFiguresProps = {
   currentHint: string
-  currentLabel: string
+  currentLabel: ReactNode
   targetHint: string
-  targetLabel: string
+  targetLabel: ReactNode
   caption?: ReactNode
   barWidth: number
   tone: PlanningProgressTone

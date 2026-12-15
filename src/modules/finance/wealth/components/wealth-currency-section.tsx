@@ -1,6 +1,7 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   ALERT_TONE_CLASS_NAME,
@@ -8,7 +9,6 @@ import {
   AlertDescription,
   AlertTitle,
 } from "@/src/shared/components/ui/alert"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceDrift,
   FinanceBalanceSheetCurrencyGroup,
@@ -49,10 +49,10 @@ export function WealthCurrencySection({
           </p>
         </div>
         <p className="shrink-0 text-right text-sm font-bold tabular-nums">
-          {formatFinanceMoney(group.totals.netWorth, {
-            ...money,
-            leadingSign: true,
-          })}
+          <Money
+            value={group.totals.netWorth}
+            display={{ ...money, leadingSign: true }}
+          />
         </p>
       </header>
 
@@ -68,7 +68,7 @@ export function WealthCurrencySection({
             Cobros dudosos
             <GlossaryHelpButton slug="dudosos" />
             <span className="ml-auto text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(group.totals.doubtfulReceivables, money)}
+              <Money value={group.totals.doubtfulReceivables} display={money} />
             </span>
           </AlertTitle>
           <AlertDescription>

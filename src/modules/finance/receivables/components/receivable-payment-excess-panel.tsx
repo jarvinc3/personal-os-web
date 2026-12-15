@@ -11,10 +11,8 @@ import type {
   ReceivableExcessHandling,
   ReceivablePaymentExcess,
 } from "@/src/modules/finance/receivables/hooks/use-receivable-payment-excess"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { Button } from "@/src/shared/components/ui/button"
 
 type ExcessOption = {
@@ -45,7 +43,7 @@ export function ReceivablePaymentExcessPanel({
   return (
     <div className="flex flex-col gap-2 rounded-2xl border border-border p-3">
       <p className="text-sm font-semibold">
-        Sobra {formatFinanceMoney(excess.amount, display)}
+        Sobra <Money value={excess.amount} display={display} />
       </p>
       <p className="text-sm text-muted-foreground">
         Elige qué hacer con la diferencia.
@@ -80,7 +78,7 @@ export function ReceivablePaymentExcessPanel({
             >
               <span className="truncate">{option.debtorName}</span>
               <span className="tabular-nums">
-                {formatFinanceMoney(String(option.pending), display)}
+                <Money value={option.pending} display={display} />
               </span>
             </Button>
           ))}

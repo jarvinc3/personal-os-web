@@ -1,4 +1,4 @@
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { Checkbox } from "@/src/shared/components/ui/checkbox"
 
@@ -22,7 +22,7 @@ export function StatementImportDifference({
       <div>
         <p className="text-sm text-muted-foreground">Diferencia de saldo</p>
         <p className="text-xl font-semibold tabular-nums">
-          {formatFinanceMoney(difference, display)}
+          <Money value={difference} display={display} />
         </p>
       </div>
       {hasAdjustment ? (

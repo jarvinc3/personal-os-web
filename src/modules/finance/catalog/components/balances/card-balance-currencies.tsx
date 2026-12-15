@@ -2,10 +2,8 @@
 
 import { PlusIcon, WalletIcon } from "lucide-react"
 
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCardBalance } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Button } from "@/src/shared/components/ui/button"
@@ -48,12 +46,15 @@ export function CardBalanceCurrencies({
         >
           <span className="font-medium">{item.currency}</span>
           <span className="text-muted-foreground tabular-nums">
-            {formatFinanceMoney(item.balance, {
-              currency: item.currency,
-              showCents: display?.showCents ?? true,
-              compactNumbers: display?.compactNumbers ?? false,
-              locale,
-            })}
+            <Money
+              value={item.balance}
+              display={{
+                currency: item.currency,
+                showCents: display?.showCents ?? true,
+                compactNumbers: display?.compactNumbers ?? false,
+                locale,
+              }}
+            />
           </span>
         </button>
       ))}

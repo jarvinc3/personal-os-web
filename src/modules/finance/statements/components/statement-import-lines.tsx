@@ -1,10 +1,13 @@
 "use client"
 
 import { StatementImportGroup } from "@/src/modules/finance/statements/components/statement-import-group"
-import { statementLineDisplay } from "@/src/modules/finance/statements/lib/statement-line-display"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { statementLineGroups } from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
+import {
+  signedStatementLineAmount,
+  statementLineGroups,
+} from "@/src/modules/finance/shared/lib/reconciliation/statement-import"
 import type {
   FinanceStatementImport,
   FinanceStatementImportLine,
@@ -21,6 +24,24 @@ import {
   ItemTitle,
   ItemValue,
 } from "@/src/shared/components/ui/item"
+
+function statementLineAmount(
+  line: FinanceStatementImportLine,
+  display: FinanceMoneyDisplay
+) {
+  return (
+    <span className="text-sm font-semibold tabular-nums">
+      <Money
+        value={signedStatementLineAmount(line)}
+        display={{
+          ...display,
+          currency: line.currency,
+          leadingSign: true,
+        }}
+      />
+    </span>
+  )
+}
 
 type StatementImportLinesProps = {
   statement: FinanceStatementImport
@@ -62,9 +83,7 @@ export function StatementImportLines({
                   <ItemValue className="text-xs">
                     {formatCalendarDate(line.date, display.locale)}
                   </ItemValue>
-                  <span className="text-sm font-semibold tabular-nums">
-                    {statementLineDisplay(display, line)}
-                  </span>
+                  {statementLineAmount(line, display)}
                   {applied ? null : (
                     <Checkbox
                       checked={line.decision === "MATCH"}
@@ -106,9 +125,7 @@ export function StatementImportLines({
                       .filter(Boolean)
                       .join(" · ")}
                   </ItemValue>
-                  <span className="text-sm font-semibold tabular-nums">
-                    {statementLineDisplay(display, line)}
-                  </span>
+                  {statementLineAmount(line, display)}
                   {applied ? null : (
                     <Checkbox
                       checked={line.decision === "CREATE"}

@@ -9,10 +9,10 @@ import {
 } from "react-hook-form"
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceToggleOption } from "@/src/modules/finance/shared/components/forms/toggle-field"
 import { FinanceSuggestionRow } from "@/src/modules/finance/shared/components/forms/form-blocks"
 import { CategoryMultiTrigger } from "@/src/modules/finance/shared/components/pickers/category-multi-trigger"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import type { BudgetFormValues } from "@/src/modules/finance/budgets/lib/budget-form"
@@ -94,7 +94,8 @@ export function BudgetSheetLimitFields({
           actionLabel="Usar"
           onAction={() => onUseSuggestedAmount(averageMonthlySpend)}
         >
-          {`Gastas ~${formatFinanceMoney(averageMonthlySpend, display)}/mes · promedio 3 meses`}
+          Gastas ~<Money value={averageMonthlySpend} display={display} />
+          /mes · promedio 3 meses
         </FinanceSuggestionRow>
       ) : null}
       <Controller

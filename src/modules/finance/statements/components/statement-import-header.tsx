@@ -1,5 +1,5 @@
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceStatementImport } from "@/src/modules/finance/shared/types/entities.types"
 
@@ -29,19 +29,19 @@ export function StatementImportHeader({
         <div>
           <p className="text-muted-foreground">Saldo anterior</p>
           <p className="tabular-nums">
-            {formatFinanceMoney(statement.header.previousBalance, money)}
+            <Money value={statement.header.previousBalance} display={money} />
           </p>
         </div>
         <div>
           <p className="text-muted-foreground">Saldo al corte</p>
           <p className="tabular-nums">
-            {formatFinanceMoney(statement.header.closingBalance, money)}
+            <Money value={statement.header.closingBalance} display={money} />
           </p>
         </div>
         <div>
           <p className="text-muted-foreground">Pago mínimo</p>
           <p className="tabular-nums">
-            {formatFinanceMoney(statement.header.minimumPayment, money)}
+            <Money value={statement.header.minimumPayment} display={money} />
           </p>
         </div>
         <div>

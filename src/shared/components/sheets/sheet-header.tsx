@@ -10,7 +10,7 @@ import type { ReactNode, Ref } from "react"
 
 type SheetHeaderProps = {
   title: string
-  description?: string
+  description?: ReactNode
   pending?: boolean
   /** Acciones del borde derecho: ayuda, un botón propio de la hoja. */
   actions?: ReactNode

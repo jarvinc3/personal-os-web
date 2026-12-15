@@ -2,11 +2,9 @@
 
 import { ScaleIcon, Trash2Icon } from "lucide-react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_RECONCILIATION_KIND_LABEL,
   type FinanceReconciliation,
@@ -60,10 +58,10 @@ export function ReconciliationHistoryList({
           </ItemMedia>
           <ItemContent>
             <ItemTitle>
-              {formatFinanceMoney(item.realBalance, {
-                ...display,
-                currency: item.currency,
-              })}
+              <Money
+                value={item.realBalance}
+                display={{ ...display, currency: item.currency }}
+              />
             </ItemTitle>
           </ItemContent>
           <ItemActions>
@@ -71,11 +69,14 @@ export function ReconciliationHistoryList({
               {`${formatCalendarDate(item.asOfDate, display.locale)} · ${adjustmentsLabel(item)}`}
             </ItemValue>
             <span className="text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(item.difference, {
-                ...display,
-                currency: item.currency,
-                leadingSign: true,
-              })}
+              <Money
+                value={item.difference}
+                display={{
+                  ...display,
+                  currency: item.currency,
+                  leadingSign: true,
+                }}
+              />
             </span>
             {index === 0 ? (
               <Button

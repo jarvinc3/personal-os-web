@@ -2,11 +2,9 @@
 
 import type { ReactNode } from "react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { TransactionInstrument } from "@/src/modules/finance/transactions/components/transaction-form/transaction-instrument"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   displayedMovementSign,
@@ -128,10 +126,10 @@ function movementDescription({
       {feeLeg ? (
         <span className="text-xs text-muted-foreground">
           Comisión{" "}
-          {formatFinanceMoney(feeLeg.amount, {
-            ...display,
-            currency: feeLeg.currency,
-          })}
+          <Money
+            value={feeLeg.amount}
+            display={{ ...display, currency: feeLeg.currency }}
+          />
         </span>
       ) : null}
     </span>

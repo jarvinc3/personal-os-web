@@ -9,15 +9,15 @@ import {
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SheetHelpAction, type SheetGlossaryKey } from "@/src/modules/help"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import {
   instrumentHistoryLabel,
-  instrumentHistoryLimitTransition,
+  instrumentHistoryLimitValues,
 } from "@/src/modules/finance/shared/lib/instruments/instrument-history"
 import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceInstrumentHistoryItem } from "@/src/modules/finance/shared/types/entities.types"
+import type { ReactNode } from "react"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -48,6 +48,37 @@ import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-
 import { HistoryIcon, Settings2Icon, XIcon } from "lucide-react"
 import { instantToZonedWallTime } from "@/src/shared/lib/format/zoned-time"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
+
+function historyItemAmount(
+  item: FinanceInstrumentHistoryItem,
+  display: FinanceMoneyDisplay
+): ReactNode {
+  const limitValues = instrumentHistoryLimitValues(item)
+  const moneyDisplay = {
+    ...display,
+    currency: item.currency ?? display.currency,
+  }
+  if (limitValues) {
+    if (limitValues.previousLimit === null) {
+      return (
+        <>
+          Límite inicial:{" "}
+          <Money value={limitValues.nextLimit} display={moneyDisplay} />
+        </>
+      )
+    }
+    return (
+      <>
+        <Money value={limitValues.previousLimit} display={moneyDisplay} /> →{" "}
+        <Money value={limitValues.nextLimit} display={moneyDisplay} />
+      </>
+    )
+  }
+  if (item.amount === null) {
+    return undefined
+  }
+  return <Money value={item.amount} display={moneyDisplay} />
+}
 
 type InstrumentHistorySheetProps = {
   open: boolean
@@ -110,14 +141,7 @@ export function InstrumentHistorySheet({
           >
             <div className="overflow-hidden rounded-2xl border border-border bg-card">
               {items.map((item, index) => {
-                const transition = instrumentHistoryLimitTransition(item)
-                const amount =
-                  item.amount === null
-                    ? null
-                    : formatFinanceMoney(item.amount, {
-                        ...display,
-                        currency: item.currency ?? display.currency,
-                      })
+                const amount = historyItemAmount(item, display)
                 return (
                   <Item
                     key={item.id}
@@ -142,7 +166,7 @@ export function InstrumentHistorySheet({
                         )}
                       </ItemValue>
                       <span className="text-sm font-semibold tabular-nums">
-                        {transition ?? amount ?? undefined}
+                        {amount}
                       </span>
                     </ItemActions>
                   </Item>

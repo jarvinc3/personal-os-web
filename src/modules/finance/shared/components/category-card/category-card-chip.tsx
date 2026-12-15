@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { TagsIcon } from "lucide-react"
 
 import { cn } from "@/src/shared/lib/utils"
@@ -8,7 +9,7 @@ type CategoryCardChipProps = {
   label: string
   emoji: string | null
   color?: string | null
-  amount?: string
+  amount?: ReactNode
   variant: "chip" | "inline"
   disabled: boolean
   onPress?: () => void

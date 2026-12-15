@@ -148,11 +148,15 @@ describe("shareSummaryLines", () => {
           id: "a",
           concept: "Préstamo celular",
           pendingLabel: "DOP $5,500.00",
+          pending: 5500,
+          currency: "DOP",
         },
         {
           id: "b",
           concept: "Cena cumpleaños",
           pendingLabel: "DOP $2,350.00",
+          pending: 2350,
+          currency: "DOP",
         },
       ]
     )

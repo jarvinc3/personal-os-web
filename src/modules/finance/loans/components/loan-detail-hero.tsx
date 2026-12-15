@@ -2,6 +2,7 @@
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { LoanSurfaceMark } from "@/src/modules/finance/loans/components/loan-progress-card"
 import { FINANCE_INSTALLMENT_FREQ_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import type {
@@ -9,7 +10,6 @@ import type {
   FinanceLoan,
 } from "@/src/modules/finance/shared/types/entities.types"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { GlossaryHelpButton } from "@/src/modules/help"
 
@@ -69,11 +69,15 @@ export function LoanDetailHero({
           />
         </span>
       }
-      metricValue={formatFinanceMoney(loan.currentBalance, money)}
+      metricValue={<Money value={loan.currentBalance} display={money} />}
       progress={progress}
       progressLabel="Cuotas pagadas"
       startCaption={installmentCountLabel}
-      endCaption={`Original ${formatFinanceMoney(loan.originalAmount, money)}`}
+      endCaption={
+        <>
+          Original <Money value={loan.originalAmount} display={money} />
+        </>
+      }
       footnote={
         loan.nextDueDate
           ? `Próximo pago · ${formatCalendarDate(loan.nextDueDate, locale)}`

@@ -1,10 +1,10 @@
 "use client"
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceSavingsGoalContribution,
@@ -138,7 +138,7 @@ export function SavingsGoalContributions({
               >
                 <ItemContent>
                   <ItemTitle>
-                    {formatFinanceMoney(contribution.amount, money)}
+                    <Money value={contribution.amount} display={money} />
                   </ItemTitle>
                   {contribution.notes ? (
                     <ItemDescription className="truncate text-xs">

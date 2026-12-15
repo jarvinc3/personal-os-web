@@ -54,14 +54,14 @@ describe("receivableCardModel", () => {
     assert.equal(model.progress, 40)
     assert.equal(model.tone, "info")
     assert.equal(model.badge.variant, "info")
-    assert.match(String(model.caption), /^Resta /)
-    assert.match(String(model.caption), /Vence /)
+    assert.equal(model.remaining, 6000)
+    assert.match(String(model.dueDateCaption), /Vence /)
   })
 
   it("un cobro sin fecha de vencimiento no agrega el aviso", () => {
     const model = receivableCardModel({ ...RECEIVABLE, dueDate: null }, DISPLAY)
 
-    assert.doesNotMatch(String(model.caption), /Vence/)
+    assert.equal(model.dueDateCaption, undefined)
   })
 
   it("marks a paid receivable as complete", () => {
@@ -72,7 +72,7 @@ describe("receivableCardModel", () => {
 
     assert.equal(model.tone, "success")
     assert.equal(model.progress, 100)
-    assert.match(String(model.caption), /Cobro completo/)
+    assert.equal(model.remaining, 0)
   })
 
   it("keeps unreadable amounts out of the progress and the sum", () => {
@@ -82,7 +82,7 @@ describe("receivableCardModel", () => {
     )
 
     assert.equal(model.progress, null)
-    assert.match(String(model.caption), /Monto no disponible/)
+    assert.match(String(model.fallbackCaption), /Monto no disponible/)
   })
 })
 
@@ -109,7 +109,7 @@ describe("sharedReceivableCardModel", () => {
 
     assert.equal(model.tone, "success")
     assert.equal(model.progress, 100)
-    assert.match(String(model.caption), /Cobro completo/)
+    assert.equal(model.remaining, 0)
   })
 })
 

@@ -50,5 +50,6 @@ export function buildInstitutionPreviewCard({
     },
     counts: { accounts: 0 },
     balanceAmount: formatFinanceMoney(NO_BALANCE, display),
+    balance: { value: NO_BALANCE, display },
   })
 }

@@ -7,14 +7,6 @@ import {
 } from "@/src/modules/finance/shared/lib/money/money"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { BanknoteArrowDownIcon, BanknoteArrowUpIcon } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
-
-const AMOUNT_COUNT_MS = 640
-
-type FlowAmounts = {
-  income: number | null
-  expenses: number | null
-}
 
 type MonthFlowSummaryProps = {
   income: string | number | null | undefined
@@ -24,76 +16,9 @@ type MonthFlowSummaryProps = {
   pending?: boolean
 }
 
-function easeOutCubic(t: number) {
-  return 1 - (1 - t) ** 3
-}
-
-function prefersReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-}
-
-function useCountedFlow(income: number | null, expenses: number | null) {
-  const [amounts, setAmounts] = useState<FlowAmounts>({ income, expenses })
-  const amountsRef = useRef(amounts)
-  const frame = useRef(0)
-  const skip = useRef(true)
-
-  useEffect(() => {
-    const from = amountsRef.current
-    const firstRender = skip.current
-    skip.current = false
-    const reset = (next: FlowAmounts) => {
-      cancelAnimationFrame(frame.current)
-      amountsRef.current = next
-      setAmounts(next)
-    }
-    if (
-      firstRender ||
-      income === null ||
-      expenses === null ||
-      from.income === null ||
-      from.expenses === null ||
-      prefersReducedMotion()
-    ) {
-      reset({ income, expenses })
-      return
-    }
-
-    const startIncome = from.income
-    const startExpenses = from.expenses
-    const targetIncome = income
-    const targetExpenses = expenses
-    const started = performance.now()
-    const step = (now: number) => {
-      const t = Math.min(1, (now - started) / AMOUNT_COUNT_MS)
-      const eased = easeOutCubic(t)
-      const next = {
-        income: startIncome + (targetIncome - startIncome) * eased,
-        expenses: startExpenses + (targetExpenses - startExpenses) * eased,
-      }
-      amountsRef.current = next
-      setAmounts(next)
-      if (t < 1) {
-        frame.current = requestAnimationFrame(step)
-        return
-      }
-      amountsRef.current = { income: targetIncome, expenses: targetExpenses }
-      setAmounts({ income: targetIncome, expenses: targetExpenses })
-    }
-
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(frame.current)
-  }, [income, expenses])
-
-  return amounts
-}
-
-function negateMoney(value: number | null) {
-  if (value === null) {
-    return null
-  }
-  return -value
+function negateMoney(value: string | number | null | undefined) {
+  const amount = parseFinanceMoney(value)
+  return amount === null ? null : -amount
 }
 
 /**
@@ -106,11 +31,6 @@ export function MonthFlowSummary({
   display,
   pending = false,
 }: MonthFlowSummaryProps) {
-  const shown = useCountedFlow(
-    pending ? null : parseFinanceMoney(income),
-    pending ? null : parseFinanceMoney(expenses)
-  )
-
   return (
     <div className="grid grid-cols-2 gap-2">
       <div
@@ -124,7 +44,7 @@ export function MonthFlowSummary({
               <Skeleton className="h-4 w-16" aria-hidden />
             ) : (
               <Money
-                value={shown.income}
+                value={pending ? null : income}
                 display={display}
                 showSign
                 tone="auto"
@@ -152,7 +72,7 @@ export function MonthFlowSummary({
               <Skeleton className="h-4 w-16" aria-hidden />
             ) : (
               <Money
-                value={negateMoney(shown.expenses)}
+                value={pending ? null : negateMoney(expenses)}
                 display={display}
                 showSign
                 tone="auto"

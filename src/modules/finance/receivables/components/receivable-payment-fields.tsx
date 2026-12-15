@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { HandshakeIcon } from "lucide-react"
 import { Controller } from "react-hook-form"
 
@@ -26,7 +27,7 @@ type ReceivablePaymentFieldsProps = {
 
 type SessionReceivable = {
   outstanding: number | undefined
-  outstandingLabel: string | undefined
+  outstandingLabel: ReactNode
   currency: FinanceReceivable["currency"] | undefined
 }
 
@@ -76,9 +77,14 @@ export function ReceivablePaymentFields({
         )}
       />
       <FieldDescription className="text-xs">
-        {receivable.outstandingLabel
-          ? `Queda por cobrar ${receivable.outstandingLabel}. El cobro crea un ingreso en la cuenta elegida.`
-          : "El cobro crea un ingreso en la cuenta elegida."}
+        {receivable.outstandingLabel ? (
+          <>
+            Queda por cobrar {receivable.outstandingLabel}. El cobro crea un
+            ingreso en la cuenta elegida.
+          </>
+        ) : (
+          "El cobro crea un ingreso en la cuenta elegida."
+        )}
       </FieldDescription>
     </SummarySection>
   )

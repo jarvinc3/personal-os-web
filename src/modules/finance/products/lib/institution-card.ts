@@ -6,6 +6,9 @@ import {
   formatStackItemBalance,
   institutionBalanceLines,
   institutionInitials,
+  stackItemBalance,
+  type InstitutionBalance,
+  type InstitutionBalanceLine,
   type InstitutionIrregularities,
   type InstitutionStackCounts,
   type InstitutionStackItem,
@@ -40,8 +43,10 @@ export type InstitutionCardModel = {
   counts: InstitutionCardCounts | null
   balanceLabel: string
   balanceAmount: string
+  /** Raw balance used to animate the displayed amount. */
+  balance?: InstitutionBalance
   /** Native balance per currency; multiple lines are never converted. */
-  balanceLines: Array<{ currency: string; amount: string }>
+  balanceLines: InstitutionBalanceLine[]
   irregularities: InstitutionIrregularities
 }
 
@@ -68,6 +73,7 @@ export function buildInstitutionCard(
       balanceLabel:
         balanceLines.length > 1 ? "Patrimonio por moneda" : "Patrimonio",
       balanceAmount: formatStackItemBalance(item, display),
+      balance: stackItemBalance(item, display),
       balanceLines,
       irregularities: item.irregularities,
     }
@@ -84,6 +90,7 @@ export function buildInstitutionCard(
     counts: null,
     balanceLabel: "Saldo",
     balanceAmount: formatStackItemBalance(item, display),
+    balance: stackItemBalance(item, display),
     balanceLines,
     irregularities: item.irregularities,
   }
@@ -94,6 +101,7 @@ type CatalogInstitutionCardInput = {
   counts?: InstitutionCardCounts | null
   balanceLabel?: string
   balanceAmount?: string
+  balance?: InstitutionBalance
   balanceLines?: InstitutionCardModel["balanceLines"]
 }
 
@@ -106,6 +114,7 @@ export function buildInstitutionCardFromCatalog({
   counts = null,
   balanceLabel = "Balance",
   balanceAmount = "",
+  balance,
   balanceLines = [],
 }: CatalogInstitutionCardInput): InstitutionCardModel {
   return {
@@ -119,6 +128,7 @@ export function buildInstitutionCardFromCatalog({
     counts,
     balanceLabel,
     balanceAmount,
+    balance,
     balanceLines,
     irregularities: NO_IRREGULARITIES,
   }
@@ -152,12 +162,14 @@ export function buildPlainInstitutionCard({
   color,
   balanceLabel = "Balance",
   balanceAmount = "",
+  balance,
   balanceLines = [],
 }: {
   name: string
   color: string
   balanceLabel?: string
   balanceAmount?: string
+  balance?: InstitutionBalance
   balanceLines?: InstitutionCardModel["balanceLines"]
 }): InstitutionCardModel {
   return {
@@ -171,6 +183,7 @@ export function buildPlainInstitutionCard({
     counts: null,
     balanceLabel,
     balanceAmount,
+    balance,
     balanceLines,
     irregularities: NO_IRREGULARITIES,
   }

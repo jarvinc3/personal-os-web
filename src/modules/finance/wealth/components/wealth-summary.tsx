@@ -1,8 +1,8 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceBalanceSheetCurrencyTotalsBase,
   FinanceBalanceSheetSlice,
@@ -22,25 +22,16 @@ type WealthSummaryProps = {
   display: FinanceMoneyDisplay
 }
 
-function amountLabel(
-  value: string | null,
-  display: FinanceMoneyDisplay
-): string {
-  if (value === null) {
-    return "—"
-  }
-  return formatFinanceMoney(value, display)
-}
-
 export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
   const netWorth =
-    global.netWorth === null
-      ? "Balance incompleto"
-      : formatFinanceMoney(global.netWorth, {
-          ...display,
-          leadingSign: true,
-        })
-
+    global.netWorth === null ? (
+      "Balance incompleto"
+    ) : (
+      <Money
+        value={global.netWorth}
+        display={{ ...display, leadingSign: true }}
+      />
+    )
   return (
     <section className="flex flex-col gap-3 rounded-3xl border border-border bg-card p-4">
       <div className="flex items-center gap-2">
@@ -60,7 +51,11 @@ export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
             <GlossaryHelpButton slug="disponible" />
           </div>
           <p className="mt-1 text-sm font-semibold tabular-nums">
-            {amountLabel(totals?.available ?? null, display)}
+            {totals?.available == null ? (
+              "—"
+            ) : (
+              <Money value={totals.available} display={display} />
+            )}
           </p>
         </div>
         <div className="rounded-xl bg-muted/50 px-3 py-2">
@@ -69,7 +64,11 @@ export function WealthSummary({ global, totals, display }: WealthSummaryProps) {
             <GlossaryHelpButton slug="por-cobrar" />
           </div>
           <p className="mt-1 text-sm font-semibold tabular-nums">
-            {amountLabel(totals?.receivables ?? null, display)}
+            {totals?.receivables == null ? (
+              "—"
+            ) : (
+              <Money value={totals.receivables} display={display} />
+            )}
           </p>
         </div>
       </div>

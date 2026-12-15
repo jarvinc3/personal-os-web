@@ -60,4 +60,17 @@ describe("BudgetCard", () => {
 
     assert.match(html, /lucide-chart-pie/)
   })
+
+  it("muestra lo que queda o el exceso con el periodo", () => {
+    const pending = render(budget())
+
+    assert.match(pending, /Quedan/)
+    assert.match(pending, /3,000/)
+    assert.match(pending, /Mensual/)
+
+    const exceeded = render(budget({ amountSpent: "6000.00" }))
+
+    assert.match(exceeded, /Excedido/)
+    assert.match(exceeded, /1,000/)
+  })
 })

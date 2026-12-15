@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 
 import {
@@ -39,7 +40,7 @@ type CurrencyOptionRowProps = {
   selected: boolean
   showNames: boolean
   /** Texto de la derecha; `null` cuando la hoja no muestra equivalencias. */
-  quoteLabel: string | null
+  quoteLabel: ReactNode
   onChoose: (code: string) => void
 }
 

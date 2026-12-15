@@ -8,7 +8,6 @@ import {
 } from "@/src/modules/finance/planning/lib/receivable-share-mode"
 import { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
 import {
-  formatSharePendingTotals,
   shareSelectionDebtor,
   shareSelectionTotals,
   shareableReceivables,
@@ -30,9 +29,7 @@ export function usePlanningShareSelection({
     shareMode.selectedIds
   )
   const shareDebtor = shareSelectionDebtor(selectedForShare)
-  const sharePendingLabel = formatSharePendingTotals(
-    shareSelectionTotals(selectedForShare, display)
-  )
+  const sharePendingTotals = shareSelectionTotals(selectedForShare, display)
 
   function selectAllOfShareDebtor() {
     shareMode.selectMany(
@@ -48,7 +45,7 @@ export function usePlanningShareSelection({
     shareableList,
     selectedForShare,
     shareDebtor,
-    sharePendingLabel,
+    sharePendingTotals,
     selectAllOfShareDebtor,
   }
 }

@@ -2,7 +2,7 @@
 
 import { SheetHelpAction } from "@/src/modules/help"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 import { Button, buttonVariants } from "@/src/shared/components/ui/button"
@@ -53,7 +53,7 @@ function DriftCard({
           <p className="text-xs text-muted-foreground">
             {drift.currency} · Diferencia{" "}
             <span className="font-semibold text-destructive tabular-nums">
-              {formatFinanceMoney(drift.difference, driftDisplay)}
+              <Money value={drift.difference} display={driftDisplay} />
             </span>
           </p>
         </div>
@@ -62,13 +62,13 @@ function DriftCard({
         <div className="rounded-xl bg-muted/50 px-2 py-1.5">
           <dt className="text-muted-foreground">Guardado</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(drift.storedBalance, driftDisplay)}
+            <Money value={drift.storedBalance} display={driftDisplay} />
           </dd>
         </div>
         <div className="rounded-xl bg-muted/50 px-2 py-1.5">
           <dt className="text-muted-foreground">Debería ser</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(drift.expectedBalance, driftDisplay)}
+            <Money value={drift.expectedBalance} display={driftDisplay} />
           </dd>
         </div>
       </dl>

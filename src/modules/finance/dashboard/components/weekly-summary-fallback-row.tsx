@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import {
   Item,
   ItemActions,
@@ -11,7 +13,7 @@ import {
 type WeeklySummaryFallbackRowProps = {
   title: string
   detail: string
-  amount: string | undefined
+  amount: ReactNode
 }
 
 /** Row shown when the related product is not loaded yet. */

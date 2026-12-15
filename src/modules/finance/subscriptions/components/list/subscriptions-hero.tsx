@@ -8,8 +8,8 @@ import {
 } from "lucide-react"
 import type { ReactNode } from "react"
 
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { FinanceHero } from "@/src/modules/finance/shared/components/layout/finance-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { FinanceHeroActions } from "@/src/modules/finance/shared/components/layout/finance-hero-actions"
 import { FinanceHeroHeading } from "@/src/modules/finance/shared/components/layout/finance-hero-heading"
 import { FinanceHeroShortcut } from "@/src/modules/finance/shared/components/layout/finance-hero-shortcut"
@@ -80,7 +80,7 @@ export function SubscriptionsHero({
   } else {
     costContent = (
       <FinanceHeroTotal>
-        {formatFinanceMoney(month?.summary.total ?? null, display)}
+        <Money value={month?.summary.total ?? null} display={display} />
       </FinanceHeroTotal>
     )
   }

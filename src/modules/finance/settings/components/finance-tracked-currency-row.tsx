@@ -1,20 +1,24 @@
 "use client"
 
 import { CurrencyFlag } from "@/src/modules/finance/shared/components/currency-flag"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { currencyDisplayName } from "@/src/modules/finance/shared/lib/currency/currency-display-name"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { Button } from "@/src/shared/components/ui/button"
 import { Trash2Icon } from "lucide-react"
 
 type FinanceTrackedCurrencyRowProps = {
   code: string
-  rateLabel: string
+  rate: string | null | undefined
+  display: FinanceMoneyDisplay
   isSaving: boolean
   onRemove: () => void
 }
 
 export function FinanceTrackedCurrencyRow({
   code,
-  rateLabel,
+  rate,
+  display,
   isSaving,
   onRemove,
 }: FinanceTrackedCurrencyRowProps) {
@@ -23,7 +27,13 @@ export function FinanceTrackedCurrencyRow({
       <CurrencyFlag code={code} />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-sm">{`${code} - ${currencyDisplayName(code)}`}</span>
-        <span className="text-xs text-muted-foreground">{rateLabel}</span>
+        <span className="text-xs text-muted-foreground">
+          {rate == null || rate.trim() === "" ? (
+            "—"
+          ) : (
+            <Money value={rate} display={display} />
+          )}
+        </span>
       </div>
       <Button
         type="button"

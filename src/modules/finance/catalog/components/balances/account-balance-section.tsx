@@ -10,10 +10,8 @@ import {
 
 import type { AccountBalanceFormValues } from "@/src/modules/finance/catalog/lib/account-balance-form"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 
@@ -43,17 +41,17 @@ export function AccountBalanceSection({
       <p className="px-1 text-sm text-muted-foreground">
         Saldo actual{" "}
         <span className="font-medium text-foreground tabular-nums">
-          {formatFinanceMoney(account?.balance, moneyDisplay)}
+          <Money value={account?.balance} display={moneyDisplay} />
         </span>
       </p>
       {difference !== null && difference !== 0 ? (
         <p className="px-1 text-sm text-muted-foreground">
           Ajuste{" "}
           <span className="font-medium text-foreground tabular-nums">
-            {formatFinanceMoney(difference, {
-              ...moneyDisplay,
-              leadingSign: true,
-            })}
+            <Money
+              value={difference}
+              display={{ ...moneyDisplay, leadingSign: true }}
+            />
           </span>
         </p>
       ) : null}

@@ -15,19 +15,38 @@ export function instrumentHistoryLabel(
   return item.kind
 }
 
-export function instrumentHistoryLimitTransition(
+export type InstrumentHistoryLimitValues = {
+  previousLimit: number | string | null
+  nextLimit: number | string
+}
+
+export function instrumentHistoryLimitValues(
   item: FinanceInstrumentHistoryItem
-): string | null {
+): InstrumentHistoryLimitValues | null {
   if (item.kind !== "CREDIT_LIMIT_CHANGED") {
     return null
   }
-  const previousLimit = item.payload.previousLimit
+  const rawPrevious = item.payload.previousLimit
   const nextLimit = item.payload.nextLimit
   if (typeof nextLimit !== "number" && typeof nextLimit !== "string") {
     return null
   }
-  if (previousLimit === null || previousLimit === undefined) {
-    return `Límite inicial: ${nextLimit}`
+  const previousLimit =
+    typeof rawPrevious === "number" || typeof rawPrevious === "string"
+      ? rawPrevious
+      : null
+  return { previousLimit, nextLimit }
+}
+
+export function instrumentHistoryLimitTransition(
+  item: FinanceInstrumentHistoryItem
+): string | null {
+  const values = instrumentHistoryLimitValues(item)
+  if (!values) {
+    return null
   }
-  return `${previousLimit} → ${nextLimit}`
+  if (values.previousLimit === null) {
+    return `Límite inicial: ${values.nextLimit}`
+  }
+  return `${values.previousLimit} → ${values.nextLimit}`
 }

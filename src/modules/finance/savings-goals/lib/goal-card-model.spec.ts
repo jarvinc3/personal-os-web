@@ -33,8 +33,8 @@ describe("goalCardModel", () => {
     assert.equal(model.title, "Viaje")
     assert.equal(model.progress, 25)
     assert.equal(model.badge.label, "En curso")
-    assert.match(String(model.caption), /^Faltan /)
-    assert.match(String(model.caption), /Para /)
+    assert.equal(model.remaining, 75000)
+    assert.match(String(model.targetDateCaption), /Para /)
   })
 
   it("marks a completed goal as reached", () => {
@@ -45,7 +45,7 @@ describe("goalCardModel", () => {
 
     assert.equal(model.tone, "success")
     assert.equal(model.badge.label, "Completada")
-    assert.match(String(model.caption), /Meta alcanzada/)
+    assert.equal(model.remaining, 0)
     assert.equal(model.progress, 100)
   })
 
@@ -53,7 +53,8 @@ describe("goalCardModel", () => {
     const model = goalCardModel({ ...GOAL, currentAmount: "nope" }, DISPLAY)
 
     assert.equal(model.progress, null)
-    assert.equal(model.currentLabel, "—")
+    assert.equal(model.currentAmount, "nope")
+    assert.equal(model.remaining, null)
   })
 })
 
@@ -61,6 +62,6 @@ describe("meta sin fecha", () => {
   it("una meta sin fecha limite no agrega el aviso de fecha", () => {
     const model = goalCardModel({ ...GOAL, targetDate: null }, DISPLAY)
 
-    assert.doesNotMatch(String(model.caption), /Para /)
+    assert.equal(model.targetDateCaption, undefined)
   })
 })

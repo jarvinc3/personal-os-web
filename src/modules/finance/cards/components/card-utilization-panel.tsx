@@ -1,6 +1,7 @@
 "use client"
 
 import { GlossaryHelpButton } from "@/src/modules/help"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { ProgressChart } from "@/src/shared/components/charts/progress-chart/progress-chart"
 import {
   cardDisplayAmount,
@@ -8,7 +9,6 @@ import {
   type FinanceCardDisplayBalance,
 } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -67,7 +67,9 @@ export function CardUtilizationPanel({
         )}
       >
         <span>Utilización {Math.round(utilization.utilizationPct)}%</span>
-        <span>Disponible {formatFinanceMoney(available, moneyDisplay)}</span>
+        <span>
+          Disponible <Money value={available} display={moneyDisplay} />
+        </span>
       </div>
       <ProgressChart
         items={[
@@ -86,7 +88,7 @@ export function CardUtilizationPanel({
         ariaLabel="Utilización de la tarjeta"
       />
       <p className={cn("flex items-center gap-1 text-xs", surfaceClass.muted)}>
-        Límite {formatFinanceMoney(creditLimit, moneyDisplay)}
+        Límite <Money value={creditLimit} display={moneyDisplay} />
         <GlossaryHelpButton
           slug="limite-de-credito"
           className={surfaceClass.action}
@@ -94,7 +96,8 @@ export function CardUtilizationPanel({
       </p>
       {utilization.overdraft > 0 ? (
         <p className={cn("text-xs font-medium", surfaceClass.base)}>
-          Sobregiro {formatFinanceMoney(utilization.overdraft, moneyDisplay)}
+          Sobregiro{" "}
+          <Money value={utilization.overdraft} display={moneyDisplay} />
         </p>
       ) : null}
     </div>

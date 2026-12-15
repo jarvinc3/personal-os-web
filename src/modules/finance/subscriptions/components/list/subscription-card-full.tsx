@@ -2,8 +2,8 @@ import { TriangleAlertIcon } from "lucide-react"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -88,7 +88,7 @@ export function SubscriptionCardFull({
             <span>Gratis</span>
           ) : (
             <>
-              {formatFinanceMoney(subscription.amount, money)}
+              <Money value={subscription.amount} display={money} />
               {isMonthlyCharge(subscription) ? (
                 <span className="text-xs font-medium text-muted-foreground">
                   /mes
@@ -96,7 +96,11 @@ export function SubscriptionCardFull({
               ) : subscription.billingCycle !== null &&
                 subscription.monthlyEquivalent !== null ? (
                 <span className="text-xs font-medium text-muted-foreground">
-                  ≈ {formatFinanceMoney(subscription.monthlyEquivalent, money)}
+                  ≈{" "}
+                  <Money
+                    value={subscription.monthlyEquivalent}
+                    display={money}
+                  />
                   /mes
                 </span>
               ) : null}
@@ -106,7 +110,8 @@ export function SubscriptionCardFull({
         {state.warnLastCharge && subscription.lastPaymentAmount ? (
           <Badge variant="warning" className="mt-1">
             <TriangleAlertIcon aria-hidden />
-            Último {formatFinanceMoney(subscription.lastPaymentAmount, money)}
+            Último{" "}
+            <Money value={subscription.lastPaymentAmount} display={money} />
           </Badge>
         ) : null}
       </div>

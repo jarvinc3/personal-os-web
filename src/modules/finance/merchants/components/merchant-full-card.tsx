@@ -6,14 +6,12 @@ import type { CSSProperties } from "react"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type {
   MerchantCardCategory,
   MerchantCardSource,
 } from "@/src/modules/finance/merchants/components/merchant-card"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
@@ -103,7 +101,7 @@ export function MerchantFullCard({
         <span className="flex items-end justify-between gap-2">
           <span className="text-xs text-muted-foreground">Gasto del mes</span>
           <span className="text-base font-semibold tabular-nums">
-            {formatFinanceMoney(merchant.monthSpend, display)}
+            <Money value={merchant.monthSpend} display={display} />
           </span>
         </span>
       )}

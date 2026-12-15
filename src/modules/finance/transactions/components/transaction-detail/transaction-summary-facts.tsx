@@ -1,11 +1,9 @@
 "use client"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { FactRow } from "@/src/modules/finance/transactions/components/transaction-detail/fact-row"
 import { TransactionTransferDetails } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-transfer-details"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -39,15 +37,23 @@ export function TransactionSummaryFacts({
       {isTransfer && transaction.transferToAmount ? (
         <FactRow
           label="Monto recibido"
-          value={formatFinanceMoney(transaction.transferToAmount, {
-            ...display,
-            currency: transaction.transferToCurrency ?? transaction.currency,
-          })}
+          value={
+            <Money
+              value={transaction.transferToAmount}
+              display={{
+                ...display,
+                currency:
+                  transaction.transferToCurrency ?? transaction.currency,
+              }}
+            />
+          }
         />
       ) : null}
       <FactRow
         label="En moneda base"
-        value={formatFinanceMoney(transaction.amountBaseCurrency, display)}
+        value={
+          <Money value={transaction.amountBaseCurrency} display={display} />
+        }
       />
       {isTransfer ? (
         <TransactionTransferDetails

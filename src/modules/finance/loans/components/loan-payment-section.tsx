@@ -3,13 +3,11 @@
 import { CircleCheckIcon, HandCoinsIcon, PencilIcon } from "lucide-react"
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import {
   Alert,
@@ -69,7 +67,8 @@ export function LoanPaymentSection({
         <Alert>
           <CircleCheckIcon />
           <AlertTitle>
-            {`Pagas ${formatFinanceMoney(excess.amount, account.display)} de más`}
+            Pagas <Money value={excess.amount} display={account.display} /> de
+            más
           </AlertTitle>
           <AlertDescription>
             Elige si ese excedente abona al capital o si corriges el monto de la
@@ -94,12 +93,19 @@ export function LoanPaymentSection({
       ) : null}
       {excess.asPrepayment && excess.amount > 0 ? (
         <FieldDescription className="text-xs">
-          {`El excedente de ${formatFinanceMoney(excess.amount, account.display)} abona al capital.`}
+          El excedente de{" "}
+          <Money value={excess.amount} display={account.display} /> abona al
+          capital.
         </FieldDescription>
       ) : null}
       {excess.parsedAmount > 0 && excess.parsedAmount < excess.dueTotal ? (
         <FieldDescription className="text-xs">
-          {`Pago parcial: quedarán ${formatFinanceMoney(excess.dueTotal - excess.parsedAmount, account.display)} de esta cuota.`}
+          Pago parcial: quedarán{" "}
+          <Money
+            value={excess.dueTotal - excess.parsedAmount}
+            display={account.display}
+          />{" "}
+          de esta cuota.
         </FieldDescription>
       ) : null}
       <Field className="gap-1">

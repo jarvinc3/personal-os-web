@@ -1,8 +1,8 @@
 "use client"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
   FinanceSavingsGoal,
@@ -73,7 +73,7 @@ export function SavingsGoalAccountSummary({
           </ItemContent>
           <ItemActions>
             <span className="text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(goal.currentAmount, money)}
+              <Money value={goal.currentAmount} display={money} />
             </span>
           </ItemActions>
         </Item>

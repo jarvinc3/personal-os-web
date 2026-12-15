@@ -6,8 +6,8 @@ import {
   accentSurface,
 } from "@/src/modules/finance/shared/components/layout/accent-surface"
 import { DetailHeader } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { FINANCE_ACCOUNT_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { GlossaryHelpButton } from "@/src/modules/help"
@@ -66,7 +66,7 @@ export function AccountDetailHero({
               <GlossaryHelpButton slug="saldo" className={surface.help} />
             </div>
             <p className="text-3xl font-bold tracking-tight tabular-nums">
-              {formatFinanceMoney(account.balance, money)}
+              <Money value={account.balance} display={money} />
             </p>
             <div
               className={cn(
@@ -75,10 +75,11 @@ export function AccountDetailHero({
               )}
             >
               <span>
-                Libre {formatFinanceMoney(account.freeBalance, money)}
+                Libre <Money value={account.freeBalance} display={money} />
               </span>
               <span>
-                Apartado {formatFinanceMoney(account.earmarkedAmount, money)}
+                Apartado{" "}
+                <Money value={account.earmarkedAmount} display={money} />
               </span>
             </div>
           </div>
@@ -98,7 +99,7 @@ export function AccountDetailHero({
                   surface.positive
                 )}
               >
-                + {formatFinanceMoney(monthTotals.income, money)}
+                <Money value={monthTotals.income} display={money} sign="+" />
               </p>
             </div>
             <div className="rounded-xl bg-black/20 px-3 py-2">
@@ -116,7 +117,7 @@ export function AccountDetailHero({
                   surface.negative
                 )}
               >
-                − {formatFinanceMoney(monthTotals.expenses, money)}
+                <Money value={monthTotals.expenses} display={money} sign="−" />
               </p>
             </div>
           </div>

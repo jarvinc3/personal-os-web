@@ -1,10 +1,8 @@
 "use client"
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { WeeklySummary } from "@/src/modules/finance/dashboard/hooks/use-weekly-summary"
 
 type WeeklySummaryCategoriesProps = {
@@ -25,7 +23,7 @@ export function WeeklySummaryCategories({
           icon={category.icon}
           color={category.color}
           isSystem={false}
-          amount={formatFinanceMoney(category.total, display)}
+          amount={<Money value={category.total} display={display} />}
           variant="chip"
         />
       ))}

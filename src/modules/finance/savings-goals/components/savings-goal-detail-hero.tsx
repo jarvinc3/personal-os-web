@@ -1,25 +1,68 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { PiggyBankIcon } from "lucide-react"
+
+function savingsGoalFootnote({
+  money,
+  remaining,
+  surplus,
+  targetDateCaption,
+}: {
+  money: FinanceMoneyDisplay
+  remaining: number | null
+  surplus: number | null
+  targetDateCaption: string | undefined
+}): ReactNode {
+  if (surplus !== null) {
+    return (
+      <>
+        Excedente <Money value={surplus} display={money} />
+        {targetDateCaption}
+      </>
+    )
+  }
+  if (remaining !== null && remaining > 0) {
+    return (
+      <>
+        Faltan <Money value={remaining} display={money} />
+        {targetDateCaption}
+      </>
+    )
+  }
+  return undefined
+}
 
 type SavingsGoalDetailHeroProps = {
   goal: FinanceSavingsGoal
   money: FinanceMoneyDisplay
   progress: number
-  footnote: string | undefined
+  remaining: number | null
+  surplus: number | null
+  targetDateCaption: string | undefined
 }
 
 export function SavingsGoalDetailHero({
   goal,
   money,
   progress,
-  footnote,
+  remaining,
+  surplus,
+  targetDateCaption,
 }: SavingsGoalDetailHeroProps) {
+  const footnote = savingsGoalFootnote({
+    money,
+    remaining,
+    surplus,
+    targetDateCaption,
+  })
+
   return (
     <FinanceProgressHero
       accent={ACCENT_FALLBACK_COLOR}
@@ -35,11 +78,15 @@ export function SavingsGoalDetailHero({
       }}
       subtitle={goal.description ?? undefined}
       metricLabel="Ahorrado"
-      metricValue={formatFinanceMoney(goal.currentAmount, money)}
+      metricValue={<Money value={goal.currentAmount} display={money} />}
       progress={progress}
       progressLabel="Ahorrado de la meta"
       startCaption={`${Math.round(progress)}% de la meta`}
-      endCaption={`Meta ${formatFinanceMoney(goal.targetAmount, money)}`}
+      endCaption={
+        <>
+          Meta <Money value={goal.targetAmount} display={money} />
+        </>
+      }
       footnote={footnote}
     />
   )

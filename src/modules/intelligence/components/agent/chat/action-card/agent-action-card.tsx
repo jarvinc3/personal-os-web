@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import Link from "next/link"
 import {
   BrainCircuitIcon,
@@ -11,7 +12,7 @@ import {
 } from "lucide-react"
 
 import {
-  formatFinanceMoney,
+  Money,
   useFinanceEnabled,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance"
@@ -101,7 +102,7 @@ type AgentActionCardModel = {
   icon: LucideIcon
   title: string
   subtitle: string
-  appliedText: string
+  appliedText: ReactNode
   cancelledText: string
   canDecide: boolean
   canRetry: boolean
@@ -174,7 +175,12 @@ function cardModel({
       icon: ChartPieIcon,
       title: `Presupuesto ${action.categoryName}`,
       subtitle: "Propuesta del agente",
-      appliedText: `Tope actualizado a ${formatFinanceMoney(action.proposedLimit, display)}.`,
+      appliedText: (
+        <>
+          Tope actualizado a{" "}
+          <Money value={action.proposedLimit} display={display} />.
+        </>
+      ),
       cancelledText: "Propuesta descartada. No se cambió el tope.",
       offersExport: false,
     }

@@ -3,8 +3,8 @@
 import { RefreshCwIcon, TriangleAlertIcon, XIcon } from "lucide-react"
 import { useState } from "react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { openDriftFrom } from "@/src/modules/finance/shared/lib/reconciliation/integrity"
 import type { FinanceBalanceDrift } from "@/src/modules/finance/shared/types/entities.types"
 import {
@@ -66,10 +66,12 @@ export function BalanceIntegrityAlert({
                 {drift.name ? `${title}: ${drift.name}` : title}
               </AlertTitle>
               <AlertDescription>
-                Guardado {formatFinanceMoney(drift.storedBalance, driftDisplay)}{" "}
-                · Debería ser{" "}
-                {formatFinanceMoney(drift.expectedBalance, driftDisplay)} ·
-                Diferencia {formatFinanceMoney(drift.difference, driftDisplay)}
+                Guardado{" "}
+                <Money value={drift.storedBalance} display={driftDisplay} /> ·
+                Debería ser{" "}
+                <Money value={drift.expectedBalance} display={driftDisplay} /> ·
+                Diferencia{" "}
+                <Money value={drift.difference} display={driftDisplay} />
               </AlertDescription>
               <AlertAction>
                 <Button

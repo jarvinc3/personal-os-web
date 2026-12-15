@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { XIcon, type LucideIcon } from "lucide-react"
 
@@ -20,7 +21,7 @@ export type SelectionAction = {
 /** Un dato extra de la selección, como el pendiente de los cobros. */
 export type SelectionDetail = {
   readonly label: string
-  readonly value: string
+  readonly value: ReactNode
 }
 
 export type SelectionSummary = {

@@ -2,9 +2,9 @@
 
 import { LandmarkIcon } from "lucide-react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -31,34 +31,36 @@ export function LoanInstallmentSummary({
         <div>
           <dt className="text-xs text-muted-foreground">Capital</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(installment.principal, display)}
+            <Money value={installment.principal} display={display} />
           </dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Interés</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(installment.interest, display)}
+            <Money value={installment.interest} display={display} />
           </dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Seguro</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(installment.insurance, display)}
+            <Money value={installment.insurance} display={display} />
           </dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Cargos y mora</dt>
           <dd className="font-semibold tabular-nums">
-            {formatFinanceMoney(
-              (parseFinanceMoney(installment.fees) ?? 0) +
-                (parseFinanceMoney(installment.lateFee) ?? 0),
-              display
-            )}
+            <Money
+              value={
+                (parseFinanceMoney(installment.fees) ?? 0) +
+                (parseFinanceMoney(installment.lateFee) ?? 0)
+              }
+              display={display}
+            />
           </dd>
         </div>
       </dl>
       <p className="px-2 text-sm font-semibold tabular-nums">
-        {`Total ${formatFinanceMoney(dueTotal, display)}`}
+        Total <Money value={dueTotal} display={display} />
       </p>
     </SummarySection>
   )

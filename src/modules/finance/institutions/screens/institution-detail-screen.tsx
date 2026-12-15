@@ -66,7 +66,6 @@ function InstitutionDetailScreenBody({
     },
     [handleBack, detail.institution?.id, detail.accent, sheets.options.setOpen]
   )
-
   if (detail.isLoading && !detail.institution) {
     return (
       <div className="flex items-center justify-center py-8">
@@ -109,6 +108,7 @@ function InstitutionDetailScreenBody({
         isCash={detail.isCash}
         counts={detail.heroCounts}
         balanceText={detail.balanceText}
+        balance={detail.balance}
         balanceLines={detail.balanceLines}
         incompleteCardName={detail.incompleteCard?.name ?? null}
         onCompleteLimit={() => {

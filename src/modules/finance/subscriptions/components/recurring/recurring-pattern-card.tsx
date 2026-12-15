@@ -2,10 +2,8 @@
 
 import { MerchantCard } from "@/src/modules/finance/merchants"
 import type { MerchantCardCategory } from "@/src/modules/finance/merchants"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
   FinanceRecurringPattern,
@@ -48,10 +46,10 @@ export function RecurringPatternCard({
       footer={
         <span className="flex w-full items-center justify-between gap-2">
           <span className="min-w-0 truncate text-xs text-muted-foreground">
-            {formatFinanceMoney(pattern.avgAmount, {
-              ...display,
-              currency: pattern.currency,
-            })}{" "}
+            <Money
+              value={pattern.avgAmount}
+              display={{ ...display, currency: pattern.currency }}
+            />{" "}
             · {recurringFrequencyLabel(pattern.frequency).toLowerCase()}
           </span>
           {actions ? (

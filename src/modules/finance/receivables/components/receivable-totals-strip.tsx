@@ -1,6 +1,6 @@
 "use client"
 
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { receivableTotalsByCurrency } from "@/src/modules/finance/receivables/lib/receivable-totals"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
@@ -34,11 +34,11 @@ export function ReceivableTotalsStrip({
             <span className="flex flex-wrap items-baseline gap-x-3 text-sm tabular-nums">
               <span>
                 <span className="text-muted-foreground">Pendiente </span>
-                {formatFinanceMoney(String(entry.pending), money)}
+                <Money value={entry.pending} display={money} />
               </span>
               <span>
                 <span className="text-muted-foreground">Cobrado </span>
-                {formatFinanceMoney(String(entry.collected), money)}
+                <Money value={entry.collected} display={money} />
               </span>
             </span>
           </div>

@@ -2,6 +2,8 @@
 
 import { CalendarDaysIcon, CalendarOffIcon, PlusIcon } from "lucide-react"
 
+import type { ReactNode } from "react"
+
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities.types"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
@@ -20,7 +22,7 @@ import {
 type SubscriptionDayContentProps = {
   charges: readonly FinanceSubscriptionUpcomingCharge[]
   summary: SubscriptionMonthSummary
-  totalLabel: string | null
+  totalLabel: ReactNode
   display: FinanceMoneyDisplay
   today: Date
   windowDays: number

@@ -5,7 +5,6 @@ import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/asyn
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_LOAN_INSTALLMENT_STATUS_LABEL,
   type FinanceLoan,
@@ -13,6 +12,7 @@ import {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -137,10 +137,13 @@ export function LoanDetailInstallmentList({
                 </ItemContent>
                 <ItemActions>
                   <ItemValue className="max-w-[50vw] truncate text-xs md:max-w-[24rem] md:text-right">
-                    {`Vence ${formatCalendarDate(installment.dueDate, locale)} · Capital ${formatFinanceMoney(installment.principal, money)} · Interés ${formatFinanceMoney(installment.interest, money)}`}
+                    {`Vence ${formatCalendarDate(installment.dueDate, locale)} · Capital `}
+                    <Money value={installment.principal} display={money} />
+                    {" · Interés "}
+                    <Money value={installment.interest} display={money} />
                   </ItemValue>
                   <span className="text-sm font-semibold tabular-nums">
-                    {formatFinanceMoney(installment.amount, money)}
+                    <Money value={installment.amount} display={money} />
                   </span>
                   <Badge
                     variant={INSTALLMENT_STATUS_VARIANT[installment.status]}

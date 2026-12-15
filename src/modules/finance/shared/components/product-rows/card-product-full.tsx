@@ -5,6 +5,7 @@ import {
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
 import { ProductRowFrame } from "@/src/modules/finance/shared/components/product-rows/product-row-frame"
 import { FINANCE_CARD_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
@@ -14,12 +15,40 @@ import {
   resolveCardDisplayBalances,
 } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { ReactNode } from "react"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { Badge } from "@/src/shared/components/ui/badge"
 
 export type CardBalances = ReturnType<typeof resolveCardDisplayBalances>
+
+function creditBalanceDetails({
+  isCredit,
+  facts,
+  moneyDisplay,
+}: {
+  isCredit: boolean
+  facts: ReturnType<typeof cardCreditFacts>
+  moneyDisplay: FinanceMoneyDisplay
+}): ReactNode {
+  if (!isCredit) {
+    return null
+  }
+  if (!facts) {
+    return <p className="text-[11px] text-white/70">Balance incompleto</p>
+  }
+  return (
+    <>
+      <p className="text-[11px] text-white/70 tabular-nums">
+        Utilización {Math.round(facts.utilizationPct)}% · Deuda{" "}
+        <Money value={facts.debt} display={moneyDisplay} />
+      </p>
+      <p className="text-[11px] text-white/60 tabular-nums">
+        Límite <Money value={facts.creditLimit} display={moneyDisplay} />
+      </p>
+    </>
+  )
+}
 
 export function CardProductFull({
   card,
@@ -90,24 +119,12 @@ export function CardProductFull({
             return (
               <div key={balance.id} className="flex flex-col">
                 <p className="text-xl font-bold tabular-nums">
-                  {formatFinanceMoney(cardDisplayAmount(balance), moneyDisplay)}
+                  <Money
+                    value={cardDisplayAmount(balance)}
+                    display={moneyDisplay}
+                  />
                 </p>
-                {!isCredit ? null : facts ? (
-                  <>
-                    <p className="text-[11px] text-white/70 tabular-nums">
-                      Utilización {Math.round(facts.utilizationPct)}% · Deuda{" "}
-                      {formatFinanceMoney(facts.debt, moneyDisplay)}
-                    </p>
-                    <p className="text-[11px] text-white/60 tabular-nums">
-                      Límite{" "}
-                      {formatFinanceMoney(facts.creditLimit, moneyDisplay)}
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-[11px] text-white/70">
-                    Balance incompleto
-                  </p>
-                )}
+                {creditBalanceDetails({ isCredit, facts, moneyDisplay })}
               </div>
             )
           })

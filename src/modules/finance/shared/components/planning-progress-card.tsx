@@ -38,9 +38,9 @@ export type PlanningProgressCardProps = {
   /** What the ring percentage measures, under the ring. */
   progressHint?: string
   currentHint: string
-  currentLabel: string
+  currentLabel: ReactNode
   targetHint: string
-  targetLabel: string
+  targetLabel: ReactNode
   caption?: ReactNode
   href?: string
   onPress?: () => void

@@ -3,6 +3,8 @@ import {
   findInstitutionStackItem,
   institutionBalanceLines,
   buildInstitutionStackItems,
+  stackItemBalance,
+  type InstitutionBalance,
   type InstitutionStackCounts,
   type InstitutionStackItem,
 } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
@@ -55,6 +57,7 @@ export type InstitutionDetailView = {
   heroCounts: InstitutionStackCounts
   incompleteCard: FinanceCard | null
   balanceText: string
+  balance: InstitutionBalance | null
   balanceLines: ReturnType<typeof institutionBalanceLines>
   drifts: FinanceBalanceDrift[]
   reconciliations: FinanceReconciliationStatusItem[]
@@ -167,6 +170,7 @@ function incompleteCardFor(
 type InstitutionBalances = {
   moneyDisplay: FinanceMoneyDisplay
   balanceText: string
+  balance: InstitutionBalance | null
   balanceLines: ReturnType<typeof institutionBalanceLines>
 }
 
@@ -189,6 +193,7 @@ function institutionBalances({
     balanceText: stackItem
       ? formatStackItemBalance(stackItem, moneyDisplay)
       : INCOMPLETE_BALANCE_TEXT,
+    balance: stackItem ? stackItemBalance(stackItem, moneyDisplay) : null,
     balanceLines: stackItem
       ? institutionBalanceLines({ item: stackItem, display: moneyDisplay })
       : [],

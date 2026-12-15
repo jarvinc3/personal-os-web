@@ -32,8 +32,8 @@ export function CategoryCard({
   color?: string | null
   isSystem: boolean
   description?: string
-  /** Importe ya formateado del chip; la fila no lo usa. */
-  amount?: string
+  /** Importe del chip; la fila no lo usa. */
+  amount?: ReactNode
   onPress?: () => void
   leading?: ReactNode
   trailing?: ReactNode

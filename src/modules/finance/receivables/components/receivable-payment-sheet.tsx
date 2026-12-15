@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { XIcon } from "lucide-react"
 
 import { ReceivablePaymentFields } from "@/src/modules/finance/receivables/components/receivable-payment-fields"
@@ -29,7 +30,7 @@ type ReceivablePaymentSheetProps = {
   onOpenChange: (open: boolean) => void
   receivableId: string | null
   debtorName?: string
-  outstandingLabel?: string
+  outstandingLabel?: ReactNode
   outstanding?: number
   currency?: string
   display: FinanceMoneyDisplay

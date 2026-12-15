@@ -9,6 +9,7 @@ export {
 } from "./shared/constants/nav"
 
 export { BrandLogo } from "./shared/components/brand-logo"
+export { Money } from "./shared/components/money"
 export {
   BalanceIntegrityAlert,
   FinanceIntegritySettingsSection,

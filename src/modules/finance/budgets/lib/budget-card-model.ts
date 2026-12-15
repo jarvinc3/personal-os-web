@@ -5,11 +5,9 @@ import type {
 import { budgetPctUsed } from "@/src/modules/finance/shared/lib/planning/budget-payloads"
 import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/planning/budgets-query"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
-import { joinPlanningCaption } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import { BUDGET_ALERT_THRESHOLD_DEFAULT_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import {
   FINANCE_BUDGET_PERIOD_LABEL,
@@ -23,9 +21,11 @@ export type BudgetCardModel = {
   tone: PlanningProgressTone
   badge: PlanningProgressBadge
   progress: number | null
-  currentLabel: string
-  targetLabel: string
-  caption?: string
+  currentAmount: string
+  targetAmount: string
+  remaining: number | null
+  period: string
+  periodRange: string
 }
 
 export function budgetCategoryLabel(budget: FinanceBudget): string {
@@ -73,20 +73,6 @@ function badgeFor(tone: PlanningProgressTone): PlanningProgressBadge {
   return { label: "En curso", variant: "info" }
 }
 
-/** Texto del saldo: negativo se lee como exceso y sin datos se omite. */
-function budgetRemainingCaption(
-  remaining: number | null,
-  display: FinanceMoneyDisplay
-): string | undefined {
-  if (remaining === null) {
-    return undefined
-  }
-  if (remaining < 0) {
-    return `Excedido ${formatFinanceMoney(Math.abs(remaining), display)}`
-  }
-  return `Quedan ${formatFinanceMoney(remaining, display)}`
-}
-
 export function budgetCardModel(
   budget: FinanceBudget,
   display: FinanceMoneyDisplay
@@ -101,7 +87,6 @@ export function budgetCardModel(
   const spent = parseFinanceMoney(budget.amountSpent)
   const limit = parseFinanceMoney(budget.amountLimit)
   const remaining = spent !== null && limit !== null ? limit - spent : null
-  const remainingLabel = budgetRemainingCaption(remaining, display)
 
   return {
     title: budgetCategoryLabel(budget),
@@ -110,8 +95,10 @@ export function budgetCardModel(
     tone,
     badge: badgeFor(tone),
     progress: pct,
-    currentLabel: formatFinanceMoney(budget.amountSpent, display),
-    targetLabel: formatFinanceMoney(budget.amountLimit, display),
-    caption: joinPlanningCaption(remainingLabel, period, range),
+    currentAmount: budget.amountSpent,
+    targetAmount: budget.amountLimit,
+    remaining,
+    period,
+    periodRange: range,
   }
 }

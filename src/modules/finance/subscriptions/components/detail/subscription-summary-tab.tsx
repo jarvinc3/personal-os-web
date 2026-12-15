@@ -9,9 +9,9 @@ import {
 import Link from "next/link"
 
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscription } from "@/src/modules/finance/shared/types/entities.types"
 import { SubscriptionFactRow } from "@/src/modules/finance/subscriptions/components/detail/subscription-fact-row"
 import { nextChargeLabel } from "@/src/modules/finance/subscriptions/lib/recurring-display"
@@ -42,17 +42,17 @@ export function SubscriptionSummaryTab({
       <SummarySection title="Cobro" icon={WalletIcon}>
         <SubscriptionFactRow label="Monto">
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(subscription.amount, money)}
+            <Money value={subscription.amount} display={money} />
           </span>
         </SubscriptionFactRow>
         <SubscriptionFactRow label="Costo mensual">
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(subscription.monthlyEquivalent, money)}
+            <Money value={subscription.monthlyEquivalent} display={money} />
           </span>
         </SubscriptionFactRow>
         <SubscriptionFactRow label="Costo anual">
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(subscription.annualEquivalent, money)}
+            <Money value={subscription.annualEquivalent} display={money} />
           </span>
         </SubscriptionFactRow>
         <SubscriptionFactRow label="Próximo cobro" isLast>

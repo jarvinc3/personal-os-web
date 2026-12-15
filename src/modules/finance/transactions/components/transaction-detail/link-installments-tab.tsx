@@ -3,11 +3,9 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { LoanProgressCard } from "@/src/modules/finance/loans"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { LinkInstallmentTargets } from "@/src/modules/finance/transactions/components/transaction-detail/use-transaction-link-targets"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { Button } from "@/src/shared/components/ui/button"
@@ -59,10 +57,10 @@ function InstallmentList({
           </ItemContent>
           <ItemActions>
             <span className="text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(installment.amount, {
-                ...display,
-                currency: selectedLoan.currency,
-              })}
+              <Money
+                value={installment.amount}
+                display={{ ...display, currency: selectedLoan.currency }}
+              />
             </span>
             <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
           </ItemActions>

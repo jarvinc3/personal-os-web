@@ -1,5 +1,7 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { CardProductCompact } from "@/src/modules/finance/shared/components/product-rows/card-product-compact"
 import { CardProductFull } from "@/src/modules/finance/shared/components/product-rows/card-product-full"
@@ -23,7 +25,7 @@ type CardProductRowProps = {
   /** Extra line under the type, such as the billing day. */
   trailingNote?: string
   /** Proyección: reemplaza el monto y su etiqueta en la compacta. */
-  balance?: { amount: string; label: string }
+  balance?: { amount: ReactNode; label: string }
   /** Variante de la card; la galería /settings/appearance/cards la pinta (#272). */
   variant?: "full" | "compact" | "inline"
 }

@@ -2,7 +2,7 @@
 
 import { SparklesIcon, TargetIcon } from "lucide-react"
 
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { SavingsGoalContributionState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-contribution"
 import { Button } from "@/src/shared/components/ui/button"
 
@@ -31,7 +31,7 @@ export function ContributionQuickAmounts({
           }
         >
           <TargetIcon className="size-4 shrink-0" />
-          {`Todo ${formatFinanceMoney(state.currentAmount ?? "0", display)}`}
+          Todo <Money value={state.currentAmount ?? "0"} display={display} />
         </Button>
       </div>
     )
@@ -55,7 +55,7 @@ export function ContributionQuickAmounts({
           }
         >
           <SparklesIcon className="size-4 shrink-0" />
-          {`Sugerido ${formatFinanceMoney(suggestion.monthlyAmount, display)}`}
+          Sugerido <Money value={suggestion.monthlyAmount} display={display} />
         </Button>
       ) : null}
       <Button
@@ -69,7 +69,7 @@ export function ContributionQuickAmounts({
         }
       >
         <TargetIcon className="size-4 shrink-0" />
-        {`Lo que falta ${formatFinanceMoney(remaining, display)}`}
+        Lo que falta <Money value={remaining} display={display} />
       </Button>
     </div>
   )

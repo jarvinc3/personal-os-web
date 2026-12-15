@@ -66,6 +66,8 @@ export type ShareSummaryLine = {
   id: string
   concept: string
   pendingLabel: string
+  pending: number
+  currency: string
 }
 
 type ShareSelectionResult =
@@ -121,14 +123,19 @@ export function shareSummaryLines(
   receivables: readonly FinanceReceivable[],
   display: FinanceMoneyDisplay
 ): ShareSummaryLine[] {
-  return receivables.map((receivable) => ({
-    id: receivable.id,
-    concept: receivableShareConcept(receivable),
-    pendingLabel: formatFinanceMoney(receivablePending(receivable), {
-      ...display,
+  return receivables.map((receivable) => {
+    const pending = receivablePending(receivable)
+    return {
+      id: receivable.id,
+      concept: receivableShareConcept(receivable),
+      pendingLabel: formatFinanceMoney(pending, {
+        ...display,
+        currency: receivable.currency,
+      }),
+      pending,
       currency: receivable.currency,
-    }),
-  }))
+    }
+  })
 }
 
 /** The single debtor of a selection, or null when it mixes people. */

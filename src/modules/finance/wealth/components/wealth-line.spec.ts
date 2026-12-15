@@ -127,7 +127,8 @@ describe("WealthLine", () => {
   it("el descuadre de la cuenta muestra la diferencia con la moneda", () => {
     const html = render({ drifts: [drift()] })
 
-    assert.match(html, /Diferencia DOP \$100\.00/)
+    assert.match(html, /Diferencia /)
+    assert.match(html, /DOP \$100\.00/)
   })
 
   it("un descuadre sin diferencia legible queda como aviso", () => {
@@ -158,7 +159,8 @@ describe("WealthLine", () => {
       ],
     })
 
-    assert.match(html, /Diferencia USD \$5\.00/)
+    assert.match(html, /Diferencia /)
+    assert.match(html, /USD \$5\.00/)
   })
 
   it("marca el descuadre y el pendiente de conciliar por separado", () => {

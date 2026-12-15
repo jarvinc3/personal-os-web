@@ -1,5 +1,8 @@
 "use client"
 
+import { Fragment } from "react"
+
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import {
   useDismissAllSubscriptionAlerts,
@@ -13,6 +16,7 @@ import {
   subscriptionAlertReviewTarget,
   subscriptionAlertView,
 } from "@/src/modules/finance/subscriptions/lib/subscription-display"
+import type { SubscriptionAlertPart } from "@/src/modules/finance/subscriptions/lib/subscription-display"
 import type {
   FinanceSubscriptionAlert,
   FinanceSubscriptionAlertKind,
@@ -210,6 +214,28 @@ type SubscriptionAlertNoticeProps = {
   onReview: () => void
 }
 
+function alertPartNode({
+  part,
+  display,
+  index,
+}: {
+  part: SubscriptionAlertPart
+  display: FinanceMoneyDisplay
+  index: number
+}) {
+  if (part.kind === "text") {
+    return <Fragment key={index}>{part.text}</Fragment>
+  }
+  return (
+    <Money
+      key={index}
+      value={part.value}
+      display={{ ...display, currency: part.currency }}
+      showSign={part.signed}
+    />
+  )
+}
+
 function SubscriptionAlertNotice({
   alert,
   display,
@@ -239,10 +265,18 @@ function SubscriptionAlertNotice({
       <Alert className={ALERT_SOFT_TONE_CLASS_NAME[notice.tone]}>
         <NoticeIcon aria-hidden="true" />
         <AlertTitle>{view.title}</AlertTitle>
-        <AlertDescription>{view.description}</AlertDescription>
-        {view.badge ? (
+        <AlertDescription>
+          {view.descriptionParts.map((part, index) =>
+            alertPartNode({ part, display, index })
+          )}
+        </AlertDescription>
+        {view.badgePart || view.badge ? (
           <AlertAction>
-            <Badge variant={view.badgeVariant}>{view.badge}</Badge>
+            <Badge variant={view.badgeVariant}>
+              {view.badgePart
+                ? alertPartNode({ part: view.badgePart, display, index: 0 })
+                : view.badge}
+            </Badge>
           </AlertAction>
         ) : null}
       </Alert>

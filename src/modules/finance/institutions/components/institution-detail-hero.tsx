@@ -2,7 +2,12 @@
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { GlossaryHelpButton } from "@/src/modules/help"
-import type { InstitutionStackCounts } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import type {
+  InstitutionBalance,
+  InstitutionBalanceLine,
+  InstitutionStackCounts,
+} from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { ProductCountItem } from "@/src/modules/finance/products"
 import {
@@ -26,7 +31,8 @@ type InstitutionDetailHeroProps = {
   isCash: boolean
   counts: InstitutionStackCounts
   balanceText: string
-  balanceLines: Array<{ currency: string; amount: string }>
+  balance: InstitutionBalance | null
+  balanceLines: InstitutionBalanceLine[]
   incompleteCardName: string | null
   onCompleteLimit: () => void
 }
@@ -37,6 +43,7 @@ export function InstitutionDetailHero({
   isCash,
   counts,
   balanceText,
+  balance,
   balanceLines,
   incompleteCardName,
   onCompleteLimit,
@@ -98,7 +105,11 @@ export function InstitutionDetailHero({
         </div>
         {balanceLines.length === 0 ? (
           <p className="text-3xl font-bold tracking-tight tabular-nums">
-            {balanceText}
+            {balance && balance.value !== null ? (
+              <Money value={balance.value} display={balance.display} />
+            ) : (
+              balanceText
+            )}
           </p>
         ) : (
           balanceLines.map((line) => (
@@ -117,7 +128,11 @@ export function InstitutionDetailHero({
                   balanceLines.length > 1 ? "text-xl" : "text-3xl"
                 )}
               >
-                {line.amount}
+                {line.value != null && line.display ? (
+                  <Money value={line.value} display={line.display} />
+                ) : (
+                  line.amount
+                )}
               </span>
             </span>
           ))

@@ -4,18 +4,10 @@ import type {
 } from "@/src/modules/finance/shared/components/planning-progress-card"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
-  formatFinanceMoney,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
-import {
-  remainingCaption,
-  withCurrency,
-} from "@/src/modules/finance/shared/lib/planning/planning-captions"
-import {
-  amountRatioPct,
-  joinPlanningCaption,
-} from "@/src/modules/finance/shared/lib/planning/planning-lists"
+import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 
 export type GoalCardModel = {
@@ -24,16 +16,16 @@ export type GoalCardModel = {
   tone: PlanningProgressTone
   badge: PlanningProgressBadge
   progress: number | null
-  currentLabel: string
-  targetLabel: string
-  caption?: string
+  currentAmount: string
+  targetAmount: string
+  remaining: number | null
+  targetDateCaption?: string
 }
 
 export function goalCardModel(
   goal: FinanceSavingsGoal,
   display: FinanceMoneyDisplay
 ): GoalCardModel {
-  const money = withCurrency(display, goal.currency)
   const current = parseFinanceMoney(goal.currentAmount)
   const target = parseFinanceMoney(goal.targetAmount)
   const completed = goal.isCompleted
@@ -47,19 +39,11 @@ export function goalCardModel(
       variant: completed ? "success" : "info",
     },
     progress: amountRatioPct(goal.currentAmount, goal.targetAmount),
-    currentLabel: formatFinanceMoney(goal.currentAmount, money),
-    targetLabel: formatFinanceMoney(goal.targetAmount, money),
-    caption: joinPlanningCaption(
-      remainingCaption({
-        current,
-        target,
-        display: money,
-        reached: "Meta alcanzada",
-        prefix: "Faltan",
-      }),
-      goal.targetDate
-        ? `Para ${formatCalendarDate(goal.targetDate, display.locale)}`
-        : undefined
-    ),
+    currentAmount: goal.currentAmount,
+    targetAmount: goal.targetAmount,
+    remaining: current !== null && target !== null ? target - current : null,
+    targetDateCaption: goal.targetDate
+      ? `Para ${formatCalendarDate(goal.targetDate, display.locale)}`
+      : undefined,
   }
 }

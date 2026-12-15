@@ -3,11 +3,9 @@
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import {
-  subscriptionChargeSummary,
-  subscriptionChargeSummaryLabel,
-} from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
+import { subscriptionChargeSummary } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
@@ -55,13 +53,9 @@ export function UpcomingSheet({
     days: windowDays,
   })
   const charges = query.data?.items ?? []
-  const summaryLabel = subscriptionChargeSummaryLabel({
-    summary: subscriptionChargeSummary({
-      charges,
-      baseCurrency: display.currency,
-    }),
-    showCents: display.showCents,
-    locale: display.locale,
+  const summary = subscriptionChargeSummary({
+    charges,
+    baseCurrency: display.currency,
   })
 
   return (
@@ -69,7 +63,20 @@ export function UpcomingSheet({
       <DrawerContent>
         <SheetHeader
           title="Próximos cobros"
-          description={`Próximos ${windowDays} días · ${summaryLabel}`}
+          description={
+            <>
+              {`Próximos ${windowDays} días · ${summary.count} cobro${summary.count === 1 ? "" : "s"}`}
+              {summary.total !== null ? (
+                <>
+                  {" · "}
+                  <Money
+                    value={summary.total}
+                    display={{ ...display, currency: summary.currency }}
+                  />
+                </>
+              ) : null}
+            </>
+          }
           actions={
             <SheetHelpAction
               sheetKey={FINANCE_SHEET_KEYS.subscriptionUpcoming}

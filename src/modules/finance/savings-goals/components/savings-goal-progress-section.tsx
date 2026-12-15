@@ -6,8 +6,8 @@ import { Controller } from "react-hook-form"
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
 import { FinanceSuggestionRow } from "@/src/modules/finance/shared/components/forms/form-blocks"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 
@@ -78,7 +78,8 @@ export function SavingsGoalProgressSection({
       />
       {state.suggestion ? (
         <FinanceSuggestionRow>
-          {`${formatFinanceMoney(state.suggestion.monthlyAmount, display)} / mes · ${state.suggestion.months} meses · ${Math.round(state.suggestion.coveredPct)}% cubierto`}
+          <Money value={state.suggestion.monthlyAmount} display={display} />
+          {` / mes · ${state.suggestion.months} meses · ${Math.round(state.suggestion.coveredPct)}% cubierto`}
         </FinanceSuggestionRow>
       ) : null}
     </SummarySection>

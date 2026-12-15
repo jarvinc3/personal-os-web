@@ -6,12 +6,12 @@ import { PublicShareItems } from "@/src/modules/finance/receivables/components/p
 import { PublicShareNotFound } from "@/src/modules/finance/receivables/components/public-share-not-found"
 import {
   formatPublicShareUpdatedAt,
-  publicShareCurrencyRows,
-  publicSharePendingTotals,
+  type PublicReceivableShareCurrencyTotal,
 } from "@/src/modules/finance/receivables/lib/public-receivable-share"
-import { formatSharePendingTotals } from "@/src/modules/finance/receivables/lib/receivable-share"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { FinanceProgressHero } from "@/src/modules/finance/shared/components/layout/progress-hero"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import { amountRatioPct } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import { usePublicReceivableShare } from "@/src/modules/finance/shared/hooks/planning/use-receivable-shares"
 import { DEFAULT_LOCALE } from "@/src/modules/settings/lib/preferences/locale-options"
 import { AppLogo } from "@/src/shared/components/shell/app-logo"
@@ -31,6 +31,23 @@ const PUBLIC_DISPLAY = {
   showCents: true,
   compactNumbers: false,
   locale: DEFAULT_LOCALE,
+}
+
+function pendingAmountLabel(
+  totals: readonly PublicReceivableShareCurrencyTotal[]
+) {
+  if (totals.length === 0) {
+    return "—"
+  }
+  return totals.map((total, index) => (
+    <span key={total.currency}>
+      {index > 0 ? " + " : null}
+      <Money
+        value={total.pending}
+        display={{ ...PUBLIC_DISPLAY, currency: total.currency }}
+      />
+    </span>
+  ))
 }
 
 type PublicReceivableShareScreenProps = {
@@ -69,13 +86,7 @@ export function PublicReceivableShareScreen({
     )
   }
 
-  const currencyRows = publicShareCurrencyRows(
-    share.totalsByCurrency,
-    PUBLIC_DISPLAY
-  )
-  const pendingLabel = formatSharePendingTotals(
-    publicSharePendingTotals(share.totalsByCurrency, PUBLIC_DISPLAY)
-  )
+  const pendingLabel = pendingAmountLabel(share.totalsByCurrency)
   const updatedLabel = formatPublicShareUpdatedAt(
     share.updatedAt,
     new Date(),
@@ -103,13 +114,27 @@ export function PublicReceivableShareScreen({
         subtitle={`Hola, ${share.debtorName}`}
         metricLabel="Total pendiente"
         metricValue={pendingLabel}
-        progressRows={currencyRows.map((row) => ({
-          key: row.currency,
-          progress: row.progress,
-          label: `Cobrado en ${row.currency}`,
-          startCaption: row.paidCaption,
-          endCaption: row.totalCaption,
-        }))}
+        progressRows={share.totalsByCurrency.map((total) => {
+          const money = { ...PUBLIC_DISPLAY, currency: total.currency }
+          const progress = amountRatioPct(total.paid, total.amount) ?? 0
+          return {
+            key: total.currency,
+            progress,
+            label: `Cobrado en ${total.currency}`,
+            startCaption: (
+              <>
+                <Money value={total.paid} display={money} />
+                {" pagado · "}
+                {Math.round(progress)}%
+              </>
+            ),
+            endCaption: (
+              <>
+                Total <Money value={total.amount} display={money} />
+              </>
+            ),
+          }
+        })}
       />
 
       <PublicShareItems

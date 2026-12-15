@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 
 import {
@@ -7,6 +8,7 @@ import {
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
 import { ProductRowFrame } from "@/src/modules/finance/shared/components/product-rows/product-row-frame"
 import { FINANCE_CARD_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
@@ -15,7 +17,6 @@ import {
   resolveCardDisplayBalances,
 } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
@@ -40,7 +41,7 @@ export function CardProductCompact({
   disabled: boolean
   selected: boolean
   trailingNote?: string
-  balance?: { amount: string; label: string }
+  balance?: { amount: ReactNode; label: string }
 }) {
   const [firstBalance] = balances
   const extraCurrencies = balance ? 0 : balances.length - 1
@@ -48,12 +49,14 @@ export function CardProductCompact({
     balance?.label ?? (card.type === "CREDIT" ? "Disponible" : "Saldo")
   const amount =
     balance?.amount ??
-    (firstBalance
-      ? formatFinanceMoney(cardDisplayAmount(firstBalance), {
-          ...display,
-          currency: firstBalance.currency,
-        })
-      : "Sin saldo")
+    (firstBalance ? (
+      <Money
+        value={cardDisplayAmount(firstBalance)}
+        display={{ ...display, currency: firstBalance.currency }}
+      />
+    ) : (
+      "Sin saldo"
+    ))
   const className = cn(
     "relative flex w-full items-center gap-2.5 overflow-hidden rounded-xl p-2.5 text-left text-white",
     !card.color && "bg-zinc-900",

@@ -1,7 +1,7 @@
 import { TriangleAlertIcon } from "lucide-react"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SubscriptionProgressRing } from "@/src/modules/finance/subscriptions/components/detail/subscription-progress-ring"
 import type {
@@ -48,7 +48,7 @@ export function SubscriptionCardCompact({
               "Gratis"
             ) : (
               <>
-                {formatFinanceMoney(subscription.amount, money)}
+                <Money value={subscription.amount} display={money} />
                 {isMonthlyCharge(subscription) ? (
                   <span className="text-[10px] font-medium text-muted-foreground">
                     /mes

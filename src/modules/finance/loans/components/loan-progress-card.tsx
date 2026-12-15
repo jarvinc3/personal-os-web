@@ -2,15 +2,13 @@
 
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { PlanningProgressCard } from "@/src/modules/finance/shared/components/planning-progress-card"
 import type { PlanningProgressVariant } from "@/src/modules/finance/shared/components/planning-progress-card"
 import { countLabel } from "@/src/modules/finance/shared/lib/catalog/count-label"
 import { formatRatePercentLabel } from "@/src/modules/finance/shared/lib/catalog/interest-rate"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { loanProgressSummary } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import {
   FINANCE_INSTALLMENT_FREQ_LABEL,
@@ -107,10 +105,10 @@ export function LoanProgressCard({
       }}
       progress={progress}
       currentHint="Deuda"
-      currentLabel={formatFinanceMoney(loan.currentBalance, money)}
+      currentLabel={<Money value={loan.currentBalance} display={money} />}
       progressHint="pagado"
       targetHint="Original"
-      targetLabel={formatFinanceMoney(loan.originalAmount, money)}
+      targetLabel={<Money value={loan.originalAmount} display={money} />}
       caption={
         <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <span>

@@ -70,6 +70,41 @@ export type InstitutionBalancePosition = {
   issues: FinanceBalanceSheetIssue[]
 }
 
+export type InstitutionBalance = {
+  value: string | null
+  display: FinanceMoneyDisplay
+}
+
+export type InstitutionBalanceLine = {
+  currency: string
+  amount: string
+  value?: string | null
+  display?: FinanceMoneyDisplay
+}
+
+/** Raw balance with the display needed to animate it; null value means incomplete. */
+export function stackItemBalance(
+  item: InstitutionStackItem,
+  display: FinanceMoneyDisplay
+): InstitutionBalance {
+  if (item.kind === "cash") {
+    return {
+      value: item.balance,
+      display: { ...display, currency: item.account.currency },
+    }
+  }
+  if (item.cash) {
+    if (item.cash.status !== "COMPLETE" || item.cash.totalBase === null) {
+      return { value: null, display }
+    }
+    return { value: item.cash.totalBase, display }
+  }
+  if (item.status !== "COMPLETE" || item.netWorth === null) {
+    return { value: null, display }
+  }
+  return { value: item.netWorth, display }
+}
+
 /** Native balance lines for a card or detail hero; empty when a limit is missing. */
 export function institutionBalanceLines({
   item,
@@ -77,20 +112,22 @@ export function institutionBalanceLines({
 }: {
   item: InstitutionStackItem
   display: FinanceMoneyDisplay
-}): Array<{ currency: string; amount: string }> {
+}): InstitutionBalanceLine[] {
   const hasMissingCreditLimit =
     item.kind === "institution" &&
     item.issues.some((issue) => issue.code === "MISSING_CREDIT_LIMIT")
   if (hasMissingCreditLimit) {
     return []
   }
-  return item.currencyTotals.map((total) => ({
-    currency: total.currency,
-    amount: formatFinanceMoney(total.netWorth, {
-      ...display,
+  return item.currencyTotals.map((total) => {
+    const moneyDisplay = { ...display, currency: total.currency }
+    return {
       currency: total.currency,
-    }),
-  }))
+      amount: formatFinanceMoney(total.netWorth, moneyDisplay),
+      value: total.netWorth,
+      display: moneyDisplay,
+    }
+  })
 }
 
 export function institutionInitials(name: string): string {
@@ -116,22 +153,11 @@ export function formatStackItemBalance(
   item: InstitutionStackItem,
   display: FinanceMoneyDisplay
 ): string {
-  if (item.kind === "cash") {
-    return formatFinanceMoney(item.balance, {
-      ...display,
-      currency: item.account.currency,
-    })
-  }
-  if (item.cash) {
-    if (item.cash.status !== "COMPLETE" || item.cash.totalBase === null) {
-      return "Balance incompleto"
-    }
-    return formatFinanceMoney(item.cash.totalBase, display)
-  }
-  if (item.status !== "COMPLETE" || item.netWorth === null) {
+  const balance = stackItemBalance(item, display)
+  if (balance.value === null) {
     return "Balance incompleto"
   }
-  return formatFinanceMoney(item.netWorth, display)
+  return formatFinanceMoney(balance.value, balance.display)
 }
 
 type InstitutionStackInput = {

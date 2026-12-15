@@ -2,6 +2,7 @@
 
 import { LandmarkIcon } from "lucide-react"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
@@ -29,7 +30,7 @@ export function BankChargeMonths({
       icon={LandmarkIcon}
       right={
         <span className="text-sm font-semibold tabular-nums">
-          {formatFinanceMoney(magnitude(charges.total), display)}
+          <Money value={magnitude(charges.total)} display={display} />
         </span>
       }
     >

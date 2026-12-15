@@ -81,9 +81,31 @@ function planningTabEntries(
   }))
 }
 
+export type PlanningTabTotal = {
+  currency: string
+  amount: string
+}
+
+/** Native totals for one planning tab, one per currency, never converted. */
+export function planningTabTotals({
+  tab,
+  input,
+  display,
+}: {
+  tab: PlanningTab
+  input: PlanningTotalsInput
+  display: FinanceMoneyDisplay
+}): PlanningTabTotal[] {
+  const totals = sumByCurrency(planningTabEntries(tab, input, display.currency))
+  if (totals.length === 0) {
+    return [{ currency: display.currency, amount: "0" }]
+  }
+  return totals
+}
+
 /**
- * Total for one planning tab. Money is never converted between currencies, so a
- * tab that mixes them shows one figure per currency joined by `+`.
+ * Text total for one planning tab. Money is never converted between currencies,
+ * so a tab that mixes them shows one figure per currency joined by `+`.
  */
 export function formatPlanningTabTotal({
   tab,
@@ -94,11 +116,7 @@ export function formatPlanningTabTotal({
   input: PlanningTotalsInput
   display: FinanceMoneyDisplay
 }): string {
-  const totals = sumByCurrency(planningTabEntries(tab, input, display.currency))
-  if (totals.length === 0) {
-    return formatFinanceMoney("0", display)
-  }
-  return totals
+  return planningTabTotals({ tab, input, display })
     .map((total) =>
       formatFinanceMoney(total.amount, {
         ...display,

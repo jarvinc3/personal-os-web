@@ -4,12 +4,12 @@ import { CheckIcon } from "lucide-react"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
 import { ProductInlineMention } from "@/src/modules/finance/shared/components/product-rows/product-inline-mention"
 import { ProductRowFrame } from "@/src/modules/finance/shared/components/product-rows/product-row-frame"
 import { FINANCE_ACCOUNT_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
@@ -188,10 +188,10 @@ function AccountProductText({
               amountClassName
             )}
           >
-            {formatFinanceMoney(account.balance, {
-              ...display,
-              currency: account.currency,
-            })}
+            <Money
+              value={account.balance}
+              display={{ ...display, currency: account.currency }}
+            />
           </p>
         ) : null}
         {!compact ? (
@@ -217,10 +217,10 @@ function AccountProductText({
         </p>
       ) : (
         <p className={amountClassName}>
-          {formatFinanceMoney(account.balance, {
-            ...display,
-            currency: account.currency,
-          })}
+          <Money
+            value={account.balance}
+            display={{ ...display, currency: account.currency }}
+          />
         </p>
       )}
     </div>

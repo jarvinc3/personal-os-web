@@ -10,6 +10,8 @@ import {
   productDetailHref,
   reconciliationProductHref,
 } from "@/src/modules/finance/reconciliation"
+import type { InstitutionBalance } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
+import type { InstitutionBalanceLine } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -33,7 +35,8 @@ type InstitutionDetailContentProps = {
   isCash: boolean
   counts: { accounts: number; cards: number; loans: number }
   balanceText: string
-  balanceLines: Array<{ currency: string; amount: string }>
+  balance: InstitutionBalance | null
+  balanceLines: InstitutionBalanceLine[]
   incompleteCardName: string | null
   onCompleteLimit: () => void
   cashLoans: FinanceLoan[]
@@ -58,6 +61,7 @@ export function InstitutionDetailContent({
   isCash,
   counts,
   balanceText,
+  balance,
   balanceLines,
   incompleteCardName,
   onCompleteLimit,
@@ -82,6 +86,7 @@ export function InstitutionDetailContent({
         isCash={isCash}
         counts={counts}
         balanceText={balanceText}
+        balance={balance}
         balanceLines={balanceLines}
         incompleteCardName={incompleteCardName}
         onCompleteLimit={onCompleteLimit}

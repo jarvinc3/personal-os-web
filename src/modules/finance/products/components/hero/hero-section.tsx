@@ -8,9 +8,9 @@ import { HeroReceivablesLine } from "@/src/modules/finance/products/components/h
 import {
   currencyGroupFor,
   currencyWithBalance,
-  receivablesLine,
+  pendingReceivablesAmount,
 } from "@/src/modules/finance/products/lib/currency-summary"
-import { netWorthLabel } from "@/src/modules/finance/products/lib/hero-summary"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { CurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/currency-picker-sheet"
 import { FinanceHero } from "@/src/modules/finance/shared/components/layout/finance-hero"
 import { FinanceHeroActions } from "@/src/modules/finance/shared/components/layout/finance-hero-actions"
@@ -51,16 +51,22 @@ export function FinanceHeroSection({
   const activeCurrency = pickedCurrency ?? defaultCurrency
   const activeGroup = currencyGroupFor(currencyTotals, activeCurrency)
   const activeReceivables = activeGroup
-    ? receivablesLine(activeGroup, display)
+    ? pendingReceivablesAmount(activeGroup.totals)
     : null
-  const totalLabel = netWorthLabel({
-    isPending,
-    hasData,
-    complete: netWorthComplete,
-    totalAmount: activeGroup?.totals.netWorth ?? netWorth,
-    currency: activeCurrency,
-    display,
-  })
+  const totalAmount = activeGroup?.totals.netWorth ?? netWorth
+  let totalLabel: ReactNode
+  if (isPending && !hasData) {
+    totalLabel = "…"
+  } else if (!netWorthComplete) {
+    totalLabel = "—"
+  } else {
+    totalLabel = (
+      <Money
+        value={totalAmount}
+        display={{ ...display, currency: activeCurrency, leadingSign: true }}
+      />
+    )
+  }
   const hasCurrencies = currencyTotals.length > 0
 
   return (
@@ -94,9 +100,10 @@ export function FinanceHeroSection({
           </p>
         ) : null}
 
-        {activeReceivables ? (
+        {activeReceivables !== null ? (
           <HeroReceivablesLine
-            amount={activeReceivables}
+            value={String(activeReceivables)}
+            display={{ ...display, currency: activeCurrency }}
             className="flex items-center justify-center gap-1 text-xs text-muted-foreground"
           />
         ) : null}

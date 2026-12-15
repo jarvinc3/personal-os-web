@@ -4,10 +4,8 @@ import { ScaleIcon } from "lucide-react"
 
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 
 type ReconciliationBalanceSectionProps = {
@@ -36,7 +34,7 @@ export function ReconciliationBalanceSection({
       <p className="px-1 text-sm text-muted-foreground">
         Saldo en la app{" "}
         <span className="font-medium text-foreground tabular-nums">
-          {formatFinanceMoney(appBalance, display)}
+          <Money value={appBalance} display={display} />
         </span>
       </p>
       <FinanceMoneyField
@@ -62,10 +60,10 @@ export function ReconciliationBalanceSection({
                 : "font-medium text-destructive tabular-nums"
             }
           >
-            {formatFinanceMoney(difference, {
-              ...display,
-              leadingSign: true,
-            })}
+            <Money
+              value={difference}
+              display={{ ...display, leadingSign: true }}
+            />
           </span>
         </p>
       ) : null}

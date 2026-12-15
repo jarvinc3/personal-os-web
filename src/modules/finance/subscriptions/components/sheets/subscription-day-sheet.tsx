@@ -5,13 +5,12 @@ import { parseISO } from "date-fns"
 
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SubscriptionDayContent } from "@/src/modules/finance/subscriptions/components/sheets/subscription-day-content"
 import {
   subscriptionChargeSummary,
-  subscriptionChargeSummaryLabel,
   subscriptionDateKey,
 } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
@@ -58,20 +57,22 @@ export function SubscriptionDaySheet({
     charges,
     baseCurrency: display.currency,
   })
+  const totalDisplay = { ...display, currency: summary.currency }
   const totalLabel =
-    summary.total === null
-      ? null
-      : formatFinanceMoney(summary.total, {
-          ...display,
-          currency: summary.currency,
-        })
-  const description = query.data
-    ? subscriptionChargeSummaryLabel({
-        summary,
-        showCents: display.showCents,
-        locale: display.locale,
-      })
-    : undefined
+    summary.total === null ? null : (
+      <Money value={summary.total} display={totalDisplay} />
+    )
+  const description = query.data ? (
+    <>
+      {`${summary.count} cobro${summary.count === 1 ? "" : "s"}`}
+      {summary.total !== null ? (
+        <>
+          {" · "}
+          <Money value={summary.total} display={totalDisplay} />
+        </>
+      ) : null}
+    </>
+  ) : undefined
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>

@@ -51,7 +51,8 @@ export function FinanceCurrenciesView() {
                 <FinanceTrackedCurrencyRow
                   key={code}
                   code={code}
-                  rateLabel={currencies.rateLabels.get(code) ?? "—"}
+                  rate={currencies.rateQuotes.get(code)}
+                  display={currencies.rateDisplay}
                   isSaving={currencies.isSaving}
                   onRemove={() => removal.request(code)}
                 />

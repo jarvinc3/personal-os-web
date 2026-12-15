@@ -1,8 +1,8 @@
 "use client"
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import {
-  formatFinanceMoney,
   sanitizeAmountInput,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
@@ -118,10 +118,10 @@ export function TransferFxSection({
         {receivedPreview !== null ? (
           <span>
             Recibirás{" "}
-            {formatFinanceMoney(String(receivedPreview), {
-              ...display,
-              currency: destinationCurrency,
-            })}
+            <Money
+              value={receivedPreview}
+              display={{ ...display, currency: destinationCurrency }}
+            />
             .
           </span>
         ) : null}

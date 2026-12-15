@@ -12,10 +12,8 @@ import {
 
 import type { LoanWizardValues } from "@/src/modules/finance/loans/lib/loan-form"
 import type { LoanPlan } from "@/src/modules/finance/loans/lib/loan-wizard"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   Item,
@@ -45,7 +43,7 @@ export function LoanWizardReviewPlan({
         </ItemContent>
         <ItemActions>
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(String(plan.outstandingBalance), money)}
+            <Money value={plan.outstandingBalance} display={money} />
           </span>
         </ItemActions>
       </Item>
@@ -58,7 +56,7 @@ export function LoanWizardReviewPlan({
         </ItemContent>
         <ItemActions>
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(String(plan.installmentAmount), money)}
+            <Money value={plan.installmentAmount} display={money} />
           </span>
         </ItemActions>
       </Item>
@@ -72,7 +70,7 @@ export function LoanWizardReviewPlan({
           </ItemContent>
           <ItemActions>
             <span className="text-sm font-semibold tabular-nums">
-              {formatFinanceMoney(String(plan.lastInstallmentAmount), money)}
+              <Money value={plan.lastInstallmentAmount} display={money} />
             </span>
           </ItemActions>
         </Item>
@@ -112,7 +110,7 @@ export function LoanWizardReviewPlan({
         </ItemContent>
         <ItemActions>
           <span className="text-sm font-semibold tabular-nums">
-            {formatFinanceMoney(String(plan.totalInterest), money)}
+            <Money value={plan.totalInterest} display={money} />
           </span>
         </ItemActions>
       </Item>

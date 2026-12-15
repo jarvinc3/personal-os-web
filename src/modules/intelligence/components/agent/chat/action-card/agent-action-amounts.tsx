@@ -1,8 +1,7 @@
 "use client"
 
 import {
-  formatFinanceAmount,
-  formatFinanceMoney,
+  Money,
   parseFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance"
@@ -44,7 +43,7 @@ export function AgentActionAmounts({
               isOver && "text-destructive"
             )}
           >
-            {formatFinanceMoney(action.spentAmount, display)}
+            <Money value={action.spentAmount} display={display} />
           </p>
         </div>
         <div className="min-w-0 text-right">
@@ -52,8 +51,9 @@ export function AgentActionAmounts({
             Tope actual → nuevo
           </p>
           <p className="text-[13.5px] font-semibold whitespace-nowrap tabular-nums">
-            {formatFinanceMoney(action.currentLimit, display)} →{" "}
-            {formatFinanceAmount(action.proposedLimit, display)}
+            <Money value={action.currentLimit} display={display} />
+            {" → "}
+            <Money value={action.proposedLimit} display={display} amountOnly />
           </p>
         </div>
       </div>

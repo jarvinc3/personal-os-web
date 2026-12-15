@@ -103,7 +103,9 @@ describe("ViewSuggestionsRow", () => {
     assert.equal(buttons.length, SUGGESTIONS.length)
     assert.match(buttons[0]?.textContent ?? "", /Alimentación/)
     assert.doesNotMatch(dom.container.innerHTML, /Tope del mes/)
-    assert.match(dom.container.innerHTML, /Tope RD\$ 6,500|\$6,500/)
+    await dom.waitForScreen(() => {
+      assert.match(dom.container.innerHTML, /Tope RD\$ 6,500|\$6,500/)
+    })
   })
 
   it("marca la sugerencia elegida y avisa al elegir", async () => {

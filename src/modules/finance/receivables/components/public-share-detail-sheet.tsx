@@ -1,15 +1,17 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { NotebookPenIcon, WalletIcon, XIcon } from "lucide-react"
 
 import { PublicShareHero } from "@/src/modules/finance/receivables/components/public-share-hero"
 import { PublicSharePayments } from "@/src/modules/finance/receivables/components/public-share-payments"
 import {
   publicShareDetailDescription,
-  publicShareSummaryRows,
   type PublicReceivableShareItem,
 } from "@/src/modules/finance/receivables/lib/public-receivable-share"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -49,7 +51,36 @@ export function PublicShareDetailSheet({
     return null
   }
 
-  const rows = publicShareSummaryRows(item, display)
+  const money = { ...display, currency: item.currency }
+  const rows: Array<{
+    label: string
+    value: ReactNode
+    tone?: "success"
+  }> = [
+    {
+      label: "Monto total",
+      value: <Money value={item.amount} display={money} />,
+    },
+    {
+      label: "Pagado",
+      value: <Money value={item.paid} display={money} />,
+      tone: "success",
+    },
+    {
+      label: "Pendiente",
+      value: <Money value={item.pending} display={money} />,
+    },
+    {
+      label: "Creado",
+      value: formatCalendarDate(item.createdAt, display.locale),
+    },
+  ]
+  if (item.dueDate) {
+    rows.push({
+      label: "Vence",
+      value: formatCalendarDate(item.dueDate, display.locale),
+    })
+  }
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>

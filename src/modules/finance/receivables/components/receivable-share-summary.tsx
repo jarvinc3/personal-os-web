@@ -2,7 +2,12 @@
 
 import { HandshakeIcon } from "lucide-react"
 
-import type { ShareSummaryLine } from "@/src/modules/finance/receivables/lib/receivable-share"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type {
+  ShareCurrencyPending,
+  ShareSummaryLine,
+} from "@/src/modules/finance/receivables/lib/receivable-share"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   Item,
@@ -14,13 +19,15 @@ import { cn } from "@/src/shared/lib/utils"
 
 type ReceivableShareSummaryProps = {
   lines: ShareSummaryLine[]
-  pendingLabel: string
+  totals: ShareCurrencyPending[]
+  display: FinanceMoneyDisplay
   isEmpty: boolean
 }
 
 export function ReceivableShareSummary({
   lines,
-  pendingLabel,
+  totals,
+  display,
   isEmpty,
 }: ReceivableShareSummaryProps) {
   return (
@@ -39,7 +46,10 @@ export function ReceivableShareSummary({
           </ItemContent>
           <ItemActions>
             <span className="text-sm font-semibold tabular-nums">
-              {line.pendingLabel}
+              <Money
+                value={line.pending}
+                display={{ ...display, currency: line.currency }}
+              />
             </span>
           </ItemActions>
         </Item>
@@ -48,7 +58,19 @@ export function ReceivableShareSummary({
         <span className="text-sm font-medium text-muted-foreground">
           Total pendiente
         </span>
-        <span className="text-lg font-bold tabular-nums">{pendingLabel}</span>
+        <span className="text-lg font-bold tabular-nums">
+          {totals.length === 0
+            ? "—"
+            : totals.map((total, index) => (
+                <span key={total.currency}>
+                  {index > 0 ? " + " : null}
+                  <Money
+                    value={total.pending}
+                    display={{ ...display, currency: total.currency }}
+                  />
+                </span>
+              ))}
+        </span>
       </div>
       {isEmpty ? (
         <p className="px-2 text-xs text-muted-foreground">

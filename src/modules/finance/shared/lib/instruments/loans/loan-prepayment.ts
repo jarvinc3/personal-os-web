@@ -24,28 +24,61 @@ export type LoanPrepaymentPreview = {
  * remove a whole installment keeps the term, and that has to be said instead of
  * looking like nothing happened.
  */
+export type PrepaymentPreviewPart =
+  | { kind: "text"; text: string }
+  | { kind: "money"; value: number; display: FinanceMoneyDisplay }
+
+export type PrepaymentPreviewRow = PrepaymentPreviewPart[]
+
+export function prepaymentPreviewRows(input: {
+  preview: LoanPrepaymentPreview
+  currentInstallments: number
+  mode: LoanPrepaymentMode
+  display: FinanceMoneyDisplay
+}): PrepaymentPreviewRow[] {
+  const { preview, currentInstallments, mode, display } = input
+  const rows: PrepaymentPreviewRow[] = []
+  if (
+    mode === "REDUCE_TERM" &&
+    preview.totalInstallments >= currentInstallments
+  ) {
+    rows.push([
+      {
+        kind: "text",
+        text: "El plazo no cambia: baja el monto de la última cuota.",
+      },
+    ])
+  }
+  rows.push([
+    { kind: "text", text: "Cuota nueva " },
+    { kind: "money", value: preview.installmentAmount, display },
+  ])
+  rows.push([
+    {
+      kind: "text",
+      text: `${preview.totalInstallments} cuotas · termina el ${formatCalendarDate(preview.newEndDate, display.locale)}`,
+    },
+  ])
+  rows.push([
+    { kind: "text", text: "Interés restante " },
+    { kind: "money", value: preview.interestRemaining, display },
+  ])
+  return rows
+}
+
 export function prepaymentPreviewLines(input: {
   preview: LoanPrepaymentPreview
   currentInstallments: number
   mode: LoanPrepaymentMode
   display: FinanceMoneyDisplay
 }): string[] {
-  const { preview, currentInstallments, mode, display } = input
-  const lines: string[] = []
-  if (
-    mode === "REDUCE_TERM" &&
-    preview.totalInstallments >= currentInstallments
-  ) {
-    lines.push("El plazo no cambia: baja el monto de la última cuota.")
-  }
-  lines.push(
-    `Cuota nueva ${formatFinanceMoney(preview.installmentAmount, display)}`
+  return prepaymentPreviewRows(input).map((row) =>
+    row
+      .map((part) =>
+        part.kind === "text"
+          ? part.text
+          : formatFinanceMoney(part.value, part.display)
+      )
+      .join("")
   )
-  lines.push(
-    `${preview.totalInstallments} cuotas · termina el ${formatCalendarDate(preview.newEndDate, display.locale)}`
-  )
-  lines.push(
-    `Interés restante ${formatFinanceMoney(preview.interestRemaining, display)}`
-  )
-  return lines
 }

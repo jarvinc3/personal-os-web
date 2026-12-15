@@ -4,7 +4,7 @@ import type { ReactNode } from "react"
 
 type WealthGroupSectionProps = {
   title: string
-  totalLabel: string
+  totalLabel: ReactNode
   isEmpty: boolean
   emptyLabel: string
   children: ReactNode

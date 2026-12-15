@@ -3,10 +3,8 @@
 import { LandmarkIcon, PlusIcon, TagsIcon, Trash2Icon } from "lucide-react"
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   FINANCE_RECONCILIATION_KIND_LABEL,
   FINANCE_RECONCILIATION_KINDS,
@@ -60,10 +58,10 @@ export function ReconciliationLinesSection({
       <p className="px-1 text-sm text-muted-foreground">
         Los ajustes deben sumar{" "}
         <span className="font-medium text-foreground tabular-nums">
-          {formatFinanceMoney(difference, {
-            ...display,
-            leadingSign: true,
-          })}
+          <Money
+            value={difference}
+            display={{ ...display, leadingSign: true }}
+          />
         </span>
         . Llevas{" "}
         <span
@@ -73,10 +71,10 @@ export function ReconciliationLinesSection({
               : "font-medium text-destructive tabular-nums"
           }
         >
-          {formatFinanceMoney(linesTotal, {
-            ...display,
-            leadingSign: true,
-          })}
+          <Money
+            value={linesTotal}
+            display={{ ...display, leadingSign: true }}
+          />
         </span>
         .
       </p>

@@ -118,7 +118,7 @@ type FinanceProgressHeroProps = {
   badge?: { label: string; variant?: BadgeVariant }
   subtitle?: ReactNode
   metricLabel: ReactNode
-  metricValue: string
+  metricValue: ReactNode
   footnote?: ReactNode
   decoration?: ReactNode
 } & (SingleProgressBar | MultipleProgressBars)

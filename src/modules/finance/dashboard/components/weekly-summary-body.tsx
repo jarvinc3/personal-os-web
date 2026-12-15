@@ -2,7 +2,7 @@ import type { WeeklySummary } from "@/src/modules/finance/dashboard/hooks/use-we
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { LoanProgressCard } from "@/src/modules/finance/loans"
 import { BudgetCard } from "@/src/modules/finance/budgets"
-import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -71,7 +71,7 @@ export function WeeklySummaryBody({
               key={risk.id}
               title={risk.name}
               detail={`${Math.round(risk.pctUsed)}% del presupuesto`}
-              amount={formatFinanceMoney(risk.limit, display)}
+              amount={<Money value={risk.limit} display={display} />}
             />
           )
         }
@@ -93,7 +93,7 @@ export function WeeklySummaryBody({
               key={installment.loanId}
               title={installment.lenderName}
               detail={`Cuota · ${formatShortDate(installment.dueDate, display.locale)}`}
-              amount={formatFinanceMoney(installment.amount, display)}
+              amount={<Money value={installment.amount} display={display} />}
             />
           )
         }

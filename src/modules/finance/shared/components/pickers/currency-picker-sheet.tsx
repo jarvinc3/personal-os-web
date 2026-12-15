@@ -1,8 +1,8 @@
 "use client"
 
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { CurrencyPickerList } from "@/src/modules/finance/shared/components/pickers/currency-picker-list"
 import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
-import { formatQuote } from "@/src/modules/finance/shared/components/pickers/currency-option-row"
 import { CurrencyPickerSearch } from "@/src/modules/finance/shared/components/pickers/currency-picker-search"
 import { useCurrencies } from "@/src/modules/finance/shared/hooks/money/use-currencies"
 import { currencyDisplayName } from "@/src/modules/finance/shared/lib/currency/currency-display-name"
@@ -11,7 +11,38 @@ import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
+
+function quoteLabelFor({
+  code,
+  quoteCurrency,
+  quotes,
+  formatLocale,
+}: {
+  code: string
+  quoteCurrency: string | undefined
+  quotes: ReadonlyMap<string, string | null> | undefined
+  formatLocale: string
+}): ReactNode {
+  if (code === quoteCurrency) {
+    return "Principal"
+  }
+  const rate = quotes?.get(code)
+  if (rate == null || rate === "") {
+    return "—"
+  }
+  return (
+    <Money
+      value={Number(rate)}
+      display={{
+        currency: quoteCurrency ?? "",
+        showCents: true,
+        compactNumbers: false,
+        locale: formatLocale,
+      }}
+    />
+  )
+}
 
 type CurrencyPickerSheetProps = {
   open: boolean
@@ -90,13 +121,6 @@ export function CurrencyPickerSheet({
     onOpenChange(false)
   }
 
-  function quoteLabelFor(code: string): string {
-    if (code === quoteCurrency) {
-      return "Principal"
-    }
-    return formatQuote(quotes?.get(code), quoteCurrency ?? "", formatLocale)
-  }
-
   const visible = useMemo(() => {
     if (!searchable) {
       return listed
@@ -139,7 +163,9 @@ export function CurrencyPickerSheet({
             current={current}
             showNames={showNames}
             showQuotes={showQuotes}
-            quoteLabelFor={quoteLabelFor}
+            quoteLabelFor={(code) =>
+              quoteLabelFor({ code, quoteCurrency, quotes, formatLocale })
+            }
             onChoose={chooseCurrency}
           />
         </SheetBody>

@@ -3,14 +3,15 @@
 import { CalendarClockIcon, CoinsIcon, HandCoinsIcon } from "lucide-react"
 
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import { PREPAYMENT_MODE_EXPLANATION } from "@/src/modules/finance/shared/lib/instruments/loans/loan-prepayment"
-import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+  PREPAYMENT_MODE_EXPLANATION,
+  type PrepaymentPreviewRow,
+} from "@/src/modules/finance/shared/lib/instruments/loans/loan-prepayment"
+import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { LoanPrepaymentMode } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
@@ -37,7 +38,7 @@ type LoanPrepaymentSectionProps = {
     display: FinanceMoneyDisplay
     onOpen: () => void
   }
-  previewLines: string[]
+  previewRows: PrepaymentPreviewRow[]
   penalty: number
   display: FinanceMoneyDisplay
 }
@@ -47,7 +48,7 @@ export function LoanPrepaymentSection({
   mode,
   onModeChange,
   account,
-  previewLines,
+  previewRows,
   penalty,
   display,
 }: LoanPrepaymentSectionProps) {
@@ -105,14 +106,24 @@ export function LoanPrepaymentSection({
           <FieldError>Necesitas una cuenta activa.</FieldError>
         ) : null}
       </Field>
-      {previewLines.map((line) => (
-        <FieldDescription key={line} className="text-xs">
-          {line}
+      {previewRows.map((row, rowIndex) => (
+        <FieldDescription key={rowIndex} className="text-xs">
+          {row.map((part, partIndex) =>
+            part.kind === "text" ? (
+              <span key={partIndex}>{part.text}</span>
+            ) : (
+              <Money
+                key={partIndex}
+                value={part.value}
+                display={part.display}
+              />
+            )
+          )}
         </FieldDescription>
       ))}
       {penalty > 0 ? (
         <FieldDescription className="text-xs">
-          {`Penalidad estimada ${formatFinanceMoney(penalty, display)}`}
+          Penalidad estimada <Money value={penalty} display={display} />
         </FieldDescription>
       ) : null}
     </SummarySection>

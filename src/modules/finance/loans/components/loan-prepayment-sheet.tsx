@@ -91,7 +91,7 @@ export function LoanPrepaymentSheet({
                 display: form.display,
                 onOpen: () => openPicker("account"),
               }}
-              previewLines={form.previewLines}
+              previewRows={form.previewRows}
               penalty={form.penalty}
               display={form.display}
             />

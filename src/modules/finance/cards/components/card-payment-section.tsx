@@ -4,13 +4,11 @@ import { CoinsIcon, CreditCardIcon, WalletIcon } from "lucide-react"
 
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
+import { Money } from "@/src/modules/finance/shared/components/money"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -97,7 +95,8 @@ export function CardPaymentSection({
             onClick={() => amount.onValueChange(String(amount.minimum))}
           >
             <CoinsIcon className="size-4 shrink-0" />
-            {`Pago mínimo ${formatFinanceMoney(amount.minimum, account.display)}`}
+            Pago mínimo{" "}
+            <Money value={amount.minimum} display={account.display} />
           </Button>
         ) : null}
         {amount.closing !== null && amount.closing > 0 ? (
@@ -108,7 +107,8 @@ export function CardPaymentSection({
             onClick={() => amount.onValueChange(String(amount.closing))}
           >
             <WalletIcon className="size-4 shrink-0" />
-            {`Balance al corte ${formatFinanceMoney(amount.closing, account.display)}`}
+            Balance al corte{" "}
+            <Money value={amount.closing} display={account.display} />
           </Button>
         ) : null}
       </div>

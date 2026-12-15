@@ -50,14 +50,26 @@ function balanceLabel(
 function positionBalanceLines(
   slice: FinanceBalanceSheetSlice | undefined,
   display: FinanceMoneyDisplay
-): Array<{ currency: string; amount: string }> {
-  return (slice?.byCurrency ?? []).map((currency) => ({
-    currency: currency.currency,
-    amount: formatFinanceMoney(currency.netWorth, {
-      ...display,
+) {
+  return (slice?.byCurrency ?? []).map((currency) => {
+    const moneyDisplay = { ...display, currency: currency.currency }
+    return {
       currency: currency.currency,
-    }),
-  }))
+      amount: formatFinanceMoney(currency.netWorth, moneyDisplay),
+      value: currency.netWorth,
+      display: moneyDisplay,
+    }
+  })
+}
+
+function balanceValue(
+  slice: FinanceBalanceSheetSlice | undefined,
+  display: FinanceMoneyDisplay
+) {
+  if (!slice || slice.status !== "COMPLETE" || slice.netWorth === null) {
+    return undefined
+  }
+  return { value: slice.netWorth, display }
 }
 
 export function WipeBalanceInstitutionSheet({
@@ -123,6 +135,10 @@ export function WipeBalanceInstitutionSheet({
                     balanceSheetQuery.data?.global,
                     display
                   ),
+                  balance: balanceValue(
+                    balanceSheetQuery.data?.global,
+                    display
+                  ),
                 })}
                 variant="compact"
                 detail="balance"
@@ -138,6 +154,7 @@ export function WipeBalanceInstitutionSheet({
                       institution,
                       balanceLabel: "Balance",
                       balanceAmount: balanceLabel(position, display),
+                      balance: balanceValue(position, display),
                       balanceLines: positionBalanceLines(position, display),
                     })}
                     variant="compact"

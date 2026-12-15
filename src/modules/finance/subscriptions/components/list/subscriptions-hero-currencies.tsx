@@ -1,7 +1,5 @@
-import {
-  formatFinanceMoney,
-  type FinanceMoneyDisplay,
-} from "@/src/modules/finance/shared/lib/money/money"
+import { Money } from "@/src/modules/finance/shared/components/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { SubscriptionCurrencyTotal } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 
 type SubscriptionsHeroCurrenciesProps = {
@@ -27,7 +25,7 @@ export function SubscriptionsHeroCurrencies({
               {cost.currency} · {cost.count} cobro{cost.count === 1 ? "" : "s"}
             </span>
             <span className="text-xl font-bold tabular-nums">
-              {formatFinanceMoney(cost.total, costDisplay)}
+              <Money value={cost.total} display={costDisplay} />
             </span>
           </div>
         )
