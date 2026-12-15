@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.125.0] - 2026-12-15
+
+### Agregado
+
+- Las filas de propuestas de producto, mensajes, ejecuciones de análisis, cola y grupos de revisión, conocimiento, roles, memorias del agente y notificaciones sin leer abren su menú contextual al mantenerlas presionadas o con clic derecho y revelan sus acciones rápidas al deslizarlas. Cada entidad define una sola lista de acciones que alimenta el menú y el deslizar; los botones sueltos desaparecen de las filas.
+- En Conocimiento, la cola de administración ofrece Promover o Revertir según el estado; en Roles, el menú contextual cambia el rol de una cuenta con el actual deshabilitado; las notificaciones sin leer ofrecen Marcar como leída.
+- En la cola de revisión, Seleccionar queda al final del menú contextual y entra al modo selección con ese correo marcado; el botón Seleccionar de la barra desaparece.
+
 ## [0.124.2] - 2026-12-15
 
 ### Cambiado
