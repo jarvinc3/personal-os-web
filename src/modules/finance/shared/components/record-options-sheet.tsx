@@ -32,6 +32,8 @@ export type RecordOption = {
   onPress: () => void
   destructive?: boolean
   disabled?: boolean
+  /** También se revela al deslizar la fila (máximo dos por entidad). */
+  quickAction?: boolean
   showChevron?: boolean
 }
 

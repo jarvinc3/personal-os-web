@@ -1,9 +1,11 @@
 "use client"
 
+import { AccountRowSheets } from "@/src/modules/finance/accounts"
+import { CardRowSheets } from "@/src/modules/finance/cards"
 import type { InstitutionDetailSheetParams } from "@/src/modules/finance/institutions/hooks/use-institution-detail-sheets"
-import { AccountSheet, CardBalanceSheet } from "@/src/modules/finance/catalog"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
+  FinanceAccount,
   FinanceCashSummary,
   FinanceInstitution,
 } from "@/src/modules/finance/shared/types/entities.types"
@@ -11,6 +13,7 @@ import type {
 type InstitutionDetailSheetsProps = {
   institutionId: string
   institutions: FinanceInstitution[]
+  accounts: readonly FinanceAccount[]
   baseCurrency: string
   display: FinanceMoneyDisplay
   isCash: boolean
@@ -21,6 +24,7 @@ type InstitutionDetailSheetsProps = {
 export function InstitutionDetailSheets({
   institutionId,
   institutions,
+  accounts,
   baseCurrency,
   display,
   isCash,
@@ -29,26 +33,21 @@ export function InstitutionDetailSheets({
 }: InstitutionDetailSheetsProps) {
   return (
     <>
-      <AccountSheet
-        open={sheets.account.open}
-        onOpenChange={sheets.account.setOpen}
-        pending={Boolean(sheets.account.sheetId) && !sheets.editingAccount}
-        account={sheets.editingAccount}
+      <AccountRowSheets
+        sheets={sheets.accountSheets}
         institutions={institutions}
-        defaultCurrency={baseCurrency}
+        money={display}
+        baseCurrency={baseCurrency}
         defaultInstitutionId={institutionId}
         defaultType={isCash ? "CASH" : "CHECKING"}
         lockType={isCash}
         cash={cash}
       />
-
-      <CardBalanceSheet
-        open={sheets.cardBalance.open}
-        onOpenChange={sheets.cardBalance.setOpen}
-        pending={Boolean(sheets.cardBalance.sheetId) && !sheets.balancingCard}
-        card={sheets.balancingCard}
+      <CardRowSheets
+        sheets={sheets.cardSheets}
+        accounts={accounts}
+        money={display}
         defaultCurrency={baseCurrency}
-        display={display}
       />
     </>
   )

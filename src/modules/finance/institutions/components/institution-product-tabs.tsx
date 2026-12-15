@@ -4,6 +4,11 @@ import { InstitutionProductEmpty } from "@/src/modules/finance/institutions/comp
 import { LoanProgressCard } from "@/src/modules/finance/loans"
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
+import {
+  recordOptionsToRowActions,
+  recordOptionsToSwipeActions,
+} from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -11,6 +16,8 @@ import type {
   FinanceInstitution,
   FinanceLoan,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
+import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
 import {
   Tabs,
   TabsContent,
@@ -42,6 +49,84 @@ type InstitutionProductTabsProps = {
     card: () => void
     loan: () => void
   }
+  accountOptions: (account: FinanceAccount) => readonly RecordOption[]
+  cardOptions: (card: FinanceCard) => readonly RecordOption[]
+}
+
+type RowOptions = readonly RecordOption[]
+
+function AccountListRow({
+  account,
+  institutionId,
+  display,
+  options,
+}: {
+  account: FinanceAccount
+  institutionId: string
+  display: FinanceMoneyDisplay
+  options: RowOptions
+}) {
+  const product = (
+    <AccountProductRow
+      account={account}
+      display={display}
+      href={APP_ROUTES.app.financeInstitutionAccount(institutionId, account.id)}
+    />
+  )
+  const swipeActions = recordOptionsToSwipeActions(options)
+  const row = swipeActions ? (
+    <SwipeActionRow actions={swipeActions}>{product}</SwipeActionRow>
+  ) : (
+    product
+  )
+
+  return (
+    <RowContextMenu actions={recordOptionsToRowActions(options)}>
+      {row}
+    </RowContextMenu>
+  )
+}
+
+function CardListRow({
+  card,
+  institutionId,
+  allAccounts,
+  display,
+  options,
+}: {
+  card: FinanceCard
+  institutionId: string
+  allAccounts: FinanceAccount[]
+  display: FinanceMoneyDisplay
+  options: RowOptions
+}) {
+  const product = (
+    <CardProductRow
+      card={card}
+      accounts={allAccounts}
+      display={display}
+      href={
+        card.type === "DEBIT" && card.accountId
+          ? APP_ROUTES.app.financeInstitutionAccount(
+              institutionId,
+              card.accountId
+            )
+          : APP_ROUTES.app.financeInstitutionCard(institutionId, card.id)
+      }
+    />
+  )
+  const swipeActions = recordOptionsToSwipeActions(options)
+  const row = swipeActions ? (
+    <SwipeActionRow actions={swipeActions}>{product}</SwipeActionRow>
+  ) : (
+    product
+  )
+
+  return (
+    <RowContextMenu actions={recordOptionsToRowActions(options)}>
+      {row}
+    </RowContextMenu>
+  )
 }
 
 export function InstitutionProductTabs({
@@ -54,6 +139,8 @@ export function InstitutionProductTabs({
   allAccounts,
   display,
   onCreate,
+  accountOptions,
+  cardOptions,
 }: InstitutionProductTabsProps) {
   const institutionId = institution.id
   const loans = isCash ? cashLoans : products.loans
@@ -95,14 +182,12 @@ export function InstitutionProductTabs({
             />
           ) : (
             products.accounts.map((account) => (
-              <AccountProductRow
+              <AccountListRow
                 key={account.id}
                 account={account}
+                institutionId={institutionId}
                 display={display}
-                href={APP_ROUTES.app.financeInstitutionAccount(
-                  institutionId,
-                  account.id
-                )}
+                options={accountOptions(account)}
               />
             ))
           )}
@@ -114,22 +199,13 @@ export function InstitutionProductTabs({
               <InstitutionProductEmpty tab="cards" onCreate={onCreate.card} />
             ) : (
               products.cards.map((card) => (
-                <CardProductRow
+                <CardListRow
                   key={card.id}
                   card={card}
-                  accounts={allAccounts}
+                  institutionId={institutionId}
+                  allAccounts={allAccounts}
                   display={display}
-                  href={
-                    card.type === "DEBIT" && card.accountId
-                      ? APP_ROUTES.app.financeInstitutionAccount(
-                          institutionId,
-                          card.accountId
-                        )
-                      : APP_ROUTES.app.financeInstitutionCard(
-                          institutionId,
-                          card.id
-                        )
-                  }
+                  options={cardOptions(card)}
                 />
               ))
             )}
