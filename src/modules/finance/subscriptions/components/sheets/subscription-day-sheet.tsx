@@ -1,6 +1,6 @@
 "use client"
 
-import { XIcon } from "lucide-react"
+import { PlusIcon } from "lucide-react"
 import { parseISO } from "date-fns"
 
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
@@ -15,14 +15,9 @@ import {
 } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { formatDayHeaderLabel } from "@/src/shared/lib/format/date-format"
 
 type SubscriptionDaySheetProps = {
@@ -80,6 +75,20 @@ export function SubscriptionDaySheet({
         <SheetHeader
           title={formatDayHeaderLabel(parseISO(selectedDate), display.locale)}
           description={description}
+          actions={
+            <SheetHeaderMenu
+              label="Opciones del día"
+              actions={[
+                {
+                  id: "add-subscription",
+                  label: "Agregar",
+                  icon: PlusIcon,
+                  disabled: !query.data,
+                  onSelect: () => onAdd(selectedDate),
+                },
+              ]}
+            />
+          }
         />
         <SheetBody>
           {query.isError ? (
@@ -104,21 +113,9 @@ export function SubscriptionDaySheet({
               display={display}
               today={today}
               windowDays={windowDays}
-              onAdd={() => onAdd(selectedDate)}
             />
           ) : null}
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden />
-            Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )
