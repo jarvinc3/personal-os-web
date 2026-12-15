@@ -28,7 +28,7 @@ export function HeroCurrencyButton({
       aria-expanded={open}
       onClick={onOpen}
     >
-      <CurrencyFlag code={currency} />
+      <CurrencyFlag className="size-3" code={currency} />
       {currency}
       <ChevronDownIcon className="size-3.5 text-muted-foreground" aria-hidden />
     </Button>
