@@ -36,15 +36,16 @@ type InstallmentDetailSheetProps = {
   onPay?: () => void
 }
 
-export function InstallmentDetailSheet({
-  open,
-  onOpenChange,
+function buildInstallmentMenuActions({
   installment,
-  display,
-  canPay = false,
+  canPay,
   onPay,
-}: InstallmentDetailSheetProps) {
-  const menuActions: SheetHeaderMenuAction[] = [
+}: {
+  installment: FinanceLoanInstallment | null
+  canPay: boolean
+  onPay: (() => void) | undefined
+}): SheetHeaderMenuAction[] {
+  return [
     ...(canPay && onPay
       ? [
           {
@@ -66,6 +67,21 @@ export function InstallmentDetailSheet({
         ]
       : []),
   ]
+}
+
+export function InstallmentDetailSheet({
+  open,
+  onOpenChange,
+  installment,
+  display,
+  canPay = false,
+  onPay,
+}: InstallmentDetailSheetProps) {
+  const menuActions = buildInstallmentMenuActions({
+    installment,
+    canPay,
+    onPay,
+  })
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>

@@ -34,6 +34,44 @@ type SheetHeaderMenuProps = {
   label?: string
 }
 
+function SheetHeaderMenuItem({ action }: { action: SheetHeaderMenuAction }) {
+  const Icon = action.icon
+  const disabled = action.disabled || action.busy
+  const content = (
+    <>
+      {action.busy ? (
+        <Spinner className="size-4" />
+      ) : (
+        <Icon aria-hidden="true" />
+      )}
+      {action.label}
+      {"href" in action ? <LinkPendingOverlay /> : null}
+    </>
+  )
+
+  if ("href" in action) {
+    return (
+      <DropdownMenuItem
+        disabled={disabled}
+        variant={action.destructive ? "destructive" : "default"}
+        render={<Link href={action.href} className="relative" />}
+      >
+        {content}
+      </DropdownMenuItem>
+    )
+  }
+
+  return (
+    <DropdownMenuItem
+      disabled={disabled}
+      variant={action.destructive ? "destructive" : "default"}
+      onClick={action.onSelect}
+    >
+      {content}
+    </DropdownMenuItem>
+  )
+}
+
 /** Menú de tres puntos del encabezado de una hoja. */
 export function SheetHeaderMenu({
   actions,
@@ -60,45 +98,9 @@ export function SheetHeaderMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuGroup className="space-y-1">
-          {actions.map((action) => {
-            const Icon = action.icon
-            const disabled = action.disabled || action.busy
-            const content = (
-              <>
-                {action.busy ? (
-                  <Spinner className="size-4" />
-                ) : (
-                  <Icon aria-hidden="true" />
-                )}
-                {action.label}
-                {"href" in action ? <LinkPendingOverlay /> : null}
-              </>
-            )
-
-            if ("href" in action) {
-              return (
-                <DropdownMenuItem
-                  key={action.id}
-                  disabled={disabled}
-                  variant={action.destructive ? "destructive" : "default"}
-                  render={<Link href={action.href} className="relative" />}
-                >
-                  {content}
-                </DropdownMenuItem>
-              )
-            }
-
-            return (
-              <DropdownMenuItem
-                key={action.id}
-                disabled={disabled}
-                variant={action.destructive ? "destructive" : "default"}
-                onClick={action.onSelect}
-              >
-                {content}
-              </DropdownMenuItem>
-            )
-          })}
+          {actions.map((action) => (
+            <SheetHeaderMenuItem key={action.id} action={action} />
+          ))}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
