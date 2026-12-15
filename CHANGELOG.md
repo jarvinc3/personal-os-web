@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.126.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de institución de Productos y las filas de cuenta y tarjeta del detalle de institución abren su menú de acciones al mantener presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Las cuentas y tarjetas también se deslizan: Ajustar saldo y Archivar en cuentas; Pagar tarjeta y Archivar en tarjetas de crédito (Archivar en débito). Archivar se ejecuta al momento y ofrece Deshacer; Eliminar pide confirmación; las demás acciones abren su hoja en la misma pantalla.
+
 ## [0.124.1] - 2026-12-15
 
 ### Cambiado

@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.126.0",
+    highlights: [
+      "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
+      "En el detalle de una institución, mantén presionada o desliza una cuenta o una tarjeta para editar, ajustar el saldo, pagar, archivar o eliminar al momento; archivar se puede deshacer desde el aviso.",
+    ],
+  },
+  {
     version: "0.124.1",
     highlights: [
       "Sin cambios visibles: esta versión aclara la regla de acciones de las hojas y del detalle.",
@@ -289,13 +296,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.14",
     highlights: [
       "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
-    ],
-  },
-  {
-    version: "0.100.13",
-    highlights: [
-      "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",
-      "Los textos largos de esas filas se recortan con puntos suspensivos para que la fila no se desarme en el móvil.",
     ],
   },
 ]
