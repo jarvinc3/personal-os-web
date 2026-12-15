@@ -33,7 +33,7 @@ export function ExpandableFab({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={cn(
-              "fixed inset-0 z-50 mb-0 bg-background/50 backdrop-blur-sm",
+              "fixed inset-0 z-50 mb-0 cursor-pointer bg-background/50 backdrop-blur-sm",
               hiddenOnMobile
             )}
             onClick={() => setIsOpen(false)}
