@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.124.1] - 2026-12-15
+
+### Cambiado
+
+- La regla de acciones de hojas y detalles permite un pie de hasta tres decisiones cuando decidir es lo único que hace la hoja, manda las acciones por fila al menú contextual y al deslizar, y quita el pie de solo lectura: esas hojas se cierran con la X o deslizando hacia abajo y sus acciones van al menú de tres puntos.
+
 ## [0.124.0] - 2026-12-15
 
 ### Agregado

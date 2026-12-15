@@ -129,7 +129,11 @@ export function subscriptionAlertView(input: {
       badgePart:
         difference === null
           ? null
-          : alertMoney({ value: difference, currency: alert.currency, signed: true }),
+          : alertMoney({
+              value: difference,
+              currency: alert.currency,
+              signed: true,
+            }),
       badgeVariant: "warning",
     }
   }

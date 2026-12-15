@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.124.1",
+    highlights: [
+      "Sin cambios visibles: esta versión aclara la regla de acciones de las hojas y del detalle.",
+    ],
+  },
+  {
     version: "0.124.0",
     highlights: [
       "Suscripciones ahora abre con el calendario del mes: cada día muestra sus marcas y al tocarlo se abre una hoja con sus cobros, el total y el botón para agregar una suscripción con esa fecha.",

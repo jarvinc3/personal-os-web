@@ -6,17 +6,17 @@ alwaysApply: true
 
 # Acciones de una hoja y de un detalle
 
-Las acciones de una entidad se pintan en el pie de la hoja o en el menú del encabezado. Nunca dentro del contenido que hace scroll ni al pie de una vista de detalle. El pie de una hoja de formulario ya está descrito en [`form-shell-sheet.mdc`](./form-shell-sheet.mdc); esto cubre el resto de las acciones.
+Las acciones de una entidad se pintan en el pie de la hoja, en el menú del encabezado o, cuando la fila vive dentro de una hoja o un detalle, en el menú contextual y al deslizar esa fila. Nunca como botones sueltos dentro del contenido que hace scroll ni al pie de una vista de detalle. El pie de una hoja de formulario ya está descrito en [`form-shell-sheet.mdc`](./form-shell-sheet.mdc); esto cubre el resto de las acciones.
 
 ## Hoja o cajón
 
 - El pie es `DrawerFooter` con `SHEET_FOOTER_CLASS`: **Cancelar** a la izquierda y la acción primaria a la derecha (Guardar, Crear, Confirmar, Aplicar). No se va con el scroll: el `SheetBody` es lo único que rueda.
 - Cualquier otra acción de la hoja (duplicar, archivar, exportar, compartir, eliminar) va en el menú de tres puntos a la derecha del título, dentro de `actions` de `SheetHeader`. El menú abre la hoja de acciones del registro o un `DropdownMenu`, según lo que ya use la entidad.
 - Una acción destructiva del menú pide confirmación con `AlertDialog` antes de ejecutarse ([`confirm-important-changes.mdc`](./confirm-important-changes.mdc)).
-- Una hoja de solo lectura, sin acción primaria, cierra con un único «Cerrar» en el pie. Ese es su pie válido.
+- Una hoja de solo lectura no lleva pie: se cierra con la X del encabezado o deslizando hacia abajo. Cualquier acción de su registro va al menú de tres puntos del encabezado, que convive con la ayuda de `SheetHelpAction` cuando la hoja la tenga.
 - Prohibido: botones de acción dentro del `SheetBody`, un segundo pie de acciones en el contenido, o la misma acción en el pie y en el menú.
 
-**Excepción escrita**: el repaso de un correo decide un solo dato con tres valores (Confirmar, Corregir y Rechazar). Ese pie mantiene las tres salidas, con la destructiva al final y en rojo, y sin Cancelar porque se cierra con la X del encabezado. No es permiso para otros pies de tres: cualquier otro flujo deja una primaria en el pie y mueve el resto al menú.
+**Excepción escrita**: un pie puede llevar hasta tres decisiones cuando decidir es lo único que hace la hoja; hoy es el repaso de un correo (Confirmar, Corregir y Rechazar). La destructiva va al final y en rojo, sin Cancelar, y la hoja se cierra con la X del encabezado o deslizando hacia abajo. No es permiso para otros pies de tres: una hoja con un dato que guardar sigue con Cancelar y su acción primaria.
 
 ```tsx
 <SheetHeader
@@ -41,6 +41,17 @@ Las acciones de una entidad se pintan en el pie de la hoja o en el menú del enc
 - Esa hoja usa el patrón de [`RecordOptionsSheet`](../../src/modules/finance/shared/components/record-options-sheet.tsx): todas las acciones del registro, **Editar** primero y las destructivas al final, en rojo y con confirmación. En Finanzas el componente ya existe; en otro módulo, la misma pieza se agrega a `src/shared` con su issue.
 - Prohibido: botones de acción al pie de la vista o una fila de acciones al final del contenido.
 
+## Acciones por fila
+
+- Las acciones por fila de una lista dentro de una hoja o un detalle quedan fuera de la regla de pie y tres puntos, pero nunca se pintan como botones sueltos: van al menú contextual de la fila (mantener presionada o clic derecho) y al deslizar de esa fila, alimentados por la misma lista única de acciones de su entidad.
+- Dónde va una acción lo decide la lista de la entidad, no la superficie que la pinta.
+
+## Menú contextual y deslizar
+
+- El menú contextual (`RowContextMenu`) reemplaza la entrada directa al modo selección y «Seleccionar» va al final, separado de las acciones de la entidad. La card presionada se resalta mientras el menú está abierto.
+- Una acción irreversible pide confirmación con `AlertDialog`; una reversible usa el toast «Deshacer» (`showUndoToast`).
+- El gesto de deslizar (`SwipeActionRow`) muestra como máximo dos acciones, las mismas de la lista de la entidad que viven en el menú contextual.
+
 ## Una lista por entidad
 
 - Las acciones se definen una vez por entidad, junto a su dominio (`account-detail-options.ts`, `card-detail-options.tsx`, `merchant-detail-options.ts` en Finanzas), y esa misma lista alimenta el menú ⋮ del detalle, el menú contextual del registro y el gesto de deslizar.
@@ -49,6 +60,6 @@ Las acciones de una entidad se pintan en el pie de la hoja o en el menú del enc
 
 ## Qué no cubre
 
-Las utilidades de una fila (copiar un dato, expandir, seleccionar) no son acciones de la hoja ni de la entidad: se quedan en la fila. La regla aplica a lo que cambia el registro o la hoja, no a los controles de lectura de cada fila.
+Las utilidades de una fila (copiar un dato, expandir, seleccionar) no son acciones de la hoja ni de la entidad: se quedan en la fila. «Seleccionar» va al final del menú contextual. Todo lo que cambia el registro es una acción de la lista de su entidad y cumple esta regla, aunque la fila viva dentro de una hoja o un detalle.
 
-Incorrecto: un botón «Eliminar» al final del `SheetBody` y otro «Borrar» en el menú del encabezado, cada uno con su propia confirmación.
+Incorrecto: un botón «Eliminar» al final del `SheetBody` y otro «Borrar» en el menú del encabezado, cada uno con su propia confirmación. También es incorrecto un botón «Eliminar» suelto en una fila de una hoja o un detalle: esa acción va al menú contextual y al deslizar de la fila.
