@@ -1,10 +1,9 @@
 import {
-  ArrowDownLeftIcon,
-  CalendarDaysIcon,
   ClockIcon,
   InboxIcon,
   MailSearchIcon,
   ScaleIcon,
+  TriangleAlertIcon,
 } from "lucide-react"
 
 import { FinanceHero } from "@/src/modules/finance/shared/components/layout/finance-hero"
@@ -80,7 +79,7 @@ export const financeHeroDemos: readonly GalleryDemoItem[] = [
     ),
   },
   {
-    label: "Gasto mensual con cuatro atajos",
+    label: "Gasto mensual con tres atajos",
     code: `
 <div className="w-full max-w-sm overflow-hidden rounded-2xl border border-border">
   <FinanceHero>
@@ -98,16 +97,18 @@ export const financeHeroDemos: readonly GalleryDemoItem[] = [
         onPress={() => simulatedTap("Próximos")}
       />
       <FinanceHeroShortcut
+        icon={TriangleAlertIcon}
+        label="Alertas"
+        tone="danger"
+        count={1}
+        onPress={() => simulatedTap("Alertas")}
+      />
+      <FinanceHeroShortcut
         icon={InboxIcon}
         label="Detectados"
         tone="info"
         count={2}
         onPress={() => simulatedTap("Detectados")}
-      />
-      <FinanceHeroShortcut
-        icon={CalendarDaysIcon}
-        label="Calendario"
-        href="/finance/subscriptions/calendar"
       />
     </FinanceHeroActions>
   </FinanceHero>
@@ -127,16 +128,18 @@ export const financeHeroDemos: readonly GalleryDemoItem[] = [
               onPress={() => simulatedTap("Próximos")}
             />
             <FinanceHeroShortcut
+              icon={TriangleAlertIcon}
+              label="Alertas"
+              tone="danger"
+              count={1}
+              onPress={() => simulatedTap("Alertas")}
+            />
+            <FinanceHeroShortcut
               icon={InboxIcon}
               label="Detectados"
               tone="info"
               count={2}
               onPress={() => simulatedTap("Detectados")}
-            />
-            <FinanceHeroShortcut
-              icon={CalendarDaysIcon}
-              label="Calendario"
-              href="/finance/subscriptions/calendar"
             />
           </FinanceHeroActions>
         </FinanceHero>
@@ -250,17 +253,6 @@ export const financeHeroVariantDemos: GalleryVariantGroupDemos = {
           icon={MailSearchIcon}
           label="Propuestas"
           onPress={() => simulatedTap("Propuestas")}
-        />
-      ),
-    },
-    {
-      label: "success",
-      node: (
-        <FinanceHeroShortcut
-          icon={ArrowDownLeftIcon}
-          label="Ingreso"
-          tone="success"
-          onPress={() => simulatedTap("Ingreso")}
         />
       ),
     },

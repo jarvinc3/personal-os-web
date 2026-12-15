@@ -5,6 +5,7 @@ import {
   mergeOptimisticSheetParam,
   readSheetSearch,
   resolveSheetNavigation,
+  resolveSheetTargetId,
   type OptimisticSheetParam,
   type SheetCloseMode,
   type SheetExtraParams,
@@ -145,9 +146,10 @@ export function useSheetParam(
     (value: boolean, id?: string | null, extraParams?: SheetExtraParams) => {
       const from = readSheetSearch(searchParams)
       const current = mergeOptimisticSheetParam(key, from, optimistic)
+      const nextId = resolveSheetTargetId(id)
       setOptimistic({
         open: value,
-        sheetId: id === undefined ? current.sheetId : id,
+        sheetId: nextId === undefined ? current.sheetId : nextId,
         from,
       })
       navigateSheetUrl({
@@ -156,7 +158,7 @@ export function useSheetParam(
         searchParams,
         sheetKey: key,
         open: value,
-        id,
+        id: nextId,
         extraParams,
         clearParams: clearParamsNames,
         clearOnOpen: clearOnOpenNames,

@@ -2,8 +2,8 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Suscripciones: lista, calendario y detalle",
-    "subtitle": "Avisos, filtros, calendario, detalle y las acciones de pausa, cobro y cancelación.",
+    "title": "Suscripciones: calendario, día y detalle",
+    "subtitle": "La cabecera por mes, el calendario mensual, la hoja del día, los próximos cobros, el detalle y las acciones de pausa, cobro y cancelación.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-suscripciones-20261213-223600/finanzas-suscripciones.html",
     "quality_profile": "showcase",
@@ -20,16 +20,16 @@
       "label": "Entrada"
     },
     {
-      "id": "lista",
-      "label": "Lista"
+      "id": "principal",
+      "label": "Vista principal"
+    },
+    {
+      "id": "dia",
+      "label": "Hoja del día"
     },
     {
       "id": "avisos",
-      "label": "Avisos y calendario"
-    },
-    {
-      "id": "calendario",
-      "label": "Calendario"
+      "label": "Avisos y secciones"
     },
     {
       "id": "detalle",
@@ -70,7 +70,8 @@
   ],
   "mainPath": [
     "tab-subs",
-    "lista",
+    "principal",
+    "dia",
     "detalle",
     "editar"
   ],
@@ -81,7 +82,7 @@
       "col": 0,
       "type": "frontend",
       "label": "Pestaña Suscripciones",
-      "sublabel": "/subscriptions",
+      "sublabel": "/finance/subscriptions",
       "icon": "start",
       "sources": [
         {
@@ -90,28 +91,21 @@
       ]
     },
     {
-      "id": "lista",
-      "lane": "lista",
+      "id": "principal",
+      "lane": "principal",
       "col": 1,
       "type": "frontend",
-      "label": "Lista de suscripciones",
-      "sublabel": "búsqueda y scroll",
+      "label": "Calendario mensual",
+      "sublabel": "mes elegido · casillas por día",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
-        }
-      ]
-    },
-    {
-      "id": "filtros",
-      "lane": "lista",
-      "col": 2,
-      "type": "frontend",
-      "label": "Filtros",
-      "sublabel": "estado y frecuencia",
-      "sources": [
+        },
         {
-          "path": "src/modules/finance/subscriptions/components/list/subscription-filters-sheet.tsx"
+          "path": "src/modules/finance/subscriptions/components/calendar/calendar-grid.tsx"
+        },
+        {
+          "path": "src/modules/finance/subscriptions/lib/subscription-calendar.ts"
         }
       ]
     },
@@ -121,7 +115,7 @@
       "col": 1,
       "type": "frontend",
       "label": "Alertas",
-      "sublabel": "alertas",
+      "sublabel": "hoja de avisos",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/sheets/alerts-sheet.tsx"
@@ -134,10 +128,13 @@
       "col": 2,
       "type": "frontend",
       "label": "Próximos cobros",
-      "sublabel": "próximos cobros",
+      "sublabel": "sección y hoja · ventana de aviso",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/sheets/upcoming-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
         }
       ]
     },
@@ -147,7 +144,7 @@
       "col": 3,
       "type": "frontend",
       "label": "Detectados del correo",
-      "sublabel": "del correo",
+      "sublabel": "confirmar o descartar",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/sheets/detected-sheet.tsx"
@@ -155,15 +152,18 @@
       ]
     },
     {
-      "id": "calendario",
-      "lane": "calendario",
-      "col": 4,
+      "id": "dia",
+      "lane": "dia",
+      "col": 2,
       "type": "frontend",
-      "label": "Calendario",
-      "sublabel": "calendario",
+      "label": "Hoja del día",
+      "sublabel": "total · cobros · agregar",
       "sources": [
         {
-          "path": "src/modules/finance/subscriptions/screens/subscriptions-calendar-screen.tsx"
+          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/shared/constants/sheet-keys.ts"
         }
       ]
     },
@@ -173,7 +173,7 @@
       "col": 3,
       "type": "frontend",
       "label": "Detalle",
-      "sublabel": "/subscriptions/[id]",
+      "sublabel": "/finance/subscriptions/[id]",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/screens/subscription-detail-screen.tsx"
@@ -185,7 +185,7 @@
       "lane": "detalle",
       "col": 4,
       "type": "frontend",
-      "label": "Editar suscripción",
+      "label": "Alta y edición",
       "sublabel": "hoja con campos",
       "sources": [
         {
@@ -249,45 +249,46 @@
   ],
   "edges": [
     {
-      "id": "tab-lista",
+      "id": "tab-principal",
       "from": "tab-subs",
-      "to": "lista",
+      "to": "principal",
       "variant": "emphasis"
     },
     {
-      "id": "filtros-lista",
-      "from": "filtros",
-      "to": "lista",
-      "label": "acota"
-    },
-    {
-      "id": "lista-alertas",
-      "from": "lista",
+      "id": "principal-alertas",
+      "from": "principal",
       "to": "alertas",
       "label": "avisa"
     },
     {
-      "id": "lista-proximos",
-      "from": "lista",
+      "id": "principal-proximos",
+      "from": "principal",
       "to": "proximos",
       "label": "próximos"
     },
     {
-      "id": "lista-detectados",
-      "from": "lista",
+      "id": "principal-detectados",
+      "from": "principal",
       "to": "detectados"
     },
     {
-      "id": "lista-calendario",
-      "from": "lista",
-      "to": "calendario",
-      "label": "calendario"
+      "id": "principal-dia",
+      "from": "principal",
+      "to": "dia",
+      "label": "toca un día",
+      "variant": "emphasis"
     },
     {
-      "id": "lista-detalle",
-      "from": "lista",
+      "id": "dia-detalle",
+      "from": "dia",
       "to": "detalle",
       "label": "abre"
+    },
+    {
+      "id": "dia-editar",
+      "from": "dia",
+      "to": "editar",
+      "label": "agrega"
     },
     {
       "id": "detalle-editar",
@@ -312,50 +313,53 @@
       "from": "detalle",
       "to": "pausar",
       "label": "pausa",
-      "variant": "security"
+      "variant": "security",
+      "bias": 0.2
     },
     {
       "id": "detalle-cancelar",
       "from": "detalle",
       "to": "cancelar",
       "label": "cancela",
-      "variant": "security"
+      "variant": "security",
+      "bias": 0.8
     }
   ],
   "cards": [
     {
       "dot": "cyan",
-      "title": "Lo que muestra la lista",
+      "title": "En la vista principal",
       "items": [
-        "Cada fila trae monto, frecuencia, próxima fecha y estado",
-        "El héroe abre Alertas, Próximos, Detectados y Calendario",
-        "La búsqueda filtra por nombre y los filtros por estado y frecuencia"
+        "La cabecera muestra el gasto y los cobros del mes elegido, o cada moneda por separado",
+        "El calendario tiene casillas independientes por día; los días de los meses vecinos se ven atenuados",
+        "Los logos son grandes: dos se apilan y más de dos muestran un contador"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Cómo se crea o edita",
+      "title": "La hoja del día",
       "items": [
-        "La hoja pide nombre, monto, moneda, frecuencia y día de cobro",
-        "Los detectados del correo se confirman y pasan a suscripción real",
-        "Archivar un recurrente lo saca de la lista sin borrar su historial"
+        "Al tocar un día se abre su hoja con total, cobros y botón para agregar",
+        "Sin cobros en el día, la hoja muestra el estado vacío",
+        "Agregar abre el alta con esa fecha como primer cobro"
       ]
     },
     {
       "dot": "amber",
-      "title": "Acciones sobre el ciclo",
+      "title": "Debajo del calendario",
       "items": [
-        "Registrar pago escribe un movimiento en el ledger",
-        "Pausar deja la suscripción sin cobros próximos",
-        "Cancelar cierra la suscripción y pide confirmación"
+        "Próximos cobros solo aparece si hay cobros dentro de la ventana de aviso configurada",
+        "La sección usa el mismo rótulo separador de Productos",
+        "Los cobros de la hoja del día abren el detalle de la suscripción"
       ]
     },
     {
       "dot": "slate",
-      "title": "Estados vacíos",
+      "title": "Crear, editar y cerrar",
       "items": [
-        "Sin suscripciones activas, el calendario explica que no hay cobros que repartir",
-        "La lista vacía invita a crear la primera suscripción"
+        "La hoja de alta y edición pide nombre, monto, moneda, frecuencia y día de cobro",
+        "Los detectados del correo se confirman o descartan desde su hoja",
+        "Registrar pago escribe un movimiento; pausar y cancelar piden confirmación"
       ]
     }
   ]

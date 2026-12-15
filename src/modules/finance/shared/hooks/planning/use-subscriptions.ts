@@ -14,8 +14,6 @@ import {
 import type {
   FinanceSubscription,
   FinanceSubscriptionAlert,
-  FinanceSubscriptionBreakdown,
-  FinanceSubscriptionBreakdownAxis,
   FinanceSubscriptionListQuery,
   FinanceSubscriptionPayment,
   FinanceSubscriptionSummary,
@@ -53,23 +51,6 @@ export function useSubscriptionSummary(enabled: boolean) {
     queryFn: () =>
       apiGet<FinanceSubscriptionSummary>(
         API_ENDPOINTS.FINANCE.SUBSCRIPTION_SUMMARY
-      ),
-    enabled,
-  })
-}
-
-export function useSubscriptionsBreakdown(
-  enabled: boolean,
-  by: FinanceSubscriptionBreakdownAxis
-) {
-  return useQuery({
-    queryKey: [...FINANCE_SUBSCRIPTIONS_QUERY_KEY, "breakdown", by],
-    queryFn: () =>
-      apiGet<FinanceSubscriptionBreakdown>(
-        buildFinanceQueryPath({
-          endpoint: API_ENDPOINTS.FINANCE.SUBSCRIPTION_BREAKDOWN,
-          params: { by },
-        })
       ),
     enabled,
   })

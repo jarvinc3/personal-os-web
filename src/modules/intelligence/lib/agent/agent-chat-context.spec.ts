@@ -177,9 +177,9 @@ describe("buildAgentInvocationContext", () => {
     }
   })
 
-  it("does not invent an entity on the subscriptions calendar", () => {
+  it("does not invent an entity on the subscriptions list", () => {
     const context = buildAgentInvocationContext({
-      pathname: "/finance/subscriptions/calendar",
+      pathname: "/finance/subscriptions",
       searchParams: params(),
     })
 

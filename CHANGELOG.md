@@ -2,6 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.124.0] - 2026-12-15
+
+### Agregado
+
+- Al tocar un día del calendario de Suscripciones se abre una hoja con su detalle: total del día, botón para agregar una suscripción con esa fecha como primer cobro y la lista de cobros en cards compactas, o el estado vacío cuando no hay cobros. Debajo del calendario suma Próximos cobros con card compacta (solo cuando hay cobros dentro de la ventana de aviso configurada).
+
+### Cambiado
+
+- La vista principal de Suscripciones reemplaza la lista por el calendario del mes rediseñado: cada día es una casilla independiente redondeada con su número abajo a la derecha, logos de marca más grandes, dos logos apilados cuando hay dos cobros y un logo con contador cuando hay más de dos. La primera y la última semana muestran los días de los meses vecinos atenuados y deshabilitados.
+- La cabecera de Suscripciones sigue el mes elegido en el selector: el hero muestra el gasto y la cantidad de cobros de ese mes (o cada moneda por separado). Se quita el título con mes y año y el subtexto repetido sobre el selector.
+- Las secciones debajo del calendario usan el mismo rótulo separador de Productos.
+- Ajustes de Suscripciones deja de pedir la agrupación de la lista, que ya no existe.
+
+### Eliminado
+
+- La vista secundaria `/finance/subscriptions/calendar`, su atajo Calendario en la cabecera y la lista de suscripciones con sus filtros, búsqueda y hoja de filtros.
+
+### Corregido
+
+- Cerrar con un toque fuera la hoja de un día ya no rompe la pantalla: el segundo argumento de `onOpenChange` del drawer ya no se guarda como `sheetId`.
+- La pantalla de error suma un botón Volver atrás junto a Reintentar.
+
 ## [0.123.1] - 2026-12-14
 
 ### Agregado

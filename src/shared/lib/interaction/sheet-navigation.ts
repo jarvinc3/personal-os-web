@@ -2,6 +2,17 @@ export const SHEET_QUERY_KEY = "sheet"
 export const SHEET_ID_QUERY_KEY = "sheetId"
 
 /**
+ * Id of the sheet passed to `setOpen`. Drawers call `onOpenChange(open, eventDetails)`
+ * through the same prop, so anything that is not a string or null is discarded.
+ */
+export function resolveSheetTargetId(id: unknown): string | null | undefined {
+  if (id === null || typeof id === "string") {
+    return id
+  }
+  return undefined
+}
+
+/**
  * Second parameter for the picker opened from a sheet: it keeps the parent in
  * place, so Back closes only the picker and the form keeps what was written.
  */

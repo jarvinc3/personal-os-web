@@ -15,41 +15,45 @@ import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 
 const DAYS_PER_WEEK = 7
 
-const MONTH_LONG = [
-  "enero",
-  "febrero",
-  "marzo",
-  "abril",
-  "mayo",
-  "junio",
-  "julio",
-  "agosto",
-  "septiembre",
-  "octubre",
-  "noviembre",
-  "diciembre",
+const WEEKDAY_LABELS_MONDAY_FIRST = [
+  "LUN",
+  "MAR",
+  "MIÉ",
+  "JUE",
+  "VIE",
+  "SÁB",
+  "DOM",
 ] as const
 
-/** `Octubre 2026`, the title of the calendar month. */
-export function subscriptionMonthLabel(input: {
-  year: number
-  month: number
-}): string {
-  const name = MONTH_LONG[input.month - 1]
-  if (!name) {
-    throw new Error(`Unknown month: ${input.month}`)
+function weekdayOffset(weekStartsOn: WeekStartsOn): number {
+  if (weekStartsOn === 0) {
+    return 6
   }
-  return `${name.charAt(0).toUpperCase()}${name.slice(1)} ${input.year}`
+  if (weekStartsOn === 6) {
+    return 5
+  }
+  return 0
+}
+
+/** Weekday headers in the order the profile starts the week. */
+export function subscriptionWeekdayLabels(
+  weekStartsOn: WeekStartsOn
+): string[] {
+  const offset = weekdayOffset(weekStartsOn)
+  return [
+    ...WEEKDAY_LABELS_MONDAY_FIRST.slice(offset),
+    ...WEEKDAY_LABELS_MONDAY_FIRST.slice(0, offset),
+  ]
 }
 
 export type SubscriptionCalendarDay = {
   /** ISO date (`YYYY-MM-DD`). */
   date: string
-  /** Day of the month, or null for a padding cell. */
-  dayNumber: number | null
+  /** Day of the month, also painted muted on padding cells. */
+  dayNumber: number
   inMonth: boolean
   isToday: boolean
-  /** Inside the warning window: the day gets a tint. */
+  /** Inside the warning window: the day gets a ring. */
   inWindow: boolean
   charges: FinanceSubscriptionUpcomingCharge[]
 }
@@ -59,7 +63,8 @@ export type SubscriptionCalendarWeek = {
   days: SubscriptionCalendarDay[]
 }
 
-function isoDate(date: Date): string {
+/** ISO date (`YYYY-MM-DD`) of a calendar day. */
+export function subscriptionDateKey(date: Date): string {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, "0")
   const day = String(date.getDate()).padStart(2, "0")
@@ -68,7 +73,7 @@ function isoDate(date: Date): string {
 
 /**
  * Weeks of a month with the charges of each day. Padding cells of the
- * neighbouring months carry a null day number.
+ * neighbouring months keep their day number for depth, without charges.
  */
 export function subscriptionCalendarWeeks(input: {
   year: number
@@ -100,24 +105,41 @@ export function subscriptionCalendarWeeks(input: {
       const inMonth =
         date.getTime() >= monthStart.getTime() &&
         date.getTime() <= monthEnd.getTime()
-      const key = isoDate(date)
+      const key = subscriptionDateKey(date)
       const daysUntilCharge = differenceInCalendarDays(startOfDay(date), today)
       days.push({
         date: key,
-        dayNumber: inMonth ? date.getDate() : null,
+        dayNumber: date.getDate(),
         inMonth,
         isToday: inMonth && daysUntilCharge === 0,
         inWindow:
           inMonth &&
           daysUntilCharge >= 0 &&
           daysUntilCharge <= input.windowDays,
-        charges: byDay.get(key) ?? [],
+        charges: inMonth ? (byDay.get(key) ?? []) : [],
       })
     }
-    weeks.push({ id: isoDate(cursor), days })
+    weeks.push({ id: subscriptionDateKey(cursor), days })
     cursor = addDays(cursor, DAYS_PER_WEEK)
   }
   return weeks
+}
+
+export type SubscriptionDayLogos = {
+  /** One or two logos to paint; with three or more charges only the first. */
+  logos: FinanceSubscriptionUpcomingCharge[]
+  /** Number of charges left out behind the badge. */
+  more: number
+}
+
+/** Logos of a day cell: both for two charges, one plus a counter above two. */
+export function subscriptionDayLogos(
+  charges: readonly FinanceSubscriptionUpcomingCharge[]
+): SubscriptionDayLogos {
+  if (charges.length <= 2) {
+    return { logos: [...charges], more: 0 }
+  }
+  return { logos: [charges[0]!], more: charges.length - 1 }
 }
 
 export type SubscriptionMonthSummary = {
@@ -170,13 +192,48 @@ export function subscriptionChargeSummaryLabel(input: {
   })}`
 }
 
-/** Charges of the month that are still ahead, oldest first. */
-export function subscriptionRestOfMonth(
-  charges: readonly FinanceSubscriptionUpcomingCharge[],
-  today: Date
-): FinanceSubscriptionUpcomingCharge[] {
-  const from = isoDate(startOfDay(today))
-  return charges
-    .filter((charge) => charge.date >= from)
-    .sort((left, right) => left.date.localeCompare(right.date))
+export type SubscriptionCurrencyTotal = {
+  currency: string
+  total: string
+  count: number
+}
+
+/** Charges of the month added per currency; currencies are never converted. */
+export function subscriptionChargesByCurrency(
+  charges: readonly FinanceSubscriptionUpcomingCharge[]
+): SubscriptionCurrencyTotal[] {
+  const byCurrency = new Map<string, FinanceSubscriptionUpcomingCharge[]>()
+  for (const charge of charges) {
+    const existing = byCurrency.get(charge.currency)
+    if (existing) {
+      existing.push(charge)
+      continue
+    }
+    byCurrency.set(charge.currency, [charge])
+  }
+  return [...byCurrency.entries()]
+    .sort(([left], [right]) => left.localeCompare(right))
+    .map(([currency, items]) => ({
+      currency,
+      total: roundDecimal(
+        sumDecimals(items.map((item) => item.amount))
+      ).toFixed(2),
+      count: items.length,
+    }))
+}
+
+export type SubscriptionMonthOverview = {
+  summary: SubscriptionMonthSummary
+  byCurrency: SubscriptionCurrencyTotal[]
+}
+
+/** Totals of one month: overall summary and the split per currency. */
+export function subscriptionMonthOverview(input: {
+  charges: readonly FinanceSubscriptionUpcomingCharge[]
+  baseCurrency: string
+}): SubscriptionMonthOverview {
+  return {
+    summary: subscriptionChargeSummary(input),
+    byCurrency: subscriptionChargesByCurrency(input.charges),
+  }
 }

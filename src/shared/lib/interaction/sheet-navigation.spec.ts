@@ -6,6 +6,7 @@ import {
   readPickerKey,
   resolvePickerNavigation,
   resolveSheetNavigation,
+  resolveSheetTargetId,
 } from "./sheet-navigation.ts"
 
 const path = "/finance/products"
@@ -13,6 +14,15 @@ const path = "/finance/products"
 function params(query = "") {
   return new URLSearchParams(query)
 }
+
+describe("resolveSheetTargetId", () => {
+  it("keeps a string or null id and drops drawer event details", () => {
+    assert.equal(resolveSheetTargetId("2026-12-15"), "2026-12-15")
+    assert.equal(resolveSheetTargetId(null), null)
+    assert.equal(resolveSheetTargetId(undefined), undefined)
+    assert.equal(resolveSheetTargetId({ reason: "outside-press" }), undefined)
+  })
+})
 
 describe("resolveSheetNavigation", () => {
   it("opens the first sheet with push", () => {

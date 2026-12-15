@@ -17,6 +17,8 @@ type BrandLogoProps = {
   name: string
   logoUrl?: string | null
   size?: number
+  /** CSS classes for the box; when set they replace the numeric size. */
+  sizeClassName?: string
   className?: string
 }
 
@@ -24,12 +26,13 @@ export function BrandLogo({
   name,
   logoUrl,
   size = 40,
+  sizeClassName,
   className,
 }: BrandLogoProps) {
   return (
     <Avatar
-      style={{ width: size, height: size }}
-      className={cn("bg-surface", className)}
+      style={sizeClassName ? undefined : { width: size, height: size }}
+      className={cn("bg-surface", sizeClassName, className)}
     >
       {logoUrl ? (
         <AvatarImage

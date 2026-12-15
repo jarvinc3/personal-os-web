@@ -83,6 +83,17 @@ describe("toSubscriptionFormValues", () => {
     assert.equal(draft.sourcePatternId, "pattern-1")
   })
 
+  it("prefills the first charge from a calendar day draft", () => {
+    const values = toSubscriptionFormValues(null, {
+      defaultCurrency: "DOP",
+      draft: { anchorDate: "2026-10-14" },
+    })
+
+    assert.equal(values.anchorDate, "2026-10-14")
+    assert.equal(values.name, "")
+    assert.equal(values.currency, "DOP")
+  })
+
   it("un borrador sin patron deja el campo vacio", () => {
     const values = toSubscriptionFormValues(
       subscription({ sourcePatternId: null }),

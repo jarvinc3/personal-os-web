@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "El módulo de Finanzas completo",
-    "subtitle": "Mapa general: 40 rutas de página, 56 hojas por ruta y 24 capabilities. El detalle de cada vista está en los workflows de sección.",
+    "subtitle": "Mapa general: 39 rutas de página, 56 hojas por ruta y 24 capabilities. El detalle de cada vista está en los workflows de sección.",
     "locale": "es",
     "output": ".archify/architecture-finanzas-atlas-20261213-223100/finanzas-atlas.html",
     "quality_profile": "showcase",
@@ -17,31 +17,55 @@
       {
         "id": "entrada",
         "label": "Cómo se entra",
-        "focus": ["person", "gate", "shell", "movimientos", "productos"],
+        "focus": [
+          "person",
+          "gate",
+          "shell",
+          "movimientos",
+          "productos"
+        ],
         "note": "Sesión, módulo activo y barra de cuatro pestañas."
       },
       {
         "id": "movimientos",
         "label": "Movimientos",
-        "focus": ["movimientos", "hojas", "datos", "api"],
+        "focus": [
+          "movimientos",
+          "hojas",
+          "datos",
+          "api"
+        ],
         "note": "Lista, detalle, alta y transferencias con sus hojas."
       },
       {
         "id": "productos",
         "label": "Productos",
-        "focus": ["productos", "hojas", "datos"],
+        "focus": [
+          "productos",
+          "hojas",
+          "datos"
+        ],
         "note": "Instituciones, cuentas, tarjetas, patrimonio y catálogos."
       },
       {
         "id": "planificacion",
         "label": "Planificación y suscripciones",
-        "focus": ["planificacion", "suscripciones", "hojas"],
+        "focus": [
+          "planificacion",
+          "suscripciones",
+          "hojas"
+        ],
         "note": "Cuatro pestañas de planificación y el ciclo de suscripciones."
       },
       {
         "id": "ajustes",
         "label": "Ajustes y datos",
-        "focus": ["ajustes", "datos", "api", "back"],
+        "focus": [
+          "ajustes",
+          "datos",
+          "api",
+          "back"
+        ],
         "note": "Moneda principal, formato y de dónde salen los datos."
       }
     ]
@@ -53,10 +77,20 @@
       "label": "Persona",
       "sublabel": "con sesión iniciada",
       "icon": "person",
-      "pos": [40, 40],
-      "size": [150, 60],
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        150,
+        60
+      ],
       "sources": [
-        { "path": "app/(app)/finance/page.tsx", "line": 1, "end_line": 7 }
+        {
+          "path": "app/(app)/finance/page.tsx",
+          "line": 1,
+          "end_line": 7
+        }
       ]
     },
     {
@@ -64,11 +98,25 @@
       "type": "frontend",
       "label": "FinanceGate",
       "sublabel": "sesión + módulo activo",
-      "pos": [250, 40],
-      "size": [240, 64],
+      "pos": [
+        250,
+        40
+      ],
+      "size": [
+        240,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/layout/finance-gate.tsx", "line": 1, "end_line": 60 },
-        { "path": "src/modules/finance/shared/hooks/query/use-finance-enabled.ts", "line": 1, "end_line": 16 }
+        {
+          "path": "src/modules/finance/layout/finance-gate.tsx",
+          "line": 1,
+          "end_line": 60
+        },
+        {
+          "path": "src/modules/finance/shared/hooks/query/use-finance-enabled.ts",
+          "line": 1,
+          "end_line": 16
+        }
       ]
     },
     {
@@ -76,11 +124,25 @@
       "type": "frontend",
       "label": "Shell de Finanzas",
       "sublabel": "layout · cabecera · tab bar",
-      "pos": [560, 40],
-      "size": [260, 60],
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        260,
+        60
+      ],
       "sources": [
-        { "path": "src/modules/finance/shared/components/layout/layout.tsx", "line": 1, "end_line": 61 },
-        { "path": "src/modules/finance/shared/constants/nav.ts", "line": 1, "end_line": 44 }
+        {
+          "path": "src/modules/finance/shared/components/layout/layout.tsx",
+          "line": 1,
+          "end_line": 61
+        },
+        {
+          "path": "src/modules/finance/shared/constants/nav.ts",
+          "line": 1,
+          "end_line": 44
+        }
       ]
     },
     {
@@ -88,11 +150,25 @@
       "type": "frontend",
       "label": "Inicio y estadísticas",
       "sublabel": "/finance · /overview · /statistics",
-      "pos": [40, 170],
-      "size": [250, 64],
+      "pos": [
+        40,
+        170
+      ],
+      "size": [
+        250,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/dashboard/components/home-weekly-summary.tsx", "line": 1, "end_line": 59 },
-        { "path": "app/(app)/finance/statistics/page.tsx", "line": 1, "end_line": 7 }
+        {
+          "path": "src/modules/finance/dashboard/components/home-weekly-summary.tsx",
+          "line": 1,
+          "end_line": 59
+        },
+        {
+          "path": "app/(app)/finance/statistics/page.tsx",
+          "line": 1,
+          "end_line": 7
+        }
       ]
     },
     {
@@ -100,11 +176,25 @@
       "type": "frontend",
       "label": "Movimientos",
       "sublabel": "lista · detalle · alta · transferencias",
-      "pos": [330, 170],
-      "size": [250, 64],
+      "pos": [
+        330,
+        170
+      ],
+      "size": [
+        250,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx", "line": 1, "end_line": 60 },
-        { "path": "app/(app)/finance/transactions/page.tsx", "line": 1, "end_line": 12 }
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx",
+          "line": 1,
+          "end_line": 60
+        },
+        {
+          "path": "app/(app)/finance/transactions/page.tsx",
+          "line": 1,
+          "end_line": 12
+        }
       ]
     },
     {
@@ -112,11 +202,25 @@
       "type": "frontend",
       "label": "Productos y catálogos",
       "sublabel": "instituciones · cuentas · tarjetas",
-      "pos": [620, 170],
-      "size": [250, 64],
+      "pos": [
+        620,
+        170
+      ],
+      "size": [
+        250,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/products/screens/products-screen.tsx", "line": 1, "end_line": 25 },
-        { "path": "src/modules/finance/catalog/components/account-sheet.tsx", "line": 1, "end_line": 60 }
+        {
+          "path": "src/modules/finance/products/screens/products-screen.tsx",
+          "line": 1,
+          "end_line": 25
+        },
+        {
+          "path": "src/modules/finance/catalog/components/account-sheet.tsx",
+          "line": 1,
+          "end_line": 60
+        }
       ]
     },
     {
@@ -124,22 +228,46 @@
       "type": "frontend",
       "label": "Planificación",
       "sublabel": "presupuestos · metas · cobros · préstamos",
-      "pos": [910, 170],
-      "size": [250, 64],
+      "pos": [
+        910,
+        170
+      ],
+      "size": [
+        250,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/planning/components/planning-list.tsx", "line": 1, "end_line": 60 },
-        { "path": "src/modules/finance/planning/lib/planning-tabs.ts", "line": 1, "end_line": 65 }
+        {
+          "path": "src/modules/finance/planning/components/planning-list.tsx",
+          "line": 1,
+          "end_line": 60
+        },
+        {
+          "path": "src/modules/finance/planning/lib/planning-tabs.ts",
+          "line": 1,
+          "end_line": 65
+        }
       ]
     },
     {
       "id": "suscripciones",
       "type": "frontend",
       "label": "Suscripciones",
-      "sublabel": "lista · calendario · detalle",
-      "pos": [1200, 170],
-      "size": [250, 64],
+      "sublabel": "calendario · día · detalle",
+      "pos": [
+        1200,
+        170
+      ],
+      "size": [
+        250,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx", "line": 1, "end_line": 60 }
+        {
+          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx",
+          "line": 1,
+          "end_line": 60
+        }
       ]
     },
     {
@@ -148,10 +276,20 @@
       "label": "Hojas, diálogos y selectores",
       "sublabel": "56 claves de hoja: alta y edición por ruta (?sheet=), selectores anidados (?picker=), confirmaciones sin ruta",
       "icon": "none",
-      "pos": [40, 300],
-      "size": [1410, 64],
+      "pos": [
+        40,
+        300
+      ],
+      "size": [
+        1410,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/shared/constants/sheet-keys.ts", "line": 1, "end_line": 61 }
+        {
+          "path": "src/modules/finance/shared/constants/sheet-keys.ts",
+          "line": 1,
+          "end_line": 61
+        }
       ]
     },
     {
@@ -159,11 +297,25 @@
       "type": "frontend",
       "label": "Capa de datos de Finanzas",
       "sublabel": "un hook de react-query por capability · display { currency, showCents, compactNumbers }",
-      "pos": [40, 430],
-      "size": [1410, 64],
+      "pos": [
+        40,
+        430
+      ],
+      "size": [
+        1410,
+        64
+      ],
       "sources": [
-        { "path": "src/modules/finance/shared/hooks/query/use-finance-enabled.ts", "line": 1, "end_line": 16 },
-        { "path": "src/modules/finance/shared/lib/query/finance-prefetch.ts", "line": 1, "end_line": 76 }
+        {
+          "path": "src/modules/finance/shared/hooks/query/use-finance-enabled.ts",
+          "line": 1,
+          "end_line": 16
+        },
+        {
+          "path": "src/modules/finance/shared/lib/query/finance-prefetch.ts",
+          "line": 1,
+          "end_line": 76
+        }
       ]
     },
     {
@@ -171,11 +323,25 @@
       "type": "frontend",
       "label": "Ajustes de Finanzas",
       "sublabel": "/settings/finance · monedas y formato",
-      "pos": [40, 560],
-      "size": [300, 60],
+      "pos": [
+        40,
+        560
+      ],
+      "size": [
+        300,
+        60
+      ],
       "sources": [
-        { "path": "src/modules/finance/settings/screens/finance-module-settings-screen.tsx", "line": 1, "end_line": 30 },
-        { "path": "app/(app)/settings/finance/currencies/page.tsx", "line": 1, "end_line": 11 }
+        {
+          "path": "src/modules/finance/settings/screens/finance-module-settings-screen.tsx",
+          "line": 1,
+          "end_line": 30
+        },
+        {
+          "path": "app/(app)/settings/finance/currencies/page.tsx",
+          "line": 1,
+          "end_line": 11
+        }
       ]
     },
     {
@@ -183,11 +349,25 @@
       "type": "frontend",
       "label": "Cliente HTTP",
       "sublabel": "envelope { data, meta } · ApiError · 401",
-      "pos": [400, 560],
-      "size": [300, 60],
+      "pos": [
+        400,
+        560
+      ],
+      "size": [
+        300,
+        60
+      ],
       "sources": [
-        { "path": "src/config/api-client.request.ts", "line": 150, "end_line": 200 },
-        { "path": "src/shared/constants/api-endpoints.ts", "line": 1, "end_line": 20 }
+        {
+          "path": "src/config/api-client.request.ts",
+          "line": 150,
+          "end_line": 200
+        },
+        {
+          "path": "src/shared/constants/api-endpoints.ts",
+          "line": 1,
+          "end_line": 20
+        }
       ]
     },
     {
@@ -195,38 +375,133 @@
       "type": "backend",
       "label": "API de Finanzas",
       "sublabel": "personal-os-back: ledger, estados de cuenta, conciliación y análisis",
-      "pos": [760, 560],
-      "size": [690, 60],
+      "pos": [
+        760,
+        560
+      ],
+      "size": [
+        690,
+        60
+      ],
       "sources": [
-        { "path": "src/shared/constants/api-endpoints.ts", "line": 1, "end_line": 20 }
+        {
+          "path": "src/shared/constants/api-endpoints.ts",
+          "line": 1,
+          "end_line": 20
+        }
       ]
     }
   ],
   "connections": [
-    { "id": "entra", "from": "person", "to": "gate", "label": "abre", "variant": "emphasis" },
-    { "id": "monta", "from": "gate", "to": "shell", "label": "módulo activo" },
-    { "id": "tab-inicio", "from": "shell", "to": "inicio" },
-    { "id": "tab-mov", "from": "shell", "to": "movimientos" },
-    { "id": "tab-prod", "from": "shell", "to": "productos" },
-    { "id": "tab-plan", "from": "shell", "to": "planificacion" },
-    { "id": "tab-subs", "from": "shell", "to": "suscripciones" },
-    { "id": "mov-hoja", "from": "movimientos", "to": "hojas", "label": "hoja", "variant": "default", "fromSide": "bottom", "toSide": "top" },
-    { "id": "prod-hoja", "from": "productos", "to": "hojas", "label": "hoja", "fromSide": "bottom", "toSide": "top" },
-    { "id": "plan-hoja", "from": "planificacion", "to": "hojas", "label": "hoja", "fromSide": "bottom", "toSide": "top" },
-    { "id": "subs-hoja", "from": "suscripciones", "to": "hojas", "label": "hoja", "fromSide": "bottom", "toSide": "top" },
-    { "id": "hoja-datos", "from": "hojas", "to": "datos", "label": "hook por capability", "variant": "dashed" },
-    { "id": "ajustes-datos", "from": "ajustes", "to": "datos", "label": "config", "fromSide": "left", "toSide": "left" },
-    { "id": "datos-api", "from": "datos", "to": "api", "label": "petición", "variant": "emphasis" },
-    { "id": "api-back", "from": "api", "to": "back", "label": "REST", "variant": "emphasis" }
+    {
+      "id": "entra",
+      "from": "person",
+      "to": "gate",
+      "label": "abre",
+      "variant": "emphasis"
+    },
+    {
+      "id": "monta",
+      "from": "gate",
+      "to": "shell",
+      "label": "módulo activo"
+    },
+    {
+      "id": "tab-inicio",
+      "from": "shell",
+      "to": "inicio"
+    },
+    {
+      "id": "tab-mov",
+      "from": "shell",
+      "to": "movimientos"
+    },
+    {
+      "id": "tab-prod",
+      "from": "shell",
+      "to": "productos"
+    },
+    {
+      "id": "tab-plan",
+      "from": "shell",
+      "to": "planificacion"
+    },
+    {
+      "id": "tab-subs",
+      "from": "shell",
+      "to": "suscripciones"
+    },
+    {
+      "id": "mov-hoja",
+      "from": "movimientos",
+      "to": "hojas",
+      "label": "hoja",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "prod-hoja",
+      "from": "productos",
+      "to": "hojas",
+      "label": "hoja",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "plan-hoja",
+      "from": "planificacion",
+      "to": "hojas",
+      "label": "hoja",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "subs-hoja",
+      "from": "suscripciones",
+      "to": "hojas",
+      "label": "hoja",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "hoja-datos",
+      "from": "hojas",
+      "to": "datos",
+      "label": "hook por capability",
+      "variant": "dashed"
+    },
+    {
+      "id": "ajustes-datos",
+      "from": "ajustes",
+      "to": "datos",
+      "label": "config",
+      "fromSide": "left",
+      "toSide": "left"
+    },
+    {
+      "id": "datos-api",
+      "from": "datos",
+      "to": "api",
+      "label": "petición",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-back",
+      "from": "api",
+      "to": "back",
+      "label": "REST",
+      "variant": "emphasis"
+    }
   ],
   "cards": [
     {
       "dot": "cyan",
       "title": "Cuánto hay en la sección",
       "items": [
-        "40 rutas de página: 38 bajo /finance y 2 bajo /settings/finance",
-        "37 screens y 24 capabilities, cada una con su index.ts",
-        "56 claves de hoja en sheet-keys.ts: alta, edición, opciones, filtros y confirmaciones"
+        "39 rutas de página: 37 bajo /finance y 2 bajo /settings/finance",
+        "36 screens y 24 capabilities, cada una con su index.ts",
+        "56 claves de hoja en sheet-keys.ts: alta, edición, opciones, día y confirmaciones"
       ]
     },
     {

@@ -1,0 +1,124 @@
+"use client"
+
+import { XIcon } from "lucide-react"
+import { parseISO } from "date-fns"
+
+import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
+import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import { SubscriptionDayContent } from "@/src/modules/finance/subscriptions/components/sheets/subscription-day-content"
+import {
+  subscriptionChargeSummary,
+  subscriptionChargeSummaryLabel,
+  subscriptionDateKey,
+} from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
+import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
+import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
+import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
+import { formatDayHeaderLabel } from "@/src/shared/lib/format/date-format"
+
+type SubscriptionDaySheetProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  date: string | null
+  isEnabled: boolean
+  display: FinanceMoneyDisplay
+  today: Date
+  windowDays: number
+  onAdd: (date: string) => void
+}
+
+export function SubscriptionDaySheet({
+  open,
+  onOpenChange,
+  date,
+  isEnabled,
+  display,
+  today,
+  windowDays,
+  onAdd,
+}: SubscriptionDaySheetProps) {
+  const selectedDate =
+    typeof date === "string" && date ? date : subscriptionDateKey(today)
+  const query = useSubscriptionsUpcoming(isEnabled && open, {
+    from: selectedDate,
+    to: selectedDate,
+  })
+  const charges = query.data?.items ?? []
+  const summary = subscriptionChargeSummary({
+    charges,
+    baseCurrency: display.currency,
+  })
+  const totalLabel =
+    summary.total === null
+      ? null
+      : formatFinanceMoney(summary.total, {
+          ...display,
+          currency: summary.currency,
+        })
+  const description = query.data
+    ? subscriptionChargeSummaryLabel({
+        summary,
+        showCents: display.showCents,
+        locale: display.locale,
+      })
+    : undefined
+
+  return (
+    <Drawer open={open} onOpenChange={onOpenChange}>
+      <DrawerContent>
+        <SheetHeader
+          title={formatDayHeaderLabel(parseISO(selectedDate), display.locale)}
+          description={description}
+        />
+        <SheetBody>
+          {query.isError ? (
+            <ErrorState
+              message={financeErrorMessage(query.error)}
+              onRetry={() => void query.refetch()}
+              isRetrying={query.isFetching}
+            />
+          ) : null}
+          {query.isPending && !query.data ? (
+            <div className="flex flex-col gap-2" aria-hidden>
+              <Skeleton className="h-16 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-xl" />
+            </div>
+          ) : null}
+          {query.data ? (
+            <SubscriptionDayContent
+              charges={charges}
+              summary={summary}
+              totalLabel={totalLabel}
+              display={display}
+              today={today}
+              windowDays={windowDays}
+              onAdd={() => onAdd(selectedDate)}
+            />
+          ) : null}
+        </SheetBody>
+        <DrawerFooter className={SHEET_FOOTER_CLASS}>
+          <Button
+            type="button"
+            variant="outline"
+            className="flex-1"
+            onClick={() => onOpenChange(false)}
+          >
+            <XIcon className="size-4 shrink-0" aria-hidden />
+            Cerrar
+          </Button>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}

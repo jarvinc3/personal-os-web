@@ -4,11 +4,12 @@ import { ReceiptTextIcon } from "lucide-react"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { SubscriptionFiltersSheet } from "@/src/modules/finance/subscriptions/components/list/subscription-filters-sheet"
+import { CalendarUpcomingSection } from "@/src/modules/finance/subscriptions/components/calendar/calendar-upcoming-section"
+import { SubscriptionsCalendarPanel } from "@/src/modules/finance/subscriptions/components/calendar/subscriptions-calendar-panel"
 import { SubscriptionsHero } from "@/src/modules/finance/subscriptions/components/list/subscriptions-hero"
-import { SubscriptionsList } from "@/src/modules/finance/subscriptions/components/list/subscriptions-list"
 import { AlertsSheet } from "@/src/modules/finance/subscriptions/components/sheets/alerts-sheet"
 import { DetectedSheet } from "@/src/modules/finance/subscriptions/components/sheets/detected-sheet"
+import { SubscriptionDaySheet } from "@/src/modules/finance/subscriptions/components/sheets/subscription-day-sheet"
 import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/sheets/subscription-sheet"
 import { UpcomingSheet } from "@/src/modules/finance/subscriptions/components/sheets/upcoming-sheet"
 import { useSubscriptionsScreen } from "@/src/modules/finance/subscriptions/hooks/use-subscriptions-screen"
@@ -25,18 +26,15 @@ export function SubscriptionsScreen() {
 
 function SubscriptionsScreenBody() {
   const screen = useSubscriptionsScreen()
-  const { summaryQuery, summary, display } = screen
+  const { summaryQuery, display, calendar } = screen
 
   return (
     <div className="flex flex-col gap-5">
       <SubscriptionsHero
-        monthlyCost={summary?.monthlyCost ?? "0"}
-        annualCost={summary?.annualCost ?? "0"}
-        activeCount={summary?.activeCount ?? 0}
-        byCurrency={summary?.byCurrency ?? []}
-        baseCurrency={summary?.baseCurrency ?? display.currency}
+        month={calendar.monthOverview}
+        baseCurrency={display.currency}
         badges={screen.badges}
-        loading={summaryQuery.isPending && !summary}
+        loading={calendar.chargesQuery.isPending && !calendar.chargesQuery.data}
         onUpcoming={() => screen.upcomingSheet.setOpen(true)}
         onAlerts={() => screen.alertsSheet.setOpen(true)}
         onDetected={() => screen.detectedSheet.setOpen(true)}
@@ -50,15 +48,19 @@ function SubscriptionsScreenBody() {
         />
       ) : null}
 
-      <SubscriptionsList
+      <SubscriptionsCalendarPanel
+        calendar={calendar}
+        display={display}
+        weekStartsOn={screen.weekStartsOn}
+        selectedDate={screen.daySheet.open ? screen.daySheet.sheetId : null}
+        onSelectDay={(date) => screen.daySheet.setOpen(true, date)}
+      />
+
+      <CalendarUpcomingSection
         isEnabled={screen.isEnabled}
-        filters={screen.filters}
-        onChange={screen.applyFilters}
         display={display}
         today={screen.today}
         windowDays={screen.windowDays}
-        groupBy={screen.config.subscriptions.groupBy}
-        onOpenFilters={() => screen.filtersSheet.setOpen(true)}
       />
 
       <ExpandableFab
@@ -68,15 +70,27 @@ function SubscriptionsScreenBody() {
             icon: <ReceiptTextIcon className="size-5" aria-hidden />,
             label: "Añadir suscripción",
             color: "bg-blue-500",
-            onClick: () => screen.subscriptionSheet.setOpen(true, null),
+            onClick: () => screen.openNewSubscription(),
           },
         ]}
+      />
+
+      <SubscriptionDaySheet
+        open={screen.daySheet.open}
+        onOpenChange={(open) => screen.daySheet.setOpen(open)}
+        date={screen.daySheet.sheetId}
+        isEnabled={screen.isEnabled}
+        display={display}
+        today={screen.today}
+        windowDays={screen.windowDays}
+        onAdd={screen.openNewSubscription}
       />
 
       <SubscriptionSheet
         open={screen.subscriptionSheet.open}
         onOpenChange={screen.subscriptionSheet.setOpen}
         subscription={null}
+        draft={screen.subscriptionDraft}
         display={display}
       />
 
@@ -102,15 +116,6 @@ function SubscriptionsScreenBody() {
         open={screen.detectedSheet.open}
         onOpenChange={screen.detectedSheet.setOpen}
         isEnabled={screen.isEnabled}
-        display={display}
-      />
-
-      <SubscriptionFiltersSheet
-        open={screen.filtersSheet.open}
-        onOpenChange={screen.filtersSheet.setOpen}
-        isEnabled={screen.isEnabled}
-        filters={screen.filters}
-        onChange={screen.applyFilters}
         display={display}
       />
     </div>

@@ -45,7 +45,7 @@ export const FINANCE_SHEET_KEYS = {
   subscriptionUpcoming: "subscription-upcoming-sheet",
   subscriptionAlerts: "subscription-alerts-sheet",
   subscriptionDetected: "subscription-detected-sheet",
-  subscriptionFilters: "subscription-filters-sheet",
+  subscriptionDay: "subscription-day-sheet",
   proposalFilters: "product-proposal-filters-sheet",
   changeBaseCurrency: "change-base-currency-sheet",
   addCurrency: "add-currency-sheet",

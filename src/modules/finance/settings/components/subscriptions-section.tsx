@@ -5,14 +5,7 @@ import {
   SummarySection,
 } from "@/src/shared/components/data-display/summary"
 import { getModule } from "@/src/shared/constants/module-registry"
-import {
-  BellRing,
-  List,
-  Repeat,
-  SlidersHorizontal,
-  Store,
-  Tags,
-} from "lucide-react"
+import { BellRing, Repeat, SlidersHorizontal } from "lucide-react"
 import { Controller, type Control } from "react-hook-form"
 import type { FinanceModuleFormValues } from "@/src/modules/finance/settings/lib/finance-module-form"
 
@@ -24,12 +17,6 @@ const REMINDER_DAY_PRESETS = [
   { value: "5", label: "5 días", icon: BellRing },
   { value: "7", label: "7 días", icon: BellRing },
   { value: "10", label: "10 días", icon: BellRing },
-] as const
-
-const GROUP_BY_OPTIONS = [
-  { value: "none", label: "Ninguna", icon: List },
-  { value: "category", label: "Categoría", icon: Tags },
-  { value: "provider", label: "Proveedor", icon: Store },
 ] as const
 
 export function SubscriptionsSection({
@@ -84,21 +71,6 @@ export function SubscriptionsSection({
               </>
             )
           }}
-        />
-      </SummaryGroup>
-      <SummaryGroup title="Agrupación de la lista">
-        <Controller
-          control={control}
-          name="subscriptionGroupBy"
-          render={({ field }) => (
-            <ChoiceGrid
-              ariaLabel="Agrupación de la lista"
-              accentColor={MODULE_ACCENT}
-              value={field.value}
-              onValueChange={field.onChange}
-              options={GROUP_BY_OPTIONS}
-            />
-          )}
         />
       </SummaryGroup>
     </SummarySection>

@@ -4,10 +4,12 @@ import { describe, it } from "node:test"
 import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities.types"
 import {
   subscriptionCalendarWeeks,
-  subscriptionMonthLabel,
   subscriptionChargeSummary,
   subscriptionChargeSummaryLabel,
-  subscriptionRestOfMonth,
+  subscriptionChargesByCurrency,
+  subscriptionDayLogos,
+  subscriptionMonthOverview,
+  subscriptionWeekdayLabels,
 } from "./subscription-calendar.ts"
 
 function charge(
@@ -28,24 +30,19 @@ function charge(
   }
 }
 
-describe("subscriptionMonthLabel", () => {
-  it("writes the month in Spanish", () => {
-    assert.equal(
-      subscriptionMonthLabel({ year: 2026, month: 10 }),
-      "Octubre 2026"
-    )
-    assert.equal(subscriptionMonthLabel({ year: 2026, month: 1 }), "Enero 2026")
-  })
-
-  it("fails on a month that does not exist", () => {
-    assert.throws(
-      () => subscriptionMonthLabel({ year: 2026, month: 13 }),
-      /Unknown month: 13/
-    )
-    assert.throws(
-      () => subscriptionMonthLabel({ year: 2026, month: 0 }),
-      /Unknown month: 0/
-    )
+describe("subscriptionWeekdayLabels", () => {
+  it("orders the weekdays from the profile preference", () => {
+    assert.deepEqual(subscriptionWeekdayLabels(1), [
+      "LUN",
+      "MAR",
+      "MIÉ",
+      "JUE",
+      "VIE",
+      "SÁB",
+      "DOM",
+    ])
+    assert.equal(subscriptionWeekdayLabels(0)[0], "DOM")
+    assert.equal(subscriptionWeekdayLabels(6)[0], "SÁB")
   })
 })
 
@@ -61,7 +58,9 @@ describe("subscriptionCalendarWeeks", () => {
     })
 
     assert.equal(weeks.length, 5)
-    assert.equal(weeks[0]?.days[0]?.dayNumber, null)
+    assert.equal(weeks[0]?.days[0]?.dayNumber, 28)
+    assert.equal(weeks[0]?.days[0]?.inMonth, false)
+    assert.equal(weeks[0]?.days[0]?.charges.length, 0)
     assert.equal(weeks[0]?.days[3]?.dayNumber, 1)
     const fourteenth = weeks[2]?.days[2]
     assert.equal(fourteenth?.date, "2026-10-14")
@@ -72,7 +71,7 @@ describe("subscriptionCalendarWeeks", () => {
     assert.equal(twentieth?.inWindow, false)
   })
 
-  it("drops the days of the next month from the grid", () => {
+  it("keeps the days of the neighbouring months as padding cells", () => {
     const weeks = subscriptionCalendarWeeks({
       year: 2026,
       month: 10,
@@ -83,17 +82,10 @@ describe("subscriptionCalendarWeeks", () => {
     })
     const days = weeks.flatMap((week) => week.days)
     assert.equal(days.filter((day) => day.inMonth).length, 31)
-    assert.equal(days.filter((day) => day.dayNumber === null).length, 4)
-  })
-})
-
-describe("subscriptionChargeSummary", () => {
-  it("adds the charges of one currency", () => {
-    const summary = subscriptionChargeSummary({
-      charges: [charge("2026-10-14"), charge("2026-10-15")],
-      baseCurrency: "DOP",
-    })
-    assert.deepEqual(summary, { count: 2, total: "200.00", currency: "DOP" })
+    assert.deepEqual(
+      days.filter((day) => !day.inMonth).map((day) => day.dayNumber),
+      [28, 29, 30, 1]
+    )
   })
 
   it("dos cobros el mismo dia caen en la misma celda", () => {
@@ -106,12 +98,78 @@ describe("subscriptionChargeSummary", () => {
       month: 10,
       today: new Date(2026, 9, 1),
       weekStartsOn: 1,
-      baseCurrency: "DOP",
+      windowDays: 5,
     })
     const days = weeks.flatMap((week) => week.days)
     const day = days.find((entry) => entry.date === "2026-10-14")
 
     assert.equal(day?.charges.length, 2)
+  })
+})
+
+describe("subscriptionDayLogos", () => {
+  it("shows one logo for one charge and both when stacked", () => {
+    assert.equal(subscriptionDayLogos([charge("2026-10-14")]).logos.length, 1)
+    const pair = subscriptionDayLogos([
+      charge("2026-10-14"),
+      charge("2026-10-14", { subscriptionId: "sub-2" }),
+    ])
+    assert.equal(pair.logos.length, 2)
+    assert.equal(pair.more, 0)
+  })
+
+  it("shows the first logo and counts the rest when there are more than two", () => {
+    const overflow = subscriptionDayLogos([
+      charge("2026-10-14"),
+      charge("2026-10-14", { subscriptionId: "sub-2" }),
+      charge("2026-10-14", { subscriptionId: "sub-3" }),
+      charge("2026-10-14", { subscriptionId: "sub-4" }),
+    ])
+
+    assert.equal(overflow.logos.length, 1)
+    assert.equal(overflow.more, 3)
+  })
+})
+
+describe("subscriptionChargesByCurrency", () => {
+  it("adds the month per currency without converting", () => {
+    assert.deepEqual(
+      subscriptionChargesByCurrency([
+        charge("2026-10-14", { amount: "100.00" }),
+        charge("2026-10-15", { amount: "50.00" }),
+        charge("2026-10-16", { currency: "USD", amount: "10.00" }),
+      ]),
+      [
+        { currency: "DOP", total: "150.00", count: 2 },
+        { currency: "USD", total: "10.00", count: 1 },
+      ]
+    )
+  })
+})
+
+describe("subscriptionMonthOverview", () => {
+  it("combines the month summary with the split per currency", () => {
+    const overview = subscriptionMonthOverview({
+      charges: [
+        charge("2026-10-14", { amount: "100.00" }),
+        charge("2026-10-15", { currency: "USD", amount: "10.00" }),
+      ],
+      baseCurrency: "DOP",
+    })
+
+    assert.equal(overview.summary.count, 2)
+    assert.equal(overview.summary.total, null)
+    assert.equal(overview.byCurrency.length, 2)
+  })
+})
+
+describe("subscriptionChargeSummary", () => {
+  it("adds the charges of one currency", () => {
+    const summary = subscriptionChargeSummary({
+      charges: [charge("2026-10-14"), charge("2026-10-15")],
+      baseCurrency: "DOP",
+    })
+    assert.deepEqual(summary, { count: 2, total: "200.00", currency: "DOP" })
   })
 
   it("un mes sin cobros queda en cero", () => {
@@ -165,19 +223,6 @@ describe("subscriptionChargeSummary", () => {
         locale: "es-DO",
       }),
       "1 cobro · DOP $100"
-    )
-  })
-})
-
-describe("subscriptionRestOfMonth", () => {
-  it("keeps the charges from today on, oldest first", () => {
-    const rest = subscriptionRestOfMonth(
-      [charge("2026-10-22"), charge("2026-10-10"), charge("2026-10-14")],
-      new Date(2026, 9, 14)
-    )
-    assert.deepEqual(
-      rest.map((item) => item.date),
-      ["2026-10-14", "2026-10-22"]
     )
   })
 })

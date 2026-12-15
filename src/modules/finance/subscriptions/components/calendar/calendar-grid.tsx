@@ -1,77 +1,51 @@
 "use client"
 
-import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
+import { CalendarDayCell } from "@/src/modules/finance/subscriptions/components/calendar/calendar-day-cell"
 import type { SubscriptionCalendarWeek } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
-import { cn } from "@/src/shared/lib/utils"
-
-const WEEKDAY_INITIALS = ["L", "M", "X", "J", "V", "S", "D"] as const
+import { subscriptionWeekdayLabels } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
+import type { WeekStartsOn } from "@/src/modules/settings/types/profile.types"
 
 type CalendarGridProps = {
-  weeks: SubscriptionCalendarWeek[]
-  windowDays: number
+  weeks: readonly SubscriptionCalendarWeek[]
+  weekStartsOn: WeekStartsOn
+  selectedDate: string | null
+  onSelectDay: (date: string) => void
+  locale: string
 }
 
-export function CalendarGrid({ weeks, windowDays }: CalendarGridProps) {
+export function CalendarGrid({
+  weeks,
+  weekStartsOn,
+  selectedDate,
+  onSelectDay,
+  locale,
+}: CalendarGridProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card p-3">
-      <div className="grid grid-cols-7 gap-1 pb-2">
-        {WEEKDAY_INITIALS.map((initial) => (
+    <div className="flex flex-col gap-1.5">
+      <div className="grid grid-cols-7 gap-1.5">
+        {subscriptionWeekdayLabels(weekStartsOn).map((label) => (
           <span
-            key={initial}
-            className="text-center text-xs text-muted-foreground"
+            key={label}
+            className="rounded-full bg-muted px-1 py-1.5 text-center text-[10px] font-semibold tracking-wide text-muted-foreground uppercase"
           >
-            {initial}
+            {label}
           </span>
         ))}
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1.5">
         {weeks.map((week) => (
-          <div key={week.id} className="grid grid-cols-7 gap-1">
+          <div key={week.id} className="grid grid-cols-7 gap-1.5">
             {week.days.map((day) => (
-              <div
+              <CalendarDayCell
                 key={day.date}
-                className={cn(
-                  "flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-xs",
-                  day.isToday && "bg-primary/15",
-                  !day.isToday && day.inWindow && "bg-warning/15"
-                )}
-              >
-                {day.dayNumber === null ? null : (
-                  <>
-                    <span
-                      className={cn(
-                        "tabular-nums",
-                        day.isToday && "font-semibold text-primary"
-                      )}
-                    >
-                      {day.dayNumber}
-                    </span>
-                    <span className="flex gap-0.5">
-                      {day.charges.slice(0, 2).map((charge) => (
-                        <BrandLogo
-                          key={charge.id}
-                          name={charge.name}
-                          logoUrl={charge.logoUrl}
-                          size={14}
-                        />
-                      ))}
-                    </span>
-                  </>
-                )}
-              </div>
+                day={day}
+                selected={selectedDate === day.date}
+                locale={locale}
+                onSelect={() => onSelectDay(day.date)}
+              />
             ))}
           </div>
         ))}
-      </div>
-      <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
-        <span className="flex items-center gap-1">
-          <span className="size-3 rounded-full bg-primary" aria-hidden />
-          Hoy
-        </span>
-        <span className="flex items-center gap-1">
-          <span className="size-3 rounded-full bg-warning/40" aria-hidden />
-          Ventana de aviso ({windowDays} días)
-        </span>
       </div>
     </div>
   )

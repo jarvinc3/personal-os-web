@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  CalendarDaysIcon,
   ClockIcon,
   InboxIcon,
   RepeatIcon,
@@ -16,17 +15,13 @@ import { FinanceHeroHeading } from "@/src/modules/finance/shared/components/layo
 import { FinanceHeroShortcut } from "@/src/modules/finance/shared/components/layout/finance-hero-shortcut"
 import { FinanceHeroTotal } from "@/src/modules/finance/shared/components/layout/finance-hero-total"
 import { SubscriptionsHeroCurrencies } from "@/src/modules/finance/subscriptions/components/list/subscriptions-hero-currencies"
+import type { SubscriptionMonthOverview } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import type { SubscriptionShortcutBadges } from "@/src/modules/finance/subscriptions/lib/subscription-display"
-import type { FinanceSubscriptionCurrencyCost } from "@/src/modules/finance/shared/types/entities.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 
 type SubscriptionsHeroProps = {
-  monthlyCost: string
-  annualCost: string
-  activeCount: number
-  byCurrency: readonly FinanceSubscriptionCurrencyCost[]
+  month: SubscriptionMonthOverview | null
   baseCurrency: string
   badges: SubscriptionShortcutBadges
   loading: boolean
@@ -35,15 +30,29 @@ type SubscriptionsHeroProps = {
   onDetected: () => void
 }
 
+function heroSubtitle(input: {
+  month: SubscriptionMonthOverview | null
+  hasSeveralCurrencies: boolean
+}): string {
+  if (input.month === null) {
+    return "No se pudo cargar el resumen del mes."
+  }
+  if (input.hasSeveralCurrencies) {
+    return "Cada moneda va por separado; no se convierten entre sí."
+  }
+  const count = input.month.summary.count
+  if (count === 0) {
+    return "Sin cobros este mes"
+  }
+  return `${count} cobro${count === 1 ? "" : "s"}`
+}
+
 /**
- * Cabecera de Suscripciones: el gasto mensual centrado sobre el grid y los
- * cuatro atajos que abren las vistas secundarias.
+ * Cabecera de Suscripciones: el gasto del mes seleccionado centrado sobre el
+ * grid y los tres atajos que abren las hojas de la vista.
  */
 export function SubscriptionsHero({
-  monthlyCost,
-  annualCost,
-  activeCount,
-  byCurrency,
+  month,
   baseCurrency,
   badges,
   loading,
@@ -53,21 +62,12 @@ export function SubscriptionsHero({
 }: SubscriptionsHeroProps) {
   const locale = useFormatLocale()
   const display = {
-    currency: baseCurrency,
+    currency: month?.summary.currency ?? baseCurrency,
     showCents: false,
     compactNumbers: false,
     locale,
   }
-  const onlyCurrency = byCurrency.length === 1 ? byCurrency[0] : null
-  const nativeOnly =
-    onlyCurrency && onlyCurrency.currency !== baseCurrency ? onlyCurrency : null
-  const summaryDisplay = {
-    ...display,
-    currency: nativeOnly?.currency ?? baseCurrency,
-  }
-  const summaryMonthlyCost = nativeOnly?.monthlyCost ?? monthlyCost
-  const summaryAnnualCost = nativeOnly?.annualCost ?? annualCost
-  const activeCountLabel = `${activeCount} activa${activeCount === 1 ? "" : "s"}`
+  const byCurrency = month?.byCurrency ?? []
   const hasSeveralCurrencies = byCurrency.length > 1
 
   let costContent: ReactNode
@@ -80,25 +80,25 @@ export function SubscriptionsHero({
   } else {
     costContent = (
       <FinanceHeroTotal>
-        {formatFinanceMoney(summaryMonthlyCost, summaryDisplay)}
+        {formatFinanceMoney(month?.summary.total ?? null, display)}
       </FinanceHeroTotal>
     )
   }
 
+  const subtitle = heroSubtitle({ month, hasSeveralCurrencies })
+
   return (
     <FinanceHero>
       <FinanceHeroHeading
-        label="Gasto mensual"
+        label="Gasto del mes"
         icon={<RepeatIcon className="size-4 text-success" aria-hidden />}
       />
 
       {costContent}
 
-      <p className="text-center text-sm text-muted-foreground">
-        {hasSeveralCurrencies
-          ? "Cada moneda va por separado; no se convierten entre sí."
-          : `${formatFinanceMoney(summaryAnnualCost, summaryDisplay)} al año · ${activeCountLabel}`}
-      </p>
+      {loading ? null : (
+        <p className="text-center text-sm text-muted-foreground">{subtitle}</p>
+      )}
 
       <FinanceHeroActions label="Atajos de Suscripciones">
         <FinanceHeroShortcut
@@ -121,11 +121,6 @@ export function SubscriptionsHero({
           tone="info"
           count={badges.detected}
           onPress={onDetected}
-        />
-        <FinanceHeroShortcut
-          icon={CalendarDaysIcon}
-          label="Calendario"
-          href={APP_ROUTES.app.financeSubscriptionsCalendar}
         />
       </FinanceHeroActions>
     </FinanceHero>

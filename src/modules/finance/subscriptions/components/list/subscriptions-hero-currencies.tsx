@@ -2,14 +2,14 @@ import {
   formatFinanceMoney,
   type FinanceMoneyDisplay,
 } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceSubscriptionCurrencyCost } from "@/src/modules/finance/shared/types/entities.types"
+import type { SubscriptionCurrencyTotal } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 
 type SubscriptionsHeroCurrenciesProps = {
-  byCurrency: readonly FinanceSubscriptionCurrencyCost[]
+  byCurrency: readonly SubscriptionCurrencyTotal[]
   display: FinanceMoneyDisplay
 }
 
-/** Costo mensual de cada moneda, por separado y sin convertir entre sí. */
+/** Gasto del mes de cada moneda, por separado y sin convertir entre sí. */
 export function SubscriptionsHeroCurrencies({
   byCurrency,
   display,
@@ -24,14 +24,10 @@ export function SubscriptionsHeroCurrencies({
             className="flex flex-col items-center rounded-xl bg-muted/50 px-2 py-1.5"
           >
             <span className="text-xs text-muted-foreground">
-              {cost.currency} · {cost.activeCount} activa
-              {cost.activeCount === 1 ? "" : "s"}
+              {cost.currency} · {cost.count} cobro{cost.count === 1 ? "" : "s"}
             </span>
             <span className="text-xl font-bold tabular-nums">
-              {formatFinanceMoney(cost.monthlyCost, costDisplay)}
-            </span>
-            <span className="text-[11px] text-muted-foreground">
-              {formatFinanceMoney(cost.annualCost, costDisplay)} al año
+              {formatFinanceMoney(cost.total, costDisplay)}
             </span>
           </div>
         )

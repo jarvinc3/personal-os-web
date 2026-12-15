@@ -37,23 +37,46 @@ export default function GlobalError({
             No pudimos cargar la aplicación. Vuelve a intentarlo; si el problema
             sigue, escríbenos a soporte.
           </p>
-          <button
-            type="button"
-            onClick={reset}
+          <div
             style={{
               alignSelf: "center",
               marginTop: "1rem",
-              padding: "0.5rem 1rem",
-              cursor: "pointer",
-              border: "2px solid #111827",
-              borderRadius: "0.5rem",
-              background: "#111827",
-              color: "#ffffff",
-              boxShadow: "4px 4px 0 0 #111827",
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "0.75rem",
             }}
           >
-            Reintentar
-          </button>
+            <button
+              type="button"
+              onClick={() => window.history.back()}
+              style={{
+                padding: "0.5rem 1rem",
+                cursor: "pointer",
+                border: "2px solid #111827",
+                borderRadius: "0.5rem",
+                background: "#ffffff",
+                color: "#111827",
+              }}
+            >
+              Volver atrás
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              style={{
+                padding: "0.5rem 1rem",
+                cursor: "pointer",
+                border: "2px solid #111827",
+                borderRadius: "0.5rem",
+                background: "#111827",
+                color: "#ffffff",
+                boxShadow: "4px 4px 0 0 #111827",
+              }}
+            >
+              Reintentar
+            </button>
+          </div>
         </main>
       </body>
     </html>

@@ -63,7 +63,7 @@ function readPlanningRouteEntity(
   if (segments[1] === "receivables") {
     return buildEntityRef("receivable", segments[2])
   }
-  if (segments[1] === "subscriptions" && segments[2] !== "calendar") {
+  if (segments[1] === "subscriptions") {
     return buildEntityRef("subscription", segments[2])
   }
   return undefined

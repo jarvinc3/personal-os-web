@@ -211,7 +211,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
     file: ".archify/architecture-finanzas-atlas-20261213-223100/finanzas-atlas.html",
     sourceRepo: "personal-os-web",
     sourceRevision: WEB_REVISION,
-    updatedAt: UPDATED_AT,
+    updatedAt: "2026-12-15",
   },
   {
     slug: "finanzas-inicio",
@@ -263,15 +263,15 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   },
   {
     slug: "finanzas-suscripciones",
-    title: "Suscripciones: lista, calendario y detalle",
+    title: "Suscripciones: calendario, día y detalle",
     description:
-      "Los avisos, los filtros, el calendario, el detalle y sus acciones de pausa, cobro y cancelación.",
+      "La cabecera por mes, el calendario mensual, la hoja del día, los próximos cobros, el detalle y sus acciones de pausa, cobro y cancelación.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-suscripciones-20261213-223600/finanzas-suscripciones.html",
     sourceRepo: "personal-os-web",
     sourceRevision: WEB_REVISION,
-    updatedAt: UPDATED_AT,
+    updatedAt: "2026-12-15",
   },
   {
     slug: "finanzas-ajustes",

@@ -61,12 +61,14 @@ function todayInput(): string {
   return new Date().toISOString().slice(0, 10)
 }
 
-/** Prefill for a subscription born from a detected recurring charge. */
+/** Prefill for a new subscription: a detected charge or a day of the calendar. */
 export type SubscriptionDraft = {
-  name: string
-  amount: string
-  currency: string
-  sourcePatternId: string
+  name?: string
+  amount?: string
+  currency?: string
+  sourcePatternId?: string
+  /** ISO date (`YYYY-MM-DD`) for the first charge. */
+  anchorDate?: string
 }
 
 function basicsFromSubscription(
@@ -115,12 +117,13 @@ function subscriptionBasics(
 }
 
 function subscriptionDates(
-  subscription: FinanceSubscription | null
+  subscription: FinanceSubscription | null,
+  draft: SubscriptionDraft | undefined
 ): Pick<SubscriptionFormValues, "anchorDate" | "trialEndsAt"> {
   return {
     anchorDate: subscription
       ? toDateInput(subscription.anchorDate)
-      : todayInput(),
+      : (draft?.anchorDate ?? todayInput()),
     trialEndsAt: toDateInput(subscription?.trialEndsAt),
   }
 }
@@ -147,7 +150,7 @@ export function toSubscriptionFormValues(
     domain: subscription?.domain ?? "",
     billingCycle: subscription?.billingCycle ?? "MONTHLY",
     billingInterval: String(subscription?.billingInterval ?? 1),
-    ...subscriptionDates(subscription),
+    ...subscriptionDates(subscription, options.draft),
     ...subscriptionLinks(subscription),
     manageUrl: subscription?.manageUrl ?? "",
     notes: subscription?.notes ?? "",

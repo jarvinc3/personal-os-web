@@ -17,7 +17,7 @@ import {
   writeInstitutionView,
   type InstitutionView,
 } from "@/src/modules/finance/products/lib/institution-view"
-import { PRODUCTS_SECTION_LABEL_CLASS } from "@/src/modules/finance/products/lib/section-label"
+import { FINANCE_SECTION_LABEL_CLASS } from "@/src/modules/finance/shared/components/layout/section-label"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -96,7 +96,7 @@ export function InstitutionsStack({
     >
       <div className="relative z-10 flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <p className={PRODUCTS_SECTION_LABEL_CLASS}>Instituciones</p>
+          <p className={FINANCE_SECTION_LABEL_CLASS}>Instituciones</p>
           <div className="flex shrink-0 items-center gap-2">
             {trend ? <FinanceExpenseTrendBadge trend={trend} /> : null}
             {items.length > 1 ? (
