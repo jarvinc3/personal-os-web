@@ -6,18 +6,25 @@ import { usePathname } from "next/navigation"
 import type { NotificationListSection } from "@/src/modules/notifications/lib/group-notifications-by-date"
 import { notificationHref } from "@/src/modules/notifications/lib/links/notification-link"
 import { NotificationRow } from "@/src/modules/notifications/components/notification-row"
+import { buildNotificationActions } from "@/src/modules/notifications/components/notification-actions"
 import type { NotificationRecord } from "@/src/modules/notifications/types/notification.types"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { Card } from "@/src/shared/components/ui/card"
 import { ItemGroup, ItemSeparator } from "@/src/shared/components/ui/item"
 
 type NotificationGroupListProps = {
   sections: NotificationListSection[]
   onPress: (notification: NotificationRecord) => void
+  markRead: {
+    onMarkRead: (notification: NotificationRecord) => void
+    pendingId: string | null
+  }
 }
 
 export function NotificationGroupList({
   sections,
   onPress,
+  markRead,
 }: NotificationGroupListProps) {
   const pathname = usePathname()
   return (
@@ -31,11 +38,19 @@ export function NotificationGroupList({
             <ItemGroup className="gap-0">
               {section.data.map((item, index) => (
                 <Fragment key={item.id}>
-                  <NotificationRow
-                    notification={item}
-                    onPress={() => onPress(item)}
-                    href={notificationHref({ notification: item, pathname })}
-                  />
+                  <RowActionSurface
+                    actions={buildNotificationActions({
+                      notification: item,
+                      markingRead: markRead.pendingId === item.id,
+                      onMarkRead: () => markRead.onMarkRead(item),
+                    })}
+                  >
+                    <NotificationRow
+                      notification={item}
+                      onPress={() => onPress(item)}
+                      href={notificationHref({ notification: item, pathname })}
+                    />
+                  </RowActionSurface>
                   {index < section.data.length - 1 ? (
                     <ItemSeparator className="my-0" />
                   ) : null}

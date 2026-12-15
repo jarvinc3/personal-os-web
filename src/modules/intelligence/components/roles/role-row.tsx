@@ -10,6 +10,7 @@ import {
   Item,
   ItemActions,
   ItemContent,
+  ItemDescription,
   ItemMedia,
   ItemTitle,
   ItemValue,
@@ -21,17 +22,9 @@ type RoleRowProps = {
   account: AiRoleRow
   selectedRole: AiRole
   isLast: boolean
-  disabled: boolean
-  onSelectRole: (role: AiRole) => void
 }
 
-export function RoleRow({
-  account,
-  selectedRole,
-  isLast,
-  disabled,
-  onSelectRole,
-}: RoleRowProps) {
+export function RoleRow({ account, selectedRole, isLast }: RoleRowProps) {
   return (
     <Item
       variant="plain"
@@ -42,29 +35,14 @@ export function RoleRow({
       </ItemMedia>
       <ItemContent>
         <ItemTitle>{roleAccountName(account)}</ItemTitle>
+        <ItemDescription className="truncate text-xs md:hidden">
+          {`${account.email} · ${ROLE_LABELS[selectedRole]}`}
+        </ItemDescription>
       </ItemContent>
       <ItemActions>
         <ItemValue className="hidden max-w-[16rem] truncate text-xs md:block">
-          {`${account.email} · ${ROLE_LABELS[account.role]}`}
+          {`${account.email} · ${ROLE_LABELS[selectedRole]}`}
         </ItemValue>
-        <div className="flex flex-col items-end gap-1">
-          <label className="sr-only" htmlFor={`role-${account.id}`}>
-            Rol para {account.email}
-          </label>
-          <select
-            id={`role-${account.id}`}
-            className="h-9 rounded-md border border-input bg-background px-2 text-sm"
-            value={selectedRole}
-            disabled={disabled}
-            onChange={(event) => onSelectRole(event.target.value as AiRole)}
-          >
-            {(Object.keys(ROLE_LABELS) as AiRole[]).map((role) => (
-              <option key={role} value={role}>
-                {ROLE_LABELS[role]}
-              </option>
-            ))}
-          </select>
-        </div>
       </ItemActions>
     </Item>
   )

@@ -47,7 +47,6 @@ after(async () => {
 
 async function mountRow() {
   const opened: string[] = []
-  const reviewed: string[] = []
 
   await dom.render(
     createElement(
@@ -56,49 +55,29 @@ async function mountRow() {
       createElement(ReviewQueueRow, {
         message: MESSAGE,
         onOpenMessage: (messageId: string) => opened.push(messageId),
-        onReview: () => reviewed.push("review"),
       })
     )
   )
 
-  return { opened, reviewed }
-}
-
-function buttonByText(label: string): HTMLButtonElement | null {
-  const buttons = Array.from(
-    dom.container.querySelectorAll<HTMLButtonElement>("button")
-  )
-
-  return buttons.find((button) => button.textContent?.trim() === label) ?? null
+  return { opened }
 }
 
 describe("ReviewQueueRow", () => {
-  it("no anida un botón dentro de otro", async () => {
+  it("no anida un botón dentro de otro ni pinta el botón suelto Revisar", async () => {
     await mountRow()
 
     assert.equal(dom.container.querySelector("button button"), null)
-    assert.equal(dom.container.querySelectorAll("button").length, 2)
+    assert.equal(dom.container.querySelectorAll("button").length, 1)
+    assert.doesNotMatch(dom.container.textContent ?? "", /Revisar/)
   })
 
   it("abre el detalle del mensaje al pulsar la fila", async () => {
-    const { opened, reviewed } = await mountRow()
+    const { opened } = await mountRow()
 
     await act(async () => {
       dom.container.querySelector<HTMLButtonElement>("button")?.click()
     })
 
     assert.deepEqual(opened, [MESSAGE.id])
-    assert.deepEqual(reviewed, [])
-  })
-
-  it("abre la revisión desde su propio botón", async () => {
-    const { opened, reviewed } = await mountRow()
-
-    await act(async () => {
-      buttonByText("Revisar")?.click()
-    })
-
-    assert.deepEqual(reviewed, ["review"])
-    assert.deepEqual(opened, [])
   })
 })
