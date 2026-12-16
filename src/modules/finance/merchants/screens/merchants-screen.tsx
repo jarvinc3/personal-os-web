@@ -4,7 +4,8 @@ import { MerchantCard } from "@/src/modules/finance/merchants/components/merchan
 import { MerchantListOverlays } from "@/src/modules/finance/merchants/components/merchant-list-overlays"
 import { MerchantSearchField } from "@/src/modules/finance/merchants/components/merchant-search-field"
 import { useMerchantListActions } from "@/src/modules/finance/merchants/hooks/use-merchant-list-actions"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
@@ -123,9 +124,9 @@ function MerchantsScreenBody() {
       >
         <SummarySection title="Comercios" icon={StoreIcon}>
           {items.map((merchant) => (
-            <EntityActionRow
+            <RowActionSurface
               key={merchant.id}
-              options={actions.optionsFor(merchant)}
+              actions={recordOptionsToRowActions(actions.optionsFor(merchant))}
             >
               <MerchantCard
                 merchant={merchant}
@@ -139,7 +140,7 @@ function MerchantsScreenBody() {
                 duplicate={(merchant.possibleDuplicates ?? 0) > 0}
                 href={APP_ROUTES.app.financeMerchant(merchant.id)}
               />
-            </EntityActionRow>
+            </RowActionSurface>
           ))}
         </SummarySection>
       </AsyncRegion>

@@ -6,7 +6,8 @@ import { useMemo, type ReactNode } from "react"
 
 import { CategoryChildRow } from "@/src/modules/finance/catalog/components/categories/category-child-row"
 import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/categories/category-drag-handle"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import {
   CategoryCard,
@@ -68,7 +69,9 @@ export function CategoryGroupBlock({
       return content
     }
     return (
-      <EntityActionRow options={optionsFor(item)}>{content}</EntityActionRow>
+      <RowActionSurface actions={recordOptionsToRowActions(optionsFor(item))}>
+        {content}
+      </RowActionSurface>
     )
   }
 

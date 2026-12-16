@@ -3,7 +3,8 @@
 import { ChartPieIcon } from "lucide-react"
 
 import type { BudgetDetailState } from "@/src/modules/finance/budgets/hooks/use-budget-detail"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import {
@@ -69,9 +70,11 @@ export function BudgetDetailMovements({ state }: BudgetDetailMovementsProps) {
           }
         >
           {movements.map((movement) => (
-            <EntityActionRow
+            <RowActionSurface
               key={movement.id}
-              options={rowActions.optionsFor(movement)}
+              actions={recordOptionsToRowActions(
+                rowActions.optionsFor(movement)
+              )}
             >
               <TransactionMovementRow
                 transaction={movement}
@@ -79,7 +82,7 @@ export function BudgetDetailMovements({ state }: BudgetDetailMovementsProps) {
                 display={display}
                 href={APP_ROUTES.app.financeTransaction(movement.id)}
               />
-            </EntityActionRow>
+            </RowActionSurface>
           ))}
         </AsyncRegion>
 

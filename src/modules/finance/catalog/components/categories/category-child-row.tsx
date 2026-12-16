@@ -3,7 +3,8 @@
 import { Reorder, useDragControls } from "framer-motion"
 
 import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/categories/category-drag-handle"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
@@ -43,9 +44,11 @@ export function CategoryChildRow({
       className="list-none"
     >
       {optionsFor ? (
-        <EntityActionRow options={optionsFor(category)}>
+        <RowActionSurface
+          actions={recordOptionsToRowActions(optionsFor(category))}
+        >
           {content}
-        </EntityActionRow>
+        </RowActionSurface>
       ) : (
         content
       )}

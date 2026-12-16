@@ -5,7 +5,8 @@ import type {
   FinanceCategory,
   FinanceRecurringPattern,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { RecurringPatternCard } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-card"
 import { buildRecurringPatternOptions } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-options"
 
@@ -35,12 +36,12 @@ export function DetectedPatternRow({
   })
 
   return (
-    <EntityActionRow options={options}>
+    <RowActionSurface actions={recordOptionsToRowActions(options)}>
       <RecurringPatternCard
         pattern={pattern}
         categories={categories}
         display={display}
       />
-    </EntityActionRow>
+    </RowActionSurface>
   )
 }

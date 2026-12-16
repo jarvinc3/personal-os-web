@@ -5,7 +5,8 @@ import Link from "next/link"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import type { TimelineDay } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { ReversalLeg } from "@/src/modules/finance/transactions/components/transactions-list/reversal-leg"
@@ -113,12 +114,14 @@ function DayClusterRow({
       ) : (
         // Mantener presionada la fila abre su menú; «Seleccionar» empieza la
         // selección con este movimiento ya marcado.
-        <EntityActionRow
-          options={rowActions.optionsFor(transaction)}
+        <RowActionSurface
+          actions={recordOptionsToRowActions(
+            rowActions.optionsFor(transaction)
+          )}
           onSelectRow={() => selection.startWith(transaction.id)}
         >
           {row}
-        </EntityActionRow>
+        </RowActionSurface>
       )}
       {reversalLeg ? (
         <div className="flex flex-col gap-1 px-2 pb-2">

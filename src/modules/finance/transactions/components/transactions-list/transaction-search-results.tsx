@@ -7,7 +7,8 @@ import { useEffect } from "react"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { searchPresence } from "@/src/modules/finance/transactions/components/transactions-list/search-presence"
 import type { TransactionSearchPanel } from "@/src/modules/finance/transactions/components/transactions-list/use-search-panel"
@@ -116,7 +117,11 @@ export function TransactionSearchResults({
                   aria-selected={false}
                   className="shrink-0 overflow-hidden rounded-2xl border border-border"
                 >
-                  <EntityActionRow options={rowActions.optionsFor(transaction)}>
+                  <RowActionSurface
+                    actions={recordOptionsToRowActions(
+                      rowActions.optionsFor(transaction)
+                    )}
+                  >
                     <TransactionMovementRow
                       transaction={transaction}
                       categories={categories}
@@ -126,7 +131,7 @@ export function TransactionSearchResults({
                         onSelect(transaction.id)
                       }}
                     />
-                  </EntityActionRow>
+                  </RowActionSurface>
                 </div>
               ))
             )}

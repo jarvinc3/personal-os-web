@@ -1,6 +1,7 @@
 "use client"
 
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -87,9 +88,11 @@ export function MerchantDetailMovements({
         }
       >
         {movements.map((transaction) => (
-          <EntityActionRow
+          <RowActionSurface
             key={transaction.id}
-            options={rowActions.optionsFor(transaction)}
+            actions={recordOptionsToRowActions(
+              rowActions.optionsFor(transaction)
+            )}
           >
             <TransactionMovementRow
               transaction={transaction}
@@ -97,7 +100,7 @@ export function MerchantDetailMovements({
               display={display}
               href={APP_ROUTES.app.financeTransaction(transaction.id)}
             />
-          </EntityActionRow>
+          </RowActionSurface>
         ))}
       </AsyncRegion>
       <InfiniteListSentinel

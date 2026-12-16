@@ -7,7 +7,8 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { subscriptionChargeSummary } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import type { SubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
@@ -115,9 +116,11 @@ export function UpcomingSheet({
             {charges.map((charge) => {
               const source = upcomingChargeToCardSource(charge)
               return (
-                <EntityActionRow
+                <RowActionSurface
                   key={charge.id}
-                  options={rowActions.optionsFor(source)}
+                  actions={recordOptionsToRowActions(
+                    rowActions.optionsFor(source)
+                  )}
                 >
                   <SubscriptionCard
                     subscription={source}
@@ -126,7 +129,7 @@ export function UpcomingSheet({
                     windowDays={windowDays}
                     variant="compact"
                   />
-                </EntityActionRow>
+                </RowActionSurface>
               )
             })}
           </div>

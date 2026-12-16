@@ -4,7 +4,8 @@ import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/pla
 import { FINANCE_SECTION_LABEL_CLASS } from "@/src/modules/finance/shared/components/layout/section-label"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import type { SubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
@@ -51,9 +52,9 @@ export function CalendarUpcomingSection({
         {charges.map((charge) => {
           const source = upcomingChargeToCardSource(charge)
           return (
-            <EntityActionRow
+            <RowActionSurface
               key={charge.id}
-              options={rowActions.optionsFor(source)}
+              actions={recordOptionsToRowActions(rowActions.optionsFor(source))}
             >
               <SubscriptionCard
                 subscription={source}
@@ -62,7 +63,7 @@ export function CalendarUpcomingSection({
                 windowDays={windowDays}
                 variant="compact"
               />
-            </EntityActionRow>
+            </RowActionSurface>
           )
         })}
       </div>
