@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.13",
+    highlights: [
+      "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",
+      "Los textos largos de esas filas se recortan con puntos suspensivos para que la fila no se desarme en el móvil.",
+    ],
+  },
+  {
     version: "0.100.12",
     highlights: [
       "El carrusel de instituciones de Finanzas → Productos ya no deja un hueco vacío antes de los puntos de navegación.",

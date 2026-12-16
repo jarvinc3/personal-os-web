@@ -1,6 +1,6 @@
 "use client"
 
-import { InboxIcon, XIcon } from "lucide-react"
+import { InboxIcon } from "lucide-react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
@@ -13,13 +13,8 @@ import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import {
   Empty,
   EmptyDescription,
@@ -57,9 +52,22 @@ export function DetectedSheet({
           title="Detectados del correo"
           description="Cobros repetidos que pueden ser suscripciones"
           actions={
-            <SheetHelpAction
-              sheetKey={FINANCE_SHEET_KEYS.subscriptionDetected}
-            />
+            <>
+              <SheetHelpAction
+                sheetKey={FINANCE_SHEET_KEYS.subscriptionDetected}
+              />
+              <SheetHeaderMenu
+                label="Opciones de detectados"
+                actions={[
+                  {
+                    id: "full-inbox",
+                    label: "Bandeja completa",
+                    icon: InboxIcon,
+                    onSelect: () => openPicker("archive"),
+                  },
+                ]}
+              />
+            </>
           }
         />
         <SheetBody>
@@ -115,25 +123,6 @@ export function DetectedSheet({
             display={display}
           />
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-          <Button
-            variant="outline"
-            className="flex-1"
-            onClick={() => openPicker("archive")}
-          >
-            <InboxIcon className="size-4 shrink-0" />
-            Bandeja completa
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )
