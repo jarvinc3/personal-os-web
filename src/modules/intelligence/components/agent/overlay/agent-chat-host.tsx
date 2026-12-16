@@ -115,6 +115,7 @@ export function AgentChatHost() {
         <ViewSuggestionsBar
           key={contexts.suggestionScopeKey}
           scope={contexts.suggestionScope}
+          aboveTabBar={contexts.tabBarVisible}
           onSelect={(suggestion) => open({ suggestionId: suggestion.id })}
         />
       ) : null}

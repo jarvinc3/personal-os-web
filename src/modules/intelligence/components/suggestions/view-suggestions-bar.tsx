@@ -12,17 +12,44 @@ import { agentContextViewLabel } from "@/src/modules/intelligence/lib/agent/agen
 import type { ViewSuggestionScope } from "@/src/modules/intelligence/lib/suggestions/view-suggestions"
 import type { ViewSuggestion } from "@/src/modules/intelligence/types/view-suggestions.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
+import { cn } from "@/src/shared/lib/utils"
+
+type BarPlacement = "above-tab-bar" | "bottom"
+
+const FLOATING_PLACEMENT_CLASS: Record<BarPlacement, string> = {
+  "above-tab-bar":
+    "fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))]",
+  bottom: "fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))]",
+}
+
+const DESKTOP_FOOTER_CLASS =
+  "md:static md:z-auto md:shrink-0 md:border-t md:border-border/60 md:bg-background md:px-6 md:py-2"
+
+function placementOf(aboveTabBar: boolean): BarPlacement {
+  return aboveTabBar ? "above-tab-bar" : "bottom"
+}
+
+function placementClassName(placement: BarPlacement): string {
+  return cn(
+    "pointer-events-none z-40 px-2",
+    DESKTOP_FOOTER_CLASS,
+    FLOATING_PLACEMENT_CLASS[placement]
+  )
+}
 
 /**
- * Fila fuera del overlay, encima del tab bar. Cada badge lleva su X y el
- * descarte persistente con confirmación; ya no hay una X de sesión que oculte
- * la fila entera.
+ * Fila fuera del overlay: en móvil flota sobre el tab bar o el borde inferior,
+ * y en escritorio vive en un pie del shell que no tapa el contenido. Cada badge
+ * lleva su X y el descarte persistente con confirmación; ya no hay una X de
+ * sesión que oculte la fila entera.
  */
 export function ViewSuggestionsBar({
   scope,
+  aboveTabBar = false,
   onSelect,
 }: {
   scope: ViewSuggestionScope
+  aboveTabBar?: boolean
   onSelect: (suggestion: ViewSuggestion) => void
 }) {
   const locale = useFormatLocale()
@@ -38,6 +65,7 @@ export function ViewSuggestionsBar({
     ...(scope.sheet ? { sheet: scope.sheet } : {}),
     ...(scope.view ? { view: scope.view } : {}),
   })
+  const placement = placementOf(aboveTabBar)
 
   useEffect(() => {
     const element = containerRef.current
@@ -80,7 +108,9 @@ export function ViewSuggestionsBar({
     <>
       <div
         ref={containerRef}
-        className="pointer-events-none fixed inset-x-0 bottom-[calc(3.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-40 px-2"
+        data-slot="view-suggestions-bar"
+        data-placement={placement}
+        className={placementClassName(placement)}
       >
         <div className="pointer-events-auto mx-auto w-full max-w-3xl">
           <ViewSuggestionsRow
