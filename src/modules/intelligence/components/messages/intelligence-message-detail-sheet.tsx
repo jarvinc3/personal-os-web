@@ -7,13 +7,8 @@ import { shortMessageId } from "@/src/modules/intelligence/lib/messages/message-
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import {
   Empty,
   EmptyDescription,
@@ -24,7 +19,7 @@ import {
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { SheetHelpAction } from "@/src/modules/help"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
-import { AlertCircle, RefreshCw, X } from "lucide-react"
+import { AlertCircle, RefreshCw } from "lucide-react"
 import { useRef } from "react"
 
 type IntelligenceMessageDetailProps = {
@@ -59,6 +54,7 @@ export function IntelligenceMessageDetail({
           actions={
             <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.message} />
           }
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           {isPending ? (
@@ -87,16 +83,6 @@ export function IntelligenceMessageDetail({
             <IntelligenceMessageContent data={data} />
           ) : null}
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <X aria-hidden="true" /> Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

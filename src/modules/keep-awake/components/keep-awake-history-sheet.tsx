@@ -3,7 +3,6 @@
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SheetHelpAction } from "@/src/modules/help"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
 import {
@@ -14,11 +13,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { formatElapsed } from "@/src/modules/keep-awake/lib/format-elapsed"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
@@ -39,7 +34,6 @@ import {
   Pause,
   Square,
   Timer,
-  XIcon,
 } from "lucide-react"
 import { useSyncExternalStore } from "react"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
@@ -104,6 +98,7 @@ export function KeepAwakeHistorySheet({
           title="Historial"
           description="Últimas sesiones cerradas."
           actions={<SheetHelpAction sheetKey="keep-awake-history-sheet" />}
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           {visible.length === 0 && (
@@ -180,17 +175,6 @@ export function KeepAwakeHistorySheet({
             })}
           </div>
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

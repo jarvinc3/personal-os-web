@@ -32,6 +32,8 @@ type SheetHeaderMenuProps = {
   actions: readonly SheetHeaderMenuAction[]
   /** Nombre accesible del botón de tres puntos. */
   label?: string
+  /** Ajusta la capa del menú cuando la hoja vive en una capa superior. */
+  layerClassName?: string
 }
 
 function SheetHeaderMenuItem({ action }: { action: SheetHeaderMenuAction }) {
@@ -76,6 +78,7 @@ function SheetHeaderMenuItem({ action }: { action: SheetHeaderMenuAction }) {
 export function SheetHeaderMenu({
   actions,
   label = "Opciones de la hoja",
+  layerClassName,
 }: SheetHeaderMenuProps) {
   if (actions.length === 0) {
     return null
@@ -94,9 +97,13 @@ export function SheetHeaderMenu({
           />
         }
       >
-        <MoreVerticalIcon />
+        <MoreVerticalIcon aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-56">
+      <DropdownMenuContent
+        align="end"
+        layerClassName={layerClassName}
+        className="min-w-56"
+      >
         <DropdownMenuGroup className="space-y-1">
           {actions.map((action) => (
             <SheetHeaderMenuItem key={action.id} action={action} />

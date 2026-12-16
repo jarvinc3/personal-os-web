@@ -3,15 +3,9 @@
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SheetHelpAction } from "@/src/modules/help"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { cn } from "@/src/shared/lib/utils"
-import { Bell, MonitorPlay, PanelsTopLeft, Play, XIcon } from "lucide-react"
+import { Bell, MonitorPlay, PanelsTopLeft, Play } from "lucide-react"
 
 const STEPS = [
   {
@@ -53,6 +47,7 @@ export function KeepAwakeHelpSheet({
           title="Cómo funciona"
           description="Mantiene la pantalla despierta en esta ventana."
           actions={<SheetHelpAction sheetKey="keep-awake-help-sheet" />}
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           {STEPS.map((step, index) => {
@@ -79,17 +74,6 @@ export function KeepAwakeHelpSheet({
             )
           })}
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

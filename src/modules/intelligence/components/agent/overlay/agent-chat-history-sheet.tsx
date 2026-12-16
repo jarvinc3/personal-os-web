@@ -6,14 +6,9 @@ import type { AgentConversationSummary } from "@/src/modules/intelligence/types/
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
-import { PlusIcon, XIcon } from "lucide-react"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { PlusIcon } from "lucide-react"
 
 export function AgentChatHistorySheet({
   open,
@@ -35,7 +30,24 @@ export function AgentChatHistorySheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent layerClassName="z-[100]">
-        <SheetHeader title="Conversaciones" />
+        <SheetHeader
+          title="Conversaciones"
+          actions={
+            <SheetHeaderMenu
+              label="Opciones de conversaciones"
+              actions={[
+                {
+                  id: "new-chat",
+                  label: "Nuevo chat",
+                  icon: PlusIcon,
+                  onSelect: onNewChat,
+                },
+              ]}
+              layerClassName="z-[110]"
+            />
+          }
+          onClose={() => onOpenChange(false)}
+        />
         <SheetBody>
           <AgentChatHistoryContent
             conversations={conversations}
@@ -45,21 +57,6 @@ export function AgentChatHistorySheet({
             onSelect={onSelect}
           />
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon />
-            Cerrar
-          </Button>
-          <Button type="button" className="flex-1" onClick={onNewChat}>
-            <PlusIcon />
-            Nuevo chat
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )
