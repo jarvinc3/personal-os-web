@@ -1,13 +1,9 @@
 "use client"
 
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
 import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import { MerchantCard } from "@/src/modules/finance/merchants"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
-  FinanceAccount,
-  FinanceCard,
   FinanceCategory,
   FinanceMerchant,
   FinanceTransaction,
@@ -21,10 +17,6 @@ type TransactionDetailsFactsProps = {
   transaction: FinanceTransaction
   display: FinanceMoneyDisplay
   categories: readonly FinanceCategory[]
-  accounts: readonly FinanceAccount[]
-  cards: readonly FinanceCard[]
-  account: FinanceAccount | null
-  card: FinanceCard | null
   merchant: FinanceMerchant | null
 }
 
@@ -32,10 +24,6 @@ export function TransactionDetailsFacts({
   transaction,
   display,
   categories,
-  accounts,
-  cards,
-  account,
-  card,
   merchant,
 }: TransactionDetailsFactsProps) {
   const category = transaction.categoryId
@@ -63,25 +51,6 @@ export function TransactionDetailsFacts({
           )
         }
       />
-      {account ? (
-        <AccountProductRow
-          account={account}
-          display={display}
-          variant="compact"
-        />
-      ) : transaction.accountName ? (
-        <FactRow label="Cuenta" value={transaction.accountName} />
-      ) : null}
-      {card ? (
-        <CardProductRow
-          card={card}
-          accounts={accounts}
-          display={display}
-          variant="compact"
-        />
-      ) : transaction.cardName ? (
-        <FactRow label="Tarjeta" value={transaction.cardName} />
-      ) : null}
       {merchant ? (
         <MerchantCard
           merchant={merchant}

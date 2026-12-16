@@ -1,5 +1,8 @@
 "use client"
 
+import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
+import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
+import { FactRow } from "@/src/modules/finance/transactions/components/transaction-detail/fact-row"
 import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-facts"
 import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-header"
 import {
@@ -8,6 +11,7 @@ import {
 } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
 import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-reversal-notice"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-signal-trace"
+import { transactionProduct } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceAccount,
@@ -54,6 +58,14 @@ export function TransactionDetailSections({
   onMarkNotDuplicate,
   onOpenOriginal,
 }: TransactionDetailSectionsProps) {
+  const product = transactionProduct({
+    transaction,
+    account,
+    card,
+    accounts,
+    cards,
+  })
+
   return (
     <div className="flex flex-col gap-4">
       <TransactionDetailHeader
@@ -61,6 +73,29 @@ export function TransactionDetailSections({
         display={display}
         categories={categories}
       />
+
+      {product?.kind === "card" ? (
+        <CardProductRow
+          card={product.card}
+          accounts={accounts}
+          display={display}
+          variant="compact"
+          href={product.href}
+        />
+      ) : null}
+
+      {product?.kind === "account" ? (
+        <AccountProductRow
+          account={product.account}
+          display={display}
+          variant="compact"
+          href={product.href}
+        />
+      ) : null}
+
+      {product?.kind === "name" ? (
+        <FactRow label={product.label} value={product.name} isLast />
+      ) : null}
 
       <TransactionReversalNotice
         transaction={transaction}
@@ -81,8 +116,6 @@ export function TransactionDetailSections({
         categories={categories}
         accounts={accounts}
         cards={cards}
-        account={account}
-        card={card}
         merchant={merchant}
       />
 
