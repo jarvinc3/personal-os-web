@@ -5,15 +5,16 @@ import Link from "next/link"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import type { TimelineDay } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { ReversalLeg } from "@/src/modules/finance/transactions/components/transactions-list/reversal-leg"
+import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import type { TransactionSelectionMode } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import {
   clusterDayRows,
   type ReversalGroup,
 } from "@/src/modules/finance/transactions/lib/transaction/group-reversals"
-import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { cn } from "@/src/shared/lib/utils"
@@ -24,6 +25,7 @@ type MonthDayProps = {
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
   selection: TransactionSelectionMode
+  rowActions: TransactionRowActions
   isExpanded: (transactionId: string) => boolean
   onToggleExpanded: (transactionId: string) => void
 }
@@ -32,6 +34,7 @@ type RowHandlers = {
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
   selection: TransactionSelectionMode
+  rowActions: TransactionRowActions
   isExpanded: (transactionId: string) => boolean
   onToggleExpanded: (transactionId: string) => void
 }
@@ -58,6 +61,7 @@ function DayClusterRow({
   categories,
   display,
   selection,
+  rowActions,
   isExpanded,
   onToggleExpanded,
 }: RowHandlers & { group: ReversalGroup }) {
@@ -109,12 +113,12 @@ function DayClusterRow({
       ) : (
         // Mantener presionada la fila abre su menú; «Seleccionar» empieza la
         // selección con este movimiento ya marcado.
-        <RowContextMenu
-          actions={[]}
+        <EntityActionRow
+          options={rowActions.optionsFor(transaction)}
           onSelectRow={() => selection.startWith(transaction.id)}
         >
           {row}
-        </RowContextMenu>
+        </EntityActionRow>
       )}
       {reversalLeg ? (
         <div className="flex flex-col gap-1 px-2 pb-2">
@@ -161,6 +165,7 @@ export function MonthDay({
   categories,
   display,
   selection,
+  rowActions,
   isExpanded,
   onToggleExpanded,
 }: MonthDayProps) {
@@ -189,6 +194,7 @@ export function MonthDay({
             categories={categories}
             display={display}
             selection={selection}
+            rowActions={rowActions}
             isExpanded={isExpanded}
             onToggleExpanded={onToggleExpanded}
           />

@@ -6,7 +6,9 @@ import type { ReactNode } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/shared/types/entities.types"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
+import type { SubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
 import type { SubscriptionMonthSummary } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import {
@@ -24,6 +26,7 @@ type SubscriptionDayContentProps = {
   display: FinanceMoneyDisplay
   today: Date
   windowDays: number
+  rowActions: SubscriptionListActions
 }
 
 export function SubscriptionDayContent({
@@ -33,6 +36,7 @@ export function SubscriptionDayContent({
   display,
   today,
   windowDays,
+  rowActions,
 }: SubscriptionDayContentProps) {
   if (charges.length === 0) {
     return (
@@ -69,16 +73,23 @@ export function SubscriptionDayContent({
         </div>
       </div>
       <div className="flex flex-col gap-2">
-        {charges.map((charge) => (
-          <SubscriptionCard
-            key={charge.id}
-            subscription={upcomingChargeToCardSource(charge)}
-            display={display}
-            today={today}
-            windowDays={windowDays}
-            variant="compact"
-          />
-        ))}
+        {charges.map((charge) => {
+          const source = upcomingChargeToCardSource(charge)
+          return (
+            <EntityActionRow
+              key={charge.id}
+              options={rowActions.optionsFor(source)}
+            >
+              <SubscriptionCard
+                subscription={source}
+                display={display}
+                today={today}
+                windowDays={windowDays}
+                variant="compact"
+              />
+            </EntityActionRow>
+          )
+        })}
       </div>
     </>
   )

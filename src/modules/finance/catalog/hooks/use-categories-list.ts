@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react"
 
 import { mergeMovedIds } from "@/src/modules/finance/catalog/lib/category-order"
-import {
-  useCategories,
-  useUpdateCategory,
-} from "@/src/modules/finance/shared/hooks/accounts/use-categories"
+import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
+import { buildCategoryOptions } from "@/src/modules/finance/catalog/components/categories/category-options"
+import { useCategoryListDeletion } from "@/src/modules/finance/catalog/hooks/use-category-list-deletion"
+import { useCategoryUnlink } from "@/src/modules/finance/catalog/hooks/use-category-unlink"
 import {
   applyLocalCategoryOrder,
   filterCategoriesByType,
@@ -22,7 +23,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
-import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 export function useCategoriesList(enabled: boolean) {
   const [listType, setListType] = useState<FinanceCategoryType>("EXPENSE")
@@ -35,9 +35,9 @@ export function useCategoriesList(enabled: boolean) {
     },
   })
   const [orderIds, setOrderIds] = useState<string[]>([])
-  const [unlinkingId, setUnlinkingId] = useState<string | null>(null)
   const categoriesQuery = useCategories(enabled)
-  const updateCategory = useUpdateCategory()
+  const { unlinkingId, unlink } = useCategoryUnlink()
+  const deletion = useCategoryListDeletion()
   const categories = categoriesQuery.data ?? []
   const filtered = useMemo(
     () =>
@@ -84,19 +84,20 @@ export function useCategoriesList(enabled: boolean) {
     setOpenCategorySheet(true, category.id)
   }
 
-  async function onUnlink(category: FinanceCategory): Promise<void> {
-    setUnlinkingId(category.id)
-    try {
-      await updateCategory.mutateAsync({
-        id: category.id,
-        body: { parentId: null },
-      })
-      appToast.success({ text1: "Subcategoría quitada" })
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    } finally {
-      setUnlinkingId(null)
-    }
+  function onUnlink(category: FinanceCategory): void {
+    void unlink(category)
+  }
+
+  function optionsFor(category: FinanceCategory): RecordOption[] {
+    return buildCategoryOptions({
+      category,
+      busy: unlinkingId === category.id || deletion.isDeleting,
+      actions: {
+        onEdit: () => onEdit(category),
+        onUnlink: () => void onUnlink(category),
+        onDelete: () => deletion.requestDelete(category),
+      },
+    })
   }
 
   return {
@@ -121,5 +122,9 @@ export function useCategoriesList(enabled: boolean) {
     moveChildren,
     onEdit,
     onUnlink,
+    optionsFor,
+    deleteDialog: deletion.deleteDialog,
+    permanentDeleteDialog: deletion.permanentDeleteDialog,
+    deleteName: deletion.deleteName,
   }
 }

@@ -7,7 +7,9 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { subscriptionChargeSummary } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
+import type { SubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
@@ -32,6 +34,7 @@ type UpcomingSheetProps = {
   today: Date
   /** Warning window in days, from the global setting. */
   windowDays: number
+  rowActions: SubscriptionListActions
 }
 
 /** Charges that fall inside the warning window, with its total. */
@@ -42,6 +45,7 @@ export function UpcomingSheet({
   display,
   today,
   windowDays,
+  rowActions,
 }: UpcomingSheetProps) {
   const query = useSubscriptionsUpcoming(isEnabled && open, {
     days: windowDays,
@@ -108,16 +112,23 @@ export function UpcomingSheet({
             </Empty>
           ) : null}
           <div className="flex flex-col gap-2">
-            {charges.map((charge) => (
-              <SubscriptionCard
-                key={charge.id}
-                subscription={upcomingChargeToCardSource(charge)}
-                display={display}
-                today={today}
-                windowDays={windowDays}
-                variant="compact"
-              />
-            ))}
+            {charges.map((charge) => {
+              const source = upcomingChargeToCardSource(charge)
+              return (
+                <EntityActionRow
+                  key={charge.id}
+                  options={rowActions.optionsFor(source)}
+                >
+                  <SubscriptionCard
+                    subscription={source}
+                    display={display}
+                    today={today}
+                    windowDays={windowDays}
+                    variant="compact"
+                  />
+                </EntityActionRow>
+              )
+            })}
           </div>
           <p className="pt-1 text-center text-xs text-muted-foreground">
             Ventana de aviso: {windowDays} días · cámbiala en Ajustes ›

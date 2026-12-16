@@ -1,7 +1,14 @@
 "use client"
 
 import { MerchantCard } from "@/src/modules/finance/merchants/components/merchant-card"
+import { MerchantListOverlays } from "@/src/modules/finance/merchants/components/merchant-list-overlays"
+import { MerchantSearchField } from "@/src/modules/finance/merchants/components/merchant-search-field"
+import { useMerchantListActions } from "@/src/modules/finance/merchants/hooks/use-merchant-list-actions"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
+import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
+import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
@@ -11,13 +18,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { hasSuggestedCategory } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
 import { merchantMonthParams } from "@/src/modules/finance/merchants/lib/merchant-query"
-import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
@@ -30,7 +31,7 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { SearchIcon, StoreIcon } from "lucide-react"
+import { StoreIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 
 export function MerchantsScreen() {
@@ -64,6 +65,17 @@ function MerchantsScreenBody() {
   const items = infiniteListItems(listQuery.data)
   const categoriesQuery = useCategories(isEnabled)
   const categories = categoriesQuery.data ?? []
+  const editSheet = useSheetParam(FINANCE_SHEET_KEYS.merchantEdit)
+  const editingMerchant = useSheetListEntity(
+    editSheet.open,
+    editSheet.sheetId,
+    items,
+    listQuery.isPending,
+    editSheet.setOpen
+  )
+  const actions = useMerchantListActions({
+    onEdit: (merchant) => editSheet.setOpen(true, merchant.id),
+  })
   const display = {
     currency: config.baseCurrency,
     showCents: config.display.showCents,
@@ -73,25 +85,7 @@ function MerchantsScreenBody() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Field className="gap-0.5">
-        <FieldLabel
-          htmlFor="merchant-search"
-          className="pl-2 text-sm text-muted-foreground"
-        >
-          Buscar
-        </FieldLabel>
-        <InputGroup className="h-10 overflow-hidden px-1">
-          <InputGroupAddon align="inline-start">
-            <SearchIcon className="text-muted-foreground" />
-          </InputGroupAddon>
-          <InputGroupInput
-            id="merchant-search"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Uber, Netflix…"
-          />
-        </InputGroup>
-      </Field>
+      <MerchantSearchField value={search} onChange={setSearch} />
 
       {listQuery.isError ? (
         <ErrorState
@@ -129,19 +123,23 @@ function MerchantsScreenBody() {
       >
         <SummarySection title="Comercios" icon={StoreIcon}>
           {items.map((merchant) => (
-            <MerchantCard
+            <EntityActionRow
               key={merchant.id}
-              merchant={merchant}
-              category={
-                categories.find(
-                  (category) => category.id === merchant.categoryId
-                ) ?? null
-              }
-              display={display}
-              suggested={hasSuggestedCategory(merchant)}
-              duplicate={(merchant.possibleDuplicates ?? 0) > 0}
-              href={APP_ROUTES.app.financeMerchant(merchant.id)}
-            />
+              options={actions.optionsFor(merchant)}
+            >
+              <MerchantCard
+                merchant={merchant}
+                category={
+                  categories.find(
+                    (category) => category.id === merchant.categoryId
+                  ) ?? null
+                }
+                display={display}
+                suggested={hasSuggestedCategory(merchant)}
+                duplicate={(merchant.possibleDuplicates ?? 0) > 0}
+                href={APP_ROUTES.app.financeMerchant(merchant.id)}
+              />
+            </EntityActionRow>
           ))}
         </SummarySection>
       </AsyncRegion>
@@ -150,6 +148,15 @@ function MerchantsScreenBody() {
         hasNextPage={listQuery.hasNextPage}
         isFetchingNextPage={listQuery.isFetchingNextPage}
         onLoadMore={() => void listQuery.fetchNextPage()}
+      />
+
+      <MerchantListOverlays
+        edit={{
+          open: editSheet.open,
+          onOpenChange: editSheet.setOpen,
+          merchant: editingMerchant,
+        }}
+        actions={actions}
       />
     </div>
   )

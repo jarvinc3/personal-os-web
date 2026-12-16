@@ -1,5 +1,6 @@
 "use client"
 
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -7,7 +8,11 @@ import type {
   FinanceCategory,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { TransactionMovementRow } from "@/src/modules/finance/transactions"
+import {
+  TransactionMovementRow,
+  TransactionRowActionDialogs,
+  useTransactionRowActions,
+} from "@/src/modules/finance/transactions"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -46,6 +51,8 @@ export function MerchantDetailMovements({
   display,
   movementsQuery,
 }: MerchantDetailMovementsProps) {
+  const rowActions = useTransactionRowActions()
+
   return (
     <SummarySection title="Movimientos" icon={StoreIcon}>
       {movementsQuery.isError ? (
@@ -80,19 +87,33 @@ export function MerchantDetailMovements({
         }
       >
         {movements.map((transaction) => (
-          <TransactionMovementRow
+          <EntityActionRow
             key={transaction.id}
-            transaction={transaction}
-            categories={categories}
-            display={display}
-            href={APP_ROUTES.app.financeTransaction(transaction.id)}
-          />
+            options={rowActions.optionsFor(transaction)}
+          >
+            <TransactionMovementRow
+              transaction={transaction}
+              categories={categories}
+              display={display}
+              href={APP_ROUTES.app.financeTransaction(transaction.id)}
+            />
+          </EntityActionRow>
         ))}
       </AsyncRegion>
       <InfiniteListSentinel
         hasNextPage={movementsQuery.hasNextPage}
         isFetchingNextPage={movementsQuery.isFetchingNextPage}
         onLoadMore={movementsQuery.onLoadMore}
+      />
+
+      <TransactionRowActionDialogs
+        dialog={rowActions.dialog}
+        pending={rowActions.pending}
+        display={display}
+        permanentDialog={rowActions.permanentDialog}
+        permanentName={rowActions.permanentName}
+        onConfirm={rowActions.confirmDialog}
+        onDismiss={rowActions.dismissDialog}
       />
     </SummarySection>
   )

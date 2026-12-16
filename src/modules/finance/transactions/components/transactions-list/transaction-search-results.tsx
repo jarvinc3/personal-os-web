@@ -7,9 +7,11 @@ import { useEffect } from "react"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { searchPresence } from "@/src/modules/finance/transactions/components/transactions-list/search-presence"
 import type { TransactionSearchPanel } from "@/src/modules/finance/transactions/components/transactions-list/use-search-panel"
+import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { containResultsWheel } from "@/src/modules/finance/transactions/lib/search-results-wheel"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { Button } from "@/src/shared/components/ui/button"
@@ -28,6 +30,7 @@ type TransactionSearchResultsProps = {
   panel: TransactionSearchPanel
   categories: FinanceCategory[]
   display: FinanceMoneyDisplay
+  rowActions: TransactionRowActions
   onSelect: (id: string) => void
 }
 
@@ -35,6 +38,7 @@ export function TransactionSearchResults({
   panel,
   categories,
   display,
+  rowActions,
   onSelect,
 }: TransactionSearchResultsProps) {
   const reduceMotion = useReducedMotion() === true
@@ -112,15 +116,17 @@ export function TransactionSearchResults({
                   aria-selected={false}
                   className="shrink-0 overflow-hidden rounded-2xl border border-border"
                 >
-                  <TransactionMovementRow
-                    transaction={transaction}
-                    categories={categories}
-                    display={display}
-                    onPress={() => {
-                      panel.close()
-                      onSelect(transaction.id)
-                    }}
-                  />
+                  <EntityActionRow options={rowActions.optionsFor(transaction)}>
+                    <TransactionMovementRow
+                      transaction={transaction}
+                      categories={categories}
+                      display={display}
+                      onPress={() => {
+                        panel.close()
+                        onSelect(transaction.id)
+                      }}
+                    />
+                  </EntityActionRow>
                 </div>
               ))
             )}

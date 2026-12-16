@@ -1,15 +1,13 @@
 "use client"
 
-import { CheckIcon, XIcon } from "lucide-react"
-
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
   FinanceRecurringPattern,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
 import { RecurringPatternCard } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-card"
-import { Button } from "@/src/shared/components/ui/button"
-import { Spinner } from "@/src/shared/components/ui/spinner"
+import { buildRecurringPatternOptions } from "@/src/modules/finance/subscriptions/components/recurring/recurring-pattern-options"
 
 type DetectedPatternRowProps = {
   pattern: FinanceRecurringPattern
@@ -30,38 +28,19 @@ export function DetectedPatternRow({
   onConfirm,
   onDismiss,
 }: DetectedPatternRowProps) {
+  const options = buildRecurringPatternOptions({
+    status: pattern.status,
+    busy: isConfirming || isDismissing,
+    actions: { onConfirm, onDismiss },
+  })
+
   return (
-    <RecurringPatternCard
-      pattern={pattern}
-      categories={categories}
-      display={display}
-      actions={
-        <>
-          <Button
-            type="button"
-            size="sm"
-            disabled={isConfirming}
-            onClick={onConfirm}
-          >
-            {isConfirming ? (
-              <Spinner className="size-4" />
-            ) : (
-              <CheckIcon className="size-4 shrink-0" />
-            )}
-            Confirmar
-          </Button>
-          <Button
-            type="button"
-            size="icon"
-            variant="outline"
-            aria-label="Descartar"
-            disabled={isDismissing}
-            onClick={onDismiss}
-          >
-            <XIcon className="size-4 shrink-0" />
-          </Button>
-        </>
-      }
-    />
+    <EntityActionRow options={options}>
+      <RecurringPatternCard
+        pattern={pattern}
+        categories={categories}
+        display={display}
+      />
+    </EntityActionRow>
   )
 }

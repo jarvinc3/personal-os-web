@@ -39,6 +39,7 @@ function buildStatusOption(
       id: "pause",
       title: "Pausar",
       icon: PauseIcon,
+      quickAction: true,
       disabled: busy,
       onPress: actions.onPause,
     }
@@ -48,6 +49,7 @@ function buildStatusOption(
     id: "resume",
     title: status === "PAUSED" ? "Reanudar" : "Reactivar",
     icon: PlayIcon,
+    quickAction: true,
     disabled: busy,
     onPress: actions.onResume,
   }
@@ -86,6 +88,7 @@ export function buildSubscriptionDetailOptions({
       title: "Cancelar suscripción",
       icon: CircleSlashIcon,
       destructive: true,
+      quickAction: true,
       disabled: busy,
       onPress: actions.onCancel,
     },
