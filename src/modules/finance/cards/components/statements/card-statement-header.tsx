@@ -11,7 +11,7 @@ import {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { Button } from "@/src/shared/components/ui/button"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 
 type CardStatementHeaderProps = {
   detail: FinanceCardStatementDetail | undefined
@@ -42,13 +42,22 @@ export function CardStatementHeader({
       }
       actions={
         <>
-          {detail && !isEditing ? (
-            <Button type="button" variant="outline" onClick={onStartEdit}>
-              <CalendarIcon className="size-4 shrink-0" />
-              Registrar corte
-            </Button>
-          ) : null}
           <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.cardStatement} />
+          <SheetHeaderMenu
+            label="Opciones del estado de cuenta"
+            actions={
+              detail && !isEditing
+                ? [
+                    {
+                      id: "register-cycle",
+                      label: "Registrar corte",
+                      icon: CalendarIcon,
+                      onSelect: onStartEdit,
+                    },
+                  ]
+                : []
+            }
+          />
         </>
       }
     />

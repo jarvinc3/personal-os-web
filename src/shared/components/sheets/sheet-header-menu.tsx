@@ -2,7 +2,9 @@
 
 import type { LucideIcon } from "lucide-react"
 import { MoreVerticalIcon } from "lucide-react"
+import Link from "next/link"
 
+import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { Button } from "@/src/shared/components/ui/button"
 import {
   DropdownMenu,
@@ -11,28 +13,71 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/src/shared/components/ui/dropdown-menu"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 
-export type SheetHeaderMenuAction = {
-  id: string
-  label: string
-  icon: LucideIcon
-  onSelect: () => void
-  destructive?: boolean
-  disabled?: boolean
+type SheetHeaderMenuActionBase = {
+  readonly id: string
+  readonly label: string
+  readonly icon: LucideIcon
+  readonly disabled?: boolean
+  readonly busy?: boolean
+  readonly destructive?: boolean
 }
 
+export type SheetHeaderMenuAction =
+  | (SheetHeaderMenuActionBase & { readonly href: string })
+  | (SheetHeaderMenuActionBase & { readonly onSelect: () => void })
+
 type SheetHeaderMenuProps = {
-  /** Nombre accesible del botón de tres puntos. */
-  label: string
   actions: readonly SheetHeaderMenuAction[]
+  /** Nombre accesible del botón de tres puntos. */
+  label?: string
   /** Ajusta la capa del menú cuando la hoja vive en una capa superior. */
   layerClassName?: string
 }
 
+function SheetHeaderMenuItem({ action }: { action: SheetHeaderMenuAction }) {
+  const Icon = action.icon
+  const disabled = action.disabled || action.busy
+  const content = (
+    <>
+      {action.busy ? (
+        <Spinner className="size-4" />
+      ) : (
+        <Icon aria-hidden="true" />
+      )}
+      {action.label}
+      {"href" in action ? <LinkPendingOverlay /> : null}
+    </>
+  )
+
+  if ("href" in action) {
+    return (
+      <DropdownMenuItem
+        disabled={disabled}
+        variant={action.destructive ? "destructive" : "default"}
+        render={<Link href={action.href} className="relative" />}
+      >
+        {content}
+      </DropdownMenuItem>
+    )
+  }
+
+  return (
+    <DropdownMenuItem
+      disabled={disabled}
+      variant={action.destructive ? "destructive" : "default"}
+      onClick={action.onSelect}
+    >
+      {content}
+    </DropdownMenuItem>
+  )
+}
+
 /** Menú de tres puntos del encabezado de una hoja. */
 export function SheetHeaderMenu({
-  label,
   actions,
+  label = "Opciones de la hoja",
   layerClassName,
 }: SheetHeaderMenuProps) {
   if (actions.length === 0) {
@@ -44,6 +89,7 @@ export function SheetHeaderMenu({
       <DropdownMenuTrigger
         render={
           <Button
+            type="button"
             variant="outline"
             size="icon"
             className="size-9 rounded-full"
@@ -56,23 +102,12 @@ export function SheetHeaderMenu({
       <DropdownMenuContent
         align="end"
         layerClassName={layerClassName}
-        className="min-w-44"
+        className="min-w-56"
       >
         <DropdownMenuGroup className="space-y-1">
-          {actions.map((action) => {
-            const Icon = action.icon
-            return (
-              <DropdownMenuItem
-                key={action.id}
-                disabled={action.disabled}
-                variant={action.destructive ? "destructive" : "default"}
-                onClick={action.onSelect}
-              >
-                <Icon aria-hidden="true" />
-                {action.label}
-              </DropdownMenuItem>
-            )
-          })}
+          {actions.map((action) => (
+            <SheetHeaderMenuItem key={action.id} action={action} />
+          ))}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -64,6 +64,8 @@ const ORPHAN_SPEC_EXCEPTIONS = new Set([
   "src/modules/finance/shared/lib/query/finance-lookup-query.spec.ts",
   "src/modules/finance/shared/lib/query/infinite-list-query.spec.ts",
   "src/modules/finance/shared/lib/query/no-legacy-migrate.spec.ts",
+  // Su carpeta ya está en el máximo de archivos directos.
+  "src/modules/finance/transactions/components/instrument-movements-filter-sheet.spec.ts",
   "src/modules/galleries/lib/search.spec.ts",
   "src/modules/galleries/lib/sections.spec.ts",
   "src/modules/galleries/lib/variants.spec.ts",

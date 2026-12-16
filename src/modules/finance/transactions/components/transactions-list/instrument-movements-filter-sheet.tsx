@@ -9,12 +9,14 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
   ArrowDownLeftIcon,
   ArrowUpRightIcon,
   CheckIcon,
+  EraserIcon,
   LayersIcon,
   XIcon,
 } from "lucide-react"
@@ -48,12 +50,31 @@ export function InstrumentMovementsFilterSheet({
   dateTo,
   onDateToChange,
 }: InstrumentMovementsFilterSheetProps) {
+  function clearFilters() {
+    onFlowChange("ALL")
+    onDateFromChange("")
+    onDateToChange("")
+  }
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <SheetHeader
           title="Filtros"
           description="Tipo de movimiento y rango de fechas"
+          actions={
+            <SheetHeaderMenu
+              label="Opciones de los filtros"
+              actions={[
+                {
+                  id: "clear",
+                  label: "Limpiar",
+                  icon: EraserIcon,
+                  onSelect: clearFilters,
+                },
+              ]}
+            />
+          }
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -87,28 +108,6 @@ export function InstrumentMovementsFilterSheet({
               onChange={onDateToChange}
               optional
             />
-            <div className="flex gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  onFlowChange("ALL")
-                  onDateFromChange("")
-                  onDateToChange("")
-                }}
-              >
-                <XIcon className="size-4 shrink-0" />
-                Limpiar
-              </Button>
-              <Button
-                type="button"
-                className="flex-1"
-                onClick={() => onOpenChange(false)}
-              >
-                <CheckIcon className="size-4 shrink-0" />
-                Aplicar
-              </Button>
-            </div>
           </div>
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
@@ -120,6 +119,14 @@ export function InstrumentMovementsFilterSheet({
           >
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
             Cancelar
+          </Button>
+          <Button
+            type="button"
+            className="flex-1"
+            onClick={() => onOpenChange(false)}
+          >
+            <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+            Aplicar
           </Button>
         </DrawerFooter>
       </DrawerContent>

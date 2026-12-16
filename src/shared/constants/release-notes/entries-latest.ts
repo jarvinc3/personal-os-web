@@ -4,17 +4,8 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
     version: "0.125.0",
     highlights: [
-      "En Propuestas, Inteligencia y Notificaciones, mantén presionada una fila o haz clic derecho para abrir sus acciones; también puedes deslizarla hacia la izquierda para ver las acciones rápidas.",
-      "Las propuestas se revisan o descartan desde ese menú, las memorias del agente se editan o borran, la cola y los grupos de revisión se revisan o etiquetan, y las notificaciones sin leer se marcan como leídas. Los botones sueltos desaparecen de las filas.",
-      "En Roles, el menú contextual cambia el rol de una cuenta, y en Conocimiento permite promover o revertir. En la cola de revisión, Seleccionar está al final del menú.",
-    ],
-  },
-  {
-    version: "0.124.2",
-    highlights: [
-      "Las hojas de Ayuda, Keep Awake, Inteligencia y las novedades se cierran con la X o deslizando hacia abajo, sin el botón Cerrar al pie.",
-      "Las acciones que estaban sueltas pasan al menú de tres puntos: quitar el recordatorio de Keep Awake (con confirmación), iniciar un chat nuevo, marcar las novedades como vistas y limpiar los filtros de revisión.",
-      "La revisión por lote ya no tiene Cancelar al pie: se cierra con la X, y la hoja de resultado del lote ya no muestra Cerrar.",
+      "Las hojas de Finanzas que solo muestran información ya no tienen un pie con Cerrar: se cierran con la X o deslizando hacia abajo, y sus acciones pasan al menú de tres puntos del encabezado.",
+      "La cuota del préstamo ofrece Pagar cuota y Ver movimiento en ese menú, y el filtro de movimientos de un producto deja Aplicar en el pie y Limpiar en el menú.",
     ],
   },
   {
@@ -287,6 +278,24 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.17",
     highlights: [
       "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
+    ],
+  },
+  {
+    version: "0.100.16",
+    highlights: [
+      "Sin cambios visibles: esta versión parte en bloques más pequeños los componentes de Inteligencia y los del armazón de la app.",
+    ],
+  },
+  {
+    version: "0.100.15",
+    highlights: [
+      "Sin cambios visibles: esta versión agrupa por tema la lógica y los componentes de Inteligencia, Finanzas, Ajustes y Galerías, y ordena los tipos y las pruebas.",
+    ],
+  },
+  {
+    version: "0.100.14",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
     ],
   },
 ]
