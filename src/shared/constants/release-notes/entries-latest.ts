@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.129.1",
+    highlights: [
+      "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
+    ],
+  },
+  {
     version: "0.129.0",
     highlights: [
       "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
@@ -285,12 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.49",
     highlights: [
       "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
-    ],
-  },
-  {
-    version: "0.100.46",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
     ],
   },
 ]

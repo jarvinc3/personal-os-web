@@ -53,10 +53,12 @@ Evidencia: `src/modules/finance/merchants/`, hooks en `src/modules/finance/share
 
 Instituciones, cuentas, tarjetas y categorías se pintan con sus cards. La completa va en listas y detalle; la compacta, cuando la entidad es un dato de otra pantalla; la fila de categoría usa `chip` en las menciones.
 
-- Institución: `InstitutionWalletCard` completa en la pila y el detalle; compacta en los selectores de institución y destino y en la vista previa del formulario (`detail`: `none`, `counts` o `balance`).
+- Institución: `InstitutionWalletCard` completa en la pila y el detalle; compacta en los selectores de institución, destino y catálogo y en la vista previa del formulario (`detail`: `none`, `counts` o `balance`). El catálogo muestra además el tipo y el país junto al nombre.
 - Cuenta: `AccountProductRow` completa en las listas y el detalle; compacta en los selectores de destino, «Cuenta o tarjeta», el detalle de préstamo o meta y la vista previa del formulario.
 - Tarjeta: `CardProductRow` completa en las listas y el detalle; compacta en «Cuenta o tarjeta», los vencimientos de Inicio, el método de pago de una suscripción y la vista previa. `CardVisual` es la cara de la tarjeta en el detalle y la vista previa.
 - Categoría: `CategoryCard` en `default` para el catálogo, `pick` en los selectores, `chip` en Inicio, el resumen y las cards de suscripción y comercio, e `inline` para menciones en una línea.
+
+La papelera no tiene entidades completas: sus instantáneas traen tipo, etiqueta y logo, así que se pintan con la tarjeta compacta de registro (`RecycleBinRow`) sin saldos ni contadores.
 
 Tabla completa: [docs/architecture/ui-components.md#cards-por-entidad](../../../architecture/ui-components.md#cards-por-entidad).
 

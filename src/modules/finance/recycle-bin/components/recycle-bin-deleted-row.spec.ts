@@ -25,7 +25,6 @@ describe("DeletedRecycleBinRow", () => {
     const html = renderRow({
       record,
       locale: "es-DO",
-      isLast: true,
       restoreDisabled: false,
       onRestore: () => {},
     })
@@ -39,7 +38,6 @@ describe("DeletedRecycleBinRow", () => {
     const html = renderRow({
       record: { ...record, label: null },
       locale: "es-DO",
-      isLast: false,
       restoreDisabled: false,
       onRestore: () => {},
     })
@@ -51,7 +49,6 @@ describe("DeletedRecycleBinRow", () => {
     const html = renderRow({
       record: { ...record, type: "transaction", label: "Pago" },
       locale: "es-DO",
-      isLast: true,
       restoreDisabled: false,
       onRestore: () => {},
     })
@@ -65,7 +62,6 @@ describe("DeletedRecycleBinRow", () => {
     const html = renderRow({
       record: { ...record, sizeBytes: 6 * 1024 * 1024 },
       locale: "es-DO",
-      isLast: true,
       restoreDisabled: false,
       onRestore: () => {},
     })
