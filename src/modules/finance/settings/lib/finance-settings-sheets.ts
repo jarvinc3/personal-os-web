@@ -13,17 +13,17 @@ import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet
 export const FINANCE_SETTINGS_SHEETS = {
   display: {
     title: "Visualización y panel",
-    description: "Período del panel y formato de las cantidades.",
+    description: "Período del panel y formato.",
     icon: ScanEyeIcon,
   },
   month: {
     title: "Mes financiero",
-    description: "Cuándo empieza tu mes financiero.",
+    description: "Día en que empieza tu mes financiero.",
     icon: CalendarRange,
   },
   movements: {
     title: "Movimientos",
-    description: "Cuenta por defecto y entrada de montos.",
+    description: "Cuenta por defecto y entrada de monto.",
     icon: ArrowLeftRight,
   },
   fixedIncome: {
@@ -33,7 +33,7 @@ export const FINANCE_SETTINGS_SHEETS = {
   },
   subscriptions: {
     title: "Suscripciones",
-    description: "Avisos y agrupación de cobros.",
+    description: "Días de aviso de próximos cobros.",
     icon: Repeat,
   },
   notifications: {

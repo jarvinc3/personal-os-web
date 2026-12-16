@@ -74,7 +74,7 @@ function GmailConnectSheetForm({
             title={reconnect ? "Reconectar Gmail" : "Conectar Gmail"}
             description={
               reconnect
-                ? "Elige si mantienes el período actual o mueves el inicio de la importación."
+                ? "Elige si mantienes el período o mueves el inicio."
                 : "Elige desde cuándo importar tus correos."
             }
             actions={

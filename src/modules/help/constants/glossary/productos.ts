@@ -40,7 +40,7 @@ export const PRODUCTOS_TERMS: readonly HelpTerm[] = [
     term: "Límite de crédito",
     category: "productos",
     definition:
-      "El máximo que el banco te deja deber en una tarjeta de crédito. Sin límite, Finanzas no puede calcular el disponible de esa tarjeta y el [[patrimonio|patrimonio]] queda incompleto.",
+      "El máximo que el banco te deja deber en una tarjeta de crédito. Se guarda aparte del saldo de la tarjeta y cambiarlo afecta el disponible y la [[utilización|utilizacion]]. Sin límite, Finanzas no puede calcular el disponible de esa tarjeta y el [[patrimonio|patrimonio]] queda incompleto.",
     aliases: ["límite"],
     related: ["tarjeta", "utilizacion", "patrimonio"],
   },
@@ -67,7 +67,7 @@ export const PRODUCTOS_TERMS: readonly HelpTerm[] = [
     term: "Categoría",
     category: "productos",
     definition:
-      "Cómo clasificas un gasto o un ingreso. Puede tener subcategorías y se usa en [[presupuestos|presupuesto]] y en las estadísticas.",
+      "Cómo clasificas un gasto o un ingreso. Puede tener subcategorías y se usa en [[presupuestos|presupuesto]] y en las estadísticas. Las categorías del sistema no se editan ni eliminan.",
     related: ["movimiento", "presupuesto"],
   },
   {
@@ -75,7 +75,7 @@ export const PRODUCTOS_TERMS: readonly HelpTerm[] = [
     term: "Comercio",
     category: "productos",
     definition:
-      "El negocio donde hiciste un gasto. Finanzas agrupa las variantes del mismo nombre para que el historial y los reportes por comercio no se dispersen.",
+      "El negocio donde hiciste un gasto. Finanzas agrupa las variantes del mismo nombre para que el historial y los reportes por comercio no se dispersen. Los nombres alternativos son alias del mismo comercio y el logo propio se añade al editar uno ya creado. Al unir dos comercios, los movimientos del absorbido pasan al destino y el original desaparece.",
     aliases: ["merchant", "establecimiento"],
     related: ["movimiento"],
   },

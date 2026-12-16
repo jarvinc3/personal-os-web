@@ -66,7 +66,7 @@ export function SubscriptionSheet({
         <DrawerContent>
           <SheetHeader
             title={sheet.isEdit ? "Editar suscripción" : "Nueva suscripción"}
-            description="Monto fijo, ciclo de facturación y próximo cobro."
+            description="Monto fijo, ciclo y próximo cobro."
             pending={isPending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.subscription} />

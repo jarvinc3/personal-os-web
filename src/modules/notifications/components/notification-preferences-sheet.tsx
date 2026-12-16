@@ -45,7 +45,7 @@ export function NotificationPreferencesSheet({
         <DrawerContent>
           <SheetHeader
             title="Configuración de notificaciones"
-            description="Ajusta canales y horario silencioso."
+            description="Canales y horario silencioso."
             actions={
               <SheetHelpAction sheetKey="notification-preferences-sheet" />
             }

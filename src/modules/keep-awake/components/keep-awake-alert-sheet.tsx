@@ -32,7 +32,7 @@ export function KeepAwakeAlertSheet({
       <DrawerContent>
         <SheetHeader
           title="Cómo funciona"
-          description="Keep Awake mantiene la pantalla despierta en esta ventana."
+          description="Mantiene la pantalla despierta en esta ventana."
           actions={<SheetHelpAction sheetKey="keep-awake-alert-sheet" />}
         />
         <SheetBody>

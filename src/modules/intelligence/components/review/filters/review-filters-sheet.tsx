@@ -48,7 +48,7 @@ function ReviewFiltersSheetForm({
       <DrawerContent>
         <SheetHeader
           title="Filtros de revisión"
-          description="Combina filtros para acotar los correos de esta pestaña."
+          description="Acota los correos de esta pestaña."
         />
         <SheetBody>
           <div className="flex flex-col gap-4">

@@ -40,11 +40,7 @@ export function GlossaryTermsDialog({
       <DrawerContent>
         <SheetHeader
           title={singleTerm ? terms[0].term : "Glosario"}
-          description={
-            singleTerm
-              ? "Glosario"
-              : "Definiciones de los conceptos de esta hoja"
-          }
+          description={singleTerm ? "Glosario" : undefined}
         />
         <SheetBody>
           <div className="flex flex-col gap-4">

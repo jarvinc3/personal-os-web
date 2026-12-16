@@ -84,7 +84,7 @@ export function AgentMemoryEditSheet({
         <DrawerContent>
           <SheetHeader
             title="Editar dato"
-            description="El agente recordará esta frase en las próximas respuestas."
+            description="El agente usará esta frase en sus respuestas."
             pending={isPending}
           />
           <SheetBody pending={isPending}>

@@ -134,10 +134,7 @@ export function ReviewFocusSheet({
         onOpenChange={onOpenChange}
       >
         <DrawerContent>
-          <SheetHeader
-            title="Cola terminada"
-            description="No quedan correos pendientes con los filtros activos."
-          />
+          <SheetHeader title="Cola terminada" />
           <SheetBody>
             <Empty>
               <EmptyHeader>

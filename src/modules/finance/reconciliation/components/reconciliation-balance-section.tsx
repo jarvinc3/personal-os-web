@@ -7,6 +7,7 @@ import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms
 import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 
 type ReconciliationBalanceSectionProps = {
   appBalance: string
@@ -67,6 +68,9 @@ export function ReconciliationBalanceSection({
           </span>
         </p>
       ) : null}
+      <FieldDescription className="text-xs">
+        La diferencia queda como ajustes categorizados.
+      </FieldDescription>
     </SummarySection>
   )
 }
