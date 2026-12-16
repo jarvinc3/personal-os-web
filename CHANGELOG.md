@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.129.0] - 2026-12-16
+
+### Agregado
+
+- El chip «Tope de …» de las sugerencias de Planificación propone el cambio de tope del presupuesto listo para confirmar: al tocarlo se abre el agente con la tarjeta «Presupuesto …» encima de la fila para Aplicar o Descartar, con el mismo flujo de acciones del agente. El chip de uso («Alimentación 117%») sigue precargando solo su pregunta.
+
 ## [0.127.0] - 2026-12-15
 
 ### Agregado

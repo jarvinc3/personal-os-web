@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.129.0",
+    highlights: [
+      "En Planificación, tocar el chip «Tope de …» abre la propuesta de cambio de tope del presupuesto lista para aplicar o descartar, sin escribirle al agente.",
+      "Si el gasto o el tope cambiaron mientras la propuesta estaba pendiente, la app avisa y no cambia nada; al aplicarla, el tope nuevo se ve en la vista.",
+    ],
+  },
+  {
     version: "0.127.0",
     highlights: [
       "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
@@ -283,18 +290,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.42",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
-    ],
-  },
-  {
-    version: "0.100.19",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
-    ],
-  },
-  {
-    version: "0.100.18",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
     ],
   },
 ]
