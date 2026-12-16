@@ -3,14 +3,13 @@ import { Button } from "@/src/shared/components/ui/button"
 import { DrawerFooter } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import type { ReviewVerdict } from "@/src/modules/intelligence/types/intelligence.types"
-import { CheckIcon, PencilIcon, XIcon } from "lucide-react"
+import { CheckIcon, PencilIcon } from "lucide-react"
 
 type ReviewSelectionFooterProps = {
   pending: boolean
   pendingVerdict?: ReviewVerdict
   canCorrect: boolean
   hasSelection: boolean
-  onClose: () => void
   onRequest: (verdict: ReviewVerdict) => void
 }
 
@@ -19,20 +18,10 @@ export function ReviewSelectionFooter({
   pendingVerdict,
   canCorrect,
   hasSelection,
-  onClose,
   onRequest,
 }: ReviewSelectionFooterProps) {
   return (
     <DrawerFooter className={SHEET_FOOTER_CLASS}>
-      <Button
-        type="button"
-        variant="outline"
-        className="flex-1"
-        onClick={onClose}
-        disabled={pending}
-      >
-        <XIcon data-icon="inline-start" /> Cancelar
-      </Button>
       <div className="flex w-full gap-2">
         <Button
           type="button"

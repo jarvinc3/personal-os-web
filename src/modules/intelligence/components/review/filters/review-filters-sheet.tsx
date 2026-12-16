@@ -4,6 +4,7 @@ import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -49,6 +50,19 @@ function ReviewFiltersSheetForm({
         <SheetHeader
           title="Filtros de revisión"
           description="Combina filtros para acotar los correos de esta pestaña."
+          actions={
+            <SheetHeaderMenu
+              label="Opciones de filtros"
+              actions={[
+                {
+                  id: "clear",
+                  label: "Limpiar filtros",
+                  icon: EraserIcon,
+                  onSelect: draftState.clearDraft,
+                },
+              ]}
+            />
+          }
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -84,13 +98,6 @@ function ReviewFiltersSheetForm({
               onConfidenceMinChange={draftState.setConfidenceMin}
               onConfidenceMaxChange={draftState.setConfidenceMax}
             />
-            <Button
-              type="button"
-              variant="outline"
-              onClick={draftState.clearDraft}
-            >
-              <EraserIcon data-icon="inline-start" /> Limpiar filtros
-            </Button>
           </div>
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>

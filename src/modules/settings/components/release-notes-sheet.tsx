@@ -8,17 +8,10 @@ import {
 import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import {
-  FLOATING_SHEET_CONTENT_CLASS,
-  SHEET_FOOTER_CLASS,
-} from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
-import { CheckIcon, XIcon } from "lucide-react"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
+import { FLOATING_SHEET_CONTENT_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { CheckIcon } from "lucide-react"
 
 export type ReleaseNotesSheetProps = {
   /** `null` = primera visita; `undefined` = el perfil aún no responde. */
@@ -58,7 +51,23 @@ export function ReleaseNotesSheet({
               ? `Cambios desde la versión ${outcome.sinceVersion}`
               : undefined
           }
-          actions={<SheetHelpAction sheetKey={RELEASE_NOTES_SHEET_KEY} />}
+          actions={
+            <>
+              <SheetHelpAction sheetKey={RELEASE_NOTES_SHEET_KEY} />
+              <SheetHeaderMenu
+                label="Opciones de novedades"
+                actions={[
+                  {
+                    id: "seen",
+                    label: "Entendido",
+                    icon: CheckIcon,
+                    onSelect: () => setOpen(false),
+                  },
+                ]}
+              />
+            </>
+          }
+          onClose={() => setOpen(false)}
         />
         <SheetBody>
           {outcome.action === "show" ? (
@@ -67,25 +76,7 @@ export function ReleaseNotesSheet({
               olderCount={outcome.olderCount}
             />
           ) : null}
-          <Button
-            className="flex-1 rounded-full py-2"
-            onClick={() => setOpen(false)}
-          >
-            <CheckIcon data-icon="inline-start" />
-            Entendido
-          </Button>
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => setOpen(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cancelar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

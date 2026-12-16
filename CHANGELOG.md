@@ -8,6 +8,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - Las tarjetas de presupuesto, meta de ahorro, cobro y préstamo de Planificación abren su menú de acciones al mantenerlas presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Se deslizan: Editar presupuesto · Eliminar, Agregar aporte · Retirar dinero, Editar cobro · Cancelar cobro y Abonar a capital · Archivar. Cobros conserva «Seleccionar» al final y separado. Las acciones de edición, aporte, retiro y abono abren su hoja en la misma pantalla; archivar se ejecuta y ofrece Deshacer; eliminar pide confirmación y también ofrece Deshacer.
 
+## [0.125.1] - 2026-12-15
+
+### Cambiado
+
+- Las hojas de solo lectura de Keep Awake, Ayuda, Inteligencia y Ajustes pierden el pie Cerrar: se cierran con la X del encabezado o deslizando hacia abajo. Las acciones que estaban sueltas pasan al menú de tres puntos: Quitar en el recordatorio de Keep Awake (con confirmación), Nuevo chat en el historial del agente, Entendido en Novedades y Limpiar filtros en los filtros de revisión. La selección y el lote de revisión pierden Cancelar, y la hoja de resultado del lote ya no muestra Cerrar.
+
 ## [0.125.0] - 2026-12-15
 
 ### Cambiado

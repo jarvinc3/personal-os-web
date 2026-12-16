@@ -2,8 +2,19 @@
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/src/shared/components/ui/alert-dialog"
 import { useSyncExternalStore } from "react"
 import {
   DEFAULT_REMINDER,
@@ -83,9 +94,11 @@ export function KeepAwakeReminderSheet({
     getReminderSnapshot,
     () => DEFAULT_REMINDER
   )
+  const [confirmRemove, setConfirmRemove] = useState(false)
 
   function disable() {
     writeReminder({ ...getReminderSnapshot(), enabled: false })
+    setConfirmRemove(false)
     onOpenChange(false)
   }
 
@@ -94,7 +107,25 @@ export function KeepAwakeReminderSheet({
       <DrawerContent>
         <SheetHeader
           title="Recordatorio"
-          actions={<SheetHelpAction sheetKey="keep-awake-reminder-sheet" />}
+          actions={
+            <>
+              <SheetHelpAction sheetKey="keep-awake-reminder-sheet" />
+              {reminder.enabled ? (
+                <SheetHeaderMenu
+                  label="Opciones del recordatorio"
+                  actions={[
+                    {
+                      id: "remove",
+                      label: "Quitar",
+                      icon: Trash2Icon,
+                      destructive: true,
+                      onSelect: () => setConfirmRemove(true),
+                    },
+                  ]}
+                />
+              ) : null}
+            </>
+          }
         />
         <SheetBody>
           {open ? (
@@ -102,17 +133,6 @@ export function KeepAwakeReminderSheet({
           ) : null}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          {reminder.enabled ? (
-            <Button
-              type="button"
-              variant="secondary"
-              className={cn(PRESSABLE_CLASS, "flex-1")}
-              onClick={disable}
-            >
-              <Trash2Icon className="size-4 shrink-0" />
-              Quitar
-            </Button>
-          ) : null}
           <Button
             type="button"
             variant="outline"
@@ -120,7 +140,7 @@ export function KeepAwakeReminderSheet({
             onClick={() => onOpenChange(false)}
           >
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
+            Cancelar
           </Button>
           <Button
             type="submit"
@@ -132,6 +152,30 @@ export function KeepAwakeReminderSheet({
           </Button>
         </DrawerFooter>
       </DrawerContent>
+      <AlertDialog
+        open={confirmRemove}
+        onOpenChange={(nextOpen) => setConfirmRemove(nextOpen)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Quitar el recordatorio?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Dejará de avisarte a la hora configurada. Puedes activarlo de
+              nuevo cuando quieras.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>
+              <XIcon className="size-4 shrink-0" aria-hidden="true" />
+              Cancelar
+            </AlertDialogCancel>
+            <AlertDialogAction variant="destructive" onClick={disable}>
+              <Trash2Icon className="size-4 shrink-0" aria-hidden="true" />
+              Quitar
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Drawer>
   )
 }

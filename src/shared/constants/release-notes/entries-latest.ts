@@ -9,6 +9,14 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     ],
   },
   {
+    version: "0.125.1",
+    highlights: [
+      "Las hojas de Ayuda, Keep Awake, Inteligencia y las novedades se cierran con la X o deslizando hacia abajo, sin el botón Cerrar al pie.",
+      "Las acciones que estaban sueltas pasan al menú de tres puntos: quitar el recordatorio de Keep Awake (con confirmación), iniciar un chat nuevo, marcar las novedades como vistas y limpiar los filtros de revisión.",
+      "La revisión por lote ya no tiene Cancelar al pie: se cierra con la X, y la hoja de resultado del lote ya no muestra Cerrar.",
+    ],
+  },
+  {
     version: "0.125.0",
     highlights: [
       "Las hojas de Finanzas que solo muestran información ya no tienen un pie con Cerrar: se cierran con la X o deslizando hacia abajo, y sus acciones pasan al menú de tres puntos del encabezado.",
@@ -279,18 +287,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.18",
     highlights: [
       "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
-    ],
-  },
-  {
-    version: "0.100.17",
-    highlights: [
-      "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
-    ],
-  },
-  {
-    version: "0.100.16",
-    highlights: [
-      "Sin cambios visibles: esta versión parte en bloques más pequeños los componentes de Inteligencia y los del armazón de la app.",
     ],
   },
 ]

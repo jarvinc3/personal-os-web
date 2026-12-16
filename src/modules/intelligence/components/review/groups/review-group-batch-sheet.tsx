@@ -86,6 +86,7 @@ function ReviewGroupBatchSheetBody({
           actions={
             <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.reviewGroup} />
           }
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody pending={loading}>
           {verification ? (
@@ -122,14 +123,12 @@ function ReviewGroupBatchSheetBody({
             onConfirm={confirmBatch}
           />
         </SheetBody>
-        {loading ? null : (
+        {loading || verification ? null : (
           <ReviewGroupBatchFooter
-            result={verification !== null}
             verifiable={verifiable}
             canCorrect={canCorrectReviewGroup(form.values)}
             pending={pending}
             pendingVerdict={pendingVerdict}
-            onClose={() => onOpenChange(false)}
             onRequest={setRequestedVerdict}
           />
         )}
