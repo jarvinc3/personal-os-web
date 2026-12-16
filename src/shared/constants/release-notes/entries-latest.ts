@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.126.2",
+    highlights: [
+      "Cuando el agente propone pagar una cuota, prepagar un préstamo o registrar el pago de un cobro, la tarjeta avisa antes de confirmar que la acción no se puede deshacer.",
+    ],
+  },
+  {
     version: "0.126.0",
     highlights: [
       "En Propuestas, Inteligencia y Notificaciones, mantén presionada una fila o haz clic derecho para abrir sus acciones; también puedes deslizarla hacia la izquierda para ver las acciones rápidas.",
@@ -288,12 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.18",
     highlights: [
       "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
-    ],
-  },
-  {
-    version: "0.100.17",
-    highlights: [
-      "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
     ],
   },
 ]
