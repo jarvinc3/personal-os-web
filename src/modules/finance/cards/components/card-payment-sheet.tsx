@@ -66,7 +66,7 @@ export function CardPaymentSheet({
         <DrawerContent>
           <SheetHeader
             title="Pagar tarjeta"
-            description={`Sale de tu cuenta y sube el disponible de ${card.name}.`}
+            description="Sale de tu cuenta y sube el disponible."
             pending={form.isPending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.cardPayment} />

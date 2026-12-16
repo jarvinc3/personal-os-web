@@ -88,7 +88,7 @@ export function EditWeekStartSheet({ open, onOpenChange }: SettingsSheetProps) {
       <DrawerContent>
         <SheetHeader
           title="Primer día de la semana"
-          description="Se usa en los calendarios y en las semanas de toda la app."
+          description="Se usa en calendarios y semanas de la app."
           pending={updateProfileMutation.isPending}
         />
         <SheetBody pending={updateProfileMutation.isPending}>

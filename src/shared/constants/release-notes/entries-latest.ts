@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.128.0",
+    highlights: [
+      "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
+      "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
+    ],
+  },
+  {
     version: "0.127.0",
     highlights: [
       "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
@@ -283,18 +290,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.42",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
-    ],
-  },
-  {
-    version: "0.100.19",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
-    ],
-  },
-  {
-    version: "0.100.18",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
     ],
   },
 ]

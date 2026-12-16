@@ -3,6 +3,7 @@ import {
   SummaryGroup,
   SummarySection,
 } from "@/src/shared/components/data-display/summary"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 import { CalendarRange } from "lucide-react"
 import { Controller, type Control } from "react-hook-form"
 import type { FinanceModuleFormValues } from "@/src/modules/finance/settings/lib/finance-module-form"
@@ -30,6 +31,9 @@ export function FinancialMonthSection({
           )}
         />
       </SummaryGroup>
+      <FieldDescription className="text-xs">
+        Cambia el inicio de los periodos mensuales; afecta los totales por mes.
+      </FieldDescription>
     </SummarySection>
   )
 }

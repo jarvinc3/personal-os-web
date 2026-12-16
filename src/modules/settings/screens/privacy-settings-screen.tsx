@@ -77,7 +77,7 @@ function PrivacySettingsScreenBody() {
         onOpenChange={setOpenWipeAllSheet}
         email={displayEmail}
         title="Vaciar todos los datos"
-        description="Borra las ramas de datos que elijas. La cuenta se conserva."
+        description="Elige qué ramas borrar; la cuenta se conserva."
       />
       <DeleteAccountSheet
         open={openDeleteAccountSheet}

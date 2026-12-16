@@ -93,7 +93,7 @@ export function CategorySheet({
             }
             description={
               sheet.isSystem
-                ? "Esta categoría viene con el sistema. No se puede editar ni eliminar."
+                ? "Categoría del sistema: no se edita ni elimina."
                 : undefined
             }
             pending={pending}

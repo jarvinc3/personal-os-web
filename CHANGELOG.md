@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.128.0] - 2026-12-15
+
+### Agregado
+
+- El glosario suma conceptos de notificaciones (canales y horario silencioso) y de la importación de Gmail, y nuevas guías en Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.
+
+### Cambiado
+
+- Las cabeceras de las hojas muestran una línea corta o ninguna; la explicación larga vive en su glosario y las advertencias de acciones irreversibles o que afectan totales siguen junto al campo o botón. Se ajustaron las descripciones de Finanzas, Ajustes, Inteligencia, Keep Awake, Notificaciones, Auth, Ayuda y la galería.
+- La hoja de cuenta de Ajustes usa la clave `profile-account-sheet` en vez de `account-sheet` para no abrir los términos de la cuenta de Finanzas; el enlace viejo de Ajustes redirige a la clave nueva.
+
 ## [0.127.0] - 2026-12-15
 
 ### Agregado

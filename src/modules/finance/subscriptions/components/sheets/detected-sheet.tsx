@@ -50,7 +50,7 @@ export function DetectedSheet({
       <DrawerContent>
         <SheetHeader
           title="Detectados del correo"
-          description="Cobros repetidos que pueden ser suscripciones"
+          description="Cobros repetidos detectados en el correo."
           actions={
             <>
               <SheetHelpAction

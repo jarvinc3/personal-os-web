@@ -8,7 +8,11 @@ import {
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
 import { Button } from "@/src/shared/components/ui/button"
-import { Field, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -43,7 +47,7 @@ export function StatementImportPasswordSheet({
       <DrawerContent>
         <SheetHeader
           title="PDF con clave"
-          description="Escríbela para leer el estado de cuenta. No la guardamos."
+          description="Clave del PDF; no se guarda."
           actions={
             <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.statementPassword} />
           }
@@ -68,6 +72,9 @@ export function StatementImportPasswordSheet({
                 autoComplete="off"
               />
             </InputGroup>
+            <FieldDescription className="text-xs">
+              No la guardamos.
+            </FieldDescription>
           </Field>
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
