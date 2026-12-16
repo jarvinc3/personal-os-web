@@ -1,6 +1,7 @@
 "use client"
 
 import { AccountDetailHero } from "@/src/modules/finance/accounts/components/account-detail-hero"
+import { ACCOUNT_DELETE_DESCRIPTION } from "@/src/modules/finance/accounts/hooks/use-account-removal"
 import { AccountDetailOptions } from "@/src/modules/finance/accounts/components/account-detail-options-sheet"
 import { AccountDetailSections } from "@/src/modules/finance/accounts/components/account-detail-sections"
 import { AccountDetailSheets } from "@/src/modules/finance/accounts/components/account-detail-sheets"
@@ -18,9 +19,6 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { MoreVerticalIcon, WalletIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
-
-const DELETE_DESCRIPTION =
-  "Se eliminan sus movimientos, tarjetas débito y saldos. No se puede deshacer."
 
 type AccountDetailScreenProps = {
   accountId: string
@@ -141,7 +139,7 @@ function AccountDetailScreenBody({ accountId }: AccountDetailScreenProps) {
 
       <RecordRemovalDialogs
         {...removal.dialogs}
-        deleteDescription={DELETE_DESCRIPTION}
+        deleteDescription={ACCOUNT_DELETE_DESCRIPTION}
       />
 
       <AccountDetailSheets

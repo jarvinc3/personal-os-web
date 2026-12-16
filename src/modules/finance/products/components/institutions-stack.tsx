@@ -12,6 +12,7 @@ import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/acco
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FinanceExpenseTrendBadge } from "@/src/modules/finance/shared/components/expense-trend-badge"
 import { InstitutionSwapStack } from "@/src/modules/finance/products/components/institution-swap-stack"
+import type { RowContextAction } from "@/src/shared/components/lists/row-context-menu"
 import {
   readInstitutionView,
   writeInstitutionView,
@@ -38,6 +39,9 @@ type InstitutionsStackProps = {
   trend: ComponentProps<typeof FinanceExpenseTrendBadge>["trend"] | null
   onCreate: () => void
   onSelect: (item: InstitutionStackItem) => void
+  rowActionsForItem?: (
+    item: InstitutionStackItem
+  ) => readonly RowContextAction[]
 }
 
 export function InstitutionsStack({
@@ -47,6 +51,7 @@ export function InstitutionsStack({
   trend,
   onCreate,
   onSelect,
+  rowActionsForItem,
 }: InstitutionsStackProps) {
   const [view, setView] = useState<InstitutionView>(() => readInstitutionView())
   const isDeployed = view === "carousel"
@@ -122,6 +127,7 @@ export function InstitutionsStack({
           display={display}
           deployed={isDeployed}
           onSelect={onSelect}
+          rowActionsForItem={rowActionsForItem}
         />
       </div>
     </AsyncRegion>
