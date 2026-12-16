@@ -3,6 +3,7 @@ import {
   analysisRunModeLabel,
   analysisRunStatusLabel,
 } from "@/src/modules/intelligence/lib/usage/analysis-labels"
+import { Badge } from "@/src/shared/components/ui/badge"
 import {
   Item,
   ItemActions,
@@ -11,10 +12,9 @@ import {
   ItemTitle,
   ItemValue,
 } from "@/src/shared/components/ui/item"
-import { Button } from "@/src/shared/components/ui/button"
 import { cn } from "@/src/shared/lib/utils"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
-import { Check, Clock3, GitCompareArrows, RotateCcw } from "lucide-react"
+import { Clock3 } from "lucide-react"
 
 import { formatRunMetrics } from "./ai-evidence-run-metrics"
 
@@ -22,23 +22,22 @@ type AiEvidenceRunRowProps = {
   run: AiAnalysisRunSummary
   isLast: boolean
   selected: boolean
-  reevaluating: boolean
   locale: string
-  onToggleSelect: () => void
-  onReevaluate: () => void
 }
 
 export function AiEvidenceRunRow({
   run,
   isLast,
   selected,
-  reevaluating,
   locale,
-  onToggleSelect,
-  onReevaluate,
 }: AiEvidenceRunRowProps) {
   return (
-    <div className="flex items-center gap-2 rounded-lg border px-2">
+    <div
+      className={cn(
+        "flex items-center gap-2 rounded-2xl border px-2",
+        selected && "border-primary/40 ring-2 ring-primary/20"
+      )}
+    >
       <div className="min-w-0 flex-1">
         <Item
           variant="plain"
@@ -69,37 +68,7 @@ export function AiEvidenceRunRow({
           </p>
         ) : null}
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <Button
-          type="button"
-          variant={selected ? "secondary" : "ghost"}
-          size="sm"
-          aria-pressed={selected}
-          aria-label={`Seleccionar análisis ${run.id} para comparar`}
-          onClick={onToggleSelect}
-        >
-          {selected ? (
-            <Check aria-hidden="true" />
-          ) : (
-            <>
-              <GitCompareArrows aria-hidden="true" />
-              Comparar
-            </>
-          )}
-        </Button>
-        {run.mode === "EVALUATE" && run.status === "COMPLETED" ? (
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            disabled={reevaluating}
-            onClick={onReevaluate}
-          >
-            <RotateCcw aria-hidden="true" />
-            Reejecutar
-          </Button>
-        ) : null}
-      </div>
+      {selected ? <Badge variant="secondary">Seleccionado</Badge> : null}
     </div>
   )
 }

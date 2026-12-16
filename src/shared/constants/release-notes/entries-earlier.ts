@@ -289,4 +289,11 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "El centro sigue mostrando el patrimonio neto con su signo, y si todo está en cero aparece un estado vacío.",
     ],
   },
+  {
+    version: "0.51.0",
+    highlights: [
+      "La lista de Apps ya no dice Activo antes de tiempo: mientras el interruptor está encendido sin guardar, esa app aparece como «Pendiente de guardar».",
+      "El botón Guardar se destaca mientras falta guardar y, si sales del panel, la app pide confirmación antes de descartar el cambio.",
+    ],
+  },
 ]
