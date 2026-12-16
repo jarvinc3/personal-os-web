@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.127.0",
+    highlights: [
+      "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
+      "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
+    ],
+  },
+  {
     version: "0.124.1",
     highlights: [
       "Sin cambios visibles: esta versión aclara la regla de acciones de las hojas y del detalle.",
@@ -289,13 +296,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.14",
     highlights: [
       "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
-    ],
-  },
-  {
-    version: "0.100.13",
-    highlights: [
-      "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",
-      "Los textos largos de esas filas se recortan con puntos suspensivos para que la fila no se desarme en el móvil.",
     ],
   },
 ]
