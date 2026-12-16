@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.129.0",
+    highlights: [
+      "En el detalle de un movimiento, la tarjeta o cuenta con la que se pagó queda justo debajo de la cabecera y abre ese producto al tocarla; la sección Detalles ahora solo muestra la categoría y el comercio.",
+    ],
+  },
+  {
     version: "0.128.0",
     highlights: [
       "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
