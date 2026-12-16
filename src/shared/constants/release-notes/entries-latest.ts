@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.129.2",
+    highlights: [
+      "Cuando el agente propone pagar una cuota, prepagar un préstamo o registrar el pago de un cobro, la tarjeta avisa antes de confirmar que la acción no se puede deshacer.",
+    ],
+  },
+  {
     version: "0.129.1",
     highlights: [
       "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
@@ -285,12 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.50",
     highlights: [
       "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
-    ],
-  },
-  {
-    version: "0.100.49",
-    highlights: [
-      "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
     ],
   },
 ]
