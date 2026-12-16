@@ -51,7 +51,7 @@ export function SavingsGoalSheet({
         <DrawerContent>
           <SheetHeader
             title={state.isEdit ? "Editar meta" : "Nueva meta"}
-            description="Se marca como completada cuando lo ahorrado alcanza la meta."
+            description="Objetivo, fecha y cuenta de la meta."
             pending={pending}
             actions={<SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.savings} />}
           />

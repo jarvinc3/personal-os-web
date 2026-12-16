@@ -8,7 +8,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-type InstitutionOptionActions = {
+export type InstitutionOptionActions = {
   onEdit: () => void
   onNewAccount: () => void
   onNewCard: () => void
@@ -17,7 +17,7 @@ type InstitutionOptionActions = {
   onDelete: () => void
 }
 
-type InstitutionOptionsInput = {
+export type InstitutionOptionsInput = {
   isCash: boolean
   busy: boolean
   actions: InstitutionOptionActions

@@ -111,7 +111,7 @@ export function FinanceSettingsDangerZone({
         email={email}
         app={DATA_APP.FINANCE}
         title="Vaciar datos de Finanzas"
-        description="Elige las ramas de Finanzas que quieres vaciar. La cuenta se conserva."
+        description="Elige qué ramas de Finanzas vaciar; la cuenta se conserva."
       />
     </>
   )

@@ -1,6 +1,7 @@
 "use client"
 
 import { ReviewGroupBatchSheet } from "@/src/modules/intelligence/components/review/groups/review-group-batch-sheet"
+import { buildReviewGroupActions } from "@/src/modules/intelligence/components/review/groups/review-group-actions"
 import { ReviewGroupRow } from "@/src/modules/intelligence/components/review/groups/review-group-row"
 import {
   ReviewGroupsDisconnected,
@@ -11,6 +12,7 @@ import {
 import { reviewGroupKey } from "@/src/modules/intelligence/lib/review/review-groups"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { InfiniteListErrorFooter } from "@/src/shared/components/feedback/infinite-list-error-footer"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 
 import { useReviewGroupsSection } from "./use-review-groups-section"
 
@@ -39,14 +41,21 @@ export function ReviewGroupsSection({
         <ReviewGroupsEmpty />
       ) : (
         <>
-          {section.groups.map((group) => (
-            <ReviewGroupRow
-              key={reviewGroupKey(group)}
-              group={group}
-              onTag={() => section.openGroup(group)}
-              onOpenMessage={onOpenMessage}
-            />
-          ))}
+          {section.groups.map((group) => {
+            const onTag = () => section.openGroup(group)
+            return (
+              <RowActionSurface
+                key={reviewGroupKey(group)}
+                actions={buildReviewGroupActions({ group, onTag })}
+              >
+                <ReviewGroupRow
+                  group={group}
+                  onTag={onTag}
+                  onOpenMessage={onOpenMessage}
+                />
+              </RowActionSurface>
+            )
+          })}
           {section.errorState === "inline" ? (
             <InfiniteListErrorFooter
               title="No se pudieron cargar más grupos"

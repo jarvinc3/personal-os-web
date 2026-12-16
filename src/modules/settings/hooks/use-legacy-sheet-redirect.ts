@@ -1,6 +1,7 @@
 "use client"
 
 import { MODULE_SHEET_PARAM_KEYS } from "@/src/modules/settings/constants/module-sheet-keys"
+import { SETTINGS_SHEET_KEYS } from "@/src/modules/settings/constants/sheet-keys"
 import {
   APP_ROUTES,
   settingsModuleHref,
@@ -9,12 +10,27 @@ import { MODULE_SLUGS_ORDER } from "@/src/shared/constants/module-registry"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useEffect } from "react"
 
-const LEGACY_SHEET_ROUTES: Record<string, string> = {
-  "account-sheet": APP_ROUTES.app.settingsAccount,
-  "theme-sheet": APP_ROUTES.app.settingsAppearance,
-  "quiet-hours-sheet": APP_ROUTES.app.settingsNotifications,
-  "time-zone-sheet": APP_ROUTES.app.settingsRegional,
-  "delete-account-sheet": APP_ROUTES.app.settingsPrivacy,
+const LEGACY_SHEET_ROUTES: Record<string, { route: string; sheet: string }> = {
+  "account-sheet": {
+    route: APP_ROUTES.app.settingsAccount,
+    sheet: SETTINGS_SHEET_KEYS.account,
+  },
+  "theme-sheet": {
+    route: APP_ROUTES.app.settingsAppearance,
+    sheet: SETTINGS_SHEET_KEYS.theme,
+  },
+  "quiet-hours-sheet": {
+    route: APP_ROUTES.app.settingsNotifications,
+    sheet: SETTINGS_SHEET_KEYS.quietHours,
+  },
+  "time-zone-sheet": {
+    route: APP_ROUTES.app.settingsRegional,
+    sheet: SETTINGS_SHEET_KEYS.timeZone,
+  },
+  "delete-account-sheet": {
+    route: APP_ROUTES.app.settingsPrivacy,
+    sheet: SETTINGS_SHEET_KEYS.deleteAccount,
+  },
 }
 
 export function useLegacySheetRedirect() {
@@ -33,9 +49,11 @@ export function useLegacySheetRedirect() {
       router.replace(settingsModuleHref(moduleSlug))
       return
     }
-    const sectionRoute = LEGACY_SHEET_ROUTES[sheet]
-    if (sectionRoute) {
-      router.replace(`${sectionRoute}?sheet=${encodeURIComponent(sheet)}`)
+    const legacy = LEGACY_SHEET_ROUTES[sheet]
+    if (legacy) {
+      router.replace(
+        `${legacy.route}?sheet=${encodeURIComponent(legacy.sheet)}`
+      )
     }
   }, [router, searchParams])
 }

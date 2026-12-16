@@ -50,7 +50,7 @@ export function MerchantMergeSheet({
         <DrawerContent>
           <SheetHeader
             title="Unir comercio"
-            description="Los movimientos del comercio abierto pasan al que elijas."
+            description="Pasa sus movimientos a otro comercio."
             pending={merge.pending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.merchantMerge} />

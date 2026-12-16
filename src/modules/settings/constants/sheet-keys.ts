@@ -4,7 +4,7 @@
  * usen la misma en el vaciado.
  */
 export const SETTINGS_SHEET_KEYS = {
-  account: "account-sheet",
+  account: "profile-account-sheet",
   theme: "theme-sheet",
   style: "style-sheet",
   primaryColor: "primary-color-sheet",

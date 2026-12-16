@@ -1,5 +1,5 @@
 /**
- * Qué términos del glosario explica cada hoja de Finanzas.
+ * Qué términos del glosario explica cada hoja de contenido.
  *
  * Es la fuente de la decisión del header: una hoja con entrada aquí muestra
  * «?»; una hoja sin entrada conserva el icono del agente. Los slugs deben
@@ -46,12 +46,20 @@ export const SHEET_GLOSSARY_TERMS = {
   "category-sheet": ["categoria", "presupuesto", "movimiento"],
   "merchant-create-sheet": ["comercio", "categoria", "movimiento"],
   "merchant-edit-sheet": ["comercio", "categoria", "movimiento"],
+  "merchant-merge-sheet": ["comercio", "movimiento"],
+  "link-transaction-sheet": ["movimiento", "cuota", "cobro", "meta-de-ahorro"],
   "balance-drifts-sheet": ["descuadre", "saldo", "conciliar"],
   "pending-reconciliations-sheet": ["conciliar", "sin-conciliar", "descuadre"],
   "statement-password-sheet": [
     "importar-estado-de-cuenta",
     "estado-de-cuenta",
     "conciliar",
+  ],
+  "intelligence-email-connect": ["periodo-de-importacion"],
+  "quiet-hours-sheet": ["horario-silencioso", "canales-de-notificacion"],
+  "notification-preferences-sheet": [
+    "canales-de-notificacion",
+    "horario-silencioso",
   ],
 } as const satisfies Record<string, readonly string[]>
 

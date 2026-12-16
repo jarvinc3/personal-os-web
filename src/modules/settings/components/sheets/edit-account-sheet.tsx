@@ -106,7 +106,7 @@ export function EditAccountSheet({
       <DrawerContent>
         <SheetHeader
           title="Cuenta"
-          description="Nombre y avatar de tu perfil."
+          description="Nombre y avatar del perfil."
           pending={updateProfileMutation.isPending}
           actions={<SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.account} />}
         />

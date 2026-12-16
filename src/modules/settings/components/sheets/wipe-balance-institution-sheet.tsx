@@ -111,7 +111,7 @@ export function WipeBalanceInstitutionSheet({
       <DrawerContent>
         <SheetHeader
           title="Institución"
-          description="Elige de quién se ponen los saldos en cero."
+          description="Institución cuyos saldos se ponen en cero."
           actions={
             <SheetHelpAction
               sheetKey={SETTINGS_SHEET_KEYS.wipeBalanceInstitution}

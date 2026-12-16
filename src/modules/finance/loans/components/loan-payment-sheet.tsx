@@ -66,7 +66,7 @@ export function LoanPaymentSheet({
       <DrawerContent>
         <SheetHeader
           title="Pagar cuota"
-          description={`Paga la cuota pendiente más antigua de ${lenderName}.`}
+          description={`Paga la cuota más antigua de ${lenderName}.`}
           pending={form.isPending}
           actions={
             <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.loanPayment} />

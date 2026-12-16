@@ -65,7 +65,7 @@ export function EditPrimaryColorSheet({
       <DrawerContent>
         <SheetHeader
           title="Color primario"
-          description="Botones, enlaces y acentos de toda la app."
+          description="Botones, enlaces y acentos de la app."
           pending={updateProfileMutation.isPending}
         />
         <SheetBody pending={updateProfileMutation.isPending}>

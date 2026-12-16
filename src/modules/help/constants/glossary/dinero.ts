@@ -15,7 +15,7 @@ export const DINERO_TERMS: readonly HelpTerm[] = [
     term: "Disponible",
     category: "dinero",
     definition:
-      "En el [[patrimonio|patrimonio]], el dinero líquido: saldos de cuentas y de efectivo, sin tarjetas ni cobros. En una tarjeta de crédito, «Disponible» es otra cosa: el crédito que te queda.",
+      "En el [[patrimonio|patrimonio]], el dinero líquido: saldos de cuentas y de efectivo, sin tarjetas ni cobros. En una tarjeta de crédito, «Disponible» es otra cosa: el crédito que te queda; pagar la tarjeta sale de tu cuenta y lo sube.",
     related: ["patrimonio", "limite-de-credito"],
   },
   {
@@ -93,7 +93,7 @@ export const DINERO_TERMS: readonly HelpTerm[] = [
     term: "Saldo",
     category: "dinero",
     definition:
-      "El dinero que hay en una cuenta, tarjeta o meta en un momento dado. En una cuenta es lo que tienes; en una tarjeta de crédito es lo que debes.",
+      "El dinero que hay en una cuenta, tarjeta o meta en un momento dado. En una cuenta es lo que tienes y se actualiza con los movimientos; para cambiarlo sin registrar un ingreso o gasto se usa Ajustar saldo. En una tarjeta de crédito es lo que debes.",
     related: ["movimiento", "descuadre"],
   },
   {
@@ -110,7 +110,7 @@ export const DINERO_TERMS: readonly HelpTerm[] = [
     term: "Conciliar",
     category: "dinero",
     definition:
-      "Comparar el saldo de la app con el que muestra el banco y registrar la diferencia como cargos o ajustes. Se hace a fin de mes y no cambia el historial de movimientos.",
+      "Comparar el saldo de la app con el que muestra el banco y registrar la diferencia como cargos o ajustes categorizados. Se hace a fin de mes y no cambia el historial de movimientos.",
     aliases: ["conciliación", "reconciliación"],
     related: ["ajuste-de-saldo", "descuadre"],
   },

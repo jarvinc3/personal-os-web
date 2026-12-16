@@ -92,7 +92,7 @@ export function AiEvidenceReviewView({
             selectionMode={selection.selectionMode}
             selectedCount={selection.selectedMessageIds.length}
             onOpenFocus={() => focus.setOpen(true)}
-            onToggleSelectionMode={selection.toggleSelectionMode}
+            onCancelSelection={selection.toggleSelectionMode}
             onVerifySelection={() => selectionSheet.setOpen(true)}
           />
         ) : null}
@@ -107,6 +107,7 @@ export function AiEvidenceReviewView({
           hasNextPage={Boolean(hasNextPage)}
           isFetchingNextPage={isFetchingNextPage}
           onToggleSelection={selection.toggleSelection}
+          onStartSelection={selection.startSelectionWith}
           onOpenMessage={onOpenMessage}
           onReview={(messageId) => review.setOpen(true, messageId)}
           onClearFilters={queueActions.clearFilters}

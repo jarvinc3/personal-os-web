@@ -2,10 +2,32 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.127.0",
+    version: "0.129.0",
     highlights: [
       "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
       "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
+    ],
+  },
+  {
+    version: "0.128.0",
+    highlights: [
+      "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
+      "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
+    ],
+  },
+  {
+    version: "0.127.0",
+    highlights: [
+      "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
+      "En el detalle de una institución, mantén presionada o desliza una cuenta o una tarjeta para editar, ajustar el saldo, pagar, archivar o eliminar al momento; archivar se puede deshacer desde el aviso.",
+    ],
+  },
+  {
+    version: "0.126.0",
+    highlights: [
+      "En Propuestas, Inteligencia y Notificaciones, mantén presionada una fila o haz clic derecho para abrir sus acciones; también puedes deslizarla hacia la izquierda para ver las acciones rápidas.",
+      "Las propuestas se revisan o descartan desde ese menú, las memorias del agente se editan o borran, la cola y los grupos de revisión se revisan o etiquetan, y las notificaciones sin leer se marcan como leídas. Los botones sueltos desaparecen de las filas.",
+      "En Roles, el menú contextual cambia el rol de una cuenta, y en Conocimiento permite promover o revertir. En la cola de revisión, Seleccionar está al final del menú.",
     ],
   },
   {
@@ -269,24 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.46",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
-    ],
-  },
-  {
-    version: "0.100.42",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
-    ],
-  },
-  {
-    version: "0.100.19",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
-    ],
-  },
-  {
-    version: "0.100.18",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
     ],
   },
 ]

@@ -2,9 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
-import { CategorySheet } from "@/src/modules/finance/catalog"
 import { IrregularitiesSheets } from "@/src/modules/finance/integrity"
-import { MerchantEditSheet } from "@/src/modules/finance/merchants"
 import { FinanceHeroSection } from "@/src/modules/finance/products/components/hero/hero-section"
 import { ProductsHeroShortcuts } from "@/src/modules/finance/products/components/hero/products-hero-shortcuts"
 import { InstitutionsStack } from "@/src/modules/finance/products/components/institutions-stack"
@@ -12,7 +10,9 @@ import { ProductsFab } from "@/src/modules/finance/products/components/products-
 import { ProductsShortcuts } from "@/src/modules/finance/products/components/products-shortcuts"
 import { useInstitutionStackItems } from "@/src/modules/finance/products/hooks/use-institution-stack-items"
 import { useProductsOverview } from "@/src/modules/finance/products/hooks/use-products-overview"
+import { useProductsRowActions } from "@/src/modules/finance/products/hooks/use-products-row-actions"
 import { useProductsSheets } from "@/src/modules/finance/products/hooks/use-products-sheets"
+import { ProductsOverlays } from "@/src/modules/finance/products/components/products-overlays"
 import {
   balanceDriftHref,
   reconciliationStatusHref,
@@ -46,9 +46,12 @@ export function FinanceProductsList({
     overview.categoriesQuery.data,
     overview.categoriesQuery.isPending
   )
+  const rowActions = useProductsRowActions({ overview })
+  const baseCurrency =
+    overview.balanceSheetQuery.data?.baseCurrency ?? display.currency
   const moneyDisplay = {
     ...display,
-    currency: overview.balanceSheetQuery.data?.baseCurrency ?? display.currency,
+    currency: baseCurrency,
   }
   const global = overview.balanceSheetQuery.data?.global
   const drifts = integrityQuery.data?.drifts ?? []
@@ -122,6 +125,7 @@ export function FinanceProductsList({
             }
             router.push(APP_ROUTES.app.financeCashAccount(item.id))
           }}
+          rowActionsForItem={rowActions.rowActionsForItem}
         />
       </div>
 
@@ -134,19 +138,12 @@ export function FinanceProductsList({
         onCategory={sheets.category.create}
       />
 
-      <MerchantEditSheet
-        mode="create"
-        open={sheets.merchant.open}
-        onOpenChange={sheets.merchant.setOpen}
-        merchant={null}
-      />
-
-      <CategorySheet
-        open={sheets.category.open}
-        onOpenChange={sheets.category.setOpen}
-        pending={sheets.category.isLoading}
-        category={sheets.category.editing}
+      <ProductsOverlays
+        rowActions={rowActions}
+        sheets={sheets}
         categories={overview.categoriesQuery.data ?? []}
+        money={moneyDisplay}
+        baseCurrency={baseCurrency}
       />
     </div>
   )

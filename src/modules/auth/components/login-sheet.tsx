@@ -27,10 +27,7 @@ export function LoginSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title="Iniciar sesión"
-          description="Accede con email o Google."
-        />
+        <SheetHeader title="Iniciar sesión" />
         <SheetBody>
           <LoginForm
             formId={SHEET_LOGIN_FORM_ID}
