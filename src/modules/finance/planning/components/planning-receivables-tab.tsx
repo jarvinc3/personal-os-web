@@ -4,10 +4,7 @@ import { Fragment } from "react"
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
-import {
-  recordOptionsToRowActions,
-  recordOptionsToSwipeActions,
-} from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
 import {
@@ -15,8 +12,7 @@ import {
   ReceivableTotalsStrip,
 } from "@/src/modules/finance/receivables"
 import type { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
-import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
-import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import {
@@ -122,23 +118,17 @@ export function PlanningReceivablesTab({
           }
 
           const options = receivableOptions(item)
-          const swipeActions = recordOptionsToSwipeActions(options)
-          const row = swipeActions ? (
-            <SwipeActionRow actions={swipeActions}>{card}</SwipeActionRow>
-          ) : (
-            card
-          )
 
           // Fuera de la selección, mantener presionado abre el menú de la card
           // y «Seleccionar» empieza la selección con este cobro marcado.
           return (
-            <RowContextMenu
+            <RowActionSurface
               key={item.id}
               actions={recordOptionsToRowActions(options)}
               onSelectRow={() => share.selectOnly(item.id)}
             >
-              {row}
-            </RowContextMenu>
+              {card}
+            </RowActionSurface>
           )
         })}
       </AsyncRegion>

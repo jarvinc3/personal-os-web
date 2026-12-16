@@ -3,10 +3,7 @@
 import { GoalCard } from "@/src/modules/finance/savings-goals"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import {
-  recordOptionsToRowActions,
-  recordOptionsToSwipeActions,
-} from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
@@ -19,8 +16,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
-import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { PiggyBankIcon, PlusIcon } from "lucide-react"
 
@@ -48,17 +44,10 @@ function SavingsGoalRow({
       href={APP_ROUTES.app.financeSavingsGoal(goal.id)}
     />
   )
-  const swipeActions = recordOptionsToSwipeActions(options)
-  const row = swipeActions ? (
-    <SwipeActionRow actions={swipeActions}>{card}</SwipeActionRow>
-  ) : (
-    card
-  )
-
   return (
-    <RowContextMenu actions={recordOptionsToRowActions(options)}>
-      {row}
-    </RowContextMenu>
+    <RowActionSurface actions={recordOptionsToRowActions(options)}>
+      {card}
+    </RowActionSurface>
   )
 }
 

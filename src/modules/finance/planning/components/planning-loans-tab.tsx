@@ -2,10 +2,7 @@
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
-import {
-  recordOptionsToRowActions,
-  recordOptionsToSwipeActions,
-} from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { LoanProgressCard } from "@/src/modules/finance/loans"
 import type {
@@ -13,6 +10,7 @@ import type {
   FinanceLoan,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import {
   Empty,
   EmptyContent,
@@ -23,8 +21,6 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
-import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { HandCoinsIcon, PlusIcon } from "lucide-react"
 
@@ -57,17 +53,10 @@ function LoanRow({
       href={APP_ROUTES.app.financeLoan(loan.id)}
     />
   )
-  const swipeActions = recordOptionsToSwipeActions(options)
-  const row = swipeActions ? (
-    <SwipeActionRow actions={swipeActions}>{card}</SwipeActionRow>
-  ) : (
-    card
-  )
-
   return (
-    <RowContextMenu actions={recordOptionsToRowActions(options)}>
-      {row}
-    </RowContextMenu>
+    <RowActionSurface actions={recordOptionsToRowActions(options)}>
+      {card}
+    </RowActionSurface>
   )
 }
 
