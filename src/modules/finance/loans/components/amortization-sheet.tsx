@@ -13,16 +13,10 @@ import {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import { Badge } from "@/src/shared/components/ui/badge"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 
 import {
   Empty,
@@ -33,7 +27,7 @@ import {
 } from "@/src/shared/components/ui/empty"
 import type { VariantProps } from "class-variance-authority"
 import { badgeVariants } from "@/src/shared/components/ui/badge"
-import { CalendarClockIcon, XIcon } from "lucide-react"
+import { CalendarClockIcon } from "lucide-react"
 
 type BadgeVariant = VariantProps<typeof badgeVariants>["variant"]
 
@@ -157,17 +151,6 @@ export function LoanAmortizationSheet({
             </>
           )}
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

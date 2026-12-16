@@ -8,6 +8,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - Las tarjetas de institución de Productos y las filas de cuenta y tarjeta del detalle de institución abren su menú de acciones al mantener presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Las cuentas y tarjetas también se deslizan: Ajustar saldo y Archivar en cuentas; Pagar tarjeta y Archivar en tarjetas de crédito (Archivar en débito). Archivar se ejecuta al momento y ofrece Deshacer; Eliminar pide confirmación; las demás acciones abren su hoja en la misma pantalla.
 
+## [0.125.0] - 2026-12-15
+
+### Cambiado
+
+- Las hojas de Finanzas que solo muestran información pierden el pie «Cerrar»: se cierran con la X del encabezado o deslizando hacia abajo, y sus acciones viven en el menú de tres puntos junto a la ayuda. Vale para el estado de cuenta, el plan de amortización, el detalle de cuota, los filtros de propuestas, los ajustes de Finanzas, la bandeja de recurrentes, el día de Suscripciones, Próximos cobros, Alertas y Detectados.
+- En el detalle de una cuota, «Pagar cuota» y «Ver movimiento» pasan al menú de tres puntos; en el día de Suscripciones, «Agregar» también va al menú.
+- El filtro de movimientos de un producto deja «Aplicar» como acción primaria del pie junto a «Cancelar» y mueve «Limpiar» al menú de tres puntos.
+
 ## [0.124.1] - 2026-12-15
 
 ### Cambiado

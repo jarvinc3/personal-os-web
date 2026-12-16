@@ -1,6 +1,6 @@
 "use client"
 
-import { CalendarDaysIcon, CalendarOffIcon, PlusIcon } from "lucide-react"
+import { CalendarDaysIcon, CalendarOffIcon } from "lucide-react"
 
 import type { ReactNode } from "react"
 
@@ -9,10 +9,8 @@ import type { FinanceSubscriptionUpcomingCharge } from "@/src/modules/finance/sh
 import { SubscriptionCard } from "@/src/modules/finance/subscriptions/components/list/subscription-card"
 import { upcomingChargeToCardSource } from "@/src/modules/finance/subscriptions/lib/subscription-card-source"
 import type { SubscriptionMonthSummary } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
-import { Button } from "@/src/shared/components/ui/button"
 import {
   Empty,
-  EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
@@ -26,7 +24,6 @@ type SubscriptionDayContentProps = {
   display: FinanceMoneyDisplay
   today: Date
   windowDays: number
-  onAdd: () => void
 }
 
 export function SubscriptionDayContent({
@@ -36,7 +33,6 @@ export function SubscriptionDayContent({
   display,
   today,
   windowDays,
-  onAdd,
 }: SubscriptionDayContentProps) {
   if (charges.length === 0) {
     return (
@@ -50,12 +46,6 @@ export function SubscriptionDayContent({
             No hay cobros programados para esta fecha.
           </EmptyDescription>
         </EmptyHeader>
-        <EmptyContent>
-          <Button type="button" size="sm" onClick={onAdd}>
-            <PlusIcon className="size-4 shrink-0" aria-hidden />
-            Agregar
-          </Button>
-        </EmptyContent>
       </Empty>
     )
   }
@@ -77,10 +67,6 @@ export function SubscriptionDayContent({
             </span>
           ) : null}
         </div>
-        <Button type="button" size="sm" variant="outline" onClick={onAdd}>
-          <PlusIcon className="size-4 shrink-0" aria-hidden />
-          Agregar
-        </Button>
       </div>
       <div className="flex flex-col gap-2">
         {charges.map((charge) => (
