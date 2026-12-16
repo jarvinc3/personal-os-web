@@ -75,13 +75,20 @@ export function useNotificationsScreen() {
     void markAllAsRead()
   }, [markAllAsRead])
 
-  const handleNotificationPress = useCallback(
+  const handleMarkNotificationRead = useCallback(
     (notification: NotificationRecord) => {
       if (!notification.isRead) {
         void markReadMutation.mutateAsync(notification.id)
       }
     },
     [markReadMutation]
+  )
+
+  const handleNotificationPress = useCallback(
+    (notification: NotificationRecord) => {
+      handleMarkNotificationRead(notification)
+    },
+    [handleMarkNotificationRead]
   )
 
   return {
@@ -97,6 +104,12 @@ export function useNotificationsScreen() {
     handleModuleFilterChange,
     unreadCount: isInAppEnabled ? (unreadQuery.data?.count ?? 0) : 0,
     handleNotificationPress,
+    markRead: {
+      onMarkRead: handleMarkNotificationRead,
+      pendingId: markReadMutation.isPending
+        ? (markReadMutation.variables ?? null)
+        : null,
+    },
     handleMarkAllRead,
     markAllPending: isMarkAllPending,
     preferencesOpen,

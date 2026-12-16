@@ -1,5 +1,6 @@
 import type { AiReviewQueueItem } from "@/src/modules/intelligence/types/intelligence.types"
 import { ReviewQueueRow } from "@/src/modules/intelligence/components/review/review-queue-row"
+import { buildReviewQueueActions } from "@/src/modules/intelligence/components/review/review-queue-actions"
 import { shortMessageId } from "@/src/modules/intelligence/lib/messages/message-id"
 import type {
   ActiveReviewFilter,
@@ -8,6 +9,7 @@ import type {
 import { REVIEW_SELECTION_MAX_MESSAGES } from "@/src/modules/intelligence/lib/review/review-selection"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { InfiniteListErrorFooter } from "@/src/shared/components/feedback/infinite-list-error-footer"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { Button } from "@/src/shared/components/ui/button"
 import { Checkbox } from "@/src/shared/components/ui/checkbox"
 import {
@@ -33,6 +35,7 @@ type ReviewQueueListProps = {
   hasNextPage: boolean
   isFetchingNextPage: boolean
   onToggleSelection: (messageId: string) => void
+  onStartSelection: (messageId: string) => void
   onOpenMessage: (messageId: string) => void
   onReview: (messageId: string) => void
   onClearFilters: () => void
@@ -51,6 +54,7 @@ export function ReviewQueueList({
   hasNextPage,
   isFetchingNextPage,
   onToggleSelection,
+  onStartSelection,
   onOpenMessage,
   onReview,
   onClearFilters,
@@ -102,29 +106,42 @@ export function ReviewQueueList({
     <>
       {messages.map((message) => {
         const selected = selectedMessageIds.includes(message.id)
+        const reviewed = message.status !== "PENDING"
         const row = (
-          <ReviewQueueRow
-            message={message}
-            onOpenMessage={onOpenMessage}
-            onReview={() => onReview(message.id)}
-          />
+          <ReviewQueueRow message={message} onOpenMessage={onOpenMessage} />
         )
-        return selectionMode ? (
-          <div key={message.id} className="flex items-start gap-2">
-            <Checkbox
-              checked={selected}
-              disabled={
-                selectedMessageIds.length >= REVIEW_SELECTION_MAX_MESSAGES &&
-                !selected
-              }
-              aria-label={`Seleccionar correo ${shortMessageId(message.id)}`}
-              className="mt-5"
-              onCheckedChange={() => onToggleSelection(message.id)}
-            />
-            <div className="min-w-0 flex-1">{row}</div>
-          </div>
-        ) : (
-          <div key={message.id}>{row}</div>
+        if (selectionMode) {
+          return (
+            <div key={message.id} className="flex items-start gap-2">
+              <Checkbox
+                checked={selected}
+                disabled={
+                  selectedMessageIds.length >= REVIEW_SELECTION_MAX_MESSAGES &&
+                  !selected
+                }
+                aria-label={`Seleccionar correo ${shortMessageId(message.id)}`}
+                className="mt-5"
+                onCheckedChange={() => onToggleSelection(message.id)}
+              />
+              <div className="min-w-0 flex-1">{row}</div>
+            </div>
+          )
+        }
+        return (
+          <RowActionSurface
+            key={message.id}
+            actions={buildReviewQueueActions({
+              reviewed,
+              onReview: () => onReview(message.id),
+            })}
+            onSelectRow={
+              filters.tab === "pending"
+                ? () => onStartSelection(message.id)
+                : undefined
+            }
+          >
+            {row}
+          </RowActionSurface>
         )
       })}
       {errorState === "inline" ? (

@@ -20,11 +20,9 @@ import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { WIDE_SHEET_CONTENT_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { FieldGroup } from "@/src/shared/components/ui/field"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
-import { X } from "lucide-react"
 
 import { ReviewLabelFields } from "@/src/modules/intelligence/components/review/review-label-fields"
 import { ReviewNotesField } from "@/src/modules/intelligence/components/review/review-notes-field"
@@ -93,19 +91,10 @@ export function ReviewSheet({
               : undefined
           }
           actions={
-            <>
-              <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.review} />
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                aria-label={closeLabel}
-                onClick={() => onOpenChange(false)}
-              >
-                <X aria-hidden="true" />
-              </Button>
-            </>
+            <SheetHelpAction sheetKey={INTELLIGENCE_SHEET_KEYS.review} />
           }
+          onClose={() => onOpenChange(false)}
+          closeLabel={closeLabel}
         />
         <SheetBody>
           <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:items-start">

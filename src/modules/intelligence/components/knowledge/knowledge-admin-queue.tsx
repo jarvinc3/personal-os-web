@@ -1,14 +1,11 @@
 "use client"
 
 import type { KnowledgeAdminState } from "@/src/modules/intelligence/hooks/use-knowledge-admin"
-import {
-  canPromoteKnowledge,
-  canRevertKnowledge,
-} from "@/src/modules/intelligence/lib/knowledge/knowledge"
+import { buildKnowledgeAdminActions } from "@/src/modules/intelligence/components/knowledge/knowledge-actions"
 import { KnowledgeItemRow } from "@/src/modules/intelligence/components/knowledge/knowledge-item-row"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Button } from "@/src/shared/components/ui/button"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import {
   Empty,
   EmptyDescription,
@@ -24,7 +21,6 @@ import {
   Eye,
   ShieldAlert,
   ShieldCheck,
-  Undo2,
 } from "lucide-react"
 
 const STATE_ICONS = {
@@ -109,39 +105,20 @@ export function KnowledgeAdminQueue({ admin }: KnowledgeAdminQueueProps) {
             icon={GroupIcon}
           >
             {group.items.map((item, index) => (
-              <KnowledgeItemRow
+              <RowActionSurface
                 key={item.id}
-                item={item}
-                isLast={index === group.items.length - 1}
-                showState={false}
-                trailing={
-                  canPromoteKnowledge(item) || canRevertKnowledge(item) ? (
-                    <div className="flex flex-wrap justify-end gap-2">
-                      {canPromoteKnowledge(item) ? (
-                        <Button
-                          type="button"
-                          size="sm"
-                          onClick={() => admin.openPromote(item)}
-                        >
-                          <ShieldCheck data-icon="inline-start" />
-                          Promover
-                        </Button>
-                      ) : null}
-                      {canRevertKnowledge(item) ? (
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => admin.openRevert(item)}
-                        >
-                          <Undo2 data-icon="inline-start" />
-                          Revertir
-                        </Button>
-                      ) : null}
-                    </div>
-                  ) : undefined
-                }
-              />
+                actions={buildKnowledgeAdminActions({
+                  item,
+                  onPromote: () => admin.openPromote(item),
+                  onRevert: () => admin.openRevert(item),
+                })}
+              >
+                <KnowledgeItemRow
+                  item={item}
+                  isLast={index === group.items.length - 1}
+                  showState={false}
+                />
+              </RowActionSurface>
             ))}
           </SummarySection>
         )

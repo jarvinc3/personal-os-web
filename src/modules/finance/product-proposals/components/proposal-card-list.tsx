@@ -1,8 +1,10 @@
 "use client"
 
 import { MailSearchIcon } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 import { ProposalCard } from "@/src/modules/finance/product-proposals/components/proposal-card"
+import { buildProposalActions } from "@/src/modules/finance/product-proposals/components/proposal-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type {
@@ -13,6 +15,7 @@ import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/asyn
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import {
   Empty,
   EmptyDescription,
@@ -56,6 +59,8 @@ export function ProposalCardList({
   onDiscard,
   onShowMore,
 }: ProposalCardListProps) {
+  const router = useRouter()
+
   return (
     <>
       {query.hasError ? (
@@ -89,20 +94,30 @@ export function ProposalCardList({
         }
       >
         <div className="flex flex-col gap-2">
-          {shown.map((proposal) => (
-            <ProposalCard
-              key={proposal.id}
-              proposal={proposal}
-              accounts={accounts}
-              display={display}
-              locale={display.locale}
-              discarding={discardingId === proposal.id}
-              reviewHref={APP_ROUTES.app.financeProductProposalApproval(
-                proposal.id
-              )}
-              onDiscard={() => onDiscard(proposal.id)}
-            />
-          ))}
+          {shown.map((proposal) => {
+            const reviewHref = APP_ROUTES.app.financeProductProposalApproval(
+              proposal.id
+            )
+            return (
+              <RowActionSurface
+                key={proposal.id}
+                actions={buildProposalActions({
+                  proposal,
+                  discarding: discardingId === proposal.id,
+                  onReview: () => router.push(reviewHref),
+                  onDiscard: () => onDiscard(proposal.id),
+                })}
+              >
+                <ProposalCard
+                  proposal={proposal}
+                  accounts={accounts}
+                  display={display}
+                  locale={display.locale}
+                  reviewHref={reviewHref}
+                />
+              </RowActionSurface>
+            )
+          })}
         </div>
         <InfiniteListSentinel
           hasNextPage={shown.length < proposals.length}
