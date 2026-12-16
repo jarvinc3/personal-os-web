@@ -2,42 +2,6 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.110.3",
-    highlights: [
-      "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
-    ],
-  },
-  {
-    version: "0.110.0",
-    highlights: [
-      "Cuando al agente le falta un dato, ahora te lo pregunta en el chat con opciones para elegir sin escribir: cuenta, categoría, monto o fecha. Respondes con una opción o con el campo de siempre, y solo hace falta contestar la pregunta más reciente: si ya seguiste la conversación, queda como registro y no se puede cambiar.",
-    ],
-  },
-  {
-    version: "0.109.0",
-    highlights: [
-      "Cuando el agente propone un cambio que salió de un correo, la tarjeta ahora te dice de qué correo se trata: asunto, remitente y fecha, y al tocarlo abres el mensaje para revisarlo antes de confirmar. Si ese correo ya no está, te lo avisa y la propuesta sigue igual.",
-    ],
-  },
-  {
-    version: "0.108.0",
-    highlights: [
-      "En Ajustes → Agente e IA ves qué datos no usa el agente desde hace seis meses: llevan una etiqueta discreta «Sin usar». Siguen guardados y puedes borrarlos cuando quieras.",
-    ],
-  },
-  {
-    version: "0.107.0",
-    highlights: [
-      "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
-    ],
-  },
-  {
-    version: "0.104.1",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
-    ],
-  },
-  {
     version: "0.104.0",
     highlights: [
       "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
@@ -221,6 +185,117 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Nueva galería provisional para revisar las cards de cada entidad y sus variantes antes de aplicarlas en la app.",
       "Se abre desde Inicio y usa datos de ejemplo; se retira cuando los diseños estén aprobados.",
+    ],
+  },
+  {
+    version: "0.58.9",
+    highlights: [
+      "Al crear la cuenta o iniciar sesión, la contraseña puede tener 6 caracteres como mínimo, siempre con mayúsculas, minúsculas y números.",
+    ],
+  },
+  {
+    version: "0.58.8",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
+    ],
+  },
+  {
+    version: "0.58.7",
+    highlights: [
+      "Las fechas de Finanzas se ven igual en toda la app, con la abreviatura «sep» y sin fechas en formato técnico.",
+      "El comercio de un movimiento se muestra tal como lo escribiste.",
+      "Los nombres de las opciones y del menú de acciones ya no se cortan en el móvil, y el total de la dona de Suscripciones se ve completo.",
+      "Al editar una suscripción, el selector de fecha empieza cerrado.",
+    ],
+  },
+  {
+    version: "0.58.6",
+    highlights: [
+      "La hora de cada movimiento se ve en tu zona horaria en la lista, el detalle y el formulario, y coincide en los tres.",
+      "En Planificación, la cabecera muestra siempre el resumen de la pestaña en la que estás y la pestaña activa se lee bien.",
+      "Una suscripción activa con la fecha de cobro pasada aparece marcada como «Vencida».",
+      "Pausar una suscripción ahora pide confirmación; reanudarla no.",
+      "El detalle de un presupuesto muestra su cabecera al instante y carga sus gastos en segundo plano.",
+    ],
+  },
+  {
+    version: "0.58.5",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
+    ],
+  },
+  {
+    version: "0.58.4",
+    highlights: [
+      "Productos, Patrimonio y la pestaña Cobros de Planificación dejan de caer en la pantalla de error cuando la respuesta del servidor viene incompleta: verás un aviso y el resto de la vista sigue funcionando.",
+      "Un cobro con un monto ilegible se marca como no disponible y ya no tumba la lista; tampoco suma a los totales.",
+      "El gastado de un presupuesto coincide siempre con la lista de gastos de su periodo.",
+      "Actualizamos la base del cliente a una versión corregida por seguridad.",
+    ],
+  },
+  {
+    version: "0.58.3",
+    highlights: [
+      "Si tu inicio de sesión o tu registro falla, ahora ves el motivo en español y no un mensaje técnico en inglés.",
+      "Al crear la cuenta, la contraseña debe tener al menos 10 caracteres e incluir mayúsculas, minúsculas y números; el formulario te lo dice antes de enviar.",
+    ],
+  },
+  {
+    version: "0.58.2",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ajusta detalles internos del proyecto.",
+    ],
+  },
+  {
+    version: "0.58.1",
+    highlights: [
+      "Si falla el guardado de Apariencia, la hoja sigue abierta con el aviso y puedes reintentar o descartar el cambio.",
+    ],
+  },
+  {
+    version: "0.58.0",
+    highlights: [
+      "Apariencia ahora tiene tres ajustes: modo claro u oscuro, estilo visual y color primario.",
+      "Elige el color primario de una paleta o con el selector; el texto sobre ese color se ajusta solo para que se lea.",
+      "El estilo visual se elige con una vista previa y la app recuerda tu elección al recargar.",
+    ],
+  },
+  {
+    version: "0.57.0",
+    highlights: [
+      "Puedes ponerle un nombre a cada préstamo para distinguirlo, y elegir la cuenta donde entró el dinero: ese saldo sube y el patrimonio no baja por el capital recibido.",
+      "Cada meta de ahorro muestra en qué cuenta vive su dinero, y ahora puedes retirar lo apartado hacia la cuenta que elijas sin borrar el historial.",
+      "La vista de Efectivo queda propia de una institución del sistema: menú con Nueva cuenta, el saldo de cada moneda en el header y una pestaña Préstamos con los préstamos que no están ligados a un banco.",
+    ],
+  },
+  {
+    version: "0.56.1",
+    highlights: [
+      "El detalle de una institución muestra el saldo de cada moneda cuando tiene más de una, y con una sola moneda lo muestra en esa moneda, sin convertir.",
+    ],
+  },
+  {
+    version: "0.56.0",
+    highlights: [
+      "Al registrar un gasto, si te pasas del presupuesto de su categoría, la app te dice cuánto queda de exceso y te deja decidir si lo guardas igual.",
+      "Movimientos muestra los compromisos que ya conoces, como la próxima cuota de un préstamo o el próximo cobro de una suscripción, marcados como programados y sin cambiar los totales.",
+      "Si tienes cuentas o suscripciones en varias monedas, los totales de Productos y Suscripciones se muestran por moneda, sin convertir todo a una sola cifra.",
+    ],
+  },
+  {
+    version: "0.55.0",
+    highlights: [
+      "El patrimonio ahora tiene su propia vista: toca la cifra del balance en Productos para ver cuánto tienes disponible, cuánto te deben y qué debes, separado por moneda.",
+      "Los cobros pendientes suman al patrimonio; los vencidos hace más de 90 días se muestran aparte como dudosos y no suman.",
+      "Los avisos de descuadre y de productos sin conciliar ahora son dos indicadores con su lista y sus acciones, en vez de tarjetas rojas.",
+      "Los botones de ayuda de esos avisos abren el glosario del Centro de ayuda.",
+    ],
+  },
+  {
+    version: "0.54.2",
+    highlights: [
+      "Un gasto ya no deja una cuenta de efectivo en negativo: la app lo bloquea y te dice cuánto tienes disponible.",
+      "En una cuenta bancaria, si el gasto supera el saldo, la app muestra cómo quedaría la cuenta y pide confirmación antes de guardar.",
     ],
   },
 ]

@@ -1,7 +1,9 @@
 "use client"
 
-import { BudgetCard } from "@/src/modules/finance/budgets/components/budget-card"
+import { BudgetDeleteDialog } from "@/src/modules/finance/budgets/components/budget-delete-dialog"
+import { BudgetListRow } from "@/src/modules/finance/budgets/components/budget-list-row"
 import { BudgetSheet } from "@/src/modules/finance/budgets/components/budget-sheet"
+import { useBudgetRemoval } from "@/src/modules/finance/budgets/hooks/use-budget-removal"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import {
   useBudget,
@@ -41,6 +43,7 @@ export function FinanceBudgetsList({
   enabled,
   display,
 }: FinanceBudgetsListProps) {
+  const removal = useBudgetRemoval({ stayOnPage: true })
   const {
     open: openBudgetSheet,
     sheetId: budgetSheetId,
@@ -110,11 +113,13 @@ export function FinanceBudgetsList({
           }
         >
           {items.map((budget) => (
-            <BudgetCard
+            <BudgetListRow
               key={budget.id}
               budget={budget}
               display={display}
-              href={APP_ROUTES.app.financeBudget(budget.id)}
+              busy={removal.busy}
+              onEdit={() => setOpenBudgetSheet(true, budget.id)}
+              onDelete={() => removal.requestDelete(budget)}
             />
           ))}
         </AsyncRegion>
@@ -132,6 +137,8 @@ export function FinanceBudgetsList({
         budget={editing}
         categories={categories}
       />
+
+      <BudgetDeleteDialog {...removal.deleteDialog} />
     </div>
   )
 }

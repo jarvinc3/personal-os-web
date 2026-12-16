@@ -14,6 +14,14 @@ type UpcomingSheetModule =
 let sheet: UpcomingSheetModule
 let dom: Awaited<ReturnType<typeof installTestDom>>
 
+const ROW_ACTIONS = {
+  optionsFor: () => [],
+  dialog: null,
+  pending: { pausing: false, resuming: false, cancelling: false },
+  dismissDialog: () => {},
+  confirmDialog: () => {},
+}
+
 const DISPLAY = {
   currency: "DOP",
   showCents: true,
@@ -59,6 +67,7 @@ describe("UpcomingSheet", () => {
             display: DISPLAY,
             today: new Date("2026-12-15T12:00:00"),
             windowDays: 7,
+            rowActions: ROW_ACTIONS,
           })
         )
       )
@@ -93,6 +102,7 @@ describe("UpcomingSheet", () => {
             display: DISPLAY,
             today: new Date("2026-12-15T12:00:00"),
             windowDays: 7,
+            rowActions: ROW_ACTIONS,
           })
         )
       )
@@ -105,6 +115,45 @@ describe("UpcomingSheet", () => {
       ),
       "falta la ayuda del encabezado"
     )
+  })
+
+  it("muestra el error con reintento cuando falla la consulta", async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+    })
+    const query = queryClient.getQueryCache().build(queryClient, {
+      queryKey: [...FINANCE_SUBSCRIPTIONS_QUERY_KEY, "upcoming", { days: 7 }],
+    })
+    query.setState({
+      status: "error",
+      fetchStatus: "idle",
+      error: new Error("sin red"),
+      data: undefined,
+      dataUpdatedAt: 0,
+      errorUpdatedAt: Date.now(),
+    })
+
+    await dom.render(
+      createElement(
+        TestNextRouter,
+        null,
+        createElement(
+          QueryClientProvider,
+          { client: queryClient },
+          createElement(sheet.UpcomingSheet, {
+            open: true,
+            onOpenChange: () => {},
+            isEnabled: false,
+            display: DISPLAY,
+            today: new Date("2026-12-15T12:00:00"),
+            windowDays: 7,
+            rowActions: ROW_ACTIONS,
+          })
+        )
+      )
+    )
+
+    assert.match(document.body.textContent ?? "", /Reintentar/)
   })
 
   it("pinta un cobro próximo con su total", async () => {
@@ -146,6 +195,7 @@ describe("UpcomingSheet", () => {
             display: DISPLAY,
             today: new Date("2026-12-15T12:00:00"),
             windowDays: 7,
+            rowActions: ROW_ACTIONS,
           })
         )
       )

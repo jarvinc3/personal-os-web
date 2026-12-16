@@ -6,6 +6,9 @@ import { useMemo, type ReactNode } from "react"
 
 import { CategoryChildRow } from "@/src/modules/finance/catalog/components/categories/category-child-row"
 import { CategoryDragHandle } from "@/src/modules/finance/catalog/components/categories/category-drag-handle"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import {
   CategoryCard,
   subcategoryCountLabel,
@@ -27,8 +30,7 @@ type CategoryGroupBlockProps = {
   orderIds: string[]
   onReorderChildren: (parentId: string, nextIds: string[]) => void
   onEdit?: (category: FinanceCategory) => void
-  onUnlink?: (category: FinanceCategory) => void
-  unlinkingId?: string
+  optionsFor?: (category: FinanceCategory) => RecordOption[]
 }
 
 export function CategoryGroupBlock({
@@ -36,8 +38,7 @@ export function CategoryGroupBlock({
   orderIds,
   onReorderChildren,
   onEdit,
-  onUnlink,
-  unlinkingId,
+  optionsFor,
 }: CategoryGroupBlockProps) {
   const controls = useDragControls()
   const { category, children } = group
@@ -48,21 +49,31 @@ export function CategoryGroupBlock({
   )
   const childIds = orderedChildren.map((child) => child.id)
 
-  const card = (item: FinanceCategory, extra?: ReactNode) => (
-    <CategoryCard
-      name={item.name}
-      icon={item.icon}
-      color={item.color}
-      isSystem={item.isSystem}
-      description={
-        item.id === category.id && children.length > 0
-          ? subcategoryCountLabel(children.length)
-          : undefined
-      }
-      onPress={onEdit ? () => onEdit(item) : undefined}
-      trailing={extra}
-    />
-  )
+  const card = (item: FinanceCategory, extra?: ReactNode) => {
+    const content = (
+      <CategoryCard
+        name={item.name}
+        icon={item.icon}
+        color={item.color}
+        isSystem={item.isSystem}
+        description={
+          item.id === category.id && children.length > 0
+            ? subcategoryCountLabel(children.length)
+            : undefined
+        }
+        onPress={onEdit ? () => onEdit(item) : undefined}
+        trailing={extra}
+      />
+    )
+    if (!optionsFor) {
+      return content
+    }
+    return (
+      <RowActionSurface actions={recordOptionsToRowActions(optionsFor(item))}>
+        {content}
+      </RowActionSurface>
+    )
+  }
 
   const body =
     children.length === 0 ? (
@@ -100,8 +111,7 @@ export function CategoryGroupBlock({
                 category={child}
                 parentColor={category.color}
                 onEdit={onEdit}
-                onUnlink={onUnlink}
-                unlinking={unlinkingId === child.id}
+                optionsFor={optionsFor}
               />
             ))}
           </Reorder.Group>

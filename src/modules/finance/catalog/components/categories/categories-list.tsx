@@ -22,7 +22,7 @@ type CategoriesListProps = {
 }
 
 export function CategoriesList({ list, editable }: CategoriesListProps) {
-  const { query, errorMessage, groups, rootIds, orderIds, unlinkingId } = list
+  const { query, errorMessage, groups, rootIds, orderIds } = list
 
   return (
     <div>
@@ -70,12 +70,7 @@ export function CategoriesList({ list, editable }: CategoriesListProps) {
                 list.moveChildren(group.children, next)
               }
               onEdit={editable ? list.onEdit : undefined}
-              onUnlink={
-                editable
-                  ? (category) => void list.onUnlink(category)
-                  : undefined
-              }
-              unlinkingId={unlinkingId ?? undefined}
+              optionsFor={editable ? list.optionsFor : undefined}
             />
           ))}
         </Reorder.Group>

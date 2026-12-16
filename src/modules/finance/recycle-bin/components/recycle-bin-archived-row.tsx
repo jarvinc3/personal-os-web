@@ -10,14 +10,12 @@ import type { FinanceArchivedRecord } from "@/src/modules/finance/shared/types/a
 
 type ArchivedRecycleBinRowProps = {
   record: FinanceArchivedRecord
-  isLast: boolean
   restoreDisabled: boolean
   onRestore: (input: RecycleBinRestoreInput) => void
 }
 
 export function ArchivedRecycleBinRow({
   record,
-  isLast,
   restoreDisabled,
   onRestore,
 }: ArchivedRecycleBinRowProps) {
@@ -27,7 +25,6 @@ export function ArchivedRecycleBinRow({
       logoUrl={record.logoUrl}
       icon={archivedRecordIcon(record.type)}
       description={ARCHIVED_TYPE_LABEL[record.type]}
-      isLast={isLast}
       restoreDisabled={restoreDisabled}
       onRestore={() => onRestore({ kind: "archived", record })}
     />

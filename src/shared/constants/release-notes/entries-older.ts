@@ -1,6 +1,117 @@
 import type { ReleaseNotesEntry } from "./release-notes-entry"
 
-export const RELEASE_NOTES_ARCHIVE: readonly ReleaseNotesEntry[] = [
+export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
+  {
+    version: "0.54.1",
+    highlights: [
+      "Sin cambios visibles: el Centro de ayuda queda igual por dentro, con los enlaces y la búsqueda más ordenados.",
+    ],
+  },
+  {
+    version: "0.54.0",
+    highlights: [
+      "Nuevo Centro de ayuda en Ajustes → Ayuda: glosario con buscador, guías paso a paso y preguntas frecuentes.",
+      "Cada término del glosario tiene su propio enlace y las guías y respuestas llevan al término que explican.",
+      "Guías para instalar la app en Android, iPhone y escritorio, y para conectar el correo, conciliar, presupuestar, ahorrar, prestar y cobrar.",
+      "La sección Módulos de Ajustes ahora se llama Apps.",
+    ],
+  },
+  {
+    version: "0.53.0",
+    highlights: [
+      "El primer día de la semana se elige en Preferencias › Región y lo usan los calendarios. Finanzas y Agenda ya no guardan uno propio.",
+      "Las fechas, las tasas y los montos respetan el idioma y la región de tu perfil, y puedes escribir montos con coma o punto.",
+      "Ajustes de Finanzas ahora es una lista corta: Categorías, Monedas y Conciliación, y cada sección abre su propia hoja.",
+      "En Privacidad y datos, vaciar todo abre una hoja que explica qué se borra y pide tu contraseña o tu cuenta de Google.",
+      "Ajustes de Finanzas tiene su propia zona de peligro para vaciar solo los datos de ese módulo.",
+    ],
+  },
+  {
+    version: "0.52.1",
+    highlights: [
+      "La hoja de Idioma muestra el idioma guardado al abrirse, incluso si el perfil tarda en cargar.",
+    ],
+  },
+  {
+    version: "0.52.0",
+    highlights: [
+      "Ajustes ahora es una lista de secciones: Perfil y cuenta, Preferencias regionales, Apariencia, Asistente IA, Notificaciones, Privacidad y datos, y Módulos.",
+      "Cada sección abre su propia pantalla y puedes volver con la flecha; la zona horaria, el idioma y la moneda quedan juntos en Preferencias regionales.",
+    ],
+  },
+  {
+    version: "0.51.1",
+    highlights: [
+      "En Productos, la gráfica ya no se rompe con saldos negativos: lo que tienes va a un lado y lo que debes al otro, cada grupo con su porcentaje.",
+      "El centro sigue mostrando el patrimonio neto con su signo, y si todo está en cero aparece un estado vacío.",
+    ],
+  },
+  {
+    version: "0.51.0",
+    highlights: [
+      "La lista de Apps ya no dice Activo antes de tiempo: mientras el interruptor está encendido sin guardar, esa app aparece como «Pendiente de guardar».",
+      "El botón Guardar se destaca mientras falta guardar y, si sales del panel, la app pide confirmación antes de descartar el cambio.",
+    ],
+  },
+  {
+    version: "0.50.1",
+    highlights: [
+      "Si los datos de un cobro llegan rotos, los totales de Cobros avisan en vez de mostrar una cifra inventada.",
+    ],
+  },
+  {
+    version: "0.50.0",
+    highlights: [
+      "En Cobros ves arriba de la lista cuánto te deben y cuánto ya cobraste, separado por moneda.",
+      "Guardar el perfil ya no espera: el nombre o el avatar cambian al instante y, si algo falla, vuelve el valor anterior con un aviso.",
+    ],
+  },
+  {
+    version: "0.49.6",
+    highlights: [
+      "Marcar un movimiento como pendiente o reversarlo ahora pide confirmación y avisa el monto y la cuenta que cambia.",
+    ],
+  },
+  {
+    version: "0.49.5",
+    highlights: [
+      "Sin cambios visibles: las pantallas de Planificación, Notificaciones, Suscripciones y el formulario de institución quedan iguales por dentro, ordenadas en piezas más pequeñas.",
+    ],
+  },
+  {
+    version: "0.49.4",
+    highlights: [
+      "Sin cambios visibles: los formularios de movimiento y de transferencia comparten internamente la fecha y su interruptor de estado.",
+    ],
+  },
+  {
+    version: "0.49.3",
+    highlights: [
+      "El aviso de sobrepago de un cobro muestra el sobrante real y deja elegir a qué otro cobro va la diferencia.",
+      "Un monto escrito con separador de miles se lee completo: 3,003 sobre 3,000 avisa que sobran 3.00.",
+    ],
+  },
+  {
+    version: "0.49.1",
+    highlights: [
+      "El formulario de Gasto abre completo: la categoría se elige cuando la tocas y el campo Comercio queda a la vista.",
+      "Si pasas una cuenta a Efectivo, la institución queda en Efectivo sin perder lo demás que escribiste.",
+    ],
+  },
+  {
+    version: "0.49.0",
+    highlights: [
+      "Ya puedes elegir tu zona horaria en Ajustes, Cuenta, Zona horaria; la primera vez se toma del navegador.",
+      "Las horas de Finanzas se muestran en tu zona, incluido el ajuste de saldo que crea la conciliación.",
+    ],
+  },
+  {
+    version: "0.48.0",
+    highlights: [
+      "En Productos, las instituciones se mueven con un deslizamiento horizontal y el botón Desplegar las abre en fila para verlas todas.",
+      "La pila vuelve a empezar donde la dejaste y recuerda si prefieres verla apilada o desplegada.",
+    ],
+  },
   {
     version: "0.47.10",
     highlights: [
@@ -183,37 +294,6 @@ export const RELEASE_NOTES_ARCHIVE: readonly ReleaseNotesEntry[] = [
     version: "0.42.3",
     highlights: [
       "Sin cambios visibles: actualización interna de dependencias.",
-    ],
-  },
-  {
-    version: "0.42.2",
-    highlights: [
-      "Sin cambios visibles: limpieza interna de dependencias y del icono del navegador.",
-    ],
-  },
-  {
-    version: "0.42.1",
-    highlights: [
-      "Sin cambios visibles: ajuste interno de cómo la app recuerda la última versión de Novedades que viste.",
-    ],
-  },
-  {
-    version: "0.42.0",
-    highlights: [
-      "La hoja «Novedades» ahora recuerda en tu perfil la última versión que viste, así que no vuelve a aparecer aunque entres desde otro dispositivo.",
-    ],
-  },
-  {
-    version: "0.41.0",
-    highlights: [
-      "Si una acción se reintenta por un corte de red, la app ya no la repite: si el servidor ya la había registrado, verás el mismo resultado en vez de crear un duplicado.",
-    ],
-  },
-  {
-    version: "0.40.0",
-    highlights: [
-      "Estreno de la hoja «Novedades»: cuando salga una versión nueva, la primera vez que abras Personal OS verás qué cambió, explicado en lenguaje corriente.",
-      "La hoja aparece una sola vez por versión. Si ya la viste, no vuelve a salir.",
     ],
   },
 ]

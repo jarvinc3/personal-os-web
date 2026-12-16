@@ -2,10 +2,43 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.129.0",
+    version: "0.132.0",
     highlights: [
       "En Planificación, tocar el chip «Tope de …» abre la propuesta de cambio de tope del presupuesto lista para aplicar o descartar, sin escribirle al agente.",
       "Si el gasto o el tope cambiaron mientras la propuesta estaba pendiente, la app avisa y no cambia nada; al aplicarla, el tope nuevo se ve en la vista.",
+    ],
+  },
+  {
+    version: "0.131.0",
+    highlights: [
+      "En Movimientos, Comercios, Categorías, Suscripciones, cobros detectados y la Papelera, mantén presionada una fila o pide su menú para ver sus acciones; deslizarla revela sus acciones rápidas.",
+      "Los botones sueltos de Confirmar, Descartar, Restaurar y quitar una subcategoría desaparecen de las filas: ahora viven en ese menú y al deslizar. Las acciones delicadas piden confirmación y las que se pueden revertir te dejan deshacerlas.",
+    ],
+  },
+  {
+    version: "0.130.0",
+    highlights: [
+      "El detalle de una suscripción estrena un menú de tres puntos con sus acciones: editar, pausar, reanudar o reactivar según su estado, registrar un pago y cancelar al final, con confirmación.",
+      "Los botones de estado al final del detalle y el de registrar pago en la pestaña de pagos desaparecen; ahora todo se hace desde ese menú.",
+    ],
+  },
+  {
+    version: "0.129.2",
+    highlights: [
+      "Cuando el agente propone pagar una cuota, prepagar un préstamo o registrar el pago de un cobro, la tarjeta avisa antes de confirmar que la acción no se puede deshacer.",
+    ],
+  },
+  {
+    version: "0.129.1",
+    highlights: [
+      "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
+    ],
+  },
+  {
+    version: "0.129.0",
+    highlights: [
+      "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
+      "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
     ],
   },
   {
@@ -225,6 +258,42 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.112.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",
+    ],
+  },
+  {
+    version: "0.110.3",
+    highlights: [
+      "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
+    ],
+  },
+  {
+    version: "0.110.0",
+    highlights: [
+      "Cuando al agente le falta un dato, ahora te lo pregunta en el chat con opciones para elegir sin escribir: cuenta, categoría, monto o fecha. Respondes con una opción o con el campo de siempre, y solo hace falta contestar la pregunta más reciente: si ya seguiste la conversación, queda como registro y no se puede cambiar.",
+    ],
+  },
+  {
+    version: "0.109.0",
+    highlights: [
+      "Cuando el agente propone un cambio que salió de un correo, la tarjeta ahora te dice de qué correo se trata: asunto, remitente y fecha, y al tocarlo abres el mensaje para revisarlo antes de confirmar. Si ese correo ya no está, te lo avisa y la propuesta sigue igual.",
+    ],
+  },
+  {
+    version: "0.108.0",
+    highlights: [
+      "En Ajustes → Agente e IA ves qué datos no usa el agente desde hace seis meses: llevan una etiqueta discreta «Sin usar». Siguen guardados y puedes borrarlos cuando quieras.",
+    ],
+  },
+  {
+    version: "0.107.0",
+    highlights: [
+      "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
+    ],
+  },
+  {
+    version: "0.104.1",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
     ],
   },
 ]

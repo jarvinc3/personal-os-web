@@ -30,6 +30,8 @@ type InstitutionCompactCardProps = {
   disabled: boolean
   isPending: boolean
   detail: InstitutionWalletDetail
+  /** Dato corto bajo el nombre, como el tipo y país de una entrada del catálogo. */
+  meta?: string
   onClick: () => void
 }
 
@@ -40,6 +42,7 @@ export function InstitutionCompactCard({
   disabled,
   isPending,
   detail,
+  meta,
   onClick,
 }: InstitutionCompactCardProps) {
   const KindIcon = card.kind === "institution" ? Building2Icon : CreditCardIcon
@@ -72,6 +75,9 @@ export function InstitutionCompactCard({
 
       <span className="relative z-10 flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-sm font-semibold">{card.name}</span>
+        {meta ? (
+          <span className="truncate text-xs text-white/70">{meta}</span>
+        ) : null}
         {detail === "counts" && card.counts ? (
           <InstitutionProductCounts counts={card.counts} compact />
         ) : null}

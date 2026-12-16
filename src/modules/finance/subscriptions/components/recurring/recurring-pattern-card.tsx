@@ -9,14 +9,11 @@ import type {
   FinanceRecurringPattern,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { recurringFrequencyLabel } from "@/src/modules/finance/subscriptions/lib/recurring-display"
-import type { ReactNode } from "react"
 
 type RecurringPatternCardProps = {
   pattern: FinanceRecurringPattern
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
-  /** Botones del footer; sin acciones queda solo el contexto de la detección. */
-  actions?: ReactNode
 }
 
 function patternCategory(
@@ -35,7 +32,6 @@ export function RecurringPatternCard({
   pattern,
   categories,
   display,
-  actions,
 }: RecurringPatternCardProps) {
   return (
     <MerchantCard
@@ -44,17 +40,12 @@ export function RecurringPatternCard({
       display={display}
       variant="compact"
       footer={
-        <span className="flex w-full items-center justify-between gap-2">
-          <span className="min-w-0 truncate text-xs text-muted-foreground">
-            <Money
-              value={pattern.avgAmount}
-              display={{ ...display, currency: pattern.currency }}
-            />{" "}
-            · {recurringFrequencyLabel(pattern.frequency).toLowerCase()}
-          </span>
-          {actions ? (
-            <span className="flex shrink-0 items-center gap-1">{actions}</span>
-          ) : null}
+        <span className="min-w-0 truncate text-xs text-muted-foreground">
+          <Money
+            value={pattern.avgAmount}
+            display={{ ...display, currency: pattern.currency }}
+          />{" "}
+          · {recurringFrequencyLabel(pattern.frequency).toLowerCase()}
         </span>
       }
     />

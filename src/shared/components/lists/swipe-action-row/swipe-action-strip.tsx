@@ -10,6 +10,7 @@ export type SwipeAction = {
   readonly label: string
   readonly icon: LucideIcon
   readonly destructive?: boolean
+  readonly disabled?: boolean
   readonly onSelect: () => void
 }
 
@@ -35,6 +36,7 @@ export function SwipeActionStrip({ actions, isOpen }: SwipeActionStripProps) {
             key={action.id}
             type="button"
             variant={action.destructive ? "destructive" : "secondary"}
+            disabled={action.disabled}
             onClick={action.onSelect}
             className="h-full w-24 flex-col gap-1 rounded-none px-1 text-[11px] leading-tight"
           >

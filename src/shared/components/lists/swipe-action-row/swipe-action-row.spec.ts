@@ -76,6 +76,32 @@ describe("SwipeActionRow", () => {
     assert.deepEqual(labels, ["Archivar", "Eliminar"])
   })
 
+  it("pinta la acción destructiva y deshabilitada", async () => {
+    await dom.render(
+      createElement(
+        row.SwipeActionRow,
+        {
+          actions: [
+            {
+              id: "remove",
+              label: "Eliminar",
+              icon: TRASH_ICON,
+              destructive: true,
+              disabled: true,
+              onSelect: () => {},
+            },
+          ],
+        },
+        createElement("p", null, "Tarjeta")
+      )
+    )
+
+    const button = strip().querySelector<HTMLButtonElement>("button")
+    assert.ok(button, "falta el botón de la acción")
+    assert.match(button.className, /text-destructive/)
+    assert.equal(button.disabled, true)
+  })
+
   it("la acción conserva su nombre accesible", async () => {
     const tapped: string[] = []
     await dom.render(

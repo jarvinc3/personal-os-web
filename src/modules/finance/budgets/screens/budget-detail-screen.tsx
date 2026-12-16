@@ -1,8 +1,9 @@
 "use client"
 
-import { ChartPieIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import { ChartPieIcon } from "lucide-react"
 
 import { BudgetDeleteDialog } from "@/src/modules/finance/budgets/components/budget-delete-dialog"
+import { buildBudgetDetailOptions } from "@/src/modules/finance/budgets/components/budget-detail-options"
 import { BudgetDetailHero } from "@/src/modules/finance/budgets/components/budget-detail-hero"
 import { BudgetDetailMovements } from "@/src/modules/finance/budgets/components/budget-detail-movements"
 import { BudgetSheet } from "@/src/modules/finance/budgets/components/budget-sheet"
@@ -70,34 +71,19 @@ function BudgetDetailScreenBody({ budgetId }: FinanceBudgetDetailProps) {
         open={state.optionsOpen}
         onOpenChange={state.setOptionsOpen}
         description={state.budgetTitleText}
-        options={[
-          {
-            id: "edit",
-            title: "Editar presupuesto",
-            icon: PencilIcon,
-            onPress: () => {
+        options={buildBudgetDetailOptions({
+          busy: state.busy,
+          actions: {
+            onEdit: () => {
               state.setOptionsOpen(false)
               state.setOpenBudgetSheet(true)
             },
+            onDelete: () => state.requestDelete(),
           },
-          {
-            id: "delete",
-            title: "Eliminar",
-            icon: Trash2Icon,
-            destructive: true,
-            disabled: state.isDeleting,
-            onPress: () => state.setConfirmOpen(true),
-          },
-        ]}
+        })}
       />
 
-      <BudgetDeleteDialog
-        budgetTitle={state.budgetTitleText}
-        open={state.confirmOpen}
-        onOpenChange={state.setConfirmOpen}
-        isDeleting={state.isDeleting}
-        onConfirm={() => void state.onDeleteBudget()}
-      />
+      <BudgetDeleteDialog {...state.deleteDialog} />
 
       <BudgetSheet
         open={state.openBudgetSheet}

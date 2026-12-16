@@ -2,11 +2,54 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.129.0] - 2026-12-16
+## [0.132.0] - 2026-12-16
 
 ### Agregado
 
 - El chip «Tope de …» de las sugerencias de Planificación propone el cambio de tope del presupuesto listo para confirmar: al tocarlo se abre el agente con la tarjeta «Presupuesto …» encima de la fila para Aplicar o Descartar, con el mismo flujo de acciones del agente. El chip de uso («Alimentación 117%») sigue precargando solo su pregunta.
+
+## [0.131.0] - 2026-12-15
+
+### Agregado
+
+- Mantener presionada una fila o pedir su menú contextual abre las acciones de la entidad en Movimientos, Comercios, Categorías, Suscripciones, patrones detectados y Papelera; deslizar la fila revela hasta dos acciones rápidas de la misma lista. En Movimientos el menú incluye «Seleccionar» al final y el deslizar muestra Confirmar o Marcar como pendiente y Eliminar (#757).
+
+### Cambiado
+
+- Las acciones de fila dejan de ser botones sueltos: «Quitar como subcategoría» en categorías, «Confirmar» y «Descartar» en patrones detectados y «Restaurar» en la papelera pasan al menú contextual y al deslizar. Las acciones destructivas piden confirmación y las reversibles ofrecen «Deshacer». Movimientos, comercios, suscripciones y categorías reutilizan su lista única de acciones en todas las superficies.
+
+### Corregido
+
+- El detalle de un comercio y su lista comparten el mismo texto al eliminar; las categorías y los patrones mantienen sus acciones disponibles sin botones sueltos en la fila.
+
+## [0.130.0] - 2026-12-15
+
+### Agregado
+
+- El detalle de una suscripción abre sus acciones desde el menú de tres puntos del encabezado: «Editar suscripción» primero, Pausar, Reanudar o Reactivar según su estado, «Registrar pago» y «Cancelar suscripción» al final, en rojo y con confirmación. La lista única de acciones vive junto a la suscripción y alimenta ese menú; el menú contextual y el deslizar de la lista la reutilizan (#754).
+
+### Cambiado
+
+- Se quitan los botones de estado al final del detalle de la suscripción y el botón «Registrar pago» de la pestaña de pagos. Pausar y cancelar conservan sus diálogos de confirmación.
+
+## [0.129.2] - 2026-12-15
+
+### Corregido
+
+- La tarjeta de confirmación del agente avisa que pagar la próxima cuota de un préstamo, prepagar capital o registrar el pago de un cobro no se puede deshacer, aunque el back todavía no envíe vista previa.
+
+## [0.129.1] - 2026-12-15
+
+### Cambiado
+
+- El selector del catálogo de instituciones pinta cada entrada con la card compacta de institución, con su logo, nombre, tipo y país.
+- La papelera pinta archivados y eliminados como tarjetas compactas con su logo o icono, tipo, fecha y la acción Restaurar, sin saldos ni contadores inventados.
+
+## [0.129.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de presupuesto, meta de ahorro, cobro y préstamo de Planificación abren su menú de acciones al mantenerlas presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Se deslizan: Editar presupuesto · Eliminar, Agregar aporte · Retirar dinero, Editar cobro · Cancelar cobro y Abonar a capital · Archivar. Cobros conserva «Seleccionar» al final y separado. Las acciones de edición, aporte, retiro y abono abren su hoja en la misma pantalla; archivar se ejecuta y ofrece Deshacer; eliminar pide confirmación y también ofrece Deshacer.
 
 ## [0.128.0] - 2026-12-15
 

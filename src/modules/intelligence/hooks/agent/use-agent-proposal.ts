@@ -46,8 +46,9 @@ export function useAgentProposal(action: AgentActionView): AgentProposalState {
     action.kind === "preview" ? action.preview : null
   )
   const [changed, setChanged] = useState(false)
+  const closedOnFailure = action.kind !== "budget"
   const [closed, setClosed] = useState(
-    action.kind === "preview" && action.state === "failed"
+    closedOnFailure && action.state === "failed"
   )
   const [failure, setFailure] = useState<string | null>(null)
 
@@ -62,7 +63,7 @@ export function useAgentProposal(action: AgentActionView): AgentProposalState {
     }
     const nextState = stateFromActionOutcome(confirmation.outcome)
     setState(nextState)
-    if (nextState === "failed" && action.kind === "preview") {
+    if (nextState === "failed" && closedOnFailure) {
       setClosed(true)
     }
   }

@@ -35,6 +35,8 @@ type InstitutionWalletCardProps = {
   variant?: "full" | "compact"
   /** What the compact card shows under the name. Ignored by `full`. */
   detail?: InstitutionWalletDetail
+  /** Dato corto bajo el nombre en la compacta, como tipo y país de un catálogo. */
+  meta?: string
 }
 
 export function InstitutionWalletCard({
@@ -49,6 +51,7 @@ export function InstitutionWalletCard({
   disabled = false,
   variant = "full",
   detail = "balance",
+  meta,
 }: InstitutionWalletCardProps) {
   const dropClickRef = useRef(false)
   const canDrag = variant === "full" && isFront && !isPending
@@ -85,6 +88,7 @@ export function InstitutionWalletCard({
         disabled={disabled}
         isPending={isPending}
         detail={detail}
+        meta={meta}
         onClick={onClick}
       />
     )
