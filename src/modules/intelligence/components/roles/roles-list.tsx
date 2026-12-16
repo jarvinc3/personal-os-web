@@ -1,6 +1,7 @@
 "use client"
 
 import { RoleRow } from "@/src/modules/intelligence/components/roles/role-row"
+import { buildRoleActions } from "@/src/modules/intelligence/components/roles/role-actions"
 import type { AdminRolesState } from "@/src/modules/intelligence/hooks/use-admin-roles"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -11,6 +12,7 @@ import {
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AlertCircle, RefreshCw, UserRound } from "lucide-react"
 
 type RolesListProps = {
@@ -64,20 +66,28 @@ export function RolesList({ roles }: RolesListProps) {
 
   return (
     <>
-      {accounts.map((account, index) => (
-        <RoleRow
-          key={account.id}
-          account={account}
-          selectedRole={
-            roles.request?.account.id === account.id
-              ? roles.request.role
-              : account.role
-          }
-          isLast={index === accounts.length - 1}
-          disabled={roles.pending}
-          onSelectRole={(role) => roles.onSelectRole(account, role)}
-        />
-      ))}
+      {accounts.map((account, index) => {
+        const selectedRole =
+          roles.request?.account.id === account.id
+            ? roles.request.role
+            : account.role
+        return (
+          <RowActionSurface
+            key={account.id}
+            actions={buildRoleActions({
+              selectedRole,
+              disabled: roles.pending,
+              onSelectRole: (role) => roles.onSelectRole(account, role),
+            })}
+          >
+            <RoleRow
+              account={account}
+              selectedRole={selectedRole}
+              isLast={index === accounts.length - 1}
+            />
+          </RowActionSurface>
+        )
+      })}
     </>
   )
 }

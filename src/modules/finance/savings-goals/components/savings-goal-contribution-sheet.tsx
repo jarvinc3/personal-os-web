@@ -71,11 +71,11 @@ export function SavingsGoalContributionSheet({
             description={
               state.isWithdrawal
                 ? goalName
-                  ? `El dinero sale de la cuenta de ${goalName}.`
-                  : "El dinero sale de la cuenta de la meta."
+                  ? `Retiro de ${goalName}.`
+                  : "Retiro de la meta."
                 : goalName
-                  ? `Se suma al avance de ${goalName}.`
-                  : "Se suma al avance de la meta."
+                  ? `Aporte a ${goalName}.`
+                  : "Aporte a la meta."
             }
             pending={pending}
             actions={

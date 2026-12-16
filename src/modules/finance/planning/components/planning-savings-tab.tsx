@@ -1,7 +1,9 @@
 "use client"
 
 import { GoalCard } from "@/src/modules/finance/savings-goals"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
@@ -14,6 +16,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { PiggyBankIcon, PlusIcon } from "lucide-react"
 
@@ -22,6 +25,30 @@ type PlanningSavingsTabProps = {
   pending: boolean
   display: FinanceMoneyDisplay
   onCreate: () => void
+  goalOptions: (goal: FinanceSavingsGoal) => readonly RecordOption[]
+}
+
+function SavingsGoalRow({
+  goal,
+  display,
+  options,
+}: {
+  goal: FinanceSavingsGoal
+  display: FinanceMoneyDisplay
+  options: readonly RecordOption[]
+}) {
+  const card = (
+    <GoalCard
+      goal={goal}
+      display={display}
+      href={APP_ROUTES.app.financeSavingsGoal(goal.id)}
+    />
+  )
+  return (
+    <RowActionSurface actions={recordOptionsToRowActions(options)}>
+      {card}
+    </RowActionSurface>
+  )
 }
 
 export function PlanningSavingsTab({
@@ -29,6 +56,7 @@ export function PlanningSavingsTab({
   pending,
   display,
   onCreate,
+  goalOptions,
 }: PlanningSavingsTabProps) {
   return (
     <AsyncRegion
@@ -62,11 +90,11 @@ export function PlanningSavingsTab({
       }
     >
       {goals.map((goal) => (
-        <GoalCard
+        <SavingsGoalRow
           key={goal.id}
           goal={goal}
           display={display}
-          href={APP_ROUTES.app.financeSavingsGoal(goal.id)}
+          options={goalOptions(goal)}
         />
       ))}
     </AsyncRegion>

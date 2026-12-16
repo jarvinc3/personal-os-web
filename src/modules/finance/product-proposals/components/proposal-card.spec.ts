@@ -19,8 +19,6 @@ const display = {
   locale: "es-DO",
 }
 
-const noop = () => {}
-
 function proposalOf(
   overrides: Partial<EmailProductProposal> = {}
 ): EmailProductProposal {
@@ -113,9 +111,7 @@ function renderWithReview(proposal: EmailProductProposal): string {
     accounts: [account],
     display,
     locale: display.locale,
-    discarding: false,
     reviewHref: "/finance/proposals/1",
-    onDiscard: noop,
   })
 }
 
@@ -154,21 +150,13 @@ describe("ProposalCard", () => {
     const html = renderWithReview(proposalOf())
 
     assert.match(html, /href="\/finance\/proposals\/1"/)
-    assert.match(html, /Revisar y aprobar/)
   })
 
-  it("deshabilita el descarte mientras se descarta", () => {
-    const html = renderCard({
-      proposal: proposalOf(),
-      accounts: [account],
-      display,
-      locale: display.locale,
-      discarding: true,
-      onReview: noop,
-      onDiscard: noop,
-    })
+  it("no pinta botones sueltos dentro de la card", () => {
+    const html = renderWithReview(proposalOf())
 
-    assert.match(html, /aria-label="Descartar propuesta"[^>]*disabled/)
+    assert.doesNotMatch(html, /<button/)
+    assert.doesNotMatch(html, /Descartar propuesta/)
   })
 
   it("numera el número de cuenta completo guardado", () => {
@@ -212,9 +200,7 @@ describe("ProposalCard", () => {
       accounts: [linkedAccount],
       display,
       locale: display.locale,
-      discarding: false,
       reviewHref: "/finance/proposals/1",
-      onDiscard: noop,
     })
 
     assert.match(html, /Cuenta de nómina/)

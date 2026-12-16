@@ -2,10 +2,51 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.126.0",
+    version: "0.130.0",
     highlights: [
       "El detalle de una suscripción estrena un menú de tres puntos con sus acciones: editar, pausar, reanudar o reactivar según su estado, registrar un pago y cancelar al final, con confirmación.",
       "Los botones de estado al final del detalle y el de registrar pago en la pestaña de pagos desaparecen; ahora todo se hace desde ese menú.",
+    ],
+  },
+  {
+    version: "0.129.2",
+    highlights: [
+      "Cuando el agente propone pagar una cuota, prepagar un préstamo o registrar el pago de un cobro, la tarjeta avisa antes de confirmar que la acción no se puede deshacer.",
+    ],
+  },
+  {
+    version: "0.129.1",
+    highlights: [
+      "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
+    ],
+  },
+  {
+    version: "0.129.0",
+    highlights: [
+      "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
+      "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
+    ],
+  },
+  {
+    version: "0.128.0",
+    highlights: [
+      "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
+      "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
+    ],
+  },
+  {
+    version: "0.127.0",
+    highlights: [
+      "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
+      "En el detalle de una institución, mantén presionada o desliza una cuenta o una tarjeta para editar, ajustar el saldo, pagar, archivar o eliminar al momento; archivar se puede deshacer desde el aviso.",
+    ],
+  },
+  {
+    version: "0.126.0",
+    highlights: [
+      "En Propuestas, Inteligencia y Notificaciones, mantén presionada una fila o haz clic derecho para abrir sus acciones; también puedes deslizarla hacia la izquierda para ver las acciones rápidas.",
+      "Las propuestas se revisan o descartan desde ese menú, las memorias del agente se editan o borran, la cola y los grupos de revisión se revisan o etiquetan, y las notificaciones sin leer se marcan como leídas. Los botones sueltos desaparecen de las filas.",
+      "En Roles, el menú contextual cambia el rol de una cuenta, y en Conocimiento permite promover o revertir. En la cola de revisión, Seleccionar está al final del menú.",
     ],
   },
   {
@@ -251,48 +292,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.51",
     highlights: [
       "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
-    ],
-  },
-  {
-    version: "0.100.50",
-    highlights: [
-      "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
-    ],
-  },
-  {
-    version: "0.100.49",
-    highlights: [
-      "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
-    ],
-  },
-  {
-    version: "0.100.46",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
-    ],
-  },
-  {
-    version: "0.100.42",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
-    ],
-  },
-  {
-    version: "0.100.19",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
-    ],
-  },
-  {
-    version: "0.100.18",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
-    ],
-  },
-  {
-    version: "0.100.17",
-    highlights: [
-      "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
     ],
   },
 ]

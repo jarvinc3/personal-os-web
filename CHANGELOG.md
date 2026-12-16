@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.126.0] - 2026-12-15
+## [0.130.0] - 2026-12-15
 
 ### Agregado
 
@@ -11,6 +11,50 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 ### Cambiado
 
 - Se quitan los botones de estado al final del detalle de la suscripción y el botón «Registrar pago» de la pestaña de pagos. Pausar y cancelar conservan sus diálogos de confirmación.
+
+## [0.129.2] - 2026-12-15
+
+### Corregido
+
+- La tarjeta de confirmación del agente avisa que pagar la próxima cuota de un préstamo, prepagar capital o registrar el pago de un cobro no se puede deshacer, aunque el back todavía no envíe vista previa.
+
+## [0.129.1] - 2026-12-15
+
+### Cambiado
+
+- El selector del catálogo de instituciones pinta cada entrada con la card compacta de institución, con su logo, nombre, tipo y país.
+- La papelera pinta archivados y eliminados como tarjetas compactas con su logo o icono, tipo, fecha y la acción Restaurar, sin saldos ni contadores inventados.
+
+## [0.129.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de presupuesto, meta de ahorro, cobro y préstamo de Planificación abren su menú de acciones al mantenerlas presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Se deslizan: Editar presupuesto · Eliminar, Agregar aporte · Retirar dinero, Editar cobro · Cancelar cobro y Abonar a capital · Archivar. Cobros conserva «Seleccionar» al final y separado. Las acciones de edición, aporte, retiro y abono abren su hoja en la misma pantalla; archivar se ejecuta y ofrece Deshacer; eliminar pide confirmación y también ofrece Deshacer.
+
+## [0.128.0] - 2026-12-15
+
+### Agregado
+
+- El glosario suma conceptos de notificaciones (canales y horario silencioso) y de la importación de Gmail, y nuevas guías en Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.
+
+### Cambiado
+
+- Las cabeceras de las hojas muestran una línea corta o ninguna; la explicación larga vive en su glosario y las advertencias de acciones irreversibles o que afectan totales siguen junto al campo o botón. Se ajustaron las descripciones de Finanzas, Ajustes, Inteligencia, Keep Awake, Notificaciones, Auth, Ayuda y la galería.
+- La hoja de cuenta de Ajustes usa la clave `profile-account-sheet` en vez de `account-sheet` para no abrir los términos de la cuenta de Finanzas; el enlace viejo de Ajustes redirige a la clave nueva.
+
+## [0.127.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de institución de Productos y las filas de cuenta y tarjeta del detalle de institución abren su menú de acciones al mantener presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Las cuentas y tarjetas también se deslizan: Ajustar saldo y Archivar en cuentas; Pagar tarjeta y Archivar en tarjetas de crédito (Archivar en débito). Archivar se ejecuta al momento y ofrece Deshacer; Eliminar pide confirmación; las demás acciones abren su hoja en la misma pantalla.
+
+## [0.126.0] - 2026-12-15
+
+### Agregado
+
+- Las filas de propuestas de producto, mensajes, ejecuciones de análisis, cola y grupos de revisión, conocimiento, roles, memorias del agente y notificaciones sin leer abren su menú contextual al mantenerlas presionadas o con clic derecho y revelan sus acciones rápidas al deslizarlas. Cada entidad define una sola lista de acciones que alimenta el menú y el deslizar; los botones sueltos desaparecen de las filas.
+- En Conocimiento, la cola de administración ofrece Promover o Revertir según el estado; en Roles, el menú contextual cambia el rol de una cuenta con el actual deshabilitado; las notificaciones sin leer ofrecen Marcar como leída.
+- En la cola de revisión, Seleccionar queda al final del menú contextual y entra al modo selección con ese correo marcado; el botón Seleccionar de la barra desaparece.
 
 ## [0.125.1] - 2026-12-15
 

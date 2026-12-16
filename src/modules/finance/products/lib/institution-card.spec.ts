@@ -4,7 +4,10 @@ import { describe, it } from "node:test"
 import { buildInstitutionStackItems } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 
-import { buildInstitutionCard } from "./institution-card.ts"
+import {
+  buildInstitutionCard,
+  buildPlainInstitutionCard,
+} from "./institution-card.ts"
 
 const institution: FinanceInstitution = {
   id: "inst-1",
@@ -108,6 +111,20 @@ describe("buildInstitutionCard", () => {
     )
     assert.match(card.balanceLines[0]?.amount ?? "", /2,900\.00/)
     assert.match(card.balanceLines[1]?.amount ?? "", /10\.00/)
+  })
+})
+
+describe("buildPlainInstitutionCard", () => {
+  it("conserva el logo de una entrada de catalogo", () => {
+    const card = buildPlainInstitutionCard({
+      name: "Banreservas",
+      color: "#C8102E",
+      logoUrl: "https://logos.test/banreservas.png",
+    })
+
+    assert.equal(card.logoUrl, "https://logos.test/banreservas.png")
+    assert.equal(card.name, "Banreservas")
+    assert.equal(card.counts, null)
   })
 })
 

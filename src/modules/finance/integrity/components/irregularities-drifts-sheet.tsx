@@ -98,6 +98,9 @@ function DriftCard({
           </Link>
         ) : null}
       </div>
+      <p className="text-xs text-muted-foreground">
+        Recalcular ajusta el saldo sin crear un movimiento.
+      </p>
     </div>
   )
 }
@@ -126,7 +129,7 @@ export function IrregularitiesDriftsSheet({
       <DrawerContent>
         <SheetHeader
           title={`Descuadres (${drifts.length})`}
-          description="El saldo guardado no coincide con la suma de los movimientos confirmados."
+          description="Saldos que no cuadran con sus movimientos."
           actions={
             <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.balanceDrifts} />
           }

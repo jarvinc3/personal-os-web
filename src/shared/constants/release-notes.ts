@@ -6,6 +6,7 @@
  * changelog técnico. Cómo agregarlas: `docs/versionado.md`.
  */
 import { RELEASE_NOTES_EARLIER } from "./release-notes/entries-earlier"
+import { RELEASE_NOTES_OLDER } from "./release-notes/entries-older"
 import { RELEASE_NOTES_LATEST } from "./release-notes/entries-latest"
 import { RELEASE_NOTES_OLDEST } from "./release-notes/entries-oldest"
 import type { ReleaseNotesEntry } from "./release-notes/release-notes-entry"
@@ -15,6 +16,7 @@ export type { ReleaseNotesEntry } from "./release-notes/release-notes-entry"
 export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   ...RELEASE_NOTES_LATEST,
   ...RELEASE_NOTES_EARLIER,
+  ...RELEASE_NOTES_OLDER,
   ...RELEASE_NOTES_OLDEST,
 ]
 

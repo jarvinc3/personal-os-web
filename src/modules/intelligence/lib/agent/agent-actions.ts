@@ -11,6 +11,7 @@ import type {
 } from "@/src/modules/intelligence/types/agent-chat.types"
 import { ApiError } from "@/src/config/api-client.utils"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
+import { irreversibleProposalWarning } from "@/src/modules/intelligence/lib/agent/agent-action-undo"
 
 export type {
   AgentActionLike,
@@ -21,6 +22,7 @@ export type {
   AgentActionState,
   AgentActionView,
   AgentBudgetActionView,
+  AgentIrreversibleActionView,
   AgentPreviewActionView,
 } from "@/src/modules/intelligence/types/agent-chat.types"
 
@@ -204,11 +206,26 @@ export function readAgentActionView(
     return budget
   }
   const preview = readActionPreview(action)
-  if (!preview) {
+  if (preview) {
+    return {
+      kind: "preview",
+      actionId: action.id,
+      actionType: action.actionType,
+      targetModule: action.targetModule ?? null,
+      policy: action.policy,
+      status: action.status,
+      outcome: action.outcome ?? null,
+      state: actionState(action),
+      source: action.source ?? null,
+      preview,
+    }
+  }
+  const warning = irreversibleProposalWarning(action.actionType)
+  if (!warning) {
     return null
   }
   return {
-    kind: "preview",
+    kind: "irreversible",
     actionId: action.id,
     actionType: action.actionType,
     targetModule: action.targetModule ?? null,
@@ -217,7 +234,7 @@ export function readAgentActionView(
     outcome: action.outcome ?? null,
     state: actionState(action),
     source: action.source ?? null,
-    preview,
+    warning,
   }
 }
 

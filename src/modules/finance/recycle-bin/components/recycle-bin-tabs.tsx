@@ -73,11 +73,10 @@ export function RecycleBinTabs({
           title="Archivados"
           emptyTitle="Sin archivados"
           emptyDescription="Las cuentas, tarjetas o préstamos que archives aparecen aquí."
-          rows={archived.map((record, index) => (
+          rows={archived.map((record) => (
             <ArchivedRecycleBinRow
               key={`${record.type}-${record.id}`}
               record={record}
-              isLast={index === archived.length - 1}
               restoreDisabled={restore.disabled}
               onRestore={restore.onRestore}
             />
@@ -90,12 +89,11 @@ export function RecycleBinTabs({
           title="Eliminados"
           emptyTitle="Sin eliminados"
           emptyDescription="Los registros que borres aparecen aquí mientras se puedan recuperar."
-          rows={deleted.map((record, index) => (
+          rows={deleted.map((record) => (
             <DeletedRecycleBinRow
               key={`${record.type}-${record.id}`}
               record={record}
               locale={locale}
-              isLast={index === deleted.length - 1}
               restoreDisabled={restore.disabled}
               onRestore={restore.onRestore}
             />

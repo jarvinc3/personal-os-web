@@ -23,7 +23,7 @@ Un 409 al confirmar es el tope de 100 memorias confirmadas y se muestra con el m
 La pantalla es `/settings/ai` (`AiSettingsScreen`) y el dueño del bloque es el módulo de inteligencia: `AgentMemoriesSection`, exportada por su `index.ts` y compuesta por la pantalla de Ajustes.
 
 - La lista llega agrupada por app: primero **General** (los datos sin módulo) y después los módulos por nombre visible. El nombre del grupo sale del `moduleSlug`, que el back toma del primer tramo de la ruta de la vista (`finance` → Finanzas).
-- Cada fila muestra el dato con el color y el icono de su app. Los botones de editar y borrar llevan `aria-label` con el texto del dato, y no abren nada al tocar la fila: la edición y el borrado son acciones explícitas.
+- Cada fila muestra el dato con el color y el icono de su app. Mantener presionada la fila o hacer clic derecho abre su menú contextual con **Editar** y **Borrar**; deslizarla hacia la izquierda revela esas mismas dos acciones. La fila no tiene botones sueltos: la edición y el borrado viven en el menú y en el gesto, alimentados por la misma lista de acciones.
 - Editar abre una hoja por ruta `?sheet=intelligence-memory&sheetId=<id>`, con el mismo patrón que el resto de Ajustes. El campo corta en 280 caracteres, muestra el contador y solo habilita **Guardar** con cambios; cerrar con cambios pide confirmación. Guardar deja el dato confirmado y refresca la lista.
 - Borrar abre un `AlertDialog` que repite el dato y avisa que no se puede deshacer. La lista se refresca al terminar.
 - Estados: carga con esqueletos, error con reintento y vacío explicando que un dato aparece cuando se confirma en el chat.
@@ -45,6 +45,7 @@ La marca es solo informativa: no borra, no desactiva y no cambia lo que el agent
 ## Pruebas
 
 - `agent-memories.spec.ts`: agrupación por módulo, orden y mensajes de error.
-- `agent-memory-row.spec.ts`: la marca «Sin usar» aparece solo cuando el back la publica, y la fila conserva sus acciones.
+- `agent-memory-row.spec.ts`: la marca «Sin usar» aparece solo cuando el back la publica y la fila no pinta botones sueltos.
+- `agent-memory-actions.spec.ts`: la lista de acciones ofrece Editar y Borrar como acciones rápidas y marca Borrar como destructiva.
 - `agent-memory-form.spec.ts`: tope de 280, campo vacío y normalización a una línea.
 - `agent-memory-proposal.spec.ts`: estados de la tarjeta, avisos y cuándo se ofrecen los botones.

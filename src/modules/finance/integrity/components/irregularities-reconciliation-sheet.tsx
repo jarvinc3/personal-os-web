@@ -92,7 +92,7 @@ export function IrregularitiesReconciliationSheet({
       <DrawerContent>
         <SheetHeader
           title={`Sin conciliar (${items.length})`}
-          description="Productos que todavía no cerraste contra el banco este mes."
+          description="Productos sin conciliar este mes."
           actions={
             <SheetHelpAction
               sheetKey={FINANCE_SHEET_KEYS.pendingReconciliations}

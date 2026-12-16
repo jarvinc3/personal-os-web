@@ -91,7 +91,7 @@ function ReviewSettingsSheetForm({
       <DrawerContent>
         <SheetHeader
           title="Ajustes de revisión"
-          description="Controla cuándo un correo necesita revisión humana."
+          description="Cuándo un correo pasa a revisión."
           actions={
             <SheetHelpAction
               sheetKey={INTELLIGENCE_SHEET_KEYS.reviewSettings}

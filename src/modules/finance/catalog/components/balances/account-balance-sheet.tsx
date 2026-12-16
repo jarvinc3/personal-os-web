@@ -42,7 +42,7 @@ export function AccountBalanceSheet({
             title={
               account ? `Ajustar saldo · ${account.name}` : "Ajustar saldo"
             }
-            description="El cambio queda como un reajuste. No cuenta como ingreso ni gasto."
+            description="El saldo nuevo queda como ajuste."
             pending={form.isPending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.accountBalance} />

@@ -19,15 +19,21 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+export const INSTITUTION_DELETE_DESCRIPTION =
+  "Se eliminan cuentas, tarjetas, correos ligados y préstamos. No se puede deshacer."
+
 type InstitutionRemovalOptions = {
-  institution: FinanceInstitution | null
-  closeOptions: () => void
+  institution?: FinanceInstitution | null
+  closeOptions?: () => void
+  /** La fila vive en una lista: al archivar o borrar, la pantalla sigue. */
+  stayOnPage?: boolean
 }
 
 export function useInstitutionRemoval({
-  institution,
+  institution = null,
   closeOptions,
-}: InstitutionRemovalOptions) {
+  stayOnPage = false,
+}: InstitutionRemovalOptions = {}) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const archiveInstitution = useArchiveInstitution()
@@ -36,19 +42,27 @@ export function useInstitutionRemoval({
   const unarchiveInstitution = useUnarchiveInstitution()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<FinanceInstitution | null>(
+    null
+  )
+  const [archiveTarget, setArchiveTarget] = useState<FinanceInstitution | null>(
+    null
+  )
+  const deleting = deleteTarget ?? institution
+  const active = deleteTarget ?? archiveTarget ?? institution
   const deletion = useRecordDeletion({
     closeDeleteDialog: () => setDeleteOpen(false),
     deleteRecord: async (permanent) => {
-      if (!institution) {
+      if (!deleting) {
         throw new Error("No hay institución que eliminar")
       }
-      await deleteInstitution.mutateAsync({ id: institution.id, permanent })
-      return institution
+      await deleteInstitution.mutateAsync({ id: deleting.id, permanent })
+      return deleting
     },
     onDeleted: async (deletedInstitution, permanent) => {
       await afterEntityDeleted({
         queryClient,
-        replace: (href) => router.replace(href),
+        replace: stayOnPage ? () => {} : (href) => router.replace(href),
         detailKeys: [],
         listKeys: INSTITUTION_LIST_QUERY_KEYS,
         href: APP_ROUTES.app.financeProducts,
@@ -67,15 +81,17 @@ export function useInstitutionRemoval({
     onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
   })
 
-  async function onArchive() {
-    if (!institution) {
+  async function archive(target: FinanceInstitution | null) {
+    if (!target) {
       return
     }
     try {
-      const institutionId = institution.id
+      const institutionId = target.id
       await archiveInstitution.mutateAsync(institutionId)
-      closeOptions()
-      router.push(APP_ROUTES.app.financeProducts)
+      closeOptions?.()
+      if (!stayOnPage) {
+        router.push(APP_ROUTES.app.financeProducts)
+      }
       showUndoToast("Institución archivada", () =>
         unarchiveInstitution.mutate(institutionId, {
           onError: (error) =>
@@ -97,22 +113,32 @@ export function useInstitutionRemoval({
     open: archiveOpen,
     onOpenChange: setArchiveOpen,
     pending: archiveInstitution.isPending,
-    onConfirm: onArchive,
+    onConfirm: () => void archive(archiveTarget ?? deleteTarget ?? institution),
   }
 
   return {
     dialogs: {
-      name: institution?.name ?? "",
+      name: active?.name ?? "",
       deleteDialog,
       archiveDialog,
       permanentDeleteDialog: deletion.permanentDialog,
     },
     busy: archiveInstitution.isPending || deleteInstitution.isPending,
-    requestDelete() {
+    requestDelete(target?: FinanceInstitution) {
+      if (target) {
+        setDeleteTarget(target)
+      }
       setDeleteOpen(true)
     },
-    requestArchive() {
+    requestArchive(target?: FinanceInstitution) {
+      if (target) {
+        setArchiveTarget(target)
+      }
       setArchiveOpen(true)
+    },
+    /** La acción reversible se ejecuta y ofrece Deshacer, sin confirmación. */
+    archiveNow(target?: FinanceInstitution) {
+      return archive(target ?? archiveTarget ?? institution)
     },
   }
 }

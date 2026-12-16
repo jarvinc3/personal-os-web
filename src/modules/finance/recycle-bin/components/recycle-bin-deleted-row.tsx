@@ -12,7 +12,6 @@ import type { FinanceDeletedRecord } from "@/src/modules/finance/shared/types/ap
 type DeletedRecycleBinRowProps = {
   record: FinanceDeletedRecord
   locale: string
-  isLast: boolean
   restoreDisabled: boolean
   onRestore: (input: RecycleBinRestoreInput) => void
 }
@@ -20,7 +19,6 @@ type DeletedRecycleBinRowProps = {
 export function DeletedRecycleBinRow({
   record,
   locale,
-  isLast,
   restoreDisabled,
   onRestore,
 }: DeletedRecycleBinRowProps) {
@@ -30,7 +28,6 @@ export function DeletedRecycleBinRow({
       logoUrl={record.logoUrl}
       icon={deletedRecordIcon(record.type)}
       description={deletedRecordDescription({ record, locale })}
-      isLast={isLast}
       restoreDisabled={restoreDisabled}
       onRestore={() => onRestore({ kind: "deleted", record })}
     />

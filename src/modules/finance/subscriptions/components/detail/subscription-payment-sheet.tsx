@@ -7,6 +7,7 @@ import type { FinanceSubscription } from "@/src/modules/finance/shared/types/ent
 import { SubscriptionPaymentFields } from "@/src/modules/finance/subscriptions/components/detail/subscription-payment-fields"
 import { useSubscriptionPaymentForm } from "@/src/modules/finance/subscriptions/hooks/use-subscription-payment-form"
 import { SheetHelpAction } from "@/src/modules/help"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -38,8 +39,8 @@ export function SubscriptionPaymentSheet({
           title="Registrar pago"
           description={
             form.paymentTargetName
-              ? `Crea el gasto en ${form.paymentTargetName} y avanza el próximo cobro.`
-              : "Asigna una cuenta o tarjeta a la suscripción para registrar el pago."
+              ? `Crea el gasto en ${form.paymentTargetName} y avanza el cobro.`
+              : "Asigna una cuenta o tarjeta para continuar."
           }
           pending={form.saving}
           actions={
@@ -53,6 +54,11 @@ export function SubscriptionPaymentSheet({
             form={form}
             currency={subscription.currency}
           />
+          <FieldDescription className="text-xs">
+            {form.paymentTarget
+              ? "Se crea el gasto y se avanza el próximo cobro."
+              : "Asigna una cuenta o tarjeta a la suscripción para registrar el pago."}
+          </FieldDescription>
         </SheetBody>
         {!form.saving ? (
           <DrawerFooter className={SHEET_FOOTER_CLASS}>

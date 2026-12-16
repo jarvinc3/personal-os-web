@@ -23,15 +23,21 @@ import { useState } from "react"
 
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 
+export const ACCOUNT_DELETE_DESCRIPTION =
+  "Se eliminan sus movimientos, tarjetas débito y saldos. No se puede deshacer."
+
 type AccountRemovalOptions = {
-  account: FinanceAccount | null
-  closeOptions: () => void
+  account?: FinanceAccount | null
+  closeOptions?: () => void
+  /** La fila vive en una lista: al archivar o borrar, la pantalla sigue. */
+  stayOnPage?: boolean
 }
 
 export function useAccountRemoval({
-  account,
+  account = null,
   closeOptions,
-}: AccountRemovalOptions) {
+  stayOnPage = false,
+}: AccountRemovalOptions = {}) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const archiveAccount = useArchiveAccount()
@@ -40,19 +46,25 @@ export function useAccountRemoval({
   const unarchiveAccount = useUnarchiveAccount()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<FinanceAccount | null>(null)
+  const [archiveTarget, setArchiveTarget] = useState<FinanceAccount | null>(
+    null
+  )
+  const deleting = deleteTarget ?? account
+  const active = deleteTarget ?? archiveTarget ?? account
   const deletion = useRecordDeletion({
     closeDeleteDialog: () => setDeleteOpen(false),
     deleteRecord: async (permanent) => {
-      if (!account) {
+      if (!deleting) {
         throw new Error("No hay cuenta que eliminar")
       }
-      await deleteAccount.mutateAsync({ id: account.id, permanent })
-      return account
+      await deleteAccount.mutateAsync({ id: deleting.id, permanent })
+      return deleting
     },
     onDeleted: async (deletedAccount, permanent) => {
       await afterEntityDeleted({
         queryClient,
-        replace: (href) => router.replace(href),
+        replace: stayOnPage ? () => {} : (href) => router.replace(href),
         detailKeys: [
           instrumentHistoryQueryKey({ kind: "account", id: deletedAccount.id }),
         ],
@@ -73,15 +85,17 @@ export function useAccountRemoval({
     onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
   })
 
-  async function onArchive() {
-    if (!account) {
+  async function archive(target: FinanceAccount | null) {
+    if (!target) {
       return
     }
     try {
-      const accountId = account.id
+      const accountId = target.id
       await archiveAccount.mutateAsync(accountId)
-      closeOptions()
-      router.push(APP_ROUTES.app.financeProducts)
+      closeOptions?.()
+      if (!stayOnPage) {
+        router.push(APP_ROUTES.app.financeProducts)
+      }
       showUndoToast("Cuenta archivada", () =>
         unarchiveAccount.mutate(accountId, {
           onError: (error) =>
@@ -103,22 +117,32 @@ export function useAccountRemoval({
     open: archiveOpen,
     onOpenChange: setArchiveOpen,
     pending: archiveAccount.isPending,
-    onConfirm: onArchive,
+    onConfirm: () => void archive(archiveTarget ?? deleteTarget ?? account),
   }
 
   return {
     dialogs: {
-      name: account?.name ?? "",
+      name: active?.name ?? "",
       deleteDialog,
       archiveDialog,
       permanentDeleteDialog: deletion.permanentDialog,
     },
     busy: archiveAccount.isPending || deleteAccount.isPending,
-    requestDelete() {
+    requestDelete(target?: FinanceAccount) {
+      if (target) {
+        setDeleteTarget(target)
+      }
       setDeleteOpen(true)
     },
-    requestArchive() {
+    requestArchive(target?: FinanceAccount) {
+      if (target) {
+        setArchiveTarget(target)
+      }
       setArchiveOpen(true)
+    },
+    /** La acción reversible se ejecuta y ofrece Deshacer, sin confirmación. */
+    archiveNow(target?: FinanceAccount) {
+      return archive(target ?? archiveTarget ?? account)
     },
   }
 }

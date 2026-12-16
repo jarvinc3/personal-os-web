@@ -14,10 +14,12 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AlertCircle, Clock3 } from "lucide-react"
 
 import { AiEvidenceComparePanel } from "./ai-evidence-compare-panel"
 import { AiEvidenceRunRow } from "./ai-evidence-run-row"
+import { buildEvidenceRunActions } from "./evidence-run-actions"
 
 export function AiEvidenceRunsView() {
   const locale = useFormatLocale()
@@ -93,18 +95,28 @@ export function AiEvidenceRunsView() {
           </EmptyHeader>
         </Empty>
       ) : runs.length ? (
-        runs.map((run, index) => (
-          <AiEvidenceRunRow
-            key={run.id}
-            run={run}
-            isLast={index === runs.length - 1}
-            selected={selectedRunIds.includes(run.id)}
-            reevaluating={evaluateMutation.isPending}
-            locale={locale}
-            onToggleSelect={() => selectRun(run.id)}
-            onReevaluate={evaluate}
-          />
-        ))
+        runs.map((run, index) => {
+          const selected = selectedRunIds.includes(run.id)
+          return (
+            <RowActionSurface
+              key={run.id}
+              actions={buildEvidenceRunActions({
+                run,
+                selected,
+                reevaluating: evaluateMutation.isPending,
+                onToggleSelect: () => selectRun(run.id),
+                onReevaluate: evaluate,
+              })}
+            >
+              <AiEvidenceRunRow
+                run={run}
+                isLast={index === runs.length - 1}
+                selected={selected}
+                locale={locale}
+              />
+            </RowActionSurface>
+          )
+        })
       ) : (
         <Empty>
           <EmptyHeader>

@@ -34,6 +34,7 @@ function render(input: {
   disabled?: boolean
   isPending?: boolean
   detail?: "none" | "counts" | "balance"
+  meta?: string
 }): string {
   return renderToStaticMarkup(
     createElement(InstitutionCompactCard, {
@@ -43,6 +44,7 @@ function render(input: {
       disabled: input.disabled ?? false,
       isPending: input.isPending ?? false,
       detail: input.detail ?? "none",
+      meta: input.meta,
       onClick: () => {},
     })
   )
@@ -55,6 +57,12 @@ describe("InstitutionCompactCard", () => {
     assert.match(html, /Banco/)
     assert.doesNotMatch(html, /2 cuentas/)
     assert.doesNotMatch(html, /Patrimonio/)
+  })
+
+  it("pinta el dato corto de la entrada del catalogo", () => {
+    const html = render({ meta: "Banco · República Dominicana" })
+
+    assert.match(html, /Banco · República Dominicana/)
   })
 
   it("el detalle de productos y el de patrimonio son excluyentes", () => {

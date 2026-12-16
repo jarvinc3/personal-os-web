@@ -96,7 +96,7 @@ export function KeepAwakeHistorySheet({
       <DrawerContent>
         <SheetHeader
           title="Historial"
-          description="Sesiones cerradas recientes."
+          description="Últimas sesiones cerradas."
           actions={<SheetHelpAction sheetKey="keep-awake-history-sheet" />}
           onClose={() => onOpenChange(false)}
         />
