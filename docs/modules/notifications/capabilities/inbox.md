@@ -8,7 +8,7 @@
 4. El filtro por app ofrece todas las apps de `MODULE_SLUGS_ORDER`, no solo las que ya aparecieron en la primera tanda.
 5. `groupNotificationsByDate` agrupa la UI; filas esqueleto en la primera carga.
 6. Ícono y color: categoría del movimiento (`data.categoryIcon` / `data.categoryColor`) con respaldo al módulo.
-7. Tap fila → `PATCH /notifications/:id/read`; si `data.transactionId`, abre `TransactionDetailSheet`.
+7. Tap fila → `PATCH /notifications/:id/read`; si `data.transactionId`, abre `TransactionDetailSheet`. Una notificación sin leer ofrece además **Marcar como leída** en su menú contextual y al deslizarla; las ya leídas no tienen acciones propias y no abren menú contextual.
 8. Menú header → marcar todas / abrir prefs (canales + quiet hours sheet).
 9. Si `channels.inApp=false`, el backend devuelve lista vacía y no se muestra el toast; el canal compartido sigue conectado con la sesión para que el progreso de Gmail llegue a Inteligencia.
 

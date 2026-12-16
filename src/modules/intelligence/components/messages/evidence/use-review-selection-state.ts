@@ -23,6 +23,19 @@ export function useReviewSelectionState() {
     )
   }
 
+  function startSelectionWith(messageId: string) {
+    setSelectionMode(true)
+    setSelectedMessageIds((current) =>
+      current.includes(messageId)
+        ? current
+        : toggleReviewSelection(
+            current,
+            messageId,
+            REVIEW_SELECTION_MAX_MESSAGES
+          )
+    )
+  }
+
   function toggleSelectionMode() {
     if (selectionMode) {
       setSelectedMessageIds([])
@@ -35,6 +48,7 @@ export function useReviewSelectionState() {
     selectedMessageIds,
     resetSelection,
     toggleSelection,
+    startSelectionWith,
     toggleSelectionMode,
   }
 }

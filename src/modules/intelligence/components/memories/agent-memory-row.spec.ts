@@ -22,11 +22,7 @@ function memory(overrides: Partial<AgentMemory> = {}): AgentMemory {
 
 function renderRow(overrides: Partial<AgentMemory> = {}): string {
   return renderToStaticMarkup(
-    createElement(AgentMemoryRow, {
-      memory: memory(overrides),
-      onEdit: () => {},
-      onDelete: () => {},
-    })
+    createElement(AgentMemoryRow, { memory: memory(overrides) })
   )
 }
 
@@ -44,11 +40,12 @@ describe("AgentMemoryRow", () => {
     assert.doesNotMatch(html, /Sin usar/)
   })
 
-  it("conserva el dato y sus dos acciones", () => {
+  it("conserva el dato sin botones sueltos en la fila", () => {
     const html = renderRow()
 
     assert.match(html, /El café va en Comida/)
-    assert.match(html, /Editar «El café va en Comida»/)
-    assert.match(html, /Borrar «El café va en Comida»/)
+    assert.doesNotMatch(html, /<button/)
+    assert.doesNotMatch(html, /Editar «/)
+    assert.doesNotMatch(html, /Borrar «/)
   })
 })
