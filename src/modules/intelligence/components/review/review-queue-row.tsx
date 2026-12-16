@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronRightIcon, Mail, Pencil } from "lucide-react"
+import { ChevronRightIcon, Mail } from "lucide-react"
 
 import { shortMessageId } from "@/src/modules/intelligence/lib/messages/message-id"
 import {
@@ -22,7 +22,6 @@ import {
   ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Badge } from "@/src/shared/components/ui/badge"
-import { Button } from "@/src/shared/components/ui/button"
 import { formatDateTime } from "@/src/shared/lib/format/date-format"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 
@@ -46,7 +45,6 @@ const REVIEW_STATUS_BADGE: Record<
 type ReviewQueueRowProps = {
   message: AiReviewQueueItem
   onOpenMessage: (messageId: string) => void
-  onReview: () => void
 }
 
 /**
@@ -56,7 +54,6 @@ type ReviewQueueRowProps = {
 export function ReviewQueueRow({
   message,
   onOpenMessage,
-  onReview,
 }: ReviewQueueRowProps) {
   const formatLocale = useFormatLocale()
   const reviewed = message.status !== "PENDING"
@@ -109,11 +106,6 @@ export function ReviewQueueRow({
         >
           {message.partition}
         </Badge>
-        {reviewed ? null : (
-          <Button type="button" size="sm" variant="outline" onClick={onReview}>
-            <Pencil data-icon="inline-start" /> Revisar
-          </Button>
-        )}
       </ItemActions>
     </Item>
   )

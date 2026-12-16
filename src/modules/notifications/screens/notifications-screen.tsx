@@ -43,6 +43,7 @@ function NotificationsScreenBody() {
     handleModuleFilterChange,
     unreadCount,
     handleNotificationPress,
+    markRead,
     handleMarkAllRead,
     markAllPending,
     preferencesOpen,
@@ -133,6 +134,7 @@ function NotificationsScreenBody() {
         <NotificationGroupList
           sections={sections}
           onPress={handleNotificationPress}
+          markRead={markRead}
         />
       )}
 

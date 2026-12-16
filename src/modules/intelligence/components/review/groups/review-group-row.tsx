@@ -15,7 +15,7 @@ import {
 } from "@/src/shared/components/ui/item"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
-import { ChevronRightIcon, Layers3, Mail, Tags } from "lucide-react"
+import { ChevronRightIcon, Layers3, Mail } from "lucide-react"
 
 type ReviewGroupRowProps = {
   group: AiReviewGroup
@@ -70,15 +70,6 @@ export function ReviewGroupRow({
                 </Badge>
               ) : null}
             </div>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={onTag}
-              disabled={!canBatch}
-            >
-              <Tags data-icon="inline-start" /> Etiquetar
-            </Button>
             {canBatch ? null : (
               <span className="text-xs text-muted-foreground">
                 Solo HOLDOUT: revisa uno a uno
