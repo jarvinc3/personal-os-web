@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.130.0] - 2026-12-15
+
+### Agregado
+
+- El detalle de una suscripción abre sus acciones desde el menú de tres puntos del encabezado: «Editar suscripción» primero, Pausar, Reanudar o Reactivar según su estado, «Registrar pago» y «Cancelar suscripción» al final, en rojo y con confirmación. La lista única de acciones vive junto a la suscripción y alimenta ese menú; el menú contextual y el deslizar de la lista la reutilizan (#754).
+
+### Cambiado
+
+- Se quitan los botones de estado al final del detalle de la suscripción y el botón «Registrar pago» de la pestaña de pagos. Pausar y cancelar conservan sus diálogos de confirmación.
+
 ## [0.129.2] - 2026-12-15
 
 ### Corregido

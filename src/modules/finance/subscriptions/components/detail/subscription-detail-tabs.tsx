@@ -25,7 +25,6 @@ type SubscriptionDetailTabsProps = {
   today: Date
   tab: SubscriptionDetailTab
   onSelectTab: (tab: SubscriptionDetailTab) => void
-  onRegisterPayment: () => void
 }
 
 export function SubscriptionDetailTabs({
@@ -36,7 +35,6 @@ export function SubscriptionDetailTabs({
   today,
   tab,
   onSelectTab,
-  onRegisterPayment,
 }: SubscriptionDetailTabsProps) {
   const tabsBehavior = useTabsBehavior({
     value: tab,
@@ -75,8 +73,6 @@ export function SubscriptionDetailTabs({
           subscriptionId={subscription.id}
           enabled={isEnabled}
           display={display}
-          canRegister={subscription.status !== "CANCELLED"}
-          onRegister={onRegisterPayment}
         />
       </TabsContent>
 

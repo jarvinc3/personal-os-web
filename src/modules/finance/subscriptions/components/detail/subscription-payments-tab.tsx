@@ -9,9 +9,8 @@ import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/financ
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { useSubscriptionPayments } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import type { FinanceSubscriptionPaymentSource } from "@/src/modules/finance/shared/types/entities.types"
-import { BanknoteArrowDownIcon, HandCoinsIcon } from "lucide-react"
+import { HandCoinsIcon } from "lucide-react"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import {
   Empty,
@@ -41,37 +40,18 @@ type SubscriptionPaymentsTabProps = {
   subscriptionId: string
   enabled: boolean
   display: FinanceMoneyDisplay
-  canRegister: boolean
-  onRegister: () => void
 }
 
 export function SubscriptionPaymentsTab({
   subscriptionId,
   enabled,
   display,
-  canRegister,
-  onRegister,
 }: SubscriptionPaymentsTabProps) {
   const paymentsQuery = useSubscriptionPayments(enabled, subscriptionId)
   const payments = infiniteListItems(paymentsQuery.data)
 
   return (
-    <SummarySection
-      title="Pagos"
-      icon={HandCoinsIcon}
-      right={
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          disabled={!canRegister}
-          onClick={onRegister}
-        >
-          <BanknoteArrowDownIcon className="size-4 shrink-0" />
-          Registrar pago
-        </Button>
-      }
-    >
+    <SummarySection title="Pagos" icon={HandCoinsIcon}>
       {paymentsQuery.isError ? (
         <ErrorState
           message={financeErrorMessage(paymentsQuery.error)}

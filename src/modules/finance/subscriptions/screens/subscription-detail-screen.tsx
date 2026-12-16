@@ -1,17 +1,17 @@
 "use client"
 
-import { CircleAlertIcon, WalletIcon } from "lucide-react"
+import { WalletIcon } from "lucide-react"
 
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SubscriptionCancelDialog } from "@/src/modules/finance/subscriptions/components/detail/subscription-cancel-dialog"
 import { SubscriptionDetailHeader } from "@/src/modules/finance/subscriptions/components/detail/subscription-detail-header"
+import { SubscriptionDetailOptions } from "@/src/modules/finance/subscriptions/components/detail/subscription-detail-options-sheet"
 import { SubscriptionDetailTabs } from "@/src/modules/finance/subscriptions/components/detail/subscription-detail-tabs"
 import { SubscriptionPauseDialog } from "@/src/modules/finance/subscriptions/components/detail/subscription-pause-dialog"
 import { SubscriptionPaymentMethodAlert } from "@/src/modules/finance/subscriptions/components/detail/subscription-payment-method-alert"
 import { SubscriptionPaymentSheet } from "@/src/modules/finance/subscriptions/components/detail/subscription-payment-sheet"
-import { SubscriptionStatusActions } from "@/src/modules/finance/subscriptions/components/detail/subscription-status-actions"
 import { useSubscriptionStatusDialogs } from "@/src/modules/finance/subscriptions/components/detail/use-subscription-status-dialogs"
 import { SubscriptionSheet } from "@/src/modules/finance/subscriptions/components/sheets/subscription-sheet"
 import { useSubscriptionDetailScreen } from "@/src/modules/finance/subscriptions/hooks/use-subscription-detail"
@@ -61,6 +61,18 @@ function SubscriptionDetailBody({
   }
 
   const money = { ...display, currency: subscription.currency }
+  const statusBusy = status.isPausing || status.isResuming
+  const closeOptionsThen = (next: () => void) => {
+    screen.optionsSheet.setOpen(false)
+    next()
+  }
+  const optionActions = {
+    onEdit: () => screen.editSheet.setOpen(true, subscription.id),
+    onPause: () => closeOptionsThen(() => status.setPauseOpen(true)),
+    onResume: () => closeOptionsThen(status.resume),
+    onRegisterPayment: () => screen.paymentSheet.setOpen(true),
+    onCancel: () => closeOptionsThen(() => status.setCancelOpen(true)),
+  }
 
   return (
     <>
@@ -96,19 +108,17 @@ function SubscriptionDetailBody({
           today={screen.today}
           tab={screen.tab}
           onSelectTab={screen.selectDetailTab}
-          onRegisterPayment={() => screen.paymentSheet.setOpen(true)}
-        />
-
-        <SubscriptionStatusActions
-          subscription={subscription}
-          pending={{ pause: status.isPausing, resume: status.isResuming }}
-          actions={{
-            pause: () => status.setPauseOpen(true),
-            resume: status.resume,
-            cancel: () => status.setCancelOpen(true),
-          }}
         />
       </div>
+
+      <SubscriptionDetailOptions
+        open={screen.optionsSheet.open}
+        onOpenChange={screen.optionsSheet.setOpen}
+        name={subscription.name}
+        status={subscription.status}
+        busy={statusBusy}
+        actions={optionActions}
+      />
 
       <SubscriptionSheet
         open={screen.editSheet.open}
