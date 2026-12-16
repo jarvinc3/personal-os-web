@@ -37,6 +37,12 @@ const RECEIVABLE: FinanceReceivable = {
   status: "PARTIAL",
 }
 
+const RECEIVABLE_OTHER_DEBTOR: FinanceReceivable = {
+  ...RECEIVABLE,
+  id: "receivable-2",
+  debtorName: "Luis",
+}
+
 function receivableOptions() {
   return buildOptions({
     receivable: RECEIVABLE,
@@ -59,6 +65,24 @@ function shareMode(selectOnly: (id: string) => void) {
     start: () => {},
     selectOnly,
     toggle: () => {},
+    selectMany: () => {},
+    exit: () => {},
+  }
+}
+
+function activeShareMode({
+  selectedIds = [] as string[],
+  onToggle = (_id: string) => {},
+}: {
+  selectedIds?: string[]
+  onToggle?: (id: string) => void
+} = {}) {
+  return {
+    active: true,
+    selectedIds,
+    start: () => {},
+    selectOnly: () => {},
+    toggle: onToggle,
     selectMany: () => {},
     exit: () => {},
   }
@@ -152,5 +176,109 @@ describe("PlanningReceivablesTab", () => {
       selectItem.click()
     })
     assert.deepEqual(selected, [RECEIVABLE.id])
+  })
+
+  it("en selección marca los cobros del deudor y atenúa los demás", async () => {
+    const toggled: string[] = []
+    await dom.render(
+      createElement(
+        TestNextRouter,
+        { initialPath: "/finance/planning" },
+        createElement(tab.PlanningReceivablesTab, {
+          receivables: [RECEIVABLE, RECEIVABLE_OTHER_DEBTOR],
+          pending: false,
+          display: DISPLAY,
+          share: activeShareMode({
+            selectedIds: [RECEIVABLE.id],
+            onToggle: (id) => toggled.push(id),
+          }),
+          shareDebtor: "Ana",
+          onCreate: () => {},
+          receivableOptions,
+        })
+      )
+    )
+
+    assert.equal(dom.container.querySelector("[data-swipe-actions]"), null)
+    assert.equal(
+      dom.container.querySelector("[data-slot='context-menu-trigger']"),
+      null
+    )
+
+    const buttons = Array.from(dom.container.querySelectorAll("button"))
+    assert.equal(buttons.length, 1, "solo el cobro del deudor acepta toque")
+    assert.ok(
+      buttons[0].className.includes("border-info"),
+      "el cobro elegido muestra su marca de selección"
+    )
+    assert.equal(
+      dom.container.querySelectorAll(".opacity-60").length,
+      1,
+      "el cobro de otro deudor queda atenuado"
+    )
+
+    await act(async () => {
+      buttons[0].click()
+    })
+    assert.deepEqual(toggled, [RECEIVABLE.id])
+  })
+
+  it("sin deudor elegido deja marcar cualquier cobro", async () => {
+    const toggled: string[] = []
+    await dom.render(
+      createElement(
+        TestNextRouter,
+        { initialPath: "/finance/planning" },
+        createElement(tab.PlanningReceivablesTab, {
+          receivables: [RECEIVABLE, RECEIVABLE_OTHER_DEBTOR],
+          pending: false,
+          display: DISPLAY,
+          share: activeShareMode({ onToggle: (id) => toggled.push(id) }),
+          shareDebtor: null,
+          onCreate: () => {},
+          receivableOptions,
+        })
+      )
+    )
+
+    const buttons = Array.from(dom.container.querySelectorAll("button"))
+    assert.equal(buttons.length, 2)
+    assert.equal(dom.container.querySelectorAll(".opacity-60").length, 0)
+
+    await act(async () => {
+      buttons[1].click()
+    })
+    assert.deepEqual(toggled, [RECEIVABLE_OTHER_DEBTOR.id])
+  })
+
+  it("sin cobros muestra el estado vacío y deja crear uno", async () => {
+    let created = 0
+    await dom.render(
+      createElement(
+        TestNextRouter,
+        { initialPath: "/finance/planning" },
+        createElement(tab.PlanningReceivablesTab, {
+          receivables: [],
+          pending: false,
+          display: DISPLAY,
+          share: shareMode(() => {}),
+          shareDebtor: null,
+          onCreate: () => {
+            created += 1
+          },
+          receivableOptions,
+        })
+      )
+    )
+
+    assert.equal(dom.container.querySelector("[data-swipe-actions]"), null)
+    const create = Array.from(dom.container.querySelectorAll("button")).find(
+      (button) => (button.textContent ?? "").includes("Crear cobro")
+    )
+    assert.ok(create, "falta el botón para crear un cobro")
+    await act(async () => {
+      create.click()
+    })
+    assert.equal(created, 1)
   })
 })
