@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.131.0",
+    highlights: [
+      "En Movimientos, Comercios, Categorías, Suscripciones, cobros detectados y la Papelera, mantén presionada una fila o pide su menú para ver sus acciones; deslizarla revela sus acciones rápidas.",
+      "Los botones sueltos de Confirmar, Descartar, Restaurar y quitar una subcategoría desaparecen de las filas: ahora viven en ese menú y al deslizar. Las acciones delicadas piden confirmación y las que se pueden revertir te dejan deshacerlas.",
+    ],
+  },
+  {
     version: "0.130.0",
     highlights: [
       "El detalle de una suscripción estrena un menú de tres puntos con sus acciones: editar, pausar, reanudar o reactivar según su estado, registrar un pago y cancelar al final, con confirmación.",
@@ -286,12 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.104.0",
     highlights: [
       "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
-    ],
-  },
-  {
-    version: "0.100.51",
-    highlights: [
-      "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
     ],
   },
 ]

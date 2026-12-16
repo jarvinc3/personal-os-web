@@ -50,6 +50,33 @@ describe("buildSubscriptionDetailOptions", () => {
     assert.equal(options.at(-1)?.destructive, true)
   })
 
+  it("marca pausar y cancelar como acciones rápidas", () => {
+    const { actions } = actionsOf()
+
+    const options = buildSubscriptionDetailOptions({
+      status: "ACTIVE",
+      busy: false,
+      actions,
+    })
+
+    assert.equal(
+      options.find((option) => option.id === "pause")?.quickAction,
+      true
+    )
+    assert.equal(
+      options.find((option) => option.id === "cancel")?.quickAction,
+      true
+    )
+    assert.equal(
+      options.find((option) => option.id === "edit")?.quickAction,
+      undefined
+    )
+    assert.equal(
+      options.find((option) => option.id === "register-payment")?.quickAction,
+      undefined
+    )
+  })
+
   it("ofrece reanudar en una pausada y no ofrece pausar", () => {
     const { actions } = actionsOf()
 

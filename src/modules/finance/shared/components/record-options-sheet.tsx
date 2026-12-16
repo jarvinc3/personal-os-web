@@ -6,7 +6,6 @@ import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
-import { Card } from "@/src/shared/components/ui/card"
 import {
   Drawer,
   DrawerContent,

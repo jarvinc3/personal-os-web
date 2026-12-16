@@ -7,6 +7,7 @@ import { MerchantMergeSheet } from "@/src/modules/finance/merchants/components/m
 import { useMerchantDetail } from "@/src/modules/finance/merchants/hooks/use-merchant-detail"
 import { useMerchantMerge } from "@/src/modules/finance/merchants/hooks/use-merchant-merge"
 import { useMerchantRemoval } from "@/src/modules/finance/merchants/hooks/use-merchant-removal"
+import { MERCHANT_DELETE_DESCRIPTION } from "@/src/modules/finance/merchants/lib/merchant-removal"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
@@ -20,9 +21,6 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { MoreVerticalIcon, StoreIcon } from "lucide-react"
-
-const DELETE_DESCRIPTION =
-  "Se elimina el comercio y sus alias. Sus movimientos conservan el nombre del comercio y puedes recuperarlo desde la papelera de reciclaje."
 
 export function MerchantDetailScreen({ merchantId }: { merchantId: string }) {
   return (
@@ -133,7 +131,7 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
       />
       <RecordRemovalDialogs
         {...removal.dialogs}
-        deleteDescription={DELETE_DESCRIPTION}
+        deleteDescription={MERCHANT_DELETE_DESCRIPTION}
       />
       <MerchantMergeSheet
         merchant={merchant}

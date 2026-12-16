@@ -49,14 +49,12 @@ function pattern(
 function render(input: {
   item?: FinanceRecurringPattern
   categories?: FinanceCategory[]
-  actions?: string
 }): string {
   return renderToStaticMarkup(
     createElement(RecurringPatternCard, {
       pattern: input.item ?? pattern(),
       categories: input.categories ?? [],
       display: DISPLAY,
-      actions: input.actions,
     })
   )
 }
@@ -89,15 +87,10 @@ describe("RecurringPatternCard", () => {
     assert.match(html, /Netflix/)
   })
 
-  it("las acciones del footer aparecen cuando se pasan", () => {
-    const html = render({ actions: "Confirmar" })
-
-    assert.match(html, /Confirmar/)
-  })
-
-  it("sin acciones solo queda el contexto del cobro", () => {
+  it("la card no pinta acciones sueltas", () => {
     const html = render({})
 
     assert.doesNotMatch(html, /Confirmar/)
+    assert.doesNotMatch(html, /Descartar/)
   })
 })

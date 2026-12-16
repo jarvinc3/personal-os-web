@@ -9,6 +9,7 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { SubscriptionDayContent } from "@/src/modules/finance/subscriptions/components/sheets/subscription-day-content"
+import type { SubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import {
   subscriptionChargeSummary,
   subscriptionDateKey,
@@ -28,6 +29,7 @@ type SubscriptionDaySheetProps = {
   display: FinanceMoneyDisplay
   today: Date
   windowDays: number
+  rowActions: SubscriptionListActions
   onAdd: (date: string) => void
 }
 
@@ -39,6 +41,7 @@ export function SubscriptionDaySheet({
   display,
   today,
   windowDays,
+  rowActions,
   onAdd,
 }: SubscriptionDaySheetProps) {
   const selectedDate =
@@ -113,6 +116,7 @@ export function SubscriptionDaySheet({
               display={display}
               today={today}
               windowDays={windowDays}
+              rowActions={rowActions}
             />
           ) : null}
         </SheetBody>

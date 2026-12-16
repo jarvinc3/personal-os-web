@@ -4,7 +4,11 @@ import { CategorySheet } from "@/src/modules/finance/catalog/components/category
 import { CategoriesList } from "@/src/modules/finance/catalog/components/categories/categories-list"
 import { CategoriesTypeTabs } from "@/src/modules/finance/catalog/components/categories/categories-type-tabs"
 import { useCategoriesList } from "@/src/modules/finance/catalog/hooks/use-categories-list"
+import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { Fab } from "@/src/shared/components/fab/fab"
+
+const CATEGORY_DELETE_DESCRIPTION =
+  "Los movimientos que la usan quedan sin categoría y pierde su seguimiento en presupuestos e informes."
 
 type CategoriesSectionProps = {
   enabled: boolean
@@ -38,6 +42,13 @@ export function FinanceCategoriesSection({
         category={list.sheet.editing}
         categories={list.categories}
         defaultType={list.listType}
+      />
+
+      <RecordRemovalDialogs
+        name={list.deleteName}
+        deleteDescription={CATEGORY_DELETE_DESCRIPTION}
+        deleteDialog={list.deleteDialog}
+        permanentDeleteDialog={list.permanentDeleteDialog}
       />
     </>
   )

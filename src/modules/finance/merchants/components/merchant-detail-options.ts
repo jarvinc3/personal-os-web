@@ -20,6 +20,7 @@ export function buildMerchantDetailOptions({
       id: "edit",
       title: "Editar comercio",
       icon: PencilIcon,
+      quickAction: true,
       onPress: actions.onEdit,
     },
     {
@@ -28,6 +29,7 @@ export function buildMerchantDetailOptions({
       description: "Va a la papelera de reciclaje",
       icon: Trash2Icon,
       destructive: true,
+      quickAction: true,
       disabled: busy,
       onPress: actions.onDelete,
     },
