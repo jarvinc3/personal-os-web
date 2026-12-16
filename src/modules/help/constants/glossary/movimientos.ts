@@ -6,7 +6,7 @@ export const MOVIMIENTOS_TERMS: readonly HelpTerm[] = [
     term: "Movimiento",
     category: "movimientos",
     definition:
-      "Cada gasto, ingreso, transferencia o ajuste que cambia un [[saldo|saldo]]. Tiene fecha, monto, moneda y, si aplica, [[categoría|categoria]].",
+      "Cada gasto, ingreso, transferencia o ajuste que cambia un [[saldo|saldo]]. Tiene fecha, monto, moneda y, si aplica, [[categoría|categoria]]. Vincularlo a una cuota, un cobro o una meta no crea dinero: solo registra su efecto en la planificación.",
     aliases: ["transacción", "transaction"],
     related: ["transferencia", "ajuste-de-saldo", "estado-de-movimiento"],
   },
@@ -40,7 +40,7 @@ export const MOVIMIENTOS_TERMS: readonly HelpTerm[] = [
     term: "Suscripción",
     category: "movimientos",
     definition:
-      "Un cobro que se repite, como un servicio mensual. Finanzas detecta los cargos recurrentes y te avisa antes de que vuelvan a cobrarte.",
+      "Un cobro que se repite, como un servicio mensual. Finanzas detecta los cargos recurrentes y te avisa de subidas de precio, cobros que no cuadran y renovaciones próximas. Registrar un pago crea el gasto en la cuenta o tarjeta y avanza el próximo cobro.",
     aliases: ["recurrente", "cargo recurrente"],
     related: ["movimiento", "comercio"],
   },

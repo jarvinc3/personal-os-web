@@ -155,7 +155,7 @@ export function EditTimeZoneSheet({ open, onOpenChange }: SettingsSheetProps) {
       <DrawerContent className="data-[swipe-axis=y]:h-[85dvh]">
         <SheetHeader
           title="Zona horaria"
-          description="Las fechas y horas de Finanzas se muestran en esta zona."
+          description="Zona de las fechas y horas de Finanzas."
         />
         <SheetBody className="overflow-hidden">
           <Field className="gap-0.5">

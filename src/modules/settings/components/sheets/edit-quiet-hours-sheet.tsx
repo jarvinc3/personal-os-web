@@ -16,6 +16,7 @@ import {
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { WheelField } from "@/src/shared/components/forms/wheel-field"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 import { TimePairWheels } from "@/src/shared/components/forms/wheel-picker"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import {
@@ -84,7 +85,7 @@ export function EditQuietHoursSheet({
       <DrawerContent>
         <SheetHeader
           title="Horario silencioso"
-          description="Fuera de este rango se respetan los canales globales de notificación."
+          description="Silencia las notificaciones dentro del horario."
           pending={updateProfileMutation.isPending}
           actions={
             <SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.quietHours} />
@@ -118,6 +119,9 @@ export function EditQuietHoursSheet({
                 disabled={updateProfileMutation.isPending}
               />
             </WheelField>
+            <FieldDescription className="text-xs">
+              Fuera de este rango se respetan los canales globales.
+            </FieldDescription>
           </SummarySection>
         </SheetBody>
         {!updateProfileMutation.isPending ? (

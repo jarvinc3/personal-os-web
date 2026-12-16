@@ -1,7 +1,4 @@
-"use client"
-
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
-import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import {
   ArchiveIcon,
   CreditCardIcon,
@@ -12,7 +9,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-type CardDetailOptionActions = {
+export type CardDetailOptionActions = {
   onPay: () => void
   onReconcile: () => void
   onEdit: () => void
@@ -22,23 +19,17 @@ type CardDetailOptionActions = {
   onDelete: () => void
 }
 
-type CardDetailOptionsProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  name: string
+export type CardDetailOptionsInput = {
   isCredit: boolean
   busy: boolean
   actions: CardDetailOptionActions
 }
 
-function buildCardDetailOptions({
+export function buildCardDetailOptions({
   isCredit,
   busy,
   actions,
-}: Pick<
-  CardDetailOptionsProps,
-  "isCredit" | "busy" | "actions"
->): RecordOption[] {
+}: CardDetailOptionsInput): RecordOption[] {
   return [
     ...(isCredit
       ? [
@@ -46,6 +37,7 @@ function buildCardDetailOptions({
             id: "pay",
             title: "Pagar tarjeta",
             icon: CreditCardIcon,
+            quickAction: true,
             onPress: actions.onPay,
           },
           {
@@ -78,6 +70,7 @@ function buildCardDetailOptions({
       id: "archive",
       title: "Archivar",
       icon: ArchiveIcon,
+      quickAction: true,
       disabled: busy,
       onPress: actions.onArchive,
     },
@@ -90,22 +83,4 @@ function buildCardDetailOptions({
       onPress: actions.onDelete,
     },
   ]
-}
-
-export function CardDetailOptions({
-  open,
-  onOpenChange,
-  name,
-  isCredit,
-  busy,
-  actions,
-}: CardDetailOptionsProps) {
-  return (
-    <RecordOptionsSheet
-      open={open}
-      onOpenChange={onOpenChange}
-      description={name}
-      options={buildCardDetailOptions({ isCredit, busy, actions })}
-    />
-  )
 }

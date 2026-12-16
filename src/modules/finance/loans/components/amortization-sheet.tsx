@@ -66,7 +66,6 @@ export function LoanAmortizationSheet({
       <DrawerContent>
         <SheetHeader
           title="Plan de amortización"
-          description="Capital, interés y saldo restante de cada cuota"
           actions={
             <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.loanAmortization} />
           }

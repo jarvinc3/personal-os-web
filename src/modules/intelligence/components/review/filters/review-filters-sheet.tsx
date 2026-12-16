@@ -49,7 +49,7 @@ function ReviewFiltersSheetForm({
       <DrawerContent>
         <SheetHeader
           title="Filtros de revisión"
-          description="Combina filtros para acotar los correos de esta pestaña."
+          description="Acota los correos de esta pestaña."
           actions={
             <SheetHeaderMenu
               label="Opciones de filtros"

@@ -56,7 +56,7 @@ export function ReceivableSheet({
         <DrawerContent>
           <SheetHeader
             title={form.isEdit ? "Editar cobro" : "Nuevo cobro"}
-            description="Al marcarlo Pagado se completa el monto con lo que falte."
+            description="Deuda, cobros parciales y vencimiento."
             pending={pending}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.receivable} />
