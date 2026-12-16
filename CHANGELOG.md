@@ -2,11 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.124.2] - 2026-12-15
+## [0.125.0] - 2026-12-15
 
 ### Cambiado
 
-- Las hojas de solo lectura de Keep Awake, Ayuda, Inteligencia y Ajustes pierden el pie Cerrar: se cierran con la X del encabezado o deslizando hacia abajo. Las acciones que estaban sueltas pasan al menú de tres puntos: Quitar en el recordatorio de Keep Awake (con confirmación), Nuevo chat en el historial del agente, Entendido en Novedades y Limpiar filtros en los filtros de revisión. La selección y el lote de revisión pierden Cancelar, y la hoja de resultado del lote ya no muestra Cerrar.
+- Las hojas de Finanzas que solo muestran información pierden el pie «Cerrar»: se cierran con la X del encabezado o deslizando hacia abajo, y sus acciones viven en el menú de tres puntos junto a la ayuda. Vale para el estado de cuenta, el plan de amortización, el detalle de cuota, los filtros de propuestas, los ajustes de Finanzas, la bandeja de recurrentes, el día de Suscripciones, Próximos cobros, Alertas y Detectados.
+- En el detalle de una cuota, «Pagar cuota» y «Ver movimiento» pasan al menú de tres puntos; en el día de Suscripciones, «Agregar» también va al menú.
+- El filtro de movimientos de un producto deja «Aplicar» como acción primaria del pie junto a «Cancelar» y mueve «Limpiar» al menú de tres puntos.
 
 ## [0.124.1] - 2026-12-15
 

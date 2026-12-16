@@ -24,7 +24,7 @@ import type {
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import {
@@ -36,13 +36,7 @@ import {
   type AlertSoftTone,
 } from "@/src/shared/components/ui/alert"
 import { Badge } from "@/src/shared/components/ui/badge"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
-import { Spinner } from "@/src/shared/components/ui/spinner"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import {
   Empty,
@@ -60,7 +54,6 @@ import {
   ClockIcon,
   TrendingUpIcon,
   TriangleAlertIcon,
-  XIcon,
   type LucideIcon,
 } from "lucide-react"
 import { useRouter } from "next/navigation"
@@ -132,7 +125,26 @@ export function AlertsSheet({
           title="Alertas"
           description="Subidas de precio, cobros que no cuadran y avisos de renovación"
           actions={
-            <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.subscriptionAlerts} />
+            <>
+              <SheetHelpAction
+                sheetKey={FINANCE_SHEET_KEYS.subscriptionAlerts}
+              />
+              <SheetHeaderMenu
+                label="Opciones de las alertas"
+                actions={[
+                  {
+                    id: "mark-seen",
+                    label: "Marcar vistas",
+                    icon: CheckCheckIcon,
+                    disabled: alerts.length === 0,
+                    busy: dismissAll.isPending,
+                    onSelect: () => {
+                      void markAllSeen()
+                    },
+                  },
+                ]}
+              />
+            </>
           }
         />
         <SheetBody>
@@ -177,29 +189,6 @@ export function AlertsSheet({
             ))}
           </div>
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-          <Button
-            className="flex-1"
-            disabled={alerts.length === 0 || dismissAll.isPending}
-            onClick={() => void markAllSeen()}
-          >
-            {dismissAll.isPending ? (
-              <Spinner data-icon="inline-start" />
-            ) : (
-              <CheckCheckIcon className="size-4 shrink-0" />
-            )}
-            Marcar vistas
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

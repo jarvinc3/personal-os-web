@@ -2,11 +2,10 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.124.2",
+    version: "0.125.0",
     highlights: [
-      "Las hojas de Ayuda, Keep Awake, Inteligencia y las novedades se cierran con la X o deslizando hacia abajo, sin el botón Cerrar al pie.",
-      "Las acciones que estaban sueltas pasan al menú de tres puntos: quitar el recordatorio de Keep Awake (con confirmación), iniciar un chat nuevo, marcar las novedades como vistas y limpiar los filtros de revisión.",
-      "La revisión por lote ya no tiene Cancelar al pie: se cierra con la X, y la hoja de resultado del lote ya no muestra Cerrar.",
+      "Las hojas de Finanzas que solo muestran información ya no tienen un pie con Cerrar: se cierran con la X o deslizando hacia abajo, y sus acciones pasan al menú de tres puntos del encabezado.",
+      "La cuota del préstamo ofrece Pagar cuota y Ver movimiento en ese menú, y el filtro de movimientos de un producto deja Aplicar en el pie y Limpiar en el menú.",
     ],
   },
   {
@@ -291,6 +290,12 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.15",
     highlights: [
       "Sin cambios visibles: esta versión agrupa por tema la lógica y los componentes de Inteligencia, Finanzas, Ajustes y Galerías, y ordena los tipos y las pruebas.",
+    ],
+  },
+  {
+    version: "0.100.14",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena las carpetas de la app y separa los formularios y las hojas en archivos propios.",
     ],
   },
 ]
