@@ -9,6 +9,13 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     ],
   },
   {
+    version: "0.128.0",
+    highlights: [
+      "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
+      "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
+    ],
+  },
+  {
     version: "0.127.0",
     highlights: [
       "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
@@ -218,78 +225,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.112.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",
-    ],
-  },
-  {
-    version: "0.110.3",
-    highlights: [
-      "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
-    ],
-  },
-  {
-    version: "0.110.0",
-    highlights: [
-      "Cuando al agente le falta un dato, ahora te lo pregunta en el chat con opciones para elegir sin escribir: cuenta, categoría, monto o fecha. Respondes con una opción o con el campo de siempre, y solo hace falta contestar la pregunta más reciente: si ya seguiste la conversación, queda como registro y no se puede cambiar.",
-    ],
-  },
-  {
-    version: "0.109.0",
-    highlights: [
-      "Cuando el agente propone un cambio que salió de un correo, la tarjeta ahora te dice de qué correo se trata: asunto, remitente y fecha, y al tocarlo abres el mensaje para revisarlo antes de confirmar. Si ese correo ya no está, te lo avisa y la propuesta sigue igual.",
-    ],
-  },
-  {
-    version: "0.108.0",
-    highlights: [
-      "En Ajustes → Agente e IA ves qué datos no usa el agente desde hace seis meses: llevan una etiqueta discreta «Sin usar». Siguen guardados y puedes borrarlos cuando quieras.",
-    ],
-  },
-  {
-    version: "0.107.0",
-    highlights: [
-      "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
-    ],
-  },
-  {
-    version: "0.104.1",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
-    ],
-  },
-  {
-    version: "0.104.0",
-    highlights: [
-      "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
-    ],
-  },
-  {
-    version: "0.100.51",
-    highlights: [
-      "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
-    ],
-  },
-  {
-    version: "0.100.50",
-    highlights: [
-      "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
-    ],
-  },
-  {
-    version: "0.100.49",
-    highlights: [
-      "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
-    ],
-  },
-  {
-    version: "0.100.46",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
-    ],
-  },
-  {
-    version: "0.100.42",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
     ],
   },
 ]

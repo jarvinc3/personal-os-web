@@ -51,7 +51,7 @@ export function RecurringArchiveSheet({
       <DrawerContent>
         <SheetHeader
           title="Bandeja de recurrentes"
-          description="Cobros ya confirmados o descartados."
+          description="Cobros confirmados o descartados."
         />
         <SheetBody>
           <ToggleGroup

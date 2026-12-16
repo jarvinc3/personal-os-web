@@ -99,7 +99,6 @@ export function DeleteAccountSheet({
         <DrawerContent>
           <SheetHeader
             title="Eliminar cuenta"
-            description="Esta acción es permanente e irreversible."
             actions={
               <SheetHelpAction sheetKey={SETTINGS_SHEET_KEYS.deleteAccount} />
             }
@@ -119,6 +118,9 @@ export function DeleteAccountSheet({
             </SummarySection>
 
             <DeleteAccountConfirmNotice mode={confirmMode} />
+            <p className="px-1 text-sm text-destructive">
+              Esta acción es permanente e irreversible.
+            </p>
           </SheetBody>
           <DrawerFooter className={SHEET_FOOTER_CLASS}>
             <Button

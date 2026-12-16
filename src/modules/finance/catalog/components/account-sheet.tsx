@@ -44,10 +44,10 @@ export function AccountSheet(props: AccountSheetProps) {
             title={sheet.isEdit ? "Editar cuenta" : "Nueva cuenta"}
             description={
               sheet.isEdit
-                ? "El saldo se actualiza con los movimientos. Usa Ajustar saldo para cambiarlo."
+                ? "El saldo se calcula con los movimientos."
                 : sheet.hasInstitutions
-                  ? "El saldo inicial es opcional y se puede cambiar después con Ajustar saldo."
-                  : "Crea una institución bancaria antes de agregar una cuenta."
+                  ? "Saldo inicial opcional; se ajusta después."
+                  : "Crea una institución bancaria primero."
             }
             pending={props.pending ?? false}
             actions={<SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.account} />}

@@ -5,6 +5,7 @@
  * (la más nueva arriba), pero escritas para quien usa la app. Aquí no va el
  * changelog técnico. Cómo agregarlas: `docs/versionado.md`.
  */
+import { RELEASE_NOTES_ARCHIVE } from "./release-notes/entries-archive"
 import { RELEASE_NOTES_EARLIER } from "./release-notes/entries-earlier"
 import { RELEASE_NOTES_LATEST } from "./release-notes/entries-latest"
 import { RELEASE_NOTES_OLDEST } from "./release-notes/entries-oldest"
@@ -16,6 +17,7 @@ export const RELEASE_NOTES: readonly ReleaseNotesEntry[] = [
   ...RELEASE_NOTES_LATEST,
   ...RELEASE_NOTES_EARLIER,
   ...RELEASE_NOTES_OLDEST,
+  ...RELEASE_NOTES_ARCHIVE,
 ]
 
 /** Versión de la app que la hoja compara con la última vista. Sigue a `package.json`. */

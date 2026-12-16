@@ -63,6 +63,11 @@ export function AccountSheetBankFields({
           disabled={!hasInstitutions}
           onClick={onPickInstitution}
         />
+        {hasInstitutions ? null : (
+          <FieldDescription className="text-xs">
+            Crea una institución bancaria antes de guardar una cuenta.
+          </FieldDescription>
+        )}
         {errors.institutionId?.message ? (
           <FieldError>{errors.institutionId.message}</FieldError>
         ) : null}

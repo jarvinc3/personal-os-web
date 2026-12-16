@@ -6,7 +6,7 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Presupuesto",
     category: "planificacion",
     definition:
-      "Un tope de gasto para una o varias [[categorías|categoria]] en un periodo. Finanzas compara lo gastado con el tope y te avisa cuando te acercas.",
+      "Un tope de gasto para una o varias [[categorías|categoria]] en un periodo. El gasto se calcula con los movimientos de esas categorías; Finanzas lo compara con el tope y te avisa cuando te acercas.",
     related: ["categoria", "movimiento"],
   },
   {
@@ -23,7 +23,7 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Meta de ahorro",
     category: "planificacion",
     definition:
-      "Un objetivo de dinero, con fecha opcional, ligado a una [[cuenta|cuenta]]. Lo que apartas se registra como [[aporte|aporte]].",
+      "Un objetivo de dinero, con fecha opcional, ligado a una [[cuenta|cuenta]]. Lo que apartas se registra como [[aporte|aporte]]. La meta se marca como completada cuando lo ahorrado alcanza el objetivo.",
     aliases: ["meta", "ahorro"],
     related: ["aporte", "cuenta"],
   },
@@ -32,7 +32,7 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Aporte",
     category: "planificacion",
     definition:
-      "El dinero que apartas para una [[meta de ahorro|meta-de-ahorro]]. Sale de una cuenta y crea un [[movimiento|movimiento]]; si lo borras, el movimiento se revierte.",
+      "El dinero que apartas para una [[meta de ahorro|meta-de-ahorro]]. Sale de una cuenta y crea un [[movimiento|movimiento]]; si lo borras, el movimiento se revierte. El aporte no gasta el dinero: queda [[apartado|apartado]] en la cuenta de la meta. El retiro lo mueve a la cuenta elegida y no cuenta como ingreso ni gasto.",
     aliases: ["contribución"],
     related: ["meta-de-ahorro", "movimiento"],
   },
@@ -58,7 +58,7 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Cuota",
     category: "planificacion",
     definition:
-      "Cada pago programado de un [[préstamo|prestamo]]. Una parte paga [[interés|interes]] y el resto baja el [[principal|principal]].",
+      "Cada pago programado de un [[préstamo|prestamo]]. Una parte paga [[interés|interes]] y el resto baja el [[principal|principal]]. El pago se aplica a la cuota pendiente más antigua.",
     aliases: ["instalment", "pago mensual"],
     related: ["prestamo", "principal", "interes"],
   },
@@ -85,7 +85,7 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Cobro",
     category: "planificacion",
     definition:
-      "Dinero que te deben. Tiene deudor, monto y pagos parciales; no se borra, se cancela. Mientras esté pendiente suma al [[por cobrar|por-cobrar]].",
+      "Dinero que te deben. Tiene deudor, monto y pagos parciales; no se borra, se cancela. Mientras esté pendiente suma al [[por cobrar|por-cobrar]]. Al marcarlo Pagado se completa el monto cobrado con lo que falte. Compartirlo genera un link de solo lectura que no necesita cuenta.",
     aliases: ["cuenta por cobrar", "receivable"],
     related: ["por-cobrar", "dudosos"],
   },

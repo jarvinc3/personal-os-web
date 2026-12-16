@@ -77,7 +77,7 @@ export function ReconciliationSheet({
       <DrawerContent>
         <SheetHeader
           title={`Conciliar · ${target.name}`}
-          description="Escribe el saldo que ves en el banco. La diferencia queda como ajustes categorizados."
+          description="Escribe el saldo que ves en el banco."
           pending={createMutation.isPending}
           actions={<SheetHelpAction sheetKey={helpSheetKey} />}
         />

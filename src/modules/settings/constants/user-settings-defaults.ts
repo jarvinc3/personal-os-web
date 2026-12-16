@@ -8,7 +8,7 @@ import {
 export const DEFAULT_USER_PREFERENCES: UserPreferences = {
   version: 2,
   theme: {
-    fieldGuide: "Apariencia global: claro, oscuro o el del sistema.",
+    fieldGuide: "Tema global: claro, oscuro o del sistema.",
     value: "system",
     style: DEFAULT_APPEARANCE_STYLE,
     primaryColor: DEFAULT_PRIMARY_COLOR,

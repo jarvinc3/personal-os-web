@@ -57,7 +57,7 @@ export function ReceivableShareSheet({
         <DrawerContent>
           <SheetHeader
             title="Compartir cobros"
-            description="Genera un link para que vea cuánto te debe. No necesita cuenta."
+            description="Genera un link de solo lectura."
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.receivableShare} />
             }
