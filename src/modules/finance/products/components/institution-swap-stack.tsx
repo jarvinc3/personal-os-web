@@ -3,6 +3,7 @@
 import { InstitutionDeck } from "@/src/modules/finance/products/components/institution-deck"
 import { InstitutionDeckControls } from "@/src/modules/finance/products/components/institution-deck-controls"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import type { RowContextAction } from "@/src/shared/components/lists/row-context-menu"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
   cycleOffsetForFrontKey,
@@ -23,6 +24,9 @@ type InstitutionSwapStackProps = {
   /** Deployed row of cards; `false` keeps the stack. */
   deployed: boolean
   onSelect: (item: InstitutionStackItem) => void
+  rowActionsForItem?: (
+    item: InstitutionStackItem
+  ) => readonly RowContextAction[]
   className?: string
 }
 
@@ -35,6 +39,7 @@ export function InstitutionSwapStack({
   display,
   deployed,
   onSelect,
+  rowActionsForItem,
   className,
 }: InstitutionSwapStackProps) {
   const [cycleOffset, setCycleOffset] = useState(() =>
@@ -92,6 +97,7 @@ export function InstitutionSwapStack({
         bouncing={bouncing}
         onCycle={cycleBy}
         onSelect={onSelect}
+        rowActionsForItem={rowActionsForItem}
       />
 
       {showCycleChrome ? (

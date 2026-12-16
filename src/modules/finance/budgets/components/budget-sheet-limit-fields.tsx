@@ -18,7 +18,12 @@ import type { FinanceCategory } from "@/src/modules/finance/shared/types/entitie
 import type { BudgetFormValues } from "@/src/modules/finance/budgets/lib/budget-form"
 import { BUDGET_ALERT_THRESHOLD_PRESETS_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -89,6 +94,9 @@ export function BudgetSheetLimitFields({
           />
         )}
       />
+      <FieldDescription className="text-xs">
+        El gasto se calcula con los movimientos.
+      </FieldDescription>
       {averageMonthlySpend ? (
         <FinanceSuggestionRow
           actionLabel="Usar"

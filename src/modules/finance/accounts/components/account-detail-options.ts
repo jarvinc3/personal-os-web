@@ -8,7 +8,7 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-type AccountDetailOptionActions = {
+export type AccountDetailOptionActions = {
   onEdit: () => void
   onAdjustBalance: () => void
   onReconcile: () => void
@@ -17,7 +17,7 @@ type AccountDetailOptionActions = {
   onDelete: () => void
 }
 
-type AccountDetailOptionsInput = {
+export type AccountDetailOptionsInput = {
   busy: boolean
   actions: AccountDetailOptionActions
 }
@@ -37,6 +37,7 @@ export function buildAccountDetailOptions({
       id: "balance",
       title: "Ajustar saldo",
       icon: ScaleIcon,
+      quickAction: true,
       onPress: actions.onAdjustBalance,
     },
     {
@@ -55,6 +56,7 @@ export function buildAccountDetailOptions({
       id: "archive",
       title: "Archivar",
       icon: ArchiveIcon,
+      quickAction: true,
       disabled: busy,
       onPress: actions.onArchive,
     },

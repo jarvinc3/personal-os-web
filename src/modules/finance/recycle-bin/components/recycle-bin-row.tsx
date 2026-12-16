@@ -4,23 +4,15 @@ import type { LucideIcon } from "lucide-react"
 
 import { buildRecycleBinOptions } from "@/src/modules/finance/recycle-bin/components/recycle-bin-options"
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { EntityActionRow } from "@/src/modules/finance/shared/components/entity-action-row"
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/src/shared/components/ui/item"
-import { cn } from "@/src/shared/lib/utils"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 
 type RecycleBinRowProps = {
   name: string
   logoUrl: string | null
-  /** Sin icono la fila pinta el logo de la marca. */
+  /** Sin icono la tarjeta pinta el logo de la marca. */
   icon: LucideIcon | null
   description: string
-  isLast: boolean
   restoreDisabled: boolean
   onRestore: () => void
 }
@@ -30,7 +22,6 @@ export function RecycleBinRow({
   logoUrl,
   icon: RecordIcon,
   description,
-  isLast,
   restoreDisabled,
   onRestore,
 }: RecycleBinRowProps) {
@@ -40,27 +31,22 @@ export function RecycleBinRow({
   })
 
   return (
-    <EntityActionRow options={options}>
-      <Item
-        variant="plain"
-        className={cn("px-3", !isLast && "border-b border-border/60")}
-      >
+    <RowActionSurface actions={recordOptionsToRowActions(options)}>
+      <div className="flex w-full items-center gap-2.5 rounded-xl border border-border bg-card p-2.5 text-left">
         {RecordIcon ? (
-          <ItemMedia variant="icon">
-            <RecordIcon />
-          </ItemMedia>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <RecordIcon className="size-4" aria-hidden />
+          </span>
         ) : (
-          <ItemMedia className="h-10 w-max min-w-10 rounded-full px-1">
-            <BrandLogo name={name} logoUrl={logoUrl} size={36} />
-          </ItemMedia>
+          <BrandLogo name={name} logoUrl={logoUrl} size={32} />
         )}
-        <ItemContent>
-          <ItemTitle>{name}</ItemTitle>
-          <ItemDescription className="truncate text-xs">
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-semibold">{name}</span>
+          <span className="block truncate text-[11px] text-muted-foreground">
             {description}
-          </ItemDescription>
-        </ItemContent>
-      </Item>
-    </EntityActionRow>
+          </span>
+        </span>
+      </div>
+    </RowActionSurface>
   )
 }

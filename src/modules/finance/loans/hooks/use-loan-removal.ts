@@ -23,16 +23,19 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 type LoanRemovalOptions = {
-  loan: FinanceLoan | null
-  title: string
-  closeOptions: () => void
+  loan?: FinanceLoan | null
+  title?: string
+  closeOptions?: () => void
+  /** La fila vive en la lista: al archivar o eliminar, la pantalla sigue. */
+  stayOnPage?: boolean
 }
 
 export function useLoanRemoval({
-  loan,
+  loan = null,
   title,
   closeOptions,
-}: LoanRemovalOptions) {
+  stayOnPage = false,
+}: LoanRemovalOptions = {}) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const archiveLoan = useArchiveLoan()
@@ -41,16 +44,24 @@ export function useLoanRemoval({
   const unarchiveLoan = useUnarchiveLoan()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<FinanceLoan | null>(null)
+  const [archiveTarget, setArchiveTarget] = useState<FinanceLoan | null>(null)
+  const deleting = deleteTarget ?? loan
+  const active = deleteTarget ?? archiveTarget ?? loan
+  const activeTitle =
+    title ?? (active ? active.name?.trim() || active.lenderName : "")
 
-  async function onArchive() {
-    if (!loan) {
+  async function archive(target: FinanceLoan | null) {
+    if (!target) {
       return
     }
     try {
-      const loanId = loan.id
+      const loanId = target.id
       await archiveLoan.mutateAsync(loanId)
-      closeOptions()
-      router.push(APP_ROUTES.app.financePlanning)
+      closeOptions?.()
+      if (!stayOnPage) {
+        router.push(APP_ROUTES.app.financePlanning)
+      }
       showUndoToast("Préstamo archivado", () =>
         unarchiveLoan.mutate(loanId, {
           onError: (error) =>
@@ -63,16 +74,16 @@ export function useLoanRemoval({
   }
 
   async function onDelete() {
-    if (!loan) {
+    if (!deleting) {
       return
     }
     try {
-      const deletedLoanId = loan.id
+      const deletedLoanId = deleting.id
       await deleteLoan.mutateAsync(deletedLoanId)
       setDeleteOpen(false)
       await afterEntityDeleted({
         queryClient,
-        replace: (href) => router.replace(href),
+        replace: stayOnPage ? () => {} : (href) => router.replace(href),
         detailKeys: [
           loanInstallmentsQueryKey(deletedLoanId),
           loanScheduleQueryKey(deletedLoanId),
@@ -101,17 +112,27 @@ export function useLoanRemoval({
     open: archiveOpen,
     onOpenChange: setArchiveOpen,
     pending: archiveLoan.isPending,
-    onConfirm: onArchive,
+    onConfirm: () => void archive(archiveTarget ?? deleteTarget ?? loan),
   }
 
   return {
-    dialogs: { name: title, deleteDialog, archiveDialog },
+    dialogs: { name: activeTitle, deleteDialog, archiveDialog },
     busy: archiveLoan.isPending || deleteLoan.isPending,
-    requestDelete() {
+    requestDelete(target?: FinanceLoan) {
+      if (target) {
+        setDeleteTarget(target)
+      }
       setDeleteOpen(true)
     },
-    requestArchive() {
+    requestArchive(target?: FinanceLoan) {
+      if (target) {
+        setArchiveTarget(target)
+      }
       setArchiveOpen(true)
+    },
+    /** La acción reversible se ejecuta y ofrece Deshacer, sin confirmación. */
+    archiveNow(target?: FinanceLoan) {
+      return archive(target ?? archiveTarget ?? loan)
     },
   }
 }

@@ -14,6 +14,7 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 
 type AccountBalanceSectionProps = {
   control: Control<AccountBalanceFormValues>
@@ -74,6 +75,9 @@ export function AccountBalanceSection({
           />
         )}
       />
+      <FieldDescription className="text-xs">
+        No cuenta como ingreso ni gasto.
+      </FieldDescription>
     </SummarySection>
   )
 }

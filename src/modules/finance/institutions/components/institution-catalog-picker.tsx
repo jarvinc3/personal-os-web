@@ -1,9 +1,10 @@
 "use client"
 
 import {
-  BrandLogo,
-  brandPreviewUrl,
-} from "@/src/modules/finance/shared/components/brand-logo"
+  InstitutionWalletCard,
+  buildPlainInstitutionCard,
+} from "@/src/modules/finance/products"
+import { brandPreviewUrl } from "@/src/modules/finance/shared/components/brand-logo"
 import { BrandPicker } from "@/src/modules/finance/shared/components/brand-picker"
 import { FINANCE_INSTITUTION_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import { countryName } from "@/src/modules/finance/shared/lib/accounts/countries"
@@ -14,22 +15,13 @@ import {
   type InstitutionCatalogEntry,
   type InstitutionCatalogFilter,
 } from "@/src/modules/finance/institutions/lib/institution-catalog"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 import { Button } from "@/src/shared/components/ui/button"
 import { Card } from "@/src/shared/components/ui/card"
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-  ItemValue,
-} from "@/src/shared/components/ui/item"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/src/shared/components/ui/toggle-group"
-import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { PencilIcon } from "lucide-react"
 
 type InstitutionCatalogPickerProps = {
@@ -37,6 +29,18 @@ type InstitutionCatalogPickerProps = {
   onFilterChange: (filter: InstitutionCatalogFilter) => void
   onSelectEntry: (entry: InstitutionCatalogEntry) => void
   onStartBlank: () => void
+}
+
+function catalogEntryCard(entry: InstitutionCatalogEntry) {
+  return buildPlainInstitutionCard({
+    name: entry.name,
+    color: entry.color || ACCENT_FALLBACK_COLOR,
+    logoUrl: brandPreviewUrl(entry.domain),
+  })
+}
+
+function catalogEntryMeta(entry: InstitutionCatalogEntry): string {
+  return `${FINANCE_INSTITUTION_TYPE_LABEL[entry.type]} · ${countryName(entry.country)}`
 }
 
 export function InstitutionCatalogPicker({
@@ -82,37 +86,18 @@ export function InstitutionCatalogPicker({
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <ItemGroup className="gap-2">
+      <div className="flex flex-col gap-2">
         {filterCatalog(POPULAR_INSTITUTIONS, filter).map((entry) => (
-          <Item
+          <InstitutionWalletCard
             key={entry.domain}
-            render={
-              <button type="button" onClick={() => onSelectEntry(entry)} />
-            }
-            className={cn(
-              "gap-3 rounded-2xl bg-card px-3 py-3 text-left",
-              PRESSABLE_CLASS
-            )}
-          >
-            <ItemMedia>
-              <BrandLogo
-                name={entry.name}
-                logoUrl={brandPreviewUrl(entry.domain)}
-                size={36}
-              />
-            </ItemMedia>
-            <ItemContent className="min-w-0">
-              <ItemTitle className="w-full">{entry.name}</ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
-                {FINANCE_INSTITUTION_TYPE_LABEL[entry.type]} ·{" "}
-                {countryName(entry.country)}
-              </ItemValue>
-            </ItemActions>
-          </Item>
+            card={catalogEntryCard(entry)}
+            variant="compact"
+            detail="none"
+            meta={catalogEntryMeta(entry)}
+            onPress={() => onSelectEntry(entry)}
+          />
         ))}
-      </ItemGroup>
+      </div>
       <Button
         type="button"
         variant="outline"

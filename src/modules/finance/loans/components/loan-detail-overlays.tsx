@@ -1,5 +1,10 @@
 "use client"
 
+import {
+  buildLoanDetailOptions,
+  LOAN_DELETE_DESCRIPTION,
+  type LoanDetailOptionActions,
+} from "@/src/modules/finance/loans/components/loan-detail-options"
 import type { LoanDetailSheetParams } from "@/src/modules/finance/loans/hooks/use-loan-detail-sheets"
 import { InstallmentDetailSheet } from "@/src/modules/finance/loans/components/installment-detail-sheet"
 import { LoanAmortizationSheet } from "@/src/modules/finance/loans/components/amortization-sheet"
@@ -8,25 +13,11 @@ import { LoanPrepaymentSheet } from "@/src/modules/finance/loans/components/loan
 import type { RecordRemovalDialogsProps } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
-import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceLoan,
   FinanceLoanInstallment,
 } from "@/src/modules/finance/shared/types/entities.types"
-import {
-  ArchiveIcon,
-  HandCoinsIcon,
-  PencilIcon,
-  Trash2Icon,
-} from "lucide-react"
-
-type LoanDetailOptionActions = {
-  onPrepay: () => void
-  onEdit: () => void
-  onArchive: () => void
-  onDelete: () => void
-}
 
 type LoanDetailOverlaysProps = {
   loan: FinanceLoan
@@ -37,47 +28,6 @@ type LoanDetailOverlaysProps = {
   busy: boolean
   dialogs: Omit<RecordRemovalDialogsProps, "deleteDescription">
   actions: LoanDetailOptionActions
-}
-
-const DELETE_DESCRIPTION =
-  "Se borran sus cuotas y su calendario de pagos. No se puede deshacer."
-
-function buildLoanDetailOptions({
-  busy,
-  actions,
-}: {
-  busy: boolean
-  actions: LoanDetailOptionActions
-}): RecordOption[] {
-  return [
-    {
-      id: "prepay",
-      title: "Abonar a capital",
-      icon: HandCoinsIcon,
-      onPress: actions.onPrepay,
-    },
-    {
-      id: "edit",
-      title: "Editar préstamo",
-      icon: PencilIcon,
-      onPress: actions.onEdit,
-    },
-    {
-      id: "archive",
-      title: "Archivar",
-      icon: ArchiveIcon,
-      disabled: busy,
-      onPress: actions.onArchive,
-    },
-    {
-      id: "delete",
-      title: "Eliminar",
-      icon: Trash2Icon,
-      destructive: true,
-      disabled: busy,
-      onPress: actions.onDelete,
-    },
-  ]
 }
 
 export function LoanDetailOverlays({
@@ -98,12 +48,16 @@ export function LoanDetailOverlays({
         open={sheetParams.options.open}
         onOpenChange={sheetParams.options.setOpen}
         description={loan.name?.trim() || loan.lenderName}
-        options={buildLoanDetailOptions({ busy, actions })}
+        options={buildLoanDetailOptions({
+          busy,
+          isActive: loan.isActive,
+          actions,
+        })}
       />
 
       <RecordRemovalDialogs
         {...dialogs}
-        deleteDescription={DELETE_DESCRIPTION}
+        deleteDescription={LOAN_DELETE_DESCRIPTION}
       />
 
       <InstallmentDetailSheet

@@ -9,7 +9,12 @@ import {
   FINANCE_RECEIVABLE_STATUSES,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -98,6 +103,9 @@ export function ReceivableSheetIdentity({
                   </ToggleGroupItem>
                 ))}
               </ToggleGroup>
+              <FieldDescription className="text-xs">
+                Al marcar Pagado se completa el monto cobrado.
+              </FieldDescription>
             </Field>
           )}
         />

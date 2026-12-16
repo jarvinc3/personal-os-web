@@ -26,16 +26,19 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 
 type SavingsGoalActionsOptions = {
-  goal: FinanceSavingsGoal | null
-  contributions: readonly FinanceSavingsGoalContribution[]
-  closeOptions: () => void
+  goal?: FinanceSavingsGoal | null
+  contributions?: readonly FinanceSavingsGoalContribution[]
+  closeOptions?: () => void
+  /** La fila vive en la lista: al eliminar, la pantalla sigue. */
+  stayOnPage?: boolean
 }
 
 export function useSavingsGoalActions({
-  goal,
-  contributions,
+  goal = null,
+  contributions = [],
   closeOptions,
-}: SavingsGoalActionsOptions) {
+  stayOnPage = false,
+}: SavingsGoalActionsOptions = {}) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const deleteGoal = useDeleteSavingsGoal()
@@ -43,23 +46,27 @@ export function useSavingsGoalActions({
   const deleteContribution = useDeleteSavingsGoalContribution()
   const contributionMenu = useSheetParam(FINANCE_SHEET_KEYS.contributionOptions)
   const [goalDeleteOpen, setGoalDeleteOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<FinanceSavingsGoal | null>(
+    null
+  )
   const [pendingContributionId, setPendingContributionId] = useState<
     string | null
   >(null)
+  const deleting = deleteTarget ?? goal
   const pendingContribution =
     contributions.find((item) => item.id === pendingContributionId) ?? null
 
   async function onDeleteGoal() {
-    if (!goal) {
+    if (!deleting) {
       return
     }
     try {
-      const deletedGoalId = goal.id
+      const deletedGoalId = deleting.id
       await deleteGoal.mutateAsync(deletedGoalId)
       setGoalDeleteOpen(false)
       await afterEntityDeleted({
         queryClient,
-        replace: (href) => router.replace(href),
+        replace: stayOnPage ? () => {} : (href) => router.replace(href),
         detailKeys: [savingsGoalContributionsQueryKey(deletedGoalId)],
         listKeys: SAVINGS_GOAL_LIST_QUERY_KEYS,
         href: APP_ROUTES.app.financePlanning,
@@ -95,12 +102,15 @@ export function useSavingsGoalActions({
     open: goalDeleteOpen,
     onOpenChange: setGoalDeleteOpen,
     pending: deleteGoal.isPending,
-    onConfirm: onDeleteGoal,
+    onConfirm: () => void onDeleteGoal(),
   }
 
   return {
-    dialogs: { name: goal?.name ?? "", deleteDialog },
-    requestGoalDelete() {
+    dialogs: { name: deleting?.name ?? "", deleteDialog },
+    requestGoalDelete(target?: FinanceSavingsGoal) {
+      if (target) {
+        setDeleteTarget(target)
+      }
       setGoalDeleteOpen(true)
     },
     contributionMenu: {

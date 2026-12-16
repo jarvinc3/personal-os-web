@@ -139,8 +139,18 @@ export type AgentPreviewActionView = AgentActionViewBase & {
   preview: AgentActionPreview
 }
 
+/**
+ * Propuesta irreversible sin vista previa en el back: la tarjeta muestra el
+ * aviso de que no se puede deshacer antes de confirmar.
+ */
+export type AgentIrreversibleActionView = AgentActionViewBase & {
+  kind: "irreversible"
+  warning: string
+}
+
 /** Propuesta pendiente de confirmar, con la tarjeta que le toca. */
-export type AgentActionView = AgentBudgetActionView | AgentPreviewActionView
+export type AgentActionView =
+  AgentBudgetActionView | AgentPreviewActionView | AgentIrreversibleActionView
 
 /**
  * Fuente del correo ya decidida para pintar: la fila con su enlace o el aviso

@@ -160,6 +160,7 @@ export type { InstitutionStackCounts }
 export function buildPlainInstitutionCard({
   name,
   color,
+  logoUrl = null,
   balanceLabel = "Balance",
   balanceAmount = "",
   balance,
@@ -167,6 +168,7 @@ export function buildPlainInstitutionCard({
 }: {
   name: string
   color: string
+  logoUrl?: string | null
   balanceLabel?: string
   balanceAmount?: string
   balance?: InstitutionBalance
@@ -176,7 +178,7 @@ export function buildPlainInstitutionCard({
     kind: "institution",
     name,
     monogram: institutionInitials(name),
-    logoUrl: null,
+    logoUrl,
     color,
     isCash: false,
     productSummary: "",

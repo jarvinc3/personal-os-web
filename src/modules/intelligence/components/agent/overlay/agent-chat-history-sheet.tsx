@@ -32,7 +32,6 @@ export function AgentChatHistorySheet({
       <DrawerContent layerClassName="z-[100]">
         <SheetHeader
           title="Conversaciones"
-          description="Retoma una conversación o empieza otra."
           actions={
             <SheetHeaderMenu
               label="Opciones de conversaciones"

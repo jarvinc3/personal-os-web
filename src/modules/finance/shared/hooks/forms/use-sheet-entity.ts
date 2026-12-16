@@ -5,7 +5,7 @@ import { useEffect } from "react"
 export function useSheetListEntity<T extends { id: string }>(
   open: boolean,
   sheetId: string | null,
-  items: T[] | undefined,
+  items: readonly T[] | undefined,
   isPending: boolean,
   setOpen: (open: boolean) => void,
   requireId = false

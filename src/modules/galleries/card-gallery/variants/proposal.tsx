@@ -12,17 +12,14 @@ export const proposalVariants: readonly GalleryVariant[] = [
   {
     id: "detectado-cuenta",
     label: "Cuenta pendiente",
-    propLabel: "ProposalCard con evidencia y Aprobar",
+    propLabel: "ProposalCard con evidencia",
     height: "≈ 250 px",
-    render: ({ display, notifyTap }) => (
+    render: ({ display }) => (
       <ProposalCard
         proposal={galleryAccountProposal}
         accounts={[galleryCheckingAccount]}
         display={display}
         locale={display.locale}
-        discarding={false}
-        onReview={notifyTap}
-        onDiscard={notifyTap}
       />
     ),
   },
@@ -31,15 +28,12 @@ export const proposalVariants: readonly GalleryVariant[] = [
     label: "Tarjeta pendiente",
     propLabel: "Con la cuenta asociada",
     height: "≈ 230 px",
-    render: ({ display, notifyTap }) => (
+    render: ({ display }) => (
       <ProposalCard
         proposal={galleryCardProposal}
         accounts={[galleryCheckingAccount]}
         display={display}
         locale={display.locale}
-        discarding={false}
-        onReview={notifyTap}
-        onDiscard={notifyTap}
       />
     ),
   },
@@ -48,15 +42,12 @@ export const proposalVariants: readonly GalleryVariant[] = [
     label: "Aprobada",
     propLabel: "Sin acciones",
     height: "≈ 220 px",
-    render: ({ display, notifyTap }) => (
+    render: ({ display }) => (
       <ProposalCard
         proposal={galleryApprovedProposal}
         accounts={[galleryCheckingAccount]}
         display={display}
         locale={display.locale}
-        discarding={false}
-        onReview={notifyTap}
-        onDiscard={notifyTap}
       />
     ),
   },

@@ -1,6 +1,7 @@
 "use client"
 
 import { InstitutionDetailHero } from "@/src/modules/finance/institutions/components/institution-detail-hero"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import {
   InstitutionProductTabs,
   type InstitutionProductTab,
@@ -53,6 +54,8 @@ type InstitutionDetailContentProps = {
     card: () => void
     loan: () => void
   }
+  accountOptions: (account: FinanceAccount) => readonly RecordOption[]
+  cardOptions: (card: FinanceCard) => readonly RecordOption[]
 }
 
 export function InstitutionDetailContent({
@@ -75,6 +78,8 @@ export function InstitutionDetailContent({
   recalculatePending,
   onRecalculate,
   onCreate,
+  accountOptions,
+  cardOptions,
 }: InstitutionDetailContentProps) {
   const [tab, setTab] = useState<InstitutionProductTab>("accounts")
 
@@ -119,6 +124,8 @@ export function InstitutionDetailContent({
         allAccounts={accounts}
         display={money}
         onCreate={onCreate}
+        accountOptions={accountOptions}
+        cardOptions={cardOptions}
       />
     </div>
   )

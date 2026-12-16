@@ -43,6 +43,8 @@ export function usePlanningList({
     savingsPending: queries.savingsQuery.isPending,
     receivablesData: queries.receivablesQuery.data,
     receivablesPending: queries.receivablesQuery.isPending,
+    loansData: queries.loansQuery.data,
+    loansPending: queries.loansQuery.isPending,
   })
   const share = usePlanningShareSelection({
     displayedReceivables: queries.listedReceivables,
