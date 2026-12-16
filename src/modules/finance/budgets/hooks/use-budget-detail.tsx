@@ -1,45 +1,31 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo } from "react"
 import { MoreVerticalIcon } from "lucide-react"
-import { useRouter } from "next/navigation"
-import { useQueryClient } from "@tanstack/react-query"
 
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { useBudgetRemoval } from "@/src/modules/finance/budgets/hooks/use-budget-removal"
+import { budgetDisplayTitle } from "@/src/modules/finance/budgets/lib/budget-title"
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import {
   useBudget,
   useBudgetTransactions,
-  useDeleteBudget,
-  useRestoreBudget,
 } from "@/src/modules/finance/shared/hooks/planning/use-budgets"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { budgetPctUsed } from "@/src/modules/finance/shared/lib/planning/budget-payloads"
 import { formatBudgetPeriodDate } from "@/src/modules/finance/shared/lib/planning/budgets-query"
 import { filterCategoriesByType } from "@/src/modules/finance/shared/lib/catalog/category-tree"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import {
-  BUDGET_LIST_QUERY_KEYS,
-  budgetDetailQueryKey,
-  budgetTransactionsQueryKey,
-} from "@/src/modules/finance/shared/lib/ledger/queries/delete-query-keys"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
-import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import {
-  FINANCE_BUDGET_PERIOD_LABEL,
-  type FinanceBudget,
-} from "@/src/modules/finance/shared/types/entities.types"
+import { FINANCE_BUDGET_PERIOD_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import type { PlanningProgressTone } from "@/src/modules/finance/shared/components/planning-progress-card"
 import { BUDGET_ALERT_THRESHOLD_DEFAULT_PCT } from "@/src/modules/finance/budgets/lib/budget-thresholds"
 import { Button } from "@/src/shared/components/ui/button"
 import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
-import { afterEntityDeleted } from "@/src/shared/lib/after-entity-deleted"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 function budgetTone(
   pct: number | null,
@@ -68,20 +54,6 @@ function budgetBadge(tone: PlanningProgressTone): {
     return { label: "Alerta", variant: "warning" }
   }
   return { label: "En curso", variant: "info" }
-}
-
-/** One budget can carry several categories; the title lists them. */
-function budgetTitle(budget: FinanceBudget): string {
-  const list =
-    budget.categories && budget.categories.length > 0
-      ? budget.categories
-      : budget.category
-        ? [budget.category]
-        : []
-  if (list.length === 0) {
-    return budget.name ?? "Sin categoría"
-  }
-  return list.map((entry) => entry.name).join(", ")
 }
 
 function useBudgetDetailModel(budgetId: string) {
@@ -134,7 +106,7 @@ function useBudgetDetailModel(budgetId: string) {
     remaining,
     carriedOver,
     effectiveLimit,
-    budgetTitleText: budget ? budgetTitle(budget) : "Presupuesto",
+    budgetTitleText: budget ? budgetDisplayTitle(budget) : "Presupuesto",
     badge: budgetBadge(tone),
     periodLabel: budget
       ? (FINANCE_BUDGET_PERIOD_LABEL[budget.periodType] ?? budget.periodType)
@@ -146,65 +118,12 @@ function useBudgetDetailModel(budgetId: string) {
   }
 }
 
-function useBudgetDelete({
-  budget,
-  budgetId,
-}: {
-  budget: FinanceBudget | null
-  budgetId: string
-}) {
-  const router = useRouter()
-  const queryClient = useQueryClient()
-  const [confirmOpen, setConfirmOpen] = useState(false)
+export function useBudgetDetailScreen(budgetId: string) {
+  const model = useBudgetDetailModel(budgetId)
+  const removal = useBudgetRemoval({ budget: model.budget })
   const { open: optionsOpen, setOpen: setOptionsOpen } = useSheetParam(
     FINANCE_SHEET_KEYS.budgetOptions
   )
-  const deleteBudget = useDeleteBudget()
-  const restoreBudget = useRestoreBudget()
-
-  async function onDeleteBudget() {
-    if (!budget) {
-      return
-    }
-    try {
-      const removedId = budget.id
-      await deleteBudget.mutateAsync(removedId)
-      setConfirmOpen(false)
-      await afterEntityDeleted({
-        queryClient,
-        replace: (href) => router.replace(href),
-        detailKeys: [
-          budgetDetailQueryKey(removedId),
-          budgetTransactionsQueryKey(removedId),
-        ],
-        listKeys: BUDGET_LIST_QUERY_KEYS,
-        href: APP_ROUTES.app.financePlanning,
-      })
-      showUndoToast("Presupuesto eliminado", () =>
-        restoreBudget.mutate(removedId, {
-          onError: (error) =>
-            appToast.error({ text1: financeErrorMessage(error) }),
-        })
-      )
-    } catch (error) {
-      appToast.error({ text1: financeErrorMessage(error) })
-    }
-  }
-
-  return {
-    optionsOpen,
-    setOptionsOpen,
-    confirmOpen,
-    setConfirmOpen,
-    onDeleteBudget,
-    isDeleting: deleteBudget.isPending,
-    budgetId,
-  }
-}
-
-export function useBudgetDetailScreen(budgetId: string) {
-  const model = useBudgetDetailModel(budgetId)
-  const remove = useBudgetDelete({ budget: model.budget, budgetId })
   const { open: openBudgetSheet, setOpen: setOpenBudgetSheet } = useSheetParam(
     FINANCE_SHEET_KEYS.budget
   )
@@ -216,12 +135,12 @@ export function useBudgetDetailScreen(budgetId: string) {
         size="icon"
         className="size-9 rounded-full"
         aria-label="Opciones del presupuesto"
-        onClick={() => remove.setOptionsOpen(true)}
+        onClick={() => setOptionsOpen(true)}
       >
         <MoreVerticalIcon className="size-4.5" />
       </Button>
     ),
-    [remove.setOptionsOpen]
+    [setOptionsOpen]
   )
 
   const handleBack = useBackTo(APP_ROUTES.app.financeBudgets)
@@ -239,7 +158,11 @@ export function useBudgetDetailScreen(budgetId: string) {
 
   return {
     ...model,
-    ...remove,
+    optionsOpen,
+    setOptionsOpen,
+    requestDelete: removal.requestDelete,
+    deleteDialog: removal.deleteDialog,
+    busy: removal.busy,
     openBudgetSheet,
     setOpenBudgetSheet,
   }

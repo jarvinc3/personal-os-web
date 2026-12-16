@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.129.0",
+    highlights: [
+      "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
+      "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
+    ],
+  },
+  {
     version: "0.128.0",
     highlights: [
       "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
@@ -284,12 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.46",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
-    ],
-  },
-  {
-    version: "0.100.42",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
     ],
   },
 ]

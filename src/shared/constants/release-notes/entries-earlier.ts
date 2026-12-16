@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.42",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
+    ],
+  },
+  {
     version: "0.100.19",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
@@ -285,12 +291,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Ajustes de Finanzas ahora es una lista corta: Categorías, Monedas y Conciliación, y cada sección abre su propia hoja.",
       "En Privacidad y datos, vaciar todo abre una hoja que explica qué se borra y pide tu contraseña o tu cuenta de Google.",
       "Ajustes de Finanzas tiene su propia zona de peligro para vaciar solo los datos de ese módulo.",
-    ],
-  },
-  {
-    version: "0.52.1",
-    highlights: [
-      "La hoja de Idioma muestra el idioma guardado al abrirse, incluso si el perfil tarda en cargar.",
     ],
   },
 ]

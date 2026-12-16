@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.129.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de presupuesto, meta de ahorro, cobro y préstamo de Planificación abren su menú de acciones al mantenerlas presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Se deslizan: Editar presupuesto · Eliminar, Agregar aporte · Retirar dinero, Editar cobro · Cancelar cobro y Abonar a capital · Archivar. Cobros conserva «Seleccionar» al final y separado. Las acciones de edición, aporte, retiro y abono abren su hoja en la misma pantalla; archivar se ejecuta y ofrece Deshacer; eliminar pide confirmación y también ofrece Deshacer.
+
 ## [0.128.0] - 2026-12-15
 
 ### Agregado
