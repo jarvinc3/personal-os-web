@@ -45,7 +45,7 @@ describe("RecycleBinRow", () => {
     assert.match(html, /aria-label="Banco BHD"/)
   })
 
-  it("deshabilita restaurar mientras hay trabajo en curso", () => {
+  it("sin acciones disponibles no pinta la tira de deslizar ni un botón suelto", () => {
     const html = renderRow({
       name: "Visa",
       logoUrl: null,
@@ -55,6 +55,8 @@ describe("RecycleBinRow", () => {
       onRestore: noop,
     })
 
-    assert.match(html, /\sdisabled=""/)
+    assert.match(html, /data-slot="context-menu-trigger"/)
+    assert.doesNotMatch(html, /data-swipe-actions/)
+    assert.doesNotMatch(html, /<button/)
   })
 })
