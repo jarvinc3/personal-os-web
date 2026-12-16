@@ -7,13 +7,7 @@ import {
 } from "@/src/shared/components/ui/toggle-group"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { PROPOSAL_STATUS_LABEL } from "@/src/modules/finance/product-proposals/lib/proposal-status"
 import {
   EMAIL_PRODUCT_PROPOSAL_STATUSES,
@@ -24,7 +18,6 @@ import {
   ClockIcon,
   LoaderCircleIcon,
   XCircleIcon,
-  XIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -90,17 +83,6 @@ export function ProposalFiltersSheet({
             </ToggleGroup>
           </Field>
         </SheetBody>
-        <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <Button
-            type="button"
-            variant="outline"
-            className="flex-1"
-            onClick={() => onOpenChange(false)}
-          >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cerrar
-          </Button>
-        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

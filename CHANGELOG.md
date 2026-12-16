@@ -8,6 +8,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 
 - Las tarjetas de presupuesto, meta de ahorro, cobro y préstamo de Planificación abren su menú de acciones al mantenerlas presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Se deslizan: Editar presupuesto · Eliminar, Agregar aporte · Retirar dinero, Editar cobro · Cancelar cobro y Abonar a capital · Archivar. Cobros conserva «Seleccionar» al final y separado. Las acciones de edición, aporte, retiro y abono abren su hoja en la misma pantalla; archivar se ejecuta y ofrece Deshacer; eliminar pide confirmación y también ofrece Deshacer.
 
+## [0.125.0] - 2026-12-15
+
+### Cambiado
+
+- Las hojas de Finanzas que solo muestran información pierden el pie «Cerrar»: se cierran con la X del encabezado o deslizando hacia abajo, y sus acciones viven en el menú de tres puntos junto a la ayuda. Vale para el estado de cuenta, el plan de amortización, el detalle de cuota, los filtros de propuestas, los ajustes de Finanzas, la bandeja de recurrentes, el día de Suscripciones, Próximos cobros, Alertas y Detectados.
+- En el detalle de una cuota, «Pagar cuota» y «Ver movimiento» pasan al menú de tres puntos; en el día de Suscripciones, «Agregar» también va al menú.
+- El filtro de movimientos de un producto deja «Aplicar» como acción primaria del pie junto a «Cancelar» y mueve «Limpiar» al menú de tres puntos.
+
 ## [0.124.1] - 2026-12-15
 
 ### Cambiado
