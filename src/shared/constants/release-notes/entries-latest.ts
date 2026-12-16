@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.125.2",
+    highlights: [
+      "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
+    ],
+  },
+  {
     version: "0.125.1",
     highlights: [
       "Las hojas de Ayuda, Keep Awake, Inteligencia y las novedades se cierran con la X o deslizando hacia abajo, sin el botón Cerrar al pie.",
@@ -286,12 +292,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.17",
     highlights: [
       "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
-    ],
-  },
-  {
-    version: "0.100.16",
-    highlights: [
-      "Sin cambios visibles: esta versión parte en bloques más pequeños los componentes de Inteligencia y los del armazón de la app.",
     ],
   },
 ]

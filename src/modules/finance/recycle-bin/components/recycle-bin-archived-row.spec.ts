@@ -22,7 +22,6 @@ describe("ArchivedRecycleBinRow", () => {
   it("nombra el registro y su tipo", () => {
     const html = renderRow({
       record,
-      isLast: true,
       restoreDisabled: false,
       onRestore: () => {},
     })
@@ -35,7 +34,6 @@ describe("ArchivedRecycleBinRow", () => {
   it("usa el icono de la marca para una institución", () => {
     const html = renderRow({
       record: { ...record, type: "institution", label: "BHD" },
-      isLast: false,
       restoreDisabled: true,
       onRestore: () => {},
     })
