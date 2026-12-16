@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.126.1] - 2026-12-15
+
+### Cambiado
+
+- El selector del catálogo de instituciones pinta cada entrada con la card compacta de institución, con su logo, nombre, tipo y país.
+- La papelera pinta archivados y eliminados como tarjetas compactas con su logo o icono, tipo, fecha y la acción Restaurar, sin saldos ni contadores inventados.
+
 ## [0.126.0] - 2026-12-15
 
 ### Agregado
