@@ -1,12 +1,17 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceAccount,
+  FinanceCard,
+  FinanceTransaction,
+} from "@/src/modules/finance/shared/types/entities.types"
 
 import {
   canConfirmTransaction,
   canUnlockConfirmedTransaction,
   transactionDetailActions,
+  transactionProduct,
   transactionTypeLabel,
 } from "./transaction-detail.ts"
 
@@ -108,6 +113,199 @@ describe("transaction detail actions", () => {
         transaction({ status: "REVERSED", editable: "NONE" })
       ),
       ["delete"]
+    )
+  })
+})
+
+const account: FinanceAccount = {
+  id: "acc-1",
+  institutionId: "inst-1",
+  institutionName: "Banco",
+  institutionLogoUrl: null,
+  name: "Ahorros",
+  type: "SAVINGS",
+  currency: "DOP",
+  accountNumberLast4: "4821",
+  balance: "1000.00",
+  earmarkedAmount: "0.00",
+  freeBalance: "1000.00",
+  color: null,
+  isActive: true,
+  createdAt: "2026-10-01T00:00:00.000Z",
+  updatedAt: "2026-10-01T00:00:00.000Z",
+}
+
+const cashAccount: FinanceAccount = {
+  ...account,
+  id: "acc-cash",
+  institutionId: null,
+  institutionName: null,
+  name: "Efectivo",
+  type: "CASH",
+}
+
+const productCard: FinanceCard = {
+  id: "card-1",
+  institutionId: "inst-1",
+  institutionName: "Banco",
+  institutionLogoUrl: null,
+  networkLogoUrl: null,
+  accountId: null,
+  accountName: null,
+  name: "Visa Premia",
+  type: "CREDIT",
+  network: "VISA",
+  lastFour: "4242",
+  statementClosingDay: null,
+  paymentDueDay: null,
+  nextStatementDate: null,
+  nextPaymentDueDate: null,
+  color: null,
+  isActive: true,
+  balances: [],
+}
+
+describe("transactionProduct", () => {
+  it("elige la tarjeta cargada y su ruta de detalle", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        accountId: null,
+        accountName: null,
+        cardId: productCard.id,
+        cardName: productCard.name,
+      }),
+      account: null,
+      card: productCard,
+      accounts: [account],
+      cards: [productCard],
+    })
+
+    assert.deepEqual(product, {
+      kind: "card",
+      card: productCard,
+      href: "/finance/institutions/inst-1/cards/card-1",
+    })
+  })
+
+  it("elige la cuenta y su ruta dentro de la institución cuando no hay tarjeta", () => {
+    const product = transactionProduct({
+      transaction: transaction({ accountId: account.id }),
+      account,
+      card: null,
+      accounts: [account, cashAccount],
+      cards: [productCard],
+    })
+
+    assert.deepEqual(product, {
+      kind: "account",
+      account,
+      href: "/finance/institutions/inst-1/accounts/acc-1",
+    })
+  })
+
+  it("lleva una cuenta sin institución al detalle de efectivo", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        accountId: cashAccount.id,
+        accountName: cashAccount.name,
+      }),
+      account: cashAccount,
+      card: null,
+      accounts: [account, cashAccount],
+      cards: [],
+    })
+
+    assert.deepEqual(product, {
+      kind: "account",
+      account: cashAccount,
+      href: "/finance/cash/acc-cash",
+    })
+  })
+
+  it("cae al nombre de la tarjeta cuando no está en el catálogo cargado", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        accountId: null,
+        accountName: null,
+        cardId: "card-missing",
+        cardName: "Visa Premia",
+      }),
+      account: null,
+      card: null,
+      accounts: [account],
+      cards: [],
+    })
+
+    assert.deepEqual(product, {
+      kind: "name",
+      label: "Tarjeta",
+      name: "Visa Premia",
+    })
+  })
+
+  it("cae al nombre de la cuenta cuando no está en el catálogo cargado", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        accountId: "acc-missing",
+        accountName: "Ahorros",
+      }),
+      account: null,
+      card: null,
+      accounts: [],
+      cards: [],
+    })
+
+    assert.deepEqual(product, {
+      kind: "name",
+      label: "Cuenta",
+      name: "Ahorros",
+    })
+  })
+
+  it("no muestra producto cuando el movimiento no tiene producto ni nombres", () => {
+    const product = transactionProduct({
+      transaction: transaction({ accountId: null, accountName: null }),
+      account: null,
+      card: null,
+      accounts: [account],
+      cards: [productCard],
+    })
+
+    assert.equal(product, null)
+  })
+
+  it("no muestra producto en una transferencia porque su origen y destino viven en Transferencia", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        type: "TRANSFER",
+        transferGroupId: "tg-1",
+        cardId: null,
+      }),
+      account,
+      card: null,
+      accounts: [account],
+      cards: [productCard],
+    })
+
+    assert.equal(product, null)
+  })
+
+  it("falla cuando el producto cargado no tiene ruta de detalle", () => {
+    assert.throws(
+      () =>
+        transactionProduct({
+          transaction: transaction({
+            accountId: null,
+            accountName: null,
+            cardId: productCard.id,
+            cardName: productCard.name,
+          }),
+          account: null,
+          card: productCard,
+          accounts: [account],
+          cards: [],
+        }),
+      /catálogo cargado/
     )
   })
 })

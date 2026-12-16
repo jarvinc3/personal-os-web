@@ -2,6 +2,22 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.55.0",
+    highlights: [
+      "El patrimonio ahora tiene su propia vista: toca la cifra del balance en Productos para ver cuánto tienes disponible, cuánto te deben y qué debes, separado por moneda.",
+      "Los cobros pendientes suman al patrimonio; los vencidos hace más de 90 días se muestran aparte como dudosos y no suman.",
+      "Los avisos de descuadre y de productos sin conciliar ahora son dos indicadores con su lista y sus acciones, en vez de tarjetas rojas.",
+      "Los botones de ayuda de esos avisos abren el glosario del Centro de ayuda.",
+    ],
+  },
+  {
+    version: "0.54.2",
+    highlights: [
+      "Un gasto ya no deja una cuenta de efectivo en negativo: la app lo bloquea y te dice cuánto tienes disponible.",
+      "En una cuenta bancaria, si el gasto supera el saldo, la app muestra cómo quedaría la cuenta y pide confirmación antes de guardar.",
+    ],
+  },
+  {
     version: "0.54.1",
     highlights: [
       "Sin cambios visibles: el Centro de ayuda queda igual por dentro, con los enlaces y la búsqueda más ordenados.",
@@ -273,27 +289,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Agenda, Proyectos y Salud ya muestran su pantalla de «en camino» con acceso a sus ajustes.",
       "Sin cambios visibles en el resto: mejoras internas para que la app abra y navegue más rápido.",
-    ],
-  },
-  {
-    version: "0.43.0",
-    highlights: [
-      "Comparte cobros con un link: elige los cobros de una misma persona, genera el enlace y mándalo por WhatsApp o cópialo.",
-      "Quien lo recibe ve el total pendiente, cada cobro y su historial de pagos, sin cuenta ni contraseña. Es de solo lectura: no enseña tus cuentas.",
-      "Puedes revocar el link cuando quieras; a partir de ahí deja de abrirse.",
-      "Al crear o editar un cobro, el campo Concepto ahora es obligatorio.",
-    ],
-  },
-  {
-    version: "0.42.4",
-    highlights: [
-      "Sin cambios visibles: las pruebas ahora miden todo el código de la app.",
-    ],
-  },
-  {
-    version: "0.42.3",
-    highlights: [
-      "Sin cambios visibles: actualización interna de dependencias.",
     ],
   },
 ]

@@ -32,7 +32,13 @@ La forma la publica el contrato (`ViewSuggestionBadgeDto`): `percentUsed` es un 
 
 ## Acción de una sugerencia
 
-Una sugerencia puede traer `action`. Al seleccionarla, la card de presupuesto aparece encima de la fila y ofrece Aplicar/Descartar con el mismo cliente de `/api/intelligence/actions` que usa el turno. Tocar el badge sigue precargando el prompt; la acción no se ejecuta sola.
+El back manda `action` en el chip «Tope de …» de Planificación (`finance_budget_update_limit` en `PENDING`); el chip de uso y las sugerencias del modelo pueden traerla o no. Al seleccionar una sugerencia con acción, la card «Presupuesto …» aparece encima de la fila y ofrece Aplicar y Descartar con el mismo cliente de `/api/intelligence/actions` que usa el turno.
+
+- Tocar un chip de la fila de afuera abre el overlay con esa sugerencia ya elegida: el prompt se precarga, el chip queda marcado y su card aparece encima de la fila. Tocar un chip dentro del overlay hace lo mismo sin cerrar nada.
+- Tocar un chip sin acción solo precarga el prompt: no aparece card ni se marca acción.
+- La acción no se ejecuta sola: Aplicar confirma la propuesta y Descartar la cancela sin cambiar el presupuesto.
+- Si el back responde un fallo (por ejemplo, el tope cambió desde que se propuso), la card muestra el error y no se da por aplicada.
+- Al confirmar o cancelar se invalidan las consultas de Finanzas, las sugerencias de la vista y la actividad del agente, así el badge y el tope nuevos se ven sin recargar.
 
 ## Alcance
 

@@ -2,10 +2,23 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.132.0",
+    version: "0.134.0",
     highlights: [
       "Las sugerencias del agente ahora aparecen también en escritorio y en todas las vistas principales de la app, como Inicio, Ayuda, Notificaciones o Inteligencia.",
       "No se muestran en formularios, Ajustes ni la administración de Inteligencia, y desaparecen mientras el chat, una hoja o un selector están abiertos.",
+    ],
+  },
+  {
+    version: "0.133.0",
+    highlights: [
+      "En el detalle de un movimiento, la tarjeta o cuenta con la que se pagó queda justo debajo de la cabecera y abre ese producto al tocarla; la sección Detalles ahora solo muestra la categoría y el comercio.",
+    ],
+  },
+  {
+    version: "0.132.0",
+    highlights: [
+      "En Planificación, tocar el chip «Tope de …» abre la propuesta de cambio de tope del presupuesto lista para aplicar o descartar, sin escribirle al agente.",
+      "Si el gasto o el tope cambiaron mientras la propuesta estaba pendiente, la app avisa y no cambia nada; al aplicarla, el tope nuevo se ve en la vista.",
     ],
   },
   {
@@ -282,18 +295,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.108.0",
     highlights: [
       "En Ajustes → Agente e IA ves qué datos no usa el agente desde hace seis meses: llevan una etiqueta discreta «Sin usar». Siguen guardados y puedes borrarlos cuando quieras.",
-    ],
-  },
-  {
-    version: "0.107.0",
-    highlights: [
-      "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
-    ],
-  },
-  {
-    version: "0.104.1",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
     ],
   },
 ]

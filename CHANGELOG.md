@@ -2,11 +2,23 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
-## [0.132.0] - 2026-12-16
+## [0.134.0] - 2026-12-16
 
 ### Agregado
 
 - La fila de sugerencias del agente aparece en todas las vistas principales, en móvil y en escritorio, salvo los formularios de alta y edición, el paso a paso de aprobar una propuesta, Ajustes y la administración de Inteligencia. En escritorio vive en un pie del shell que no tapa el contenido; en móvil conserva su lugar sobre el tab bar o el borde inferior y se oculta mientras el chat, una hoja o un selector están abiertos.
+
+## [0.133.0] - 2026-12-16
+
+### Cambiado
+
+- El detalle de un movimiento muestra la tarjeta compacta de su tarjeta o cuenta justo debajo de la cabecera, visible sin desplegar «Detalles»: la abre al tocarla, una cuenta sin institución abre el detalle de efectivo y «Detalles» queda solo con la categoría y el comercio. La cabecera ya no repite el nombre del producto y las transferencias no agregan esa tarjeta extra.
+
+## [0.132.0] - 2026-12-16
+
+### Agregado
+
+- El chip «Tope de …» de las sugerencias de Planificación propone el cambio de tope del presupuesto listo para confirmar: al tocarlo se abre el agente con la tarjeta «Presupuesto …» encima de la fila para Aplicar o Descartar, con el mismo flujo de acciones del agente. El chip de uso («Alimentación 117%») sigue precargando solo su pregunta.
 
 ## [0.131.0] - 2026-12-15
 
