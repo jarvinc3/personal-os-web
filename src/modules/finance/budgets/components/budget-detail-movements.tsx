@@ -3,9 +3,15 @@
 import { ChartPieIcon } from "lucide-react"
 
 import type { BudgetDetailState } from "@/src/modules/finance/budgets/hooks/use-budget-detail"
+import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import { TransactionMovementRow } from "@/src/modules/finance/transactions"
+import {
+  TransactionMovementRow,
+  TransactionRowActionDialogs,
+  useTransactionRowActions,
+} from "@/src/modules/finance/transactions"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -25,6 +31,7 @@ type BudgetDetailMovementsProps = {
 
 export function BudgetDetailMovements({ state }: BudgetDetailMovementsProps) {
   const { movementsQuery, movements, categories, display } = state
+  const rowActions = useTransactionRowActions()
 
   return (
     <div className="mx-4 flex flex-col gap-3">
@@ -63,13 +70,19 @@ export function BudgetDetailMovements({ state }: BudgetDetailMovementsProps) {
           }
         >
           {movements.map((movement) => (
-            <TransactionMovementRow
+            <RowActionSurface
               key={movement.id}
-              transaction={movement}
-              categories={categories}
-              display={display}
-              href={APP_ROUTES.app.financeTransaction(movement.id)}
-            />
+              actions={recordOptionsToRowActions(
+                rowActions.optionsFor(movement)
+              )}
+            >
+              <TransactionMovementRow
+                transaction={movement}
+                categories={categories}
+                display={display}
+                href={APP_ROUTES.app.financeTransaction(movement.id)}
+              />
+            </RowActionSurface>
           ))}
         </AsyncRegion>
 
@@ -79,6 +92,16 @@ export function BudgetDetailMovements({ state }: BudgetDetailMovementsProps) {
           onLoadMore={() => void movementsQuery.fetchNextPage()}
         />
       </SummarySection>
+
+      <TransactionRowActionDialogs
+        dialog={rowActions.dialog}
+        pending={rowActions.pending}
+        display={display}
+        permanentDialog={rowActions.permanentDialog}
+        permanentName={rowActions.permanentName}
+        onConfirm={rowActions.confirmDialog}
+        onDismiss={rowActions.dismissDialog}
+      />
     </div>
   )
 }

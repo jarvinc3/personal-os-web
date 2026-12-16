@@ -17,7 +17,7 @@ import {
 import { Spinner } from "@/src/shared/components/ui/spinner"
 
 type SubscriptionCancelDialogProps = {
-  subscription: FinanceSubscription
+  subscription: Pick<FinanceSubscription, "name">
   open: boolean
   onOpenChange: (open: boolean) => void
   isPending: boolean

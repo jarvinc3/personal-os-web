@@ -2,16 +2,19 @@
 
 import { SavingsGoalContributionDeleteDialog } from "@/src/modules/finance/savings-goals/components/savings-goal-contribution-delete-dialog"
 import { SavingsGoalContributionSheet } from "@/src/modules/finance/savings-goals/components/savings-goal-contribution-sheet"
+import {
+  buildSavingsGoalDetailOptions,
+  SAVINGS_GOAL_DELETE_DESCRIPTION,
+} from "@/src/modules/finance/savings-goals/components/savings-goal-detail-options"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals/components/savings-goal-sheet"
 import type { SavingsGoalActions } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-actions"
 import type { RecordRemovalDialogsProps } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
-import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { RecordOptionsSheet } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
 import type { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
-import { BanknoteIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
+import { Trash2Icon } from "lucide-react"
 
 type SavingsGoalSheetParams = {
   goal: ReturnType<typeof useSheetParam>
@@ -28,54 +31,6 @@ type SavingsGoalDetailOverlaysProps = {
   sheets: SavingsGoalSheetParams
   actions: SavingsGoalActions
   dialogs: Omit<RecordRemovalDialogsProps, "deleteDescription">
-}
-
-const DELETE_GOAL_DESCRIPTION = "Se borran sus aportes. No se puede deshacer."
-
-function buildGoalOptions({
-  sheets,
-  actions,
-}: {
-  sheets: SavingsGoalSheetParams
-  actions: SavingsGoalActions
-}): RecordOption[] {
-  return [
-    {
-      id: "add-contribution",
-      title: "Agregar aporte",
-      icon: PlusIcon,
-      onPress: () => {
-        sheets.options.setOpen(false)
-        sheets.contribution.setOpen(true)
-      },
-    },
-    {
-      id: "withdraw",
-      title: "Retirar dinero",
-      icon: BanknoteIcon,
-      onPress: () => {
-        sheets.options.setOpen(false)
-        sheets.withdrawal.setOpen(true)
-      },
-    },
-    {
-      id: "edit",
-      title: "Editar meta",
-      icon: PencilIcon,
-      onPress: () => {
-        sheets.options.setOpen(false)
-        sheets.goal.setOpen(true)
-      },
-    },
-    {
-      id: "delete",
-      title: "Eliminar",
-      icon: Trash2Icon,
-      destructive: true,
-      disabled: actions.deletePending,
-      onPress: actions.requestGoalDelete,
-    },
-  ]
 }
 
 export function SavingsGoalDetailOverlays({
@@ -128,7 +83,24 @@ export function SavingsGoalDetailOverlays({
         open={sheets.options.open}
         onOpenChange={sheets.options.setOpen}
         description={goal.name}
-        options={buildGoalOptions({ sheets, actions })}
+        options={buildSavingsGoalDetailOptions({
+          busy: actions.deletePending,
+          actions: {
+            onAddContribution: () => {
+              sheets.options.setOpen(false)
+              sheets.contribution.setOpen(true)
+            },
+            onWithdraw: () => {
+              sheets.options.setOpen(false)
+              sheets.withdrawal.setOpen(true)
+            },
+            onEdit: () => {
+              sheets.options.setOpen(false)
+              sheets.goal.setOpen(true)
+            },
+            onDelete: actions.requestGoalDelete,
+          },
+        })}
       />
 
       <RecordOptionsSheet
@@ -155,7 +127,7 @@ export function SavingsGoalDetailOverlays({
 
       <RecordRemovalDialogs
         {...dialogs}
-        deleteDescription={DELETE_GOAL_DESCRIPTION}
+        deleteDescription={SAVINGS_GOAL_DELETE_DESCRIPTION}
       />
 
       <SavingsGoalContributionDeleteDialog

@@ -13,7 +13,10 @@ export function CategoryDragHandle({ onPointerDown }: CategoryDragHandleProps) {
       type="button"
       aria-label="Reordenar"
       className="flex size-8 shrink-0 items-center justify-center text-muted-foreground"
-      onPointerDown={onPointerDown}
+      onPointerDown={(event) => {
+        event.stopPropagation()
+        onPointerDown(event)
+      }}
     >
       <GripVerticalIcon className="size-4" />
     </button>

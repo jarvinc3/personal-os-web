@@ -3,7 +3,6 @@
 import type { ReactNode } from "react"
 
 import { RecycleBinEmpty } from "@/src/modules/finance/recycle-bin/components/recycle-bin-empty"
-import { Card } from "@/src/shared/components/ui/card"
 
 type RecycleBinListProps = {
   title: string
@@ -27,7 +26,7 @@ export function RecycleBinList({
       <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {title}
       </h2>
-      <Card className="gap-0 bg-card p-1">{rows}</Card>
+      <div className="flex flex-col gap-2">{rows}</div>
     </section>
   )
 }

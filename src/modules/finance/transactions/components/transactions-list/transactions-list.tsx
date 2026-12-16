@@ -6,11 +6,13 @@ import { useRef } from "react"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import { FinanceMonthSection } from "@/src/modules/finance/transactions/components/transactions-list/month-section"
+import { TransactionsActionOverlays } from "@/src/modules/finance/transactions/components/transactions-list/row-actions/transactions-action-overlays"
 import { TransactionsChrome } from "@/src/modules/finance/transactions/components/transactions-list/transactions-chrome"
 import { TransactionsFab } from "@/src/modules/finance/transactions/components/transactions-list/transactions-fab"
 import { TransactionsListFeedback } from "@/src/modules/finance/transactions/components/transactions-list/transactions-list-feedback"
 import { TransactionsSelectionLayer } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-layer"
 import { useTransactionBulkActions } from "@/src/modules/finance/transactions/hooks/use-transaction-bulk-actions"
+import { useTransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { useTransactionSelection } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import { useTransactionsList } from "@/src/modules/finance/transactions/hooks/use-transactions-list"
 import { selectedTransactions } from "@/src/modules/finance/transactions/lib/transaction/selection/transaction-selection"
@@ -49,6 +51,7 @@ export function FinanceTransactionsList({
     selection.selectedIds
   )
   const bulk = useTransactionBulkActions({ selected, selection })
+  const rowActions = useTransactionRowActions()
 
   return (
     <div
@@ -68,6 +71,7 @@ export function FinanceTransactionsList({
         currentMonthKey={ledger.currentMonthKey}
         activeMonth={activeMonth}
         onSelectMonth={scroll.scrollToMonth}
+        rowActions={rowActions}
         selection={
           selection.active
             ? {
@@ -112,6 +116,7 @@ export function FinanceTransactionsList({
             isActive={month.key === ledger.activeMonthKey}
             scheduled={commitmentsByMonth.get(month.key) ?? []}
             selection={selection}
+            rowActions={rowActions}
             stickyOffset={scroll.timelineOffset}
           />
         ))}
@@ -131,6 +136,8 @@ export function FinanceTransactionsList({
         bulk={bulk}
         count={selected.length}
       />
+
+      <TransactionsActionOverlays rowActions={rowActions} display={display} />
     </div>
   )
 }

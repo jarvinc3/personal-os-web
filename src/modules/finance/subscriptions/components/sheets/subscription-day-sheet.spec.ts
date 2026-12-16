@@ -13,6 +13,14 @@ type DaySheetModule =
 let sheet: DaySheetModule
 let dom: Awaited<ReturnType<typeof installTestDom>>
 
+const ROW_ACTIONS = {
+  optionsFor: () => [],
+  dialog: null,
+  pending: { pausing: false, resuming: false, cancelling: false },
+  dismissDialog: () => {},
+  confirmDialog: () => {},
+}
+
 const DISPLAY = {
   currency: "DOP",
   showCents: true,
@@ -80,6 +88,7 @@ describe("SubscriptionDaySheet", () => {
           display: DISPLAY,
           today: new Date("2026-12-15T12:00:00"),
           windowDays: 7,
+          rowActions: ROW_ACTIONS,
           onAdd: (date: string) => added.push(date),
         })
       )
@@ -148,6 +157,7 @@ describe("SubscriptionDaySheet", () => {
           display: DISPLAY,
           today: new Date("2026-12-15T12:00:00"),
           windowDays: 7,
+          rowActions: ROW_ACTIONS,
           onAdd: () => {},
         })
       )
@@ -209,6 +219,7 @@ describe("SubscriptionDaySheet", () => {
           display: DISPLAY,
           today: new Date("2026-12-15T12:00:00"),
           windowDays: 7,
+          rowActions: ROW_ACTIONS,
           onAdd: () => {},
         })
       )
@@ -216,6 +227,81 @@ describe("SubscriptionDaySheet", () => {
 
     assert.match(document.body.textContent ?? "", /2 cobros/)
     assert.match(document.body.textContent ?? "", /Varias monedas/)
+  })
+
+  it("muestra el error con reintento cuando falla la consulta", async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+    })
+    const query = queryClient.getQueryCache().build(queryClient, {
+      queryKey: [
+        ...FINANCE_SUBSCRIPTIONS_QUERY_KEY,
+        "upcoming",
+        { from: DATE, to: DATE },
+      ],
+    })
+    query.setState({
+      status: "error",
+      fetchStatus: "idle",
+      error: new Error("sin red"),
+      data: undefined,
+      dataUpdatedAt: 0,
+      errorUpdatedAt: Date.now(),
+    })
+
+    await dom.render(
+      createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        createElement(sheet.SubscriptionDaySheet, {
+          open: true,
+          onOpenChange: () => {},
+          date: DATE,
+          isEnabled: false,
+          display: DISPLAY,
+          today: new Date("2026-12-15T12:00:00"),
+          windowDays: 7,
+          rowActions: ROW_ACTIONS,
+          onAdd: () => {},
+        })
+      )
+    )
+
+    assert.match(document.body.textContent ?? "", /Reintentar/)
+  })
+
+  it("sin fecha abre el día de hoy", async () => {
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+    })
+    queryClient.setQueryData(
+      [
+        ...FINANCE_SUBSCRIPTIONS_QUERY_KEY,
+        "upcoming",
+        { from: DATE, to: DATE },
+      ],
+      { from: DATE, to: DATE, items: [] }
+    )
+
+    await dom.render(
+      createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        createElement(sheet.SubscriptionDaySheet, {
+          open: true,
+          onOpenChange: () => {},
+          date: null,
+          isEnabled: true,
+          display: DISPLAY,
+          today: new Date("2026-12-15T12:00:00"),
+          windowDays: 7,
+          rowActions: ROW_ACTIONS,
+          onAdd: () => {},
+        })
+      )
+    )
+
+    assert.match(document.body.textContent ?? "", /Sin suscripciones este día/)
   })
 
   it("pinta la carga sin pie y con el menú de tres puntos", async () => {
@@ -235,6 +321,7 @@ describe("SubscriptionDaySheet", () => {
           display: DISPLAY,
           today: new Date("2026-12-15T12:00:00"),
           windowDays: 7,
+          rowActions: ROW_ACTIONS,
           onAdd: () => {},
         })
       )

@@ -4,9 +4,11 @@ import { ArrowLeftRightIcon, PlusIcon } from "lucide-react"
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { TransactionRowActionDialogs } from "@/src/modules/finance/transactions/components/transactions-list/row-actions/transaction-row-action-dialogs"
 import { InstrumentMovementsFilterSheet } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet"
 import { InstrumentMovementsGroups } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-groups"
 import { InstrumentMovementsToolbar } from "@/src/modules/finance/transactions/components/transactions-list/instrument-movements-toolbar"
+import { useTransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import {
   useInstrumentMovements,
   type FinanceMovementsSource,
@@ -43,6 +45,7 @@ export function FinanceInstrumentMovements({
   createLabel,
 }: FinanceInstrumentMovementsProps) {
   const movements = useInstrumentMovements({ enabled, display, sources })
+  const rowActions = useTransactionRowActions()
 
   return (
     <div className="flex flex-col gap-4">
@@ -106,6 +109,7 @@ export function FinanceInstrumentMovements({
           categories={movements.categories}
           display={display}
           sources={sources}
+          rowActions={rowActions}
         />
       </AsyncRegion>
 
@@ -118,6 +122,16 @@ export function FinanceInstrumentMovements({
         onDateFromChange={movements.setDateFrom}
         dateTo={movements.dateTo}
         onDateToChange={movements.setDateTo}
+      />
+
+      <TransactionRowActionDialogs
+        dialog={rowActions.dialog}
+        pending={rowActions.pending}
+        display={display}
+        permanentDialog={rowActions.permanentDialog}
+        permanentName={rowActions.permanentName}
+        onConfirm={rowActions.confirmDialog}
+        onDismiss={rowActions.dismissDialog}
       />
     </div>
   )

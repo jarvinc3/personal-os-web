@@ -2,9 +2,49 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
-    version: "0.129.0",
+    version: "0.133.0",
     highlights: [
       "En el detalle de un movimiento, la tarjeta o cuenta con la que se pagó queda justo debajo de la cabecera y abre ese producto al tocarla; la sección Detalles ahora solo muestra la categoría y el comercio.",
+    ],
+  },
+  {
+    version: "0.132.0",
+    highlights: [
+      "En Planificación, tocar el chip «Tope de …» abre la propuesta de cambio de tope del presupuesto lista para aplicar o descartar, sin escribirle al agente.",
+      "Si el gasto o el tope cambiaron mientras la propuesta estaba pendiente, la app avisa y no cambia nada; al aplicarla, el tope nuevo se ve en la vista.",
+    ],
+  },
+  {
+    version: "0.131.0",
+    highlights: [
+      "En Movimientos, Comercios, Categorías, Suscripciones, cobros detectados y la Papelera, mantén presionada una fila o pide su menú para ver sus acciones; deslizarla revela sus acciones rápidas.",
+      "Los botones sueltos de Confirmar, Descartar, Restaurar y quitar una subcategoría desaparecen de las filas: ahora viven en ese menú y al deslizar. Las acciones delicadas piden confirmación y las que se pueden revertir te dejan deshacerlas.",
+    ],
+  },
+  {
+    version: "0.130.0",
+    highlights: [
+      "El detalle de una suscripción estrena un menú de tres puntos con sus acciones: editar, pausar, reanudar o reactivar según su estado, registrar un pago y cancelar al final, con confirmación.",
+      "Los botones de estado al final del detalle y el de registrar pago en la pestaña de pagos desaparecen; ahora todo se hace desde ese menú.",
+    ],
+  },
+  {
+    version: "0.129.2",
+    highlights: [
+      "Cuando el agente propone pagar una cuota, prepagar un préstamo o registrar el pago de un cobro, la tarjeta avisa antes de confirmar que la acción no se puede deshacer.",
+    ],
+  },
+  {
+    version: "0.129.1",
+    highlights: [
+      "La papelera y el selector del catálogo de instituciones ahora usan tarjetas compactas como el resto de la app: cada registro muestra su logo o icono, su tipo y la acción Restaurar.",
+    ],
+  },
+  {
+    version: "0.129.0",
+    highlights: [
+      "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
+      "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
     ],
   },
   {
@@ -254,48 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.107.0",
     highlights: [
       "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
-    ],
-  },
-  {
-    version: "0.104.1",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
-    ],
-  },
-  {
-    version: "0.104.0",
-    highlights: [
-      "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
-    ],
-  },
-  {
-    version: "0.100.51",
-    highlights: [
-      "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
-    ],
-  },
-  {
-    version: "0.100.50",
-    highlights: [
-      "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
-    ],
-  },
-  {
-    version: "0.100.49",
-    highlights: [
-      "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
-    ],
-  },
-  {
-    version: "0.100.46",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
-    ],
-  },
-  {
-    version: "0.100.42",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
     ],
   },
 ]

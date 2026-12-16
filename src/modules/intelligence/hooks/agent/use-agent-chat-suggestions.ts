@@ -52,8 +52,11 @@ export function useAgentChatSuggestions({
     }
     const suggestion = suggestions.find((item) => item.id === suggestionId)
     if (suggestion) {
-      // La sugerencia llega por la URL y se resuelve cuando carga la query.
+      // La sugerencia llega por la URL y se resuelve cuando carga la query; se
+      // marca elegida para que su tarjeta de acción se vea al abrir el overlay.
       setDraft(draft.trim().length > 0 ? draft : suggestion.prompt)
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSelectedSuggestionId(suggestion.id)
       consumedSuggestionRef.current = suggestionId
       onSuggestionConsumed()
       return

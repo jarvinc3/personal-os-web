@@ -5,6 +5,7 @@ import { SearchIcon } from "lucide-react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
+import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { searchPresence } from "@/src/modules/finance/transactions/components/transactions-list/search-presence"
 import { TransactionSearchResults } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search-results"
 import { useSearchPanel } from "@/src/modules/finance/transactions/components/transactions-list/use-search-panel"
@@ -15,6 +16,7 @@ type FinanceTransactionSearchProps = {
   enabled: boolean
   display: FinanceMoneyDisplay
   categories: FinanceCategory[]
+  rowActions: TransactionRowActions
   onSelect: (id: string) => void
 }
 
@@ -22,6 +24,7 @@ export function FinanceTransactionSearch({
   enabled,
   display,
   categories,
+  rowActions,
   onSelect,
 }: FinanceTransactionSearchProps) {
   const panel = useSearchPanel({ enabled })
@@ -72,6 +75,7 @@ export function FinanceTransactionSearch({
           panel={panel}
           categories={categories}
           display={display}
+          rowActions={rowActions}
           onSelect={onSelect}
         />
       </div>

@@ -22,6 +22,10 @@ describe("buildMerchantDetailOptions", () => {
     )
     assert.equal(options[0].icon, PencilIcon)
     assert.equal(options[1].icon, Trash2Icon)
+    assert.equal(
+      options.every((option) => option.quickAction === true),
+      true
+    )
   })
 
   it("deja eliminar en el grupo destructivo y lo deshabilita mientras corre", () => {

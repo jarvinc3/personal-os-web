@@ -12,6 +12,7 @@ import type {
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
+import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { FinanceTransactionSearch } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search"
 import { selectionCountLabel } from "@/src/shared/components/shell/selection-action-bar"
 import { Button } from "@/src/shared/components/ui/button"
@@ -28,6 +29,7 @@ type TransactionsChromeProps = {
   currentMonthKey: MonthKey
   activeMonth: TimelineMonth | undefined
   onSelectMonth: (key: MonthKey) => void
+  rowActions: TransactionRowActions
   /** Resumen de la selección en la cabecera, mientras el modo está activo. */
   selection: { count: number; busy: boolean; onExit: () => void } | null
 }
@@ -42,6 +44,7 @@ export function TransactionsChrome({
   currentMonthKey,
   activeMonth,
   onSelectMonth,
+  rowActions,
   selection,
 }: TransactionsChromeProps) {
   const router = useRouter()
@@ -72,6 +75,7 @@ export function TransactionsChrome({
         enabled={enabled}
         display={display}
         categories={categories}
+        rowActions={rowActions}
         onSelect={(id) => router.push(APP_ROUTES.app.financeTransaction(id))}
       />
       <FinanceMonthPicker

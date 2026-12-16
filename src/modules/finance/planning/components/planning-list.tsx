@@ -1,7 +1,9 @@
 "use client"
 
 import { usePlanningList } from "@/src/modules/finance/planning/hooks/use-planning-list"
+import { usePlanningRowActions } from "@/src/modules/finance/planning/hooks/use-planning-row-actions"
 import { PlanningCreateFab } from "@/src/modules/finance/planning/components/planning-create-fab"
+import { PlanningRowOverlays } from "@/src/modules/finance/planning/components/planning-row-overlays"
 import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
 import { PlanningTabsPanels } from "@/src/modules/finance/planning/components/planning-tabs-panels"
 import type { PlanningTab } from "@/src/modules/finance/planning/lib/planning-tabs"
@@ -59,6 +61,7 @@ export function FinancePlanningList({
   onTabChange,
 }: FinancePlanningListProps) {
   const planning = usePlanningList({ enabled, display, tab, onTabChange })
+  const rowActions = usePlanningRowActions({ sheets: planning.sheets })
   const share = planning.share
   const shareSelectedCount = share.selectedForShare.length
   const shareAction: SelectionAction = {
@@ -78,7 +81,6 @@ export function FinancePlanningList({
           isRetrying={planning.queries.isRetrying}
         />
       ) : null}
-
       {/* Con la barra de selección fija, la lista deja espacio para que no tape la última fila. */}
       <Tabs
         {...planning.tabsBehavior}
@@ -111,6 +113,9 @@ export function FinancePlanningList({
           onCreateLoan={() =>
             planning.navigateToNewLoan(APP_ROUTES.app.financeLoanNew)
           }
+          savingsOptions={rowActions.goalOptions}
+          receivableOptions={rowActions.receivableOptions}
+          loanOptions={rowActions.loanOptions}
         />
       </Tabs>
 
@@ -163,6 +168,8 @@ export function FinancePlanningList({
         receivables={share.selectedForShare}
         display={display}
       />
+
+      <PlanningRowOverlays sheets={planning.sheets} rowActions={rowActions} />
     </>
   )
 }

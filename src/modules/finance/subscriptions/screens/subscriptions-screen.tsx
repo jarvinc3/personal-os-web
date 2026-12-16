@@ -6,6 +6,7 @@ import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { CalendarUpcomingSection } from "@/src/modules/finance/subscriptions/components/calendar/calendar-upcoming-section"
 import { SubscriptionsCalendarPanel } from "@/src/modules/finance/subscriptions/components/calendar/subscriptions-calendar-panel"
+import { SubscriptionListActionOverlays } from "@/src/modules/finance/subscriptions/components/list/subscription-list-action-overlays"
 import { SubscriptionsHero } from "@/src/modules/finance/subscriptions/components/list/subscriptions-hero"
 import { AlertsSheet } from "@/src/modules/finance/subscriptions/components/sheets/alerts-sheet"
 import { DetectedSheet } from "@/src/modules/finance/subscriptions/components/sheets/detected-sheet"
@@ -26,7 +27,7 @@ export function SubscriptionsScreen() {
 
 function SubscriptionsScreenBody() {
   const screen = useSubscriptionsScreen()
-  const { summaryQuery, display, calendar } = screen
+  const { summaryQuery, display, calendar, listActions } = screen
 
   return (
     <div className="flex flex-col gap-5">
@@ -61,6 +62,7 @@ function SubscriptionsScreenBody() {
         display={display}
         today={screen.today}
         windowDays={screen.windowDays}
+        rowActions={listActions}
       />
 
       <ExpandableFab
@@ -83,13 +85,18 @@ function SubscriptionsScreenBody() {
         display={display}
         today={screen.today}
         windowDays={screen.windowDays}
+        rowActions={listActions}
         onAdd={screen.openNewSubscription}
       />
 
       <SubscriptionSheet
-        open={screen.subscriptionSheet.open}
+        open={
+          screen.subscriptionSheet.open &&
+          (screen.subscriptionSheet.sheetId === null ||
+            screen.editingSubscription !== null)
+        }
         onOpenChange={screen.subscriptionSheet.setOpen}
-        subscription={null}
+        subscription={screen.editingSubscription}
         draft={screen.subscriptionDraft}
         display={display}
       />
@@ -101,6 +108,16 @@ function SubscriptionsScreenBody() {
         display={display}
         today={screen.today}
         windowDays={screen.windowDays}
+        rowActions={listActions}
+      />
+
+      <SubscriptionListActionOverlays
+        actions={listActions}
+        payment={{
+          open: screen.paymentSheet.open,
+          onOpenChange: screen.paymentSheet.setOpen,
+          subscription: screen.paymentSubscription,
+        }}
       />
 
       <AlertsSheet

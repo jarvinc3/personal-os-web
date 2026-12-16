@@ -41,6 +41,7 @@ export const FINANCE_SHEET_KEYS = {
   receivablePayment: "receivable-payment-sheet",
   budget: "budget-sheet",
   subscription: "subscription-sheet",
+  subscriptionOptions: "subscription-options-sheet",
   subscriptionPayment: "subscription-payment-sheet",
   subscriptionUpcoming: "subscription-upcoming-sheet",
   subscriptionAlerts: "subscription-alerts-sheet",

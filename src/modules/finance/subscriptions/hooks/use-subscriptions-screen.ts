@@ -8,9 +8,12 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
+  useSubscription,
   useSubscriptionAlerts,
   useSubscriptionSummary,
 } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
+import { useSheetQueryEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
+import { useSubscriptionListActions } from "@/src/modules/finance/subscriptions/hooks/use-subscription-list-actions"
 import { useSubscriptionsCalendar } from "@/src/modules/finance/subscriptions/hooks/use-subscriptions-calendar"
 import { subscriptionShortcutBadges } from "@/src/modules/finance/subscriptions/lib/subscription-display"
 import type { SubscriptionDraft } from "@/src/modules/finance/subscriptions/lib/subscription-form"
@@ -39,11 +42,37 @@ export function useSubscriptionsScreen() {
   )
 
   const subscriptionSheet = useSheetParam(FINANCE_SHEET_KEYS.subscription)
+  const paymentSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionPayment)
   const upcomingSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionUpcoming)
   const alertsSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionAlerts)
   const detectedSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionDetected)
   const daySheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionDay)
 
+  const editingQuery = useSubscription(
+    isEnabled && subscriptionSheet.open && Boolean(subscriptionSheet.sheetId),
+    subscriptionSheet.sheetId
+  )
+  const editingSubscription = useSheetQueryEntity(
+    subscriptionSheet.open,
+    subscriptionSheet.sheetId,
+    editingQuery,
+    subscriptionSheet.setOpen
+  )
+  const paymentQuery = useSubscription(
+    isEnabled && paymentSheet.open && Boolean(paymentSheet.sheetId),
+    paymentSheet.sheetId
+  )
+  const paymentSubscription = useSheetQueryEntity(
+    paymentSheet.open,
+    paymentSheet.sheetId,
+    paymentQuery,
+    paymentSheet.setOpen,
+    true
+  )
+  const listActions = useSubscriptionListActions({
+    onEdit: (source) => subscriptionSheet.setOpen(true, source.id),
+    onRegisterPayment: (source) => paymentSheet.setOpen(true, source.id),
+  })
   const summaryQuery = useSubscriptionSummary(isEnabled)
   const alertsQuery = useSubscriptionAlerts(isEnabled)
   const summary = summaryQuery.data
@@ -82,6 +111,10 @@ export function useSubscriptionsScreen() {
     subscriptionDraft,
     openNewSubscription,
     subscriptionSheet,
+    editingSubscription,
+    paymentSheet,
+    paymentSubscription,
+    listActions,
     upcomingSheet,
     alertsSheet,
     detectedSheet,

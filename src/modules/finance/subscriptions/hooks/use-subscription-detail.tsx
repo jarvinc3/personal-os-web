@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { PencilIcon } from "lucide-react"
+import { MoreVerticalIcon } from "lucide-react"
 
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
@@ -33,8 +33,9 @@ export function useSubscriptionDetailScreen({
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const [today] = useState(() => new Date())
   const editSheet = useSheetParam(FINANCE_SHEET_KEYS.subscription)
+  const optionsSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionOptions)
   const paymentSheet = useSheetParam(FINANCE_SHEET_KEYS.subscriptionPayment)
-  const openEditSheet = editSheet.setOpen
+  const openOptionsSheet = optionsSheet.setOpen
   const tab = subscriptionDetailTabFromParam(
     searchParams.get(SUBSCRIPTION_DETAIL_TAB_PARAM)
   )
@@ -54,14 +55,14 @@ export function useSubscriptionDetailScreen({
         variant="outline"
         size="icon"
         className="size-9 rounded-full"
-        aria-label="Editar suscripción"
+        aria-label="Opciones de la suscripción"
         disabled={!subscription}
-        onClick={() => openEditSheet(true, subscription?.id ?? null)}
+        onClick={() => openOptionsSheet(true)}
       >
-        <PencilIcon className="size-4.5" />
+        <MoreVerticalIcon className="size-4.5" aria-hidden="true" />
       </Button>
     ),
-    [subscription, openEditSheet]
+    [subscription, openOptionsSheet]
   )
 
   const handleBack = useBackTo(APP_ROUTES.app.financeSubscriptions)
@@ -90,6 +91,7 @@ export function useSubscriptionDetailScreen({
     subscriptionQuery,
     subscription,
     editSheet,
+    optionsSheet,
     paymentSheet,
     selectDetailTab,
   }

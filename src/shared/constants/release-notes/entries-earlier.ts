@@ -2,6 +2,48 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.104.1",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
+    ],
+  },
+  {
+    version: "0.104.0",
+    highlights: [
+      "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
+    ],
+  },
+  {
+    version: "0.100.51",
+    highlights: [
+      "Conectar Gmail avisa antes de salir a Google: verás «Google no verificó esta app» y es seguro continuar con «Configuración avanzada» → «Ir a Personal OS». Cancelar deja todo como estaba.",
+    ],
+  },
+  {
+    version: "0.100.50",
+    highlights: [
+      "Los términos y la política de privacidad quedan a un toque: el registro los enlaza al crear la cuenta y Ajustes los reúne con la landing page.",
+    ],
+  },
+  {
+    version: "0.100.49",
+    highlights: [
+      "La contraseña se puede recuperar: «¿Olvidaste tu contraseña?» en el login manda el enlace al correo, la pantalla nueva la guarda y te devuelve al login para entrar con ella.",
+    ],
+  },
+  {
+    version: "0.100.46",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la libreta de movimientos y suma sus pruebas.",
+    ],
+  },
+  {
+    version: "0.100.42",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro el formulario de instituciones, la papelera y las propuestas de productos.",
+    ],
+  },
+  {
     version: "0.100.19",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro el detalle de un movimiento y sus confirmaciones.",
@@ -253,44 +295,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Los cobros pendientes suman al patrimonio; los vencidos hace más de 90 días se muestran aparte como dudosos y no suman.",
       "Los avisos de descuadre y de productos sin conciliar ahora son dos indicadores con su lista y sus acciones, en vez de tarjetas rojas.",
       "Los botones de ayuda de esos avisos abren el glosario del Centro de ayuda.",
-    ],
-  },
-  {
-    version: "0.54.2",
-    highlights: [
-      "Un gasto ya no deja una cuenta de efectivo en negativo: la app lo bloquea y te dice cuánto tienes disponible.",
-      "En una cuenta bancaria, si el gasto supera el saldo, la app muestra cómo quedaría la cuenta y pide confirmación antes de guardar.",
-    ],
-  },
-  {
-    version: "0.54.1",
-    highlights: [
-      "Sin cambios visibles: el Centro de ayuda queda igual por dentro, con los enlaces y la búsqueda más ordenados.",
-    ],
-  },
-  {
-    version: "0.54.0",
-    highlights: [
-      "Nuevo Centro de ayuda en Ajustes → Ayuda: glosario con buscador, guías paso a paso y preguntas frecuentes.",
-      "Cada término del glosario tiene su propio enlace y las guías y respuestas llevan al término que explican.",
-      "Guías para instalar la app en Android, iPhone y escritorio, y para conectar el correo, conciliar, presupuestar, ahorrar, prestar y cobrar.",
-      "La sección Módulos de Ajustes ahora se llama Apps.",
-    ],
-  },
-  {
-    version: "0.53.0",
-    highlights: [
-      "El primer día de la semana se elige en Preferencias › Región y lo usan los calendarios. Finanzas y Agenda ya no guardan uno propio.",
-      "Las fechas, las tasas y los montos respetan el idioma y la región de tu perfil, y puedes escribir montos con coma o punto.",
-      "Ajustes de Finanzas ahora es una lista corta: Categorías, Monedas y Conciliación, y cada sección abre su propia hoja.",
-      "En Privacidad y datos, vaciar todo abre una hoja que explica qué se borra y pide tu contraseña o tu cuenta de Google.",
-      "Ajustes de Finanzas tiene su propia zona de peligro para vaciar solo los datos de ese módulo.",
-    ],
-  },
-  {
-    version: "0.52.1",
-    highlights: [
-      "La hoja de Idioma muestra el idioma guardado al abrirse, incluso si el perfil tarda en cargar.",
     ],
   },
 ]
