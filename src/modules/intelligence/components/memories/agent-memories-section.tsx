@@ -5,6 +5,7 @@ import { useMemo, useState } from "react"
 
 import { AgentMemoryDeleteDialog } from "@/src/modules/intelligence/components/memories/agent-memory-delete-dialog"
 import { AgentMemoryEditSheet } from "@/src/modules/intelligence/components/memories/agent-memory-edit-sheet"
+import { buildAgentMemoryActions } from "@/src/modules/intelligence/components/memories/agent-memory-actions"
 import { AgentMemoryRow } from "@/src/modules/intelligence/components/memories/agent-memory-row"
 import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
 import { useAgentMemories } from "@/src/modules/intelligence/hooks/memories/use-agent-memories"
@@ -12,6 +13,7 @@ import { groupAgentMemories } from "@/src/modules/intelligence/lib/memories/agen
 import type { AgentMemory } from "@/src/modules/intelligence/types/memories.types"
 import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import {
   Empty,
   EmptyDescription,
@@ -76,12 +78,15 @@ export function AgentMemoriesSection() {
             }
           >
             {group.memories.map((memory) => (
-              <AgentMemoryRow
+              <RowActionSurface
                 key={memory.id}
-                memory={memory}
-                onEdit={() => memorySheet.setOpen(true, memory.id)}
-                onDelete={() => setDeleting(memory)}
-              />
+                actions={buildAgentMemoryActions({
+                  onEdit: () => memorySheet.setOpen(true, memory.id),
+                  onDelete: () => setDeleting(memory),
+                })}
+              >
+                <AgentMemoryRow memory={memory} />
+              </RowActionSurface>
             ))}
           </SettingsSection>
         ))

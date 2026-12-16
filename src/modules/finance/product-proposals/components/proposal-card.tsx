@@ -1,6 +1,5 @@
 "use client"
 
-import { ArrowRightIcon, XIcon } from "lucide-react"
 import Link from "next/link"
 
 import { ProposalCardEvidence } from "@/src/modules/finance/product-proposals/components/proposal-card-evidence"
@@ -18,8 +17,8 @@ import type {
   EmailProductProposalStatus,
   FinanceAccount,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 import { Badge } from "@/src/shared/components/ui/badge"
-import { Button, buttonVariants } from "@/src/shared/components/ui/button"
 import { Card } from "@/src/shared/components/ui/card"
 import {
   Item,
@@ -29,9 +28,6 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
-import { Spinner } from "@/src/shared/components/ui/spinner"
-import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
-import { cn } from "@/src/shared/lib/utils"
 
 const STATUS_BADGE_VARIANT: Record<
   EmailProductProposalStatus,
@@ -43,24 +39,14 @@ const STATUS_BADGE_VARIANT: Record<
   DISCARDED: "outline",
 }
 
-type ProposalCardBaseProps = {
+type ProposalCardProps = {
   proposal: EmailProductProposal
   accounts: readonly FinanceAccount[]
   display: FinanceMoneyDisplay
   locale: string
-  discarding: boolean
-  onDiscard: () => void
+  /** Paso a paso de aprobación; la card entera abre esa revisión. */
+  reviewHref?: string
 }
-
-type ProposalCardProps = ProposalCardBaseProps &
-  (
-    | {
-        /** Paso a paso de aprobación con los formularios nativos. */
-        reviewHref: string
-        onReview?: never
-      }
-    | { reviewHref?: never; onReview: () => void }
-  )
 
 /**
  * Una propuesta detectada en el correo con su evidencia. No es una entidad del
@@ -71,16 +57,13 @@ export function ProposalCard({
   accounts,
   display,
   locale,
-  discarding,
   reviewHref,
-  onReview,
-  onDiscard,
 }: ProposalCardProps) {
   const pending = proposal.status === "PENDING"
   const hint = pending ? proposalReviewHint(proposal) : null
   const institutionName = proposal.draft.institution.name.trim()
 
-  return (
+  const card = (
     <Card className="relative w-full gap-3 bg-card p-3">
       <Item variant="plain" className="items-start gap-3 p-0">
         <ItemMedia>
@@ -118,44 +101,20 @@ export function ProposalCard({
       <ProposalCardEvidence proposal={proposal} locale={locale} />
 
       {hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
-
-      {pending ? (
-        <div className="flex items-center gap-2">
-          {reviewHref ? (
-            <Link
-              href={reviewHref}
-              className={cn(buttonVariants({ className: "relative flex-1" }))}
-            >
-              <ArrowRightIcon className="size-4 shrink-0" aria-hidden />
-              Revisar y aprobar
-              <LinkPendingOverlay />
-            </Link>
-          ) : (
-            <Button
-              type="button"
-              className="flex-1"
-              onClick={() => onReview?.()}
-            >
-              <ArrowRightIcon className="size-4 shrink-0" aria-hidden />
-              Revisar y aprobar
-            </Button>
-          )}
-          <Button
-            type="button"
-            size="icon"
-            variant="outline"
-            aria-label="Descartar propuesta"
-            disabled={discarding}
-            onClick={onDiscard}
-          >
-            {discarding ? (
-              <Spinner className="size-4" />
-            ) : (
-              <XIcon className="size-4 shrink-0" aria-hidden />
-            )}
-          </Button>
-        </div>
-      ) : null}
     </Card>
+  )
+
+  if (!pending || !reviewHref) {
+    return card
+  }
+
+  return (
+    <Link
+      href={reviewHref}
+      className="relative block rounded-2xl focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
+    >
+      {card}
+      <LinkPendingOverlay />
+    </Link>
   )
 }
