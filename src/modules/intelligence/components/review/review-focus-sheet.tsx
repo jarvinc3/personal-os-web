@@ -11,13 +11,7 @@ import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
+import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import {
   Empty,
   EmptyDescription,
@@ -25,7 +19,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
-import { CheckCircle2, XIcon } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
 
 type ReviewFocusPending = {
   messageId: string | undefined
@@ -137,6 +131,7 @@ export function ReviewFocusSheet({
           <SheetHeader
             title="Cola terminada"
             description="No quedan correos pendientes con los filtros activos."
+            onClose={() => onOpenChange(false)}
           />
           <SheetBody>
             <Empty>
@@ -151,17 +146,6 @@ export function ReviewFocusSheet({
               </EmptyHeader>
             </Empty>
           </SheetBody>
-          <DrawerFooter className={SHEET_FOOTER_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              onClick={() => onOpenChange(false)}
-            >
-              <XIcon className="size-4 shrink-0" aria-hidden="true" />
-              Salir
-            </Button>
-          </DrawerFooter>
         </DrawerContent>
       </Drawer>
     </>

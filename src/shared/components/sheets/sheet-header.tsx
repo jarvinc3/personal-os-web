@@ -1,11 +1,13 @@
 "use client"
 
+import { Button } from "@/src/shared/components/ui/button"
 import {
   DrawerDescription,
   DrawerHeader,
   DrawerTitle,
 } from "@/src/shared/components/ui/drawer"
 import { cn } from "@/src/shared/lib/utils"
+import { XIcon } from "lucide-react"
 import type { ReactNode, Ref } from "react"
 
 type SheetHeaderProps = {
@@ -16,6 +18,10 @@ type SheetHeaderProps = {
   actions?: ReactNode
   /** Acción del borde izquierdo; el título deja lugar para ella. */
   startAction?: ReactNode
+  /** Cierra la hoja con la X a la derecha de las acciones. */
+  onClose?: () => void
+  /** Nombre accesible de la X; por defecto «Cerrar». */
+  closeLabel?: string
   titleRef?: Ref<HTMLHeadingElement>
   titleTabIndex?: -1
 }
@@ -31,10 +37,11 @@ export function SheetHeader({
   pending = false,
   actions,
   startAction,
+  onClose,
+  closeLabel = "Cerrar",
   titleRef,
   titleTabIndex,
 }: SheetHeaderProps) {
-  const showActions = Boolean(actions) && !pending
   const showStartAction = Boolean(startAction) && !pending
 
   return (
@@ -57,9 +64,12 @@ export function SheetHeader({
             {description}
           </DrawerDescription>
         </div>
-        {showActions ? (
-          <div className="flex shrink-0 items-center gap-1">{actions}</div>
-        ) : null}
+        <SheetHeaderActions
+          actions={actions}
+          onClose={onClose}
+          closeLabel={closeLabel}
+          pending={pending}
+        />
       </div>
       {showStartAction ? (
         <div className="absolute top-1/2 left-3 -translate-y-1/2">
@@ -67,5 +77,43 @@ export function SheetHeader({
         </div>
       ) : null}
     </DrawerHeader>
+  )
+}
+
+function SheetHeaderActions({
+  actions,
+  onClose,
+  closeLabel,
+  pending,
+}: {
+  actions: ReactNode
+  onClose: (() => void) | undefined
+  closeLabel: string
+  pending: boolean
+}) {
+  if (pending) {
+    return null
+  }
+  const hasActions = Boolean(actions)
+  if (!hasActions && !onClose) {
+    return null
+  }
+
+  return (
+    <div className="flex shrink-0 items-center gap-1">
+      {hasActions ? actions : null}
+      {onClose ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="text-muted-foreground"
+          aria-label={closeLabel}
+          onClick={onClose}
+        >
+          <XIcon aria-hidden="true" />
+        </Button>
+      ) : null}
+    </div>
   )
 }

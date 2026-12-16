@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.125.1] - 2026-12-15
+
+### Cambiado
+
+- Las hojas de solo lectura de Keep Awake, Ayuda, Inteligencia y Ajustes pierden el pie Cerrar: se cierran con la X del encabezado o deslizando hacia abajo. Las acciones que estaban sueltas pasan al menú de tres puntos: Quitar en el recordatorio de Keep Awake (con confirmación), Nuevo chat en el historial del agente, Entendido en Novedades y Limpiar filtros en los filtros de revisión. La selección y el lote de revisión pierden Cancelar, y la hoja de resultado del lote ya no muestra Cerrar.
+
 ## [0.125.0] - 2026-12-15
 
 ### Cambiado
