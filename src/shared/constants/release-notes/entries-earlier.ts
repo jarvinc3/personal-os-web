@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.104.1",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
+    ],
+  },
+  {
     version: "0.104.0",
     highlights: [
       "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
@@ -289,13 +295,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Los cobros pendientes suman al patrimonio; los vencidos hace más de 90 días se muestran aparte como dudosos y no suman.",
       "Los avisos de descuadre y de productos sin conciliar ahora son dos indicadores con su lista y sus acciones, en vez de tarjetas rojas.",
       "Los botones de ayuda de esos avisos abren el glosario del Centro de ayuda.",
-    ],
-  },
-  {
-    version: "0.54.2",
-    highlights: [
-      "Un gasto ya no deja una cuenta de efectivo en negativo: la app lo bloquea y te dice cuánto tienes disponible.",
-      "En una cuenta bancaria, si el gasto supera el saldo, la app muestra cómo quedaría la cuenta y pide confirmación antes de guardar.",
     ],
   },
 ]

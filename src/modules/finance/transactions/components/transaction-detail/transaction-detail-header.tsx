@@ -65,8 +65,6 @@ export function TransactionDetailHeader({
       tx.description ??
       tx.accountName ??
       "Movimiento")
-  const instrument =
-    tx.cardName ?? tx.accountName ?? tx.transferToAccountName ?? null
   const dateLabel = formatTransactionDate(tx.transactionDate, display.locale)
 
   return (
@@ -137,12 +135,7 @@ export function TransactionDetailHeader({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
-        <span className="min-w-0 truncate">{dateLabel}</span>
-        {instrument ? (
-          <span className="shrink-0 truncate">{instrument}</span>
-        ) : null}
-      </div>
+      <p className="truncate text-xs text-muted-foreground">{dateLabel}</p>
     </div>
   )
 }

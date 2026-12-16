@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.54.2",
+    highlights: [
+      "Un gasto ya no deja una cuenta de efectivo en negativo: la app lo bloquea y te dice cuánto tienes disponible.",
+      "En una cuenta bancaria, si el gasto supera el saldo, la app muestra cómo quedaría la cuenta y pide confirmación antes de guardar.",
+    ],
+  },
+  {
     version: "0.54.1",
     highlights: [
       "Sin cambios visibles: el Centro de ayuda queda igual por dentro, con los enlaces y la búsqueda más ordenados.",
@@ -288,12 +295,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.42.4",
     highlights: [
       "Sin cambios visibles: las pruebas ahora miden todo el código de la app.",
-    ],
-  },
-  {
-    version: "0.42.3",
-    highlights: [
-      "Sin cambios visibles: actualización interna de dependencias.",
     ],
   },
 ]

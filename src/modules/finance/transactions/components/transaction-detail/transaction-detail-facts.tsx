@@ -18,8 +18,6 @@ type TransactionDetailFactsProps = {
   categories: readonly FinanceCategory[]
   accounts: readonly FinanceAccount[]
   cards: readonly FinanceCard[]
-  account: FinanceAccount | null
-  card: FinanceCard | null
   merchant: FinanceMerchant | null
 }
 
@@ -29,8 +27,6 @@ export function TransactionDetailFacts({
   categories,
   accounts,
   cards,
-  account,
-  card,
   merchant,
 }: TransactionDetailFactsProps) {
   const isTransfer = isTransferTransaction(transaction)
@@ -49,10 +45,6 @@ export function TransactionDetailFacts({
           transaction={transaction}
           display={display}
           categories={categories}
-          accounts={accounts}
-          cards={cards}
-          account={account}
-          card={card}
           merchant={merchant}
         />
       )}

@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.42.3",
+    highlights: [
+      "Sin cambios visibles: actualización interna de dependencias.",
+    ],
+  },
+  {
     version: "0.42.2",
     highlights: [
       "Sin cambios visibles: limpieza interna de dependencias y del icono del navegador.",

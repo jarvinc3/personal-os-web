@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.133.0] - 2026-12-16
+
+### Cambiado
+
+- El detalle de un movimiento muestra la tarjeta compacta de su tarjeta o cuenta justo debajo de la cabecera, visible sin desplegar «Detalles»: la abre al tocarla, una cuenta sin institución abre el detalle de efectivo y «Detalles» queda solo con la categoría y el comercio. La cabecera ya no repite el nombre del producto y las transferencias no agregan esa tarjeta extra.
+
 ## [0.132.0] - 2026-12-16
 
 ### Agregado
