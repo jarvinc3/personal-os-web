@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.127.0",
+    highlights: [
+      "En Movimientos, Comercios, Categorías, Suscripciones, cobros detectados y la Papelera, mantén presionada una fila o pide su menú para ver sus acciones; deslizarla revela sus acciones rápidas.",
+      "Los botones sueltos de Confirmar, Descartar, Restaurar y quitar una subcategoría desaparecen de las filas: ahora viven en ese menú y al deslizar. Las acciones delicadas piden confirmación y las que se pueden revertir te dejan deshacerlas.",
+    ],
+  },
+  {
     version: "0.126.0",
     highlights: [
       "El detalle de una suscripción estrena un menú de tres puntos con sus acciones: editar, pausar, reanudar o reactivar según su estado, registrar un pago y cancelar al final, con confirmación.",
@@ -287,12 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.100.18",
     highlights: [
       "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
-    ],
-  },
-  {
-    version: "0.100.17",
-    highlights: [
-      "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
     ],
   },
 ]

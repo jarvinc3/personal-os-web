@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.127.0] - 2026-12-15
+
+### Agregado
+
+- Mantener presionada una fila o pedir su menú contextual abre las acciones de la entidad en Movimientos, Comercios, Categorías, Suscripciones, patrones detectados y Papelera; deslizar la fila revela hasta dos acciones rápidas de la misma lista. En Movimientos el menú incluye «Seleccionar» al final y el deslizar muestra Confirmar o Marcar como pendiente y Eliminar (#757).
+
+### Cambiado
+
+- Las acciones de fila dejan de ser botones sueltos: «Quitar como subcategoría» en categorías, «Confirmar» y «Descartar» en patrones detectados y «Restaurar» en la papelera pasan al menú contextual y al deslizar. Las acciones destructivas piden confirmación y las reversibles ofrecen «Deshacer». Movimientos, comercios, suscripciones y categorías reutilizan su lista única de acciones en todas las superficies.
+
+### Corregido
+
+- El detalle de un comercio y su lista comparten el mismo texto al eliminar; las categorías y los patrones mantienen sus acciones disponibles sin botones sueltos en la fila.
+
 ## [0.126.0] - 2026-12-15
 
 ### Agregado
