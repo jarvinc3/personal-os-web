@@ -1,8 +1,13 @@
 "use client"
 
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
-import { LoanProgressCard } from "@/src/modules/finance/loans"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
+import {
+  recordOptionsToRowActions,
+  recordOptionsToSwipeActions,
+} from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { LoanProgressCard } from "@/src/modules/finance/loans"
 import type {
   FinanceInstitution,
   FinanceLoan,
@@ -18,6 +23,8 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
+import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { HandCoinsIcon, PlusIcon } from "lucide-react"
 
@@ -28,6 +35,40 @@ type PlanningLoansTabProps = {
   creating: boolean
   display: FinanceMoneyDisplay
   onCreate: () => void
+  loanOptions: (loan: FinanceLoan) => readonly RecordOption[]
+}
+
+function LoanRow({
+  loan,
+  institution,
+  display,
+  options,
+}: {
+  loan: FinanceLoan
+  institution: FinanceInstitution | undefined
+  display: FinanceMoneyDisplay
+  options: readonly RecordOption[]
+}) {
+  const card = (
+    <LoanProgressCard
+      loan={loan}
+      display={display}
+      institution={institution}
+      href={APP_ROUTES.app.financeLoan(loan.id)}
+    />
+  )
+  const swipeActions = recordOptionsToSwipeActions(options)
+  const row = swipeActions ? (
+    <SwipeActionRow actions={swipeActions}>{card}</SwipeActionRow>
+  ) : (
+    card
+  )
+
+  return (
+    <RowContextMenu actions={recordOptionsToRowActions(options)}>
+      {row}
+    </RowContextMenu>
+  )
 }
 
 export function PlanningLoansTab({
@@ -37,6 +78,7 @@ export function PlanningLoansTab({
   creating,
   display,
   onCreate,
+  loanOptions,
 }: PlanningLoansTabProps) {
   return (
     <AsyncRegion
@@ -74,14 +116,14 @@ export function PlanningLoansTab({
       }
     >
       {loans.map((loan) => (
-        <LoanProgressCard
+        <LoanRow
           key={loan.id}
           loan={loan}
-          display={display}
           institution={institutions.find(
             (item) => item.id === loan.institutionId
           )}
-          href={APP_ROUTES.app.financeLoan(loan.id)}
+          display={display}
+          options={loanOptions(loan)}
         />
       ))}
     </AsyncRegion>
