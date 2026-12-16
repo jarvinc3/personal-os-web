@@ -1,5 +1,6 @@
 "use client"
 
+import { FieldDescription } from "@/src/shared/components/ui/field"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
@@ -56,12 +57,15 @@ export function LinkTransactionSheet({
       <DrawerContent>
         <SheetHeader
           title="Vincular movimiento"
-          description="No crea dinero nuevo: registra el efecto en la planificación."
+          description="No crea dinero: enlaza el movimiento a la planificación."
           actions={
             <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.linkTransaction} />
           }
         />
         <SheetBody>
+          <FieldDescription className="text-xs">
+            Solo registra el efecto en la planificación; no crea dinero nuevo.
+          </FieldDescription>
           <Tabs {...tabsBehavior}>
             <TabsList className="w-full">
               <TabsTrigger value={LINK_TABS.installment}>Cuota</TabsTrigger>

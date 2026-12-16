@@ -83,7 +83,7 @@ function CardBalanceSheetForm({
         <DrawerContent>
           <SheetHeader
             title={card ? `Saldos · ${card.name}` : "Saldos de tarjeta"}
-            description="El saldo nuevo queda como un reajuste. El límite de crédito se guarda aparte."
+            description="El saldo se guarda como ajuste."
             pending={busy}
             actions={
               <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.cardBalance} />

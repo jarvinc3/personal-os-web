@@ -66,7 +66,7 @@ export function EditAppearanceStyleSheet({
       <DrawerContent>
         <SheetHeader
           title="Estilo visual"
-          description="Formas, bordes y sombras de la interfaz."
+          description="Formas, bordes y sombras."
           pending={updateProfileMutation.isPending}
         />
         <SheetBody pending={updateProfileMutation.isPending}>

@@ -53,10 +53,12 @@ Evidencia: `src/modules/finance/merchants/`, hooks en `src/modules/finance/share
 
 Instituciones, cuentas, tarjetas y categorías se pintan con sus cards. La completa va en listas y detalle; la compacta, cuando la entidad es un dato de otra pantalla; la fila de categoría usa `chip` en las menciones.
 
-- Institución: `InstitutionWalletCard` completa en la pila y el detalle; compacta en los selectores de institución y destino y en la vista previa del formulario (`detail`: `none`, `counts` o `balance`).
+- Institución: `InstitutionWalletCard` completa en la pila y el detalle; compacta en los selectores de institución, destino y catálogo y en la vista previa del formulario (`detail`: `none`, `counts` o `balance`). El catálogo muestra además el tipo y el país junto al nombre.
 - Cuenta: `AccountProductRow` completa en las listas y el detalle; compacta en los selectores de destino, «Cuenta o tarjeta», el detalle de préstamo o meta y la vista previa del formulario.
 - Tarjeta: `CardProductRow` completa en las listas y el detalle; compacta en «Cuenta o tarjeta», los vencimientos de Inicio, el método de pago de una suscripción y la vista previa. `CardVisual` es la cara de la tarjeta en el detalle y la vista previa.
 - Categoría: `CategoryCard` en `default` para el catálogo, `pick` en los selectores, `chip` en Inicio, el resumen y las cards de suscripción y comercio, e `inline` para menciones en una línea.
+
+La papelera no tiene entidades completas: sus instantáneas traen tipo, etiqueta y logo, así que se pintan con la tarjeta compacta de registro (`RecycleBinRow`) sin saldos ni contadores.
 
 Tabla completa: [docs/architecture/ui-components.md#cards-por-entidad](../../../architecture/ui-components.md#cards-por-entidad).
 
@@ -75,3 +77,7 @@ Vistas de detalle (implementadas):
 - Esa proyección **replica** la regla del backend (`packages/finance/src/statements/domain/card-statement-cycle.ts`), que solo persiste ciclos cerrados y decide el cierre por días UTC. El dueño sigue siendo el backend: si cambia la regla allí, hay que cambiar la copia del cliente en el mismo paso.
 - Reglas de estados de cuenta en `personal-os-back/docs/modules/finance/capabilities/statements.md`.
 - El hero de `/finance/products` usa la cabecera compartida `FinanceHero` (`finance/shared/components/layout/finance-hero.tsx`): fondo de grid, «Patrimonio neto» centrado con su ayuda de glosario y la cifra grande en la moneda elegida, con el selector de moneda en la esquina (por defecto la base; si la base no tiene saldo, la primera que sí). Debajo van «Por cobrar» cuando hay cobros pendientes y «Balance incompleto» si el balance no está completo; la cifra abre `/finance/wealth`. El grupo inferior reúne los atajos de pendientes: **Propuestas** (detectados en correos) e **Imports** (imports del correo), que navegan a su vista, y **Descuadres** y **Sin conciliar**, que abren sus hojas. Cada atajo aparece solo si su contador es mayor que 0 y el grupo desaparece cuando ninguno tiene pendientes. No hay dona ni filas de bancos en la cabecera: debajo quedan las tarjetas de institución.
+
+### Acciones por fila de instituciones, cuentas y tarjetas
+
+Las cards de institución de `/finance/products` abren su menú contextual (mantener presionada o clic derecho) con las acciones de su detalle; no se deslizan porque la pila ya usa gestos horizontales. En el detalle de institución, las cuentas y tarjetas de las pestañas usan el mismo menú contextual y además se deslizan: una cuenta revela **Ajustar saldo** y **Archivar**; una tarjeta de crédito revela **Pagar tarjeta** y **Archivar** (una de débito solo **Archivar**). Las acciones salen de `buildAccountDetailOptions`, `buildCardDetailOptions` y `buildInstitutionOptions`, la misma lista que alimenta el ⋮ del detalle; el campo `quickAction` decide qué va al deslizar. Archivar se ejecuta al momento y ofrece **Deshacer** con el toast; Eliminar pide confirmación con `AlertDialog`. Editar, ajustar saldo, conciliar, historial y pagar abren sus hojas por ruta en la misma pantalla, sin entrar al detalle; Productos monta las hojas de cuenta para las tarjetas de efectivo. Las demás vistas conservan las cards sin menú contextual.

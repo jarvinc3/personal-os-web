@@ -10,6 +10,7 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 
 type SavingsGoalProgressSectionProps = {
   state: SavingsGoalSheetState
@@ -42,6 +43,9 @@ export function SavingsGoalProgressSection({
           />
         )}
       />
+      <FieldDescription className="text-xs">
+        Se completa al alcanzar la meta.
+      </FieldDescription>
       <Controller
         control={control}
         name="currentAmount"

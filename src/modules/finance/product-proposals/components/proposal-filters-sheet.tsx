@@ -51,10 +51,7 @@ export function ProposalFiltersSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title="Filtrar propuestas"
-          description="Elige el estado que quieres ver"
-        />
+        <SheetHeader title="Filtrar propuestas" />
         <SheetBody>
           <Field className="gap-1">
             <FieldLabel>Estado</FieldLabel>

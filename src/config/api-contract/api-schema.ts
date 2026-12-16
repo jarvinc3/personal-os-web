@@ -4690,6 +4690,7 @@ export type components = {
             prompt: string;
             /** @description Dato real del badge; ausente en las sugerencias generadas por el modelo */
             badge?: components["schemas"]["ViewSuggestionBadgeDto"] | null;
+            /** @description Propuesta confirmable que ejecuta el chip al elegirla; en Planificación la trae el chip del tope y las demás van null */
             action?: components["schemas"]["ViewSuggestionActionDto"] | null;
         };
         ViewSuggestionsListDto: {

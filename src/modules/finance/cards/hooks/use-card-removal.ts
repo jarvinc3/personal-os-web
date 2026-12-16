@@ -23,12 +23,21 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 
+export const CARD_DELETE_DESCRIPTION =
+  "Se eliminan sus movimientos y sus estados de cuenta. No se puede deshacer."
+
 type CardRemovalOptions = {
-  card: FinanceCard | null
-  closeOptions: () => void
+  card?: FinanceCard | null
+  closeOptions?: () => void
+  /** La fila vive en una lista: al archivar o borrar, la pantalla sigue. */
+  stayOnPage?: boolean
 }
 
-export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
+export function useCardRemoval({
+  card = null,
+  closeOptions,
+  stayOnPage = false,
+}: CardRemovalOptions = {}) {
   const router = useRouter()
   const queryClient = useQueryClient()
   const archiveCard = useArchiveCard()
@@ -37,19 +46,23 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
   const unarchiveCard = useUnarchiveCard()
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [archiveOpen, setArchiveOpen] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<FinanceCard | null>(null)
+  const [archiveTarget, setArchiveTarget] = useState<FinanceCard | null>(null)
+  const deleting = deleteTarget ?? card
+  const active = deleteTarget ?? archiveTarget ?? card
   const deletion = useRecordDeletion({
     closeDeleteDialog: () => setDeleteOpen(false),
     deleteRecord: async (permanent) => {
-      if (!card) {
+      if (!deleting) {
         throw new Error("No hay tarjeta que eliminar")
       }
-      await deleteCard.mutateAsync({ id: card.id, permanent })
-      return card
+      await deleteCard.mutateAsync({ id: deleting.id, permanent })
+      return deleting
     },
     onDeleted: async (deletedCard, permanent) => {
       await afterEntityDeleted({
         queryClient,
-        replace: (href) => router.replace(href),
+        replace: stayOnPage ? () => {} : (href) => router.replace(href),
         detailKeys: [
           instrumentHistoryQueryKey({ kind: "card", id: deletedCard.id }),
           cardStatementsQueryKey(deletedCard.id),
@@ -71,15 +84,17 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
     onError: (error) => appToast.error({ text1: financeErrorMessage(error) }),
   })
 
-  async function onArchive() {
-    if (!card) {
+  async function archive(target: FinanceCard | null) {
+    if (!target) {
       return
     }
     try {
-      const cardId = card.id
+      const cardId = target.id
       await archiveCard.mutateAsync(cardId)
-      closeOptions()
-      router.push(APP_ROUTES.app.financeProducts)
+      closeOptions?.()
+      if (!stayOnPage) {
+        router.push(APP_ROUTES.app.financeProducts)
+      }
       showUndoToast("Tarjeta archivada", () =>
         unarchiveCard.mutate(cardId, {
           onError: (error) =>
@@ -101,22 +116,32 @@ export function useCardRemoval({ card, closeOptions }: CardRemovalOptions) {
     open: archiveOpen,
     onOpenChange: setArchiveOpen,
     pending: archiveCard.isPending,
-    onConfirm: onArchive,
+    onConfirm: () => void archive(archiveTarget ?? deleteTarget ?? card),
   }
 
   return {
     dialogs: {
-      name: card?.name ?? "",
+      name: active?.name ?? "",
       deleteDialog,
       archiveDialog,
       permanentDeleteDialog: deletion.permanentDialog,
     },
     busy: archiveCard.isPending || deleteCard.isPending,
-    requestDelete() {
+    requestDelete(target?: FinanceCard) {
+      if (target) {
+        setDeleteTarget(target)
+      }
       setDeleteOpen(true)
     },
-    requestArchive() {
+    requestArchive(target?: FinanceCard) {
+      if (target) {
+        setArchiveTarget(target)
+      }
       setArchiveOpen(true)
+    },
+    /** La acción reversible se ejecuta y ofrece Deshacer, sin confirmación. */
+    archiveNow(target?: FinanceCard) {
+      return archive(target ?? archiveTarget ?? card)
     },
   }
 }

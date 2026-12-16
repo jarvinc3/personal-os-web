@@ -63,8 +63,8 @@ export function BudgetSheet({
             title={isEdit ? "Editar presupuesto" : "Nuevo presupuesto"}
             description={
               sheet.hasCategories
-                ? "El tope es por categorías y periodo. El gasto se calcula con los movimientos."
-                : "Crea la categoría desde el selector de categorías."
+                ? "Tope por categorías y periodo."
+                : "Crea una categoría para empezar."
             }
             pending={pending}
             actions={<SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.budget} />}

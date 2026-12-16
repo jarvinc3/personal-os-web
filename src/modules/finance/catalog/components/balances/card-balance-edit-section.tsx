@@ -15,6 +15,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Button } from "@/src/shared/components/ui/button"
+import { FieldDescription } from "@/src/shared/components/ui/field"
 
 type CardBalanceEditSectionProps = {
   form: {
@@ -75,6 +76,9 @@ export function CardBalanceEditSection({
           />
         )}
       />
+      <FieldDescription className="text-xs">
+        No cuenta como ingreso ni gasto.
+      </FieldDescription>
       {difference !== null && difference !== 0 ? (
         <p className="px-1 text-sm text-muted-foreground">
           Ajuste{" "}
@@ -87,25 +91,30 @@ export function CardBalanceEditSection({
         </p>
       ) : null}
       {cardType === "CREDIT" ? (
-        <Controller
-          control={form.control}
-          name="creditLimit"
-          render={({ field }) => (
-            <FinanceMoneyField
-              calculatorKey="card-credit-limit"
-              label="Límite de crédito"
-              amount={field.value}
-              onAmountChange={field.onChange}
-              onAmountCommit={(next) => {
-                field.onChange(next)
-                void form.trigger("creditLimit")
-              }}
-              onAmountBlur={field.onBlur}
-              amountError={form.errors.creditLimit?.message}
-              currency={currency}
-            />
-          )}
-        />
+        <>
+          <Controller
+            control={form.control}
+            name="creditLimit"
+            render={({ field }) => (
+              <FinanceMoneyField
+                calculatorKey="card-credit-limit"
+                label="Límite de crédito"
+                amount={field.value}
+                onAmountChange={field.onChange}
+                onAmountCommit={(next) => {
+                  field.onChange(next)
+                  void form.trigger("creditLimit")
+                }}
+                onAmountBlur={field.onBlur}
+                amountError={form.errors.creditLimit?.message}
+                currency={currency}
+              />
+            )}
+          />
+          <FieldDescription className="text-xs">
+            Afecta el disponible y la utilización; no cambia el saldo.
+          </FieldDescription>
+        </>
       ) : null}
       {isAdding ? null : (
         <Button

@@ -70,7 +70,7 @@ export function EditLocaleSheet({ open, onOpenChange }: SettingsSheetProps) {
       <DrawerContent>
         <SheetHeader
           title="Idioma"
-          description="Cambia el idioma y los formatos regionales de la app."
+          description="Idioma y formatos regionales."
           pending={updateProfileMutation.isPending}
         />
         <SheetBody pending={updateProfileMutation.isPending}>

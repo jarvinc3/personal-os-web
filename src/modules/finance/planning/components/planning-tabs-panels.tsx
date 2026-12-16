@@ -3,6 +3,7 @@
 import { TabsContent } from "@/src/shared/components/ui/tabs"
 
 import { FinanceBudgetsList } from "@/src/modules/finance/budgets"
+import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceInstitution,
@@ -31,6 +32,9 @@ type PlanningTabsPanelsProps = {
   onCreateSavings: () => void
   onCreateReceivable: () => void
   onCreateLoan: () => void
+  savingsOptions: (goal: FinanceSavingsGoal) => readonly RecordOption[]
+  receivableOptions: (receivable: FinanceReceivable) => readonly RecordOption[]
+  loanOptions: (loan: FinanceLoan) => readonly RecordOption[]
 }
 
 export function PlanningTabsPanels({
@@ -49,6 +53,9 @@ export function PlanningTabsPanels({
   onCreateSavings,
   onCreateReceivable,
   onCreateLoan,
+  savingsOptions,
+  receivableOptions,
+  loanOptions,
 }: PlanningTabsPanelsProps) {
   return (
     <>
@@ -58,6 +65,7 @@ export function PlanningTabsPanels({
           pending={savingsPending}
           display={display}
           onCreate={onCreateSavings}
+          goalOptions={savingsOptions}
         />
       </TabsContent>
 
@@ -73,6 +81,7 @@ export function PlanningTabsPanels({
           share={share}
           shareDebtor={shareDebtor}
           onCreate={onCreateReceivable}
+          receivableOptions={receivableOptions}
         />
       </TabsContent>
 
@@ -84,6 +93,7 @@ export function PlanningTabsPanels({
           creating={creatingLoan}
           display={display}
           onCreate={onCreateLoan}
+          loanOptions={loanOptions}
         />
       </TabsContent>
     </>

@@ -28,10 +28,7 @@ export function RegisterSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title="Crear cuenta"
-          description="Regístrate para empezar."
-        />
+        <SheetHeader title="Crear cuenta" />
         <SheetBody>
           <RegisterForm
             formId={SHEET_REGISTER_FORM_ID}

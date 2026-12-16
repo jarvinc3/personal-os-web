@@ -64,8 +64,8 @@ export function MerchantEditSheet({
             title={isCreate ? "Nuevo comercio" : "Editar comercio"}
             description={
               isCreate
-                ? "Escribe el nombre y, si quieres, su categoría. El logo propio se añade después, al editar el comercio."
-                : "Cambia el nombre, el logo, la categoría y los nombres alternativos."
+                ? "Nombre y categoría; el logo se añade después."
+                : "Nombre, logo, categoría y alias."
             }
             pending={actions.isPending}
             actions={

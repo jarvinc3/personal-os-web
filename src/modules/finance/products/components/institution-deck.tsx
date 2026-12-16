@@ -1,26 +1,24 @@
 "use client"
 
-import { motion, useReducedMotion } from "framer-motion"
+import { useReducedMotion } from "framer-motion"
 
+import { InstitutionDeckCard } from "@/src/modules/finance/products/components/institution-deck-card"
 import {
   INSTITUTION_CARD_HEIGHT_CLASS,
   INSTITUTION_CARD_HEIGHT_PX,
-  InstitutionWalletCard,
 } from "@/src/modules/finance/products/components/institution-wallet-card"
 import { useInstitutionDeck } from "@/src/modules/finance/products/hooks/use-institution-deck"
-import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
+import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-front-persistence"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
-import { stackItemKey } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-front-persistence"
 import {
   WALLET_DECK_GUTTER_PX,
-  WALLET_DRAGGING_Z_INDEX,
   WALLET_VISIBLE_COUNT,
-  walletCardMotion,
   walletFrontIndex,
   walletPositionLabel,
   walletStackHeightPx,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
+import type { RowContextAction } from "@/src/shared/components/lists/row-context-menu"
 import { cn } from "@/src/shared/lib/utils"
 
 type InstitutionDeckProps = {
@@ -33,6 +31,10 @@ type InstitutionDeckProps = {
   bouncing: boolean
   onCycle: (delta: number) => void
   onSelect: (item: InstitutionStackItem) => void
+  /** Acciones de la card para su menú contextual; ausente, no abre menú. */
+  rowActionsForItem?: (
+    item: InstitutionStackItem
+  ) => readonly RowContextAction[]
 }
 
 /**
@@ -48,6 +50,7 @@ export function InstitutionDeck({
   bouncing,
   onCycle,
   onSelect,
+  rowActionsForItem,
 }: InstitutionDeckProps) {
   const prefersReducedMotion = useReducedMotion()
   const frontIndex = walletFrontIndex(cycleOffset, items.length)
@@ -93,58 +96,28 @@ export function InstitutionDeck({
       onKeyDown={onKeyDown}
     >
       {trackWidth > 0
-        ? items.map((item, index) => {
-            const cardMotion = walletCardMotion({
-              deployed,
-              index,
-              frontIndex,
-              total: items.length,
-              trackWidth,
-            })
-            const isFront = index === frontIndex
-            return (
-              <motion.div
-                key={stackItemKey(item)}
-                className="absolute top-0 left-4 w-[calc(100%-2rem)]"
-                initial={false}
-                animate={{
-                  x: cardMotion.x,
-                  y: cardMotion.y,
-                  rotate: cardMotion.rotate,
-                  scale: cardMotion.scale,
-                  opacity: cardMotion.opacity,
-                  zIndex:
-                    isFront && isDragging
-                      ? WALLET_DRAGGING_Z_INDEX
-                      : cardMotion.zIndex,
-                }}
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : {
-                        type: "spring",
-                        stiffness: 320,
-                        damping: bouncing ? 17 : 30,
-                      }
-                }
-                style={{
-                  transformOrigin: "bottom center",
-                  pointerEvents: cardMotion.interactive ? "auto" : "none",
-                }}
-              >
-                <InstitutionWalletCard
-                  card={buildInstitutionCard(item, display)}
-                  isFront={isFront}
-                  isPending={isFront && isTransitionPending}
-                  onDragActiveChange={isFront ? setDragging : undefined}
-                  onCycle={isFront ? onCycle : undefined}
-                  onPress={
-                    cardMotion.interactive ? () => openItem(item) : undefined
-                  }
-                />
-              </motion.div>
-            )
-          })
+        ? items.map((item, index) => (
+            <InstitutionDeckCard
+              key={stackItemKey(item)}
+              item={item}
+              display={display}
+              index={index}
+              frontIndex={frontIndex}
+              total={items.length}
+              trackWidth={trackWidth}
+              deployed={deployed}
+              bouncing={bouncing}
+              prefersReducedMotion={prefersReducedMotion === true}
+              isTransitionPending={isTransitionPending}
+              isDragging={isDragging}
+              onDragActiveChange={
+                index === frontIndex ? setDragging : undefined
+              }
+              onCycle={index === frontIndex ? onCycle : undefined}
+              onPress={index === frontIndex ? () => openItem(item) : undefined}
+              rowActions={rowActionsForItem?.(item)}
+            />
+          ))
         : null}
     </div>
   )

@@ -14,13 +14,12 @@ function renderRow(props: Parameters<typeof RecycleBinRow>[0]): string {
 }
 
 describe("RecycleBinRow", () => {
-  it("pinta el icono del tipo y cierra la lista con la última fila", () => {
+  it("pinta el icono del tipo como tarjeta compacta", () => {
     const html = renderRow({
       name: "Visa",
       logoUrl: null,
       icon: CreditCardIcon,
       description: "Tarjeta",
-      isLast: true,
       restoreDisabled: false,
       onRestore: noop,
     })
@@ -28,22 +27,22 @@ describe("RecycleBinRow", () => {
     assert.match(html, /Visa/)
     assert.match(html, /Tarjeta/)
     assert.match(html, /Restaurar/)
-    assert.doesNotMatch(html, /border-border\/60/)
+    assert.match(html, /rounded-xl/)
+    assert.match(html, /lucide-credit-card/)
   })
 
-  it("pinta el logo de la marca cuando no hay icono y separa las filas", () => {
+  it("pinta el logo de la marca cuando no hay icono", () => {
     const html = renderRow({
       name: "Banco BHD",
       logoUrl: null,
       icon: null,
       description: "Cuenta",
-      isLast: false,
       restoreDisabled: false,
       onRestore: noop,
     })
 
     assert.match(html, /Banco BHD/)
-    assert.match(html, /border-border\/60/)
+    assert.match(html, /aria-label="Banco BHD"/)
   })
 
   it("deshabilita restaurar mientras hay trabajo en curso", () => {
@@ -52,7 +51,6 @@ describe("RecycleBinRow", () => {
       logoUrl: null,
       icon: CreditCardIcon,
       description: "Tarjeta",
-      isLast: true,
       restoreDisabled: true,
       onRestore: noop,
     })

@@ -42,6 +42,31 @@ describe("sheet glossary map", () => {
     )
     assert.deepEqual(glossarySlugsForSheet("agent-chat"), [])
     assert.deepEqual(glossarySlugsForSheet("not-a-sheet"), [])
+    assert.deepEqual(glossarySlugsForSheet("profile-account-sheet"), [])
+  })
+
+  it("maps the new content sheets to their glossary terms", () => {
+    assert.deepEqual(glossarySlugsForSheet("merchant-merge-sheet"), [
+      "comercio",
+      "movimiento",
+    ])
+    assert.deepEqual(glossarySlugsForSheet("link-transaction-sheet"), [
+      "movimiento",
+      "cuota",
+      "cobro",
+      "meta-de-ahorro",
+    ])
+    assert.deepEqual(glossarySlugsForSheet("intelligence-email-connect"), [
+      "periodo-de-importacion",
+    ])
+    assert.deepEqual(glossarySlugsForSheet("quiet-hours-sheet"), [
+      "horario-silencioso",
+      "canales-de-notificacion",
+    ])
+    assert.deepEqual(glossarySlugsForSheet("notification-preferences-sheet"), [
+      "canales-de-notificacion",
+      "horario-silencioso",
+    ])
   })
 })
 

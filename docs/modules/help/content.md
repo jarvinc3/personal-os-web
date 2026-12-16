@@ -7,7 +7,7 @@ Todos los textos viven en `src/modules/help/constants/`:
 | `glossary.ts`    | Índice de términos y categorías; cada categoría vive en `glossary/<id>.ts` |
 | `guides.ts`      | Índice de grupos; cada área de las guías vive en `guides/<área>.ts`        |
 | `faq.ts`         | Grupos de preguntas y respuestas                                           |
-| `sheet-terms.ts` | Qué términos explica cada hoja de Finanzas                                 |
+| `sheet-terms.ts` | Qué términos explica cada hoja de contenido                                |
 
 No se escribe copy de estas pantallas en los `.tsx`.
 
@@ -32,10 +32,10 @@ Dentro de una definición, un paso o una respuesta se puede enlazar otra entrada
 
 ## Glosario en las hojas
 
-`SHEET_GLOSSARY_TERMS` (`src/modules/help/constants/sheet-terms.ts`) relaciona la clave de una hoja de Finanzas con los slugs que explica. El header de esa hoja muestra «?» y la hoja anidada lista solo esas definiciones; «Preguntar al agente» abre el overlay con el contexto de la hoja. Una hoja sin entrada conserva el icono del agente.
+`SHEET_GLOSSARY_TERMS` (`src/modules/help/constants/sheet-terms.ts`) relaciona la clave de una hoja de contenido con los slugs que explica. El header de esa hoja muestra «?» y la hoja anidada lista solo esas definiciones; «Preguntar al agente» abre el overlay con el contexto de la hoja. Una hoja sin entrada conserva el icono del agente.
 
 El mapa no crea términos: cada slug debe existir en `HELP_TERMS`. `sheet-glossary.spec.ts` falla si un slug no existe o si se repite un término.
 
 ## Alcance del contenido
 
-El glosario cubre los conceptos que aparecen en pantalla, no todo el modelo interno. Las guías explican flujos que ya existen en Finanzas y en Ajustes; si un flujo cambia, se actualiza el texto en el mismo cambio de código.
+El glosario cubre los conceptos que aparecen en pantalla, no todo el modelo interno. Las guías explican flujos que ya existen en Finanzas y en Ajustes; si un flujo cambia, se actualiza el texto en el mismo cambio de código. Las hojas que no tienen conceptos propios no entran al mapa: filtros, pickers y hojas de solo acciones conservan el icono del agente o no llevan ayuda.

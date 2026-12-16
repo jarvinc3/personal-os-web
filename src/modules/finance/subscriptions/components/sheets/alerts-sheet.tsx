@@ -123,7 +123,7 @@ export function AlertsSheet({
       <DrawerContent>
         <SheetHeader
           title="Alertas"
-          description="Subidas de precio, cobros que no cuadran y avisos de renovación"
+          description="Subidas de precio y cobros que no cuadran."
           actions={
             <>
               <SheetHelpAction

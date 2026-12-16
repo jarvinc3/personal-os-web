@@ -2,7 +2,8 @@
 
 import { CardDetailContent } from "@/src/modules/finance/cards/components/card-detail-content"
 import { CardDetailHero } from "@/src/modules/finance/cards/components/card-detail-hero"
-import { CardDetailOptions } from "@/src/modules/finance/cards/components/card-detail-options"
+import { CARD_DELETE_DESCRIPTION } from "@/src/modules/finance/cards/hooks/use-card-removal"
+import { CardDetailOptions } from "@/src/modules/finance/cards/components/card-detail-options-sheet"
 import { CardDetailSheets } from "@/src/modules/finance/cards/components/card-detail-sheets"
 import { useCardDetail } from "@/src/modules/finance/cards/hooks/use-card-detail"
 import { useCardDetailSheets } from "@/src/modules/finance/cards/hooks/use-card-detail-sheets"
@@ -18,9 +19,6 @@ import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
 import { MoreVerticalIcon, CreditCardIcon } from "lucide-react"
 import { usePathname, useRouter } from "next/navigation"
-
-const DELETE_DESCRIPTION =
-  "Se eliminan sus movimientos y sus estados de cuenta. No se puede deshacer."
 
 type CardDetailScreenProps = {
   cardId: string
@@ -140,7 +138,7 @@ function CardDetailScreenBody({ cardId }: CardDetailScreenProps) {
       />
       <RecordRemovalDialogs
         {...removal.dialogs}
-        deleteDescription={DELETE_DESCRIPTION}
+        deleteDescription={CARD_DELETE_DESCRIPTION}
       />
       <CardDetailSheets
         card={card}
