@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.125.3] - 2026-12-15
+
+### Corregido
+
+- La tarjeta de confirmación del agente avisa que pagar la próxima cuota de un préstamo, prepagar capital o registrar el pago de un cobro no se puede deshacer, aunque el back todavía no envíe vista previa.
+
 ## [0.125.1] - 2026-12-15
 
 ### Cambiado

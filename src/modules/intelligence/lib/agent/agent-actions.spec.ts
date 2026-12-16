@@ -314,6 +314,47 @@ describe("readAgentActionView", () => {
     assert.equal(readAgentActionView({ ...DELETE_ACTION, preview: null }), null)
     assert.equal(readAgentActionView({ ...DELETE_ACTION, preview: [] }), null)
   })
+
+  it("avisa que las acciones irreversibles de planificación no se pueden deshacer", () => {
+    for (const actionType of [
+      "finance_loan_pay_installment",
+      "finance_loan_prepay",
+      "finance_receivable_payment_record",
+    ]) {
+      const view = readAgentActionView({
+        ...DELETE_ACTION,
+        actionType,
+        targetModule: "finance",
+        preview: null,
+      })
+
+      assert.ok(view, `falta la tarjeta de ${actionType}`)
+      assert.equal(view.kind, "irreversible")
+      assert.equal(view.targetModule, "finance")
+      assert.equal(
+        view.warning,
+        "Esta acción no se puede deshacer, así que no habrá botón para revertirla."
+      )
+    }
+  })
+
+  it("no avisa irreversible en las acciones reversibles de metas", () => {
+    for (const actionType of [
+      "finance_savings_goal_create",
+      "finance_savings_goal_update",
+      "finance_savings_goal_allocate",
+    ]) {
+      assert.equal(
+        readAgentActionView({
+          ...DELETE_ACTION,
+          actionType,
+          targetModule: "finance",
+          preview: null,
+        }),
+        null
+      )
+    }
+  })
 })
 
 describe("readActionPreview", () => {

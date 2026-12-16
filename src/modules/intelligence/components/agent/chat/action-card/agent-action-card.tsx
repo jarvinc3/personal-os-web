@@ -20,6 +20,7 @@ import { useAgentProposal } from "@/src/modules/intelligence/hooks/agent/use-age
 import { AgentActionAmounts } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-amounts"
 import { AgentActionCardHeader } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-card-header"
 import { AgentActionDecision } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-decision"
+import { AgentActionIrreversibleNotice } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-irreversible-notice"
 import { AgentActionPreviewBlock } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-preview-block"
 import { AgentActionStateNotice } from "@/src/modules/intelligence/components/agent/chat/action-card/agent-action-state-notice"
 import {
@@ -186,6 +187,18 @@ function cardModel({
     }
   }
 
+  if (action.kind === "irreversible") {
+    return {
+      ...common,
+      icon: TriangleAlertIcon,
+      title: agentModuleLabel(action.targetModule),
+      subtitle: "Requiere tu confirmación",
+      appliedText: "La propuesta se aplicó.",
+      cancelledText: "Propuesta descartada. No se aplicó nada.",
+      offersExport: false,
+    }
+  }
+
   const currentPreview = preview ?? action.preview
   return {
     ...common,
@@ -242,12 +255,14 @@ export function AgentActionCard({
               "El agente propone ajustar el tope de esta categoría. Confirma para aplicarlo."}
           </p>
         </>
-      ) : (
+      ) : action.kind === "preview" ? (
         <AgentActionPreviewBlock
           preview={proposal.preview ?? action.preview}
           changed={proposal.changed && state === "pending"}
           offersExport={model.offersExport}
         />
+      ) : (
+        <AgentActionIrreversibleNotice warning={action.warning} />
       )}
 
       <AgentActionSource source={action.source} />

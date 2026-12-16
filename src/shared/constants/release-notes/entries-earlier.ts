@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.16",
+    highlights: [
+      "Sin cambios visibles: esta versión parte en bloques más pequeños los componentes de Inteligencia y los del armazón de la app.",
+    ],
+  },
+  {
     version: "0.100.15",
     highlights: [
       "Sin cambios visibles: esta versión agrupa por tema la lógica y los componentes de Inteligencia, Finanzas, Ajustes y Galerías, y ordena los tipos y las pruebas.",
@@ -281,19 +287,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "En Productos, la gráfica ya no se rompe con saldos negativos: lo que tienes va a un lado y lo que debes al otro, cada grupo con su porcentaje.",
       "El centro sigue mostrando el patrimonio neto con su signo, y si todo está en cero aparece un estado vacío.",
-    ],
-  },
-  {
-    version: "0.51.0",
-    highlights: [
-      "La lista de Apps ya no dice Activo antes de tiempo: mientras el interruptor está encendido sin guardar, esa app aparece como «Pendiente de guardar».",
-      "El botón Guardar se destaca mientras falta guardar y, si sales del panel, la app pide confirmación antes de descartar el cambio.",
-    ],
-  },
-  {
-    version: "0.50.1",
-    highlights: [
-      "Si los datos de un cobro llegan rotos, los totales de Cobros avisan en vez de mostrar una cifra inventada.",
     ],
   },
 ]

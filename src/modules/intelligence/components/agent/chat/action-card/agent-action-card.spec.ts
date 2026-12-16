@@ -516,3 +516,27 @@ describe("AgentActionCard de presupuesto", () => {
     })
   })
 })
+
+describe("AgentActionCard irreversible sin vista previa", () => {
+  it("muestra el aviso antes de confirmar y conserva los botones", async () => {
+    const view = readAgentActionView({
+      ...ACTION,
+      actionType: "finance_loan_pay_installment",
+      targetModule: "finance",
+      preview: null,
+      payload: { loanId: "loan-1", amount: "8500.00" },
+    })
+    assert.ok(view)
+    await mountCard(view, async () => new Response(null, { status: 500 }))
+
+    await dom.waitForScreen(() => {
+      const text = dom.container.textContent ?? ""
+      assert.match(text, /Finanzas/)
+      assert.match(text, /Requiere tu confirmación/)
+      assert.ok(text.indexOf(IRREVERSIBLE) < text.indexOf("Aplicar"))
+      assert.ok(buttonByText("Aplicar"))
+      assert.ok(buttonByText("Descartar propuesta"))
+      assert.equal(linkByText("Exportar conocimiento"), null)
+    })
+  })
+})
