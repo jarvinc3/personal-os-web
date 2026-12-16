@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.132.0",
+    highlights: [
+      "Las sugerencias del agente ahora aparecen también en escritorio y en todas las vistas principales de la app, como Inicio, Ayuda, Notificaciones o Inteligencia.",
+      "No se muestran en formularios, Ajustes ni la administración de Inteligencia, y desaparecen mientras el chat, una hoja o un selector están abiertos.",
+    ],
+  },
+  {
     version: "0.131.0",
     highlights: [
       "En Movimientos, Comercios, Categorías, Suscripciones, cobros detectados y la Papelera, mantén presionada una fila o pide su menú para ver sus acciones; deslizarla revela sus acciones rápidas.",
@@ -287,12 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.104.1",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
-    ],
-  },
-  {
-    version: "0.104.0",
-    highlights: [
-      "El agente ahora recuerda lo que le confirmas: cuando propone guardar un dato en el chat, dos botones te dejan guardarlo o descartarlo, y en Ajustes → Agente e IA ves lo que sabe de ti, agrupado por app, con editar y borrar cuando quieras.",
     ],
   },
 ]

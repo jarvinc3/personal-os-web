@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.54.1",
+    highlights: [
+      "Sin cambios visibles: el Centro de ayuda queda igual por dentro, con los enlaces y la búsqueda más ordenados.",
+    ],
+  },
+  {
     version: "0.54.0",
     highlights: [
       "Nuevo Centro de ayuda en Ajustes → Ayuda: glosario con buscador, guías paso a paso y preguntas frecuentes.",
@@ -288,12 +294,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.42.3",
     highlights: [
       "Sin cambios visibles: actualización interna de dependencias.",
-    ],
-  },
-  {
-    version: "0.42.2",
-    highlights: [
-      "Sin cambios visibles: limpieza interna de dependencias y del icono del navegador.",
     ],
   },
 ]
