@@ -13,6 +13,12 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [Se
 - Las cabeceras de las hojas muestran una línea corta o ninguna; la explicación larga vive en su glosario y las advertencias de acciones irreversibles o que afectan totales siguen junto al campo o botón. Se ajustaron las descripciones de Finanzas, Ajustes, Inteligencia, Keep Awake, Notificaciones, Auth, Ayuda y la galería.
 - La hoja de cuenta de Ajustes usa la clave `profile-account-sheet` en vez de `account-sheet` para no abrir los términos de la cuenta de Finanzas; el enlace viejo de Ajustes redirige a la clave nueva.
 
+## [0.127.0] - 2026-12-15
+
+### Agregado
+
+- Las tarjetas de institución de Productos y las filas de cuenta y tarjeta del detalle de institución abren su menú de acciones al mantener presionadas o con clic derecho, con las mismas acciones y en el mismo orden que el menú de tres puntos de su detalle. Las cuentas y tarjetas también se deslizan: Ajustar saldo y Archivar en cuentas; Pagar tarjeta y Archivar en tarjetas de crédito (Archivar en débito). Archivar se ejecuta al momento y ofrece Deshacer; Eliminar pide confirmación; las demás acciones abren su hoja en la misma pantalla.
+
 ## [0.126.0] - 2026-12-15
 
 ### Agregado
