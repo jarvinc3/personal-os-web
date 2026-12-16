@@ -9946,7 +9946,7 @@
   "info": {
     "title": "Personal OS API",
     "description": "Personal OS backend endpoints, including auth, core modules, and AI.",
-    "version": "0.135.21",
+    "version": "0.135.22",
     "contact": {}
   },
   "tags": [
@@ -14868,6 +14868,7 @@
           },
           "action": {
             "nullable": true,
+            "description": "Propuesta confirmable que ejecuta el chip al elegirla; en Planificación la trae el chip del tope y las demás van null",
             "type": "object",
             "allOf": [
               {
