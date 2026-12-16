@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.0] - 2026-12-16
+
+### Agregado
+
+- La fila de sugerencias del agente aparece en todas las vistas principales, en móvil y en escritorio, salvo los formularios de alta y edición, el paso a paso de aprobar una propuesta, Ajustes y la administración de Inteligencia. En escritorio vive en un pie del shell que no tapa el contenido; en móvil conserva su lugar sobre el tab bar o el borde inferior y se oculta mientras el chat, una hoja o un selector están abiertos.
+
 ## [0.133.0] - 2026-12-16
 
 ### Cambiado

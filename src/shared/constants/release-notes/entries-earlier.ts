@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.107.0",
+    highlights: [
+      "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
+    ],
+  },
+  {
     version: "0.104.1",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la tarjeta con la que el agente guarda un dato y devuelve el CI a verde.",
@@ -286,15 +292,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Al registrar un gasto, si te pasas del presupuesto de su categoría, la app te dice cuánto queda de exceso y te deja decidir si lo guardas igual.",
       "Movimientos muestra los compromisos que ya conoces, como la próxima cuota de un préstamo o el próximo cobro de una suscripción, marcados como programados y sin cambiar los totales.",
       "Si tienes cuentas o suscripciones en varias monedas, los totales de Productos y Suscripciones se muestran por moneda, sin convertir todo a una sola cifra.",
-    ],
-  },
-  {
-    version: "0.55.0",
-    highlights: [
-      "El patrimonio ahora tiene su propia vista: toca la cifra del balance en Productos para ver cuánto tienes disponible, cuánto te deben y qué debes, separado por moneda.",
-      "Los cobros pendientes suman al patrimonio; los vencidos hace más de 90 días se muestran aparte como dudosos y no suman.",
-      "Los avisos de descuadre y de productos sin conciliar ahora son dos indicadores con su lista y sus acciones, en vez de tarjetas rojas.",
-      "Los botones de ayuda de esos avisos abren el glosario del Centro de ayuda.",
     ],
   },
 ]

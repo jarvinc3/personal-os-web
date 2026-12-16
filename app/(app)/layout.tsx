@@ -46,7 +46,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               <AppHeader />
               <main
                 ref={mainRef}
-                className="scrollbar-hide min-h-0 flex-1 overflow-auto"
+                className="scrollbar-hide min-h-0 flex-1 overflow-auto max-md:pb-[var(--view-suggestions-offset,0px)]"
               >
                 <ResetMainScroll scrollerRef={mainRef} />
                 <KeepAwakeProvider>
@@ -59,12 +59,12 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   {children}
                 </KeepAwakeProvider>
               </main>
+              <Suspense fallback={null}>
+                <AgentChatHost />
+              </Suspense>
             </SidebarInset>
           </HeaderProvider>
         </SidebarProvider>
-        <Suspense fallback={null}>
-          <AgentChatHost />
-        </Suspense>
       </AgentChatLauncherProvider>
     </TabBarVisibilityProvider>
   )

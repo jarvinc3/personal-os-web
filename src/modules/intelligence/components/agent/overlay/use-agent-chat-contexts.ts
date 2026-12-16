@@ -15,6 +15,7 @@ import {
   buildViewSuggestionScope,
   viewSuggestionScopeKey,
 } from "@/src/modules/intelligence/lib/suggestions/view-suggestions"
+import { shouldShowViewSuggestions } from "@/src/modules/intelligence/lib/suggestions/view-suggestions-visibility"
 import { useTabBarVisible } from "@/src/shared/context/tab-bar-context"
 import {
   SHEET_ID_QUERY_KEY,
@@ -49,7 +50,7 @@ export function useAgentChatContexts() {
     [pathname, searchParams]
   )
   const showSuggestionsBar =
-    tabBarVisible &&
+    shouldShowViewSuggestions(pathname) &&
     searchParams.get(SHEET_QUERY_KEY) === null &&
     searchParams.get(SHEET_PICKER_QUERY_KEY) === null
 
@@ -59,6 +60,7 @@ export function useAgentChatContexts() {
     suggestionScope,
     suggestionScopeKey: viewSuggestionScopeKey(suggestionScope),
     showSuggestionsBar,
+    tabBarVisible,
     suggestionId: searchParams.get(AGENT_CHAT_SUGGESTION_PARAM),
   }
 }

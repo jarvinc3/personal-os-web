@@ -140,9 +140,11 @@ after(async () => {
 function renderBar({
   scope,
   api,
+  aboveTabBar,
 }: {
   scope: ViewSuggestionScope
   api: SuggestionsApi
+  aboveTabBar?: boolean
 }) {
   globalThis.fetch = api.serve as typeof fetch
   queryClient.removeQueries()
@@ -151,8 +153,18 @@ function renderBar({
     createElement(
       QueryClientProvider,
       { client: queryClient },
-      createElement(ViewSuggestionsBar, { scope, onSelect: () => {} })
+      createElement(ViewSuggestionsBar, {
+        scope,
+        aboveTabBar,
+        onSelect: () => {},
+      })
     )
+  )
+}
+
+function barContainer(): HTMLElement | null {
+  return dom.container.querySelector<HTMLElement>(
+    '[data-slot="view-suggestions-bar"]'
   )
 }
 
@@ -248,6 +260,41 @@ describe("ViewSuggestionsBar", () => {
         url.includes("/intelligence/view-suggestions?")
       )
     )
+  })
+
+  it("flota sobre el tab bar en móvil y pasa a un pie del shell en escritorio", async () => {
+    await renderBar({
+      scope: { route: "/finance/transactions" },
+      api: createSuggestionsApi(),
+      aboveTabBar: true,
+    })
+    await dom.waitForScreen(() => {
+      assert.equal(dismissButtons().length, SUGGESTIONS.length)
+    })
+
+    assert.equal(barContainer()?.dataset.placement, "above-tab-bar")
+    assert.match(
+      barContainer()?.className ?? "",
+      /bottom-\[calc\(3\.5rem\+max\(0\.75rem,env\(safe-area-inset-bottom\)\)\)\]/
+    )
+    assert.match(barContainer()?.className ?? "", /md:static/)
+  })
+
+  it("en una vista sin tab bar queda al borde inferior en móvil", async () => {
+    await renderBar({
+      scope: { route: "/home" },
+      api: createSuggestionsApi(),
+    })
+    await dom.waitForScreen(() => {
+      assert.equal(dismissButtons().length, SUGGESTIONS.length)
+    })
+
+    assert.equal(barContainer()?.dataset.placement, "bottom")
+    assert.match(
+      barContainer()?.className ?? "",
+      /bottom-\[max\(0\.75rem,env\(safe-area-inset-bottom\)\)\]/
+    )
+    assert.match(barContainer()?.className ?? "", /md:static/)
   })
 
   it("no deja hueco reservado cuando la vista no trae sugerencias", async () => {
