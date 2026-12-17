@@ -13,13 +13,15 @@ import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 
 type TransactionDetailHeaderOptions = {
   transaction: FinanceTransaction | undefined
-  onOpenOptions: () => void
+  setOpenOptions: (open: boolean) => void
 }
 
 export function useTransactionDetailHeader({
   transaction,
-  onOpenOptions,
+  setOpenOptions,
 }: TransactionDetailHeaderOptions) {
+  // El setter de la hoja llega estable: una acción nueva en cada render
+  // reescribe el estado del encabezado y React corta la vista por bucle (#779).
   const headerActions = useMemo(
     () => (
       <Button
@@ -27,27 +29,28 @@ export function useTransactionDetailHeader({
         size="icon"
         className="size-9 rounded-full"
         aria-label="Opciones del movimiento"
-        onClick={onOpenOptions}
+        onClick={() => setOpenOptions(true)}
       >
         <MoreVerticalIcon className="size-4.5" />
       </Button>
     ),
-    [onOpenOptions]
+    [setOpenOptions]
   )
 
   const handleBack = useBackTo(APP_ROUTES.app.financeTransactions)
+  const title =
+    transaction && isTransferTransaction(transaction)
+      ? "Transferencia"
+      : "Movimiento"
 
   usePageHeader(
     {
       variant: "secondary",
-      title:
-        transaction && isTransferTransaction(transaction)
-          ? "Transferencia"
-          : "Movimiento",
+      title,
       onBack: handleBack,
       actions: headerActions,
       accentColor: ACCENT_FALLBACK_COLOR,
     },
-    [handleBack, transaction, headerActions]
+    [handleBack, title, headerActions]
   )
 }
