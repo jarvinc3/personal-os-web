@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { buildBudgetDetailOptions } from "./budget-detail-options.ts"
+import {
+  buildBudgetDetailOptions,
+  buildBudgetDetailScreenActions,
+} from "./budget-detail-options.ts"
 
 describe("buildBudgetDetailOptions", () => {
   it("ofrece editar y eliminar, en ese orden", () => {
@@ -39,5 +42,20 @@ describe("buildBudgetDetailOptions", () => {
       options.find((option) => option.id === "delete")?.disabled,
       true
     )
+  })
+})
+
+describe("buildBudgetDetailScreenActions", () => {
+  it("abre la hoja de edición y pide confirmación para eliminar", () => {
+    const calls: string[] = []
+    const actions = buildBudgetDetailScreenActions({
+      openBudgetSheet: () => calls.push("edit"),
+      requestDelete: () => calls.push("delete"),
+    })
+
+    actions.onEdit()
+    actions.onDelete()
+
+    assert.deepEqual(calls, ["edit", "delete"])
   })
 })

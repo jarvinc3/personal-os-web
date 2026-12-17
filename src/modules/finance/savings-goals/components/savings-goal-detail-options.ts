@@ -16,6 +16,25 @@ export type SavingsGoalDetailOptionsInput = {
   actions: SavingsGoalDetailOptionActions
 }
 
+export function buildSavingsGoalDetailScreenActions({
+  openGoal,
+  openContribution,
+  openWithdrawal,
+  requestDelete,
+}: {
+  openGoal: () => void
+  openContribution: () => void
+  openWithdrawal: () => void
+  requestDelete: () => void
+}): SavingsGoalDetailOptionActions {
+  return {
+    onAddContribution: openContribution,
+    onWithdraw: openWithdrawal,
+    onEdit: openGoal,
+    onDelete: requestDelete,
+  }
+}
+
 export function buildSavingsGoalDetailOptions({
   busy,
   actions,

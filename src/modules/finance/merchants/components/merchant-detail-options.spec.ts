@@ -3,7 +3,10 @@ import { describe, it } from "node:test"
 
 import { PencilIcon, Trash2Icon } from "lucide-react"
 
-import { buildMerchantDetailOptions } from "./merchant-detail-options.ts"
+import {
+  buildMerchantDetailOptions,
+  buildMerchantDetailScreenActions,
+} from "./merchant-detail-options.ts"
 
 function build(busy = false) {
   return buildMerchantDetailOptions({
@@ -49,6 +52,21 @@ describe("buildMerchantDetailOptions", () => {
     for (const option of options) {
       option.onPress()
     }
+
+    assert.deepEqual(calls, ["edit", "delete"])
+  })
+})
+
+describe("buildMerchantDetailScreenActions", () => {
+  it("abre la edición y pide confirmación para eliminar", () => {
+    const calls: string[] = []
+    const actions = buildMerchantDetailScreenActions({
+      openEdit: () => calls.push("edit"),
+      requestDelete: () => calls.push("delete"),
+    })
+
+    actions.onEdit()
+    actions.onDelete()
 
     assert.deepEqual(calls, ["edit", "delete"])
   })

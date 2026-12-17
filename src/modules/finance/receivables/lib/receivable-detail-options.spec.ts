@@ -2,7 +2,10 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
-import { buildReceivableDetailOptions } from "./receivable-detail-options.ts"
+import {
+  buildReceivableDetailOptions,
+  buildReceivableDetailScreenActions,
+} from "./receivable-detail-options.ts"
 
 function receivable(
   overrides: Partial<FinanceReceivable> = {}
@@ -79,5 +82,24 @@ describe("buildReceivableDetailOptions", () => {
       writtenOff.find((option) => option.id === "write-off")?.disabled,
       true
     )
+  })
+})
+
+describe("buildReceivableDetailScreenActions", () => {
+  it("abre la hoja de edición sin tocar las demás acciones", () => {
+    const calls: string[] = []
+    const actions = buildReceivableDetailScreenActions({
+      openForm: () => calls.push("edit"),
+      onCancel: () => calls.push("cancel"),
+      onWriteOff: () => calls.push("write-off"),
+      requestDelete: () => calls.push("delete"),
+    })
+
+    actions.onEdit()
+    actions.onCancel()
+    actions.onWriteOff()
+    actions.onDelete()
+
+    assert.deepEqual(calls, ["edit", "cancel", "write-off", "delete"])
   })
 })

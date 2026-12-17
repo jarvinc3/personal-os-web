@@ -4,6 +4,7 @@ import { SavingsGoalContributionDeleteDialog } from "@/src/modules/finance/savin
 import { SavingsGoalContributionSheet } from "@/src/modules/finance/savings-goals/components/savings-goal-contribution-sheet"
 import {
   buildSavingsGoalDetailOptions,
+  buildSavingsGoalDetailScreenActions,
   SAVINGS_GOAL_DELETE_DESCRIPTION,
 } from "@/src/modules/finance/savings-goals/components/savings-goal-detail-options"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals/components/savings-goal-sheet"
@@ -85,21 +86,12 @@ export function SavingsGoalDetailOverlays({
         description={goal.name}
         options={buildSavingsGoalDetailOptions({
           busy: actions.deletePending,
-          actions: {
-            onAddContribution: () => {
-              sheets.options.setOpen(false)
-              sheets.contribution.setOpen(true)
-            },
-            onWithdraw: () => {
-              sheets.options.setOpen(false)
-              sheets.withdrawal.setOpen(true)
-            },
-            onEdit: () => {
-              sheets.options.setOpen(false)
-              sheets.goal.setOpen(true)
-            },
-            onDelete: actions.requestGoalDelete,
-          },
+          actions: buildSavingsGoalDetailScreenActions({
+            openGoal: () => sheets.goal.setOpen(true),
+            openContribution: () => sheets.contribution.setOpen(true),
+            openWithdrawal: () => sheets.withdrawal.setOpen(true),
+            requestDelete: actions.requestGoalDelete,
+          }),
         })}
       />
 

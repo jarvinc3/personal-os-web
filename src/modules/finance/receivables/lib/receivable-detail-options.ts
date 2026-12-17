@@ -17,6 +17,25 @@ export type ReceivableOptionActions = {
   onDelete: () => void
 }
 
+export function buildReceivableDetailScreenActions({
+  openForm,
+  onCancel,
+  onWriteOff,
+  requestDelete,
+}: {
+  openForm: () => void
+  onCancel: ReceivableOptionActions["onCancel"]
+  onWriteOff: ReceivableOptionActions["onWriteOff"]
+  requestDelete: () => void
+}): ReceivableOptionActions {
+  return {
+    onEdit: openForm,
+    onCancel,
+    onWriteOff,
+    onDelete: requestDelete,
+  }
+}
+
 export type ReceivableDetailOptionsInput = {
   receivable: FinanceReceivable
   actions: ReceivableOptionActions

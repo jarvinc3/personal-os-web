@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { buildLoanDetailOptions } from "./loan-detail-options.ts"
+import {
+  buildLoanDetailOptions,
+  buildLoanInstallmentPaymentAction,
+} from "./loan-detail-options.ts"
 
 function actionsOf() {
   const calls: string[] = []
@@ -56,5 +59,20 @@ describe("buildLoanDetailOptions", () => {
       options.find((option) => option.id === "archive")?.disabled,
       true
     )
+  })
+})
+
+describe("buildLoanInstallmentPaymentAction", () => {
+  it("abre la hoja de pago desde la cuota", () => {
+    let opened = 0
+    const open = buildLoanInstallmentPaymentAction({
+      openPayment: () => {
+        opened += 1
+      },
+    })
+
+    open()
+
+    assert.equal(opened, 1)
   })
 })

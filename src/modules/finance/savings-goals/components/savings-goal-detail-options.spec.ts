@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { buildSavingsGoalDetailOptions } from "./savings-goal-detail-options.ts"
+import {
+  buildSavingsGoalDetailOptions,
+  buildSavingsGoalDetailScreenActions,
+} from "./savings-goal-detail-options.ts"
 
 function actionsOf() {
   const calls: string[] = []
@@ -52,5 +55,24 @@ describe("buildSavingsGoalDetailOptions", () => {
       options.find((option) => option.id === "delete")?.disabled,
       true
     )
+  })
+})
+
+describe("buildSavingsGoalDetailScreenActions", () => {
+  it("abre cada hoja de destino sin cerrar la de opciones", () => {
+    const calls: string[] = []
+    const actions = buildSavingsGoalDetailScreenActions({
+      openGoal: () => calls.push("goal"),
+      openContribution: () => calls.push("contribution"),
+      openWithdrawal: () => calls.push("withdrawal"),
+      requestDelete: () => calls.push("delete"),
+    })
+
+    actions.onAddContribution()
+    actions.onWithdraw()
+    actions.onEdit()
+    actions.onDelete()
+
+    assert.deepEqual(calls, ["contribution", "withdrawal", "goal", "delete"])
   })
 })
