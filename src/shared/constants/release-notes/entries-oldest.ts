@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.44.0",
+    highlights: [
+      "Al editar una cuenta, el número ya no aparece completo: ves solo los últimos 4 dígitos. Déjalo vacío para conservarlo o escribe uno nuevo para cambiarlo.",
+    ],
+  },
+  {
+    version: "0.43.2",
+    highlights: [
+      "Sin cambios visibles: ajustes internos de la sesión y la navegación.",
+    ],
+  },
+  {
     version: "0.43.1",
     highlights: [
       "Agenda, Proyectos y Salud ya muestran su pantalla de «en camino» con acceso a sus ajustes.",

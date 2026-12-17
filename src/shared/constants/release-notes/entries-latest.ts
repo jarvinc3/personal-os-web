@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.134.4",
+    highlights: [
+      "Tocar una tarjeta de institución en Productos abre su detalle sin mandar a la pantalla de error.",
+      "Las acciones de editar en presupuestos, metas de ahorro, cobros y comercios, y la de pagar una cuota de préstamo, abren su formulario desde el detalle sin cerrar primero el menú de opciones.",
+    ],
+  },
+  {
     version: "0.134.3",
     highlights: [
       "Editar una institución ya abre bien, tenga o no logo guardado, y muestra sus datos actuales sin el error «Algo salió mal».",
@@ -289,12 +296,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.112.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",
-    ],
-  },
-  {
-    version: "0.110.3",
-    highlights: [
-      "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
     ],
   },
 ]
