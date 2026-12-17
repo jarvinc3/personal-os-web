@@ -78,5 +78,11 @@ function InstitutionEditScreenBody({
     )
   }
 
-  return <InstitutionForm institution={institution} onDone={handleBack} />
+  return (
+    <InstitutionForm
+      key={institution.id}
+      institution={institution}
+      onDone={handleBack}
+    />
+  )
 }

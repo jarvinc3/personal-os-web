@@ -16,6 +16,8 @@ import { CountryPickerSheet } from "@/src/modules/finance/shared/components/pick
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 import { FormShell } from "@/src/shared/components/forms/form-shell"
 
+const NO_PREFILL: Partial<InstitutionFormValues> = {}
+
 type InstitutionFormProps = {
   institution?: FinanceInstitution | null
   /** Valores del correo para el alta desde una propuesta. */
@@ -33,7 +35,7 @@ type InstitutionFormProps = {
 
 export function InstitutionForm({
   institution = null,
-  prefill = {},
+  prefill = NO_PREFILL,
   startAtForm = false,
   onCreated,
   onDone,

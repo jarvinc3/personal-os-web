@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import type { FormEventHandler } from "react"
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 
 import {
@@ -87,13 +87,6 @@ export function useInstitutionEditor({
     values: { name, color, country, type, domain },
     display,
   })
-
-  useEffect(() => {
-    if (!isEdit) {
-      return
-    }
-    reset(toInstitutionFormValues(institution, prefill))
-  }, [isEdit, institution, prefill, reset])
 
   function fillFromCatalog(entry: InstitutionCatalogEntry) {
     reset(catalogEntryFormValues(entry))
