@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.56.0",
+    highlights: [
+      "Al registrar un gasto, si te pasas del presupuesto de su categoría, la app te dice cuánto queda de exceso y te deja decidir si lo guardas igual.",
+      "Movimientos muestra los compromisos que ya conoces, como la próxima cuota de un préstamo o el próximo cobro de una suscripción, marcados como programados y sin cambiar los totales.",
+      "Si tienes cuentas o suscripciones en varias monedas, los totales de Productos y Suscripciones se muestran por moneda, sin convertir todo a una sola cifra.",
+    ],
+  },
+  {
     version: "0.55.0",
     highlights: [
       "El patrimonio ahora tiene su propia vista: toca la cifra del balance en Productos para ver cuánto tienes disponible, cuánto te deben y qué debes, separado por moneda.",
@@ -282,13 +290,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.43.2",
     highlights: [
       "Sin cambios visibles: ajustes internos de la sesión y la navegación.",
-    ],
-  },
-  {
-    version: "0.43.1",
-    highlights: [
-      "Agenda, Proyectos y Salud ya muestran su pantalla de «en camino» con acceso a sus ajustes.",
-      "Sin cambios visibles en el resto: mejoras internas para que la app abra y navegue más rápido.",
     ],
   },
 ]

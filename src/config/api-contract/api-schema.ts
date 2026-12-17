@@ -793,6 +793,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/intelligence/admin/signals/replay": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reintenta señales de correo atascadas en ai.signal.routed DEAD (solo ADMIN) */
+        post: operations["AiSignalReplayController_replay"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/intelligence/conversations": {
         parameters: {
             query?: never;
@@ -4313,6 +4330,75 @@ export type components = {
         };
         AiSignalListResponseDto: {
             data: components["schemas"]["AiSignalResponseDto"][];
+        };
+        ReplayRoutedSignalsDto: {
+            /**
+             * @description Con true no escribe: solo cuenta eventos DEAD y señales ROUTED que se recuperarían
+             * @default true
+             */
+            dryRun: boolean;
+            /** @description Limita el replay a las señales de este usuario */
+            userId?: string;
+            /**
+             * @description Primer instante UTC de detección de la señal (ISO 8601); inclusivo
+             * @example 2026-11-01T00:00:00.000Z
+             */
+            from?: string;
+            /**
+             * @description Último instante UTC de detección de la señal (ISO 8601); inclusivo
+             * @example 2026-11-30T23:59:59.999Z
+             */
+            to?: string;
+            /**
+             * @description Señales por corrida cuando se selecciona por usuario y fechas. Se ignora si vienen signalIds
+             * @default 20
+             */
+            limit: number;
+            /** @description Lote explícito de señalIds para repetir o verificar un replay; admite señales ya consumidas para informarlas como duplicadas */
+            signalIds?: string[];
+        };
+        AiSignalReplayFiltersDto: {
+            userId?: string | null;
+            /** Format: date-time */
+            from?: string | null;
+            /** Format: date-time */
+            to?: string | null;
+            limit: number;
+            signalIds?: string[] | null;
+        };
+        AiSignalReplayCountsDto: {
+            /** @description Eventos ai.signal.routed DEAD asociados a las señales */
+            events: number;
+            /** @description Señales incluidas en la corrida (en dry-run, recuperables) */
+            signals: number;
+            /** @description Resultado APPLIED del consumidor */
+            imported: number;
+            /** @description Resultado ALREADY_APPLIED o señal ya consumida */
+            duplicate: number;
+            /** @description Resultado REVIEW_REQUIRED; no crea movimiento */
+            reviewRequired: number;
+            /** @description Resultado REJECTED o señal no ruteable */
+            skipped: number;
+            /** @description Señales que fallaron al reentregarse */
+            errors: number;
+        };
+        AiSignalReplayItemDto: {
+            signalId: string;
+            userId: string;
+            /** @description Evento DEAD asociado (el primero si hubiera más de uno) */
+            eventId?: string | null;
+            /** @enum {string} */
+            status: "CANDIDATE" | "IMPORTED" | "DUPLICATE" | "REVIEW_REQUIRED" | "SKIPPED" | "ERROR";
+            outcome?: string | null;
+            reason?: string | null;
+            transactionId?: string | null;
+            error?: string | null;
+        };
+        AiSignalReplayResponseDto: {
+            dryRun: boolean;
+            filters: components["schemas"]["AiSignalReplayFiltersDto"];
+            counts: components["schemas"]["AiSignalReplayCountsDto"];
+            results: components["schemas"]["AiSignalReplayItemDto"][];
         };
         AiInvocationEntityRefDto: {
             /** @enum {string} */
@@ -8299,6 +8385,43 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AiSignalResponseDto"];
                 };
+            };
+        };
+    };
+    AiSignalReplayController_replay: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReplayRoutedSignalsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiSignalReplayResponseDto"];
+                };
+            };
+            /** @description Filtros o rango de fechas inválidos */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description El usuario no tiene rol ADMIN */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.108.0",
+    highlights: [
+      "En Ajustes → Agente e IA ves qué datos no usa el agente desde hace seis meses: llevan una etiqueta discreta «Sin usar». Siguen guardados y puedes borrarlos cuando quieras.",
+    ],
+  },
+  {
     version: "0.107.0",
     highlights: [
       "Ajustes → Agente e IA estrena Actividad del agente: ves todo lo que hizo, qué cambió con el antes y el después, de dónde salió y en qué estado quedó. Puedes filtrar por app o por estado y deshacer lo aplicado durante los últimos tres días; cuando no se puede, el botón te dice por qué.",
@@ -284,14 +290,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.56.1",
     highlights: [
       "El detalle de una institución muestra el saldo de cada moneda cuando tiene más de una, y con una sola moneda lo muestra en esa moneda, sin convertir.",
-    ],
-  },
-  {
-    version: "0.56.0",
-    highlights: [
-      "Al registrar un gasto, si te pasas del presupuesto de su categoría, la app te dice cuánto queda de exceso y te deja decidir si lo guardas igual.",
-      "Movimientos muestra los compromisos que ya conoces, como la próxima cuota de un préstamo o el próximo cobro de una suscripción, marcados como programados y sin cambiar los totales.",
-      "Si tienes cuentas o suscripciones en varias monedas, los totales de Productos y Suscripciones se muestran por moneda, sin convertir todo a una sola cifra.",
     ],
   },
 ]

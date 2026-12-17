@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.1] - 2026-12-17
+
+### Cambiado
+
+- El contrato versionado del API sigue al back: agrega la ruta `POST /api/intelligence/admin/signals/replay` y los esquemas `ReplayRoutedSignalsDto`, `AiSignalReplayFiltersDto`, `AiSignalReplayCountsDto`, `AiSignalReplayItemDto` y `AiSignalReplayResponseDto`, con los tipos regenerados en `src/config/api-contract/api-schema.ts`. La app no usa esa ruta de administración, así que no hay cambios visibles (#784).
+
 ## [0.134.0] - 2026-12-16
 
 ### Agregado
