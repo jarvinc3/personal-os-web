@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.2] - 2026-12-17
+
+### Corregido
+
+- El detalle de un movimiento vuelve a abrir sin mostrar «Algo salió mal» ni entrar en un bucle de actualizaciones al cargar la cabecera (#779).
+
 ## [0.134.1] - 2026-12-17
 
 ### Cambiado

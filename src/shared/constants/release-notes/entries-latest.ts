@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.134.2",
+    highlights: [
+      "El detalle de un movimiento abre de nuevo correctamente: al entrar ya no aparece «Algo salió mal» ni se queda cargando sin fin.",
+    ],
+  },
+  {
     version: "0.134.1",
     highlights: [
       "Sin cambios visibles: esta versión sincroniza el contrato del API con el servidor y devuelve el CI a verde.",
@@ -289,12 +295,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.110.0",
     highlights: [
       "Cuando al agente le falta un dato, ahora te lo pregunta en el chat con opciones para elegir sin escribir: cuenta, categoría, monto o fecha. Respondes con una opción o con el campo de siempre, y solo hace falta contestar la pregunta más reciente: si ya seguiste la conversación, queda como registro y no se puede cambiar.",
-    ],
-  },
-  {
-    version: "0.109.0",
-    highlights: [
-      "Cuando el agente propone un cambio que salió de un correo, la tarjeta ahora te dice de qué correo se trata: asunto, remitente y fecha, y al tocarlo abres el mensaje para revisarlo antes de confirmar. Si ese correo ya no está, te lo avisa y la propuesta sigue igual.",
     ],
   },
 ]
