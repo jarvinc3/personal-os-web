@@ -72,7 +72,7 @@ function TransactionDetailScreenBody({
 
   useTransactionDetailHeader({
     transaction: tx,
-    onOpenOptions: () => setOpenOptionsSheet(true),
+    setOpenOptions: setOpenOptionsSheet,
   })
 
   if (detailQuery.isPending) {
