@@ -1,5 +1,6 @@
 "use client"
 
+import { buildMerchantDetailScreenActions } from "@/src/modules/finance/merchants/components/merchant-detail-options"
 import { MerchantDetailOptions } from "@/src/modules/finance/merchants/components/merchant-detail-options-sheet"
 import { MerchantDetailSections } from "@/src/modules/finance/merchants/components/merchant-detail-sections"
 import { MerchantEditSheet } from "@/src/modules/finance/merchants/components/merchant-edit-sheet"
@@ -121,13 +122,10 @@ function MerchantDetailBody({ merchantId }: { merchantId: string }) {
         onOpenChange={optionsSheet.setOpen}
         name={merchant.name}
         busy={removal.busy}
-        actions={{
-          onEdit: () => {
-            optionsSheet.setOpen(false)
-            setEditOpen(true)
-          },
-          onDelete: removal.requestDelete,
-        }}
+        actions={buildMerchantDetailScreenActions({
+          openEdit: () => setEditOpen(true),
+          requestDelete: removal.requestDelete,
+        })}
       />
       <RecordRemovalDialogs
         {...removal.dialogs}

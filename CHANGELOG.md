@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.4] - 2026-12-17
+
+### Corregido
+
+- Tocar una tarjeta de institución en Productos abre su detalle sin caer en la vista de error: la cabecera de la institución ya no entra en un bucle de renders.
+- Las acciones «Editar» de un presupuesto, una meta de ahorro, un cobro y un comercio, y «Pagar cuota» de un préstamo, abren su hoja desde el detalle sin cerrar antes la de opciones; ese doble cambio de ruta impedía que el formulario se abriera.
+
 ## [0.134.3] - 2026-12-17
 
 ### Corregido

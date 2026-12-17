@@ -16,6 +16,7 @@ import { ProductsOverlays } from "@/src/modules/finance/products/components/prod
 import {
   balanceDriftHref,
   reconciliationStatusHref,
+  stackItemHref,
 } from "@/src/modules/finance/products/lib/products-hrefs"
 import { MissingBreakdownNotice } from "@/src/modules/finance/shared/components/layout/missing-breakdown-notice"
 import { useRecalculateBalance } from "@/src/modules/finance/shared/hooks/accounts/use-integrity"
@@ -118,13 +119,7 @@ export function FinanceProductsList({
           isPending={overview.stackPending}
           trend={overview.trend}
           onCreate={() => router.push(APP_ROUTES.app.financeInstitutionNew)}
-          onSelect={(item) => {
-            if (item.kind === "institution") {
-              router.push(APP_ROUTES.app.financeInstitution(item.id))
-              return
-            }
-            router.push(APP_ROUTES.app.financeCashAccount(item.id))
-          }}
+          onSelect={(item) => router.push(stackItemHref(item))}
           rowActionsForItem={rowActions.rowActionsForItem}
         />
       </div>

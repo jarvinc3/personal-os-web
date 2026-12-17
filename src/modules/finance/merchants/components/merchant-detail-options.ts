@@ -1,7 +1,7 @@
 import type { RecordOption } from "@/src/modules/finance/shared/components/record-options-sheet"
 import { PencilIcon, Trash2Icon } from "lucide-react"
 
-type MerchantDetailOptionActions = {
+export type MerchantDetailOptionActions = {
   onEdit: () => void
   onDelete: () => void
 }
@@ -9,6 +9,19 @@ type MerchantDetailOptionActions = {
 type MerchantDetailOptionsInput = {
   busy: boolean
   actions: MerchantDetailOptionActions
+}
+
+export function buildMerchantDetailScreenActions({
+  openEdit,
+  requestDelete,
+}: {
+  openEdit: () => void
+  requestDelete: () => void
+}): MerchantDetailOptionActions {
+  return {
+    onEdit: openEdit,
+    onDelete: requestDelete,
+  }
 }
 
 export function buildMerchantDetailOptions({

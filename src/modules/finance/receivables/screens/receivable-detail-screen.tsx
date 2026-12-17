@@ -4,6 +4,7 @@ import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { ReceivableDetailHero } from "@/src/modules/finance/receivables/components/receivable-detail-hero"
 import { ReceivableDetailOverlays } from "@/src/modules/finance/receivables/components/receivable-detail-overlays"
 import { ReceivableDetailSections } from "@/src/modules/finance/receivables/components/receivable-detail-sections"
+import { buildReceivableDetailScreenActions } from "@/src/modules/finance/receivables/lib/receivable-detail-options"
 import { useReceivableActions } from "@/src/modules/finance/receivables/hooks/use-receivable-actions"
 import { useReceivableDetail } from "@/src/modules/finance/receivables/hooks/use-receivable-detail"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
@@ -129,15 +130,12 @@ function ReceivableDetailScreenBody({
         cancelPending={actions.cancelPending}
         writeOffPending={actions.writeOffPending}
         deletePending={actions.deletePending}
-        actions={{
-          onEdit: () => {
-            optionsSheet.setOpen(false)
-            formSheet.setOpen(true)
-          },
+        actions={buildReceivableDetailScreenActions({
+          openForm: () => formSheet.setOpen(true),
           onCancel: actions.onCancel,
           onWriteOff: actions.onWriteOff,
-          onDelete: actions.requestDelete,
-        }}
+          requestDelete: actions.requestDelete,
+        })}
       />
     </>
   )

@@ -70,10 +70,7 @@ export function LoanDetailOverlays({
           nextInstallment !== null &&
           selectedInstallment.id === nextInstallment.id
         }
-        onPay={() => {
-          sheetParams.installment.setOpen(false)
-          sheetParams.payment.setOpen(true)
-        }}
+        onPay={() => sheetParams.payment.setOpen(true)}
       />
 
       <LoanPaymentSheet

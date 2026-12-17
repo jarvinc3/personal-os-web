@@ -11,6 +11,19 @@ export type BudgetDetailOptionsInput = {
   actions: BudgetDetailOptionActions
 }
 
+export function buildBudgetDetailScreenActions({
+  openBudgetSheet,
+  requestDelete,
+}: {
+  openBudgetSheet: () => void
+  requestDelete: () => void
+}): BudgetDetailOptionActions {
+  return {
+    onEdit: openBudgetSheet,
+    onDelete: requestDelete,
+  }
+}
+
 export function buildBudgetDetailOptions({
   busy,
   actions,

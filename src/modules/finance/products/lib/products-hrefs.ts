@@ -2,12 +2,14 @@ import {
   productDetailHref,
   reconciliationProductHref,
 } from "@/src/modules/finance/reconciliation"
+import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type {
   FinanceAccount,
   FinanceBalanceDrift,
   FinanceCard,
   FinanceReconciliationStatusItem,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
 type ProductTargets = {
   accounts: readonly FinanceAccount[]
@@ -30,4 +32,11 @@ export function balanceDriftHref(
     accounts,
     cards,
   })
+}
+
+/** Detail screen opened when a card of the products stack is pressed. */
+export function stackItemHref(item: InstitutionStackItem): string {
+  return item.kind === "institution"
+    ? APP_ROUTES.app.financeInstitution(item.id)
+    : APP_ROUTES.app.financeCashAccount(item.id)
 }

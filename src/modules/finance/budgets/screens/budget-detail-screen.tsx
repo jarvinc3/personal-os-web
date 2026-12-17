@@ -3,7 +3,10 @@
 import { ChartPieIcon } from "lucide-react"
 
 import { BudgetDeleteDialog } from "@/src/modules/finance/budgets/components/budget-delete-dialog"
-import { buildBudgetDetailOptions } from "@/src/modules/finance/budgets/components/budget-detail-options"
+import {
+  buildBudgetDetailOptions,
+  buildBudgetDetailScreenActions,
+} from "@/src/modules/finance/budgets/components/budget-detail-options"
 import { BudgetDetailHero } from "@/src/modules/finance/budgets/components/budget-detail-hero"
 import { BudgetDetailMovements } from "@/src/modules/finance/budgets/components/budget-detail-movements"
 import { BudgetSheet } from "@/src/modules/finance/budgets/components/budget-sheet"
@@ -73,13 +76,10 @@ function BudgetDetailScreenBody({ budgetId }: FinanceBudgetDetailProps) {
         description={state.budgetTitleText}
         options={buildBudgetDetailOptions({
           busy: state.busy,
-          actions: {
-            onEdit: () => {
-              state.setOptionsOpen(false)
-              state.setOpenBudgetSheet(true)
-            },
-            onDelete: () => state.requestDelete(),
-          },
+          actions: buildBudgetDetailScreenActions({
+            openBudgetSheet: () => state.setOpenBudgetSheet(true),
+            requestDelete: () => state.requestDelete(),
+          }),
         })}
       />
 
