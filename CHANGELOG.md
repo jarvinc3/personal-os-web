@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.3] - 2026-12-17
+
+### Corregido
+
+- Editar una institución con logo guardado o sin logo ya no entra en un bucle de renders ni muestra «Algo salió mal»: el formulario abre con sus datos y el logo actual (#780).
+
 ## [0.134.2] - 2026-12-17
 
 ### Corregido
