@@ -22,14 +22,6 @@ export type LoanDetailOptionsInput = {
   actions: LoanDetailOptionActions
 }
 
-export function buildLoanInstallmentPaymentAction({
-  openPayment,
-}: {
-  openPayment: () => void
-}): () => void {
-  return openPayment
-}
-
 export function buildLoanDetailOptions({
   busy,
   isActive,

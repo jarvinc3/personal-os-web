@@ -2,7 +2,6 @@
 
 import {
   buildLoanDetailOptions,
-  buildLoanInstallmentPaymentAction,
   LOAN_DELETE_DESCRIPTION,
   type LoanDetailOptionActions,
 } from "@/src/modules/finance/loans/components/loan-detail-options"
@@ -71,9 +70,7 @@ export function LoanDetailOverlays({
           nextInstallment !== null &&
           selectedInstallment.id === nextInstallment.id
         }
-        onPay={buildLoanInstallmentPaymentAction({
-          openPayment: () => sheetParams.payment.setOpen(true),
-        })}
+        onPay={() => sheetParams.payment.setOpen(true)}
       />
 
       <LoanPaymentSheet
