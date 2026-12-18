@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.0",
+    highlights: [
+      "En Comercios, el menú del detalle ahora permite eliminar un comercio: va a la papelera y, si te arrepientes, lo recuperas con Deshacer o desde la papelera. Sus movimientos conservan el nombre del comercio y vuelven a quedar enlazados al restaurarlo.",
+    ],
+  },
+  {
     version: "0.113.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea los tipos internos con el contrato del API.",
@@ -285,13 +291,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Un cobro con un monto ilegible se marca como no disponible y ya no tumba la lista; tampoco suma a los totales.",
       "El gastado de un presupuesto coincide siempre con la lista de gastos de su periodo.",
       "Actualizamos la base del cliente a una versión corregida por seguridad.",
-    ],
-  },
-  {
-    version: "0.58.3",
-    highlights: [
-      "Si tu inicio de sesión o tu registro falla, ahora ves el motivo en español y no un mensaje técnico en inglés.",
-      "Al crear la cuenta, la contraseña debe tener al menos 10 caracteres e incluir mayúsculas, minúsculas y números; el formulario te lo dice antes de enviar.",
     ],
   },
 ]
