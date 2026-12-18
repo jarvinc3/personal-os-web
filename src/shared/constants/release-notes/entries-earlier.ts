@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.113.1",
+    highlights: [
+      "Sin cambios visibles: esta versión alinea los tipos internos con el contrato del API.",
+    ],
+  },
+  {
+    version: "0.113.0",
+    highlights: [
+      "Ajustes → Agente e IA ahora muestra cuánto usaste hoy de tu límite de IA, con el mismo medidor del chat y la hora en que se reinicia. También ves qué modelo procesó cada acción del agente y cada correo, y «Modelo no registrado» cuando el dato no existe.",
+    ],
+  },
+  {
     version: "0.112.1",
     highlights: [
       "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",
@@ -280,18 +292,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Si tu inicio de sesión o tu registro falla, ahora ves el motivo en español y no un mensaje técnico en inglés.",
       "Al crear la cuenta, la contraseña debe tener al menos 10 caracteres e incluir mayúsculas, minúsculas y números; el formulario te lo dice antes de enviar.",
-    ],
-  },
-  {
-    version: "0.58.2",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ajusta detalles internos del proyecto.",
-    ],
-  },
-  {
-    version: "0.58.1",
-    highlights: [
-      "Si falla el guardado de Apariencia, la hoja sigue abierta con el aviso y puedes reintentar o descartar el cambio.",
     ],
   },
 ]

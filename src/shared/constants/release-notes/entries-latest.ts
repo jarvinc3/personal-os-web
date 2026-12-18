@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.134.6",
+    highlights: [
+      "Las tarjetas que se deslizan ahora son opacas y sus botones de acción quedan ocultos hasta que deslizas.",
+      "Deslizar una fila responde solo a un gesto claramente horizontal: el scroll vertical sigue funcionando y, dentro de pestañas que cambian deslizando, deslizar cambia de pestaña en lugar de mover la fila.",
+      "En Productos, el carrusel de instituciones se mueve completo con el gesto y deslizar rápido ya no abre el detalle de la institución siguiente.",
+    ],
+  },
+  {
     version: "0.134.5",
     highlights: [
       "Sin cambios visibles: esta versión alinea la documentación con el código actual.",
@@ -284,18 +292,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.114.0",
     highlights: [
       "En Comercios, el menú del detalle ahora permite eliminar un comercio: va a la papelera y, si te arrepientes, lo recuperas con Deshacer o desde la papelera. Sus movimientos conservan el nombre del comercio y vuelven a quedar enlazados al restaurarlo.",
-    ],
-  },
-  {
-    version: "0.113.1",
-    highlights: [
-      "Sin cambios visibles: esta versión alinea los tipos internos con el contrato del API.",
-    ],
-  },
-  {
-    version: "0.113.0",
-    highlights: [
-      "Ajustes → Agente e IA ahora muestra cuánto usaste hoy de tu límite de IA, con el mismo medidor del chat y la hora en que se reinicia. También ves qué modelo procesó cada acción del agente y cada correo, y «Modelo no registrado» cuando el dato no existe.",
     ],
   },
 ]
