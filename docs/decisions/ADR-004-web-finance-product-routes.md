@@ -2,6 +2,8 @@
 
 - Estado: `accepted`
 
+> Nota de actualización: `/finance/sync` se retiró; la sincronización de Gmail vive en `/intelligence` (módulo Intelligence). `/finance/categories` sigue vigente.
+
 ## Contexto
 
 `/finance/accounts` mezclaba tres cosas: el listado de instituciones con sus anillos de balance, los atajos a Categorías y Correos, y el detalle de una cuenta de banco. El término "account" nombraba a la vez un hub, una vista y una cuenta real, y el detalle de cuenta colgaba de una ruta plana sin relación con su institución. El efectivo (CASH) no tiene institución, así que no encaja en una jerarquía pura.

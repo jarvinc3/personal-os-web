@@ -24,4 +24,4 @@ La regla de UI de este repo es scroll infinito: la lista trae más filas al baja
 
 ## Consecuencias
 
-Regla registrada en `.cursor/rules/list-infinite-scroll.mdc`. Tipos y hooks de la web (`FinancePaginated`, `use-notifications.ts`, `budgets-list.tsx`, `use-transactions.ts`) se migran cuando el back sirva el cursor. Decisión espejo en `personal-os-back/docs/decisions/ADR-006-cursor-pagination.md`.
+Regla registrada en `.cursor/rules/list-infinite-scroll.mdc`. Los tipos y hooks de la web ya usan `{ items, nextCursor, hasMore }` y `useInfiniteQuery` con `limit` como tamaño de tanda; la excepción documentada es la lista de grupos de revisión del back (`page`/`pageSize`). Decisión espejo en `personal-os-back/docs/decisions/ADR-006-cursor-pagination.md`.

@@ -15,7 +15,7 @@ Auth de **este** cliente con Supabase Auth. El backend Nest solo valida el JWT (
 ## Fuera de alcance
 
 - JWT strategy / JWKS (backend `docs/modules/auth/`).
-- OAuth Gmail bancario (Finance ingestion).
+- OAuth Gmail de correo bancario (vive en Intelligence).
 - Pantallas RN / Expo.
 
 ## Rutas

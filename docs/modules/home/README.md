@@ -1,36 +1,36 @@
 # Home
 
-Página de inicio post-login: saludo con nombre de perfil, atajos a notificaciones y ajustes, y las secciones de Finanzas y Keep Awake. No es `ModuleAppNav`; no tiene tab bar.
+Página de inicio post-login: saludo con nombre de perfil y las secciones de Finanzas (resumen mensual y semanal) y Keep Awake. No es `ModuleAppNav`; no tiene tab bar.
 
 ## Alcance
 
 - Ruta `/home` bajo `app/(app)`.
 - `useAuthGuard` + redirect a login si no hay sesión.
-- Header: subtitle `Hola,` + `fullName` (perfil o user store).
+- Header: subtítulo `Hola, bienvenido` + `fullName` (perfil o user store).
 
 ## Fuera de alcance
 
-- Dashboard financiero (eso es `/finance`).
+- Dashboard financiero completo (eso es `/finance`).
 - Lista de notificaciones (eso es `/notifications`).
+- Atajos a Notificaciones o Configuración: el shell ya los ofrece en header y sidebar.
 
 ## Dependencias
 
-`useProfile` (`GET /users/me`), `APP_ROUTES`, shell `(app)`.
+`useProfile` (`GET /users/me`), `usePageHeader`, `APP_ROUTES`, shell `(app)`, `FinanceHomeMonthSummary`, `FinanceHomeWeeklySummary` y `KeepAwakeHomeSection`.
 
 ## Flujo del hub
 
-1. Guard de auth; loading → `LoadingView`.
-2. Título de header = nombre.
-3. Atajos: Notificaciones y Configuración; debajo, resumen mensual y semanal de Finanzas y Keep Awake.
+1. Guard de auth del shell autenticado.
+2. Título de header = nombre resuelto del perfil o usuario.
+3. Monta `FinanceHomeMonthSummary`, `FinanceHomeWeeklySummary` y `KeepAwakeHomeSection`.
 
-| ID           | Condición                 | Resultado                                                                                 | Evidencia                                         |
-| ------------ | ------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `BR-HOM-001` | Finance `isEnabled=false` | El atajo **sigue** yendo a `/finance` (el gate del módulo muestra CTA a Settings; no 404) | `home-screen.tsx`, `useFinanceEnabled` en finance |
-| `BR-HOM-002` | Nombre                    | `profile.fullName` else `user.fullName` else `"Usuario"`                                  | `lib/display-name.ts` + `display-name.spec.ts`    |
+| ID           | Condición | Resultado                                                | Evidencia                                      |
+| ------------ | --------- | -------------------------------------------------------- | ---------------------------------------------- |
+| `BR-HOM-001` | Nombre    | `profile.fullName` else `user.fullName` else `"Usuario"` | `lib/display-name.ts` + `display-name.spec.ts` |
 
 ## Criterios
 
-- `AC-HOM-001` — Given sesión, When `/home`, Then atajos a notificaciones y ajustes, resumen de Finanzas y Keep Awake. Runtime 2026-09-15: verificado.
+- `AC-HOM-001` — Given sesión, When `/home`, Then se ven el saludo y las secciones de Finanzas y Keep Awake.
 
 ## Evidencia
 

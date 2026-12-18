@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- Node 20+, pnpm
+- Node.js 24 (versión que usa el CI), pnpm
 - Backend Nest en `personal-os-back`
 - Proyecto Supabase Auth (email + Google)
 - CLI de Infisical con sesión iniciada (`infisical login`). El repo ya incluye `.infisical.json`.
@@ -11,18 +11,21 @@
 
 Los valores viven en Infisical (entornos `local` o `dev`, carpeta `/web`). Esta tabla lista los nombres.
 
-| Variable                               | Uso                                                                                |
-| -------------------------------------- | ---------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Supabase                                                                           |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Anon key                                                                           |
-| `NEXT_PUBLIC_API_URL`                  | Origin API, ej. `http://localhost:3100`                                            |
-| `NEXT_PUBLIC_API_PREFIX`               | `api`                                                                              |
-| `NEXT_PUBLIC_URL`                      | Origin de esta app (OAuth returnTo, CORS)                                          |
-| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`         | Web Push                                                                           |
-| `NEXT_PUBLIC_APP_NAME`                 | Branding; la versión sale de `package.json` vía `next.config.mjs`                  |
-| `NEXT_PUBLIC_LANDING_URL`              | Origen de la landing; sin valor usa la publicada                                   |
-| `NEXT_OS` / `NEXT_ENV`                 | No públicas; settings usa también `NEXT_PUBLIC_ENV` (default `"preview"` si falta) |
-| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_*`  | Sentry (opcional); sin DSN la SDK no se inicializa                                 |
+| Variable                                                                       | Uso                                                                            |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`                                                     | Supabase                                                                       |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                         | Anon key                                                                       |
+| `NEXT_PUBLIC_API_URL`                                                          | Origin API, ej. `http://localhost:3100`                                        |
+| `NEXT_PUBLIC_API_PREFIX`                                                       | `api`                                                                          |
+| `NEXT_PUBLIC_URL`                                                              | Origin de esta app (OAuth returnTo, CORS)                                      |
+| `NEXT_PUBLIC_APP_URL`                                                          | Origin canónico de la app para metadata y enlaces                              |
+| `NEXT_PUBLIC_VAPID_PUBLIC_KEY`                                                 | Web Push                                                                       |
+| `NEXT_PUBLIC_LOGO_DEV_PUBLISHABLE_KEY`                                         | Vista previa de marcas en el buscador de logos                                 |
+| `NEXT_PUBLIC_APP_NAME`                                                         | Branding; la versión sale de `package.json` vía `next.config.mjs`              |
+| `NEXT_PUBLIC_ENV`                                                              | Etiqueta de entorno para Ajustes y Sentry (default `"preview"` si falta)       |
+| `NEXT_PUBLIC_APP_VERSION`                                                      | Versión mostrada en Ajustes; la inyecta `next.config.mjs` desde `package.json` |
+| `NEXT_PUBLIC_LANDING_URL`                                                      | Origen de la landing; sin valor usa la publicada                               |
+| `NEXT_PUBLIC_SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` y `SENTRY_*` | Sentry (opcional); sin DSN la SDK no se inicializa                             |
 
 ## Variables de entorno y secretos
 
@@ -80,6 +83,6 @@ Los estados de una pantalla se prueban afirmando textos, roles y el botón de re
 
 - API 401 → sign-out automático.
 - Push no registra → permiso denegado o VAPID mismatch; no es Expo Go.
-- OAuth Gmail finance: `CORS_ORIGIN` del API debe incluir `NEXT_PUBLIC_URL`.
+- OAuth Gmail en Inteligencia: `CORS_ORIGIN` del API debe incluir `NEXT_PUBLIC_URL`.
 - Sentry no reporta → falta DSN o el token de source maps; el build no falla por eso.
 - `pnpm dev` falla por autenticación de Infisical → la sesión expiró; corre `infisical login`.

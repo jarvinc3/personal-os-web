@@ -20,7 +20,7 @@ Equivalente backend: `personal-os-back/docs/architecture/modules.md` (capas Nest
 ModuleNavItem = {
   label, href, icon,
   matchExact?: boolean,          // Resumen de Finanzas: true (no activo en hijos)
-  extraActiveHrefs?: string[],   // Productos también activo en categories y Correos
+  extraActiveHrefs?: string[],   // Productos también activo en categories, bank-charges, merchants, recycle-bin y wealth
   showInTabBar?: boolean,        // false = solo sidebar (Estadísticas)
 }
 
@@ -67,15 +67,14 @@ Menos de 768 px, `Sidebar` pinta un `Drawer` de `vaul` con dirección izquierda.
 
 Finanzas (VERIFICADO runtime 2026-09-15):
 
-| Ítem               | Tab bar | Sidebar | `matchExact` / extra                            |
-| ------------------ | ------- | ------- | ----------------------------------------------- |
-| Resumen `/finance` | sí      | sí      | `matchExact: true`                              |
-| Movimientos        | sí      | sí      |                                                 |
-| Estadísticas       | **no**  | sí      | `showInTabBar: false`                           |
-| Planificación      | sí      | sí      | presupuestos viven aquí                         |
-| Productos          | sí      | sí      | `extraActiveHrefs`: categories, `/finance/sync` |
+| Ítem          | Tab bar | Sidebar | `extraActiveHrefs`                                        |
+| ------------- | ------- | ------- | --------------------------------------------------------- |
+| Movimientos   | sí      | sí      |                                                           |
+| Planificación | sí      | sí      | presupuestos viven aquí                                   |
+| Suscripciones | sí      | sí      |                                                           |
+| Productos     | sí      | sí      | categories, bank-charges, merchants, recycle-bin y wealth |
 
-Sync **no** es ítem de nav; queda bajo Productos.
+La raíz `/finance` (Resumen) es el `rootHref` del `ModuleAppNav`; Estadísticas y el resto de subvistas no son ítems de la nav. La sincronización de Gmail ya no vive en Finanzas: se opera en `/intelligence`.
 
 ## Header
 
@@ -86,7 +85,7 @@ Sync **no** es ítem de nav; queda bajo Productos.
 | `primary` (default) | Trigger sidebar + campana + menú usuario                                                                   |
 | `secondary`         | Back (`onBack`); oculta trigger/campana/menú **y** el tab bar (`ModuleSectionLayout` lee `config.variant`) |
 
-Usos `secondary`: detalle institución/cash, categorías, Correos, inbox de notificaciones, (chat configura header propio).
+Usos `secondary`: detalle institución/cash, categorías, inbox de notificaciones y hojas; el chat configura su propio header.
 
 ## Layouts
 
@@ -200,14 +199,15 @@ Un archivo se borra cuando la screen nueva lo reemplaza y ningún import lo usa.
 
 ## Settings vs módulo de producto
 
-`MODULE_REGISTRY` lista slugs backend (`finance`, `agenda`, `projects`, `health`). Un módulo sin pantallas de producto no declara `ModuleAppNav`: su ruta monta un `Empty` con el icono y el nombre del módulo y el enlace a su ajuste.
+`MODULE_REGISTRY` incluye `finance`, `agenda`, `projects`, `health` y `keepAwake`; `keepAwake` se muestra siempre en el sidebar y no tiene `user_modules` ni configuración guardada. Un módulo sin pantallas de producto no declara `ModuleAppNav`: su ruta monta un `Empty` con el icono y el nombre del módulo y el enlace a su ajuste.
 
-| Slug                     | App routes                                    | Nav               |
-| ------------------------ | --------------------------------------------- | ----------------- |
-| `finance`                | `/finance/*`                                  | `FINANCE_APP_NAV` |
-| agenda, projects, health | `/agenda`, `/projects`, `/health` (en camino) | solo Settings     |
+| Slug                     | App routes                                    | Nav                                                           |
+| ------------------------ | --------------------------------------------- | ------------------------------------------------------------- |
+| `finance`                | `/finance/*`                                  | `FINANCE_APP_NAV` con secciones                               |
+| agenda, projects, health | `/agenda`, `/projects`, `/health` (en camino) | entrada plana en el sidebar; su configuración vive en Ajustes |
+| `keepAwake`              | `/keep-awake`                                 | entrada plana fija, sin `user_modules` ni ajustes guardados   |
 
-Keep Awake y Home **no** son slugs de `MODULE_REGISTRY`.
+Home e Inteligencia no son slugs de `MODULE_REGISTRY`: son entradas propias del menú principal (`/home` e `/intelligence`).
 
 ## Fuera de alcance de estas convenciones
 
@@ -240,7 +240,7 @@ Hoja (además):
 - Tipos: `src/shared/types/module-nav.types.ts`
 - Match: `src/shared/lib/nav/module-nav-active.ts` + `module-nav-active.spec.ts`
 - Layout: `shell/module-section-layout.tsx`, `shell/module-tab-bar.tsx`, `shell/app-sidebar.tsx`, `shell/header/app-header.tsx`
-- Finance: `src/modules/finance/constants/nav.ts`, `components/layout/finance-layout.tsx`
+- Finance: `src/modules/finance/shared/constants/nav.ts`, `shared/components/layout/layout.tsx`
 - Keep Awake (hoja): `KeepAwakeLayout`, `src/modules/keep-awake/screens/keep-awake-screen.tsx`
 - Shell autenticado: `app/(app)/layout.tsx`
 - Placeholder: `app/(app)/agenda/page.tsx`, `app/(app)/projects/page.tsx` y `app/(app)/health/page.tsx`

@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.58.0",
+    highlights: [
+      "Apariencia ahora tiene tres ajustes: modo claro u oscuro, estilo visual y color primario.",
+      "Elige el color primario de una paleta o con el selector; el texto sobre ese color se ajusta solo para que se lea.",
+      "El estilo visual se elige con una vista previa y la app recuerda tu elección al recargar.",
+    ],
+  },
+  {
     version: "0.57.0",
     highlights: [
       "Puedes ponerle un nombre a cada préstamo para distinguirlo, y elegir la cuenta donde entró el dinero: ese saldo sube y el patrimonio no baja por el capital recibido.",
@@ -283,15 +291,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.45.1",
     highlights: [
       "Con Finanzas desactivada, sus ajustes ya no muestran un error al abrir: ves el aviso para activarla y, cuando la activas, la revisión de integridad funciona igual.",
-    ],
-  },
-  {
-    version: "0.45.0",
-    highlights: [
-      "Planificación estrena cabecera: cambia entre Ahorros, Presupuestos, Cobros y Préstamos tocando la pestaña y ve el total de cada una. Los montos nunca se convierten entre monedas.",
-      "Al crear o editar una meta de ahorro ya eliges la cuenta donde guardas el dinero, y puedes quitar la fecha objetivo cuando quieras.",
-      "En el detalle de una meta tienes «Agregar aporte» en el menú y en el botón de arriba; si el dinero sale de otra cuenta, la app mueve el saldo por ti y te avisa si no alcanza.",
-      "Al borrar un aporte, la transferencia que creó se deshace. Una transferencia entre tus cuentas avisa una sola vez.",
     ],
   },
 ]

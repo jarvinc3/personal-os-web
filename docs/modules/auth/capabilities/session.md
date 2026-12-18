@@ -65,7 +65,7 @@ Evidencia: `password-recovery.ts`, `use-password-recovery.ts`, `forgot-password-
 ## Delete account
 
 - Password: sheet en Settings reautentica y `DELETE /users/me`.
-- Google-only: `sessionStorage.pendingAccountDeletion='1'` + OAuth `next=/settings` → `PendingAccountDeletionHandler` → `deleteAfterReauth`. Alternativa pública `/delete-account`.
+- Google-only: `sessionStorage.pendingAccountDeletion='1'` + OAuth `next=/settings` → `PendingAccountDeletionHandler` → `deleteAfterReauth`.
 
 ## Criterios
 

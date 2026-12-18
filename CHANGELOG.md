@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.5] - 2026-12-17
+
+### Cambiado
+
+- La documentación se alinea con el código actual de `develop`: se actualizaron rutas, navegación, módulos, Finanzas, Inteligencia, Notificaciones, Ajustes, contrato OpenAPI, runbook, assets públicos y trazabilidad, y se corrigieron enlaces rotos. Sin cambios visibles en la app (#787).
+
 ## [0.134.4] - 2026-12-17
 
 ### Corregido

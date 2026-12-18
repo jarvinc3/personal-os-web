@@ -12,9 +12,9 @@ Browser  →  proxy.ts (sesión Supabase)
 ## Principios vigentes (producto)
 
 - Multi-usuario: el API exige JWT; el cliente hidrata `GET /users/me`.
-- IA del back disponible para pantallas concretas; la web no tiene chat desde AI-0 y su rediseño llega con AI-9.
+- La IA del back se consume desde Intelligence y desde el overlay global del agente (`?sheet=agent-chat`), con streaming y acciones confirmables.
 - Módulos desacoplados en `src/modules/` con chrome compartido ([module-conventions.md](./module-conventions.md)).
-- Automatización (Gmail) se opera desde Finance UI; las reglas viven en el backend.
+- La conexión y sincronización de Gmail se opera desde Intelligence; las reglas y el contrato viven en el backend.
 
 ## Stack de este repo (VERIFICADO)
 
@@ -67,18 +67,20 @@ Rutas protegidas (`isProtectedAppPath`): home, settings, notifications, keep-awa
 4. `AppEffectsProvider` — tema, canal compartido de notificaciones y progreso de IA, registro Web Push (`usePushToken`)
 5. Tooltip / Toaster
 
-`app/(app)/layout.tsx`: `SidebarProvider` → `AppSidebar` → `HeaderProvider` → `AppHeader` + `main` → `KeepAwakeProvider` + `PendingAccountDeletionHandler`.
+`app/(app)/layout.tsx`: `TabBarVisibilityProvider` → `AgentChatLauncherProvider` → `SidebarProvider` → `AppSidebar` → `HeaderProvider` → `AppHeader` + `main` → `KeepAwakeProvider` + `PendingAccountDeletionHandler` + `PendingDataWipeHandler` + `ReleaseNotes`; fuera del `main` monta `AgentChatHost`.
 
 Detalle de sesión: [../infrastructure/auth-session.md](../infrastructure/auth-session.md). API: [../infrastructure/api-client.md](../infrastructure/api-client.md).
 
 ## Módulos (docs atómicos)
 
-| Área                                           | Doc                                                             |
-| ---------------------------------------------- | --------------------------------------------------------------- |
-| Auth (bootstrap, guards, 401)                  | [../modules/auth/](../modules/auth/README.md)                   |
-| Notifications (inbox, socket, push)            | [../modules/notifications/](../modules/notifications/README.md) |
-| AI (histórico; chat retirado, vuelve con AI-9) | [../modules/ai/](../modules/ai/README.md)                       |
-| Settings, Home, Finance, Keep Awake            | [../modules/](../modules/README.md)                             |
+| Área                                      | Doc                                                             |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| Auth (bootstrap, guards, 401)             | [../modules/auth/](../modules/auth/README.md)                   |
+| Notifications (inbox, socket, push)       | [../modules/notifications/](../modules/notifications/README.md) |
+| Intelligence (correo, revisión, agente)   | [../modules/intelligence/](../modules/intelligence/README.md)   |
+| Settings, Home, Finance, Keep Awake, Help | [../modules/](../modules/README.md)                             |
+| Galleries (referencia visual)             | [../modules/galleries/](../modules/galleries/README.md)         |
+| AI histórico (chat retirado en AI-0)      | [../modules/ai/](../modules/ai/README.md)                       |
 
 ## Errores y observabilidad
 
@@ -86,7 +88,7 @@ Sentry corre en cliente, servidor y edge (`instrumentation-client.ts`, `instrume
 
 ## CI
 
-`.github/workflows/ci.yml` corre en `develop`: typecheck, lint, format, tests, build y audit de producción no bloqueante.
+`.github/workflows/ci.yml` corre en PRs y pushes a `develop`, `main` y `master`: typecheck, lint, format, tests con cobertura, build, comparación del contrato OpenAPI y audit de producción no bloqueante.
 
 ## Evidencia
 

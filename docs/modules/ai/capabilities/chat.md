@@ -1,6 +1,6 @@
 # Capacidad histórica: chat y streaming
 
-> **Histórico.** El chat y su streaming se retiraron de la web en AI-0. Este documento conserva el diseño de la implementación anterior como referencia para AI-9; la web actual no tiene la ruta `/chat`, la carpeta `src/modules/ai/` ni el renderer descrito aquí.
+> **Histórico.** El chat y su streaming se retiraron de la web en AI-0. Este documento conserva el diseño de la implementación anterior; el chat vigente está en [../../intelligence/agent-overlay.md](../../intelligence/agent-overlay.md).
 
 ## Envío en el runtime retirado
 

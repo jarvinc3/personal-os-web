@@ -1,6 +1,6 @@
 # AI — contrato (consumo)
 
-> **Histórico.** Lo consumía el chat retirado en AI-0; los contratos del back siguen vigentes y se conservan como referencia para AI-9.
+> **Histórico.** Lo consumía el chat retirado en AI-0; los endpoints descritos se retiraron. El contrato vigente está en `personal-os-back/docs/modules/intelligence/contracts/http.md`.
 
 Dueño: `personal-os-back/docs/modules/intelligence/contracts/http.md`.
 

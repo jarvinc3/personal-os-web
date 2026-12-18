@@ -1,6 +1,6 @@
 # Capacidad: contexto de módulo y acciones
 
-> **Histórico.** El chat y su selector de módulo se retiraron de la web en AI-0; se conservan como referencia para AI-9.
+> **Histórico.** El chat y su selector de módulo se retiraron de la web en AI-0; el contexto y las acciones vigentes están en [../../intelligence/agent-overlay.md](../../intelligence/agent-overlay.md).
 
 ## Selector
 
