@@ -2,7 +2,7 @@
   "schema_version": 3,
   "diagram_type": "lifecycle",
   "meta": {
-    "title": "CÃ³mo cambia el estado de cuenta de una tarjeta",
+    "title": "Cómo cambia el estado de cuenta de una tarjeta",
     "locale": "es",
     "output": ".archify/lifecycle-back-estado-de-cuenta-20261213-221600/back-estado-de-cuenta.html",
     "quality_profile": "showcase",
@@ -10,7 +10,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "mainPath": [
@@ -53,7 +53,7 @@
       "id": "partial",
       "type": "active",
       "label": "Pago parcial",
-      "sublabel": "abonÃ³ algo, no el mÃ­nimo",
+      "sublabel": "abonó algo, no el mínimo",
       "tag": "PARTIAL",
       "sources": [
         {
@@ -66,7 +66,7 @@
     {
       "id": "minimum",
       "type": "active",
-      "label": "MÃ­nimo cubierto",
+      "label": "Mínimo cubierto",
       "sublabel": "sigue debiendo el resto",
       "tag": "MINIMUM_PAID",
       "sources": [
@@ -95,7 +95,7 @@
       "id": "overdue",
       "type": "failure",
       "label": "Vencido",
-      "sublabel": "pasÃ³ el vencimiento sin el mÃ­nimo",
+      "sublabel": "pasó el vencimiento sin el mínimo",
       "tag": "OVERDUE",
       "sources": [
         {
@@ -125,7 +125,7 @@
       "id": "minimo",
       "from": "partial",
       "to": "minimum",
-      "label": "mÃ­nimo",
+      "label": "mínimo",
       "variant": "default"
     },
     {
@@ -153,14 +153,14 @@
       "id": "vence-corto",
       "from": "partial",
       "to": "overdue",
-      "label": "vence sin mÃ­nimo",
+      "label": "vence sin mínimo",
       "variant": "security"
     },
     {
       "id": "tarde-minimo",
       "from": "overdue",
       "to": "minimum",
-      "label": "mÃ­nimo tarde",
+      "label": "mínimo tarde",
       "variant": "default"
     },
     {
@@ -176,14 +176,14 @@
       "dot": "cyan",
       "title": "El estado se calcula, no se guarda",
       "items": [
-        "Cada lectura compara cierre, vencimiento, mÃ­nimo y pagos",
+        "Cada lectura compara cierre, vencimiento, mínimo y pagos",
         "El pagado se cuenta dentro de la ventana entre cierre y vencimiento",
-        "Si el mÃ­nimo no vino importado, se estima 1/36 del saldo de cierre"
+        "Si el mínimo no vino importado, se estima 1/36 del saldo de cierre"
       ]
     },
     {
       "dot": "rose",
-      "title": "QuÃ© lo mueve hacia atrÃ¡s",
+      "title": "Qué lo mueve hacia atrás",
       "items": [
         "Borrar o revertir un pago baja lo pagado y el estado retrocede en la siguiente lectura",
         "El estado no se escribe en ninguna tabla"
@@ -193,8 +193,8 @@
       "dot": "amber",
       "title": "Orden de las reglas",
       "items": [
-        "Primero gana ciclo abierto; luego saldo pagado; despuÃ©s vencido",
-        "ReciÃ©n entonces se mira mÃ­nimo y pago parcial"
+        "Primero gana ciclo abierto; luego saldo pagado; después vencido",
+        "Recién entonces se mira mínimo y pago parcial"
       ]
     }
   ]

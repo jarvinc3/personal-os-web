@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "lanes": [
@@ -455,7 +455,7 @@
         "La hoja de cuenta pide banco, tipo, moneda, apariencia, saldo inicial y cuenta por defecto; el saldo abre su propia hoja",
         "La tarjeta se crea en /finance/cards/new y se edita en /[cardId]/edit; el detalle abre pago, saldo, conciliación e historial desde su menú",
         "Estados de cuenta: cada estado se lista, edita e importa con su password; las líneas se emparejan y las que sobran van a cargos bancarios",
-        "La institución abre cuentas, tarjetas y préstamos desde su menú de opciones y cada fila tiene acciones por menú o deslizar"
+        "La institución abre cuentas, tarjetas y préstamos desde su menú de opciones; como sus pestañas cambian con swipe, cada fila ofrece sus acciones en el menú contextual"
       ]
     },
     {
@@ -465,7 +465,7 @@
         "Categorías con tipo, icono, color, jerarquía, orden por arrastre y menú para editar, desvincular o eliminar",
         "Comercios con búsqueda, logo, alias, edición y unión de duplicados",
         "Cargos bancarios; la papelera separa archivados y eliminados y ofrece restaurar desde el menú",
-        "Cada fila de institución, cuenta, tarjeta, comercio, categoría o recurrente usa menú contextual y deslizar"
+        "Cada fila usa menú contextual; comercios y recurrentes además se deslizan, mientras categorías y productos viven en pestañas con swipe y no se deslizan"
       ]
     },
     {

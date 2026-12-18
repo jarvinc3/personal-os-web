@@ -1,8 +1,8 @@
 import type { ArchitectureDiagram } from "@/src/modules/architecture/types/architecture.types"
 
-const WEB_REVISION = "ecedcafe4439d19671d6374835d972c5b315766a"
-const BACK_REVISION = "860c7ae99fbf76829359277711e8a2d8b621cb45"
-const UPDATED_AT = "2026-12-17"
+const WEB_REVISION = "28951cdb10a27777a04de34cfcb356afa3f914da"
+const BACK_REVISION = "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
+const UPDATED_AT = "2026-12-18"
 
 /**
  * Una sola fuente de verdad para la galería y para la ruta que sirve el HTML.
@@ -155,7 +155,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-historial-de-releases",
     title: "Cómo creció el backend",
-    description: "Del reinicio beta de 0.20.0 a 0.143.6.",
+    description: "Del reinicio beta de 0.20.0 a 0.143.7.",
     type: "timeline",
     group: "back",
     file: ".archify/timeline-back-historial-de-releases-20261213-222000/back-historial-de-releases.html",

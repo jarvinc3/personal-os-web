@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Entrar y mantener la sesiÃ³n",
+    "title": "Entrar y mantener la sesión",
     "subtitle": "Login, cookies de Supabase, refresh en el proxy, 401 del API y salida.",
     "locale": "es",
     "output": ".archify/sequence-web-entrar-y-sesion-20261213-220200/web-entrar-y-sesion.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "participants": [
@@ -93,7 +93,7 @@
       "from": "supabase",
       "to": "login",
       "y": 300,
-      "label": "cÃ³digo de sesiÃ³n",
+      "label": "código de sesión",
       "variant": "return"
     },
     {
@@ -116,9 +116,9 @@
       "from": "proxy",
       "to": "supabase",
       "y": 450,
-      "label": "refresca la sesiÃ³n",
+      "label": "refresca la sesión",
       "variant": "security",
-      "note": "En cada peticiÃ³n, antes de montar la ruta"
+      "note": "En cada petición, antes de montar la ruta"
     },
     {
       "id": "perfil",
@@ -183,20 +183,20 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "DÃ³nde vive la sesiÃ³n",
+      "title": "Dónde vive la sesión",
       "items": [
-        "Supabase escribe las cookies y el proxy las refresca en cada peticiÃ³n",
+        "Supabase escribe las cookies y el proxy las refresca en cada petición",
         "La pantalla nunca guarda el token en el estado de la app",
-        "El callback canjea el cÃ³digo y vuelve al `next` que pidiÃ³ la guarda"
+        "El callback canjea el código y vuelve al `next` que pidió la guarda"
       ]
     },
     {
       "dot": "rose",
-      "title": "QuÃ© pasa cuando el API dice 401",
+      "title": "Qué pasa cuando el API dice 401",
       "items": [
-        "El cliente HTTP detecta el 401 y emite el evento de sesiÃ³n",
-        "La app limpia la sesiÃ³n guardada y el proxy manda a login",
-        "El `next` conserva la ruta pedida para volver despuÃ©s de entrar"
+        "El cliente HTTP detecta el 401 y emite el evento de sesión",
+        "La app limpia la sesión guardada y el proxy manda a login",
+        "El `next` conserva la ruta pedida para volver después de entrar"
       ]
     },
     {

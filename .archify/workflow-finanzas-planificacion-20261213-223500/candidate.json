@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "lanes": [
@@ -420,7 +420,7 @@
         "El asistente pregunta quién presta, el monto, la ruta y el plan de cuotas",
         "El detalle permite pagar una cuota, abonar a capital, ver la amortización y abrir el detalle de una cuota",
         "El menú del préstamo incluye abonar a capital, editar, archivar y eliminar; editar abre un formulario en su ruta",
-        "Las filas de las cuatro pestañas abren menú contextual y deslizar"
+        "Las cuatro pestañas cambian con swipe horizontal; sus filas no se deslizan y ofrecen sus acciones en el menú contextual"
       ]
     }
   ]

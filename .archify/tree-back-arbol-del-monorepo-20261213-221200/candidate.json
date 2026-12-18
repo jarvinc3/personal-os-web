@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "tree",
   "meta": {
-    "title": "CÃ³mo se descompone el backend",
+    "title": "Cómo se descompone el backend",
     "locale": "es",
     "output": ".archify/tree-back-arbol-del-monorepo-20261213-221200/back-arbol-del-monorepo.html",
     "quality_profile": "showcase",
@@ -10,7 +10,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "layout": {
@@ -64,7 +64,7 @@
       "id": "config",
       "label": "@personal-os/config",
       "parent": "packages",
-      "sublabel": "env con Zod y lÃ­mites de IA",
+      "sublabel": "env con Zod y límites de IA",
       "sources": [
         {
           "path": "packages/config/src/index.ts"
@@ -163,7 +163,7 @@
       "id": "docs",
       "label": "docs",
       "parent": "root",
-      "sublabel": "arquitectura, mÃ³dulos, operaciones",
+      "sublabel": "arquitectura, módulos, operaciones",
       "sources": [
         {
           "path": "docs/README.md"

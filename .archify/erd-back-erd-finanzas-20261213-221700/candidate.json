@@ -3,7 +3,7 @@
   "diagram_type": "erd",
   "meta": {
     "title": "Las tablas del dinero",
-    "subtitle": "Seis tablas del nÃºcleo: productos, estados de cuenta, movimientos y categorÃ­as, con sus columnas reales.",
+    "subtitle": "Seis tablas del núcleo: productos, estados de cuenta, movimientos y categorías, con sus columnas reales.",
     "locale": "es",
     "output": ".archify/erd-back-erd-finanzas-20261213-221700/back-erd-finanzas.html",
     "quality_profile": "standard",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "layout": {
@@ -487,7 +487,7 @@
     {
       "id": "categoria",
       "label": "FinCategory",
-      "sublabel": "CategorÃ­as",
+      "sublabel": "Categorías",
       "tag": "movements",
       "row": 1,
       "col": 2,
@@ -606,19 +606,19 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "QuÃ© cubre este ERD",
+      "title": "Qué cubre este ERD",
       "items": [
         "Las seis tablas que sostienen saldo, tarjeta y movimiento",
         "Cada columna sale del schema Prisma actual, con su tipo y su clave",
-        "Presupuestos, prÃ©stamos, metas, cobros, suscripciones e importaciones existen en el mismo schema y no se dibujan aquÃ­ para que el mapa se lea"
+        "Presupuestos, préstamos, metas, cobros, suscripciones e importaciones existen en el mismo schema y no se dibujan aquí para que el mapa se lea"
       ]
     },
     {
       "dot": "emerald",
       "title": "Dos monedas por movimiento",
       "items": [
-        "amount y currency son lo que escribiÃ³ el usuario",
-        "ledgerAmount, ledgerCurrency y exchangeRate son la conversiÃ³n al libro",
+        "amount y currency son lo que escribió el usuario",
+        "ledgerAmount, ledgerCurrency y exchangeRate son la conversión al libro",
         "amountBaseCurrency guarda el total en la moneda principal del usuario"
       ]
     },
@@ -626,10 +626,10 @@
       "dot": "amber",
       "title": "Claves y borrado",
       "items": [
-        "Toda fila lleva userId: el dueÃ±o es el usuario y se borra en cascada",
-        "Las referencias a cuenta, tarjeta, categorÃ­a y comercio se anulan al borrar la entidad (SetNull)",
-        "La huella del nÃºmero de cuenta permite deduplicar sin guardar el nÃºmero",
-        "Una categorÃ­a puede colgar de otra por parentId; el Ã¡rbol se dibuja en la lista, no aquÃ­"
+        "Toda fila lleva userId: el dueño es el usuario y se borra en cascada",
+        "Borrar una cuenta o una tarjeta borra sus movimientos en cascada; borrar una categoría o un comercio solo anula la referencia del movimiento (SetNull)",
+        "La huella del número de cuenta permite deduplicar sin guardar el número",
+        "Una categoría puede colgar de otra por parentId; el árbol se dibuja en la lista, no aquí"
       ]
     },
     {

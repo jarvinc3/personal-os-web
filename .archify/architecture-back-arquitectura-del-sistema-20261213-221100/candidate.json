@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "QuÃ© hay detrÃ¡s de una pantalla",
+    "title": "Qué hay detrás de una pantalla",
     "subtitle": "La API NestJS, sus paquetes de dominio, Postgres con Prisma, Redis para las colas y los servicios externos.",
     "locale": "es",
     "output": ".archify/architecture-back-arquitectura-del-sistema-20261213-221100/back-arquitectura-del-sistema.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "components": [
@@ -39,7 +39,7 @@
       "id": "api",
       "type": "backend",
       "label": "API NestJS",
-      "sublabel": "apps/api Â· prefijo /api",
+      "sublabel": "apps/api · prefijo /api",
       "pos": [
         240,
         40
@@ -200,7 +200,7 @@
       "id": "modulos",
       "type": "backend",
       "label": "Paquetes de dominio",
-      "sublabel": "Finance Â· Intelligence Â· Users Â· Notifications Â· Logos",
+      "sublabel": "Finance · Intelligence · Users · Notifications · Logos",
       "pos": [
         40,
         170
@@ -265,7 +265,7 @@
       "id": "modulos-resend",
       "from": "modulos",
       "to": "resend",
-      "label": "envÃ­a"
+      "label": "envía"
     },
     {
       "id": "modulos-gmail",

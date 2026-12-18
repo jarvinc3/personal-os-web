@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Una peticiÃ³n del resumen semanal, paso a paso",
+    "title": "Una petición del resumen semanal, paso a paso",
     "locale": "es",
     "output": ".archify/sequence-back-resumen-semanal-peticion-20261213-221300/back-resumen-semanal-peticion.html",
     "quality_profile": "showcase",
@@ -10,7 +10,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "participants": [
@@ -49,7 +49,7 @@
     {
       "id": "modulo",
       "type": "security",
-      "label": "Guard de mÃ³dulo",
+      "label": "Guard de módulo",
       "sublabel": "finance habilitado",
       "sources": [
         {
@@ -76,7 +76,7 @@
       "id": "db",
       "type": "database",
       "label": "PostgreSQL",
-      "sublabel": "vÃ­a Prisma",
+      "sublabel": "vía Prisma",
       "sources": [
         {
           "path": "packages/database/prisma/schema.prisma",
@@ -116,7 +116,7 @@
       "from": "api",
       "to": "modulo",
       "y": 334,
-      "label": "Â¿finance activo?",
+      "label": "¿finance activo?",
       "variant": "security"
     },
     {
@@ -124,7 +124,7 @@
       "from": "modulo",
       "to": "db",
       "y": 374,
-      "label": "configuraciÃ³n del mÃ³dulo"
+      "label": "configuración del módulo"
     },
     {
       "id": "config-modulo",
@@ -224,16 +224,16 @@
       "dot": "rose",
       "title": "Dos puertas antes del servicio",
       "items": [
-        "Primero el token de Supabase; sin usuario vÃ¡lido responde 401",
-        "DespuÃ©s el mÃ³dulo finance del usuario; apagado responde 403"
+        "Primero el token de Supabase; sin usuario válido responde 401",
+        "Después el módulo finance del usuario; apagado responde 403"
       ]
     },
     {
       "dot": "cyan",
       "title": "Las seis consultas",
       "items": [
-        "Moneda base, gasto en el tiempo, gasto por categorÃ­a y estado de presupuestos",
-        "PrÃ©stamos, tarjetas y correos pendientes de asignar"
+        "Moneda base, gasto en el tiempo, gasto por categoría y estado de presupuestos",
+        "Préstamos, tarjetas y correos pendientes de asignar"
       ]
     },
     {

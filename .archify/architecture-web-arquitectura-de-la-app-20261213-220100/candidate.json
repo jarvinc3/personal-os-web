@@ -3,7 +3,7 @@
   "diagram_type": "architecture",
   "meta": {
     "title": "La app web por dentro",
-    "subtitle": "Proxy, shell, rutas, mÃ³dulos, providers y las dos salidas: el API y Supabase.",
+    "subtitle": "Proxy, shell, rutas, módulos, providers y las dos salidas: el API y Supabase.",
     "locale": "es",
     "output": ".archify/architecture-web-arquitectura-de-la-app-20261213-220100/web-arquitectura-de-la-app.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "components": [
@@ -19,7 +19,7 @@
       "id": "person",
       "type": "external",
       "label": "Navegador",
-      "sublabel": "con o sin sesiÃ³n",
+      "sublabel": "con o sin sesión",
       "icon": "person",
       "pos": [
         40,
@@ -79,7 +79,7 @@
     {
       "id": "modules",
       "type": "frontend",
-      "label": "MÃ³dulos de src/modules",
+      "label": "Módulos de src/modules",
       "sublabel": "13 módulos: finance, intelligence, settings, home, auth y más",
       "pos": [
         300,
@@ -102,7 +102,7 @@
       "id": "supabase",
       "type": "cloud",
       "label": "Supabase",
-      "sublabel": "sesiÃ³n y archivos",
+      "sublabel": "sesión y archivos",
       "pos": [
         40,
         170
@@ -205,7 +205,7 @@
       "id": "abre",
       "from": "person",
       "to": "proxy",
-      "label": "peticiÃ³n",
+      "label": "petición",
       "variant": "emphasis"
     },
     {

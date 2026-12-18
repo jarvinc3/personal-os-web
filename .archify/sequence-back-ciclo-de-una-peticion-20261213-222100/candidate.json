@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "El viaje de una peticiÃ³n HTTP",
+    "title": "El viaje de una petición HTTP",
     "subtitle": "Guards, controller, servicio, Prisma y el envelope de respuesta, con los errores en su sitio.",
     "locale": "es",
     "output": ".archify/sequence-back-ciclo-de-una-peticion-20261213-222100/back-ciclo-de-una-peticion.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "participants": [
@@ -25,7 +25,7 @@
       "id": "guards",
       "type": "security",
       "label": "Guards globales",
-      "sublabel": "JWT, mÃ³dulo y lÃ­mite",
+      "sublabel": "JWT, módulo y límite",
       "sources": [
         {
           "path": "packages/core/src/core.module.ts"
@@ -97,7 +97,7 @@
       "from": "guards",
       "to": "controller",
       "y": 255,
-      "label": "usuario y mÃ³dulo",
+      "label": "usuario y módulo",
       "note": "Idempotencia y timeout corren alrededor de la ruta"
     },
     {
@@ -158,7 +158,7 @@
       "from": "envelope",
       "to": "web",
       "y": 650,
-      "label": "cÃ³digo y mensaje",
+      "label": "código y mensaje",
       "variant": "security"
     }
   ],
@@ -192,25 +192,25 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "QuÃ© mira cada guard",
+      "title": "Qué mira cada guard",
       "items": [
-        "JwtAuthGuard valida el token de Supabase y deja el usuario en la peticiÃ³n",
-        "EnabledModuleGuard comprueba que la app estÃ© activa para ese usuario",
-        "El lÃ­mite de peticiones corre por ruta y por usuario"
+        "JwtAuthGuard valida el token de Supabase y deja el usuario en la petición",
+        "EnabledModuleGuard comprueba que la app esté activa para ese usuario",
+        "El límite de peticiones corre por ruta y por usuario"
       ]
     },
     {
       "dot": "emerald",
-      "title": "DÃ³nde se arma la respuesta",
+      "title": "Dónde se arma la respuesta",
       "items": [
         "TransformInterceptor envuelve todo en { data, meta }",
-        "AllExceptionsFilter convierte el error en su cÃ³digo HTTP y su mensaje",
+        "AllExceptionsFilter convierte el error en su código HTTP y su mensaje",
         "El cliente web nunca ve una forma distinta a la del contrato"
       ]
     },
     {
       "dot": "amber",
-      "title": "QuÃ© no hace el controller",
+      "title": "Qué no hace el controller",
       "items": [
         "No valida reglas de negocio: eso vive en el servicio y en el ledger",
         "No habla con Prisma directamente",

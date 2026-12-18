@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "El mÃ³dulo de Finanzas completo",
+    "title": "El módulo de Finanzas completo",
     "subtitle": "Mapa general: 39 rutas de página, 57 claves de hoja y 22 capabilities de Finanzas. El detalle de cada vista está en los workflows de sección.",
     "locale": "es",
     "output": ".archify/architecture-finanzas-atlas-20261213-223100/finanzas-atlas.html",
@@ -11,12 +11,12 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     },
     "views": [
       {
         "id": "entrada",
-        "label": "CÃ³mo se entra",
+        "label": "Cómo se entra",
         "focus": [
           "person",
           "gate",
@@ -24,7 +24,7 @@
           "movimientos",
           "productos"
         ],
-        "note": "SesiÃ³n, mÃ³dulo activo y barra de cuatro pestaÃ±as."
+        "note": "Sesión, módulo activo y barra de cuatro pestañas."
       },
       {
         "id": "movimientos",
@@ -49,13 +49,13 @@
       },
       {
         "id": "planificacion",
-        "label": "PlanificaciÃ³n y suscripciones",
+        "label": "Planificación y suscripciones",
         "focus": [
           "planificacion",
           "suscripciones",
           "hojas"
         ],
-        "note": "Cuatro pestaÃ±as de planificaciÃ³n y el ciclo de suscripciones."
+        "note": "Cuatro pestañas de planificación y el ciclo de suscripciones."
       },
       {
         "id": "ajustes",
@@ -66,7 +66,7 @@
           "api",
           "back"
         ],
-        "note": "Moneda principal, formato y de dÃ³nde salen los datos."
+        "note": "Moneda principal, formato y de dónde salen los datos."
       }
     ]
   },
@@ -75,7 +75,7 @@
       "id": "person",
       "type": "external",
       "label": "Persona",
-      "sublabel": "con sesiÃ³n iniciada",
+      "sublabel": "con sesión iniciada",
       "icon": "person",
       "pos": [
         40,
@@ -97,7 +97,7 @@
       "id": "gate",
       "type": "frontend",
       "label": "FinanceGate",
-      "sublabel": "sesiÃ³n + mÃ³dulo activo",
+      "sublabel": "sesión + módulo activo",
       "pos": [
         250,
         40
@@ -123,7 +123,7 @@
       "id": "shell",
       "type": "frontend",
       "label": "Shell de Finanzas",
-      "sublabel": "layout Â· cabecera Â· tab bar",
+      "sublabel": "layout · cabecera · tab bar",
       "pos": [
         560,
         40
@@ -205,7 +205,7 @@
     {
       "id": "productos",
       "type": "frontend",
-      "label": "Productos y catÃ¡logos",
+      "label": "Productos y catálogos",
       "sublabel": "instituciones, cuentas, tarjetas y catálogos",
       "pos": [
         620,
@@ -231,8 +231,8 @@
     {
       "id": "planificacion",
       "type": "frontend",
-      "label": "PlanificaciÃ³n",
-      "sublabel": "presupuestos Â· metas Â· cobros Â· prÃ©stamos",
+      "label": "Planificación",
+      "sublabel": "presupuestos · metas · cobros · préstamos",
       "pos": [
         910,
         170
@@ -258,7 +258,7 @@
       "id": "suscripciones",
       "type": "frontend",
       "label": "Suscripciones",
-      "sublabel": "calendario Â· dÃ­a Â· detalle",
+      "sublabel": "calendario · día · detalle",
       "pos": [
         1200,
         170
@@ -278,7 +278,7 @@
     {
       "id": "hojas",
       "type": "frontend",
-      "label": "Hojas, diÃ¡logos y selectores",
+      "label": "Hojas, diálogos y selectores",
       "sublabel": "57 claves de hoja: alta y edición por ruta (?sheet=), selectores anidados (?picker=), confirmaciones sin ruta",
       "icon": "none",
       "pos": [
@@ -301,7 +301,7 @@
       "id": "datos",
       "type": "frontend",
       "label": "Capa de datos de Finanzas",
-      "sublabel": "un hook de react-query por capability Â· display { currency, showCents, compactNumbers }",
+      "sublabel": "un hook de react-query por capability · display { currency, showCents, compactNumbers }",
       "pos": [
         40,
         430
@@ -327,7 +327,7 @@
       "id": "ajustes",
       "type": "frontend",
       "label": "Ajustes de Finanzas",
-      "sublabel": "/settings/finance Â· monedas y formato",
+      "sublabel": "/settings/finance · monedas y formato",
       "pos": [
         40,
         560
@@ -353,7 +353,7 @@
       "id": "api",
       "type": "frontend",
       "label": "Cliente HTTP",
-      "sublabel": "envelope { data, meta } Â· ApiError Â· 401",
+      "sublabel": "envelope { data, meta } · ApiError · 401",
       "pos": [
         400,
         560
@@ -379,7 +379,7 @@
       "id": "back",
       "type": "backend",
       "label": "API de Finanzas",
-      "sublabel": "personal-os-back: ledger, estados de cuenta, conciliaciÃ³n y anÃ¡lisis",
+      "sublabel": "personal-os-back: ledger, estados de cuenta, conciliación y análisis",
       "pos": [
         760,
         560
@@ -409,7 +409,7 @@
       "id": "monta",
       "from": "gate",
       "to": "shell",
-      "label": "mÃ³dulo activo"
+      "label": "módulo activo"
     },
     {
       "id": "tab-inicio",
@@ -488,7 +488,7 @@
       "id": "datos-api",
       "from": "datos",
       "to": "api",
-      "label": "peticiÃ³n",
+      "label": "petición",
       "variant": "emphasis"
     },
     {
@@ -525,7 +525,7 @@
       "items": [
         "Alta y edición de una entidad abre una hoja por ruta, no una página aparte",
         "Los selectores anidados suman ?picker= a la hoja que los abrió",
-        "Las acciones por fila abren un menú contextual o se deslizan; las hojas de solo lectura movieron sus acciones al menú",
+        "Las acciones por fila abren un menú contextual o se deslizan; dentro de pestañas con swipe horizontal el gesto es de la pestaña y las acciones quedan en el menú. Las hojas de solo lectura movieron sus acciones al menú",
         "Las confirmaciones destructivas son diálogos sin ruta y no se pueden enlazar"
       ]
     },
