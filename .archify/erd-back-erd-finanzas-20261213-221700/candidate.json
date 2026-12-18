@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "layout": {
@@ -121,7 +121,9 @@
         },
         {
           "name": "institutionId",
-          "type": "text"
+          "type": "text",
+          "key": "fk",
+          "references": "institucion.id"
         },
         {
           "name": "name",
@@ -170,10 +172,6 @@
         {
           "name": "updatedAt",
           "type": "timestamptz"
-        },
-        {
-          "name": "institutionRef",
-          "type": "text"
         }
       ],
       "sources": [
@@ -209,7 +207,9 @@
         },
         {
           "name": "accountId",
-          "type": "text"
+          "type": "text",
+          "key": "fk",
+          "references": "cuenta.id"
         },
         {
           "name": "name",
@@ -250,10 +250,6 @@
         {
           "name": "updatedAt",
           "type": "timestamptz"
-        },
-        {
-          "name": "account",
-          "type": "text"
         }
       ],
       "sources": [
@@ -351,11 +347,15 @@
         },
         {
           "name": "accountId",
-          "type": "text"
+          "type": "text",
+          "key": "fk",
+          "references": "cuenta.id"
         },
         {
           "name": "cardId",
-          "type": "text"
+          "type": "text",
+          "key": "fk",
+          "references": "tarjeta.id"
         },
         {
           "name": "userId",
@@ -363,7 +363,9 @@
         },
         {
           "name": "categoryId",
-          "type": "text"
+          "type": "text",
+          "key": "fk",
+          "references": "categoria.id"
         },
         {
           "name": "importReference",
@@ -407,7 +409,7 @@
         },
         {
           "name": "exchangeRate",
-          "type": "decimal(15,2)"
+          "type": "decimal(18,8)"
         },
         {
           "name": "isEstimated",
@@ -472,50 +474,6 @@
         {
           "name": "updatedAt",
           "type": "timestamptz"
-        },
-        {
-          "name": "account",
-          "type": "text"
-        },
-        {
-          "name": "card",
-          "type": "text"
-        },
-        {
-          "name": "category",
-          "type": "text"
-        },
-        {
-          "name": "merchantRef",
-          "type": "text"
-        },
-        {
-          "name": "linkedTransaction",
-          "type": "text"
-        },
-        {
-          "name": "receivablePayment",
-          "type": "text"
-        },
-        {
-          "name": "savingsGoalContribution",
-          "type": "text"
-        },
-        {
-          "name": "loanDisbursement",
-          "type": "text"
-        },
-        {
-          "name": "loanInstallment",
-          "type": "text"
-        },
-        {
-          "name": "loanPrepayment",
-          "type": "text"
-        },
-        {
-          "name": "reconciliationAdjustment",
-          "type": "text"
         }
       ],
       "sources": [
@@ -578,14 +536,6 @@
         {
           "name": "updatedAt",
           "type": "timestamptz"
-        },
-        {
-          "name": "parent",
-          "type": "text"
-        },
-        {
-          "name": "user",
-          "type": "text"
         }
       ],
       "sources": [
@@ -677,7 +627,7 @@
       "title": "Claves y borrado",
       "items": [
         "Toda fila lleva userId: el dueño es el usuario y se borra en cascada",
-        "Las referencias a cuenta, tarjeta, categoría y comercio se anulan al borrar la entidad (SetNull)",
+        "Borrar una cuenta o una tarjeta borra sus movimientos en cascada; borrar una categoría o un comercio solo anula la referencia del movimiento (SetNull)",
         "La huella del número de cuenta permite deduplicar sin guardar el número",
         "Una categoría puede colgar de otra por parentId; el árbol se dibuja en la lista, no aquí"
       ]

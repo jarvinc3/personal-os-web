@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.7] - 2026-12-18
+
+### Cambiado
+
+- Los diagramas de la galería de Arquitectura se actualizan con el código actual de la web y del back: se revisan los existentes, se suman el flujo del agente en la web y el de propuestas, confirmación y deshacer en el back, y el manifest refleja las revisiones actuales.
+
 ## [0.134.6] - 2026-12-17
 
 ### Corregido

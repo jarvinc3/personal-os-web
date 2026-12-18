@@ -11,15 +11,25 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "stages": [
-    { "label": "Formulario" },
-    { "label": "Mutación" },
-    { "label": "API" },
-    { "label": "Saldo" },
-    { "label": "Pantalla" }
+    {
+      "label": "Formulario"
+    },
+    {
+      "label": "Mutación"
+    },
+    {
+      "label": "API"
+    },
+    {
+      "label": "Saldo"
+    },
+    {
+      "label": "Pantalla"
+    }
   ],
   "nodes": [
     {
@@ -31,7 +41,9 @@
       "stage": 0,
       "row": 2,
       "sources": [
-        { "path": "src/modules/finance/transactions/components/transaction-form/transaction-form.tsx" }
+        {
+          "path": "src/modules/finance/transactions/components/transaction-form/transaction-form.tsx"
+        }
       ]
     },
     {
@@ -43,7 +55,9 @@
       "stage": 0,
       "row": 0,
       "sources": [
-        { "path": "src/modules/finance/transactions/lib/transaction/transaction-form.ts" }
+        {
+          "path": "src/modules/finance/transactions/lib/transaction/transaction-form.ts"
+        }
       ]
     },
     {
@@ -55,7 +69,9 @@
       "stage": 1,
       "row": 2,
       "sources": [
-        { "path": "src/modules/finance/transactions/components/transaction-form/transaction-form-body.tsx" }
+        {
+          "path": "src/modules/finance/transactions/components/transaction-form/transaction-form-body.tsx"
+        }
       ]
     },
     {
@@ -67,7 +83,9 @@
       "stage": 2,
       "row": 2,
       "sources": [
-        { "path": "src/shared/constants/api-endpoints.ts" }
+        {
+          "path": "src/shared/constants/api-endpoints.ts"
+        }
       ]
     },
     {
@@ -79,7 +97,9 @@
       "stage": 3,
       "row": 2,
       "sources": [
-        { "path": "src/modules/finance/shared/lib/ledger/transactions/transactions-query.ts" }
+        {
+          "path": "src/modules/finance/shared/lib/ledger/transactions/transactions-query.ts"
+        }
       ]
     },
     {
@@ -91,7 +111,9 @@
       "stage": 3,
       "row": 0,
       "sources": [
-        { "path": "src/modules/finance/shared/lib/query/finance-prefetch.ts" }
+        {
+          "path": "src/modules/finance/shared/lib/query/finance-prefetch.ts"
+        }
       ]
     },
     {
@@ -103,30 +125,79 @@
       "stage": 4,
       "row": 1,
       "sources": [
-        { "path": "src/modules/finance/shared/components/money.tsx" }
+        {
+          "path": "src/modules/finance/shared/components/money.tsx"
+        }
       ]
     },
     {
       "id": "lista",
       "type": "frontend",
       "label": "Lista y detalle",
-      "sublabel": "con el movimiento nuevo",
+      "sublabel": "movimiento nuevo y producto",
       "tag": "cache",
       "stage": 4,
       "row": 3,
       "sources": [
-        { "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx" }
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/transaction-detail-sections.tsx"
+        }
       ]
     }
   ],
   "flows": [
-    { "id": "valida", "from": "schema", "to": "form", "label": "si pasa", "variant": "security" },
-    { "id": "envia", "from": "form", "to": "mutation", "label": "onSubmit", "variant": "emphasis" },
-    { "id": "post", "from": "mutation", "to": "api", "label": "cuerpo del movimiento", "variant": "emphasis" },
-    { "id": "escribe", "from": "api", "to": "ledger", "label": "movimiento y saldo", "variant": "emphasis" },
-    { "id": "invalida-queries", "from": "ledger", "to": "invalida", "label": "éxito", "variant": "dashed" },
-    { "id": "trae-saldo", "from": "invalida", "to": "saldo", "label": "refetch", "variant": "dashed" },
-    { "id": "trae-lista", "from": "invalida", "to": "lista", "label": "refetch", "variant": "dashed" }
+    {
+      "id": "valida",
+      "from": "schema",
+      "to": "form",
+      "label": "si pasa",
+      "variant": "security"
+    },
+    {
+      "id": "envia",
+      "from": "form",
+      "to": "mutation",
+      "label": "onSubmit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "post",
+      "from": "mutation",
+      "to": "api",
+      "label": "cuerpo del movimiento",
+      "variant": "emphasis"
+    },
+    {
+      "id": "escribe",
+      "from": "api",
+      "to": "ledger",
+      "label": "movimiento y saldo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "invalida-queries",
+      "from": "ledger",
+      "to": "invalida",
+      "label": "éxito",
+      "variant": "dashed"
+    },
+    {
+      "id": "trae-saldo",
+      "from": "invalida",
+      "to": "saldo",
+      "label": "refetch",
+      "variant": "dashed"
+    },
+    {
+      "id": "trae-lista",
+      "from": "invalida",
+      "to": "lista",
+      "label": "refetch",
+      "variant": "dashed"
+    }
   ],
   "cards": [
     {

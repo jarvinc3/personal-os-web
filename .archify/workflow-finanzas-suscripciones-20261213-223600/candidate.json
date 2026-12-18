@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Suscripciones: calendario, día y detalle",
-    "subtitle": "La cabecera por mes, el calendario mensual, la hoja del día, los próximos cobros, el detalle y las acciones de pausa, cobro y cancelación.",
+    "subtitle": "La cabecera con atajos, el calendario mensual, la hoja del día, los próximos cobros, las alertas, el detalle con pestañas y las acciones de pausa, cobro y cancelación.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-suscripciones-20261213-223600/finanzas-suscripciones.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "lanes": [
@@ -105,7 +105,7 @@
           "path": "src/modules/finance/subscriptions/components/calendar/calendar-grid.tsx"
         },
         {
-          "path": "src/modules/finance/subscriptions/lib/subscription-calendar.ts"
+          "path": "src/modules/finance/subscriptions/components/calendar/calendar-upcoming-section.tsx"
         }
       ]
     },
@@ -128,13 +128,13 @@
       "col": 2,
       "type": "frontend",
       "label": "Próximos cobros",
-      "sublabel": "sección y hoja · ventana de aviso",
+      "sublabel": "sección y hoja de avisos",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/sheets/upcoming-sheet.tsx"
         },
         {
-          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
+          "path": "src/modules/finance/subscriptions/components/calendar/calendar-upcoming-section.tsx"
         }
       ]
     },
@@ -148,6 +148,22 @@
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/sheets/detected-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/subscriptions/components/recurring/recurring-pattern-options.ts"
+        }
+      ]
+    },
+    {
+      "id": "bandeja",
+      "lane": "avisos",
+      "col": 4,
+      "type": "frontend",
+      "label": "Bandeja de recurrentes",
+      "sublabel": "confirmados y descartados",
+      "sources": [
+        {
+          "path": "src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet.tsx"
         }
       ]
     },
@@ -160,10 +176,10 @@
       "sublabel": "total · cobros · agregar",
       "sources": [
         {
-          "path": "src/modules/finance/subscriptions/screens/subscriptions-screen.tsx"
+          "path": "src/modules/finance/subscriptions/components/sheets/subscription-day-sheet.tsx"
         },
         {
-          "path": "src/modules/finance/shared/constants/sheet-keys.ts"
+          "path": "src/modules/finance/subscriptions/components/sheets/subscription-day-content.tsx"
         }
       ]
     },
@@ -173,10 +189,13 @@
       "col": 3,
       "type": "frontend",
       "label": "Detalle",
-      "sublabel": "/finance/subscriptions/[id]",
+      "sublabel": "/subscriptions/[id]",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/screens/subscription-detail-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/subscriptions/components/detail/subscription-detail-tabs.tsx"
         }
       ]
     },
@@ -207,28 +226,18 @@
       ]
     },
     {
-      "id": "archivar",
-      "lane": "acciones",
-      "col": 5,
-      "type": "frontend",
-      "label": "Archivar recurrente",
-      "sublabel": "hoja de archivo",
-      "sources": [
-        {
-          "path": "src/modules/finance/subscriptions/components/recurring/recurring-archive-sheet.tsx"
-        }
-      ]
-    },
-    {
       "id": "pausar",
       "lane": "castigo",
       "col": 4,
       "type": "security",
-      "label": "Pausar",
+      "label": "Pausar o reanudar",
       "sublabel": "diálogo",
       "sources": [
         {
           "path": "src/modules/finance/subscriptions/components/detail/subscription-pause-dialog.tsx"
+        },
+        {
+          "path": "src/modules/finance/subscriptions/components/detail/subscription-detail-options.ts"
         }
       ]
     },
@@ -269,7 +278,14 @@
     {
       "id": "principal-detectados",
       "from": "principal",
-      "to": "detectados"
+      "to": "detectados",
+      "label": "atajo"
+    },
+    {
+      "id": "detectados-bandeja",
+      "from": "detectados",
+      "to": "bandeja",
+      "label": "menú"
     },
     {
       "id": "principal-dia",
@@ -285,12 +301,6 @@
       "label": "abre"
     },
     {
-      "id": "dia-editar",
-      "from": "dia",
-      "to": "editar",
-      "label": "agrega"
-    },
-    {
       "id": "detalle-editar",
       "from": "detalle",
       "to": "editar",
@@ -301,12 +311,6 @@
       "from": "detalle",
       "to": "pago",
       "label": "paga"
-    },
-    {
-      "id": "pago-archivar",
-      "from": "pago",
-      "to": "archivar",
-      "label": "archiva"
     },
     {
       "id": "detalle-pausar",
@@ -330,8 +334,8 @@
       "dot": "cyan",
       "title": "En la vista principal",
       "items": [
-        "La cabecera muestra el gasto y los cobros del mes elegido, o cada moneda por separado",
-        "El calendario tiene casillas independientes por día; los días de los meses vecinos se ven atenuados",
+        "La cabecera muestra el gasto del mes elegido (o cada moneda por separado) y tres atajos: Próximos, Alertas y Detectados",
+        "El selector de mes cambia el calendario; cada casilla es un día y los de meses vecinos se ven atenuados",
         "Los logos son grandes: dos se apilan y más de dos muestran un contador"
       ]
     },
@@ -339,27 +343,30 @@
       "dot": "emerald",
       "title": "La hoja del día",
       "items": [
-        "Al tocar un día se abre su hoja con total, cobros y botón para agregar",
+        "Al tocar un día se abre su hoja con total, cobros y menú de cabecera para agregar",
         "Sin cobros en el día, la hoja muestra el estado vacío",
+        "Cada cobro abre el detalle o su menú contextual con editar, pausar o reanudar, registrar pago y cancelar",
         "Agregar abre el alta con esa fecha como primer cobro"
       ]
     },
     {
       "dot": "amber",
-      "title": "Debajo del calendario",
+      "title": "Debajo del calendario y los atajos",
       "items": [
         "Próximos cobros solo aparece si hay cobros dentro de la ventana de aviso configurada",
-        "La sección usa el mismo rótulo separador de Productos",
-        "Los cobros de la hoja del día abren el detalle de la suscripción"
+        "Alertas agrupa subidas de precio y cobros que no cuadran; su menú permite marcar vistas y revisar abre la pestaña del detalle",
+        "Detectados confirma o descarta patrones; su menú abre la bandeja de confirmados y descartados",
+        "Las filas de próximos, día y detectados usan menú contextual y deslizar"
       ]
     },
     {
       "dot": "slate",
       "title": "Crear, editar y cerrar",
       "items": [
-        "La hoja de alta y edición pide nombre, monto, moneda, frecuencia y día de cobro",
-        "Los detectados del correo se confirman o descartan desde su hoja",
-        "Registrar pago escribe un movimiento; pausar y cancelar piden confirmación"
+        "La hoja de alta y edición pide nombre, monto, moneda, frecuencia, día de cobro, cuenta o tarjeta y categoría",
+        "El detalle muestra el ciclo en la cabecera y tiene pestañas Resumen, Pagos y Precio",
+        "El menú del detalle ofrece editar, pausar o reanudar, registrar pago y cancelar; registrar pago crea el gasto y avanza el próximo cobro",
+        "Pausar y cancelar piden confirmación; reanudar se aplica directo y las acciones de la lista ofrecen deshacer"
       ]
     }
   ]

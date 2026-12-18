@@ -2,7 +2,8 @@
   "schema_version": 1,
   "diagram_type": "timeline",
   "meta": {
-    "title": "Seis días que cambiaron el backend",
+    "title": "Cómo creció el backend: de 0.20.0 a 0.143.7",
+    "subtitle": "Del reinicio beta al agente que propone, confirma y deshace acciones; hitos de versión hasta la develop actual.",
     "locale": "es",
     "output": ".archify/timeline-back-historial-de-releases-20261213-222000/back-historial-de-releases.html",
     "quality_profile": "showcase",
@@ -12,7 +13,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "lanes": [
@@ -22,11 +23,15 @@
     },
     {
       "id": "ingesta",
-      "label": "Ingesta y conciliación"
+      "label": "Ingesta y correo"
     },
     {
       "id": "suscripciones",
       "label": "Suscripciones"
+    },
+    {
+      "id": "agente",
+      "label": "Agente e IA"
     },
     {
       "id": "plataforma",
@@ -35,32 +40,47 @@
   ],
   "events": [
     {
-      "id": "v0200",
-      "at": "2026-10-13T21:07:40-04:00",
-      "title": "0.20.0 · reinicio del versionado",
-      "detail": "El proyecto pasa a beta con 0.MINOR.PATCH y los tags 1.x desaparecen",
+      "id": "v1437",
+      "at": "2026-12-17T23:13:38-04:00",
+      "title": "0.143.7 · documentación alineada",
+      "detail": "La documentación se alinea con el código de develop y corrige enlaces; sin cambios de comportamiento",
       "lane": "plataforma",
       "kind": "change",
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 664,
-          "end_line": 670
+          "line": 5,
+          "end_line": 10
         }
       ]
     },
     {
-      "id": "v0250",
-      "at": "2026-10-14T06:06:41-04:00",
-      "title": "0.25.0 · comercios y recurrentes",
-      "detail": "FinMerchant con alias normalizados y detección de patrones por monto y periodicidad",
-      "lane": "suscripciones",
+      "id": "v1436",
+      "at": "2026-12-17T22:44:36-04:00",
+      "title": "0.143.6 · extractor de estados de cuenta",
+      "detail": "El prompt de extracción de PDF reconoce alias de BHD y APAP, columnas en pesos y dólares y páginas de ayuda",
+      "lane": "ingesta",
       "kind": "default",
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 528,
-          "end_line": 534
+          "line": 11,
+          "end_line": 17
+        }
+      ]
+    },
+    {
+      "id": "v0200",
+      "at": "2026-10-13T21:07:40-04:00",
+      "title": "0.20.0 · reinicio del versionado",
+      "detail": "El proyecto pasa a beta con 0.MINOR.PATCH y desaparecen los tags 1.x",
+      "lane": "plataforma",
+      "kind": "change",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 1952,
+          "end_line": 1961
         }
       ]
     },
@@ -74,68 +94,8 @@
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 493,
-          "end_line": 499
-        }
-      ]
-    },
-    {
-      "id": "v0270",
-      "at": "2026-10-14T11:07:19-04:00",
-      "title": "0.27.0 · conciliación",
-      "detail": "Los cargos del banco se cruzan con los correos importados",
-      "lane": "ingesta",
-      "kind": "default",
-      "sources": [
-        {
-          "path": "CHANGELOG.md",
-          "line": 469,
-          "end_line": 474
-        }
-      ]
-    },
-    {
-      "id": "v0290",
-      "at": "2026-10-14T16:39:47-04:00",
-      "title": "0.29.0 · integridad de saldos",
-      "detail": "Los saldos se recalculan y se verifican contra el ledger",
-      "lane": "dinero",
-      "kind": "change",
-      "sources": [
-        {
-          "path": "CHANGELOG.md",
-          "line": 414,
-          "end_line": 420
-        }
-      ]
-    },
-    {
-      "id": "v0300",
-      "at": "2026-10-15T04:06:05-04:00",
-      "title": "0.30.0 · suscripciones v3",
-      "detail": "Tercera pasada del modelo de suscripciones",
-      "lane": "suscripciones",
-      "kind": "change",
-      "sources": [
-        {
-          "path": "CHANGELOG.md",
-          "line": 387,
-          "end_line": 393
-        }
-      ]
-    },
-    {
-      "id": "v0310",
-      "at": "2026-10-15T05:00:06-04:00",
-      "title": "0.31.0 · tarjetas prácticas",
-      "detail": "Cambios de uso diario sobre tarjetas de crédito",
-      "lane": "dinero",
-      "kind": "default",
-      "sources": [
-        {
-          "path": "CHANGELOG.md",
-          "line": 359,
-          "end_line": 365
+          "line": 1781,
+          "end_line": 1794
         }
       ]
     },
@@ -149,68 +109,143 @@
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 341,
-          "end_line": 347
+          "line": 1629,
+          "end_line": 1639
         }
       ]
     },
     {
-      "id": "v0370",
-      "at": "2026-10-15T16:02:51-04:00",
-      "title": "0.37.0 · Sentry y API sin prefijo",
-      "detail": "Errores 5xx con scrubber de datos sensibles; ADR-007 quita /v1",
-      "lane": "plataforma",
-      "kind": "default",
-      "sources": [
-        {
-          "path": "CHANGELOG.md",
-          "line": 202,
-          "end_line": 212
-        }
-      ]
-    },
-    {
-      "id": "v0400",
-      "at": "2026-10-16T14:00:05-04:00",
-      "title": "0.40.0 · el agente revierte movimientos",
-      "detail": "Tool reverse_transaction que deshace saldo y presupuesto",
+      "id": "v0550",
+      "at": "2026-10-23T22:24:21-04:00",
+      "title": "0.55.0 · comercios con memoria y balance con entidad",
+      "detail": "Balance con entidad, lookup en lote, alias de comercios y categoría aprendida; vaciado por ramas",
       "lane": "dinero",
       "kind": "default",
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 99,
-          "end_line": 105
+          "line": 1044,
+          "end_line": 1061
         }
       ]
     },
     {
-      "id": "v0420",
-      "at": "2026-10-17T06:39:54-04:00",
-      "title": "0.42.0 · cuentas cifradas",
-      "detail": "Hash HMAC de la cuenta, último4 expuesto y retención del payload de correo",
-      "lane": "plataforma",
+      "id": "v1001",
+      "at": "2026-12-03T09:38:47-04:00",
+      "title": "0.100.1 · el agente propone cambios reales",
+      "detail": "El chat propone el tope de un presupuesto y el dominio no cambia hasta confirmar; nace la política AI-10",
+      "lane": "agente",
+      "kind": "change",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 746,
+          "end_line": 753
+        }
+      ]
+    },
+    {
+      "id": "v1360",
+      "at": "2026-12-16T10:01:03-04:00",
+      "title": "0.136.0 · el chip del tope propone el cambio",
+      "detail": "La sugerencia de Planificación trae la acción de cambio de tope pendiente de confirmar",
+      "lane": "agente",
       "kind": "default",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 116,
+          "end_line": 122
+        }
+      ]
+    },
+    {
+      "id": "v1370",
+      "at": "2026-12-16T12:26:28-04:00",
+      "title": "0.137.0 · lecturas de detalle del agente",
+      "detail": "18 herramientas de lectura cubren detalle e historial de finanzas con los mismos servicios que la API",
+      "lane": "agente",
+      "kind": "default",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 110,
+          "end_line": 115
+        }
+      ]
+    },
+    {
+      "id": "v1390",
+      "at": "2026-12-16T13:24:55-04:00",
+      "title": "0.139.0 · el agente crea y edita planificación",
+      "detail": "22 capacidades nuevas entre catálogo y planificación; las que mueven saldo siempre confirman y publican vista previa",
+      "lane": "agente",
+      "kind": "default",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 90,
+          "end_line": 103
+        }
+      ]
+    },
+    {
+      "id": "v1400",
+      "at": "2026-12-16T13:52:02-04:00",
+      "title": "0.140.0 · importaciones, conciliación e integridad",
+      "detail": "19 herramientas más para estados de cuenta, revisiones, conciliación, logos e integridad",
+      "lane": "agente",
+      "kind": "default",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 82,
+          "end_line": 89
+        }
+      ]
+    },
+    {
+      "id": "v1432",
+      "at": "2026-12-17T11:03:44-04:00",
+      "title": "0.143.2 · replay de señales atascadas",
+      "detail": "El replay administrativo reentrega señales ROUTED y cierra eventos DEAD; una alerta avisa si se atascan",
+      "lane": "plataforma",
+      "kind": "change",
       "sources": [
         {
           "path": "CHANGELOG.md",
           "line": 43,
-          "end_line": 49
+          "end_line": 53
         }
       ]
     },
     {
-      "id": "v0432",
-      "at": "2026-10-19T13:40:18-04:00",
-      "title": "0.43.2 · link público con PUBLIC_WEB_URL",
-      "detail": "El cobro compartido arma su URL desde la web pública y no desde CORS",
-      "lane": "plataforma",
-      "kind": "default",
+      "id": "v1433",
+      "at": "2026-12-17T11:12:13-04:00",
+      "title": "0.143.3 · categorización híbrida del correo",
+      "detail": "Comercio o alias primero, pista del clasificador después y una llamada de IA para el comercio nuevo",
+      "lane": "dinero",
+      "kind": "change",
       "sources": [
         {
           "path": "CHANGELOG.md",
-          "line": 5,
-          "end_line": 9
+          "line": 31,
+          "end_line": 42
+        }
+      ]
+    },
+    {
+      "id": "v1435",
+      "at": "2026-12-17T14:30:55-04:00",
+      "title": "0.143.5 · PII enmascarada antes de la IA",
+      "detail": "Titular, correos, documentos, teléfonos y cuentas se enmascaran; montos, fechas, comercios y últimos 4 se conservan",
+      "lane": "ingesta",
+      "kind": "change",
+      "sources": [
+        {
+          "path": "CHANGELOG.md",
+          "line": 18,
+          "end_line": 24
         }
       ]
     }
@@ -220,16 +255,18 @@
       "dot": "emerald",
       "title": "Qué es tiempo real y qué no",
       "items": [
-        "Las horas vienen del commit de cada tag; el CHANGELOG solo aporta el número",
-        "Algunas fechas del CHANGELOG no coinciden con el commit: manda el tag"
+        "Las horas salen del commit del tag o de la release en develop; el CHANGELOG aporta número, fecha y resumen",
+        "Algunas fechas del CHANGELOG no coinciden con el commit: manda el commit",
+        "Los hitos con tag conservan su hora; las releases sin tag muestran la hora de su commit de release"
       ]
     },
     {
       "dot": "cyan",
       "title": "Ritmo",
       "items": [
-        "71 tags en seis días: el repo publica varias veces al día",
-        "Cada versión menor trae una capacidad completa, no un arreglo suelto"
+        "De 0.20.0 a 0.143.7 el repo publica más de cien versiones, varias al día",
+        "Cada versión menor suele traer una capacidad completa, no un arreglo suelto",
+        "Desde 0.136.0 el agente suma herramientas por tandas y cierra con confirmación, vista previa y deshacer"
       ]
     },
     {
@@ -237,7 +274,8 @@
       "title": "Numeración",
       "items": [
         "Las 1.x se borraron al pasar a beta; siguen en el CHANGELOG como historia",
-        "Antes de 0.20.0 el orden de lectura del archivo se invierte"
+        "Antes de 0.20.0 el orden de lectura del archivo se invierte",
+        "Los tags llegan hasta 0.121.0; las releases posteriores viven como commits en develop"
       ]
     }
   ]

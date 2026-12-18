@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "dcfc752e230ff5448d9aa755e5862b3c0c00a660"
     }
   },
   "components": [
@@ -102,7 +102,7 @@
       "id": "db",
       "type": "database",
       "label": "Postgres",
-      "sublabel": "Prisma · 60 modelos",
+      "sublabel": "Prisma · 77 modelos",
       "pos": [
         40,
         300
@@ -212,6 +212,12 @@
       "sources": [
         {
           "path": "apps/api/src/app.module.ts"
+        },
+        {
+          "path": "apps/api/src/ai-capabilities/ai-capability-providers.provider.ts"
+        },
+        {
+          "path": "packages/contracts/src/email-pii-masking.ts"
         }
       ]
     }
@@ -283,6 +289,7 @@
       "items": [
         "apps/api compone los módulos; cada paquete de packages/ expone su API por index.ts",
         "Finance, Intelligence, Users, Notifications, Auth, Logos, Core, Config, Contracts y Database",
+        "Cada módulo registra capacidades de IA en un registro único; el agente lee y propone escrituras confirmables o deshacibles",
         "Un módulo apagado responde 403 por el guard de módulos activos"
       ]
     },
@@ -290,17 +297,19 @@
       "dot": "emerald",
       "title": "Dónde vive el estado",
       "items": [
-        "Postgres es la única fuente de verdad y Prisma el acceso",
+        "Postgres es la única fuente de verdad y Prisma el acceso (77 modelos)",
         "Redis transporta cinco colas: correo, notificaciones, estados de cuenta, señales de IA y muestras",
-        "Supabase guarda las sesiones y los archivos; el API solo valida su JWT"
+        "DomainEventOutbox guarda los eventos de dominio: el relay los entrega y el replay administrativo recupera señales atascadas y cierra eventos DEAD",
+        "Supabase guarda las sesiones y los archivos; el API solo valida su JWT por JWKS"
       ]
     },
     {
       "dot": "amber",
       "title": "Lo que entra de fuera",
       "items": [
-        "Gmail trae los correos del banco",
-        "Los proveedores de IA clasifican y extraen; el pool elige modelo por tarea",
+        "Gmail trae los correos del banco; el sync los guarda, los clasifica y publica señales con evidencia",
+        "Antes de enviar texto a proveedores de IA se enmascara la PII del titular, correos, documentos, teléfonos y cuentas; montos, fechas y comercios se conservan",
+        "Los proveedores de IA clasifican y atienden al agente; el pool elige modelo por tarea y respeta presupuestos y ritmo",
         "Resend manda correo saliente y el push va por la cola de notificaciones"
       ]
     }

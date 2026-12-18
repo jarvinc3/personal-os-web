@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Planificación: presupuestos, metas, cobros y préstamos",
-    "subtitle": "Las cuatro pestañas, sus hojas de alta y edición, las confirmaciones y el enlace público de un cobro.",
+    "subtitle": "Las cuatro pestañas con hero y acciones por fila, sus hojas de alta y edición, las confirmaciones y el enlace público de un cobro.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-planificacion-20261213-223500/finanzas-planificacion.html",
     "quality_profile": "showcase",
@@ -11,23 +11,65 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "28951cdb10a27777a04de34cfcb356afa3f914da"
     }
   },
   "lanes": [
-    { "id": "entrada", "label": "Entrada" },
-    { "id": "ahorros", "label": "Ahorros" },
-    { "id": "presupuestos", "label": "Presupuestos" },
-    { "id": "cobros", "label": "Cobros" },
-    { "id": "prestamos", "label": "Préstamos" },
-    { "id": "resultado", "label": "Resultado" }
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "ahorros",
+      "label": "Ahorros"
+    },
+    {
+      "id": "presupuestos",
+      "label": "Presupuestos"
+    },
+    {
+      "id": "cobros",
+      "label": "Cobros"
+    },
+    {
+      "id": "prestamos",
+      "label": "Préstamos"
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado"
+    }
   ],
   "phases": [
-    { "id": "elegir", "label": "Elegir pestaña", "fromCol": 0, "toCol": 1, "variant": "default" },
-    { "id": "trabajar", "label": "Ver y editar", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
-    { "id": "cerrar", "label": "Cerrar el ciclo", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+    {
+      "id": "elegir",
+      "label": "Elegir pestaña",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "trabajar",
+      "label": "Ver y editar",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "cerrar",
+      "label": "Cerrar el ciclo",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
   ],
-  "mainPath": ["tab-plan", "metas", "meta_detalle", "aporte", "guardado"],
+  "mainPath": [
+    "tab-plan",
+    "metas",
+    "meta_detalle",
+    "aporte",
+    "guardado"
+  ],
   "nodes": [
     {
       "id": "tab-plan",
@@ -35,11 +77,18 @@
       "col": 0,
       "type": "frontend",
       "label": "Pestaña Planificación",
-      "sublabel": "abre en Ahorros",
+      "sublabel": "abre en Ahorros · hero con atajos",
       "icon": "start",
       "sources": [
-        { "path": "src/modules/finance/planning/lib/planning-tabs.ts" },
-        { "path": "src/modules/finance/shared/constants/nav.ts" }
+        {
+          "path": "src/modules/finance/planning/lib/planning-tabs.ts"
+        },
+        {
+          "path": "src/modules/finance/planning/screens/planning-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/planning/components/planning-hero.tsx"
+        }
       ]
     },
     {
@@ -48,9 +97,11 @@
       "col": 1,
       "type": "frontend",
       "label": "Metas de ahorro",
-      "sublabel": "tab Ahorros",
+      "sublabel": "tab Ahorros · fila con menú",
       "sources": [
-        { "path": "src/modules/finance/savings-goals/screens/savings-goal-detail-screen.tsx" }
+        {
+          "path": "src/modules/finance/planning/components/planning-savings-tab.tsx"
+        }
       ]
     },
     {
@@ -59,9 +110,11 @@
       "col": 2,
       "type": "frontend",
       "label": "Detalle de la meta",
-      "sublabel": "/savings-goals/[id]",
+      "sublabel": "/savings-goals/[id] · opciones",
       "sources": [
-        { "path": "src/modules/finance/savings-goals/components/savings-goal-detail-overlays.tsx" }
+        {
+          "path": "src/modules/finance/savings-goals/screens/savings-goal-detail-screen.tsx"
+        }
       ]
     },
     {
@@ -72,7 +125,9 @@
       "label": "Aporte y retiro",
       "sublabel": "hojas con opciones",
       "sources": [
-        { "path": "src/modules/finance/savings-goals/components/savings-goal-contribution-sheet.tsx" }
+        {
+          "path": "src/modules/finance/savings-goals/components/savings-goal-contribution-sheet.tsx"
+        }
       ]
     },
     {
@@ -81,9 +136,11 @@
       "col": 1,
       "type": "frontend",
       "label": "Presupuestos",
-      "sublabel": "tab Presupuestos",
+      "sublabel": "tab Presupuestos · fila con menú",
       "sources": [
-        { "path": "src/modules/finance/budgets/components/budgets-list.tsx" }
+        {
+          "path": "src/modules/finance/budgets/components/budgets-list.tsx"
+        }
       ]
     },
     {
@@ -92,9 +149,11 @@
       "col": 2,
       "type": "frontend",
       "label": "Detalle del presupuesto",
-      "sublabel": "/budgets/[id]",
+      "sublabel": "/budgets/[id] · opciones",
       "sources": [
-        { "path": "src/modules/finance/budgets/screens/budget-detail-screen.tsx" }
+        {
+          "path": "src/modules/finance/budgets/screens/budget-detail-screen.tsx"
+        }
       ]
     },
     {
@@ -102,11 +161,15 @@
       "lane": "presupuestos",
       "col": 3,
       "type": "frontend",
-      "label": "Límite, periodo y opciones",
-      "sublabel": "una hoja por bloque",
+      "label": "Editar presupuesto",
+      "sublabel": "límite, periodo, categorías y aviso",
       "sources": [
-        { "path": "src/modules/finance/budgets/components/budget-sheet.tsx" },
-        { "path": "src/modules/finance/budgets/components/budget-sheet-limit-fields.tsx" }
+        {
+          "path": "src/modules/finance/budgets/components/budget-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/budgets/components/budget-sheet-limit-fields.tsx"
+        }
       ]
     },
     {
@@ -115,9 +178,11 @@
       "col": 2,
       "type": "frontend",
       "label": "Cobros",
-      "sublabel": "tab Cobros",
+      "sublabel": "tab Cobros · ?compartir= selecciona",
       "sources": [
-        { "path": "src/modules/finance/receivables/screens/receivable-detail-screen.tsx" }
+        {
+          "path": "src/modules/finance/planning/components/planning-receivables-tab.tsx"
+        }
       ]
     },
     {
@@ -126,9 +191,11 @@
       "col": 3,
       "type": "frontend",
       "label": "Detalle del cobro",
-      "sublabel": "/receivables/[id]",
+      "sublabel": "/receivables/[id] · opciones",
       "sources": [
-        { "path": "src/modules/finance/receivables/components/receivable-detail-overlays.tsx" }
+        {
+          "path": "src/modules/finance/receivables/screens/receivable-detail-screen.tsx"
+        }
       ]
     },
     {
@@ -139,7 +206,9 @@
       "label": "Registrar cobro",
       "sublabel": "hoja con reparto",
       "sources": [
-        { "path": "src/modules/finance/receivables/components/receivable-payment-sheet.tsx" }
+        {
+          "path": "src/modules/finance/receivables/components/receivable-payment-sheet.tsx"
+        }
       ]
     },
     {
@@ -148,10 +217,14 @@
       "col": 5,
       "type": "security",
       "label": "Compartir cobros",
-      "sublabel": "enlace público y revocación",
+      "sublabel": "enlace de solo lectura y revocación",
       "sources": [
-        { "path": "src/modules/finance/receivables/components/receivable-share-sheet.tsx" },
-        { "path": "src/modules/finance/receivables/screens/public-share-screen.tsx" }
+        {
+          "path": "src/modules/finance/receivables/components/receivable-share-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/receivables/screens/public-share-screen.tsx"
+        }
       ]
     },
     {
@@ -160,21 +233,27 @@
       "col": 2,
       "type": "frontend",
       "label": "Préstamos",
-      "sublabel": "/loans/new y /[id]",
+      "sublabel": "tab Préstamos · fila con menú",
       "sources": [
-        { "path": "src/modules/finance/loans/screens/loan-detail-screen.tsx" }
+        {
+          "path": "src/modules/finance/planning/components/planning-loans-tab.tsx"
+        }
       ]
     },
     {
-      "id": "prestamo_wizard",
+      "id": "prestamo_detalle",
       "lane": "prestamos",
       "col": 3,
       "type": "frontend",
-      "label": "Asistente del préstamo",
-      "sublabel": "quién, monto, ruta y plan",
+      "label": "Detalle del préstamo",
+      "sublabel": "/loans/[id] · opciones y asistente",
       "sources": [
-        { "path": "src/modules/finance/loans/components/loan-wizard.tsx" },
-        { "path": "src/modules/finance/loans/components/loan-wizard-steps/loan-wizard-review-step.tsx" }
+        {
+          "path": "src/modules/finance/loans/screens/loan-detail-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/loans/components/loan-wizard.tsx"
+        }
       ]
     },
     {
@@ -182,22 +261,18 @@
       "lane": "prestamos",
       "col": 4,
       "type": "frontend",
-      "label": "Registrar pago",
-      "sublabel": "hoja con cuota",
+      "label": "Pago y prepago",
+      "sublabel": "cuota, abono a capital y amortización",
       "sources": [
-        { "path": "src/modules/finance/loans/components/loan-payment-sheet.tsx" }
-      ]
-    },
-    {
-      "id": "prepago",
-      "lane": "prestamos",
-      "col": 5,
-      "type": "frontend",
-      "label": "Abonar a capital",
-      "sublabel": "prepago y amortización",
-      "sources": [
-        { "path": "src/modules/finance/loans/components/loan-prepayment-sheet.tsx" },
-        { "path": "src/modules/finance/loans/components/amortization-sheet.tsx" }
+        {
+          "path": "src/modules/finance/loans/components/loan-payment-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/loans/components/loan-prepayment-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/loans/components/amortization-sheet.tsx"
+        }
       ]
     },
     {
@@ -209,46 +284,123 @@
       "sublabel": "toast y vuelta a la lista",
       "icon": "success",
       "sources": [
-        { "path": "src/modules/finance/planning/hooks/use-planning-sheets.ts" }
+        {
+          "path": "src/modules/finance/planning/hooks/use-planning-sheets.ts"
+        }
       ]
     }
   ],
   "edges": [
-    { "id": "plan-metas", "from": "tab-plan", "to": "metas", "variant": "emphasis" },
-    { "id": "plan-presupuestos", "from": "tab-plan", "to": "presupuestos" },
-    { "id": "plan-cobros", "from": "tab-plan", "to": "cobros" },
-    { "id": "plan-prestamos", "from": "tab-plan", "to": "prestamos" },
-    { "id": "metas-detalle", "from": "metas", "to": "meta_detalle", "label": "abre" },
-    { "id": "meta-aporte", "from": "meta_detalle", "to": "aporte", "label": "aporta" },
-    { "id": "aporte-guardado", "from": "aporte", "to": "guardado", "variant": "emphasis" },
-    { "id": "presupuestos-detalle", "from": "presupuestos", "to": "presupuesto_detalle", "label": "abre" },
-    { "id": "presupuesto-hoja", "from": "presupuesto_detalle", "to": "presupuesto_hoja", "label": "edita" },
-    { "id": "cobros-detalle", "from": "cobros", "to": "cobro_detalle", "label": "abre" },
-    { "id": "cobro-pago", "from": "cobro_detalle", "to": "pago_cobro", "label": "cobra" },
-    { "id": "cobro-compartir", "from": "cobro_detalle", "to": "compartir", "label": "comparte", "variant": "security" },
-    { "id": "pago-guardado", "from": "pago_cobro", "to": "guardado" },
-    { "id": "prestamos-wizard", "from": "prestamos", "to": "prestamo_wizard", "label": "nuevo" },
-    { "id": "wizard-pago", "from": "prestamo_wizard", "to": "pago_prestamo", "label": "paga" },
-    { "id": "pago-prepago", "from": "pago_prestamo", "to": "prepago", "label": "abona" },
-    { "id": "prepago-guardado", "from": "prepago", "to": "guardado" }
+    {
+      "id": "plan-metas",
+      "from": "tab-plan",
+      "to": "metas",
+      "variant": "emphasis"
+    },
+    {
+      "id": "plan-presupuestos",
+      "from": "tab-plan",
+      "to": "presupuestos"
+    },
+    {
+      "id": "plan-cobros",
+      "from": "tab-plan",
+      "to": "cobros"
+    },
+    {
+      "id": "plan-prestamos",
+      "from": "tab-plan",
+      "to": "prestamos"
+    },
+    {
+      "id": "metas-detalle",
+      "from": "metas",
+      "to": "meta_detalle",
+      "label": "abre"
+    },
+    {
+      "id": "meta-aporte",
+      "from": "meta_detalle",
+      "to": "aporte",
+      "label": "aporta o retira"
+    },
+    {
+      "id": "aporte-guardado",
+      "from": "aporte",
+      "to": "guardado",
+      "variant": "emphasis"
+    },
+    {
+      "id": "presupuestos-detalle",
+      "from": "presupuestos",
+      "to": "presupuesto_detalle",
+      "label": "abre"
+    },
+    {
+      "id": "presupuesto-hoja",
+      "from": "presupuesto_detalle",
+      "to": "presupuesto_hoja",
+      "label": "edita"
+    },
+    {
+      "id": "cobros-detalle",
+      "from": "cobros",
+      "to": "cobro_detalle",
+      "label": "abre"
+    },
+    {
+      "id": "cobro-pago",
+      "from": "cobro_detalle",
+      "to": "pago_cobro",
+      "label": "cobra"
+    },
+    {
+      "id": "cobros-compartir",
+      "from": "cobros",
+      "to": "compartir",
+      "label": "selecciona y comparte",
+      "variant": "security"
+    },
+    {
+      "id": "pago-guardado",
+      "from": "pago_cobro",
+      "to": "guardado"
+    },
+    {
+      "id": "prestamos-detalle",
+      "from": "prestamos",
+      "to": "prestamo_detalle",
+      "label": "abre"
+    },
+    {
+      "id": "detalle-pago",
+      "from": "prestamo_detalle",
+      "to": "pago_prestamo",
+      "label": "paga o abona"
+    },
+    {
+      "id": "prestamo-guardado",
+      "from": "pago_prestamo",
+      "to": "guardado"
+    }
   ],
   "cards": [
     {
       "dot": "emerald",
       "title": "Metas de ahorro",
       "items": [
-        "La hoja pide nombre, objetivo, monto y dónde queda apartado el dinero",
-        "El detalle suma aportes y retiros; cada uno se puede borrar con confirmación",
-        "Las opciones de la meta incluyen editar y archivar"
+        "La hoja pide nombre, objetivo, monto y cuenta donde queda apartado el dinero",
+        "El detalle suma aportes y retiros; cada aporte se puede borrar con confirmación",
+        "El menú de la meta incluye agregar aporte, retirar, editar y eliminar con confirmación"
       ]
     },
     {
       "dot": "violet",
       "title": "Presupuestos",
       "items": [
-        "Periodo, límite y opciones viven en hojas separadas del mismo formulario",
-        "El detalle muestra gastado contra límite y avisa cuando supera el 80%",
-        "Borrar un presupuesto pide confirmación"
+        "El detalle abre un menú para editar o eliminar; la hoja de edición reúne límite, periodo, categorías y umbral",
+        "El detalle muestra gastado contra límite y avisa cuando supera el umbral",
+        "Eliminar un presupuesto pide confirmación"
       ]
     },
     {
@@ -256,8 +408,9 @@
       "title": "Cobros y su enlace público",
       "items": [
         "Registrar cobro reparte el pago entre las deudas del deudor",
-        "Compartir genera un enlace público; revocarlo pide confirmación",
-        "La vista pública abre en modo solo lectura y su detalle va en hoja"
+        "La pestaña Cobros entra en selección con ?compartir= y la barra Compartir genera un enlace de solo lectura; revocarlo pide confirmación",
+        "La vista pública /c/[token] muestra totales por moneda y abre el detalle de cada cobro en hoja",
+        "Opciones del cobro: editar, cancelar, castigar deuda y eliminar con confirmación"
       ]
     },
     {
@@ -265,8 +418,9 @@
       "title": "Préstamos",
       "items": [
         "El asistente pregunta quién presta, el monto, la ruta y el plan de cuotas",
-        "El detalle permite pagar una cuota, abonar a capital o ver la amortización",
-        "Editar el préstamo usa un formulario largo en su propia ruta"
+        "El detalle permite pagar una cuota, abonar a capital, ver la amortización y abrir el detalle de una cuota",
+        "El menú del préstamo incluye abonar a capital, editar, archivar y eliminar; editar abre un formulario en su ruta",
+        "Las cuatro pestañas cambian con swipe horizontal; sus filas no se deslizan y ofrecen sus acciones en el menú contextual"
       ]
     }
   ]
