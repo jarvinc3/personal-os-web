@@ -60,14 +60,18 @@ export function InstitutionDeck({
     trackWidth,
     isDragging,
     isPending: isTransitionPending,
+    dragOffset,
     measureDeck,
-    setDragging,
     openItem,
     onKeyDown,
+    startDrag,
+    resetClickSuppression,
+    suppressClick,
   } = useInstitutionDeck({
     items,
     frontIndex,
     showCycleChrome,
+    bouncing,
     onCycle,
     onSelect,
   })
@@ -81,7 +85,7 @@ export function InstitutionDeck({
     <div
       ref={measureDeck}
       className={cn(
-        "relative overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none",
+        "relative touch-pan-y overflow-hidden transition-[height] duration-300 ease-out motion-reduce:transition-none",
         deployed ? INSTITUTION_CARD_HEIGHT_CLASS : undefined
       )}
       style={deployed ? undefined : { height: stackedHeight }}
@@ -94,6 +98,10 @@ export function InstitutionDeck({
           : undefined
       }
       onKeyDown={onKeyDown}
+      onKeyDownCapture={resetClickSuppression}
+      onPointerDownCapture={resetClickSuppression}
+      onClickCapture={suppressClick}
+      onDragStart={(event) => event.preventDefault()}
     >
       {trackWidth > 0
         ? items.map((item, index) => (
@@ -110,10 +118,12 @@ export function InstitutionDeck({
               prefersReducedMotion={prefersReducedMotion === true}
               isTransitionPending={isTransitionPending}
               isDragging={isDragging}
-              onDragActiveChange={
-                index === frontIndex ? setDragging : undefined
+              dragOffset={dragOffset}
+              onPointerDown={
+                index === frontIndex && !isTransitionPending
+                  ? startDrag
+                  : undefined
               }
-              onCycle={index === frontIndex ? onCycle : undefined}
               onPress={index === frontIndex ? () => openItem(item) : undefined}
               rowActions={rowActionsForItem?.(item)}
             />

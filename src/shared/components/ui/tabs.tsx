@@ -2,19 +2,33 @@
 
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { cva, type VariantProps } from "class-variance-authority"
+import { TAB_SWIPE_ATTRIBUTE } from "@/src/shared/lib/interaction/tab-swipe"
 import { cn } from "@/src/shared/lib/utils"
 
 function Tabs({
   className,
   orientation = "horizontal",
+  onPointerDown,
+  onPointerUp,
   ...props
 }: TabsPrimitive.Root.Props) {
+  // Solo hay swipe de pestañas cuando useTabsBehavior conectó sus manejadores de puntero.
+  const hasTabSwipe =
+    orientation === "horizontal" &&
+    typeof onPointerDown === "function" &&
+    typeof onPointerUp === "function"
+  const tabSwipeAttribute = hasTabSwipe
+    ? { [TAB_SWIPE_ATTRIBUTE]: "" }
+    : undefined
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
+      {...tabSwipeAttribute}
       orientation={orientation}
       data-sidebar-swipe-ignore=""
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
       className={cn(
         "group/tabs flex touch-pan-y gap-2 data-horizontal:flex-col",
         className

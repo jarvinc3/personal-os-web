@@ -6,11 +6,11 @@ export const swipeActionRowDoc: GalleryComponentMeta = {
   category: "listas",
   kind: "ui",
   description:
-    "Fila de una lista que revela una o dos acciones rápidas al deslizarla hacia la izquierda y vuelve a su sitio si el gesto no llega.",
+    "Fila de una lista que revela una o dos acciones rápidas al deslizarla hacia la izquierda, con bloqueo de eje para no chocar con el scroll, y vuelve a su sitio si el gesto no llega.",
   whenToUse:
     "Las cards de una lista en móvil, para archivar o eliminar sin abrir el detalle.",
   whenNotToUse:
-    "Una acción destructiva que no se puede revertir sin confirmación, o una fila dentro de un carrusel. Las mismas acciones ya viven en el menú de acciones de la card.",
+    "Una acción destructiva que no se puede revertir sin confirmación, una fila dentro de un carrusel o dentro de pestañas que cambian con swipe horizontal (ahí el gesto es de la pestaña). Las mismas acciones ya viven en el menú de acciones de la card.",
   importPath: "@/src/shared/components/lists/swipe-action-row",
   snippet: `import { SwipeActionRow } from "@/src/shared/components/lists/swipe-action-row"
 

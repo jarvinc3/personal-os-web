@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.6] - 2026-12-17
+
+### Corregido
+
+- Las tarjetas con deslizar ahora son opacas y sus acciones quedan ocultas hasta que se desliza, así que los botones de atrás ya no se ven antes de tiempo (#739).
+- El deslizamiento de una fila solo se activa con un gesto claramente horizontal y respeta el scroll vertical; dentro de las pestañas que cambian deslizando, el gesto horizontal pertenece a la pestaña.
+- En Productos, el carrusel de instituciones mueve todas las tarjetas juntas y un deslizamiento rápido ya no abre el detalle de la siguiente.
+
 ## [0.134.5] - 2026-12-17
 
 ### Cambiado

@@ -61,7 +61,7 @@ export function MovementRow({
       style={
         tintRow && accentColor
           ? {
-              backgroundColor: `color-mix(in srgb, ${accentColor} 32%, transparent)`,
+              backgroundColor: `color-mix(in srgb, ${accentColor} 32%, var(--card))`,
             }
           : undefined
       }

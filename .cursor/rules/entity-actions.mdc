@@ -51,6 +51,7 @@ Las acciones de una entidad se pintan en el pie de la hoja, en el menú del enca
 - El menú contextual (`RowContextMenu`) reemplaza la entrada directa al modo selección y «Seleccionar» va al final, separado de las acciones de la entidad. La card presionada se resalta mientras el menú está abierto.
 - Una acción irreversible pide confirmación con `AlertDialog`; una reversible usa el toast «Deshacer» (`showUndoToast`).
 - El gesto de deslizar (`SwipeActionRow`) muestra como máximo dos acciones, las mismas de la lista de la entidad que viven en el menú contextual.
+- Dentro de pestañas que cambian con swipe horizontal (`data-tab-swipe`), la fila no se desliza: el gesto horizontal pertenece a la pestaña y las acciones de la fila quedan en el menú contextual.
 
 ## Una lista por entidad
 

@@ -1,7 +1,10 @@
 "use client"
 
+import type { MotionValue } from "framer-motion"
 import {
   type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
   useCallback,
   useEffect,
   useRef,
@@ -9,12 +12,14 @@ import {
   useTransition,
 } from "react"
 
+import { useInstitutionDrag } from "@/src/modules/finance/products/hooks/use-institution-drag"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 
 type InstitutionDeckInput = {
   items: readonly InstitutionStackItem[]
   frontIndex: number
   showCycleChrome: boolean
+  bouncing: boolean
   onCycle: (delta: number) => void
   onSelect: (item: InstitutionStackItem) => void
 }
@@ -23,23 +28,27 @@ export type InstitutionDeckModel = {
   trackWidth: number
   isDragging: boolean
   isPending: boolean
+  dragOffset: MotionValue<number>
   measureDeck: (node: HTMLDivElement | null) => void
-  setDragging: (dragging: boolean) => void
   openItem: (item: InstitutionStackItem) => void
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void
+  startDrag: (event: ReactPointerEvent<HTMLDivElement>) => void
+  resetClickSuppression: () => void
+  suppressClick: (event: MouseEvent<HTMLDivElement>) => void
 }
 
 export function useInstitutionDeck({
   items,
   frontIndex,
   showCycleChrome,
+  bouncing,
   onCycle,
   onSelect,
 }: InstitutionDeckInput): InstitutionDeckModel {
   const deckRef = useRef<HTMLDivElement | null>(null)
   const [trackWidth, setTrackWidth] = useState(0)
-  const [isDragging, setIsDragging] = useState(false)
   const [isPending, startTransition] = useTransition()
+  const drag = useInstitutionDrag({ bouncing, onCycle })
 
   const measureDeck = useCallback((node: HTMLDivElement | null) => {
     deckRef.current = node
@@ -91,11 +100,14 @@ export function useInstitutionDeck({
 
   return {
     trackWidth,
-    isDragging,
+    isDragging: drag.isDragging,
     isPending,
+    dragOffset: drag.dragOffset,
     measureDeck,
-    setDragging: setIsDragging,
     openItem,
     onKeyDown,
+    startDrag: drag.startDrag,
+    resetClickSuppression: drag.resetClickSuppression,
+    suppressClick: drag.suppressClick,
   }
 }

@@ -1,5 +1,9 @@
 const TAB_SWIPE_THRESHOLD_PX = 56
 
+/** Marca la raíz de unas pestañas cuyo swipe horizontal tiene prioridad. */
+export const TAB_SWIPE_ATTRIBUTE = "data-tab-swipe"
+export const TAB_SWIPE_SELECTOR = `[${TAB_SWIPE_ATTRIBUTE}]`
+
 type TabSwipeMovement = {
   deltaX: number
   deltaY: number

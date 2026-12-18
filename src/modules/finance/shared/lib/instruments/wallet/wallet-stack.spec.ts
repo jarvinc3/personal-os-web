@@ -17,10 +17,22 @@ import {
   WALLET_STACK_STEP_X_PX,
   WALLET_STACK_STEP_Y_PX,
   walletCardMotion,
+  walletSpringTransition,
   walletStackHeightPx,
 } from "./wallet-stack.ts"
 
 const six = [0, 1, 2, 3, 4, 5]
+
+describe("walletSpringTransition", () => {
+  it("comparte el spring de asentamiento y lo hace más vivo al cruzar el extremo", () => {
+    assert.deepEqual(walletSpringTransition(false), {
+      type: "spring",
+      stiffness: 320,
+      damping: 30,
+    })
+    assert.equal(walletSpringTransition(true).damping, 17)
+  })
+})
 
 describe("wallet-stack", () => {
   it("maps any offset on a single item to front 0 and label 1/1", () => {

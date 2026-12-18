@@ -1,23 +1,11 @@
 "use client"
 
-import { motion, useAnimationControls, useReducedMotion } from "framer-motion"
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from "react"
+import { motion } from "framer-motion"
+import type { ReactNode } from "react"
 
 import { SwipeActionStrip, type SwipeAction } from "./swipe-action-strip"
-import { shouldOpenSwipeRow, swipeRowActionsWidth } from "./lib/swipe-row"
+import { useSwipeRowGesture } from "./lib/use-swipe-row-gesture"
 import { cn } from "@/src/shared/lib/utils"
-
-const EASE = [0.22, 1, 0.36, 1] as const
-
-/** Dónde queda la fila cuando el gesto termina. */
-type SwipeRowPosition = "open" | "closed"
 
 /** La fila admite una o dos acciones rápidas, nunca más. */
 export type SwipeActions =
@@ -31,45 +19,28 @@ export type SwipeActionRowProps = {
 
 /**
  * Una fila de lista que revela una o dos acciones rápidas al deslizarla hacia
- * la izquierda. La fila vuelve a su sitio si el gesto no llega, si se toca
- * fuera o si se desliza hacia la derecha; el scroll vertical sigue igual.
+ * la izquierda. El gesto se bloquea al eje horizontal tras un umbral claro, así
+ * el scroll vertical no se interrumpe; la tira de acciones queda recortada a la
+ * parte que descubre la fila, nunca visible a través de la card. La fila vuelve
+ * a su sitio si el gesto no llega, si se toca fuera o si se desliza a la
+ * derecha. Dentro de unas pestañas que cambian con swipe horizontal, el gesto
+ * de la fila no se activa: manda la pestaña.
  */
 export function SwipeActionRow({
   actions,
   children,
   className,
 }: SwipeActionRowProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const reduceMotion = useReducedMotion() === true
-  const controls = useAnimationControls()
-  const containerRef = useRef<HTMLDivElement>(null)
-  const didDragRef = useRef(false)
-  const actionsWidth = swipeRowActionsWidth(actions.length)
-
-  const settle = useCallback(
-    (position: SwipeRowPosition) => {
-      setIsOpen(position === "open")
-      void controls.start({
-        x: position === "open" ? -actionsWidth : 0,
-        transition: { duration: reduceMotion ? 0 : 0.2, ease: EASE },
-      })
-    },
-    [actionsWidth, controls, reduceMotion]
-  )
-
-  useEffect(() => {
-    if (!isOpen) {
-      return
-    }
-    function closeOnOutside(event: PointerEvent): void {
-      if (!containerRef.current?.contains(event.target as Node)) {
-        settle("closed")
-      }
-    }
-    document.addEventListener("pointerdown", closeOnOutside)
-    return () => document.removeEventListener("pointerdown", closeOnOutside)
-  }, [isOpen, settle])
-
+  const {
+    containerRef,
+    isOpen,
+    settle,
+    translateX,
+    revealClip,
+    handlePointerDown,
+    handleClickCapture,
+    resetSwipeFlag,
+  } = useSwipeRowGesture(actions.length)
   const revealedActions = actions.map((action) => ({
     ...action,
     onSelect: () => {
@@ -78,50 +49,24 @@ export function SwipeActionRow({
     },
   }))
 
-  /** Un toque cierra la fila abierta y no navega; lo que sigue a un desliz tampoco navega. */
-  function handleClickCapture(event: MouseEvent<HTMLDivElement>): void {
-    if (!isOpen && !didDragRef.current) {
-      return
-    }
-    event.preventDefault()
-    event.stopPropagation()
-    if (isOpen) {
-      settle("closed")
-    }
-  }
-
   return (
     <div
       ref={containerRef}
       className={cn("relative overflow-hidden", className)}
-      onPointerDownCapture={() => {
-        didDragRef.current = false
-      }}
+      onPointerDownCapture={resetSwipeFlag}
+      onKeyDownCapture={resetSwipeFlag}
+      onDragStart={(event) => event.preventDefault()}
     >
-      <SwipeActionStrip actions={revealedActions} isOpen={isOpen} />
+      <SwipeActionStrip
+        actions={revealedActions}
+        isOpen={isOpen}
+        revealClip={revealClip}
+      />
 
       <motion.div
-        drag="x"
-        dragDirectionLock
-        dragMomentum={false}
-        dragElastic={0.04}
-        dragConstraints={{ left: -actionsWidth, right: 0 }}
-        animate={controls}
-        style={{ touchAction: "pan-y" }}
-        onDragStart={() => {
-          didDragRef.current = true
-        }}
-        onDragEnd={(_event, gesture) => {
-          settle(
-            shouldOpenSwipeRow({
-              offsetX: gesture.offset.x,
-              velocityX: gesture.velocity.x,
-              actionCount: actions.length,
-            })
-              ? "open"
-              : "closed"
-          )
-        }}
+        data-swipe-content=""
+        style={{ touchAction: "pan-y", x: translateX }}
+        onPointerDown={handlePointerDown}
         onClickCapture={handleClickCapture}
         className="relative z-10"
       >

@@ -1,18 +1,19 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, type MotionValue } from "framer-motion"
+import type { PointerEvent as ReactPointerEvent } from "react"
 
 import { InstitutionWalletCard } from "@/src/modules/finance/products/components/institution-wallet-card"
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
-  WALLET_DRAGGING_Z_INDEX,
   walletCardMotion,
+  walletSpringTransition,
+  WALLET_DRAGGING_Z_INDEX,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
 import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
 import type { RowContextAction } from "@/src/shared/components/lists/row-context-menu"
-import { cn } from "@/src/shared/lib/utils"
 
 type InstitutionDeckCardProps = {
   item: InstitutionStackItem
@@ -26,8 +27,8 @@ type InstitutionDeckCardProps = {
   prefersReducedMotion: boolean
   isTransitionPending: boolean
   isDragging: boolean
-  onDragActiveChange?: (dragging: boolean) => void
-  onCycle?: (delta: number) => void
+  dragOffset: MotionValue<number>
+  onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPress?: () => void
   rowActions?: readonly RowContextAction[]
 }
@@ -44,8 +45,8 @@ export function InstitutionDeckCard({
   prefersReducedMotion,
   isTransitionPending,
   isDragging,
-  onDragActiveChange,
-  onCycle,
+  dragOffset,
+  onPointerDown,
   onPress,
   rowActions,
 }: InstitutionDeckCardProps) {
@@ -62,8 +63,6 @@ export function InstitutionDeckCard({
       card={buildInstitutionCard(item, display)}
       isFront={isFront}
       isPending={isFront && isTransitionPending}
-      onDragActiveChange={onDragActiveChange}
-      onCycle={onCycle}
       onPress={cardMotion.interactive ? onPress : undefined}
     />
   )
@@ -84,24 +83,26 @@ export function InstitutionDeckCard({
       transition={
         prefersReducedMotion
           ? { duration: 0 }
-          : {
-              type: "spring",
-              stiffness: 320,
-              damping: bouncing ? 17 : 30,
-            }
+          : walletSpringTransition(bouncing)
       }
       style={{
         transformOrigin: "bottom center",
         pointerEvents: cardMotion.interactive ? "auto" : "none",
       }}
     >
-      {rowActions ? (
-        <RowContextMenu actions={rowActions} className="rounded-3xl">
-          {card}
-        </RowContextMenu>
-      ) : (
-        card
-      )}
+      <motion.div
+        data-institution-card-drag=""
+        style={{ x: dragOffset }}
+        onPointerDown={onPointerDown}
+      >
+        {rowActions ? (
+          <RowContextMenu actions={rowActions} className="rounded-3xl">
+            {card}
+          </RowContextMenu>
+        ) : (
+          card
+        )}
+      </motion.div>
     </motion.div>
   )
 }
