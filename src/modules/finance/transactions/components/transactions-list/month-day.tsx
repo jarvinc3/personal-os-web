@@ -124,7 +124,7 @@ function DayClusterRow({
         </RowActionSurface>
       )}
       {reversalLeg ? (
-        <div className="flex flex-col gap-1 px-2 pb-2">
+        <div className="flex flex-col gap-2">
           <ReversalLeg
             leg={transaction}
             roleLabel="Original"
@@ -148,16 +148,9 @@ function DayCluster({
   ...handlers
 }: RowHandlers & { cluster: readonly ReversalGroup[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-border">
-      {cluster.map((group, index) => (
-        <div
-          key={group.original.id}
-          className={cn(
-            index < cluster.length - 1 && "border-b border-border/60"
-          )}
-        >
-          <DayClusterRow group={group} {...handlers} />
-        </div>
+    <div className="flex flex-col gap-2">
+      {cluster.map((group) => (
+        <DayClusterRow key={group.original.id} group={group} {...handlers} />
       ))}
     </div>
   )

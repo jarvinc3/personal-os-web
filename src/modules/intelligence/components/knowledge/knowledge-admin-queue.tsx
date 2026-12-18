@@ -104,7 +104,7 @@ export function KnowledgeAdminQueue({ admin }: KnowledgeAdminQueueProps) {
             subtitle={group.description}
             icon={GroupIcon}
           >
-            {group.items.map((item, index) => (
+            {group.items.map((item) => (
               <RowActionSurface
                 key={item.id}
                 actions={buildKnowledgeAdminActions({
@@ -113,11 +113,7 @@ export function KnowledgeAdminQueue({ admin }: KnowledgeAdminQueueProps) {
                   onRevert: () => admin.openRevert(item),
                 })}
               >
-                <KnowledgeItemRow
-                  item={item}
-                  isLast={index === group.items.length - 1}
-                  showState={false}
-                />
+                <KnowledgeItemRow item={item} showState={false} />
               </RowActionSurface>
             ))}
           </SummarySection>

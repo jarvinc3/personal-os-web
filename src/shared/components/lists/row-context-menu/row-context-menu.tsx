@@ -47,7 +47,7 @@ export function RowContextMenu({
     <ContextMenu>
       <ContextMenuTrigger
         className={cn(
-          "block rounded-2xl transition-transform select-none [-webkit-touch-callout:none] data-[popup-open]:bg-muted data-[popup-open]:ring-2 data-[popup-open]:ring-ring data-[pressed]:scale-[0.99]",
+          "block rounded-2xl transition-transform select-none [-webkit-touch-callout:none] data-popup-open:bg-muted data-popup-open:ring-2 data-popup-open:ring-ring data-pressed:scale-[0.99]",
           className
         )}
       >

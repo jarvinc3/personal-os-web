@@ -33,42 +33,38 @@ export function ScheduledCommitments({
   return (
     <div className="flex flex-col gap-2 px-2 py-3 md:px-0">
       {commitments.map((commitment) => (
-        <div
+        <Item
           key={commitment.id}
-          className="overflow-hidden rounded-2xl border border-border"
+          render={
+            <Link
+              href={
+                commitment.kind === "LOAN"
+                  ? APP_ROUTES.app.financeLoan(commitment.referenceId)
+                  : APP_ROUTES.app.financeSubscription(commitment.referenceId)
+              }
+            />
+          }
         >
-          <Item
-            render={
-              <Link
-                href={
-                  commitment.kind === "LOAN"
-                    ? APP_ROUTES.app.financeLoan(commitment.referenceId)
-                    : APP_ROUTES.app.financeSubscription(commitment.referenceId)
-                }
+          <ItemMedia variant="icon">
+            <CalendarDaysIcon />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{commitment.name}</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
+              {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
+            </ItemValue>
+            <span className="flex flex-col items-end gap-1">
+              <Money
+                value={commitment.amount}
+                display={{ ...display, currency: commitment.currency }}
               />
-            }
-          >
-            <ItemMedia variant="icon">
-              <CalendarDaysIcon />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{commitment.name}</ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[22rem] md:text-right">
-                {`${commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"} · ${formatCalendarDate(commitment.date, display.locale)}${commitment.hasPaymentMethod ? "" : " · Sin método de pago"}`}
-              </ItemValue>
-              <span className="flex flex-col items-end gap-1">
-                <Money
-                  value={commitment.amount}
-                  display={{ ...display, currency: commitment.currency }}
-                />
-                <Badge variant="warning">Programado</Badge>
-              </span>
-              <LinkPendingOverlay />
-            </ItemActions>
-          </Item>
-        </div>
+              <Badge variant="warning">Programado</Badge>
+            </span>
+            <LinkPendingOverlay />
+          </ItemActions>
+        </Item>
       ))}
     </div>
   )

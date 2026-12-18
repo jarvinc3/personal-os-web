@@ -27,7 +27,7 @@ type InstitutionDeckCardProps = {
   prefersReducedMotion: boolean
   isTransitionPending: boolean
   isDragging: boolean
-  dragOffset: MotionValue<number>
+  dragOffset: MotionValue<number> | null
   onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPress?: () => void
   rowActions?: readonly RowContextAction[]
@@ -92,7 +92,7 @@ export function InstitutionDeckCard({
     >
       <motion.div
         data-institution-card-drag=""
-        style={{ x: dragOffset }}
+        style={{ x: dragOffset ?? 0 }}
         onPointerDown={onPointerDown}
       >
         {rowActions ? (

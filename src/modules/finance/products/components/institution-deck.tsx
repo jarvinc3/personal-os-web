@@ -61,6 +61,7 @@ export function InstitutionDeck({
     isDragging,
     isPending: isTransitionPending,
     dragOffset,
+    dragTargetKey,
     measureDeck,
     openItem,
     onKeyDown,
@@ -104,30 +105,37 @@ export function InstitutionDeck({
       onDragStart={(event) => event.preventDefault()}
     >
       {trackWidth > 0
-        ? items.map((item, index) => (
-            <InstitutionDeckCard
-              key={stackItemKey(item)}
-              item={item}
-              display={display}
-              index={index}
-              frontIndex={frontIndex}
-              total={items.length}
-              trackWidth={trackWidth}
-              deployed={deployed}
-              bouncing={bouncing}
-              prefersReducedMotion={prefersReducedMotion === true}
-              isTransitionPending={isTransitionPending}
-              isDragging={isDragging}
-              dragOffset={dragOffset}
-              onPointerDown={
-                index === frontIndex && !isTransitionPending
-                  ? startDrag
-                  : undefined
-              }
-              onPress={index === frontIndex ? () => openItem(item) : undefined}
-              rowActions={rowActionsForItem?.(item)}
-            />
-          ))
+        ? items.map((item, index) => {
+            const itemKey = stackItemKey(item)
+            return (
+              <InstitutionDeckCard
+                key={itemKey}
+                item={item}
+                display={display}
+                index={index}
+                frontIndex={frontIndex}
+                total={items.length}
+                trackWidth={trackWidth}
+                deployed={deployed}
+                bouncing={bouncing}
+                prefersReducedMotion={prefersReducedMotion === true}
+                isTransitionPending={isTransitionPending}
+                isDragging={isDragging}
+                dragOffset={
+                  deployed || itemKey === dragTargetKey ? dragOffset : null
+                }
+                onPointerDown={
+                  index === frontIndex && !isTransitionPending
+                    ? (event) => startDrag(event, itemKey)
+                    : undefined
+                }
+                onPress={
+                  index === frontIndex ? () => openItem(item) : undefined
+                }
+                rowActions={rowActionsForItem?.(item)}
+              />
+            )
+          })
         : null}
     </div>
   )

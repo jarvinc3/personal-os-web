@@ -20,14 +20,12 @@ import { formatRunMetrics } from "./ai-evidence-run-metrics"
 
 type AiEvidenceRunRowProps = {
   run: AiAnalysisRunSummary
-  isLast: boolean
   selected: boolean
   locale: string
 }
 
 export function AiEvidenceRunRow({
   run,
-  isLast,
   selected,
   locale,
 }: AiEvidenceRunRowProps) {
@@ -39,10 +37,7 @@ export function AiEvidenceRunRow({
       )}
     >
       <div className="min-w-0 flex-1">
-        <Item
-          variant="plain"
-          className={cn(!isLast && "border-b border-border/60")}
-        >
+        <Item variant="plain">
           <ItemMedia variant="icon">
             <Clock3 />
           </ItemMedia>

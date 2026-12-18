@@ -29,10 +29,11 @@ export type InstitutionDeckModel = {
   isDragging: boolean
   isPending: boolean
   dragOffset: MotionValue<number>
+  dragTargetKey: string | null
   measureDeck: (node: HTMLDivElement | null) => void
   openItem: (item: InstitutionStackItem) => void
   onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => void
-  startDrag: (event: ReactPointerEvent<HTMLDivElement>) => void
+  startDrag: (event: ReactPointerEvent<HTMLDivElement>, itemKey: string) => void
   resetClickSuppression: () => void
   suppressClick: (event: MouseEvent<HTMLDivElement>) => void
 }
@@ -103,6 +104,7 @@ export function useInstitutionDeck({
     isDragging: drag.isDragging,
     isPending,
     dragOffset: drag.dragOffset,
+    dragTargetKey: drag.dragTargetKey,
     measureDeck,
     openItem,
     onKeyDown,

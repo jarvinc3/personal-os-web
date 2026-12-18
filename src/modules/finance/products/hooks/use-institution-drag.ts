@@ -104,21 +104,24 @@ type InstitutionDragInput = {
 export type InstitutionDragModel = {
   isDragging: boolean
   dragOffset: MotionValue<number>
-  startDrag: (event: ReactPointerEvent<HTMLDivElement>) => void
+  dragTargetKey: string | null
+  startDrag: (event: ReactPointerEvent<HTMLDivElement>, itemKey: string) => void
   resetClickSuppression: () => void
   suppressClick: (event: MouseEvent<HTMLDivElement>) => void
 }
 
 /**
- * Arrastre horizontal de la pila y el carrusel, compartido por todas las cards.
- * El gesto se decide al eje horizontal tras un umbral; el click que dispara el
- * puntero al soltar se suprime en el contenedor, caiga en la card que caiga.
+ * Arrastre horizontal de la pila y el carrusel. En la pila solo acompaña la
+ * card que se agarra; en el carrusel todas comparten el gesto. El gesto se
+ * decide al eje horizontal tras un umbral; el click que dispara el puntero al
+ * soltar se suprime en el contenedor, caiga en la card que caiga.
  */
 export function useInstitutionDrag({
   bouncing,
   onCycle,
 }: InstitutionDragInput): InstitutionDragModel {
   const [isDragging, setIsDragging] = useState(false)
+  const [dragTargetKey, setDragTargetKey] = useState<string | null>(null)
   const reduceMotion = useReducedMotion() === true
   const dragOffset = useMotionValue(0)
   const pointerCleanupRef = useRef<(() => void) | null>(null)
@@ -158,7 +161,7 @@ export function useInstitutionDrag({
   )
 
   const startDrag = useCallback(
-    (event: ReactPointerEvent<HTMLDivElement>) => {
+    (event: ReactPointerEvent<HTMLDivElement>, itemKey: string) => {
       if (event.button !== 0 || pointerCleanupRef.current) {
         return
       }
@@ -170,6 +173,7 @@ export function useInstitutionDrag({
         },
         onDragStart: () => {
           suppressClickRef.current = true
+          setDragTargetKey(itemKey)
           setIsDragging(true)
           dragOffset.stop()
         },
@@ -196,6 +200,7 @@ export function useInstitutionDrag({
   return {
     isDragging,
     dragOffset,
+    dragTargetKey,
     startDrag,
     resetClickSuppression,
     suppressClick,

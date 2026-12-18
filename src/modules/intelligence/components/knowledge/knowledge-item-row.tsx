@@ -10,7 +10,6 @@ import type {
   KnowledgeState,
   KnowledgeType,
 } from "@/src/modules/intelligence/types/knowledge.types"
-import { cn } from "@/src/shared/lib/utils"
 import {
   Item,
   ItemActions,
@@ -64,14 +63,12 @@ export function KnowledgeStateBadge({ state }: { state: KnowledgeState }) {
 type KnowledgeItemRowProps = {
   item: KnowledgeItem
   trailing?: ReactNode
-  isLast?: boolean
   showState?: boolean
 }
 
 export function KnowledgeItemRow({
   item,
   trailing,
-  isLast = false,
   showState = true,
 }: KnowledgeItemRowProps) {
   const stateBadge = showState ? (
@@ -80,10 +77,7 @@ export function KnowledgeItemRow({
   const KnowledgeIcon = TYPE_ICONS[item.knowledgeType] ?? BrainCircuit
 
   return (
-    <Item
-      variant="plain"
-      className={cn(!isLast && "border-b border-border/60")}
-    >
+    <Item variant="default">
       <ItemMedia variant="icon">
         <KnowledgeIcon />
       </ItemMedia>

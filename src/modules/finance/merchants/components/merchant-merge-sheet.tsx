@@ -62,7 +62,7 @@ export function MerchantMergeSheet({
                 <p className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   Sugeridos
                 </p>
-                <div className="rounded-2xl border border-border bg-card">
+                <div className="flex flex-col gap-2">
                   {duplicates.map((candidate) => (
                     <MerchantCard
                       key={candidate.id}
@@ -102,7 +102,7 @@ export function MerchantMergeSheet({
                 />
               </InputGroup>
             </Field>
-            <div className="rounded-2xl border border-border bg-card">
+            <div className="flex flex-col gap-2">
               {merge.candidates.map((candidate) => (
                 <MerchantCard
                   key={candidate.id}

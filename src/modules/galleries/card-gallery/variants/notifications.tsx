@@ -13,12 +13,10 @@ export const notificationVariants: readonly GalleryVariant[] = [
     propLabel: "isRead = false",
     height: "≈ 88 px",
     render: ({ notifyTap }) => (
-      <div className="overflow-hidden rounded-2xl border border-border">
-        <NotificationRow
-          notification={galleryUnreadNotification}
-          onPress={notifyTap}
-        />
-      </div>
+      <NotificationRow
+        notification={galleryUnreadNotification}
+        onPress={notifyTap}
+      />
     ),
   },
   {
@@ -27,12 +25,10 @@ export const notificationVariants: readonly GalleryVariant[] = [
     propLabel: "isRead = true",
     height: "≈ 88 px",
     render: ({ notifyTap }) => (
-      <div className="overflow-hidden rounded-2xl border border-border">
-        <NotificationRow
-          notification={galleryReadNotification}
-          onPress={notifyTap}
-        />
-      </div>
+      <NotificationRow
+        notification={galleryReadNotification}
+        onPress={notifyTap}
+      />
     ),
   },
 ]

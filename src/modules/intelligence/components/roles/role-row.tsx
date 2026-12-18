@@ -15,21 +15,16 @@ import {
   ItemTitle,
   ItemValue,
 } from "@/src/shared/components/ui/item"
-import { cn } from "@/src/shared/lib/utils"
 import { UserRound } from "lucide-react"
 
 type RoleRowProps = {
   account: AiRoleRow
   selectedRole: AiRole
-  isLast: boolean
 }
 
-export function RoleRow({ account, selectedRole, isLast }: RoleRowProps) {
+export function RoleRow({ account, selectedRole }: RoleRowProps) {
   return (
-    <Item
-      variant="plain"
-      className={cn("pr-3", !isLast && "border-b border-border/60")}
-    >
+    <Item variant="default" className="pr-3">
       <ItemMedia variant="icon">
         <UserRound />
       </ItemMedia>

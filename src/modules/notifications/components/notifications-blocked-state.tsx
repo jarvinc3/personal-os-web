@@ -45,9 +45,12 @@ export function NotificationsBlockedState({
           {Array.from({ length: LOADING_SECTIONS }, (_, sectionIndex) => (
             <div key={sectionIndex} className="flex flex-col gap-2">
               <Skeleton className="h-4 w-24" />
-              <div className="flex flex-col gap-4 overflow-hidden rounded-2xl border border-border p-4">
+              <div className="flex flex-col gap-2">
                 {Array.from({ length: LOADING_ROWS }, (_, rowIndex) => (
-                  <div key={rowIndex} className="flex items-center gap-3">
+                  <div
+                    key={rowIndex}
+                    className="flex items-center gap-3 rounded-2xl border border-border p-4"
+                  >
                     <Skeleton className="size-12 shrink-0 rounded-full" />
                     <div className="flex flex-1 flex-col gap-2">
                       <Skeleton className="h-4 w-2/3" />

@@ -56,7 +56,7 @@ export function NotificationRow({
       }
       className={cn(
         "relative flex-nowrap items-center gap-3 px-4 py-4",
-        !notification.isRead && "bg-muted"
+        !notification.isRead ? "bg-muted" : "border"
       )}
     >
       <ItemMedia>
@@ -69,7 +69,7 @@ export function NotificationRow({
         </IconBadge>
       </ItemMedia>
 
-      <ItemContent className="gap-1 pr-1">
+      <ItemContent className="self-stretch pr-1 text-left">
         <ItemTitle
           className={cn(
             "text-base text-foreground",
@@ -83,7 +83,7 @@ export function NotificationRow({
         </ItemDescription>
       </ItemContent>
 
-      <ItemActions className="min-w-[72px] flex-col items-end gap-2 self-stretch">
+      <ItemActions className="min-w-18 flex-col items-end gap-2 self-stretch">
         <span className="text-xs text-muted-foreground">{timeLabel}</span>
         <span
           className={cn(

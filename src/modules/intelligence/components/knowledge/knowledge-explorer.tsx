@@ -69,12 +69,8 @@ export function KnowledgeExplorer() {
               icon={Mail}
               right={<Badge variant="secondary">{personal.length}</Badge>}
             >
-              {personal.map((item, index) => (
-                <KnowledgeItemRow
-                  key={item.id}
-                  item={item}
-                  isLast={index === personal.length - 1}
-                />
+              {personal.map((item) => (
+                <KnowledgeItemRow key={item.id} item={item} />
               ))}
             </SummarySection>
           ) : null}
@@ -86,12 +82,8 @@ export function KnowledgeExplorer() {
               icon={Globe}
               right={<Badge variant="secondary">{global.length}</Badge>}
             >
-              {global.map((item, index) => (
-                <KnowledgeItemRow
-                  key={item.id}
-                  item={item}
-                  isLast={index === global.length - 1}
-                />
+              {global.map((item) => (
+                <KnowledgeItemRow key={item.id} item={item} />
               ))}
             </SummarySection>
           ) : null}

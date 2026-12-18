@@ -11,9 +11,9 @@ import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sh
 import { useAgentMemories } from "@/src/modules/intelligence/hooks/memories/use-agent-memories"
 import { groupAgentMemories } from "@/src/modules/intelligence/lib/memories/agent-memories"
 import type { AgentMemory } from "@/src/modules/intelligence/types/memories.types"
-import { SettingsSection } from "@/src/modules/settings/components/layout/settings-section"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
+import { ItemGroup } from "@/src/shared/components/ui/item"
 import {
   Empty,
   EmptyDescription,
@@ -68,27 +68,39 @@ export function AgentMemoriesSection() {
         </Empty>
       ) : (
         groups.map((group) => (
-          <SettingsSection
+          <section
             key={group.slug ?? "general"}
-            title={group.label}
-            description={
-              group.slug === null
-                ? "Datos que no pertenecen a una app concreta."
-                : undefined
-            }
+            className="flex flex-col gap-2"
           >
-            {group.memories.map((memory) => (
-              <RowActionSurface
-                key={memory.id}
-                actions={buildAgentMemoryActions({
-                  onEdit: () => memorySheet.setOpen(true, memory.id),
-                  onDelete: () => setDeleting(memory),
-                })}
-              >
-                <AgentMemoryRow memory={memory} />
-              </RowActionSurface>
-            ))}
-          </SettingsSection>
+            {group.slug === null ? (
+              <div className="flex min-w-0 flex-col gap-0.5 px-1">
+                <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                  {group.label}
+                </h2>
+                <p className="text-xs text-muted-foreground">
+                  Datos que no pertenecen a una app concreta.
+                </p>
+              </div>
+            ) : (
+              <h2 className="px-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                {group.label}
+              </h2>
+            )}
+            <ItemGroup>
+              {group.memories.map((memory) => (
+                <RowActionSurface
+                  key={memory.id}
+                  className="overflow-hidden border border-border bg-card"
+                  actions={buildAgentMemoryActions({
+                    onEdit: () => memorySheet.setOpen(true, memory.id),
+                    onDelete: () => setDeleting(memory),
+                  })}
+                >
+                  <AgentMemoryRow memory={memory} />
+                </RowActionSurface>
+              ))}
+            </ItemGroup>
+          </section>
         ))
       )}
 

@@ -66,7 +66,7 @@ export function RolesList({ roles }: RolesListProps) {
 
   return (
     <>
-      {accounts.map((account, index) => {
+      {accounts.map((account) => {
         const selectedRole =
           roles.request?.account.id === account.id
             ? roles.request.role
@@ -80,11 +80,7 @@ export function RolesList({ roles }: RolesListProps) {
               onSelectRole: (role) => roles.onSelectRole(account, role),
             })}
           >
-            <RoleRow
-              account={account}
-              selectedRole={selectedRole}
-              isLast={index === accounts.length - 1}
-            />
+            <RoleRow account={account} selectedRole={selectedRole} />
           </RowActionSurface>
         )
       })}

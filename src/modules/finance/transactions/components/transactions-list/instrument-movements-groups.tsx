@@ -10,7 +10,6 @@ import { TransactionMovementRow } from "@/src/modules/finance/transactions/compo
 import type { FinanceMovementsSource } from "@/src/modules/finance/transactions/components/transactions-list/use-instrument-movements"
 import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { cn } from "@/src/shared/lib/utils"
 
 type InstrumentMovementsGroupsProps = {
   groups: TransactionMonthGroup[]
@@ -34,33 +33,26 @@ export function InstrumentMovementsGroups({
           <p className="px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
             {group.label}
           </p>
-          <div className="overflow-hidden rounded-2xl border border-border">
-            {group.items.map((transaction, index) => {
+          <div className="flex flex-col gap-2">
+            {group.items.map((transaction) => {
               const instrument = sources.find((source) =>
                 movementTouchesInstrument(transaction, source)
               )
               return (
-                <div
+                <RowActionSurface
                   key={transaction.id}
-                  className={cn(
-                    index !== group.items.length - 1 &&
-                      "border-b border-border/60"
+                  actions={recordOptionsToRowActions(
+                    rowActions.optionsFor(transaction)
                   )}
                 >
-                  <RowActionSurface
-                    actions={recordOptionsToRowActions(
-                      rowActions.optionsFor(transaction)
-                    )}
-                  >
-                    <TransactionMovementRow
-                      transaction={transaction}
-                      categories={categories}
-                      display={display}
-                      instrument={instrument}
-                      href={APP_ROUTES.app.financeTransaction(transaction.id)}
-                    />
-                  </RowActionSurface>
-                </div>
+                  <TransactionMovementRow
+                    transaction={transaction}
+                    categories={categories}
+                    display={display}
+                    instrument={instrument}
+                    href={APP_ROUTES.app.financeTransaction(transaction.id)}
+                  />
+                </RowActionSurface>
               )
             })}
           </div>

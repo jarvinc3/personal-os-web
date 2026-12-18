@@ -120,7 +120,7 @@ export function LoanDetailInstallmentList({
         }
       >
         {items.length > 0 ? (
-          <div className="rounded-2xl border border-border bg-card">
+          <div className="flex flex-col gap-2">
             {items.map((installment) => (
               <Item
                 key={installment.id}

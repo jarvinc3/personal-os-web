@@ -160,7 +160,13 @@ describe("InstitutionDeck drag", () => {
     })
   }
 
-  function DragDeck({ onSelect }: { onSelect: (item: unknown) => void }) {
+  function DragDeck({
+    deployed,
+    onSelect,
+  }: {
+    deployed: boolean
+    onSelect: (item: unknown) => void
+  }) {
     const items = buildInstitutionStackItems({
       institutions: institutions(2),
       accounts: [],
@@ -173,7 +179,7 @@ describe("InstitutionDeck drag", () => {
       items,
       display: DISPLAY,
       cycleOffset,
-      deployed: true,
+      deployed,
       bouncing: false,
       onCycle: (delta: number) => setCycleOffset((value) => value + delta),
       onSelect: (item) => onSelect(item),
@@ -183,7 +189,10 @@ describe("InstitutionDeck drag", () => {
   it("mueve todas las cards juntas y suprime el click que dispara el swipe", async () => {
     const opened: unknown[] = []
     await dom.render(
-      createElement(DragDeck, { onSelect: (item) => opened.push(item) })
+      createElement(DragDeck, {
+        deployed: true,
+        onSelect: (item) => opened.push(item),
+      })
     )
     const cards = dom.container.querySelectorAll<HTMLButtonElement>(
       'button[aria-label^="Abrir"]'
@@ -234,5 +243,59 @@ describe("InstitutionDeck drag", () => {
       second.click()
     })
     assert.equal(opened.length, 1, "el toque siguiente vuelve a abrir la card")
+  })
+
+  it("apilado mueve solo la card del frente y al soltar cambia la institución", async () => {
+    await dom.render(
+      createElement(DragDeck, { deployed: false, onSelect: () => {} })
+    )
+    const cards = dom.container.querySelectorAll<HTMLButtonElement>(
+      'button[aria-label^="Abrir"]'
+    )
+    assert.equal(cards.length, 2, "la pila pinta las dos cards")
+    const first = cards[0]
+    const second = cards[1]
+    assert.ok(first && second, "faltan las cards de la pila")
+    const dragLayersBefore = Array.from(
+      dom.container.querySelectorAll<HTMLElement>(
+        "[data-institution-card-drag]"
+      )
+    )
+    const rearTransformBefore = dragLayersBefore[1]?.style.transform
+
+    await act(async () => {
+      first.dispatchEvent(pointerEvent("pointerdown", 260, 120))
+      window.dispatchEvent(pointerEvent("pointermove", 120, 122))
+    })
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    })
+    const dragLayers = Array.from(
+      dom.container.querySelectorAll<HTMLElement>(
+        "[data-institution-card-drag]"
+      )
+    )
+    assert.equal(dragLayers.length, 2, "cada card tiene su capa de arrastre")
+    const transforms = dragLayers.map((layer) => layer.style.transform)
+    assert.match(
+      transforms[0] ?? "",
+      /translateX\(-140px\)/,
+      "la card del frente sigue el gesto"
+    )
+    assert.equal(
+      transforms[1],
+      rearTransformBefore,
+      "las cards de atrás quedan quietas mientras se arrastra"
+    )
+
+    await act(async () => {
+      window.dispatchEvent(pointerEvent("pointerup", 120, 122))
+    })
+    assert.match(
+      dom.container
+        .querySelector('[role="group"]')
+        ?.getAttribute("aria-label") ?? "",
+      /2 de 2/
+    )
   })
 })

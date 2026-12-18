@@ -31,7 +31,7 @@ function InstallmentList({
   display: FinanceMoneyDisplay
 }) {
   return (
-    <div className="rounded-2xl border border-border bg-card">
+    <div className="flex flex-col gap-2">
       {targets.installments.map((installment) => (
         <Item
           key={installment.id}
@@ -72,7 +72,7 @@ function InstallmentList({
 
 function LoanList({ targets }: { targets: LinkInstallmentTargets }) {
   return (
-    <div className="rounded-2xl border border-border bg-card">
+    <div className="flex flex-col gap-2">
       {targets.loans.map((loan) => (
         <LoanProgressCard
           key={loan.id}

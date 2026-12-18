@@ -95,7 +95,7 @@ export function AiEvidenceRunsView() {
           </EmptyHeader>
         </Empty>
       ) : runs.length ? (
-        runs.map((run, index) => {
+        runs.map((run) => {
           const selected = selectedRunIds.includes(run.id)
           return (
             <RowActionSurface
@@ -108,12 +108,7 @@ export function AiEvidenceRunsView() {
                 onReevaluate: evaluate,
               })}
             >
-              <AiEvidenceRunRow
-                run={run}
-                isLast={index === runs.length - 1}
-                selected={selected}
-                locale={locale}
-              />
+              <AiEvidenceRunRow run={run} selected={selected} locale={locale} />
             </RowActionSurface>
           )
         })

@@ -115,7 +115,7 @@ export function TransactionSearchResults({
                   key={transaction.id}
                   role="option"
                   aria-selected={false}
-                  className="shrink-0 overflow-hidden rounded-2xl border border-border"
+                  className="shrink-0"
                 >
                   <RowActionSurface
                     actions={recordOptionsToRowActions(
