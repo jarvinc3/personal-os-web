@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Movimientos: cada vista y cada formulario",
-    "subtitle": "Lista, detalle, alta, transferencias, importación y conciliación, con las confirmaciones que cambian el resultado.",
+    "subtitle": "Lista con búsqueda y día, detalle con producto, alta, transferencias, importación y conciliación, con las confirmaciones que cambian el resultado.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-movimientos-20261213-223300/finanzas-movimientos.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
     }
   },
   "lanes": [
@@ -86,15 +86,18 @@
       ]
     },
     {
-      "id": "filtros",
+      "id": "busqueda",
       "lane": "lista",
       "col": 0,
       "type": "frontend",
-      "label": "Filtros",
-      "sublabel": "ingresos o egresos, fechas",
+      "label": "Búsqueda y mes",
+      "sublabel": "comercio o descripción",
       "sources": [
         {
-          "path": "src/modules/finance/transactions/components/transactions-list/instrument-movements-filter-sheet.tsx"
+          "path": "src/modules/finance/transactions/components/transactions-list/transaction-search.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/month-picker.tsx"
         }
       ]
     },
@@ -103,11 +106,14 @@
       "lane": "lista",
       "col": 1,
       "type": "frontend",
-      "label": "Lista",
-      "sublabel": "scroll, swipe y total",
+      "label": "Lista por día",
+      "sublabel": "compromisos, swipe y menú",
       "sources": [
         {
           "path": "src/modules/finance/transactions/components/transactions-list/transactions-list.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/components/transactions-list/month-section.tsx"
         }
       ]
     },
@@ -117,23 +123,13 @@
       "col": 2,
       "type": "frontend",
       "label": "Selección múltiple",
-      "sublabel": "reversar o eliminar en lote",
+      "sublabel": "acciones en lote",
       "sources": [
         {
-          "path": "src/modules/finance/transactions/components/transactions-list/transaction-bulk-action-dialog.tsx"
-        }
-      ]
-    },
-    {
-      "id": "historial",
-      "lane": "lista",
-      "col": 3,
-      "type": "frontend",
-      "label": "Historial del instrumento",
-      "sublabel": "hoja con sus movimientos",
-      "sources": [
+          "path": "src/modules/finance/transactions/components/transactions-list/transactions-selection-layer.tsx"
+        },
         {
-          "path": "src/modules/finance/shared/components/instrument-history-sheet.tsx"
+          "path": "src/modules/finance/transactions/components/transactions-list/transactions-selection-bar.tsx"
         }
       ]
     },
@@ -147,6 +143,9 @@
       "sources": [
         {
           "path": "src/modules/finance/transactions/screens/transaction-detail-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/transactions/components/transaction-detail/transaction-detail-sections.tsx"
         }
       ]
     },
@@ -156,7 +155,7 @@
       "col": 3,
       "type": "frontend",
       "label": "Opciones del movimiento",
-      "sublabel": "editar, confirmar, reversar",
+      "sublabel": "editar, confirmar, reversar y eliminar",
       "sources": [
         {
           "path": "src/modules/finance/transactions/components/transaction-detail/transaction-options-sheet.tsx"
@@ -172,7 +171,7 @@
       "col": 4,
       "type": "frontend",
       "label": "Vincular movimiento",
-      "sublabel": "une las dos mitades",
+      "sublabel": "une las mitades",
       "sources": [
         {
           "path": "src/modules/finance/transactions/components/transaction-detail/link-transaction-sheet.tsx"
@@ -273,7 +272,7 @@
       "col": 2,
       "type": "security",
       "label": "Confirmaciones",
-      "sublabel": "reversar, desvincular, pendiente",
+      "sublabel": "reversar y eliminar",
       "sources": [
         {
           "path": "src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-detail-dialogs.tsx"
@@ -303,8 +302,8 @@
       "variant": "emphasis"
     },
     {
-      "id": "filtros-lista",
-      "from": "filtros",
+      "id": "busqueda-lista",
+      "from": "busqueda",
       "to": "lista",
       "label": "acota"
     },
@@ -318,24 +317,7 @@
       "id": "lista-seleccion",
       "from": "lista",
       "to": "seleccion",
-      "label": "long-press"
-    },
-    {
-      "id": "lista-historial",
-      "from": "seleccion",
-      "to": "historial",
-      "label": "swipe"
-    },
-    {
-      "id": "detalle-opciones",
-      "from": "detalle",
-      "to": "opciones",
-      "label": "menú"
-    },
-    {
-      "id": "opciones-vincular",
-      "from": "opciones",
-      "to": "vincular"
+      "label": "menú: seleccionar"
     },
     {
       "id": "lista-alta",
@@ -345,9 +327,22 @@
       "role": "branch"
     },
     {
-      "id": "detalle-transferencia",
+      "id": "detalle-opciones",
       "from": "detalle",
-      "to": "transferencia"
+      "to": "opciones",
+      "label": "menú"
+    },
+    {
+      "id": "detalle-vincular",
+      "from": "detalle",
+      "to": "vincular",
+      "label": "vincular"
+    },
+    {
+      "id": "opciones-transferencia",
+      "from": "opciones",
+      "to": "transferencia",
+      "label": "editar"
     },
     {
       "id": "alta-guardado",
@@ -378,7 +373,7 @@
       "id": "opciones-confirmar",
       "from": "opciones",
       "to": "confirmar",
-      "label": "acción destructiva",
+      "label": "acción sensible",
       "variant": "security",
       "role": "error"
     },
@@ -386,8 +381,14 @@
       "id": "confirmar-papelera",
       "from": "confirmar",
       "to": "papelera",
-      "label": "borra",
+      "label": "elimina",
       "variant": "security"
+    },
+    {
+      "id": "alta-transferencia",
+      "from": "alta",
+      "to": "transferencia",
+      "label": "tipo transferencia"
     }
   ],
   "cards": [
@@ -397,25 +398,26 @@
       "items": [
         "type, amount, currency, transactionDate, destination, categoryId, status, merchant, description y notes",
         "La moneda exige tres letras y el destino tiene que ser una cuenta o una tarjeta",
-        "La calculadora de monto es una hoja y los detalles opcionales van colapsados"
+        "El monto se captura con teclado o calculadora según Ajustes; los detalles opcionales van colapsados"
       ]
     },
     {
       "dot": "emerald",
       "title": "Variantes de la lista",
       "items": [
-        "Filtros por ingresos, egresos, todos y rango de fechas",
-        "Selección múltiple con Reversar y Eliminar en lote",
-        "Cada fila abre el menú y el swipe muestra las acciones rápidas"
+        "Búsqueda por comercio o descripción y selector de mes con total del mes",
+        "Cada día agrupa sus movimientos y los compromisos programados del mes",
+        "Mantener pulsada una fila abre el menú contextual; deslizar revela hasta dos acciones rápidas",
+        "La selección múltiple vive en la URL: Confirmar, Marcar pendiente, Reversar y Eliminar en lote"
       ]
     },
     {
       "dot": "amber",
       "title": "Lo que confirma antes de escribir",
       "items": [
-        "¿Reversar el movimiento? y ¿quitar el vínculo?",
-        "¿Marcar como pendiente? cambia el estado sin borrar",
-        "¿Registrar un gasto mayor que el saldo? deja el saldo en negativo"
+        "Confirmar o marcar pendiente cambian el estado sin borrar; reversar crea el asiento contrario y no se deshace",
+        "Unir dos movimientos o marcarlos como no duplicados resuelve la alerta de duplicado",
+        "Un gasto mayor que el saldo pide confirmación antes de guardar y deja el saldo en negativo"
       ]
     },
     {
@@ -424,7 +426,8 @@
       "items": [
         "El PDF pide su password en una hoja antes de leer las líneas",
         "Las líneas se emparejan con movimientos existentes y las que sobran quedan en cargos bancarios",
-        "El detalle de un movimiento importado ofrece ver el movimiento original"
+        "El detalle de un movimiento importado muestra su trazabilidad y ofrece ver el movimiento original",
+        "El detalle enseña el producto del movimiento en una tarjeta compacta bajo la cabecera"
       ]
     }
   ]

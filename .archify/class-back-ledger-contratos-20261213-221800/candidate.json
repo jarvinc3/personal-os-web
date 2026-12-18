@@ -10,7 +10,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "layout": {
@@ -21,7 +21,9 @@
       "id": "import_uc",
       "kind": "class",
       "label": "ImportFinancialTransactionUseCase",
-      "sublabel": "caso de uso de la importación",
+      "sublabel": "importación de movimientos",
+      "row": 0,
+      "col": 0,
       "sources": [
         {
           "path": "packages/finance/src/ledger/application/import-financial-transaction.use-case.ts"
@@ -29,23 +31,23 @@
       ],
       "methods": [
         {
-          "name": "execute(userId, command)"
+          "name": "execute(userId, data)"
         },
         {
-          "name": "resolveTarget()"
+          "name": "executeAtmWithdrawal()"
         },
         {
-          "name": "resolveAmounts()"
+          "name": "pairTransferLegs()"
         }
-      ],
-      "row": 0,
-      "col": 0
+      ]
     },
     {
       "id": "create_uc",
       "kind": "class",
       "label": "CreateTransactionUseCase",
       "sublabel": "alta manual",
+      "row": 2,
+      "col": 0,
       "sources": [
         {
           "path": "packages/finance/src/ledger/application/create-transaction.use-case.ts"
@@ -53,17 +55,17 @@
       ],
       "methods": [
         {
-          "name": "execute(userId, command)"
+          "name": "execute(userId, command, source)"
         }
-      ],
-      "row": 2,
-      "col": 0
+      ]
     },
     {
       "id": "resolve_amounts",
       "kind": "class",
       "label": "ResolveAmountsUseCase",
-      "sublabel": "moneda y tasa",
+      "sublabel": "moneda, tasa y destino",
+      "row": 1,
+      "col": 0,
       "sources": [
         {
           "path": "packages/finance/src/fx/application/resolve-amounts.use-case.ts"
@@ -72,34 +74,22 @@
       "methods": [
         {
           "name": "execute()"
-        }
-      ],
-      "row": 1,
-      "col": 0
-    },
-    {
-      "id": "base_currency",
-      "kind": "class",
-      "label": "ResolveUserBaseCurrencyUseCase",
-      "sublabel": "moneda base del usuario",
-      "sources": [
+        },
         {
-          "path": "packages/finance/src/fx/application/resolve-user-base-currency.ts"
-        }
-      ],
-      "methods": [
+          "name": "resolveTransferDestination()"
+        },
         {
-          "name": "execute()"
+          "name": "toBaseCurrency()"
         }
-      ],
-      "row": 2,
-      "col": 2
+      ]
     },
     {
       "id": "write_port",
       "kind": "interface",
       "label": "LedgerWriteRepositoryPort",
       "sublabel": "altas y ediciones",
+      "row": 0,
+      "col": 1,
       "sources": [
         {
           "path": "packages/finance/src/ledger/application/ports/ledger-write.repository.port.ts"
@@ -114,40 +104,91 @@
         },
         {
           "name": "createBalanceAdjustment()"
+        },
+        {
+          "name": "updateTransaction()"
         }
-      ],
-      "row": 0,
-      "col": 1
+      ]
     },
     {
-      "id": "read_port",
+      "id": "rate_port",
       "kind": "interface",
-      "label": "LedgerQueryRepositoryPort",
-      "sublabel": "lecturas",
+      "label": "ExchangeRatePort",
+      "sublabel": "tasas históricas y del ledger",
+      "row": 1,
+      "col": 1,
       "sources": [
         {
-          "path": "packages/finance/src/ledger/application/ports/ledger-query.repository.port.ts"
+          "path": "packages/finance/src/fx/application/ports/exchange-rate.port.ts"
         }
       ],
       "methods": [
         {
-          "name": "find()"
+          "name": "getHistoricalRate()"
         },
         {
-          "name": "list()"
+          "name": "getLedgerRate()"
+        },
+        {
+          "name": "getLatestRateOnOrBefore()"
+        },
+        {
+          "name": "listCurrencies()"
+        }
+      ]
+    },
+    {
+      "id": "merchants",
+      "kind": "class",
+      "label": "MerchantsService",
+      "sublabel": "comercio y categoría",
+      "row": 2,
+      "col": 1,
+      "sources": [
+        {
+          "path": "packages/finance/src/merchants/application/merchants.service.ts"
         }
       ],
+      "methods": [
+        {
+          "name": "resolve()"
+        },
+        {
+          "name": "resolveTyped()"
+        },
+        {
+          "name": "suggest()"
+        }
+      ]
+    },
+    {
+      "id": "base_currency",
+      "kind": "class",
+      "label": "ResolveUserBaseCurrencyUseCase",
+      "sublabel": "moneda base del usuario",
       "row": 2,
-      "col": 1
+      "col": 2,
+      "sources": [
+        {
+          "path": "packages/finance/src/fx/application/resolve-user-base-currency.ts"
+        }
+      ],
+      "methods": [
+        {
+          "name": "execute()"
+        }
+      ]
     },
     {
       "id": "writer",
       "kind": "class",
-      "label": "PrismaLedgerMovementWriter",
-      "sublabel": "adaptador Prisma",
+      "label": "PrismaLedgerWriteRepository",
+      "sublabel": "adaptador Prisma por operación",
+      "row": 0,
+      "col": 2,
       "sources": [
         {
-          "path": "packages/finance/src/ledger/infrastructure/prisma-ledger-movement-writer.ts"
+          "path": "packages/finance/src/ledger/infrastructure/prisma-ledger-write.repository.ts"
         }
       ],
       "methods": [
@@ -156,34 +197,22 @@
         },
         {
           "name": "createTransfer()"
-        }
-      ],
-      "row": 0,
-      "col": 2
-    },
-    {
-      "id": "rate_port",
-      "kind": "interface",
-      "label": "ExchangeRatePort",
-      "sublabel": "tasas",
-      "sources": [
+        },
         {
-          "path": "packages/finance/src/fx/application/ports/exchange-rate.port.ts"
-        }
-      ],
-      "methods": [
+          "name": "createCardPayment()"
+        },
         {
-          "name": "rate()"
+          "name": "updateTransaction()"
         }
-      ],
-      "row": 1,
-      "col": 1
+      ]
     },
     {
       "id": "rate_adapter",
       "kind": "class",
       "label": "ExchangeRateHostAdapter",
-      "sublabel": "adaptador externo",
+      "sublabel": "adaptador externo con caché",
+      "row": 1,
+      "col": 2,
       "sources": [
         {
           "path": "packages/finance/src/fx/infrastructure/exchange-rate-host.adapter.ts"
@@ -191,11 +220,15 @@
       ],
       "methods": [
         {
-          "name": "rate()"
+          "name": "getHistoricalRate()"
+        },
+        {
+          "name": "getLedgerRate()"
+        },
+        {
+          "name": "getLatestRateOnOrBefore()"
         }
-      ],
-      "row": 1,
-      "col": 2
+      ]
     }
   ],
   "relationships": [
@@ -206,16 +239,22 @@
       "kind": "dependency"
     },
     {
-      "id": "writer-realizes",
-      "from": "writer",
-      "to": "write_port",
-      "kind": "realization"
+      "id": "create-merchants",
+      "from": "create_uc",
+      "to": "merchants",
+      "kind": "dependency"
     },
     {
       "id": "amounts-rate",
       "from": "resolve_amounts",
       "to": "rate_port",
       "kind": "dependency"
+    },
+    {
+      "id": "writer-realizes",
+      "from": "writer",
+      "to": "write_port",
+      "kind": "realization"
     },
     {
       "id": "rate-realizes",
@@ -231,7 +270,7 @@
       "items": [
         "El caso de uso no conoce Prisma ni el proveedor de tasas",
         "Las pruebas sustituyen el puerto sin levantar base ni red",
-        "La escritura y la lectura tienen puertos separados"
+        "La escritura del ledger tiene su puerto; PrismaLedgerWriteRepository lo implementa y delega por operación"
       ]
     },
     {
@@ -246,8 +285,17 @@
       "dot": "rose",
       "title": "Conversión sin sorpresas",
       "items": [
-        "Se resuelve la tasa del día exacto, no la de hoy",
-        "Sin tasa no se escribe el movimiento"
+        "El ledger usa la tasa del día exacto y, si no hay publicación (feriado o fin de semana), la última publicada anterior; guarda la fecha usada",
+        "La consulta histórica de vista no cae a otro día",
+        "Sin tasa disponible no se escribe el movimiento"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "El comercio antes que la categoría",
+      "items": [
+        "Importar un movimiento resuelve o crea el comercio (alias, reglas e IA si es nuevo) y de él sale la categoría si no venía fijada",
+        "La categoría manual del comercio manda; una importación posterior no la pisa"
       ]
     }
   ]

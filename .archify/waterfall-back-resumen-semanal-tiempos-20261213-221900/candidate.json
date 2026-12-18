@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "waterfall",
   "meta": {
-    "title": "Dónde se iría el tiempo del resumen semanal",
+    "title": "DÃ³nde se irÃ­a el tiempo del resumen semanal",
     "locale": "es",
     "output": ".archify/waterfall-back-resumen-semanal-tiempos-20261213-221900/back-resumen-semanal-tiempos.html",
     "quality_profile": "showcase",
@@ -12,21 +12,21 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "spans": [
     {
       "id": "total",
-      "name": "Petición completa",
+      "name": "PeticiÃ³n completa",
       "start": 0,
       "duration": 420,
-      "service": "Pantalla → API",
+      "service": "Pantalla â†’ API",
       "status": "ok"
     },
     {
       "id": "envio",
-      "name": "Envío y red",
+      "name": "EnvÃ­o y red",
       "start": 0,
       "duration": 30,
       "parent": "total",
@@ -44,13 +44,13 @@
     },
     {
       "id": "modulo",
-      "name": "Guard de módulo",
+      "name": "Guard de mÃ³dulo",
       "start": 55,
       "duration": 45,
       "parent": "total",
       "service": "API",
       "status": "ok",
-      "detail": "Lee la configuración del módulo del usuario"
+      "detail": "Lee la configuraciÃ³n del mÃ³dulo del usuario"
     },
     {
       "id": "servicio",
@@ -106,7 +106,7 @@
     },
     {
       "id": "planeacion",
-      "name": "Préstamos, tarjetas y pendientes",
+      "name": "PrÃ©stamos, tarjetas y pendientes",
       "start": 140,
       "duration": 60,
       "parent": "consultas",
@@ -152,18 +152,18 @@
     },
     {
       "dot": "cyan",
-      "title": "Dónde mirar primero",
+      "title": "DÃ³nde mirar primero",
       "items": [
         "El servicio concentra casi todo el tiempo",
-        "Las seis consultas van en paralelo: la más lenta manda"
+        "Las seis consultas van en paralelo: la mÃ¡s lenta manda"
       ]
     },
     {
       "dot": "amber",
       "title": "Antes del servicio",
       "items": [
-        "Dos puertas: token y módulo habilitado",
-        "El guard de módulo toca la base; el de token no necesita hacerlo"
+        "Dos puertas: token y mÃ³dulo habilitado",
+        "El guard de mÃ³dulo toca la base; el de token no necesita hacerlo"
       ]
     }
   ]

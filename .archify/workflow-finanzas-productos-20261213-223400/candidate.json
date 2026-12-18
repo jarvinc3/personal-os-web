@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Productos y catálogos: cada vista y cada formulario",
-    "subtitle": "Instituciones, cuentas, tarjetas, estados de cuenta, propuestas del correo, comercios, categorías y papelera.",
+    "subtitle": "Instituciones, cuentas, tarjetas, estados de cuenta, propuestas del correo, comercios, categorías, imports en revisión y papelera.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-productos-20261213-223400/finanzas-productos.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
     }
   },
   "lanes": [
@@ -96,6 +96,12 @@
       "sources": [
         {
           "path": "src/modules/finance/products/screens/products-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/products/components/products-list.tsx"
+        },
+        {
+          "path": "src/modules/finance/products/components/hero/products-hero-shortcuts.tsx"
         }
       ]
     },
@@ -118,10 +124,13 @@
       "col": 1,
       "type": "frontend",
       "label": "Cartera de instituciones",
-      "sublabel": "carrusel de bancos",
+      "sublabel": "stack o carrusel",
       "sources": [
         {
-          "path": "src/modules/finance/institutions/screens/institution-detail-screen.tsx"
+          "path": "src/modules/finance/products/components/institutions-stack.tsx"
+        },
+        {
+          "path": "src/modules/finance/products/components/institution-deck-card.tsx"
         }
       ]
     },
@@ -147,6 +156,9 @@
       "sublabel": "/institutions/[id]",
       "sources": [
         {
+          "path": "src/modules/finance/institutions/screens/institution-detail-screen.tsx"
+        },
+        {
           "path": "src/modules/finance/institutions/components/institution-detail-content.tsx"
         }
       ]
@@ -157,7 +169,7 @@
       "col": 3,
       "type": "frontend",
       "label": "Cuenta",
-      "sublabel": "alta en hoja, saldo y conciliación",
+      "sublabel": "hoja, saldo y conciliación",
       "sources": [
         {
           "path": "src/modules/finance/catalog/components/account-sheet.tsx"
@@ -189,7 +201,7 @@
       "col": 5,
       "type": "frontend",
       "label": "Pago y saldo de tarjeta",
-      "sublabel": "hojas de pago y de saldo",
+      "sublabel": "hojas de pago y saldo",
       "sources": [
         {
           "path": "src/modules/finance/cards/components/card-payment-sheet.tsx"
@@ -209,6 +221,9 @@
       "sources": [
         {
           "path": "src/modules/finance/cards/components/statements/card-statement-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/statements/screens/statement-import-screen.tsx"
         }
       ]
     },
@@ -221,7 +236,23 @@
       "sublabel": "sobra, falta o coincide",
       "sources": [
         {
-          "path": "src/modules/finance/integrity/components/irregularities-reconciliation-sheet.tsx"
+          "path": "src/modules/finance/reconciliation/components/reconciliation-sheet.tsx"
+        },
+        {
+          "path": "src/modules/finance/integrity/components/irregularities-sheets.tsx"
+        }
+      ]
+    },
+    {
+      "id": "import_review",
+      "lane": "estados",
+      "col": 3,
+      "type": "frontend",
+      "label": "Imports en revisión",
+      "sublabel": "correos sin destino",
+      "sources": [
+        {
+          "path": "src/modules/finance/imports-review/screens/imports-review-screen.tsx"
         }
       ]
     },
@@ -231,8 +262,11 @@
       "col": 2,
       "type": "frontend",
       "label": "Categorías",
-      "sublabel": "/finance/categories",
+      "sublabel": "árbol y menú",
       "sources": [
+        {
+          "path": "src/modules/finance/catalog/components/categories/categories-list.tsx"
+        },
         {
           "path": "src/modules/finance/catalog/components/category-sheet.tsx"
         }
@@ -244,8 +278,11 @@
       "col": 3,
       "type": "frontend",
       "label": "Comercios",
-      "sublabel": "editar y unir duplicados",
+      "sublabel": "editar y duplicados",
       "sources": [
+        {
+          "path": "src/modules/finance/merchants/screens/merchants-screen.tsx"
+        },
         {
           "path": "src/modules/finance/merchants/components/merchant-merge-sheet.tsx"
         }
@@ -270,7 +307,7 @@
       "col": 5,
       "type": "database",
       "label": "Papelera",
-      "sublabel": "restaurar o borrar",
+      "sublabel": "restaurar",
       "icon": "failure",
       "sources": [
         {
@@ -284,10 +321,13 @@
       "col": 2,
       "type": "frontend",
       "label": "Propuestas del correo",
-      "sublabel": "/products/email-proposals",
+      "sublabel": "revisar y descartar",
       "sources": [
         {
           "path": "src/modules/finance/product-proposals/screens/proposals-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/product-proposals/components/proposal-discovery-section.tsx"
         }
       ]
     },
@@ -297,10 +337,13 @@
       "col": 3,
       "type": "frontend",
       "label": "Aprobación",
-      "sublabel": "/[proposalId]/approve",
+      "sublabel": "vincular o crear",
       "sources": [
         {
           "path": "src/modules/finance/product-proposals/screens/proposal-approval-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/product-proposals/components/proposal-product-step.tsx"
         }
       ]
     }
@@ -370,26 +413,15 @@
       "id": "productos-categorias",
       "from": "productos",
       "to": "categorias",
-      "label": "catálogo",
+      "label": "atajo",
       "role": "branch"
     },
     {
-      "id": "categorias-comercios",
-      "from": "categorias",
-      "to": "comercios"
-    },
-    {
-      "id": "comercios-cargos",
-      "from": "comercios",
-      "to": "cargos",
-      "label": "bancos"
-    },
-    {
-      "id": "cargos-papelera",
-      "from": "cargos",
-      "to": "papelera",
-      "label": "borra",
-      "variant": "security"
+      "id": "productos-import-review",
+      "from": "productos",
+      "to": "import_review",
+      "label": "atajo",
+      "role": "branch"
     },
     {
       "id": "productos-propuestas",
@@ -408,39 +440,53 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "Alta y edición de una cuenta",
+      "title": "Cabecera, instituciones y atajos",
       "items": [
-        "La hoja pide banco, tipo, moneda, apariencia, saldo inicial y cuenta por defecto",
-        "El saldo inicial abre su propia hoja y la cuenta por defecto se elige con un selector",
-        "El detalle muestra movimientos, historial y avisos de integridad"
+        "El hero muestra patrimonio neto por moneda, enlace al desglose, selector de moneda y cobros pendientes",
+        "Los atajos de pendientes abren Propuestas, Imports en revisión, Descuadres y Sin conciliar",
+        "Instituciones se ve como stack o carrusel y su menú contextual permite editar, crear cuenta, tarjeta o préstamo, archivar o eliminar",
+        "Debajo viven los atajos a Cargos bancarios, Categorías, Comercios y Papelera, y el FAB para crear institución, comercio o categoría"
       ]
     },
     {
       "dot": "violet",
-      "title": "Tarjetas y estados de cuenta",
+      "title": "Cuentas, tarjetas y estados de cuenta",
       "items": [
-        "La tarjeta se crea en /finance/cards/new y se edita en /[cardId]/edit",
-        "El pago, el saldo y el estado de cuenta se abren como hojas desde el detalle",
-        "Cada estado se lista, se edita y se importa con su password"
+        "La hoja de cuenta pide banco, tipo, moneda, apariencia, saldo inicial y cuenta por defecto; el saldo abre su propia hoja",
+        "La tarjeta se crea en /finance/cards/new y se edita en /[cardId]/edit; el detalle abre pago, saldo, conciliación e historial desde su menú",
+        "Estados de cuenta: cada estado se lista, edita e importa con su password; las líneas se emparejan y las que sobran van a cargos bancarios",
+        "La institución abre cuentas, tarjetas y préstamos desde su menú de opciones y cada fila tiene acciones por menú o deslizar"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Catálogos",
+      "title": "Catálogos y papelera",
       "items": [
-        "Categorías con tipo, icono, color y jerarquía",
-        "Comercios con logo, alias y unión de duplicados",
-        "Cargos bancarios y papelera cierran el grupo Productos"
+        "Categorías con tipo, icono, color, jerarquía, orden por arrastre y menú para editar, desvincular o eliminar",
+        "Comercios con búsqueda, logo, alias, edición y unión de duplicados",
+        "Cargos bancarios; la papelera separa archivados y eliminados y ofrece restaurar desde el menú",
+        "Cada fila de institución, cuenta, tarjeta, comercio, categoría o recurrente usa menú contextual y deslizar"
       ]
     },
     {
       "dot": "amber",
       "title": "Propuestas del correo",
       "items": [
-        "La lista filtra por estado y abre la aprobación de la propuesta",
-        "Aprobar crea el producto o el movimiento que la propuesta describe",
-        "Una propuesta ya resuelta muestra que dejó de estar pendiente"
+        "El atajo de la cabecera aparece si hay pendientes; la lista permite descubrir detectados, filtrar por estado y descartar sin motivo",
+        "Aprobar recorre institución y producto: enlaza un producto existente o lo crea con el formulario nativo prellenado",
+        "La propuesta aprobada reevalúa las señales de sus correos y deja de estar pendiente",
+        "Descartar pide confirmación y conserva la evidencia"
       ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "atajos_catalogo",
+      "label": "Atajos de Productos",
+      "lane": "catalogos",
+      "fromCol": 2,
+      "toCol": 5,
+      "variant": "default"
     }
   ]
 }

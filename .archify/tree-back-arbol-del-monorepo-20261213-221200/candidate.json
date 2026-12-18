@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "tree",
   "meta": {
-    "title": "Cómo se descompone el backend",
+    "title": "CÃ³mo se descompone el backend",
     "locale": "es",
     "output": ".archify/tree-back-arbol-del-monorepo-20261213-221200/back-arbol-del-monorepo.html",
     "quality_profile": "showcase",
@@ -10,7 +10,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "layout": {
@@ -64,7 +64,7 @@
       "id": "config",
       "label": "@personal-os/config",
       "parent": "packages",
-      "sublabel": "env con Zod y límites de IA",
+      "sublabel": "env con Zod y lÃ­mites de IA",
       "sources": [
         {
           "path": "packages/config/src/index.ts"
@@ -86,7 +86,7 @@
       "id": "core",
       "label": "@personal-os/core",
       "parent": "packages",
-      "sublabel": "guards, filtros, colas, puerto de IA",
+      "sublabel": "guards, filtros, colas, outbox y puerto de IA",
       "sources": [
         {
           "path": "packages/core/src/index.ts"
@@ -119,7 +119,7 @@
       "id": "users",
       "label": "@personal-os/users",
       "parent": "packages",
-      "sublabel": "usuarios, módulos, preferencias",
+      "sublabel": "usuarios, módulos, preferencias y perfil del agente",
       "sources": [
         {
           "path": "packages/users/src/index.ts"
@@ -130,7 +130,7 @@
       "id": "finance",
       "label": "@personal-os/finance",
       "parent": "packages",
-      "sublabel": "ledger, analytics, planificación",
+      "sublabel": "ledger, analytics, planificación, comercios e IA",
       "sources": [
         {
           "path": "packages/finance/src/index.ts"
@@ -141,7 +141,7 @@
       "id": "notifications",
       "label": "@personal-os/notifications",
       "parent": "packages",
-      "sublabel": "push, websockets, correo",
+      "sublabel": "push, websockets, correo y avisos del agente",
       "sources": [
         {
           "path": "packages/notifications/src/index.ts"
@@ -152,7 +152,7 @@
       "id": "intelligence",
       "label": "@personal-os/intelligence",
       "parent": "packages",
-      "sublabel": "correo, chat, tools, propuestas",
+      "sublabel": "correo, chat, acciones, señales, sugerencias y evidencia",
       "sources": [
         {
           "path": "packages/intelligence/src/index.ts"
@@ -163,7 +163,7 @@
       "id": "docs",
       "label": "docs",
       "parent": "root",
-      "sublabel": "arquitectura, módulos, operaciones",
+      "sublabel": "arquitectura, mÃ³dulos, operaciones",
       "sources": [
         {
           "path": "docs/README.md"
@@ -174,7 +174,7 @@
       "id": "contracts",
       "label": "@personal-os/contracts",
       "parent": "packages",
-      "sublabel": "tipos y eventos compartidos",
+      "sublabel": "interfaces y tokens de IA, eventos y capacidades",
       "sources": [
         {
           "path": "packages/contracts/src/index.ts"
@@ -196,7 +196,8 @@
       "title": "Qué comparte el workspace",
       "items": [
         "Un esquema Prisma único, con dueño en packages/database",
-        "El guard de idempotencia y el puerto de chat viven en core para romper ciclos"
+        "El guard de idempotencia y las colas viven en core; los contratos de IA, eventos y capacidades viven en contracts",
+        "apps/api compone las capabilities de IA, el consumidor de señales y los módulos de dominio"
       ]
     },
     {
@@ -205,7 +206,7 @@
       "items": [
         "apps/api compone los módulos Nest y expone la API",
         "docs/architecture/monorepo.md guarda la regla completa",
-        "Intelligence unifica correo, chat y propuestas en un solo paquete"
+        "Intelligence unifica correo, chat, acciones, señales, sugerencias y evidencia"
       ]
     }
   ]

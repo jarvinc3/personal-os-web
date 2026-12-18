@@ -1,110 +1,213 @@
-{
-  "schema_version": 1,
-  "diagram_type": "sequence",
-  "meta": {
-    "title": "Entrar y mantener la sesión",
-    "subtitle": "Login, cookies de Supabase, refresh en el proxy, 401 del API y salida.",
-    "locale": "es",
-    "output": ".archify/sequence-web-entrar-y-sesion-20261213-220200/web-entrar-y-sesion.html",
-    "quality_profile": "showcase",
-    "repository": {
-      "url": "https://github.com/jarvinc3/personal-os-web.git",
-      "provider": "github",
-      "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
-    }
-  },
-  "participants": [
-    { "id": "persona", "type": "external", "label": "Persona", "sublabel": "navegador" },
-    {
-      "id": "login",
-      "type": "frontend",
-      "label": "Pantalla de login",
-      "sublabel": "auth de la web",
-      "sources": [{ "path": "src/modules/auth/screens/login-screen.tsx" }]
-    },
-    {
-      "id": "proxy",
-      "type": "security",
-      "label": "proxy.ts",
-      "sublabel": "refresh y guards",
-      "sources": [
-        { "path": "proxy.ts" },
-        { "path": "src/config/supabase/proxy.ts" }
-      ]
-    },
-    {
-      "id": "supabase",
-      "type": "cloud",
-      "label": "Supabase Auth",
-      "sublabel": "cookies y JWT",
-      "sources": [
-        { "path": "src/config/supabase/server.ts" },
-        { "path": "app/auth/callback/route.ts" }
-      ]
-    },
-    {
-      "id": "api",
-      "type": "backend",
-      "label": "API",
-      "sublabel": "personal-os-back",
-      "sources": [{ "path": "src/config/api-client.request.ts" }]
-    }
-  ],
-  "messages": [
-    { "id": "abre", "from": "persona", "to": "login", "y": 200, "label": "abre /login", "variant": "emphasis" },
-    { "id": "credenciales", "from": "login", "to": "supabase", "y": 250, "label": "credenciales" },
-    { "id": "cookies", "from": "supabase", "to": "login", "y": 300, "label": "código de sesión", "variant": "return" },
-    { "id": "callback", "from": "login", "to": "supabase", "y": 350, "label": "exchangeCodeForSession" },
-    { "id": "va-next", "from": "login", "to": "persona", "y": 400, "label": "redirige a next", "variant": "return" },
-    {
-      "id": "refresca",
-      "from": "proxy",
-      "to": "supabase",
-      "y": 450,
-      "label": "refresca la sesión",
-      "variant": "security",
-      "note": "En cada petición, antes de montar la ruta"
-    },
-    { "id": "perfil", "from": "proxy", "to": "api", "y": 505, "label": "GET /users/me" },
-    { "id": "respuesta", "from": "api", "to": "proxy", "y": 550, "label": "{ data, meta }", "variant": "return" },
-    { "id": "sin-sesion", "from": "proxy", "to": "login", "y": 600, "label": "sin usuario", "variant": "security" },
-    { "id": "sale", "from": "persona", "to": "proxy", "y": 650, "label": "logout" },
-    { "id": "cierra", "from": "proxy", "to": "supabase", "y": 700, "label": "signOut" }
-  ],
-  "activations": [
-    { "participant": "login", "from": 200, "to": 400 },
-    { "participant": "supabase", "from": 250, "to": 350 },
-    { "participant": "proxy", "from": 450, "to": 650 },
-    { "participant": "api", "from": 505, "to": 550 }
-  ],
-  "cards": [
-    {
-      "dot": "cyan",
-      "title": "Dónde vive la sesión",
-      "items": [
-        "Supabase escribe las cookies y el proxy las refresca en cada petición",
-        "La pantalla nunca guarda el token en el estado de la app",
-        "El callback canjea el código y vuelve al `next` que pidió la guarda"
-      ]
-    },
-    {
-      "dot": "rose",
-      "title": "Qué pasa cuando el API dice 401",
-      "items": [
-        "El cliente HTTP detecta el 401 y emite el evento de sesión",
-        "La app limpia la sesión guardada y el proxy manda a login",
-        "El `next` conserva la ruta pedida para volver después de entrar"
-      ]
-    },
-    {
-      "dot": "amber",
-      "title": "Lo que no hace la web",
-      "items": [
-        "No valida permisos de rol: eso lo decide el API",
-        "No lee datos de negocio desde Supabase",
-        "No firma tokens ni los guarda en localStorage"
-      ]
-    }
-  ]
-}
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Entrar y mantener la sesiÃ³n",
+    "subtitle": "Login, cookies de Supabase, refresh en el proxy, 401 del API y salida.",
+    "locale": "es",
+    "output": ".archify/sequence-web-entrar-y-sesion-20261213-220200/web-entrar-y-sesion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+    }
+  },
+  "participants": [
+    {
+      "id": "persona",
+      "type": "external",
+      "label": "Persona",
+      "sublabel": "navegador"
+    },
+    {
+      "id": "login",
+      "type": "frontend",
+      "label": "Pantalla de login",
+      "sublabel": "auth de la web",
+      "sources": [
+        {
+          "path": "src/modules/auth/screens/login-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "proxy",
+      "type": "security",
+      "label": "proxy.ts",
+      "sublabel": "refresh y guards",
+      "sources": [
+        {
+          "path": "proxy.ts"
+        },
+        {
+          "path": "src/config/supabase/proxy.ts"
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "type": "cloud",
+      "label": "Supabase Auth",
+      "sublabel": "cookies y JWT",
+      "sources": [
+        {
+          "path": "src/config/supabase/server.ts"
+        },
+        {
+          "path": "app/auth/callback/route.ts"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API",
+      "sublabel": "personal-os-back",
+      "sources": [
+        {
+          "path": "src/config/api-client.request.ts"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "abre",
+      "from": "persona",
+      "to": "login",
+      "y": 200,
+      "label": "abre /login",
+      "variant": "emphasis"
+    },
+    {
+      "id": "credenciales",
+      "from": "login",
+      "to": "supabase",
+      "y": 250,
+      "label": "credenciales"
+    },
+    {
+      "id": "cookies",
+      "from": "supabase",
+      "to": "login",
+      "y": 300,
+      "label": "cÃ³digo de sesiÃ³n",
+      "variant": "return"
+    },
+    {
+      "id": "callback",
+      "from": "login",
+      "to": "supabase",
+      "y": 350,
+      "label": "exchangeCodeForSession"
+    },
+    {
+      "id": "va-next",
+      "from": "login",
+      "to": "persona",
+      "y": 400,
+      "label": "redirige a next",
+      "variant": "return"
+    },
+    {
+      "id": "refresca",
+      "from": "proxy",
+      "to": "supabase",
+      "y": 450,
+      "label": "refresca la sesiÃ³n",
+      "variant": "security",
+      "note": "En cada peticiÃ³n, antes de montar la ruta"
+    },
+    {
+      "id": "perfil",
+      "from": "proxy",
+      "to": "api",
+      "y": 505,
+      "label": "GET /users/me"
+    },
+    {
+      "id": "respuesta",
+      "from": "api",
+      "to": "proxy",
+      "y": 550,
+      "label": "{ data, meta }",
+      "variant": "return"
+    },
+    {
+      "id": "sin-sesion",
+      "from": "proxy",
+      "to": "login",
+      "y": 600,
+      "label": "sin usuario",
+      "variant": "security"
+    },
+    {
+      "id": "sale",
+      "from": "persona",
+      "to": "proxy",
+      "y": 650,
+      "label": "logout"
+    },
+    {
+      "id": "cierra",
+      "from": "proxy",
+      "to": "supabase",
+      "y": 700,
+      "label": "signOut"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "login",
+      "from": 200,
+      "to": 400
+    },
+    {
+      "participant": "supabase",
+      "from": 250,
+      "to": 350
+    },
+    {
+      "participant": "proxy",
+      "from": 450,
+      "to": 650
+    },
+    {
+      "participant": "api",
+      "from": 505,
+      "to": 550
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "DÃ³nde vive la sesiÃ³n",
+      "items": [
+        "Supabase escribe las cookies y el proxy las refresca en cada peticiÃ³n",
+        "La pantalla nunca guarda el token en el estado de la app",
+        "El callback canjea el cÃ³digo y vuelve al `next` que pidiÃ³ la guarda"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "QuÃ© pasa cuando el API dice 401",
+      "items": [
+        "El cliente HTTP detecta el 401 y emite el evento de sesiÃ³n",
+        "La app limpia la sesiÃ³n guardada y el proxy manda a login",
+        "El `next` conserva la ruta pedida para volver despuÃ©s de entrar"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lo que no hace la web",
+      "items": [
+        "No valida permisos de rol: eso lo decide el API",
+        "No lee datos de negocio desde Supabase",
+        "No firma tokens ni los guarda en localStorage",
+        "El visor de diagramas usa una ruta propia con su CSP aislada; el proxy no le aplica la política de la app"
+      ]
+    }
+  ]
+}

@@ -1,157 +1,264 @@
-{
-  "schema_version": 2,
-  "diagram_type": "workflow",
-  "meta": {
-    "title": "Inicio, redirecciones y resumen semanal",
-    "subtitle": "Las tres rutas de entrada de Finanzas redirigen a Movimientos; el resumen semanal vive en Home y se configura en Ajustes.",
-    "locale": "es",
-    "output": ".archify/workflow-finanzas-inicio-20261213-223200/finanzas-inicio.html",
-    "quality_profile": "showcase",
-    "repository": {
-      "url": "https://github.com/jarvinc3/personal-os-web.git",
-      "provider": "github",
-      "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
-    }
-  },
-  "lanes": [
-    { "id": "entrada", "label": "Entrada" },
-    { "id": "redireccion", "label": "Redirección" },
-    { "id": "destino", "label": "Destino" },
-    { "id": "home", "label": "Home" },
-    { "id": "ajuste", "label": "Ajuste que lo mueve" }
-  ],
-  "phases": [
-    { "id": "llega", "label": "Llega", "fromCol": 0, "toCol": 1, "variant": "default" },
-    { "id": "resuelve", "label": "Resuelve", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
-    { "id": "configura", "label": "Configura", "fromCol": 4, "toCol": 5, "variant": "dashed" }
-  ],
-  "mainPath": ["entradas", "redirect", "movimientos"],
-  "nodes": [
-    {
-      "id": "entradas",
-      "lane": "entrada",
-      "col": 0,
-      "type": "frontend",
-      "label": "Tres rutas de entrada",
-      "sublabel": "/finance, overview, statistics",
-      "icon": "start",
-      "sources": [
-        { "path": "app/(app)/finance/page.tsx" },
-        { "path": "app/(app)/finance/overview/page.tsx" },
-        { "path": "app/(app)/finance/statistics/page.tsx" }
-      ]
-    },
-    {
-      "id": "redirect",
-      "lane": "redireccion",
-      "col": 1,
-      "type": "backend",
-      "label": "redirect del servidor",
-      "sublabel": "sin pantalla propia",
-      "sources": [{ "path": "app/(app)/finance/page.tsx" }]
-    },
-    {
-      "id": "movimientos",
-      "lane": "destino",
-      "col": 2,
-      "type": "frontend",
-      "label": "Lista de movimientos",
-      "sublabel": "/finance/transactions",
-      "sources": [
-        { "path": "src/modules/finance/transactions/screens/transactions-screen.tsx" }
-      ]
-    },
-    {
-      "id": "home",
-      "lane": "home",
-      "col": 2,
-      "type": "frontend",
-      "label": "Home",
-      "sublabel": "/home con la tarjeta semanal",
-      "sources": [{ "path": "src/modules/home/screens/home-screen.tsx" }]
-    },
-    {
-      "id": "resumen",
-      "lane": "home",
-      "col": 3,
-      "type": "frontend",
-      "label": "Resumen semanal",
-      "sublabel": "totales y categorías",
-      "sources": [
-        { "path": "src/modules/finance/dashboard/components/home-weekly-summary.tsx" },
-        { "path": "src/modules/finance/dashboard/components/weekly-summary-body.tsx" }
-      ]
-    },
-    {
-      "id": "detalle_semana",
-      "lane": "home",
-      "col": 4,
-      "type": "frontend",
-      "label": "Detalle por categoría",
-      "sublabel": "hoja del resumen",
-      "sources": [
-        { "path": "src/modules/finance/dashboard/hooks/use-weekly-summary-data.ts" }
-      ]
-    },
-    {
-      "id": "dia_resumen",
-      "lane": "ajuste",
-      "col": 4,
-      "type": "security",
-      "label": "Día del resumen",
-      "sublabel": "hoja de Ajustes",
-      "sources": [
-        { "path": "src/modules/finance/settings/components/finance-settings-sheets.tsx" }
-      ]
-    },
-    {
-      "id": "inicio_semana",
-      "lane": "ajuste",
-      "col": 5,
-      "type": "security",
-      "label": "Inicio de semana",
-      "sublabel": "día en que empieza",
-      "sources": [
-        { "path": "src/modules/finance/shared/constants/sheet-keys.ts" }
-      ]
-    }
-  ],
-  "edges": [
-    { "id": "entradas-redirect", "from": "entradas", "to": "redirect", "variant": "emphasis" },
-    { "id": "redirect-movimientos", "from": "redirect", "to": "movimientos", "label": "manda" },
-    { "id": "home-resumen", "from": "home", "to": "resumen", "label": "muestra" },
-    { "id": "resumen-detalle", "from": "resumen", "to": "detalle_semana", "label": "desglose" },
-    { "id": "dia-resumen", "from": "dia_resumen", "to": "resumen", "label": "programa", "variant": "dashed" },
-    { "id": "semana-dia", "from": "inicio_semana", "to": "dia_resumen", "label": "ordena" }
-  ],
-  "cards": [
-    {
-      "dot": "amber",
-      "title": "Lo que hay que saber de estas rutas",
-      "items": [
-        "/finance, /finance/overview y /finance/statistics redirigen las tres a Movimientos",
-        "No hay pantalla de inicio ni de estadísticas dentro de Finanzas hoy",
-        "El diagrama lo muestra así en vez de inventar una vista que no existe"
-      ]
-    },
-    {
-      "dot": "cyan",
-      "title": "El resumen semanal",
-      "items": [
-        "Vive en Home, no en la sección de Finanzas",
-        "Totales, comparación con la semana anterior y las tres categorías con más gasto",
-        "Si el API no responde, la tarjeta muestra una fila de respaldo"
-      ]
-    },
-    {
-      "dot": "emerald",
-      "title": "Lo que lo cambia",
-      "items": [
-        "El día del resumen se elige en los ajustes de Finanzas",
-        "El inicio de semana decide qué días entran en el cálculo",
-        "La moneda principal define el formato de los montos"
-      ]
-    }
-  ]
-}
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Inicio, redirecciones y resumen semanal",
+    "subtitle": "Las tres rutas de entrada de Finanzas redirigen a Movimientos; Home muestra el resumen del mes y el semanal, que se ajusta en Ajustes y Preferencias.",
+    "locale": "es",
+    "output": ".archify/workflow-finanzas-inicio-20261213-223200/finanzas-inicio.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+    }
+  },
+  "lanes": [
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "redireccion",
+      "label": "Redirección"
+    },
+    {
+      "id": "destino",
+      "label": "Destino"
+    },
+    {
+      "id": "home",
+      "label": "Home"
+    },
+    {
+      "id": "ajuste",
+      "label": "Ajuste que lo mueve"
+    }
+  ],
+  "phases": [
+    {
+      "id": "llega",
+      "label": "Llega",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "resuelve",
+      "label": "Resuelve",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "configura",
+      "label": "Configura",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "entradas",
+    "redirect",
+    "movimientos"
+  ],
+  "nodes": [
+    {
+      "id": "entradas",
+      "lane": "entrada",
+      "col": 0,
+      "type": "frontend",
+      "label": "Tres rutas de entrada",
+      "sublabel": "/finance, overview, statistics",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "app/(app)/finance/page.tsx"
+        },
+        {
+          "path": "app/(app)/finance/overview/page.tsx"
+        },
+        {
+          "path": "app/(app)/finance/statistics/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "redirect",
+      "lane": "redireccion",
+      "col": 1,
+      "type": "backend",
+      "label": "redirect del servidor",
+      "sublabel": "sin pantalla propia",
+      "sources": [
+        {
+          "path": "app/(app)/finance/page.tsx"
+        }
+      ]
+    },
+    {
+      "id": "movimientos",
+      "lane": "destino",
+      "col": 2,
+      "type": "frontend",
+      "label": "Lista de movimientos",
+      "sublabel": "/finance/transactions",
+      "sources": [
+        {
+          "path": "src/modules/finance/transactions/screens/transactions-screen.tsx"
+        }
+      ]
+    },
+    {
+      "id": "home",
+      "lane": "home",
+      "col": 2,
+      "type": "frontend",
+      "label": "Home",
+      "sublabel": "/home · tarjeta del mes y semanal",
+      "sources": [
+        {
+          "path": "src/modules/home/screens/home-screen.tsx"
+        },
+        {
+          "path": "src/modules/finance/dashboard/components/home-month-summary.tsx"
+        }
+      ]
+    },
+    {
+      "id": "resumen",
+      "lane": "home",
+      "col": 3,
+      "type": "frontend",
+      "label": "Resumen semanal",
+      "sublabel": "totales, categorías y avisos",
+      "sources": [
+        {
+          "path": "src/modules/finance/dashboard/components/home-weekly-summary.tsx"
+        },
+        {
+          "path": "src/modules/finance/dashboard/components/weekly-summary-body.tsx"
+        },
+        {
+          "path": "src/modules/finance/dashboard/components/home-month-summary.tsx"
+        }
+      ]
+    },
+    {
+      "id": "bloques",
+      "lane": "home",
+      "col": 4,
+      "type": "frontend",
+      "label": "Bloques del resumen",
+      "sublabel": "presupuestos, cuotas, tarjetas y correos",
+      "sources": [
+        {
+          "path": "src/modules/finance/dashboard/components/weekly-summary-body.tsx"
+        },
+        {
+          "path": "src/modules/finance/dashboard/components/weekly-summary-categories.tsx"
+        }
+      ]
+    },
+    {
+      "id": "inicio_semana",
+      "lane": "ajuste",
+      "col": 2,
+      "type": "security",
+      "label": "Primer día de la semana",
+      "sublabel": "Preferencias › Región",
+      "sources": [
+        {
+          "path": "src/modules/settings/screens/regional-settings-screen.tsx"
+        },
+        {
+          "path": "src/modules/settings/components/sheets/edit-week-start-sheet.tsx"
+        }
+      ]
+    },
+    {
+      "id": "dia_resumen",
+      "lane": "ajuste",
+      "col": 3,
+      "type": "security",
+      "label": "Día del resumen semanal",
+      "sublabel": "hoja de Alertas de Finanzas",
+      "sources": [
+        {
+          "path": "src/modules/finance/settings/components/notifications-section.tsx"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "entradas-redirect",
+      "from": "entradas",
+      "to": "redirect",
+      "variant": "emphasis"
+    },
+    {
+      "id": "redirect-movimientos",
+      "from": "redirect",
+      "to": "movimientos",
+      "label": "manda"
+    },
+    {
+      "id": "home-resumen",
+      "from": "home",
+      "to": "resumen",
+      "label": "muestra"
+    },
+    {
+      "id": "resumen-bloques",
+      "from": "resumen",
+      "to": "bloques",
+      "label": "desglosa"
+    },
+    {
+      "id": "dia-resumen",
+      "from": "dia_resumen",
+      "to": "resumen",
+      "label": "programa",
+      "variant": "dashed"
+    },
+    {
+      "id": "semana-resumen",
+      "from": "inicio_semana",
+      "to": "resumen",
+      "label": "ordena la semana",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lo que hay que saber de estas rutas",
+      "items": [
+        "/finance, /finance/overview y /finance/statistics redirigen las tres a Movimientos",
+        "No hay pantalla de inicio ni de estadísticas dentro de Finanzas hoy",
+        "El diagrama lo muestra así en vez de inventar una vista que no existe"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "El resumen del mes y el semanal",
+      "items": [
+        "Home muestra primero la tarjeta del mes: ingresos, gastos y tendencia",
+        "El resumen semanal enseña total, promedio, categorías con más gasto, presupuestos en riesgo, cuotas, tarjetas por vencer y correos pendientes",
+        "Cada tarjeta muestra su error con reintento cuando el API no responde"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Lo que lo cambia",
+      "items": [
+        "El día del resumen semanal se elige en la hoja de Alertas de Finanzas",
+        "El primer día de la semana se configura en Preferencias › Región",
+        "La moneda principal define el formato de los montos"
+      ]
+    }
+  ]
+}

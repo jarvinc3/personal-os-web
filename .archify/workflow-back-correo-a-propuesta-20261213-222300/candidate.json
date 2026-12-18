@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "De un correo a una propuesta de producto",
-    "subtitle": "Clasificación, evidencia, conocimiento y la propuesta que el usuario aprueba o descarta.",
+    "subtitle": "Clasificación, evidencia, conocimiento y la propuesta que el usuario revisa, aprueba o descarta.",
     "locale": "es",
     "output": ".archify/workflow-back-correo-a-propuesta-20261213-222300/back-correo-a-propuesta.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "lanes": [
@@ -162,10 +162,13 @@
       "col": 4,
       "type": "backend",
       "label": "Propuesta",
-      "sublabel": "producto sugerido",
+      "sublabel": "borrador BHD y evidencia",
       "sources": [
         {
           "path": "packages/intelligence/src/email/email-product-proposals.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/email-product-proposal-detector.ts"
         }
       ]
     },
@@ -175,11 +178,14 @@
       "col": 5,
       "type": "frontend",
       "label": "Aprobada",
-      "sublabel": "crea el producto",
+      "sublabel": "vincula o crea producto",
       "icon": "success",
       "sources": [
         {
           "path": "packages/intelligence/src/email/email-product-proposals.controller.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/email-product-proposals.approval.ts"
         }
       ]
     },
@@ -189,11 +195,14 @@
       "col": 4,
       "type": "frontend",
       "label": "Descartada",
-      "sublabel": "motivo",
+      "sublabel": "conserva evidencia",
       "icon": "failure",
       "sources": [
         {
           "path": "packages/intelligence/src/email/email-product-proposals.controller.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/email-product-proposals.update.ts"
         }
       ]
     },
@@ -250,7 +259,7 @@
       "id": "senal-propuesta",
       "from": "senal",
       "to": "propuesta",
-      "label": "producto nuevo"
+      "label": "señal BHD sin destino"
     },
     {
       "id": "evidencia-revision",
@@ -287,7 +296,7 @@
       "title": "Qué aprende el sistema",
       "items": [
         "Cada clasificación guarda su evidencia y su confianza",
-        "La revisión humana deja una verificación con veredicto",
+        "La revisión humana deja una verificación con veredicto y reclasifica los correos de la misma plantilla",
         "El conocimiento se promueve o se revierte desde el panel de admin"
       ]
     },
@@ -295,18 +304,18 @@
       "dot": "amber",
       "title": "Cuándo aparece una propuesta",
       "items": [
-        "Cuando el correo describe un producto que el usuario no tiene",
-        "El catálogo de propuestas lo compone el API, no la IA",
-        "La propuesta aprobada crea el producto con los datos extraídos"
+        "El descubrimiento recorre señales FINANCE ROUTED de correos BHD en revisión por destino, cuenta o tarjeta",
+        "La detección es determinista sobre el texto del correo y no gasta modelo; guarda borrador y evidencia",
+        "Aprobar vincula un producto existente o crea uno desde el borrador y reevalúa las señales de sus correos"
       ]
     },
     {
       "dot": "rose",
-      "title": "Los topes",
+      "title": "Los topes y decisiones",
       "items": [
         "El presupuesto diario de IA frena la clasificación sin romper el sync",
-        "Una propuesta ya resuelta no se puede aprobar dos veces",
-        "Descartar exige un motivo y no borra la evidencia"
+        "Solo una propuesta pendiente se aprueba o descarta; aprobar de nuevo el mismo producto devuelve la misma propuesta",
+        "Descartar no pide motivo y conserva la evidencia; la web confirma antes de descartar"
       ]
     }
   ]

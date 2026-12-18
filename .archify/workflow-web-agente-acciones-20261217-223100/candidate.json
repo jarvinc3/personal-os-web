@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "El agente en la web: sugerencias, chat y acciones",
+    "subtitle": "Chips por vista, chat superpuesto con contexto y tarjetas de confirmación con vista previa, deshacer y aviso de acciones irreversibles.",
+    "locale": "es",
+    "output": ".archify/workflow-web-agente-acciones-20261217-223100/web-agente-acciones.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-web.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
+    }
+  },
+  "lanes": [
+    { "id": "shell", "label": "Shell" },
+    { "id": "sugerencias", "label": "Sugerencias por vista" },
+    { "id": "chat", "label": "Chat" },
+    { "id": "acciones", "label": "Tarjeta de acción" },
+    { "id": "cierre", "label": "Confirmación y caché" },
+    { "id": "excepcion", "label": "Acción irreversible", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "abre", "label": "Abre", "fromCol": 0, "toCol": 1, "variant": "default" },
+    { "id": "decide", "label": "Decide", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "cierra", "label": "Aplica y refresca", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["host", "fila", "chat", "tarjeta", "confirmar", "refresca"],
+  "nodes": [
+    {
+      "id": "host",
+      "lane": "shell",
+      "col": 0,
+      "type": "frontend",
+      "label": "Shell autenticado",
+      "sublabel": "monta AgentChatHost en cada ruta autenticada",
+      "icon": "start",
+      "sources": [
+        { "path": "app/(app)/layout.tsx" },
+        { "path": "src/modules/intelligence/components/agent/overlay/agent-chat-host.tsx" }
+      ]
+    },
+    {
+      "id": "fila",
+      "lane": "sugerencias",
+      "col": 1,
+      "type": "frontend",
+      "label": "Fila de sugerencias",
+      "sublabel": "chips por ruta, hoja o pestaña",
+      "sources": [
+        { "path": "src/modules/intelligence/components/suggestions/view-suggestions-bar.tsx" },
+        { "path": "src/modules/intelligence/components/suggestions/view-suggestions-row.tsx" },
+        { "path": "src/modules/intelligence/lib/suggestions/view-suggestions-visibility.ts" }
+      ]
+    },
+    {
+      "id": "chat",
+      "lane": "chat",
+      "col": 2,
+      "type": "frontend",
+      "label": "Chat superpuesto",
+      "sublabel": "contexto de ruta, hoja, entidad y filtros",
+      "sources": [
+        { "path": "src/modules/intelligence/components/agent/overlay/agent-chat-host.tsx" },
+        { "path": "src/modules/intelligence/components/agent/overlay/use-agent-chat-contexts.ts" },
+        { "path": "src/modules/intelligence/lib/agent/agent-chat-context.ts" }
+      ]
+    },
+    {
+      "id": "tarjeta",
+      "lane": "acciones",
+      "col": 3,
+      "type": "frontend",
+      "label": "Tarjeta de propuesta",
+      "sublabel": "vista previa, ejemplos y decisión",
+      "sources": [
+        { "path": "src/modules/intelligence/components/agent/chat/action-card/agent-action-card.tsx" },
+        { "path": "src/modules/intelligence/components/agent/chat/action-card/agent-action-preview-block.tsx" },
+        { "path": "src/modules/intelligence/components/agent/chat/action-card/agent-action-decision.tsx" }
+      ]
+    },
+    {
+      "id": "irreversible",
+      "lane": "excepcion",
+      "col": 4,
+      "type": "security",
+      "label": "Aviso de irreversible",
+      "sublabel": "pago de cuota, prepago y cobro",
+      "icon": "failure",
+      "sources": [
+        { "path": "src/modules/intelligence/components/agent/chat/action-card/agent-action-irreversible-notice.tsx" },
+        { "path": "src/modules/intelligence/lib/agent/agent-action-undo.ts" }
+      ]
+    },
+    {
+      "id": "confirmar",
+      "lane": "cierre",
+      "col": 4,
+      "type": "frontend",
+      "label": "Aplicar o descartar",
+      "sublabel": "POST confirm o cancel; PREVIEW_CHANGED",
+      "sources": [
+        { "path": "src/modules/intelligence/hooks/agent/use-agent-proposal.ts" },
+        { "path": "src/modules/intelligence/hooks/agent/use-agent-actions.ts" }
+      ]
+    },
+    {
+      "id": "deshacer",
+      "lane": "acciones",
+      "col": 5,
+      "type": "frontend",
+      "label": "Deshacer",
+      "sublabel": "POST undo; un 409 explica el motivo",
+      "sources": [
+        { "path": "src/modules/intelligence/lib/agent/agent-action-undo.ts" },
+        { "path": "src/modules/intelligence/hooks/agent/use-agent-actions.ts" }
+      ]
+    },
+    {
+      "id": "refresca",
+      "lane": "cierre",
+      "col": 5,
+      "type": "frontend",
+      "label": "Refresca la app",
+      "sublabel": "chat, Finanzas, sugerencias y actividad",
+      "icon": "success",
+      "sources": [
+        { "path": "src/modules/intelligence/hooks/agent/use-agent-actions.ts" }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "host-fila", "from": "host", "to": "fila", "label": "muestra", "variant": "emphasis" },
+    { "id": "fila-chat", "from": "fila", "to": "chat", "label": "elige un chip", "variant": "emphasis" },
+    { "id": "chat-tarjeta", "from": "chat", "to": "tarjeta", "label": "propuesta del turno" },
+    { "id": "tarjeta-irreversible", "from": "tarjeta", "to": "irreversible", "label": "sin vista previa", "variant": "security" },
+    { "id": "tarjeta-confirmar", "from": "tarjeta", "to": "confirmar", "label": "aplica o descarta", "variant": "emphasis" },
+    { "id": "confirmar-deshacer", "from": "confirmar", "to": "deshacer", "label": "después de aplicar" },
+    { "id": "confirmar-refresca", "from": "confirmar", "to": "refresca", "label": "invalida queries", "variant": "emphasis" },
+    { "id": "deshacer-refresca", "from": "deshacer", "to": "refresca", "label": "invalida queries", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Dónde aparece el agente",
+      "items": [
+        "El shell autenticado monta AgentChatHost: la fila de sugerencias vive fuera del overlay y el chat se abre como hoja por ruta",
+        "La fila se oculta en Ajustes, administración de Inteligencia, hojas abiertas y formularios de alta o edición",
+        "Cada chip lleva el alcance de la vista (ruta, pestaña o hoja); descartarlo pide confirmación y no afecta a otras vistas"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "El chat con contexto",
+      "items": [
+        "Abrir un chip o el chat adjunta la ruta, la hoja, la entidad de la URL y los filtros activos",
+        "El overlay muestra el historial y las herramientas en curso; el contexto viaja como dato y no como instrucción",
+        "Atajo Ctrl o Cmd + K y el botón del shell abren el chat desde cualquier pantalla autenticada"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "La tarjeta de acción",
+      "items": [
+        "Cada propuesta muestra resumen, ejemplos, avisos y botones Aplicar, Descartar o Reintentar según su estado",
+        "Si el back responde PREVIEW_CHANGED, la tarjeta queda pendiente con la vista previa nueva y pide confirmar otra vez",
+        "Las acciones irreversibles sin vista previa muestran el aviso de que no habrá botón para revertir",
+        "Aplicar, descartar o deshacer invalidan las queries de chat, Finanzas, sugerencias y actividad"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Dónde corre cada cosa",
+    "title": "DÃ³nde corre cada cosa",
     "subtitle": "GitHub Actions, Vercel para la web, Railway para el API, Supabase y las migraciones en el pre-deploy.",
     "locale": "es",
     "output": ".archify/architecture-back-despliegue-y-entornos-20261213-222200/back-despliegue-y-entornos.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "components": [
@@ -76,7 +76,7 @@
       "id": "railway",
       "type": "cloud",
       "label": "Railway",
-      "sublabel": "API de producción",
+      "sublabel": "API de producciÃ³n",
       "pos": [
         800,
         40
@@ -228,7 +228,7 @@
       "id": "vercel-supabase",
       "from": "vercel",
       "to": "supabase",
-      "label": "sesión",
+      "label": "sesiÃ³n",
       "fromSide": "bottom",
       "toSide": "top"
     }
@@ -236,25 +236,25 @@
   "cards": [
     {
       "dot": "cyan",
-      "title": "Qué despliega cada rama",
+      "title": "QuÃ© despliega cada rama",
       "items": [
         "Un PR abre una preview de Vercel y corre el CI",
-        "develop es la rama de integración; master y producción los decide el dueño",
+        "develop es la rama de integraciÃ³n; master y producciÃ³n los decide el dueÃ±o",
         "El API se despliega en Railway con su pre-deploy de migraciones"
       ]
     },
     {
       "dot": "amber",
-      "title": "Cómo se aplican las migraciones",
+      "title": "CÃ³mo se aplican las migraciones",
       "items": [
         "`pnpm db:migrate:deploy` corre antes de arrancar el proceso nuevo",
-        "Una migración aplicada no se renombra ni se edita",
+        "Una migraciÃ³n aplicada no se renombra ni se edita",
         "Las migraciones se ejecutan solo contra DEV desde un agente"
       ]
     },
     {
       "dot": "rose",
-      "title": "Qué comparte el entorno",
+      "title": "QuÃ© comparte el entorno",
       "items": [
         "Supabase autentica la web y el API valida su JWT por JWKS",
         "Postgres y Redis son servicios gestionados",

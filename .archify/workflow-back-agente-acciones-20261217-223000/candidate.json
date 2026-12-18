@@ -1,0 +1,380 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "El agente propone, confirma y deshace",
+    "subtitle": "Del chat o la sugerencia a la capacidad registrada: alcance por módulo, política, vista previa, confirmación con claim atómico y deshacer.",
+    "locale": "es",
+    "output": ".archify/workflow-back-agente-acciones-20261217-223000/back-agente-acciones.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/jarvinc3/personal-os-back.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
+    }
+  },
+  "lanes": [
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "turno",
+      "label": "Turno del agente"
+    },
+    {
+      "id": "capacidades",
+      "label": "Capacidades"
+    },
+    {
+      "id": "accion",
+      "label": "Acción propuesta"
+    },
+    {
+      "id": "usuario",
+      "label": "Decisión"
+    },
+    {
+      "id": "cierre",
+      "label": "Ejecución y cierre"
+    },
+    {
+      "id": "rechazo",
+      "label": "Bloqueo",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "entiende",
+      "label": "Entiende",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "propone",
+      "label": "Propone",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "cierra",
+      "label": "Decide y cierra",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "origen",
+    "orquestador",
+    "capacidad",
+    "propuesta",
+    "confirmar",
+    "ejecucion",
+    "historial"
+  ],
+  "nodes": [
+    {
+      "id": "origen",
+      "lane": "entrada",
+      "col": 0,
+      "type": "external",
+      "label": "Chat o chip",
+      "sublabel": "mensaje o chip",
+      "icon": "start",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/conversations/presentation/ai-conversation.controller.ts"
+        },
+        {
+          "path": "packages/intelligence/src/suggestions/application/view-suggestions.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "orquestador",
+      "lane": "turno",
+      "col": 1,
+      "type": "backend",
+      "label": "Orquestador",
+      "sublabel": "alcance y 4 rondas",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/conversations/application/ai.orchestrator.ts"
+        },
+        {
+          "path": "packages/intelligence/src/capabilities/ai-tool-scope.ts"
+        }
+      ]
+    },
+    {
+      "id": "capacidad",
+      "lane": "capacidades",
+      "col": 2,
+      "type": "backend",
+      "label": "Capacidad",
+      "sublabel": "valida entrada y módulo",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/capabilities/ai-capability.registry.ts"
+        },
+        {
+          "path": "apps/api/src/ai-capabilities/ai-capability-providers.provider.ts"
+        }
+      ]
+    },
+    {
+      "id": "lectura",
+      "lane": "capacidades",
+      "col": 3,
+      "type": "backend",
+      "label": "Lectura directa",
+      "sublabel": "READ sin confirmación",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/capabilities/ai-tool-scope.ts"
+        },
+        {
+          "path": "packages/intelligence/src/conversations/application/ai.orchestrator.ts"
+        }
+      ]
+    },
+    {
+      "id": "propuesta",
+      "lane": "accion",
+      "col": 3,
+      "type": "security",
+      "label": "Propuesta",
+      "sublabel": "política y vista previa",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/application/ai-action-policy.ts"
+        },
+        {
+          "path": "packages/intelligence/src/capabilities/ai-capability-preview.ts"
+        }
+      ]
+    },
+    {
+      "id": "automatica",
+      "lane": "accion",
+      "col": 4,
+      "type": "security",
+      "label": "Automática",
+      "sublabel": "reversible y permitida",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-action-policy.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "confirmar",
+      "lane": "usuario",
+      "col": 4,
+      "type": "security",
+      "label": "Confirmar",
+      "sublabel": "recalcula vista previa",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/application/ai-action-policy.ts"
+        }
+      ]
+    },
+    {
+      "id": "cancelar",
+      "lane": "usuario",
+      "col": 5,
+      "type": "security",
+      "label": "Descartar",
+      "sublabel": "solo si está pendiente",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        }
+      ]
+    },
+    {
+      "id": "ejecucion",
+      "lane": "cierre",
+      "col": 4,
+      "type": "backend",
+      "label": "Ejecución",
+      "sublabel": "claim y resultado",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/infrastructure/ai-actions.repository.ts"
+        }
+      ]
+    },
+    {
+      "id": "historial",
+      "lane": "cierre",
+      "col": 5,
+      "type": "backend",
+      "label": "Historial y deshacer",
+      "sublabel": "verifica y deshace",
+      "icon": "success",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/application/ai-action-undo.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/presentation/ai-actions.controller.ts"
+        }
+      ]
+    },
+    {
+      "id": "bloqueada",
+      "lane": "rechazo",
+      "col": 5,
+      "type": "security",
+      "label": "Forbidden",
+      "sublabel": "la política la bloquea",
+      "icon": "failure",
+      "sources": [
+        {
+          "path": "packages/intelligence/src/actions/application/ai-action-policy.ts"
+        },
+        {
+          "path": "packages/intelligence/src/actions/application/ai-actions.service.ts"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "origen-turno",
+      "from": "origen",
+      "to": "orquestador",
+      "label": "mensaje o sugerencia",
+      "variant": "emphasis"
+    },
+    {
+      "id": "turno-capacidad",
+      "from": "orquestador",
+      "to": "capacidad",
+      "label": "herramienta"
+    },
+    {
+      "id": "capacidad-lectura",
+      "from": "capacidad",
+      "to": "lectura",
+      "label": "si es READ",
+      "role": "branch"
+    },
+    {
+      "id": "capacidad-propuesta",
+      "from": "capacidad",
+      "to": "propuesta",
+      "label": "si es WRITE",
+      "role": "branch"
+    },
+    {
+      "id": "propuesta-automatica",
+      "from": "propuesta",
+      "to": "automatica",
+      "label": "AUTO_ALLOWED",
+      "role": "branch"
+    },
+    {
+      "id": "propuesta-confirmar",
+      "from": "propuesta",
+      "to": "confirmar",
+      "label": "pide confirmación",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propuesta-bloqueada",
+      "from": "propuesta",
+      "to": "bloqueada",
+      "label": "FORBIDDEN",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "id": "automatica-ejecucion",
+      "from": "automatica",
+      "to": "ejecucion",
+      "label": "ejecuta",
+      "variant": "dashed"
+    },
+    {
+      "id": "confirmar-ejecucion",
+      "from": "confirmar",
+      "to": "ejecucion",
+      "label": "confirma",
+      "variant": "emphasis"
+    },
+    {
+      "id": "confirmar-cancelar",
+      "from": "confirmar",
+      "to": "cancelar",
+      "label": "descarta"
+    },
+    {
+      "id": "ejecucion-historial",
+      "from": "ejecucion",
+      "to": "historial",
+      "label": "resultado",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Qué ve el agente",
+      "items": [
+        "El chat y los chips de sugerencia comparten el registro de capacidades; cada proveedor declara lecturas y escrituras con su esquema Zod",
+        "El turno arma el alcance con los módulos activos y, si el usuario concede escrituras, las carga; hasta cuatro rondas de herramientas",
+        "Las lecturas ejecutan directo y nunca crean acciones pendientes"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "La política de una escritura",
+      "items": [
+        "Toda escritura valida entrada, disponibilidad del módulo y política antes de tocar dominio",
+        "Una acción nacida de un correo siempre confirma; lo irreversible o que mueve saldo también; lo reversible sigue ai.confirmBeforeActions; FORBIDDEN bloquea",
+        "La propuesta guarda payload, vista previa, digest de argumentos, origen y versión de capacidad"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Confirmar, deshacer y cerrar",
+      "items": [
+        "Confirmar reclama la fila con un claim atómico y recalcula la vista previa; si cambió responde PREVIEW_CHANGED y deja la acción pendiente",
+        "Cancelar solo aplica a propuestas pendientes; ejecutar guarda el resultado y el historial expone estado, origen y si se puede deshacer",
+        "Deshacer comprueba que el dominio siga como lo dejó la acción; si otro cambio lo impide responde 409 con el motivo"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Sugerencias de vista",
+      "items": [
+        "Las sugerencias se guardan por usuario, ruta y vista; vencen y se descartan de forma persistente",
+        "En Planificación no usan modelo: leen los presupuestos reales con finance_budget_overview y proponen subir el tope de la peor categoría",
+        "El chip lleva su acción en PENDING y abrir el chat permite confirmarla o descartarla; las demás vistas generan con cupo y presupuesto diario propios"
+      ]
+    }
+  ]
+}

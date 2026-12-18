@@ -1,8 +1,8 @@
 import type { ArchitectureDiagram } from "@/src/modules/architecture/types/architecture.types"
 
-const WEB_REVISION = "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
-const BACK_REVISION = "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
-const UPDATED_AT = "2026-12-13"
+const WEB_REVISION = "ecedcafe4439d19671d6374835d972c5b315766a"
+const BACK_REVISION = "860c7ae99fbf76829359277711e8a2d8b621cb45"
+const UPDATED_AT = "2026-12-17"
 
 /**
  * Una sola fuente de verdad para la galería y para la ruta que sirve el HTML.
@@ -12,8 +12,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "web-arquitectura-de-la-app",
     title: "La app web por dentro",
-    description:
-      "Shell, rutas, módulos, providers, cliente HTTP y Supabase: lo que se monta antes de la primera pantalla.",
+    description: "Shell, rutas, módulos, providers, agente, API y Supabase.",
     type: "architecture",
     group: "web",
     file: ".archify/architecture-web-arquitectura-de-la-app-20261213-220100/web-arquitectura-de-la-app.html",
@@ -24,8 +23,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "web-entrar-y-sesion",
     title: "Entrar y mantener la sesión",
-    description:
-      "Login con Supabase, callback, proxy con refresh de cookies, 401 del API y salida.",
+    description: "Login, cookies, refresh del proxy, 401 y salida.",
     type: "sequence",
     group: "web",
     file: ".archify/sequence-web-entrar-y-sesion-20261213-220200/web-entrar-y-sesion.html",
@@ -36,8 +34,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "web-movimiento-a-saldo",
     title: "De un movimiento a tu saldo",
-    description:
-      "Lo que escribe la web al guardar un movimiento y cómo vuelve el saldo del instrumento a la pantalla.",
+    description: "Lo que guarda la web y cómo vuelve el saldo a la pantalla.",
     type: "dataflow",
     group: "web",
     file: ".archify/dataflow-web-movimiento-a-saldo-20261213-220300/web-movimiento-a-saldo.html",
@@ -46,10 +43,20 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
     updatedAt: UPDATED_AT,
   },
   {
+    slug: "web-agente-acciones",
+    title: "El agente en la web: sugerencias, chat y acciones",
+    description: "Chips, chat con contexto y tarjetas de acción con deshacer.",
+    type: "workflow",
+    group: "web",
+    file: ".archify/workflow-web-agente-acciones-20261217-223100/web-agente-acciones.html",
+    sourceRepo: "personal-os-web",
+    sourceRevision: WEB_REVISION,
+    updatedAt: UPDATED_AT,
+  },
+  {
     slug: "back-arquitectura-del-sistema",
     title: "Qué hay detrás de una pantalla",
-    description:
-      "La API, sus paquetes de dominio, la base, Redis, Supabase y los servicios externos que la sostienen.",
+    description: "API, paquetes, agente, Postgres, Redis y servicios externos.",
     type: "architecture",
     group: "back",
     file: ".archify/architecture-back-arquitectura-del-sistema-20261213-221100/back-arquitectura-del-sistema.html",
@@ -60,8 +67,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-arbol-del-monorepo",
     title: "Cómo se descompone el backend",
-    description:
-      "La app Nest, los paquetes de dominio y lo que cada uno posee.",
+    description: "La app Nest, los paquetes y lo que posee cada uno.",
     type: "tree",
     group: "back",
     file: ".archify/tree-back-arbol-del-monorepo-20261213-221200/back-arbol-del-monorepo.html",
@@ -72,8 +78,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-resumen-semanal-peticion",
     title: "Una petición del resumen semanal",
-    description:
-      "Del botón de la web a la respuesta con totales y categorías, con lo que consulta cada paso.",
+    description: "Del botón de la web a totales, categorías y consultas.",
     type: "sequence",
     group: "back",
     file: ".archify/sequence-back-resumen-semanal-peticion-20261213-221300/back-resumen-semanal-peticion.html",
@@ -84,8 +89,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-ingesta-de-correo",
     title: "De un correo del banco a la pantalla",
-    description:
-      "Ingesta, clasificación con IA, evidencia y lo que termina en la revisión del usuario.",
+    description: "Sync, PII, clasificación, señal, evidencia y revisión.",
     type: "dataflow",
     group: "back",
     file: ".archify/dataflow-back-ingesta-de-correo-20261213-221400/back-ingesta-de-correo.html",
@@ -96,8 +100,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-sync-del-correo",
     title: "Qué hace el sync de correo en cada corrida",
-    description:
-      "El guard de la conexión, la ventana de mensajes, el filtro de bancos y el estado que deja.",
+    description: "Conexión, ventana, filtro, guardado y clasificación.",
     type: "workflow",
     group: "back",
     file: ".archify/workflow-back-sync-del-correo-20261213-221500/back-sync-del-correo.html",
@@ -108,8 +111,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-estado-de-cuenta",
     title: "Cómo cambia el estado de cuenta de una tarjeta",
-    description:
-      "Del estado importado a abierto, cerrado y pagado, con lo que dispara cada salto.",
+    description: "Del estado importado a abierto, cerrado y pagado.",
     type: "lifecycle",
     group: "back",
     file: ".archify/lifecycle-back-estado-de-cuenta-20261213-221600/back-estado-de-cuenta.html",
@@ -120,8 +122,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-erd-finanzas",
     title: "Las tablas del dinero",
-    description:
-      "Las tablas de Finanzas en Prisma: columnas, tipos y claves de cada una, agrupadas por dominio.",
+    description: "Tablas de Finanzas en Prisma: columnas, tipos y claves.",
     type: "erd",
     group: "back",
     file: ".archify/erd-back-erd-finanzas-20261213-221700/back-erd-finanzas.html",
@@ -132,8 +133,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-ledger-contratos",
     title: "Los contratos que escriben un movimiento",
-    description:
-      "Los tipos del ledger: qué recibe un movimiento, qué devuelve el diario y quién aplica el saldo.",
+    description: "Casos de uso, puertos, tasas y comercio del ledger.",
     type: "class",
     group: "back",
     file: ".archify/class-back-ledger-contratos-20261213-221800/back-ledger-contratos.html",
@@ -144,8 +144,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-resumen-semanal-tiempos",
     title: "Dónde se va el tiempo del resumen semanal",
-    description:
-      "Las etapas de la petición sobre un mismo eje. Duraciones ilustrativas, no medidas.",
+    description: "Etapas del resumen semanal. Duraciones ilustrativas.",
     type: "waterfall",
     group: "back",
     file: ".archify/waterfall-back-resumen-semanal-tiempos-20261213-221900/back-resumen-semanal-tiempos.html",
@@ -156,8 +155,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-historial-de-releases",
     title: "Cómo creció el backend",
-    description:
-      "Los hitos de versión del repositorio hasta la versión actual de develop.",
+    description: "Del reinicio beta de 0.20.0 a 0.143.6.",
     type: "timeline",
     group: "back",
     file: ".archify/timeline-back-historial-de-releases-20261213-222000/back-historial-de-releases.html",
@@ -168,8 +166,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-ciclo-de-una-peticion",
     title: "El viaje de una petición HTTP",
-    description:
-      "Guard de sesión y roles, interceptor, controller, servicio, Prisma y el envelope de respuesta.",
+    description: "Guards, controller, servicio, Prisma y envelope.",
     type: "sequence",
     group: "back",
     file: ".archify/sequence-back-ciclo-de-una-peticion-20261213-222100/back-ciclo-de-una-peticion.html",
@@ -180,8 +177,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-despliegue-y-entornos",
     title: "Dónde corre cada cosa",
-    description:
-      "CI, preview y develop en Vercel, la API en Railway, Supabase y las migraciones.",
+    description: "CI, Vercel, Railway, Supabase y migraciones.",
     type: "architecture",
     group: "back",
     file: ".archify/architecture-back-despliegue-y-entornos-20261213-222200/back-despliegue-y-entornos.html",
@@ -192,8 +188,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "back-correo-a-propuesta",
     title: "De un correo a una propuesta de producto",
-    description:
-      "Clasificación, evidencia, conocimiento y la propuesta que el usuario aprueba o descarta.",
+    description: "Clasificación, evidencia y propuesta por revisar.",
     type: "workflow",
     group: "back",
     file: ".archify/workflow-back-correo-a-propuesta-20261213-222300/back-correo-a-propuesta.html",
@@ -202,22 +197,31 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
     updatedAt: UPDATED_AT,
   },
   {
+    slug: "back-agente-acciones",
+    title: "El agente propone, confirma y deshace",
+    description: "Del chat o la sugerencia a la acción confirmada y deshecha.",
+    type: "workflow",
+    group: "back",
+    file: ".archify/workflow-back-agente-acciones-20261217-223000/back-agente-acciones.html",
+    sourceRepo: "personal-os-back",
+    sourceRevision: BACK_REVISION,
+    updatedAt: UPDATED_AT,
+  },
+  {
     slug: "finanzas-atlas",
     title: "El módulo de Finanzas completo",
-    description:
-      "Shell, cuatro secciones, todas las rutas, los sheets por dominio y la capa de API.",
+    description: "39 rutas, 22 capabilities y 57 hojas: el mapa de Finanzas.",
     type: "architecture",
     group: "finance",
     file: ".archify/architecture-finanzas-atlas-20261213-223100/finanzas-atlas.html",
     sourceRepo: "personal-os-web",
     sourceRevision: WEB_REVISION,
-    updatedAt: "2026-12-15",
+    updatedAt: UPDATED_AT,
   },
   {
     slug: "finanzas-inicio",
-    title: "Inicio, resumen y estadísticas",
-    description:
-      "La portada de Finanzas, el resumen semanal, la vista general y las estadísticas.",
+    title: "Inicio, redirecciones y resumen semanal",
+    description: "Redirecciones, tarjeta del mes y resumen semanal.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-inicio-20261213-223200/finanzas-inicio.html",
@@ -228,8 +232,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "finanzas-movimientos",
     title: "Movimientos: cada vista y cada formulario",
-    description:
-      "Lista, detalle, alta, edición, transferencias, importaciones y conciliación.",
+    description: "Lista, detalle, alta, transferencia e importación.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-movimientos-20261213-223300/finanzas-movimientos.html",
@@ -240,8 +243,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "finanzas-productos",
     title: "Productos y catálogos: cada vista y cada formulario",
-    description:
-      "Productos, patrimonio, instituciones, cuentas, tarjetas, estados de cuenta, propuestas, comercios, categorías y papelera.",
+    description: "Productos, instituciones, tarjetas, propuestas y catálogos.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-productos-20261213-223400/finanzas-productos.html",
@@ -252,8 +254,7 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "finanzas-planificacion",
     title: "Planificación: presupuestos, metas, cobros y préstamos",
-    description:
-      "Las cuatro pestañas, sus sheets, los diálogos de confirmación y el enlace público de un cobro.",
+    description: "Cuatro pestañas, hojas, confirmaciones y enlace público.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-planificacion-20261213-223500/finanzas-planificacion.html",
@@ -264,20 +265,18 @@ export const ARCHITECTURE_DIAGRAMS: readonly ArchitectureDiagram[] = [
   {
     slug: "finanzas-suscripciones",
     title: "Suscripciones: calendario, día y detalle",
-    description:
-      "La cabecera por mes, el calendario mensual, la hoja del día, los próximos cobros, el detalle y sus acciones de pausa, cobro y cancelación.",
+    description: "Cabecera, calendario, día, próximos, alertas y detalle.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-suscripciones-20261213-223600/finanzas-suscripciones.html",
     sourceRepo: "personal-os-web",
     sourceRevision: WEB_REVISION,
-    updatedAt: "2026-12-15",
+    updatedAt: UPDATED_AT,
   },
   {
     slug: "finanzas-ajustes",
     title: "Los ajustes de Finanzas",
-    description:
-      "Ajustes del módulo, tipos de cambio, moneda principal y las hojas de cada preferencia.",
+    description: "Preferencias, monedas, moneda principal y vaciado por ramas.",
     type: "workflow",
     group: "finance",
     file: ".archify/workflow-finanzas-ajustes-20261213-223700/finanzas-ajustes.html",

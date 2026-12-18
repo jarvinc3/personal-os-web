@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Qué hay detrás de una pantalla",
+    "title": "QuÃ© hay detrÃ¡s de una pantalla",
     "subtitle": "La API NestJS, sus paquetes de dominio, Postgres con Prisma, Redis para las colas y los servicios externos.",
     "locale": "es",
     "output": ".archify/architecture-back-arquitectura-del-sistema-20261213-221100/back-arquitectura-del-sistema.html",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "components": [
@@ -39,7 +39,7 @@
       "id": "api",
       "type": "backend",
       "label": "API NestJS",
-      "sublabel": "apps/api · prefijo /api",
+      "sublabel": "apps/api Â· prefijo /api",
       "pos": [
         240,
         40
@@ -102,7 +102,7 @@
       "id": "db",
       "type": "database",
       "label": "Postgres",
-      "sublabel": "Prisma · 60 modelos",
+      "sublabel": "Prisma · 77 modelos",
       "pos": [
         40,
         300
@@ -200,7 +200,7 @@
       "id": "modulos",
       "type": "backend",
       "label": "Paquetes de dominio",
-      "sublabel": "Finance · Intelligence · Users · Notifications · Logos",
+      "sublabel": "Finance Â· Intelligence Â· Users Â· Notifications Â· Logos",
       "pos": [
         40,
         170
@@ -212,6 +212,12 @@
       "sources": [
         {
           "path": "apps/api/src/app.module.ts"
+        },
+        {
+          "path": "apps/api/src/ai-capabilities/ai-capability-providers.provider.ts"
+        },
+        {
+          "path": "packages/contracts/src/email-pii-masking.ts"
         }
       ]
     }
@@ -259,7 +265,7 @@
       "id": "modulos-resend",
       "from": "modulos",
       "to": "resend",
-      "label": "envía"
+      "label": "envÃ­a"
     },
     {
       "id": "modulos-gmail",
@@ -283,6 +289,7 @@
       "items": [
         "apps/api compone los módulos; cada paquete de packages/ expone su API por index.ts",
         "Finance, Intelligence, Users, Notifications, Auth, Logos, Core, Config, Contracts y Database",
+        "Cada módulo registra capacidades de IA en un registro único; el agente lee y propone escrituras confirmables o deshacibles",
         "Un módulo apagado responde 403 por el guard de módulos activos"
       ]
     },
@@ -290,17 +297,19 @@
       "dot": "emerald",
       "title": "Dónde vive el estado",
       "items": [
-        "Postgres es la única fuente de verdad y Prisma el acceso",
+        "Postgres es la única fuente de verdad y Prisma el acceso (77 modelos)",
         "Redis transporta cinco colas: correo, notificaciones, estados de cuenta, señales de IA y muestras",
-        "Supabase guarda las sesiones y los archivos; el API solo valida su JWT"
+        "DomainEventOutbox guarda los eventos de dominio: el relay los entrega y el replay administrativo recupera señales atascadas y cierra eventos DEAD",
+        "Supabase guarda las sesiones y los archivos; el API solo valida su JWT por JWKS"
       ]
     },
     {
       "dot": "amber",
       "title": "Lo que entra de fuera",
       "items": [
-        "Gmail trae los correos del banco",
-        "Los proveedores de IA clasifican y extraen; el pool elige modelo por tarea",
+        "Gmail trae los correos del banco; el sync los guarda, los clasifica y publica señales con evidencia",
+        "Antes de enviar texto a proveedores de IA se enmascara la PII del titular, correos, documentos, teléfonos y cuentas; montos, fechas y comercios se conservan",
+        "Los proveedores de IA clasifican y atienden al agente; el pool elige modelo por tarea y respeta presupuestos y ritmo",
         "Resend manda correo saliente y el push va por la cola de notificaciones"
       ]
     }

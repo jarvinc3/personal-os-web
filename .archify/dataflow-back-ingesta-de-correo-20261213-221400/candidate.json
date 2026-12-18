@@ -3,7 +3,7 @@
   "diagram_type": "dataflow",
   "meta": {
     "title": "De un correo del banco a la pantalla",
-    "subtitle": "Ingesta, clasificación con IA, señal, evidencia y el movimiento que termina en la base.",
+    "subtitle": "Ingesta, enmascarado de PII, clasificación con reglas y IA, señal con evidencia, categorización del comercio y el movimiento que termina en la base.",
     "locale": "es",
     "output": ".archify/dataflow-back-ingesta-de-correo-20261213-221400/back-ingesta-de-correo.html",
     "quality_profile": "showcase",
@@ -11,7 +11,7 @@
       "url": "https://github.com/jarvinc3/personal-os-back.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "883bb1a7986167e908aa6393387bb6b0fe6a1c40"
+      "revision": "860c7ae99fbf76829359277711e8a2d8b621cb45"
     }
   },
   "stages": [
@@ -50,7 +50,7 @@
       "id": "sync",
       "type": "backend",
       "label": "Sync del correo",
-      "sublabel": "ventana, deduplicación",
+      "sublabel": "ventana y deduplicación",
       "tag": "cola email-sync",
       "stage": 1,
       "row": 1,
@@ -64,10 +64,27 @@
       ]
     },
     {
+      "id": "pii",
+      "type": "security",
+      "label": "Enmascarado PII",
+      "sublabel": "titular, correos, documentos y cuentas",
+      "tag": "antes del modelo",
+      "stage": 1,
+      "row": 2,
+      "sources": [
+        {
+          "path": "packages/contracts/src/email-pii-masking.ts"
+        },
+        {
+          "path": "packages/intelligence/src/email/email-text-masking.ts"
+        }
+      ]
+    },
+    {
       "id": "ia",
       "type": "cloud",
       "label": "Proveedor de IA",
-      "sublabel": "clasifica el correo",
+      "sublabel": "clasifica texto enmascarado",
       "tag": "pool por tarea",
       "stage": 1,
       "row": 3,
@@ -84,8 +101,8 @@
       "id": "clasificacion",
       "type": "backend",
       "label": "Clasificación",
-      "sublabel": "importe, fecha, comercio",
-      "tag": "con presupuesto",
+      "sublabel": "importe, fecha, comercio y categoría",
+      "tag": "reglas + conocimiento + modelo",
       "stage": 2,
       "row": 1,
       "sources": [
@@ -93,7 +110,7 @@
           "path": "packages/intelligence/src/email/ai-email-classification.service.ts"
         },
         {
-          "path": "packages/intelligence/src/email/email-model-input.ts"
+          "path": "packages/intelligence/src/email/email-classification-persistence.ts"
         }
       ]
     },
@@ -101,8 +118,8 @@
       "id": "senal",
       "type": "messagebus",
       "label": "Señal",
-      "sublabel": "AiSignal + evidencia",
-      "tag": "cola ai-signal-routing",
+      "sublabel": "AiSignal + evidencia + outbox",
+      "tag": "FINANCE.TRANSACTION_DETECTED",
       "stage": 2,
       "row": 3,
       "sources": [
@@ -110,7 +127,24 @@
           "path": "packages/intelligence/src/signals/ai-signal-outbox.bridge.ts"
         },
         {
-          "path": "packages/intelligence/src/signals/ai-signals.service.ts"
+          "path": "packages/intelligence/src/email/email-classification-persistence.ts"
+        }
+      ]
+    },
+    {
+      "id": "replay",
+      "type": "backend",
+      "label": "Replay admin",
+      "sublabel": "reentrega señales atascadas",
+      "tag": "cierra eventos DEAD",
+      "stage": 3,
+      "row": 4,
+      "sources": [
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-replay.service.ts"
+        },
+        {
+          "path": "packages/intelligence/src/signals/ai-signal-replay.controller.ts"
         }
       ]
     },
@@ -118,13 +152,13 @@
       "id": "router",
       "type": "backend",
       "label": "Router de señales",
-      "sublabel": "elige el consumidor",
+      "sublabel": "worker o replay; registra consumo",
       "tag": "por dominio",
       "stage": 3,
       "row": 3,
       "sources": [
         {
-          "path": "packages/intelligence/src/signals/ai-signal-routing.processor.ts"
+          "path": "packages/intelligence/src/signals/ai-signal-router.ts"
         },
         {
           "path": "packages/intelligence/src/signals/ai-signal-consumer.registry.ts"
@@ -134,14 +168,20 @@
     {
       "id": "ledger",
       "type": "backend",
-      "label": "Importación al ledger",
-      "sublabel": "movimiento, saldo y presupuesto",
-      "tag": "una transacción",
+      "label": "Consumidor",
+      "sublabel": "importa, comercio y categoría",
+      "tag": "idempotente por señal",
       "stage": 3,
       "row": 1,
       "sources": [
         {
-          "path": "packages/finance/src/ledger/application/import-financial-transaction.use-case.ts"
+          "path": "packages/finance/src/signals/finance-signal-consumer.ts"
+        },
+        {
+          "path": "packages/finance/src/signals/signal-movement-category.ts"
+        },
+        {
+          "path": "packages/finance/src/signals/signal-import-movement-writer.ts"
         }
       ]
     },
@@ -149,7 +189,7 @@
       "id": "postgres",
       "type": "database",
       "label": "PostgreSQL",
-      "sublabel": "FinTransaction y evidencia",
+      "sublabel": "FinTransaction, import y evidencia",
       "tag": "vía Prisma",
       "stage": 4,
       "row": 0,
@@ -163,13 +203,16 @@
       "id": "revision",
       "type": "backend",
       "label": "Revisión",
-      "sublabel": "confirma o corrige",
-      "tag": "GET /intelligence",
+      "sublabel": "corrige clasificación o import",
+      "tag": "cola y evidencias",
       "stage": 4,
       "row": 2,
       "sources": [
         {
           "path": "packages/intelligence/src/evidence/ai-evidence.service.ts"
+        },
+        {
+          "path": "packages/finance/src/signals/import-review-resolution.service.ts"
         }
       ]
     },
@@ -177,7 +220,7 @@
       "id": "web",
       "type": "frontend",
       "label": "Pantallas",
-      "sublabel": "movimientos y revisión",
+      "sublabel": "movimientos, revisión e imports",
       "tag": "React Query",
       "stage": 4,
       "row": 4
@@ -192,10 +235,16 @@
       "variant": "emphasis"
     },
     {
-      "id": "texto",
+      "id": "texto-guardado",
       "from": "sync",
+      "to": "pii",
+      "label": "texto guardado"
+    },
+    {
+      "id": "texto-enmascarado",
+      "from": "pii",
       "to": "ia",
-      "label": "cuerpo y asunto"
+      "label": "texto enmascarado"
     },
     {
       "id": "veredicto",
@@ -215,6 +264,20 @@
       "from": "senal",
       "to": "router",
       "label": "enruta",
+      "variant": "dashed"
+    },
+    {
+      "id": "atascada",
+      "from": "senal",
+      "to": "replay",
+      "label": "se atasca",
+      "variant": "dashed"
+    },
+    {
+      "id": "reentrega",
+      "from": "replay",
+      "to": "router",
+      "label": "reentrega",
       "variant": "dashed"
     },
     {
@@ -257,26 +320,28 @@
       "dot": "cyan",
       "title": "Qué entra y qué se guarda",
       "items": [
-        "El sync guarda el correo, su huella y el estado de procesamiento",
-        "La clasificación deja importe, fecha, comercio y confianza en AiEmailClassification",
-        "La señal apunta a su evidencia, no al correo entero"
+        "El sync guarda el correo, su huella y su estado de procesamiento",
+        "La clasificación deja importe, fecha, comercio, categoría sugerida y confianza en AiEmailClassification; los formatos fijos BHD no llaman al modelo",
+        "Antes de la IA se enmascara la PII (titular, correos, documentos, teléfonos y cuentas) y se conservan montos, fechas, comercios y últimos 4",
+        "La señal apunta a su evidencia y viaja con un evento de dominio en DomainEventOutbox"
       ]
     },
     {
       "dot": "amber",
       "title": "La frontera del ledger",
       "items": [
-        "El router no escribe movimientos: el consumidor de finanzas los importa",
-        "La importación resuelve moneda, tasa y destino antes de tocar el saldo",
-        "Sin tasa del día, el movimiento no se escribe"
+        "El router no escribe movimientos: el consumidor de Finanzas los importa y registra el resultado",
+        "La categoría se resuelve por capas: comercio o alias primero, pista del clasificador después y enriquecimiento IA una sola vez para comercio nuevo",
+        "La importación resuelve moneda, tasa y destino antes de tocar el saldo; sin tasa del día, el movimiento no se escribe",
+        "Las señales atascadas se reentregan por el replay administrativo y los eventos DEAD se cierran"
       ]
     },
     {
       "dot": "rose",
       "title": "Lo que el usuario decide",
       "items": [
-        "La revisión confirma o corrige la clasificación",
-        "Una corrección se guarda como verificación humana y alimenta el conocimiento",
+        "La revisión humana confirma o corrige la clasificación y alimenta el conocimiento",
+        "Los imports que no se pueden aplicar solos quedan en la cola de revisión con su motivo (fecha, destino, reverso o pago de tarjeta)",
         "Un correo descartado no llega al ledger"
       ]
     }

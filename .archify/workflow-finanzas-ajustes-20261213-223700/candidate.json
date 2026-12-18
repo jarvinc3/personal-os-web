@@ -3,7 +3,7 @@
   "diagram_type": "workflow",
   "meta": {
     "title": "Los ajustes de Finanzas",
-    "subtitle": "Preferencias del módulo, tipos de cambio, moneda principal y la zona de peligro que vacía los datos.",
+    "subtitle": "Preferencias del módulo, tipos de cambio, moneda principal y la hoja de vaciado por ramas que conserva la cuenta.",
     "locale": "es",
     "output": ".archify/workflow-finanzas-ajustes-20261213-223700/finanzas-ajustes.html",
     "quality_profile": "showcase",
@@ -11,21 +11,56 @@
       "url": "https://github.com/jarvinc3/personal-os-web.git",
       "provider": "github",
       "link_mode": "web",
-      "revision": "9ef054e0d5f668dd3cc59e4106ebf47160e4882c"
+      "revision": "ecedcafe4439d19671d6374835d972c5b315766a"
     }
   },
   "lanes": [
-    { "id": "entrada", "label": "Entrada" },
-    { "id": "preferencias", "label": "Preferencias" },
-    { "id": "monedas", "label": "Monedas" },
-    { "id": "peligro", "label": "Zona de peligro", "variant": "exception" }
+    {
+      "id": "entrada",
+      "label": "Entrada"
+    },
+    {
+      "id": "preferencias",
+      "label": "Preferencias"
+    },
+    {
+      "id": "monedas",
+      "label": "Monedas"
+    },
+    {
+      "id": "peligro",
+      "label": "Zona de peligro",
+      "variant": "exception"
+    }
   ],
   "phases": [
-    { "id": "abrir", "label": "Abrir", "fromCol": 0, "toCol": 1, "variant": "default" },
-    { "id": "editar", "label": "Editar", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
-    { "id": "confirmar", "label": "Confirmar", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+    {
+      "id": "abrir",
+      "label": "Abrir",
+      "fromCol": 0,
+      "toCol": 1,
+      "variant": "default"
+    },
+    {
+      "id": "editar",
+      "label": "Editar",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "confirmar",
+      "label": "Confirmar",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
   ],
-  "mainPath": ["ajustes", "finanzas", "hojas"],
+  "mainPath": [
+    "ajustes",
+    "finanzas",
+    "hojas"
+  ],
   "nodes": [
     {
       "id": "ajustes",
@@ -36,7 +71,9 @@
       "sublabel": "/settings",
       "icon": "start",
       "sources": [
-        { "path": "src/modules/settings/screens/settings-screen.tsx" }
+        {
+          "path": "src/modules/settings/screens/settings-screen.tsx"
+        }
       ]
     },
     {
@@ -47,7 +84,9 @@
       "label": "Ajustes de Finanzas",
       "sublabel": "/settings/finance",
       "sources": [
-        { "path": "src/modules/finance/settings/screens/finance-module-settings-screen.tsx" }
+        {
+          "path": "src/modules/finance/settings/screens/finance-module-settings-screen.tsx"
+        }
       ]
     },
     {
@@ -55,11 +94,18 @@
       "lane": "preferencias",
       "col": 2,
       "type": "frontend",
-      "label": "Seis hojas de preferencia",
-      "sublabel": "visualización, mes, movimientos",
+      "label": "Seis hojas de configuración",
+      "sublabel": "panel, mes, movimientos, ingreso y alertas",
       "sources": [
-        { "path": "src/modules/finance/settings/components/finance-settings-sheets.tsx" },
-        { "path": "src/modules/finance/shared/constants/sheet-keys.ts" }
+        {
+          "path": "src/modules/finance/settings/components/finance-settings-sheets.tsx"
+        },
+        {
+          "path": "src/modules/finance/settings/lib/finance-settings-sheets.ts"
+        },
+        {
+          "path": "src/modules/finance/shared/constants/sheet-keys.ts"
+        }
       ]
     },
     {
@@ -67,10 +113,15 @@
       "lane": "preferencias",
       "col": 3,
       "type": "frontend",
-      "label": "Avisos e ingreso fijo",
-      "sublabel": "resumen, suscripciones",
+      "label": "Ingreso fijo y alertas",
+      "sublabel": "monto, frecuencia, días y switches",
       "sources": [
-        { "path": "src/modules/finance/settings/components/finance-settings-sheet.tsx" }
+        {
+          "path": "src/modules/finance/settings/components/fixed-income-section.tsx"
+        },
+        {
+          "path": "src/modules/finance/settings/components/notifications-section.tsx"
+        }
       ]
     },
     {
@@ -81,7 +132,9 @@
       "label": "Tipos de moneda",
       "sublabel": "/settings/finance/currencies",
       "sources": [
-        { "path": "src/modules/finance/settings/screens/finance-currencies-settings-screen.tsx" }
+        {
+          "path": "src/modules/finance/settings/screens/finance-currencies-settings-screen.tsx"
+        }
       ]
     },
     {
@@ -90,9 +143,14 @@
       "col": 4,
       "type": "frontend",
       "label": "Agregar moneda",
-      "sublabel": "hoja con buscador",
+      "sublabel": "hoja con buscador y nombres",
       "sources": [
-        { "path": "src/modules/finance/settings/hooks/use-finance-currencies.ts" }
+        {
+          "path": "src/modules/finance/settings/components/finance-currencies-view.tsx"
+        },
+        {
+          "path": "src/modules/finance/settings/hooks/use-finance-currencies.ts"
+        }
       ]
     },
     {
@@ -101,9 +159,14 @@
       "col": 5,
       "type": "frontend",
       "label": "Cambiar moneda principal",
-      "sublabel": "diálogo con tipo de cambio",
+      "sublabel": "diálogo con tasas por fecha",
       "sources": [
-        { "path": "src/modules/finance/settings/components/finance-base-currency-dialog.tsx" }
+        {
+          "path": "src/modules/finance/settings/components/finance-base-currency-dialog.tsx"
+        },
+        {
+          "path": "src/modules/finance/settings/hooks/use-base-currency-change.ts"
+        }
       ]
     },
     {
@@ -112,10 +175,15 @@
       "col": 4,
       "type": "security",
       "label": "Vaciar datos de Finanzas",
-      "sublabel": "diálogo con confirmación",
+      "sublabel": "hoja con ramas y confirmación",
       "icon": "failure",
       "sources": [
-        { "path": "src/modules/finance/settings/components/finance-settings-danger-zone.tsx" }
+        {
+          "path": "src/modules/finance/settings/components/finance-settings-danger-zone.tsx"
+        },
+        {
+          "path": "src/modules/settings/components/sheets/wipe-data-sheet.tsx"
+        }
       ]
     },
     {
@@ -126,55 +194,101 @@
       "label": "Quitar moneda",
       "sublabel": "diálogo de borrado",
       "sources": [
-        { "path": "src/modules/finance/settings/components/finance-currency-removal-dialog.tsx" }
+        {
+          "path": "src/modules/finance/settings/components/finance-currency-removal-dialog.tsx"
+        }
       ]
     }
   ],
   "edges": [
-    { "id": "ajustes-finanzas", "from": "ajustes", "to": "finanzas", "variant": "emphasis" },
-    { "id": "finanzas-hojas", "from": "finanzas", "to": "hojas", "label": "abre" },
-    { "id": "hojas-avisos", "from": "hojas", "to": "avisos", "label": "más opciones" },
-    { "id": "finanzas-monedas", "from": "finanzas", "to": "monedas", "label": "enlace" },
-    { "id": "monedas-agregar", "from": "monedas", "to": "agregar", "label": "agrega" },
-    { "id": "agregar-principal", "from": "agregar", "to": "principal", "label": "define" },
-    { "id": "monedas-quitar", "from": "monedas", "to": "quitar", "label": "borra", "variant": "security" },
-    { "id": "finanzas-vaciar", "from": "finanzas", "to": "vaciar", "label": "peligro", "variant": "security" }
+    {
+      "id": "ajustes-finanzas",
+      "from": "ajustes",
+      "to": "finanzas",
+      "variant": "emphasis"
+    },
+    {
+      "id": "finanzas-hojas",
+      "from": "finanzas",
+      "to": "hojas",
+      "label": "abre"
+    },
+    {
+      "id": "hojas-avisos",
+      "from": "hojas",
+      "to": "avisos",
+      "label": "incluye"
+    },
+    {
+      "id": "finanzas-monedas",
+      "from": "finanzas",
+      "to": "monedas",
+      "label": "enlace"
+    },
+    {
+      "id": "monedas-agregar",
+      "from": "monedas",
+      "to": "agregar",
+      "label": "agrega"
+    },
+    {
+      "id": "monedas-principal",
+      "from": "monedas",
+      "to": "principal",
+      "label": "cambia"
+    },
+    {
+      "id": "monedas-quitar",
+      "from": "monedas",
+      "to": "quitar",
+      "label": "borra",
+      "variant": "security"
+    },
+    {
+      "id": "finanzas-vaciar",
+      "from": "finanzas",
+      "to": "vaciar",
+      "label": "peligro",
+      "variant": "security"
+    }
   ],
   "cards": [
     {
       "dot": "cyan",
       "title": "Las seis hojas de preferencia",
       "items": [
-        "Visualización: formato de cantidades, vista por defecto y agrupación de la lista",
-        "Mes financiero: inicio del mes y período del panel",
-        "Movimientos: cuenta de los movimientos nuevos y cuenta por defecto del ingreso"
+        "Visualización y panel: moneda principal, enlace a Región y período semana, mes o año",
+        "Mes financiero: día 1 a 28 en que empieza el mes; afecta los totales mensuales",
+        "Movimientos: cuenta por defecto y entrada de monto con teclado o calculadora",
+        "La pantalla también enlaza Categorías, Monedas y Conciliación, y activa o apaga la app"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Avisos e ingreso fijo",
+      "title": "Ingreso fijo, suscripciones y alertas",
       "items": [
-        "Aviso de próximos cobros y día del resumen semanal",
-        "Notificaciones de la app para Finanzas",
-        "Frecuencia del ingreso fijo y su cuenta asignada"
+        "Ingreso fijo: monto, frecuencia quincenal o mensual, días de pago y cuenta asignada",
+        "Suscripciones: días de aviso de próximos cobros (3, 5, 7, 10 u otro de 1 a 30)",
+        "Alertas: switches por grupo, día del resumen semanal y días antes del vencimiento de tarjeta",
+        "Cada hoja lleva su botón de ayuda al glosario"
       ]
     },
     {
       "dot": "amber",
       "title": "Monedas",
       "items": [
-        "Se agrega una moneda con buscador por país y moneda",
-        "Cambiar la principal pide el tipo de cambio y convierte los montos mostrados",
-        "Quitar una moneda avisa qué datos dependen de ella"
+        "La moneda principal se cambia con un selector y una confirmación; recalcula los montos base con las tasas de cada fecha y no cambia si falta una tasa",
+        "Agregar moneda abre una hoja con buscador y nombres; quitar avisa que los movimientos en esa moneda no se borran"
       ]
     },
     {
       "dot": "rose",
       "title": "Zona de peligro",
       "items": [
-        "Vaciar datos de Finanzas borra productos, movimientos y planificación",
-        "La confirmación es un diálogo aparte y no se puede enlazar por ruta",
-        "La papelera de /finance/recycle-bin es otra cosa: ahí se restaura, aquí se borra todo"
+        "Vaciar datos abre una hoja con las ramas de Finanzas: movimientos y saldos, productos, planificación, comercios y categorías",
+        "La rama de saldos puede limitarse a una institución; los conteos se confirman antes de borrar",
+        "La cuenta y sus preferencias se conservan; la papelera de /finance/recycle-bin restaura filas, aquí se vacían ramas",
+        "El vaciado exige reautenticación con contraseña o Google"
       ]
     }
   ]
