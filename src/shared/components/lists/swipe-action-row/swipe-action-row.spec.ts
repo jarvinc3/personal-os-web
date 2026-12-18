@@ -4,6 +4,7 @@ import { after, before, beforeEach, describe, it } from "node:test"
 import { act, createElement } from "react"
 
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
+import { TAB_SWIPE_ATTRIBUTE } from "@/src/shared/lib/interaction/tab-swipe"
 import type { SwipeAction } from "@/src/shared/components/lists/swipe-action-row"
 
 type RowModule = typeof import("@/src/shared/components/lists/swipe-action-row")
@@ -219,7 +220,7 @@ describe("SwipeActionRow", () => {
     await dom.render(
       createElement(
         "div",
-        { "data-tab-swipe": "" },
+        { [TAB_SWIPE_ATTRIBUTE]: "" },
         createElement(
           row.SwipeActionRow,
           { actions: [action("archive", "Archivar", () => {})] },

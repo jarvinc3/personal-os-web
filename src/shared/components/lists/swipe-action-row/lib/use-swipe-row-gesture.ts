@@ -25,83 +25,107 @@ import {
   SWIPE_ROW_VELOCITY_STALE_MS,
   type SwipeRowDecision,
 } from "./swipe-row"
+import { TAB_SWIPE_SELECTOR } from "@/src/shared/lib/interaction/tab-swipe"
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 /** Dónde queda la fila cuando el gesto termina. */
 export type SwipeRowPosition = "open" | "closed"
 
-type SwipeGesture = {
+type SwipeStart = {
   pointerId: number
   startX: number
   startY: number
   baseX: number
-  currentX: number
-  lastX: number
-  lastTime: number
-  velocityX: number
+  actionCount: number
+  startedAt: number
+}
+
+type SwipeOutcome = {
   axis: SwipeRowDecision
+  currentX: number
+  velocityX: number
+  lastTime: number
+  releasedAt: number
+  baseX: number
   actionCount: number
 }
 
 type PointerSessionInput = {
-  gesture: SwipeGesture
+  start: SwipeStart
   onSwipeStart: () => void
   onOffset: (offsetX: number) => void
-  onFinish: (gesture: SwipeGesture, releasedAt: number) => void
-  onCancel: (gesture: SwipeGesture) => void
+  onFinish: (outcome: SwipeOutcome) => void
+  onCancel: (outcome: SwipeOutcome) => void
 }
 
 function trackSwipeRowPointer({
-  gesture,
+  start,
   onSwipeStart,
   onOffset,
   onFinish,
   onCancel,
 }: PointerSessionInput): () => void {
+  let axis: SwipeRowDecision = "pending"
+  let currentX = start.baseX
+  let lastX = start.startX
+  let lastTime = start.startedAt
+  let velocityX = 0
+
+  function snapshot(releasedAt: number): SwipeOutcome {
+    return {
+      axis,
+      currentX,
+      velocityX,
+      lastTime,
+      releasedAt,
+      baseX: start.baseX,
+      actionCount: start.actionCount,
+    }
+  }
+
   const move = (event: PointerEvent): void => {
-    if (event.pointerId !== gesture.pointerId || gesture.axis === "reject") {
+    if (event.pointerId !== start.pointerId || axis === "reject") {
       return
     }
-    if (gesture.axis === "pending") {
+    if (axis === "pending") {
       const decision = resolveSwipeRowDecision(
-        event.clientX - gesture.startX,
-        event.clientY - gesture.startY
+        event.clientX - start.startX,
+        event.clientY - start.startY
       )
       if (decision === "pending") {
         return
       }
-      gesture.axis = decision
+      axis = decision
       if (decision === "reject") {
         return
       }
       onSwipeStart()
     }
-    const elapsed = event.timeStamp - gesture.lastTime
+    const elapsed = event.timeStamp - lastTime
     if (elapsed > 0) {
-      gesture.velocityX = (event.clientX - gesture.lastX) / elapsed
+      velocityX = (event.clientX - lastX) / elapsed
     }
-    gesture.lastX = event.clientX
-    gesture.lastTime = event.timeStamp
-    const rawOffset = gesture.baseX + (event.clientX - gesture.startX)
-    const clamped = clampSwipeRowOffset(rawOffset, gesture.actionCount)
-    gesture.currentX = clamped
-    onOffset(clamped)
+    lastX = event.clientX
+    lastTime = event.timeStamp
+    const rawOffset = start.baseX + (event.clientX - start.startX)
+    currentX = clampSwipeRowOffset(rawOffset, start.actionCount)
+    onOffset(currentX)
   }
   const up = (event: PointerEvent): void => {
-    if (event.pointerId !== gesture.pointerId) {
+    if (event.pointerId !== start.pointerId) {
       return
     }
-    if (gesture.axis === "swipe") {
-      const rawOffset = gesture.baseX + (event.clientX - gesture.startX)
-      gesture.currentX = clampSwipeRowOffset(rawOffset, gesture.actionCount)
-      onOffset(gesture.currentX)
+    if (axis === "swipe") {
+      const rawOffset = start.baseX + (event.clientX - start.startX)
+      currentX = clampSwipeRowOffset(rawOffset, start.actionCount)
+      onOffset(currentX)
     }
-    onFinish(gesture, event.timeStamp)
+    onFinish(snapshot(event.timeStamp))
   }
   const cancel = (event: PointerEvent): void => {
-    if (event.pointerId === gesture.pointerId) {
-      onCancel(gesture)
+    if (event.pointerId === start.pointerId) {
+      onCancel(snapshot(lastTime))
     }
   }
   window.addEventListener("pointermove", move)
@@ -114,7 +138,7 @@ function trackSwipeRowPointer({
   }
 }
 
-type SwipeRowOffsetModel = {
+type SwipeRowPositionModel = {
   containerRef: RefObject<HTMLDivElement | null>
   isOpen: boolean
   settle: (position: SwipeRowPosition) => void
@@ -122,12 +146,11 @@ type SwipeRowOffsetModel = {
   revealClip: MotionValue<string>
 }
 
-function useSwipeRowOffset(actionCount: number): SwipeRowOffsetModel {
+function useSwipeRowPosition(actionsWidth: number): SwipeRowPositionModel {
   const [isOpen, setIsOpen] = useState(false)
   const reduceMotion = useReducedMotion() === true
   const translateX = useMotionValue(0)
   const containerRef = useRef<HTMLDivElement>(null)
-  const actionsWidth = swipeRowActionsWidth(actionCount)
   const revealClip = useTransform(translateX, (value) => {
     const revealed = Math.min(Math.max(-value, 0), actionsWidth)
     return `inset(0 0 0 ${actionsWidth - revealed}px)`
@@ -157,15 +180,16 @@ function useSwipeRowOffset(actionCount: number): SwipeRowOffsetModel {
   return { containerRef, isOpen, settle, translateX, revealClip }
 }
 
-export function useSwipeRowGesture(actionCount: number): SwipeRowOffsetModel & {
+export function useSwipeRowGesture(
+  actionCount: number
+): SwipeRowPositionModel & {
   handlePointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void
   handleClickCapture: (event: MouseEvent<HTMLDivElement>) => void
   resetSwipeFlag: () => void
 } {
-  const { containerRef, isOpen, settle, translateX, revealClip } =
-    useSwipeRowOffset(actionCount)
   const actionsWidth = swipeRowActionsWidth(actionCount)
-  const gestureRef = useRef<SwipeGesture | null>(null)
+  const { containerRef, isOpen, settle, translateX, revealClip } =
+    useSwipeRowPosition(actionsWidth)
   const pointerCleanupRef = useRef<(() => void) | null>(null)
   const didSwipeRef = useRef(false)
   const stopTracking = useCallback(() => {
@@ -175,40 +199,33 @@ export function useSwipeRowGesture(actionCount: number): SwipeRowOffsetModel & {
   useEffect(() => stopTracking, [stopTracking])
 
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>): void {
-    if (event.button !== 0 || gestureRef.current) {
+    if (event.button !== 0 || pointerCleanupRef.current) {
       return
     }
-    if (containerRef.current?.closest("[data-tab-swipe]")) {
+    if (containerRef.current?.closest(TAB_SWIPE_SELECTOR)) {
       return
     }
     const startOffset = isOpen ? -actionsWidth : 0
-    const gesture: SwipeGesture = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      baseX: startOffset,
-      currentX: startOffset,
-      lastX: event.clientX,
-      lastTime: event.timeStamp,
-      velocityX: 0,
-      axis: "pending",
-      actionCount,
-    }
-    gestureRef.current = gesture
     pointerCleanupRef.current = trackSwipeRowPointer({
-      gesture,
+      start: {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        baseX: startOffset,
+        actionCount,
+        startedAt: event.timeStamp,
+      },
       onSwipeStart: () => {
         didSwipeRef.current = true
       },
       onOffset: (offsetX) => translateX.set(offsetX),
-      onFinish: (finished, releasedAt) => {
+      onFinish: (finished) => {
         stopTracking()
-        gestureRef.current = null
         if (finished.axis !== "swipe") {
           return
         }
         const stale =
-          releasedAt - finished.lastTime > SWIPE_ROW_VELOCITY_STALE_MS
+          finished.releasedAt - finished.lastTime > SWIPE_ROW_VELOCITY_STALE_MS
         settle(
           shouldOpenSwipeRow({
             offsetX: finished.currentX,
@@ -221,7 +238,6 @@ export function useSwipeRowGesture(actionCount: number): SwipeRowOffsetModel & {
       },
       onCancel: (cancelled) => {
         stopTracking()
-        gestureRef.current = null
         if (cancelled.axis !== "swipe") {
           return
         }

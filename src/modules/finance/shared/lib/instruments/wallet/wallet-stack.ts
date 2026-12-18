@@ -81,6 +81,27 @@ export const WALLET_DECK_GUTTER_PX = 16
 /** The dragged card rises above the rest while the finger holds it. */
 export const WALLET_DRAGGING_Z_INDEX = 80
 
+const WALLET_SPRING_STIFFNESS = 320
+const WALLET_SPRING_DAMPING = 30
+const WALLET_SPRING_BOUNCE_DAMPING = 17
+
+type WalletSpringTransition = {
+  readonly type: "spring"
+  readonly stiffness: number
+  readonly damping: number
+}
+
+/** El asentamiento de las cards y el arrastre comparten la misma física. */
+export function walletSpringTransition(
+  bouncing: boolean
+): WalletSpringTransition {
+  return {
+    type: "spring",
+    stiffness: WALLET_SPRING_STIFFNESS,
+    damping: bouncing ? WALLET_SPRING_BOUNCE_DAMPING : WALLET_SPRING_DAMPING,
+  }
+}
+
 type WalletStackHeightInput = {
   /** Alto de la tarjeta sin rotar. */
   cardHeightPx: number

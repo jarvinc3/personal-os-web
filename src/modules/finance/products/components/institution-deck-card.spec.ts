@@ -3,6 +3,7 @@ import { describe, it } from "node:test"
 
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
+import { motionValue } from "framer-motion"
 import { PencilIcon } from "lucide-react"
 
 import { InstitutionDeckCard } from "@/src/modules/finance/products/components/institution-deck-card"
@@ -50,6 +51,7 @@ function renderCard(rowActions?: readonly RowContextAction[]): string {
       prefersReducedMotion: true,
       isTransitionPending: false,
       isDragging: false,
+      dragOffset: motionValue(0),
       rowActions,
     })
   )

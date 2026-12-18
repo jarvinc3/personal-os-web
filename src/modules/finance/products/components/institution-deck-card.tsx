@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useMotionValue, type MotionValue } from "framer-motion"
+import { motion, type MotionValue } from "framer-motion"
 import type { PointerEvent as ReactPointerEvent } from "react"
 
 import { InstitutionWalletCard } from "@/src/modules/finance/products/components/institution-wallet-card"
@@ -8,12 +8,12 @@ import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institu
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { InstitutionStackItem } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import {
-  WALLET_DRAGGING_Z_INDEX,
   walletCardMotion,
+  walletSpringTransition,
+  WALLET_DRAGGING_Z_INDEX,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
 import { RowContextMenu } from "@/src/shared/components/lists/row-context-menu"
 import type { RowContextAction } from "@/src/shared/components/lists/row-context-menu"
-import { cn } from "@/src/shared/lib/utils"
 
 type InstitutionDeckCardProps = {
   item: InstitutionStackItem
@@ -27,7 +27,7 @@ type InstitutionDeckCardProps = {
   prefersReducedMotion: boolean
   isTransitionPending: boolean
   isDragging: boolean
-  dragOffset?: MotionValue<number>
+  dragOffset: MotionValue<number>
   onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPress?: () => void
   rowActions?: readonly RowContextAction[]
@@ -50,7 +50,6 @@ export function InstitutionDeckCard({
   onPress,
   rowActions,
 }: InstitutionDeckCardProps) {
-  const fallbackDragOffset = useMotionValue(0)
   const cardMotion = walletCardMotion({
     deployed,
     index,
@@ -84,11 +83,7 @@ export function InstitutionDeckCard({
       transition={
         prefersReducedMotion
           ? { duration: 0 }
-          : {
-              type: "spring",
-              stiffness: 320,
-              damping: bouncing ? 17 : 30,
-            }
+          : walletSpringTransition(bouncing)
       }
       style={{
         transformOrigin: "bottom center",
@@ -97,9 +92,8 @@ export function InstitutionDeckCard({
     >
       <motion.div
         data-institution-card-drag=""
-        style={{ x: dragOffset ?? fallbackDragOffset }}
+        style={{ x: dragOffset }}
         onPointerDown={onPointerDown}
-        className={cn(isFront && "touch-pan-y")}
       >
         {rowActions ? (
           <RowContextMenu actions={rowActions} className="rounded-3xl">

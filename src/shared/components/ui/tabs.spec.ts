@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import { TAB_SWIPE_ATTRIBUTE } from "@/src/shared/lib/interaction/tab-swipe"
 import { Tabs } from "./tabs"
 
 function renderTabs(
@@ -23,7 +24,7 @@ describe("Tabs", () => {
       onPointerUp: () => {},
     })
 
-    assert.match(html, /data-tab-swipe=""/)
+    assert.match(html, new RegExp(`${TAB_SWIPE_ATTRIBUTE}=""`))
   })
 
   it("no marca pestañas sin swipe ni las verticales", () => {
@@ -35,7 +36,7 @@ describe("Tabs", () => {
       onPointerUp: () => {},
     })
 
-    assert.doesNotMatch(withoutSwipe, /data-tab-swipe/)
-    assert.doesNotMatch(vertical, /data-tab-swipe/)
+    assert.doesNotMatch(withoutSwipe, new RegExp(TAB_SWIPE_ATTRIBUTE))
+    assert.doesNotMatch(vertical, new RegExp(TAB_SWIPE_ATTRIBUTE))
   })
 })

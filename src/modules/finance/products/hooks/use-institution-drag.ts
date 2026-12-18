@@ -23,63 +23,67 @@ import {
   walletGestureDelta,
   type WalletDragAxisDecision,
 } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-gesture"
+import { walletSpringTransition } from "@/src/modules/finance/shared/lib/instruments/wallet/wallet-stack"
 
-const WALLET_SPRING_STIFFNESS = 320
-const WALLET_SPRING_DAMPING = 30
-const WALLET_SPRING_BOUNCE_DAMPING = 17
-
-type DragGesture = {
+type WalletDragStart = {
   pointerId: number
   startX: number
   startY: number
+}
+
+type WalletDragOutcome = {
   axis: WalletDragAxisDecision
+  offsetX: number
 }
 
 type PointerSessionInput = {
-  gesture: DragGesture
-  onSwipeStart: () => void
+  start: WalletDragStart
+  onDragStart: () => void
   onOffset: (offsetX: number) => void
-  onFinish: (gesture: DragGesture, offsetX: number) => void
+  onFinish: (outcome: WalletDragOutcome) => void
 }
 
 function trackWalletDragPointer({
-  gesture,
-  onSwipeStart,
+  start,
+  onDragStart,
   onOffset,
   onFinish,
 }: PointerSessionInput): () => void {
+  let axis: WalletDragAxisDecision = "pending"
+
   const move = (event: PointerEvent): void => {
-    if (event.pointerId !== gesture.pointerId || gesture.axis === "reject") {
+    if (event.pointerId !== start.pointerId || axis === "reject") {
       return
     }
-    if (gesture.axis === "pending") {
+    if (axis === "pending") {
       const decision = resolveWalletDragAxis(
-        event.clientX - gesture.startX,
-        event.clientY - gesture.startY
+        event.clientX - start.startX,
+        event.clientY - start.startY
       )
       if (decision === "pending") {
         return
       }
-      gesture.axis = decision
+      axis = decision
       if (decision === "reject") {
         return
       }
-      onSwipeStart()
+      onDragStart()
     }
-    onOffset(clampWalletDragOffset(event.clientX - gesture.startX))
+    onOffset(clampWalletDragOffset(event.clientX - start.startX))
   }
   const up = (event: PointerEvent): void => {
-    if (event.pointerId !== gesture.pointerId) {
+    if (event.pointerId !== start.pointerId) {
       return
     }
-    if (gesture.axis === "drag") {
-      onOffset(clampWalletDragOffset(event.clientX - gesture.startX))
+    const offsetX = event.clientX - start.startX
+    if (axis === "drag") {
+      onOffset(clampWalletDragOffset(offsetX))
     }
-    onFinish(gesture, event.clientX - gesture.startX)
+    onFinish({ axis, offsetX })
   }
   const cancel = (event: PointerEvent): void => {
-    if (event.pointerId === gesture.pointerId) {
-      onFinish(gesture, 0)
+    if (event.pointerId === start.pointerId) {
+      onFinish({ axis, offsetX: 0 })
     }
   }
   window.addEventListener("pointermove", move)
@@ -117,7 +121,6 @@ export function useInstitutionDrag({
   const [isDragging, setIsDragging] = useState(false)
   const reduceMotion = useReducedMotion() === true
   const dragOffset = useMotionValue(0)
-  const gestureRef = useRef<DragGesture | null>(null)
   const pointerCleanupRef = useRef<(() => void) | null>(null)
   const suppressClickRef = useRef(false)
 
@@ -133,13 +136,7 @@ export function useInstitutionDrag({
       const delta = walletGestureDelta(classifyWalletGesture(offsetX))
       const transition: Transition = reduceMotion
         ? { duration: 0 }
-        : {
-            type: "spring",
-            stiffness: WALLET_SPRING_STIFFNESS,
-            damping: bouncing
-              ? WALLET_SPRING_BOUNCE_DAMPING
-              : WALLET_SPRING_DAMPING,
-          }
+        : walletSpringTransition(bouncing)
       void animate(dragOffset, 0, transition)
       if (delta !== 0) {
         onCycle(delta)
@@ -149,33 +146,29 @@ export function useInstitutionDrag({
   )
 
   const finishGesture = useCallback(
-    (gesture: DragGesture, offsetX: number) => {
+    (outcome: WalletDragOutcome) => {
       stopTracking()
-      gestureRef.current = null
       setIsDragging(false)
-      if (gesture.axis !== "drag") {
+      if (outcome.axis !== "drag") {
         return
       }
-      settleDrag(offsetX)
+      settleDrag(outcome.offsetX)
     },
     [settleDrag, stopTracking]
   )
 
   const startDrag = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (event.button !== 0 || gestureRef.current) {
+      if (event.button !== 0 || pointerCleanupRef.current) {
         return
       }
-      const gesture: DragGesture = {
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        axis: "pending",
-      }
-      gestureRef.current = gesture
       pointerCleanupRef.current = trackWalletDragPointer({
-        gesture,
-        onSwipeStart: () => {
+        start: {
+          pointerId: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+        },
+        onDragStart: () => {
           suppressClickRef.current = true
           setIsDragging(true)
           dragOffset.stop()
