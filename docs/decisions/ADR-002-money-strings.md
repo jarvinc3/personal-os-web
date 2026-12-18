@@ -1,7 +1,7 @@
 # ADR-002: Formato money en Finance UI
 
 - Estado: `accepted`
-- Origen: `docs/superpowers/specs/2026-09-11-finance-money-format-design.md` (aplicación verificada en `lib/money.ts`)
+- Origen: decisión de producto aplicada en `src/modules/finance/shared/lib/money/money.ts`
 
 ## Decisión
 

@@ -1,6 +1,6 @@
 # AI — reglas de cliente
 
-> **Histórico.** Reglas del chat retirado en AI-0; se conservan como referencia para AI-9.
+> **Histórico.** Reglas del chat retirado en AI-0; no describen el overlay vigente de Intelligence.
 
 | ID          | Condición                                                    | Resultado                                                      | Evidencia              |
 | ----------- | ------------------------------------------------------------ | -------------------------------------------------------------- | ---------------------- |

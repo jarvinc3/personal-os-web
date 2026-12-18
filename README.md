@@ -24,19 +24,20 @@
 
 Personal OS reúne en una sola cuenta las áreas de tu vida que suelen vivir en hojas de cálculo y apps sueltas. Este repositorio es el cliente web: la interfaz que abre la persona. La API y el dominio viven en [personal-os-back](https://github.com/jarvinc3/personal-os-back).
 
-La app principal es **Finanzas**, pensada para cuentas en pesos dominicanos y dólares en bancos como Popular, BHD, Banreservas, Qik y APAP. Agenda, Proyectos y Salud se activan y configuran desde Ajustes; sus pantallas de uso todavía no están en este cliente.
+La app principal es **Finanzas**, pensada para cuentas en pesos dominicanos y dólares en bancos como Popular, BHD, Banreservas, Qik y APAP. Agenda, Proyectos y Salud se activan y configuran desde Ajustes; sus rutas `/agenda`, `/projects` y `/health` muestran el aviso de que están en camino y enlazan a su configuración.
 
 ## Apps y funciones
 
-| App            | Qué hace                                                                                                                                                                                                        | Rutas            |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| Finanzas       | Instituciones, cuentas, tarjetas, movimientos, transferencias, estados de cuenta, presupuestos, metas de ahorro, préstamos, cobros, suscripciones, importación de extractos, comercios, analítica y patrimonio. | `/finance/*`     |
-| Inteligencia   | Vista privada del correo de Gmail conectado, detalle de cada mensaje con su contenido crudo, saneado y canónico, y consentimiento para contribuir al conocimiento global.                                       | `/intelligence`  |
-| Notificaciones | Bandeja dentro de la app, push del navegador y avisos en tiempo real.                                                                                                                                           | `/notifications` |
-| Keep Awake     | Mantiene la pantalla despierta durante una sesión, con recordatorios y ventana flotante.                                                                                                                        | `/keep-awake`    |
-| Inicio         | Entrada después del login con accesos a tus apps.                                                                                                                                                               | `/home`          |
-| Ajustes        | Perfil, apariencia, apps activas, finanzas, agenda, proyectos, salud, privacidad, notificaciones, región y borrado de datos.                                                                                    | `/settings/*`    |
-| Ayuda          | Guías, preguntas frecuentes y glosario de la app.                                                                                                                                                               | `/help/*`        |
+| App                                   | Qué hace                                                                                                                                                                                                        | Rutas                             |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Finanzas                              | Instituciones, cuentas, tarjetas, movimientos, transferencias, estados de cuenta, presupuestos, metas de ahorro, préstamos, cobros, suscripciones, importación de extractos, comercios, analítica y patrimonio. | `/finance/*`                      |
+| Inteligencia                          | Correo de Gmail conectado, revisión con verificación humana, conocimiento, roles, análisis, memorias, actividad y overlay global del agente con chat y acciones confirmables.                                   | `/intelligence`                   |
+| Notificaciones                        | Bandeja dentro de la app, push del navegador y avisos en tiempo real.                                                                                                                                           | `/notifications`                  |
+| Keep Awake                            | Mantiene la pantalla despierta durante una sesión, con recordatorios y ventana flotante.                                                                                                                        | `/keep-awake`                     |
+| Inicio                                | Entrada después del login con accesos a tus apps.                                                                                                                                                               | `/home`                           |
+| Ajustes                               | Perfil, apariencia, apps activas, finanzas, agenda, proyectos, salud, privacidad, notificaciones, región y borrado de datos.                                                                                    | `/settings/*`                     |
+| Ayuda                                 | Guías, preguntas frecuentes y glosario de la app.                                                                                                                                                               | `/help/*`                         |
+| Agenda, Proyectos y Salud (en camino) | Se activan y configuran desde Ajustes; sus rutas muestran el aviso de que la app está en camino y enlazan a su configuración.                                                                                   | `/agenda`, `/projects`, `/health` |
 
 ## Stack
 
@@ -63,16 +64,19 @@ El cliente queda en `http://localhost:3000`. `pnpm dev` inyecta las variables de
 
 ## Scripts
 
-| Script               | Qué hace                                                       |
-| -------------------- | -------------------------------------------------------------- |
-| `pnpm dev`           | Next en desarrollo con Turbopack e Infisical (`local`, `/web`) |
-| `pnpm build`         | Build de producción                                            |
-| `pnpm start`         | Sirve el build de producción                                   |
-| `pnpm lint`          | ESLint                                                         |
-| `pnpm format:check`  | Prettier sobre `ts`, `tsx` y `md`                              |
-| `pnpm typecheck`     | `tsc --noEmit`                                                 |
-| `pnpm test`          | Pruebas de reglas con `node --test`                            |
-| `pnpm test:coverage` | Las mismas pruebas con umbral de cobertura                     |
+| Script                    | Qué hace                                                          |
+| ------------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`                | Next en desarrollo con Turbopack e Infisical (`local`, `/web`)    |
+| `pnpm build`              | Build de producción                                               |
+| `pnpm start`              | Sirve el build de producción                                      |
+| `pnpm lint`               | ESLint y `scripts/check-structure.mjs`                            |
+| `pnpm format:check`       | Prettier sobre `ts`, `tsx` y `md`                                 |
+| `pnpm typecheck`          | Genera tipos del contrato (`api:generate`) y corre `tsc --noEmit` |
+| `pnpm api:contract`       | Sincroniza `openapi/swagger-spec.json` desde el back              |
+| `pnpm api:contract:check` | Falla si la copia versionada del contrato difiere del back        |
+| `pnpm api:generate`       | Regenera `src/config/api-contract/api-schema.ts`                  |
+| `pnpm test`               | Pruebas de reglas con `node --test`                               |
+| `pnpm test:coverage`      | Las mismas pruebas con umbral de cobertura                        |
 
 ## Arquitectura
 

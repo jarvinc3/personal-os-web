@@ -120,10 +120,6 @@ No hay excepción por tamaño ni por tipo: un cambio de documentación también 
 
 ## Changelog y versión
 
-Excepción aprobada para AI-0 y sus PRs: usa `0.100.0` unreleased hasta que el
-owner autorice el corte final. No crees tags, releases ni deploys durante este
-trabajo; registra el avance bajo `[Unreleased]`.
-
 Toda sesión de agente cierra con un release: `CHANGELOG.md` actualizado y `version` de `package.json` subida. Antes de escribirlo, lee [docs/reference/changelog-guide.md](docs/reference/changelog-guide.md) completo; ahí están las reglas, las secciones y un ejemplo.
 
 La versión sigue **estrictamente** [docs/versionado.md](docs/versionado.md): beta `0.MINOR.PATCH`, nunca bajar de versión, `1.0.0` solo cuando el usuario lo decida y los hitos de módulo como nombre de release.
@@ -144,13 +140,13 @@ Sentry corre en cliente, servidor y edge (`instrumentation*.ts`, `sentry.*.confi
 
 ## CI
 
-`.github/workflows/ci.yml` corre en `develop`: typecheck, lint, format, tests y build.
+`.github/workflows/ci.yml` corre en PRs y pushes a `develop`, `main` y `master`: typecheck, lint, format, tests con cobertura, build, comparación del contrato OpenAPI y audit de producción no bloqueante.
 
 ## Checklist al cambiar comportamiento
 
 - [ ] Actualizar el documento dueño (capacidad, contrato UI o arquitectura).
 - [ ] Enlazar al backend cuando el contrato sea de dominio/API; no copiar tablas Prisma.
-- [ ] `agenda` / `projects` / `health` solo tienen sheets en Settings hasta que existan rutas en `app/`.
+- [ ] `agenda` / `projects` / `health` tienen ruta en `app/` con el aviso «en camino» y su configuración en Settings; todavía no tienen pantallas de producto.
 - [ ] Keep Awake es client-only: no inventar endpoints.
 - [ ] Si tocaste UI, leíste [`.cursor/rules/`](.cursor/rules) y cumples cada regla.
 - [ ] Si cambiaste código, leíste [CODING_GUIDELINES.md](CODING_GUIDELINES.md) y el cambio cumple sus límites, su tipado, sus reglas de componentes y sus reglas de accesibilidad.
@@ -165,7 +161,7 @@ Un solo app Next.js. Sin packages por feature y sin capas `presentation` / `appl
 
 ```text
 app/                 # rutas delgadas: Suspense + screen del módulo por ruta directa
-src/modules/         # auth, settings, notifications, ai, finance, keep-awake, home
+src/modules/         # agenda, architecture, auth, finance, galleries, health, help, home, intelligence, keep-awake, notifications, projects, settings
 src/shared/          # chrome, rutas, api-endpoints, primitivos de UI; no importa features
 src/providers/
 src/config/          # api-client, supabase
@@ -207,7 +203,7 @@ El cuerpo declara el header con `usePageHeader`. El layout no vuelve a inferir �
 
 ### Capabilities (solo Finanzas)
 
-Cada capability tiene sus components, hooks, reglas, types y screens. La screen de un detalle vive en su capability, no en un cajón `pages/` ni como `*-view.tsx` suelto bajo `components/`: cuentas, tarjetas, catálogo, movimientos, planificación, préstamos, cobros, metas de ahorro, presupuestos, sync, dashboard. Cada capability exporta su API en su `index.ts`; otra capability la importa solo desde ahí. Un símbolo agnóstico (dinero, error, tipos, primitivas de formulario) vive en `finance/shared/`, no en `src/shared/`. Auth, settings, notifications, ai, keep-awake y home no se parten en capabilities.
+Cada capability tiene sus components, hooks, reglas, types y screens. La screen de un detalle vive en su capability, no en un cajón `pages/` ni como `*-view.tsx` suelto bajo `components/`: cuentas, presupuestos, tarjetas, catálogo, dashboard, importaciones por revisar, instituciones, integridad, préstamos, comercios, planificación, propuestas de producto, productos, cobros, conciliación, papelera, metas de ahorro, ajustes, estados de cuenta, suscripciones, movimientos y patrimonio. Cada capability exporta su API en su `index.ts`; otra capability la importa solo desde ahí. Un símbolo agnóstico (dinero, error, tipos, primitivas de formulario) vive en `finance/shared/`, no en `src/shared/`. Auth, settings, notifications, intelligence, agenda, health, projects, home, help, galleries y keep-awake no se parten en capabilities.
 
 ### Frontera
 

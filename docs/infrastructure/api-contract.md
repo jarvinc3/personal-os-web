@@ -29,7 +29,7 @@ Para actualizar el contrato: `pnpm api:contract && pnpm api:generate`, revisá e
 El job `contract` corre en cada PR y en cada push a `develop`. Clona `personal-os-back` en `develop` (el repo es público, así que el checkout usa el `GITHUB_TOKEN` por defecto y no necesita un secreto propio), lee su `swagger-spec.json` y ejecuta `pnpm api:contract:check`. Si la copia versionada no coincide, el job falla y lista las diferencias, por ejemplo:
 
 ```text
-ruta solo en la copia versionada: /api/ai/chat
+ruta solo en la copia versionada: /api/ejemplo/ruta-retirada
 operación cambió en el back: GET /api/intelligence/messages
 esquema cambió en el back: BudgetDto
 ```
@@ -64,7 +64,7 @@ El contrato ya publica `clientMessageId`, `stream` y el tipo de entidad `institu
 
 ## Cobertura del contrato
 
-En la copia actual del contrato (190 rutas y 310 schemas) 231 de las 242 respuestas 2xx traen schema. La copia coincide hoy con el `swagger-spec.json` del back y el gate de deriva la mantiene así: regenerarla dejó de ser un pendiente manual. Las señales de correo de AI-7 se leen con los tipos generados (`components["schemas"]["AiSignalResponseDto"]`) y el resto de Inteligencia ya usa un alias de `components["schemas"]` para cada tipo del módulo. Las respuestas que el contrato todavía no describe siguen a mano hasta que el back publique los schemas ([personal-os-back#263](https://github.com/jarvinc3/personal-os-back/issues/263)).
+En la copia actual del contrato (193 rutas y 321 schemas) 235 de las 246 respuestas 2xx traen schema. La copia coincide hoy con el `swagger-spec.json` del back y el gate de deriva la mantiene así: regenerarla dejó de ser un pendiente manual. Las señales de correo de AI-7 se leen con los tipos generados (`components["schemas"]["AiSignalResponseDto"]`) y el resto de Inteligencia ya usa un alias de `components["schemas"]` para cada tipo del módulo. Las respuestas que el contrato todavía no describe siguen a mano hasta que el back publique los schemas ([personal-os-back#263](https://github.com/jarvinc3/personal-os-back/issues/263)).
 
 ## Pruebas
 

@@ -8,19 +8,19 @@ Contexto: bancos dominicanos (BHD, Popular, Qik), moneda principal DOP (RD$).
 
 ## Modelo
 
-| Entidad                               | Qué es                                   | Reglas clave                                                                                                                               |
-| ------------------------------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Institución                           | Banco o entidad emisora                  | Borrarla da 409 si tiene dependientes (`details.dependents`). La de sistema "Efectivo" (`isSystem`) no se edita, archiva ni borra          |
-| Cuenta                                | CHECKING, SAVINGS, INVESTMENT o CASH     | Todas exigen institución. Las de efectivo viven en la institución de sistema, una por moneda. Se archiva con `isActive:false`, no se borra |
-| Tarjeta                               | Crédito o débito                         | La de crédito tiene límite, disponible, día de corte y de pago. La de débito suma a su cuenta                                              |
-| Movimiento (`FinTransaction`)         | CREDIT, DEBIT, ADJUSTMENT, CARD_PAYMENT  | Estados `PENDING`, `CONFIRMED`, `REVERSED`, `CANCELLED`                                                                                    |
-| Transferencia                         | Dos patas con el mismo `transferGroupId` | Atómica. El destino es solo una cuenta. Comisión opcional (`legs`). La lista muestra una sola fila                                         |
-| Corte de tarjeta (`FinCardStatement`) | Ciclo de facturación                     | Abierto, `STATEMENT_CLOSED`, pagado o vencido. Se carga a mano o se importa del PDF del banco                                              |
-| Préstamo                              | Capital, tasa, plazo y cuotas            | La cuota resta solo capital del saldo. Admite abonos a capital (reducir plazo o cuota)                                                     |
-| Cobro (cuenta por cobrar)             | Dinero que te deben                      | Pagos parciales, excedente (`excessHandling`) y castigo (write-off)                                                                        |
-| Meta de ahorro                        | Objetivo ligado a una cuenta             | Los aportes no crean `DEBIT`. Expone `freeBalance` (disponible libre de la cuenta)                                                         |
-| Presupuesto                           | Límite por periodo                       | Multicategoría, rollover y recurrencia (scheduler). El periodo arranca el `monthStartDay`                                                  |
-| Correo de banco (`FinEmailMessage`)   | Correo leído de Gmail                    | Idempotente por huella (`source_id, fingerprint`)                                                                                          |
+| Entidad                               | Qué es                                                                                                                   | Reglas clave                                                                                                                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Institución                           | Banco o entidad emisora                                                                                                  | Archivar con cuentas, tarjetas o préstamos activos da 409 (`details.dependents`); eliminar manda a la papelera con snapshot. La de sistema "Efectivo" (`isSystem`) no se edita, archiva ni borra |
+| Cuenta                                | CHECKING, SAVINGS, INVESTMENT o CASH                                                                                     | Todas exigen institución. Las de efectivo viven en la institución de sistema, una por moneda. Se archiva con `isActive:false` o se elimina a la papelera (`DELETE`, con restauración)            |
+| Tarjeta                               | Crédito o débito                                                                                                         | La de crédito tiene límite, disponible, día de corte y de pago. La de débito suma a su cuenta                                                                                                    |
+| Movimiento (`FinTransaction`)         | CREDIT, DEBIT, ADJUSTMENT, CARD_PAYMENT                                                                                  | Estados `PENDING`, `CONFIRMED`, `REVERSED`, `CANCELLED`                                                                                                                                          |
+| Transferencia                         | Dos patas con el mismo `transferGroupId`                                                                                 | Atómica. El destino es solo una cuenta. Comisión opcional (`legs`). La lista muestra una sola fila                                                                                               |
+| Corte de tarjeta (`FinCardStatement`) | Ciclo de facturación                                                                                                     | Estados `OPEN`, `CLOSED`, `PARTIAL`, `MINIMUM_PAID`, `PAID`, `OVERDUE`. Se cierra automático, se carga a mano o se importa del PDF del banco                                                     |
+| Préstamo                              | Capital, tasa, plazo y cuotas                                                                                            | La cuota resta solo capital del saldo. Admite abonos a capital (reducir plazo o cuota)                                                                                                           |
+| Cobro (cuenta por cobrar)             | Dinero que te deben                                                                                                      | Pagos parciales, excedente (`excessHandling`) y castigo (write-off)                                                                                                                              |
+| Meta de ahorro                        | Objetivo ligado a una cuenta                                                                                             | Los aportes no crean `DEBIT`. Expone `freeBalance` (disponible libre de la cuenta)                                                                                                               |
+| Presupuesto                           | Límite por periodo                                                                                                       | Multicategoría, rollover y recurrencia (scheduler). El periodo arranca el `monthStartDay`                                                                                                        |
+| Correo y señal (Intelligence)         | Correo guardado en `AiEmailMessage` con su clasificación; `FinSignalImport` guarda la señal que Finance importa o revisa | Idempotencia por señal; el contrato de correo vive en `personal-os-back/docs/modules/intelligence/`.                                                                                             |
 
 ## Estados y edición
 
@@ -42,7 +42,7 @@ Desde el detalle del movimiento, "Vincular" (`link-transaction-sheet.tsx`) lo as
 
 ### Efectivo
 
-Cada usuario tiene una institución de sistema "Efectivo" (`type: cash`, `isSystem`) con una cuenta por moneda; se crea sola (alta de usuario, listado o migración `20261021110000_fin_cash_institution`) y no se edita, archiva ni borra. Productos la muestra como una tarjeta con icono de efectivo y el total convertido a la moneda base (`cash.totalBase`); si falta una tasa, marca "Balance incompleto" y el detalle sigue mostrando cada moneda sin convertir. Al abrirla: el bloque Saldo del header lista cada moneda sin un contenedor aparte, el menú ⋮ solo ofrece **Nueva cuenta** (sin editar, archivar ni borrar la institución) y las pestañas son **Cuentas** y **Préstamos**. La pestaña Préstamos es solo lectura: muestra los préstamos sin institución bancaria (`institutionId: null`) y deja de listar uno en cuanto se liga a un banco. La cuenta de la moneda base no se borra (se desactiva) y solo se sugiere el nombre "Efectivo <moneda>" al introducir una moneda que aún no tiene cuenta. Mover dinero entre cuentas de efectivo es una transferencia normal.
+Cada usuario tiene una institución de sistema "Efectivo" (`type: cash`, `isSystem`) con una cuenta por moneda; se crea sola (alta de usuario o listado) y no se edita, archiva ni borra. Productos la muestra como una tarjeta con icono de efectivo y el total convertido a la moneda base (`cash.totalBase`); si falta una tasa, marca "Balance incompleto" y el detalle sigue mostrando cada moneda sin convertir. Al abrirla: el bloque Saldo del header lista cada moneda sin un contenedor aparte, el menú ⋮ solo ofrece **Nueva cuenta** (sin editar, archivar ni borrar la institución) y las pestañas son **Cuentas** y **Préstamos**. La pestaña Préstamos es solo lectura: muestra los préstamos sin institución bancaria (`institutionId: null`) y deja de listar uno en cuanto se liga a un banco. La cuenta de la moneda base no se borra (se desactiva) y solo se sugiere el nombre "Efectivo <moneda>" al introducir una moneda que aún no tiene cuenta. Mover dinero entre cuentas de efectivo es una transferencia normal.
 
 ### Tarjetas de crédito
 
@@ -91,46 +91,41 @@ La diferencia con el banco sigue siendo cosa de la conciliación ([09](../../arc
 
 Asistente de alta con tabla de amortización previa (`amortization-plan.ts`, `amortization-sheet.tsx`). En el detalle: pagar la siguiente cuota con su desglose (capital, interés, seguro: `insurance_amount`), hoja de cuota (`installment-detail-sheet.tsx`) y abono a capital con vista previa (`loans/:id/prepayments/preview`).
 
-### Ingesta de correo de bancos
+### Correo de bancos e importación
 
-1. El usuario conecta Gmail (OAuth, `gmail.readonly`) en `/finance/sync` y vincula cada remitente a una institución. Al volver del OAuth, el sheet `oauth-gmail-result` ofrece un paso de sincronización: enciende lo automático (`emailSync.automatic`), elige el horario (chips: cada 15 min, cada hora, cada 6 h u horas fijas con pasos de 5 min), el modo de importación (`DIRECT` o `PENDING`) y, si ya hay instituciones ligadas, "Sincronizar ahora". Se guarda con la misma configuración de módulo y se refleja en Ajustes → Finanzas. Si `emailSync.automatic` ya estaba encendido, el paso muestra el resumen con "Cambiar".
-2. `gmail-auto-sync.scheduler.ts` corre según `emailSync.schedule` (intervalo mínimo de 15 min u horas fijas) si `emailSync.automatic` está activo. También hay sincronización manual.
-3. Un extractor LLM convierte cada correo en movimiento. Dedupe: huella única, referencia, confirmación repetida y reversa existente. Los posibles duplicados se resuelven con "Unir" o "No es duplicado".
-4. `emailSync.mode`: `DIRECT` confirma lo importado; `PENDING` lo deja por confirmar.
-5. Sin cuenta o tarjeta destino, o sin monto, el correo queda en pendientes. Tools: `list_pending_emails`, `assign_pending_email`, `retry_pending_email` y `complete_pending_email_amount`.
-6. Nómina de Popular (depósito a la cuenta 3447): se reconoce aunque el correo no traiga monto. Se propone el monto de `fixedIncome`.
+La conexión de Gmail, su sincronización y la clasificación viven en Inteligencia (`/intelligence`, documentación en [../intelligence/README.md](../intelligence/README.md)). Finance ya no tiene OAuth ni endpoints `email-sync`: consume señales (`FinanceSignalConsumer`) y resuelve los imports en revisión en `/finance/imports/review` (`GET /finance/imports/review`, `POST /finance/imports/review/:id/resolve`).
 
-Los correos de ejemplo por banco están en `personal-os-back/packages/finance/test/fixtures/bank-emails/{bhd,popular,qik}/`.
+Las propuestas de cuentas y tarjetas detectadas en correos guardados se aprueban en `/finance/products/email-proposals`. Los correos de ejemplo por banco están en `personal-os-back/packages/finance/test/fixtures/bank-emails/{bhd,popular,qik}/`.
 
 ### Configuración del módulo (Ajustes → Finanzas)
 
 `finance-module-settings-form.tsx`, tipos en `src/modules/settings/types/module-config.types.ts`:
 
-| Clave                         | Uso                                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `amountEntry`                 | Teclado o calculadora al abrir un monto                                                                   |
-| `fixedIncome`                 | Sueldo: monto, `BIWEEKLY`/`MONTHLY`, días de pago y cuenta. Se usa como sugerencia en la nómina sin monto |
-| `defaultAccountId`            | Cuenta propuesta en gastos y transferencias                                                               |
-| `monthStartDay`               | Día 1-28 en que arranca el mes financiero (presupuestos y totales)                                        |
-| `reminders.cardDueDaysBefore` | Aviso antes del vencimiento de tarjeta                                                                    |
-| `notifications.*`             | Alertas de presupuesto, movimiento detectado, reporte mensual, etc.                                       |
-| `emailSync.*`                 | `enabled`, `automatic`, `autoCategorize`, `mode` y `schedule`                                             |
+| Clave                                | Uso                                                                                                       |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `baseCurrency` / `trackedCurrencies` | Moneda principal y monedas seguidas del usuario                                                           |
+| `weekStartsOn` / `dashboardPeriod`   | Inicio de semana y periodo del panel                                                                      |
+| `display.*`                          | `showCents` y `compactNumbers`                                                                            |
+| `amountEntry`                        | Teclado o calculadora al abrir un monto                                                                   |
+| `fixedIncome`                        | Sueldo: monto, `BIWEEKLY`/`MONTHLY`, días de pago y cuenta. Se usa como sugerencia en la nómina sin monto |
+| `defaultAccountId`                   | Cuenta propuesta en gastos y transferencias                                                               |
+| `monthStartDay`                      | Día 1-28 en que arranca el mes financiero (presupuestos y totales)                                        |
+| `reminders.cardDueDaysBefore`        | Aviso antes del vencimiento de tarjeta                                                                    |
+| `subscriptions.*`                    | `reminderDaysBefore` y `groupBy` del gestor de suscripciones                                              |
+| `reports.weeklySummaryDay`           | Día de envío del resumen semanal                                                                          |
+| `notifications.*`                    | Alertas de presupuesto, movimiento detectado, reporte semanal/mensual, suscripciones, integridad, etc.    |
 
 ## Agente de IA
 
-> **Histórico.** El chat, sus bloques y el contexto de entidad se retiraron de la web en AI-0. Las tools y los contratos del back siguen vigentes y se conservan como referencia para AI-9.
+El chat del agente vive en el overlay global (`?sheet=agent-chat`) del módulo de Inteligencia. Comportamiento de UI, streaming, acciones y preguntas: [../intelligence/agent-overlay.md](../intelligence/agent-overlay.md). El contrato de las capacidades `moduleSlug=finance` vive en `personal-os-back/docs/modules/finance/contracts/finance-tools.md`.
 
-36 tools de finanzas, filtradas por `moduleSlug`. El chat usaba SSE con `clientMessageId` idempotente. Los bloques del chat retirado (`ChatBlock`) eran `markdown`, `action`, `transaction_card`, `transaction_list`, `budget_progress`, `loan_summary` y `chart`; la web los renderizaba en `src/modules/ai/components/blocks/` (`chart` con barras, dona y línea en `chat-chart.tsx`). Tools de comercios, recurrentes y suscripciones: `list_merchants`, `list_subscriptions` (recurrentes detectados y suscripciones gestionadas), `confirm_recurring`, `create_subscription` y `confirm_subscription_payment`. Las tools que escriben piden confirmación con la tarjeta de acción.
-
-El agente recibía además `context` (`ChatContext`: `moduleSlug`, `screen?`, `entityRef?: { type, id }`). Cada detalle de Finanzas registraba su entidad con `useRegisterChatContext` y el botón del header abría `/chat` con `entityType`, `entityId`, `entityLabel` y `screen` en la URL. Ese contexto se retiró con el chat; los contratos del back se conservan como referencia para AI-9.
-
-Cubren el contexto: movimiento (y transferencia en el mismo detalle), cuenta, tarjeta, institución, préstamo, cuota (hoja), cobro, meta de ahorro, presupuesto y corte de tarjeta (hoja). `email_message` no tiene pantalla propia y no registra chip.
+Cada detalle de Finanzas registra su entidad como contexto de invocación: movimiento (y transferencia en el mismo detalle), cuenta, tarjeta, institución, préstamo, cuota (hoja), cobro, meta de ahorro, presupuesto y corte de tarjeta (hoja). El overlay conserva el contexto en la URL (`agentContext`) y lo limpia al cerrarse; `email_message` no tiene pantalla propia y no registra chip.
 
 ## Paginación
 
-Usan cursor `{items, nextCursor, hasMore}`: transacciones, presupuestos, movimientos de un presupuesto, cortes de tarjeta, historial de instrumento, cuotas de préstamo, cobros de un cobro, aportes de una meta, correos pendientes y procesados, eliminados de la papelera y notificaciones. Todas las listas que crecen usan `useInfiniteFinanceList` + `InfiniteListSentinel`, que carga al hacer scroll y deja un botón "Cargar más" como respaldo.
+Usan cursor `{items, nextCursor, hasMore}`: transacciones, presupuestos, movimientos de un presupuesto, cortes de tarjeta, historial de instrumento, cuotas de préstamo, cobros de un cobro, aportes de una meta, eliminados de la papelera y notificaciones. Todas las listas que crecen usan `useInfiniteFinanceList` + `InfiniteListSentinel`, que carga al hacer scroll y deja un botón "Cargar más" como respaldo.
 
-Siguen devolviendo arrays los catálogos chicos (cuentas, tarjetas, instituciones, categorías, monedas), los listados de metas, préstamos y cobros, y la proyección completa de cuotas (`/loans/:id/schedule`).
+Los catálogos que se usan como lookup (cuentas, tarjetas, instituciones, préstamos, metas y cobros) se piden como páginas con `limit=100` y se toma `items`; categorías, monedas y la proyección completa de cuotas (`/loans/:id/schedule`) siguen devolviendo arrays.
 
 `/finance/recycle-bin` devuelve `{ archived, items, nextCursor, hasMore }`: los archivados van completos y los eliminados paginan por fecha.
 

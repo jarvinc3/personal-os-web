@@ -1,6 +1,6 @@
 # AI — overview
 
-> **Histórico.** Describe el chat retirado en AI-0; no hay código vigente en `src/modules/ai/` ni ruta `/chat`. Se conserva como referencia para AI-9.
+> **Histórico.** Describe el chat retirado en AI-0; no hay código vigente en `src/modules/ai/` ni ruta `/chat`. El chat actual vive en [../intelligence/agent-overlay.md](../intelligence/agent-overlay.md).
 
 ## Propósito
 
