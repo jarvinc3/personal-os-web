@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.1",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los valores compartidos de Finanzas.",
+    ],
+  },
+  {
     version: "0.114.0",
     highlights: [
       "En Comercios, el menú del detalle ahora permite eliminar un comercio: va a la papelera y, si te arrepientes, lo recuperas con Deshacer o desde la papelera. Sus movimientos conservan el nombre del comercio y vuelven a quedar enlazados al restaurarlo.",
@@ -282,15 +288,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.58.5",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
-    ],
-  },
-  {
-    version: "0.58.4",
-    highlights: [
-      "Productos, Patrimonio y la pestaña Cobros de Planificación dejan de caer en la pantalla de error cuando la respuesta del servidor viene incompleta: verás un aviso y el resto de la vista sigue funcionando.",
-      "Un cobro con un monto ilegible se marca como no disponible y ya no tumba la lista; tampoco suma a los totales.",
-      "El gastado de un presupuesto coincide siempre con la lista de gastos de su periodo.",
-      "Actualizamos la base del cliente a una versión corregida por seguridad.",
     ],
   },
 ]

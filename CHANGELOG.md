@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.134.8] - 2026-12-18
+
+### Corregido
+
+- En Productos, al deslizar la pila de instituciones solo se mueve la tarjeta de adelante; las de atrás quedan quietas y, al soltar, la de adelante pasa atrás y la siguiente queda al frente.
+- Las notificaciones y las demás listas de filas con acciones muestran cada fila como una pieza independiente, sin contenedores externos con divisores ni bordes duplicados: movimientos, cuotas, comercios al unir, conocimiento, roles y datos del agente.
+
 ## [0.134.7] - 2026-12-18
 
 ### Cambiado

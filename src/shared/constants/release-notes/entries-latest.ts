@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.134.8",
+    highlights: [
+      "En Productos, al deslizar una institución con las tarjetas apiladas, solo se mueve la tarjeta de adelante; las de atrás quedan quietas y, al soltar, la de adelante pasa atrás y la siguiente queda al frente.",
+      "Las notificaciones y otras listas con acciones muestran cada fila como una tarjeta separada, sin marcos ni separadores de más; en Movimientos y en los detalles de cuentas, tarjetas, préstamos y comercios las filas ya no quedan dentro de otra caja.",
+    ],
+  },
+  {
     version: "0.134.7",
     highlights: [
       "Sin cambios visibles: esta versión actualiza los diagramas de Arquitectura y su galería.",
@@ -286,12 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.114.2",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los estados, los tipos y las esperas de los movimientos.",
-    ],
-  },
-  {
-    version: "0.114.1",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro los valores compartidos de Finanzas.",
     ],
   },
 ]
