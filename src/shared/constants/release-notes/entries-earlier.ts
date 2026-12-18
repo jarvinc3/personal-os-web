@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.112.1",
+    highlights: [
+      "Sin cambios visibles: esta versión alinea por dentro los tipos del agente con el contrato del API.",
+    ],
+  },
+  {
     version: "0.110.3",
     highlights: [
       "Las notificaciones sin leer, los títulos de la lista, el precio de una suscripción y las opciones de un registro se leen mejor con lector de pantalla. En modo oscuro se ven más claras las acciones del botón flotante y el panel de Keep Awake.",
@@ -286,14 +292,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.58.1",
     highlights: [
       "Si falla el guardado de Apariencia, la hoja sigue abierta con el aviso y puedes reintentar o descartar el cambio.",
-    ],
-  },
-  {
-    version: "0.58.0",
-    highlights: [
-      "Apariencia ahora tiene tres ajustes: modo claro u oscuro, estilo visual y color primario.",
-      "Elige el color primario de una paleta o con el selector; el texto sobre ese color se ajusta solo para que se lea.",
-      "El estilo visual se elige con una vista previa y la app recuerda tu elección al recargar.",
     ],
   },
 ]
