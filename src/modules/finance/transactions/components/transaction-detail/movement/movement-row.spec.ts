@@ -89,7 +89,7 @@ describe("MovementRow", () => {
       })
     )
 
-    assert.match(html, /color-mix\(in srgb, #ABC123 32%, transparent\)/)
+    assert.match(html, /color-mix\(in srgb, #ABC123 32%, var\(--card\)\)/)
   })
 
   it("el trailing suelto no arrastra el chevron", () => {

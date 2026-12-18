@@ -1,6 +1,7 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, useMotionValue, type MotionValue } from "framer-motion"
+import type { PointerEvent as ReactPointerEvent } from "react"
 
 import { InstitutionWalletCard } from "@/src/modules/finance/products/components/institution-wallet-card"
 import { buildInstitutionCard } from "@/src/modules/finance/products/lib/institution-card"
@@ -26,8 +27,8 @@ type InstitutionDeckCardProps = {
   prefersReducedMotion: boolean
   isTransitionPending: boolean
   isDragging: boolean
-  onDragActiveChange?: (dragging: boolean) => void
-  onCycle?: (delta: number) => void
+  dragOffset?: MotionValue<number>
+  onPointerDown?: (event: ReactPointerEvent<HTMLDivElement>) => void
   onPress?: () => void
   rowActions?: readonly RowContextAction[]
 }
@@ -44,11 +45,12 @@ export function InstitutionDeckCard({
   prefersReducedMotion,
   isTransitionPending,
   isDragging,
-  onDragActiveChange,
-  onCycle,
+  dragOffset,
+  onPointerDown,
   onPress,
   rowActions,
 }: InstitutionDeckCardProps) {
+  const fallbackDragOffset = useMotionValue(0)
   const cardMotion = walletCardMotion({
     deployed,
     index,
@@ -62,8 +64,6 @@ export function InstitutionDeckCard({
       card={buildInstitutionCard(item, display)}
       isFront={isFront}
       isPending={isFront && isTransitionPending}
-      onDragActiveChange={onDragActiveChange}
-      onCycle={onCycle}
       onPress={cardMotion.interactive ? onPress : undefined}
     />
   )
@@ -95,13 +95,20 @@ export function InstitutionDeckCard({
         pointerEvents: cardMotion.interactive ? "auto" : "none",
       }}
     >
-      {rowActions ? (
-        <RowContextMenu actions={rowActions} className="rounded-3xl">
-          {card}
-        </RowContextMenu>
-      ) : (
-        card
-      )}
+      <motion.div
+        data-institution-card-drag=""
+        style={{ x: dragOffset ?? fallbackDragOffset }}
+        onPointerDown={onPointerDown}
+        className={cn(isFront && "touch-pan-y")}
+      >
+        {rowActions ? (
+          <RowContextMenu actions={rowActions} className="rounded-3xl">
+            {card}
+          </RowContextMenu>
+        ) : (
+          card
+        )}
+      </motion.div>
     </motion.div>
   )
 }

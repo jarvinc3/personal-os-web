@@ -7,14 +7,23 @@ import { cn } from "@/src/shared/lib/utils"
 function Tabs({
   className,
   orientation = "horizontal",
+  onPointerDown,
+  onPointerUp,
   ...props
 }: TabsPrimitive.Root.Props) {
+  const hasTabSwipe =
+    orientation === "horizontal" &&
+    typeof onPointerDown === "function" &&
+    typeof onPointerUp === "function"
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       data-orientation={orientation}
+      data-tab-swipe={hasTabSwipe ? "" : undefined}
       orientation={orientation}
       data-sidebar-swipe-ignore=""
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
       className={cn(
         "group/tabs flex touch-pan-y gap-2 data-horizontal:flex-col",
         className

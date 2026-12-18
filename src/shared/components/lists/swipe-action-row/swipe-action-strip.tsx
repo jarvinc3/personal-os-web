@@ -1,5 +1,6 @@
 "use client"
 
+import { motion, type MotionValue } from "framer-motion"
 import type { LucideIcon } from "lucide-react"
 
 import { Button } from "@/src/shared/components/ui/button"
@@ -18,15 +19,22 @@ type SwipeActionStripProps = {
   actions: readonly SwipeAction[]
   /** Cerrada, la tira no se puede alcanzar ni con el foco ni con el lector. */
   isOpen: boolean
+  /** Recorta la tira a la franja que deja ver la fila al desplazarse. */
+  revealClip: MotionValue<string>
 }
 
 /** Las acciones detrás de la fila, alineadas a la derecha. */
-export function SwipeActionStrip({ actions, isOpen }: SwipeActionStripProps) {
+export function SwipeActionStrip({
+  actions,
+  isOpen,
+  revealClip,
+}: SwipeActionStripProps) {
   return (
-    <div
+    <motion.div
       data-swipe-actions=""
       inert={!isOpen}
       aria-hidden={!isOpen}
+      style={{ clipPath: revealClip }}
       className="absolute inset-y-0 right-0 flex items-stretch overflow-hidden rounded-2xl"
     >
       {actions.map((action) => {
@@ -45,6 +53,6 @@ export function SwipeActionStrip({ actions, isOpen }: SwipeActionStripProps) {
           </Button>
         )
       })}
-    </div>
+    </motion.div>
   )
 }

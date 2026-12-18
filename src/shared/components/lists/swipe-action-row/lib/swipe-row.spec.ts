@@ -7,6 +7,7 @@ import {
   shouldOpenSwipeRow,
   swipeRowActionsWidth,
   SWIPE_ROW_ACTION_WIDTH_PX,
+  SWIPE_ROW_DECISION_PX,
 } from "./swipe-row"
 
 describe("swipeRowActionsWidth", () => {
@@ -24,10 +25,20 @@ describe("swipeRowActionsWidth", () => {
 describe("resolveSwipeRowDecision", () => {
   it("espera mientras el dedo no sale del umbral", () => {
     assert.equal(resolveSwipeRowDecision(4, 4), "pending")
+    assert.equal(
+      resolveSwipeRowDecision(SWIPE_ROW_DECISION_PX - 1, 0),
+      "pending"
+    )
   })
 
   it("acepta un gesto claramente horizontal hacia la izquierda", () => {
     assert.equal(resolveSwipeRowDecision(-40, 8), "swipe")
+    assert.equal(resolveSwipeRowDecision(-13, 4), "swipe")
+  })
+
+  it("no activa el gesto con un roce diagonal que ya se va al scroll", () => {
+    assert.equal(resolveSwipeRowDecision(-40, 25), "reject")
+    assert.equal(resolveSwipeRowDecision(-13, 8), "reject")
   })
 
   it("deja al scroll un gesto hacia arriba o hacia abajo", () => {
@@ -35,8 +46,8 @@ describe("resolveSwipeRowDecision", () => {
     assert.equal(resolveSwipeRowDecision(-40, 40), "reject")
   })
 
-  it("no abre la fila con un gesto hacia la derecha", () => {
-    assert.equal(resolveSwipeRowDecision(40, 4), "reject")
+  it("trata el gesto horizontal hacia la derecha como deslizamiento para cerrar", () => {
+    assert.equal(resolveSwipeRowDecision(40, 4), "swipe")
   })
 })
 

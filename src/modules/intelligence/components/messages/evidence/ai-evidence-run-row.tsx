@@ -34,7 +34,7 @@ export function AiEvidenceRunRow({
   return (
     <div
       className={cn(
-        "flex items-center gap-2 rounded-2xl border px-2",
+        "flex items-center gap-2 rounded-2xl border bg-card px-2",
         selected && "border-primary/40 ring-2 ring-primary/20"
       )}
     >

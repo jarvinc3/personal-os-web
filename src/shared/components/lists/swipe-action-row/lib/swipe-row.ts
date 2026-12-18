@@ -2,16 +2,19 @@
 export const SWIPE_ROW_ACTION_WIDTH_PX = 96
 
 /** Viaje que decide si el gesto es horizontal o pertenece al scroll de la página. */
-export const SWIPE_ROW_DECISION_PX = 10
+export const SWIPE_ROW_DECISION_PX = 12
 
-/** Viaje vertical permitido contra el horizontal: unos 30° desde la horizontal. */
-export const SWIPE_ROW_MAX_VERTICAL_RATIO = 0.58
+/** Viaje vertical permitido contra el horizontal: unos 26° desde la horizontal. */
+export const SWIPE_ROW_MAX_VERTICAL_RATIO = 0.5
 
 /** Fracción del ancho de las acciones que hay que pasar para que la fila quede abierta. */
 export const SWIPE_ROW_OPEN_RATIO = 0.4
 
 /** Un gesto rápido hacia la izquierda abre la fila aunque no llegue al umbral. */
 export const SWIPE_ROW_FLING_VELOCITY_PX_PER_MS = 0.5
+
+/** Máximo tiempo sin mover el puntero para que la velocidad aún cuente al soltar. */
+export const SWIPE_ROW_VELOCITY_STALE_MS = 80
 
 export type SwipeRowDecision = "pending" | "swipe" | "reject"
 
@@ -26,22 +29,20 @@ export function swipeRowActionsWidth(actionCount: number): number {
 }
 
 /**
- * El gesto se decide cuando el dedo sale del umbral: horizontal y hacia la
- * izquierda es un deslizamiento; todo lo demás se deja al scroll de la página.
+ * El gesto se decide por eje: cuando sale del umbral, solo es un deslizamiento
+ * si es claramente horizontal; el vertical y el diagonal se dejan al scroll.
+ * La dirección no decide aquí: el tope de la fila la convierte en abrir o cerrar.
  */
 export function resolveSwipeRowDecision(
   offsetX: number,
   offsetY: number
 ): SwipeRowDecision {
   const horizontalTravel = Math.abs(offsetX)
+  const verticalTravel = Math.abs(offsetY)
   if (horizontalTravel < SWIPE_ROW_DECISION_PX) {
-    const verticalTravel = Math.abs(offsetY)
     return verticalTravel < SWIPE_ROW_DECISION_PX ? "pending" : "reject"
   }
-  if (offsetX >= 0) {
-    return "reject"
-  }
-  if (Math.abs(offsetY) > horizontalTravel * SWIPE_ROW_MAX_VERTICAL_RATIO) {
+  if (verticalTravel > horizontalTravel * SWIPE_ROW_MAX_VERTICAL_RATIO) {
     return "reject"
   }
   return "swipe"

@@ -32,7 +32,7 @@ export function ReviewGroupRow({
   const samples = reviewGroupSamples(group)
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card/50">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card">
       <div className="flex w-full items-stretch">
         <Item
           variant="plain"

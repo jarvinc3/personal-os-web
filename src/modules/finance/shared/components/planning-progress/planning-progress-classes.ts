@@ -25,7 +25,7 @@ export function planningProgressClassName({
     variant === "inline" &&
       "inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle",
     variant !== "inline" && surfaceColor ? "text-white" : null,
-    variant !== "inline" && !surfaceColor ? "bg-muted/50" : null,
+    variant !== "inline" && !surfaceColor ? "bg-muted" : null,
     selection?.selected &&
       variant !== "inline" &&
       "border-2 border-info bg-info/[7%]",

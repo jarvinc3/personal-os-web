@@ -2,10 +2,42 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  clampWalletDragOffset,
   classifyWalletGesture,
   isWalletDragOnly,
+  resolveWalletDragAxis,
   walletGestureDelta,
+  WALLET_DRAG_LIMIT_PX,
+  WALLET_TAP_SLOP_PX,
 } from "./wallet-gesture.ts"
+
+describe("resolveWalletDragAxis", () => {
+  it("stays pending inside the tap slop", () => {
+    assert.equal(resolveWalletDragAxis(0, 0), "pending")
+    assert.equal(
+      resolveWalletDragAxis(WALLET_TAP_SLOP_PX, -WALLET_TAP_SLOP_PX),
+      "pending"
+    )
+  })
+
+  it("starts dragging once a clearly horizontal move passes the slop", () => {
+    assert.equal(resolveWalletDragAxis(-9, 2), "drag")
+    assert.equal(resolveWalletDragAxis(120, -20), "drag")
+  })
+
+  it("rejects a vertical scroll and a diagonal gesture", () => {
+    assert.equal(resolveWalletDragAxis(-2, -30), "reject")
+    assert.equal(resolveWalletDragAxis(-20, 18), "reject")
+  })
+})
+
+describe("clampWalletDragOffset", () => {
+  it("keeps the drag inside the card limits", () => {
+    assert.equal(clampWalletDragOffset(-500), -WALLET_DRAG_LIMIT_PX)
+    assert.equal(clampWalletDragOffset(500), WALLET_DRAG_LIMIT_PX)
+    assert.equal(clampWalletDragOffset(-40), -40)
+  })
+})
 
 describe("classifyWalletGesture", () => {
   it("treats a short horizontal offset as a press", () => {

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict"
-import { describe, it } from "node:test"
+import { after, before, beforeEach, describe, it } from "node:test"
 
-import { createElement } from "react"
+import { act, createElement, useState } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 import { InstitutionDeck } from "@/src/modules/finance/products/components/institution-deck"
+import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 import { INSTITUTION_CARD_HEIGHT_CLASS } from "@/src/modules/finance/products/components/institution-wallet-card"
 import { buildInstitutionStackItems } from "@/src/modules/finance/shared/lib/accounts/institution-stack"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
@@ -120,5 +121,118 @@ describe("InstitutionDeck", () => {
     assert.match(html, /role="group"/)
     assert.match(html, /aria-label="Cartera de instituciones, 1 de 2"/)
     assert.match(html, /tabindex="0"/)
+  })
+})
+
+type DeckDom = Awaited<ReturnType<typeof installTestDom>>
+
+describe("InstitutionDeck drag", () => {
+  let dom: DeckDom
+
+  before(async () => {
+    dom = await installTestDom()
+    Object.defineProperty(globalThis, "ResizeObserver", {
+      configurable: true,
+      writable: true,
+      value: window.ResizeObserver,
+    })
+    Object.defineProperty(window.HTMLElement.prototype, "clientWidth", {
+      configurable: true,
+      get: () => 360,
+    })
+  })
+
+  beforeEach(async () => {
+    await dom.render(null)
+  })
+
+  after(async () => {
+    await dom?.cleanup()
+  })
+
+  function pointerEvent(type: string, clientX: number, clientY: number) {
+    return new window.PointerEvent(type, {
+      bubbles: true,
+      clientX,
+      clientY,
+      pointerId: 1,
+      button: 0,
+    })
+  }
+
+  function DragDeck({ onSelect }: { onSelect: (item: unknown) => void }) {
+    const items = buildInstitutionStackItems({
+      institutions: institutions(2),
+      accounts: [],
+      cards: [],
+      loans: [],
+      positions: [],
+    })
+    const [cycleOffset, setCycleOffset] = useState(0)
+    return createElement(InstitutionDeck, {
+      items,
+      display: DISPLAY,
+      cycleOffset,
+      deployed: true,
+      bouncing: false,
+      onCycle: (delta: number) => setCycleOffset((value) => value + delta),
+      onSelect: (item) => onSelect(item),
+    })
+  }
+
+  it("mueve todas las cards juntas y suprime el click que dispara el swipe", async () => {
+    const opened: unknown[] = []
+    await dom.render(
+      createElement(DragDeck, { onSelect: (item) => opened.push(item) })
+    )
+    const cards = dom.container.querySelectorAll<HTMLButtonElement>(
+      'button[aria-label^="Abrir"]'
+    )
+    assert.equal(cards.length, 2, "el carrusel pinta las dos cards")
+    const first = cards[0]
+    const second = cards[1]
+    assert.ok(first && second, "faltan las cards del carrusel")
+
+    await act(async () => {
+      first.dispatchEvent(pointerEvent("pointerdown", 260, 120))
+      window.dispatchEvent(pointerEvent("pointermove", 120, 122))
+    })
+    await act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve))
+    })
+    const dragLayers = Array.from(
+      dom.container.querySelectorAll<HTMLElement>(
+        "[data-institution-card-drag]"
+      )
+    )
+    assert.equal(dragLayers.length, 2, "cada card tiene su capa de arrastre")
+    const transforms = dragLayers.map((layer) => layer.style.transform)
+    assert.equal(
+      transforms[0],
+      transforms[1],
+      "desplegadas, todas las cards se desplazan juntas"
+    )
+    assert.match(transforms[0] ?? "", /translateX\(-140px\)/)
+
+    await act(async () => {
+      window.dispatchEvent(pointerEvent("pointerup", 120, 122))
+    })
+    assert.match(
+      dom.container
+        .querySelector('[role="group"]')
+        ?.getAttribute("aria-label") ?? "",
+      /2 de 2/
+    )
+    await act(async () => {
+      second.click()
+    })
+    assert.deepEqual(opened, [], "el click que sigue al swipe no abre la card")
+
+    await act(async () => {
+      second.dispatchEvent(pointerEvent("pointerdown", 200, 100))
+      window.dispatchEvent(pointerEvent("pointerup", 200, 100))
+      second.click()
+    })
+    assert.equal(opened.length, 1, "el toque siguiente vuelve a abrir la card")
   })
 })

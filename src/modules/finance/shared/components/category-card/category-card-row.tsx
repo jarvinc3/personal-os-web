@@ -55,7 +55,7 @@ export function CategoryCardRow({
     ? { backgroundColor: `color-mix(in srgb, ${color} 18%, transparent)` }
     : undefined
   const rowStyle = color
-    ? { backgroundColor: `color-mix(in srgb, ${color} 32%, transparent)` }
+    ? { backgroundColor: `color-mix(in srgb, ${color} 32%, var(--card))` }
     : undefined
   // Un trailing con su propio control no puede quedar dentro del botón de la fila.
   const outsideTrailing = interactive ? trailing : undefined
