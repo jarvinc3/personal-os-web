@@ -40,6 +40,33 @@ function capitalize(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1)
 }
 
+const INTL_DATE_LOCALES = new Set(Object.keys(DATE_LOCALES))
+
+/** Etiqueta de Intl que corresponde al mismo idioma que resuelve date-fns. */
+function intlDateLocale(locale: string): string {
+  return INTL_DATE_LOCALES.has(locale) ? locale : "es"
+}
+
+/** Nombres completos de los doce meses, con mayúscula inicial. */
+export function formatMonthNameList(locale: string): readonly string[] {
+  const formatter = new Intl.DateTimeFormat(intlDateLocale(locale), {
+    month: "long",
+  })
+  return Array.from({ length: 12 }, (_, month) =>
+    capitalize(formatter.format(new Date(2000, month, 1)))
+  )
+}
+
+/** Iniciales de los días de la semana, de domingo a sábado. */
+export function formatWeekdayNarrowList(locale: string): readonly string[] {
+  const formatter = new Intl.DateTimeFormat(intlDateLocale(locale), {
+    weekday: "narrow",
+  })
+  return Array.from({ length: 7 }, (_, day) =>
+    formatter.format(new Date(2024, 0, 7 + day))
+  )
+}
+
 /** Abreviaturas de mes en español; ICU escribe "sept" en septiembre. */
 const MONTH_ABBREVIATIONS = [
   "ene",

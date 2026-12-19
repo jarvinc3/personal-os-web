@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import {
   findActiveMonthKey,
   pickLandingDayKey,
+  scrollTopPreservingAnchor,
   shouldFollowScroll,
 } from "./timeline-scroll.ts"
 
@@ -26,6 +27,30 @@ describe("shouldFollowScroll", () => {
     assert.equal(
       shouldFollowScroll({ isProgrammatic: false, userTookOver: true }),
       true
+    )
+  })
+})
+
+describe("scrollTopPreservingAnchor", () => {
+  it("compensa lo que se agregó por encima del ancla al extender el rango", () => {
+    assert.equal(
+      scrollTopPreservingAnchor({
+        scrollTop: 240,
+        previousTop: 120,
+        nextTop: 620,
+      }),
+      740
+    )
+  })
+
+  it("deja el scroll igual cuando el ancla no se movió", () => {
+    assert.equal(
+      scrollTopPreservingAnchor({
+        scrollTop: 240,
+        previousTop: 120,
+        nextTop: 120,
+      }),
+      240
     )
   })
 })

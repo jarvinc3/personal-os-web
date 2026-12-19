@@ -1,5 +1,7 @@
 import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/catalog/types"
 
+import { monthPickerDoc } from "./selectores/month-picker"
+
 export const selectoresDocs: readonly GalleryComponentMeta[] = [
   {
     id: "choice-grid",
@@ -298,4 +300,5 @@ import { TimePairWheels } from "@/src/shared/components/forms/wheel-picker"
       },
     ],
   },
+  monthPickerDoc,
 ]

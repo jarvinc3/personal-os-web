@@ -1,5 +1,6 @@
 "use client"
 
+import { format } from "date-fns"
 import { useState } from "react"
 
 import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
@@ -7,10 +8,8 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { MonthBanner } from "@/src/modules/finance/transactions/components/transactions-list/month-banner"
 import { MonthDay } from "@/src/modules/finance/transactions/components/transactions-list/month-day"
-import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
 import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import type { TransactionSelectionMode } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
-import type { ScheduledCommitment } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import { cn } from "@/src/shared/lib/utils"
 
 type FinanceMonthSectionProps = {
@@ -18,7 +17,6 @@ type FinanceMonthSectionProps = {
   categories: FinanceCategory[]
   display: FinanceMoneyDisplay
   isActive: boolean
-  scheduled: readonly ScheduledCommitment[]
   selection: TransactionSelectionMode
   rowActions: TransactionRowActions
   stickyOffset: number
@@ -29,7 +27,6 @@ export function FinanceMonthSection({
   categories,
   display,
   isActive,
-  scheduled,
   selection,
   rowActions,
   stickyOffset,
@@ -49,8 +46,7 @@ export function FinanceMonthSection({
     })
   }
 
-  const hasRows =
-    scheduled.length > 0 || month.weeks.some((week) => week.days.length > 0)
+  const hasRows = month.weeks.some((week) => week.days.length > 0)
 
   return (
     <section
@@ -66,12 +62,12 @@ export function FinanceMonthSection({
         hasRows={hasRows}
       />
 
-      <ScheduledCommitments commitments={scheduled} display={display} />
-
       {month.weeks.map((week) => (
         <section
           key={week.id}
           aria-label={week.label}
+          data-week-start={format(week.start, "yyyy-MM-dd")}
+          data-week-end={format(week.end, "yyyy-MM-dd")}
           className="flex flex-col gap-2"
         >
           <h3

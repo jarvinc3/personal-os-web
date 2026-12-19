@@ -10,6 +10,7 @@ import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { ReversalLeg } from "@/src/modules/finance/transactions/components/transactions-list/reversal-leg"
+import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
 import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import type { TransactionSelectionMode } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import {
@@ -183,6 +184,12 @@ export function MonthDay({
         </p>
       </h4>
       <div className="flex flex-col gap-2">
+        {day.commitments.length > 0 ? (
+          <ScheduledCommitments
+            commitments={day.commitments}
+            display={display}
+          />
+        ) : null}
         {clusterDayRows(day.rows).map((cluster) => (
           <DayCluster
             key={cluster[0]?.original.id}

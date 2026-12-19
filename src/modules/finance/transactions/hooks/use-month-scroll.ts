@@ -3,10 +3,7 @@
 import { useLayoutEffect, useRef } from "react"
 import type { RefObject } from "react"
 
-import type {
-  MonthKey,
-  YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
+import type { TimelineScrollRequest } from "@/src/modules/finance/transactions/hooks/use-timeline-months"
 import {
   animateScrollSectionIntoView,
   getScrollParent,
@@ -23,40 +20,69 @@ function prefersReducedMotion() {
 }
 
 type MonthScroll = {
-  activeMonthKey: MonthKey
-  months: readonly YearMonth[]
   timelineRef: RefObject<HTMLDivElement | null>
   timelineOffset: number
-  timelineLength: number
-  targetRef: RefObject<MonthKey | null>
+  scrollRequest: TimelineScrollRequest | null
+  onScrollRequestDone: (id: number) => void
   isProgrammaticScrollRef: RefObject<boolean>
 }
 
+function findTimelineTarget(
+  root: HTMLElement,
+  request: TimelineScrollRequest
+): HTMLElement | null {
+  const month = root.querySelector<HTMLElement>(
+    `[data-month-key="${request.monthKey}"]`
+  )
+  if (!request.dateKey) {
+    return month
+  }
+  const day = root.querySelector<HTMLElement>(
+    `[data-day-key="${request.dateKey}"]`
+  )
+  if (day) {
+    return day
+  }
+  const weeks = root.querySelectorAll<HTMLElement>(
+    "[data-week-start][data-week-end]"
+  )
+  for (const week of weeks) {
+    const start = week.dataset.weekStart
+    const end = week.dataset.weekEnd
+    if (start && end && start <= request.dateKey && request.dateKey <= end) {
+      return week
+    }
+  }
+  return month
+}
+
 export function useMonthScroll({
-  activeMonthKey,
-  months,
   timelineRef,
   timelineOffset,
-  timelineLength,
-  targetRef,
+  scrollRequest,
+  onScrollRequestDone,
   isProgrammaticScrollRef,
 }: MonthScroll): void {
   const scrollGeneration = useRef(0)
+  const processedRequestId = useRef<number | null>(null)
 
   useLayoutEffect(() => {
-    const targetKey = targetRef.current
-    if (!targetKey || timelineOffset === 0 || !timelineRef.current) {
+    const request = scrollRequest
+    if (!request || processedRequestId.current === request.id) {
       return
     }
-    const section = timelineRef.current.querySelector<HTMLElement>(
-      `[data-month-key="${targetKey}"]`
-    )
+    if (timelineOffset === 0 || !timelineRef.current) {
+      return
+    }
+    const section = findTimelineTarget(timelineRef.current, request)
     if (!section) {
       return
     }
+    processedRequestId.current = request.id
 
     const generation = ++scrollGeneration.current
     let timer = 0
+    let settled = false
     const parent = getScrollParent(section)
     isProgrammaticScrollRef.current = true
 
@@ -64,9 +90,10 @@ export function useMonthScroll({
       if (scrollGeneration.current !== generation) {
         return
       }
+      settled = true
       isProgrammaticScrollRef.current = false
-      targetRef.current = null
       window.clearTimeout(timer)
+      onScrollRequestDone(request.id)
     }
 
     let cancelAnimation = () => {}
@@ -75,15 +102,16 @@ export function useMonthScroll({
         return
       }
       scrollGeneration.current += 1
+      settled = true
       cancelAnimation()
-      targetRef.current = null
       isProgrammaticScrollRef.current = false
       window.clearTimeout(timer)
+      onScrollRequestDone(request.id)
     }
     parent?.addEventListener("wheel", stopForUser, { passive: true })
     parent?.addEventListener("touchstart", stopForUser, { passive: true })
 
-    if (prefersReducedMotion()) {
+    if (request.instant || prefersReducedMotion()) {
       scrollSectionIntoView(section, timelineOffset, "auto")
       timer = window.setTimeout(release, INSTANT_SCROLL_RELEASE_MS)
     } else {
@@ -100,21 +128,16 @@ export function useMonthScroll({
       window.clearTimeout(timer)
       parent?.removeEventListener("wheel", stopForUser)
       parent?.removeEventListener("touchstart", stopForUser)
-      if (scrollGeneration.current === generation) {
-        scrollGeneration.current += 1
+      if (!settled) {
+        processedRequestId.current = null
       }
-      if (targetRef.current == null) {
-        isProgrammaticScrollRef.current = false
-      }
+      isProgrammaticScrollRef.current = false
     }
   }, [
-    activeMonthKey,
-    months,
+    scrollRequest,
     timelineRef,
     timelineOffset,
-    timelineLength,
-    targetRef,
+    onScrollRequestDone,
     isProgrammaticScrollRef,
-    scrollGeneration,
   ])
 }

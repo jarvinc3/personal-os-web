@@ -2,15 +2,18 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  dateInMonthKey,
   extendMonthRange,
   initialMonthRange,
   intersectIsoDateRange,
+  isMonthInRange,
   isoMonthBounds,
   listYearMonths,
   monthKey,
+  monthStartFromKey,
   parseMonthKey,
   previousMonthsBounds,
-  rangeCoveringMonth,
+  rangeForSelectedMonth,
   yearsTouched,
 } from "./month-window.ts"
 
@@ -27,66 +30,38 @@ describe("initialMonthRange", () => {
 })
 
 describe("extendMonthRange", () => {
-  it("extends the far edge but never past the next month", () => {
-    const range = {
-      from: new Date(2025, 8, 1),
-      to: new Date(2027, 6, 1),
-    }
-    const next = extendMonthRange({
-      range,
-      active: new Date(2027, 6, 1),
-      now: new Date(2027, 6, 15),
-    })
-    assert.equal(next.from.getFullYear(), 2025)
-    assert.equal(next.from.getMonth(), 8)
-    assert.equal(next.to.getFullYear(), 2027)
-    assert.equal(next.to.getMonth(), 7)
-    assert.equal(next.to.getDate(), 1)
-    assert.deepEqual(yearsTouched(range.from, next.to), [2025, 2026, 2027])
-  })
-
-  it("does not extend into empty future months", () => {
+  it("extends the future edge without capping it at the next month", () => {
     const range = {
       from: new Date(2025, 8, 1),
       to: new Date(2026, 11, 1),
     }
     const next = extendMonthRange({
       range,
-      active: new Date(2028, 0, 1),
-      now: new Date(2026, 10, 20),
+      active: new Date(2026, 11, 15),
     })
-    assert.equal(next.to.getFullYear(), 2026)
+    assert.equal(next.from.getTime(), range.from.getTime())
+    assert.equal(next.to.getFullYear(), 2027)
     assert.equal(next.to.getMonth(), 11)
+    assert.equal(next.to.getDate(), 1)
   })
 
-  it("uses the wanted edge when the cap is farther ahead", () => {
+  it("extends the past edge when the active month is near the start", () => {
     const range = {
-      from: new Date(2025, 0, 1),
-      to: new Date(2027, 1, 1),
+      from: new Date(2025, 8, 1),
+      to: new Date(2027, 6, 1),
     }
     const next = extendMonthRange({
       range,
-      active: new Date(2027, 0, 1),
-      now: new Date(2028, 1, 15),
+      active: new Date(2025, 8, 1),
     })
-    assert.equal(next.to.getFullYear(), 2028)
-    assert.equal(next.to.getMonth(), 0)
-  })
-
-  it("keeps a later far edge instead of the cap", () => {
-    const range = {
-      from: new Date(2025, 0, 1),
-      to: new Date(2030, 11, 1),
-    }
-    const next = extendMonthRange({
-      range,
-      active: new Date(2030, 10, 1),
-      now: new Date(2029, 0, 15),
-    })
+    assert.equal(next.from.getFullYear(), 2024)
+    assert.equal(next.from.getMonth(), 8)
+    assert.equal(next.from.getDate(), 1)
     assert.equal(next.to.getTime(), range.to.getTime())
+    assert.deepEqual(yearsTouched(next.from, next.to), [2024, 2025, 2026, 2027])
   })
 
-  it("does not shrink when the active month is in the middle", () => {
+  it("does not extend when the active month is in the middle", () => {
     const range = {
       from: new Date(2025, 8, 1),
       to: new Date(2027, 8, 1),
@@ -94,32 +69,106 @@ describe("extendMonthRange", () => {
     const next = extendMonthRange({
       range,
       active: new Date(2026, 8, 1),
-      now: new Date(2026, 8, 1),
     })
-    assert.equal(next.from.getTime(), range.from.getTime())
+    assert.equal(next, range)
+  })
+
+  it("extends before the old start instead of jumping to a capped edge", () => {
+    const range = {
+      from: new Date(2025, 0, 1),
+      to: new Date(2027, 1, 1),
+    }
+    const next = extendMonthRange({
+      range,
+      active: new Date(2025, 1, 1),
+    })
+    assert.equal(next.from.getFullYear(), 2024)
+    assert.equal(next.from.getMonth(), 1)
     assert.equal(next.to.getTime(), range.to.getTime())
   })
 })
 
-describe("rangeCoveringMonth", () => {
-  it("keeps the same range when the active month is inside it", () => {
+describe("isMonthInRange", () => {
+  it("includes both endpoints and rejects months outside", () => {
+    const range = {
+      from: new Date(2025, 11, 1),
+      to: new Date(2027, 0, 1),
+    }
+    assert.equal(isMonthInRange(range, "2025-12"), true)
+    assert.equal(isMonthInRange(range, "2026-06"), true)
+    assert.equal(isMonthInRange(range, "2027-01"), true)
+    assert.equal(isMonthInRange(range, "2025-11"), false)
+    assert.equal(isMonthInRange(range, "2027-02"), false)
+  })
+})
+
+describe("rangeForSelectedMonth", () => {
+  it("keeps the same range when the selected month sits in the middle", () => {
     const range = {
       from: new Date(2025, 11, 1),
       to: new Date(2027, 0, 1),
     }
 
-    const next = rangeCoveringMonth(range, "2026-06", new Date(2026, 11, 7))
+    const next = rangeForSelectedMonth({ range, key: "2026-06" })
 
     assert.equal(next, range)
   })
 
-  it("extends the range when the active month touches its edge", () => {
-    const now = new Date(2026, 11, 7)
-    const range = initialMonthRange(now)
+  it("extends the range when the selected month touches an edge", () => {
+    const range = {
+      from: new Date(2025, 11, 1),
+      to: new Date(2027, 0, 1),
+    }
 
-    const next = rangeCoveringMonth(range, "2026-01", now)
+    const next = rangeForSelectedMonth({ range, key: "2026-12" })
 
-    assert.ok(next.from.getTime() < range.from.getTime())
+    assert.equal(next.from.getTime(), range.from.getTime())
+    assert.equal(next.to.getFullYear(), 2027)
+    assert.equal(next.to.getMonth(), 11)
+  })
+
+  it("recenters a new window around a far future selection", () => {
+    const range = {
+      from: new Date(2025, 11, 1),
+      to: new Date(2027, 0, 1),
+    }
+
+    const next = rangeForSelectedMonth({ range, key: "2100-01" })
+
+    assert.equal(next.from.getFullYear(), 2099)
+    assert.equal(next.from.getMonth(), 0)
+    assert.equal(next.to.getFullYear(), 2101)
+    assert.equal(next.to.getMonth(), 0)
+    assert.deepEqual(yearsTouched(next.from, next.to), [2099, 2100, 2101])
+  })
+
+  it("recenters a new window around a far past selection", () => {
+    const range = {
+      from: new Date(2025, 11, 1),
+      to: new Date(2027, 0, 1),
+    }
+
+    const next = rangeForSelectedMonth({ range, key: "1990-06" })
+
+    assert.equal(next.from.getFullYear(), 1989)
+    assert.equal(next.from.getMonth(), 5)
+    assert.equal(next.to.getFullYear(), 1991)
+    assert.equal(next.to.getMonth(), 5)
+  })
+})
+
+describe("month helpers", () => {
+  it("builds the first day of a month key", () => {
+    const start = monthStartFromKey("2026-09")
+    assert.equal(start.getFullYear(), 2026)
+    assert.equal(start.getMonth(), 8)
+    assert.equal(start.getDate(), 1)
+  })
+
+  it("keeps the day of the date inside the month, clamped to its length", () => {
+    assert.equal(dateInMonthKey(new Date(2026, 0, 31), "2026-02").getDate(), 28)
+    assert.equal(dateInMonthKey(new Date(2028, 0, 31), "2028-02").getDate(), 29)
+    assert.equal(dateInMonthKey(new Date(2026, 0, 15), "2026-11").getDate(), 15)
   })
 })
 

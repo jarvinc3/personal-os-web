@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 import type { RefObject } from "react"
 
 import type { MonthKey } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
@@ -14,6 +14,7 @@ type ActiveMonthTracking = {
   timelineRef: RefObject<HTMLDivElement | null>
   timelineOffset: number
   timelineLength: number
+  activeMonthKey: MonthKey
   isProgrammaticScrollRef: RefObject<boolean>
   userTookOverRef: RefObject<boolean>
   markUserTookOver: () => void
@@ -24,11 +25,18 @@ export function useActiveMonthTracking({
   timelineRef,
   timelineOffset,
   timelineLength,
+  activeMonthKey,
   isProgrammaticScrollRef,
   userTookOverRef,
   markUserTookOver,
   followScrolledMonth,
 }: ActiveMonthTracking): void {
+  const lastReportedKey = useRef(activeMonthKey)
+
+  useEffect(() => {
+    lastReportedKey.current = activeMonthKey
+  }, [activeMonthKey])
+
   useEffect(() => {
     const rootNode = timelineRef.current
     if (!rootNode) {
@@ -71,7 +79,8 @@ export function useActiveMonthTracking({
         }))
         .filter((section) => section.key)
       const nextKey = findActiveMonthKey(sections, timelineOffset)
-      if (nextKey) {
+      if (nextKey && nextKey !== lastReportedKey.current) {
+        lastReportedKey.current = nextKey
         followScrolledMonth(nextKey)
       }
     }

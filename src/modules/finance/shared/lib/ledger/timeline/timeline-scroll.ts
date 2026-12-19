@@ -11,6 +11,15 @@ export function shouldFollowScroll(input: {
   return input.userTookOver && !input.isProgrammatic
 }
 
+/** Desplaza el contenedor lo que creció el contenido por encima del ancla. */
+export function scrollTopPreservingAnchor(input: {
+  scrollTop: number
+  previousTop: number
+  nextTop: number
+}): number {
+  return Math.max(0, input.scrollTop + (input.nextTop - input.previousTop))
+}
+
 /**
  * Day to land on when the current month finishes loading.
  * Prefers today, otherwise the latest day that already happened.

@@ -38,7 +38,6 @@ export function FinanceTransactionsList({
     timeline,
     activeMonth,
     timelineQuery,
-    commitmentsByMonth,
     commitmentsError,
     loansQuery,
     upcomingQuery,
@@ -66,11 +65,11 @@ export function FinanceTransactionsList({
         enabled={enabled}
         display={display}
         categories={categories}
-        months={ledger.months}
-        activeMonthKey={ledger.activeMonthKey}
-        currentMonthKey={ledger.currentMonthKey}
+        activeDate={ledger.pickerDate}
         activeMonth={activeMonth}
-        onSelectMonth={scroll.scrollToMonth}
+        onChangeDate={ledger.changePickerDate}
+        onNavigateMonth={ledger.selectMonth}
+        onConfirmDate={ledger.selectDate}
         rowActions={rowActions}
         selection={
           selection.active
@@ -114,7 +113,6 @@ export function FinanceTransactionsList({
             categories={categories}
             display={display}
             isActive={month.key === ledger.activeMonthKey}
-            scheduled={commitmentsByMonth.get(month.key) ?? []}
             selection={selection}
             rowActions={rowActions}
             stickyOffset={scroll.timelineOffset}

@@ -10,6 +10,8 @@ import {
   financeMonthPickerDemos,
   financeMonthPickerVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/selectores/finance-month-picker"
+import { monthPickerDemos } from "@/src/modules/galleries/ui-gallery/catalog/demos/selectores/month-picker"
+import { monthPickerVariantDemos } from "@/src/modules/galleries/ui-gallery/catalog/demos/selectores/month-picker.variants"
 import {
   wheelFieldDemos,
   wheelFieldVariantDemos,
@@ -32,6 +34,7 @@ export const selectoresDemoMap: GalleryDemoMap = {
   "choice-grid": choiceGridDemos,
   "color-picker-swatch": colorPickerSwatchDemos,
   "finance-month-picker": financeMonthPickerDemos,
+  "month-picker": monthPickerDemos,
   "wheel-field": wheelFieldDemos,
   "time-pair-wheels": timePairWheelsDemos,
   "day-list-field": dayListFieldDemos,
@@ -41,6 +44,7 @@ export const selectoresVariantDemoMap: GalleryVariantDemoMap = {
   "choice-grid": choiceGridVariantDemos,
   "color-picker-swatch": colorPickerSwatchVariantDemos,
   "finance-month-picker": financeMonthPickerVariantDemos,
+  "month-picker": monthPickerVariantDemos,
   "wheel-field": wheelFieldVariantDemos,
   "time-pair-wheels": timePairWheelsVariantDemos,
   "day-list-field": dayListFieldVariantDemos,

@@ -31,7 +31,7 @@ export function ScheduledCommitments({
   }
 
   return (
-    <div className="flex flex-col gap-2 px-2 py-3 md:px-0">
+    <div className="flex flex-col gap-2">
       {commitments.map((commitment) => (
         <Item
           key={commitment.id}

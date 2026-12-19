@@ -2,11 +2,37 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import type { FinanceTransaction } from "../../../types/entities.types.ts"
+import type { ScheduledCommitment } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import { buildTimelineMonths as buildTimeline } from "./group-transactions-timeline.ts"
-import type { YearMonth } from "./month-window.ts"
+import type { MonthKey, YearMonth } from "./month-window.ts"
 
-function buildTimelineMonths(months: YearMonth[], items: FinanceTransaction[]) {
-  return buildTimeline({ months, items, weekStartsOn: 0, locale: "es-DO" })
+function buildTimelineMonths(
+  months: YearMonth[],
+  items: FinanceTransaction[],
+  commitmentsByMonth?: ReadonlyMap<MonthKey, readonly ScheduledCommitment[]>
+) {
+  return buildTimeline({
+    months,
+    items,
+    commitmentsByMonth,
+    weekStartsOn: 0,
+    locale: "es-DO",
+  })
+}
+
+function commitment(
+  partial: Partial<ScheduledCommitment> &
+    Pick<ScheduledCommitment, "id" | "date">
+): ScheduledCommitment {
+  return {
+    kind: "SUBSCRIPTION",
+    referenceId: "sub-1",
+    name: "Spotify",
+    amount: "5.99",
+    currency: "USD",
+    hasPaymentMethod: true,
+    ...partial,
+  }
 }
 
 function tx(
@@ -358,5 +384,110 @@ describe("buildTimelineMonths", () => {
     const days = months[0]?.weeks.flatMap((week) => week.days) ?? []
     assert.deepEqual(days, [])
     assert.deepEqual(months[0]?.totals, { income: 0, expenses: 0 })
+  })
+
+  it("puts a scheduled commitment in its week and day without transactions", () => {
+    const months = buildTimelineMonths(
+      [{ year: 2026, month: 4 }],
+      [],
+      new Map([
+        [
+          "2026-04",
+          [
+            commitment({
+              id: "sub-1:2026-04-15",
+              date: "2026-04-15",
+              name: "Spotify",
+            }),
+          ],
+        ],
+      ])
+    )
+    const april = months[0]
+    assert.ok(april)
+    const week = april.weeks.find((item) => item.label === "dom 12 - sab 18")
+    assert.ok(week)
+    assert.deepEqual(
+      week.days.map((day) => day.dateKey),
+      ["2026-04-15"]
+    )
+    const day = week.days[0]
+    assert.equal(day?.label, "Miércoles 15 Abr.")
+    assert.equal(day?.net, 0)
+    assert.deepEqual(day?.items, [])
+    assert.deepEqual(day?.rows, [])
+    assert.deepEqual(
+      day?.commitments.map((item) => item.id),
+      ["sub-1:2026-04-15"]
+    )
+    assert.deepEqual(april.totals, { income: 0, expenses: 0 })
+    assert.equal(
+      april.weeks
+        .filter((item) => item.id !== week.id)
+        .some((item) => item.days.length > 0),
+      false
+    )
+  })
+
+  it("keeps a commitment out of totals and rows when the day also has movements", () => {
+    const months = buildTimelineMonths(
+      [{ year: 2026, month: 4 }],
+      [
+        tx({
+          id: "debit-15",
+          type: "DEBIT",
+          amount: "25.00",
+          transactionDate: "2026-04-15",
+        }),
+      ],
+      new Map([
+        [
+          "2026-04",
+          [
+            commitment({
+              id: "loan:loan-1",
+              kind: "LOAN",
+              referenceId: "loan-1",
+              name: "Banco",
+              amount: "1200.00",
+              currency: "DOP",
+              date: "2026-04-15",
+            }),
+          ],
+        ],
+      ])
+    )
+    const day = months[0]?.weeks
+      .flatMap((week) => week.days)
+      .find((item) => item.dateKey === "2026-04-15")
+    assert.ok(day)
+    assert.deepEqual(
+      day.items.map((item) => item.id),
+      ["debit-15"]
+    )
+    assert.equal(day.rows.length, 1)
+    assert.equal(day.net, -25)
+    assert.deepEqual(
+      day.commitments.map((item) => item.id),
+      ["loan:loan-1"]
+    )
+    assert.deepEqual(months[0]?.totals, { income: 0, expenses: 25 })
+  })
+
+  it("ignores commitments from months outside the requested timeline", () => {
+    const months = buildTimelineMonths(
+      [{ year: 2026, month: 4 }],
+      [],
+      new Map([
+        [
+          "2026-05",
+          [commitment({ id: "sub-1:2026-05-01", date: "2026-05-01" })],
+        ],
+      ])
+    )
+    assert.equal(
+      months[0]?.weeks.every((week) => week.days.length === 0),
+      true
+    )
   })
 })

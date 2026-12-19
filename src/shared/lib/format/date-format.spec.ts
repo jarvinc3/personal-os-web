@@ -7,7 +7,9 @@ import {
   formatDayHeaderLabel,
   formatDayMonth,
   formatDayMonthYear,
+  formatMonthNameList,
   formatMonthYearLabel,
+  formatWeekdayNarrowList,
   formatNotificationDateSectionLabel,
   formatShortClockTime,
   formatTimeForDisplay,
@@ -78,6 +80,29 @@ describe("day and month labels", () => {
       formatDayHeaderLabel(new Date(2026, 9, 14), EN),
       "Wednesday 14 Oct."
     )
+  })
+
+  it("lists month and weekday names in the profile locale", () => {
+    assert.equal(formatMonthNameList(ES)[8], "Septiembre")
+    assert.equal(formatMonthNameList(EN)[8], "September")
+    assert.deepEqual(formatWeekdayNarrowList(ES), [
+      "D",
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+    ])
+    assert.deepEqual(formatWeekdayNarrowList(EN), [
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+    ])
   })
 
   it("formats a full date with the profile locale", () => {

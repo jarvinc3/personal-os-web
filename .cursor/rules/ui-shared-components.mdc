@@ -10,7 +10,7 @@ Antes de crear un control, leer [docs/architecture/ui-components.md](docs/archit
 
 **Fecha y hora:** nunca `<input type="time|date">` ni `Input` con esos types.
 
-Toda rueda en una pantalla usa la misma fila que `FinanceDateField`: `WheelField` en `@/src/shared/components/forms/wheel-field`. La fila cerrada muestra icono, valor y chevron. Al abrirla, el panel ocupa todo el ancho del bloque y el pie lleva los atajos a la izquierda y `Listo` abajo a la derecha. `Listo` se habilita cuando hay un valor y, al pulsarlo, cierra el panel. Un control junto al disparador va en `aside`. `DateWheels`, `TimePairWheels`, `DurationWheels` y la rueda interna de `DayWheel` no se renderizan sueltas: solo como contenido de ese panel.
+Toda rueda en una pantalla usa la misma fila que `FinanceDateField`: `WheelField` en `@/src/shared/components/forms/wheel-field`. La fila cerrada muestra icono, valor y chevron. Al abrirla, el panel ocupa todo el ancho del bloque y el pie lleva los atajos a la izquierda y `Listo` abajo a la derecha. `Listo` se habilita cuando hay un valor y, al pulsarlo, cierra el panel. Un control junto al disparador va en `aside`. `DateWheels`, `TimePairWheels`, `DurationWheels` y la rueda interna de `DayWheel` no se renderizan sueltas: solo como contenido de ese panel. La hoja interna de `MonthPicker` (`forms/month-picker/`) es la excepción: reúne las tres ruedas de fecha para elegir día, mes y año y usa el mismo `WheelPicker`.
 
 - Hora de reloj → `TimePairWheels` (`HH:mm` 24 h) dentro de `WheelField`
 - Duración horas+minutos → `DurationWheels` (`HH:mm` de duración) dentro de `WheelField`. No usar `TimePairWheels` (incluye a. m./p. m.)

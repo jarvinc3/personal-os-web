@@ -2,6 +2,7 @@ import { addMonths, format, startOfMonth } from "date-fns"
 
 export const FINANCE_TIMELINE_INITIAL_MONTH_RADIUS = 12
 export const FINANCE_TIMELINE_EXTEND_MONTHS = 12
+export const FINANCE_TIMELINE_RECENTER_MONTHS = 12
 export const FINANCE_TIMELINE_EXTEND_WHEN_WITHIN = 2
 
 export type YearMonth = { year: number; month: number }
@@ -19,6 +20,19 @@ export function parseMonthKey(key: MonthKey): YearMonth {
 
 export function monthKeyFromDate(date: Date): MonthKey {
   return monthKey(date.getFullYear(), date.getMonth() + 1)
+}
+
+export function monthStartFromKey(key: MonthKey): Date {
+  const parsed = parseMonthKey(key)
+  return new Date(parsed.year, parsed.month - 1, 1)
+}
+
+/** Fecha del mes de `key` con el día de `date`, ajustado al largo del mes. */
+export function dateInMonthKey(date: Date, key: MonthKey): Date {
+  const parsed = parseMonthKey(key)
+  const lastDay = new Date(parsed.year, parsed.month, 0).getDate()
+  const day = Math.min(date.getDate(), lastDay)
+  return new Date(parsed.year, parsed.month - 1, day)
 }
 
 export function initialMonthRange(now: Date = new Date()): {
@@ -60,11 +74,9 @@ function monthsBetween(from: Date, to: Date): number {
 export function extendMonthRange({
   range,
   active,
-  now,
 }: {
   range: { from: Date; to: Date }
   active: Date
-  now: Date
 }): { from: Date; to: Date } {
   const from = startOfMonth(range.from)
   const to = startOfMonth(range.to)
@@ -72,33 +84,60 @@ export function extendMonthRange({
   let nextFrom = from
   let nextTo = to
   if (monthsBetween(from, activeMonth) <= FINANCE_TIMELINE_EXTEND_WHEN_WITHIN) {
-    nextFrom = addMonths(activeMonth, -FINANCE_TIMELINE_EXTEND_MONTHS)
+    const wanted = addMonths(activeMonth, -FINANCE_TIMELINE_EXTEND_MONTHS)
+    if (wanted.getTime() < nextFrom.getTime()) {
+      nextFrom = wanted
+    }
   }
   if (monthsBetween(activeMonth, to) <= FINANCE_TIMELINE_EXTEND_WHEN_WITHIN) {
     const wanted = addMonths(activeMonth, FINANCE_TIMELINE_EXTEND_MONTHS)
-    const cap = nextMonthStart(now)
-    const capped = wanted.getTime() > cap.getTime() ? cap : wanted
-    nextTo = capped.getTime() < to.getTime() ? to : capped
+    if (wanted.getTime() > nextTo.getTime()) {
+      nextTo = wanted
+    }
+  }
+  if (
+    nextFrom.getTime() === from.getTime() &&
+    nextTo.getTime() === to.getTime()
+  ) {
+    return range
   }
   return { from: nextFrom, to: nextTo }
 }
 
-/** Extiende el rango solo si el mes activo toca uno de sus bordes. */
-export function rangeCoveringMonth(
+export function isMonthInRange(
   range: { from: Date; to: Date },
-  key: MonthKey,
-  now: Date
-): { from: Date; to: Date } {
-  const parsed = parseMonthKey(key)
-  const active = new Date(parsed.year, parsed.month - 1, 1)
-  const next = extendMonthRange({ range, active, now })
-  if (
-    next.from.getTime() === range.from.getTime() &&
-    next.to.getTime() === range.to.getTime()
-  ) {
-    return range
+  key: MonthKey
+): boolean {
+  const active = monthStartFromKey(key)
+  return (
+    active.getTime() >= startOfMonth(range.from).getTime() &&
+    active.getTime() <= startOfMonth(range.to).getTime()
+  )
+}
+
+function recenteredRange(key: MonthKey): { from: Date; to: Date } {
+  const active = monthStartFromKey(key)
+  return {
+    from: addMonths(active, -FINANCE_TIMELINE_RECENTER_MONTHS),
+    to: addMonths(active, FINANCE_TIMELINE_RECENTER_MONTHS),
   }
-  return next
+}
+
+/**
+ * Rango para un mes elegido: si ya está dentro, extiende al acercarse a un
+ * borde; si queda lejos, abre una ventana nueva alrededor del mes elegido.
+ */
+export function rangeForSelectedMonth({
+  range,
+  key,
+}: {
+  range: { from: Date; to: Date }
+  key: MonthKey
+}): { from: Date; to: Date } {
+  if (!isMonthInRange(range, key)) {
+    return recenteredRange(key)
+  }
+  return extendMonthRange({ range, active: monthStartFromKey(key) })
 }
 
 export function yearsTouched(from: Date, to: Date): number[] {

@@ -5,16 +5,12 @@ import { useRouter } from "next/navigation"
 
 import { MonthFlowSummary } from "@/src/modules/finance/shared/components/month-flow-summary"
 import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
-import type {
-  MonthKey,
-  YearMonth,
-} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
-import { FinanceMonthPicker } from "@/src/modules/finance/transactions/components/transactions-list/month-picker"
 import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { FinanceTransactionSearch } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search"
 import { selectionCountLabel } from "@/src/shared/components/shell/selection-action-bar"
+import { MonthPicker } from "@/src/shared/components/forms/month-picker"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { XIcon } from "lucide-react"
@@ -24,11 +20,11 @@ type TransactionsChromeProps = {
   enabled: boolean
   display: FinanceMoneyDisplay
   categories: FinanceCategory[]
-  months: YearMonth[]
-  activeMonthKey: MonthKey
-  currentMonthKey: MonthKey
+  activeDate: Date
   activeMonth: TimelineMonth | undefined
-  onSelectMonth: (key: MonthKey) => void
+  onChangeDate: (date: Date) => void
+  onNavigateMonth: (date: Date) => void
+  onConfirmDate: (date: Date) => void
   rowActions: TransactionRowActions
   /** Resumen de la selección en la cabecera, mientras el modo está activo. */
   selection: { count: number; busy: boolean; onExit: () => void } | null
@@ -39,11 +35,11 @@ export function TransactionsChrome({
   enabled,
   display,
   categories,
-  months,
-  activeMonthKey,
-  currentMonthKey,
+  activeDate,
   activeMonth,
-  onSelectMonth,
+  onChangeDate,
+  onNavigateMonth,
+  onConfirmDate,
   rowActions,
   selection,
 }: TransactionsChromeProps) {
@@ -78,12 +74,15 @@ export function TransactionsChrome({
         rowActions={rowActions}
         onSelect={(id) => router.push(APP_ROUTES.app.financeTransaction(id))}
       />
-      <FinanceMonthPicker
-        months={months}
-        activeMonthKey={activeMonthKey}
-        currentMonthKey={currentMonthKey}
+      <MonthPicker
+        className="mx-2 md:mx-0"
+        value={activeDate}
+        onChange={onChangeDate}
+        onNavigate={onNavigateMonth}
+        onConfirm={onConfirmDate}
         locale={display.locale}
-        onSelect={onSelectMonth}
+        variant="default"
+        align="center"
       />
       <div className="mx-2 md:mx-0">
         <MonthFlowSummary

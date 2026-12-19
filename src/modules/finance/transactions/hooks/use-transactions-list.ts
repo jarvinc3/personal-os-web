@@ -41,9 +41,13 @@ export function useTransactionsList({
   const cardsQuery = useCards(enabled)
   const loansQuery = useLoans(enabled)
   const today = todayDateInput()
-  const upcomingQuery = useSubscriptionsUpcoming(enabled, {
-    from: today,
-    to: format(endOfMonth(ledger.range.to), "yyyy-MM-dd"),
+  const rangeStartDay = format(ledger.range.from, "yyyy-MM-dd")
+  const rangeEndDay = format(endOfMonth(ledger.range.to), "yyyy-MM-dd")
+  const upcomingFrom = rangeStartDay > today ? rangeStartDay : today
+  const hasUpcomingWindow = upcomingFrom <= rangeEndDay
+  const upcomingQuery = useSubscriptionsUpcoming(enabled && hasUpcomingWindow, {
+    from: upcomingFrom,
+    to: rangeEndDay,
   })
 
   const commitments = useMemo(
@@ -79,10 +83,17 @@ export function useTransactionsList({
       buildTimelineMonths({
         months: ledger.months,
         items: timelineQuery.items,
+        commitmentsByMonth,
         weekStartsOn,
         locale: display.locale,
       }),
-    [ledger.months, timelineQuery.items, weekStartsOn, display.locale]
+    [
+      ledger.months,
+      timelineQuery.items,
+      commitmentsByMonth,
+      weekStartsOn,
+      display.locale,
+    ]
   )
   const activeMonth = timeline.find(
     (month) => month.key === ledger.activeMonthKey
@@ -95,9 +106,10 @@ export function useTransactionsList({
     landingMonthKey: ledger.landingMonthKey,
     userTookOver: ledger.userTookOver,
     userTookOverRef: ledger.userTookOverRef,
-    selectMonth: ledger.selectMonth,
     followScrolledMonth: ledger.followScrolledMonth,
     markUserTookOver: ledger.markUserTookOver,
+    scrollRequest: ledger.scrollRequest,
+    onScrollRequestDone: ledger.clearScrollRequest,
     timelineLength: timeline.length,
     itemCount: timelineQuery.items.length,
   })
@@ -113,7 +125,6 @@ export function useTransactionsList({
     timeline,
     activeMonth,
     timelineQuery,
-    commitmentsByMonth,
     commitmentsError,
     loansQuery,
     upcomingQuery,

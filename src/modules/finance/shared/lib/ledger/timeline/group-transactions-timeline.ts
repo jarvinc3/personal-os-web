@@ -10,6 +10,7 @@ import {
   groupReversals,
   type ReversalGroup,
 } from "@/src/modules/finance/transactions/lib/transaction/group-reversals"
+import type { ScheduledCommitment } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import {
   weeksForMonth,
   type CalendarWeek,
@@ -25,6 +26,8 @@ export type TimelineDay = {
   items: FinanceTransaction[]
   /** Rendered rows: one per reversal pair, one per loose movement. */
   rows: ReversalGroup[]
+  /** Scheduled notices, outside totals and not counted as movements. */
+  commitments: ScheduledCommitment[]
 }
 
 export type TimelineWeek = CalendarWeek & { days: TimelineDay[] }
@@ -127,13 +130,42 @@ function groupsByDayKey(
   return byDay
 }
 
+function commitmentsByDay(
+  commitments: readonly ScheduledCommitment[]
+): Map<string, ScheduledCommitment[]> {
+  const byDay = new Map<string, ScheduledCommitment[]>()
+  for (const commitment of commitments) {
+    const date = calendarDateFromTransaction(commitment.date)
+    if (!date) {
+      continue
+    }
+    const key = dateKey(date)
+    const bucket = byDay.get(key)
+    if (bucket) {
+      bucket.push(commitment)
+      continue
+    }
+    byDay.set(key, [commitment])
+  }
+  return byDay
+}
+
+const EMPTY_COMMITMENTS = new Map<MonthKey, readonly ScheduledCommitment[]>()
+
 export function buildTimelineMonths(input: {
   months: YearMonth[]
   items: FinanceTransaction[]
+  commitmentsByMonth?: ReadonlyMap<MonthKey, readonly ScheduledCommitment[]>
   weekStartsOn: WeekStartsOn
   locale: string
 }): TimelineMonth[] {
-  const { months, items, weekStartsOn, locale } = input
+  const {
+    months,
+    items,
+    commitmentsByMonth = EMPTY_COMMITMENTS,
+    weekStartsOn,
+    locale,
+  } = input
   const renderedMonthKeys = new Set(
     months.map((slot) => monthKey(slot.year, slot.month))
   )
@@ -152,6 +184,15 @@ export function buildTimelineMonths(input: {
       .slice()
       .sort((left, right) => compareTransactions(left.original, right.original))
     const monthItems = monthGroups.flatMap(groupItems)
+    const monthCommitmentsByDay = commitmentsByDay(
+      commitmentsByMonth.get(key) ?? []
+    )
+    const commitmentDays = [...monthCommitmentsByDay.entries()].map(
+      ([dayKey, commitments]) => {
+        const date = calendarDateFromTransaction(dayKey)!
+        return { dayKey, date, commitments }
+      }
+    )
     const weeks = weeksForMonth({
       year: slot.year,
       month: slot.month,
@@ -161,9 +202,17 @@ export function buildTimelineMonths(input: {
         const date = calendarDateFromTransaction(group.original.transactionDate)
         return date ? inClippedWeek(date, week) : false
       })
-      const days: TimelineDay[] = [...groupsByDayKey(weekGroups).entries()]
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([dayKey, dayGroups]) => {
+      const groupsByDay = groupsByDayKey(weekGroups)
+      const dayKeys = new Set<string>(groupsByDay.keys())
+      for (const entry of commitmentDays) {
+        if (inClippedWeek(entry.date, week)) {
+          dayKeys.add(entry.dayKey)
+        }
+      }
+      const days: TimelineDay[] = [...dayKeys]
+        .sort((left, right) => left.localeCompare(right))
+        .map((dayKey) => {
+          const dayGroups = groupsByDay.get(dayKey) ?? []
           const date = calendarDateFromTransaction(dayKey)!
           const dayItems = dayGroups.flatMap(groupItems)
           const totals = visibleTransactionTotals(dayItems)
@@ -173,6 +222,7 @@ export function buildTimelineMonths(input: {
             net: totals.income - totals.expenses,
             items: dayItems,
             rows: dayGroups,
+            commitments: monthCommitmentsByDay.get(dayKey) ?? [],
           }
         })
       return { ...week, days }
