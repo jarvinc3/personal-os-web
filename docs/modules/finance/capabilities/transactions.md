@@ -18,6 +18,8 @@ Las fechas se muestran con la abreviatura corta en español de la app (`18 sep 2
 
 La hora de un movimiento se lee en la zona horaria del perfil, también si el navegador está en otra zona: la lista, el detalle y el formulario muestran la misma hora del día y el mismo día local cerca de la medianoche (`toUserWallClock` sobre el instante que guarda el API).
 
+Arriba de la lista de Movimientos aparece un banner compacto cuando `/finance/imports/review` tiene pendientes: «Tienes 1 movimiento por revisar» o «Tienes N movimientos por revisar», enlaza a `/finance/imports/review` y se oculta con 0 pendientes, con Finanzas apagado o si el endpoint responde 404 o falla. Esos imports no se mezclan con el diario.
+
 La lista de Movimientos pinta la próxima cuota de cada préstamo y los cobros futuros de las suscripciones como avisos **Programados** dentro de la semana y el día en que están programados, antes de los movimientos de ese día, aunque el día no tenga otra fila. Son avisos: no cambian los saldos ni los totales del mes, y desaparecen cuando el pago registra la siguiente fecha. Una suscripción sin método de pago se distingue en la fila.
 
 El selector de mes de la cabecera es el `MonthPicker` compartido con la variante `default`, `align="center"` y el locale del perfil. El timeline genera meses sin tope al hacer scroll hacia arriba o hacia abajo, conserva la posición al extender el rango y, al elegir una fecha lejana en la hoja, reabre una ventana de meses alrededor de esa fecha y salta al día elegido; las flechas de mes llevan al mes correspondiente y el scroll manual actualiza el mes activo sin mover el scroll.

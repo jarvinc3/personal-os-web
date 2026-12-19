@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.0] - 2026-12-19
+
+### Agregado
+
+- En Imports en revisión, tocar un import abre una hoja para resolverlo según el motivo: confirmar el pago de una tarjeta, asignar cuenta o tarjeta, fijar la fecha, enlazar el reverso con su movimiento original o descartarlo con un motivo obligatorio. Si el servidor mantiene el import en revisión, la hoja sigue abierta y muestra el motivo nuevo.
+- Movimientos muestra arriba un aviso con la cantidad de imports pendientes por revisar, que enlaza a la cola y desaparece cuando no queda ninguno.
+
+### Cambiado
+
+- En Movimientos, la cabecera usa el selector de mes compartido y la línea de tiempo suma meses sin tope al hacer scroll; al elegir una fecha lejana salta a ese día.
+- En Propuestas, la nota sobre las sugerencias ahora habla de correos de tus bancos ya guardados.
+
 ## [0.134.8] - 2026-12-18
 
 ### Corregido

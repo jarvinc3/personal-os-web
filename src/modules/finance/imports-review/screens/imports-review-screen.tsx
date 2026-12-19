@@ -1,10 +1,13 @@
 "use client"
 
 import { ImportReviewCard } from "@/src/modules/finance/imports-review/components/import-review-card"
+import { ImportReviewSheet } from "@/src/modules/finance/imports-review/components/import-review-sheet"
 import { useImportReviewQueue } from "@/src/modules/finance/imports-review/hooks/use-import-review-queue"
 import { isImportReviewEndpointUnavailable } from "@/src/modules/finance/imports-review/lib/import-review-view"
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { AsyncRegion } from "@/src/modules/finance/shared/components/layout/async-region"
+import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
+import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
@@ -25,6 +28,7 @@ import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
 import { usePageHeader } from "@/src/shared/hooks/use-page-header"
+import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { InfoIcon, MailSearchIcon, MailWarningIcon } from "lucide-react"
 import { useState } from "react"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
@@ -44,6 +48,14 @@ function ImportsReviewScreenBody() {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
   const queueQuery = useImportReviewQueue(isEnabled)
   const items = queueQuery.data ?? []
+  const importSheet = useSheetParam(FINANCE_SHEET_KEYS.importReview)
+  const reviewing = useSheetListEntity(
+    importSheet.open,
+    importSheet.sheetId,
+    items,
+    queueQuery.isPending,
+    importSheet.setOpen
+  )
   const [visibleCount, setVisibleCount] = useState(IMPORTS_PAGE_SIZE)
   const shown = items.slice(0, visibleCount)
   const unavailable = isImportReviewEndpointUnavailable(queueQuery.error)
@@ -121,7 +133,12 @@ function ImportsReviewScreenBody() {
       >
         <div className="flex flex-col gap-2">
           {shown.map((item) => (
-            <ImportReviewCard key={item.id} item={item} display={display} />
+            <ImportReviewCard
+              key={item.id}
+              item={item}
+              display={display}
+              onPress={() => importSheet.setOpen(true, item.id)}
+            />
           ))}
         </div>
         {/* El centinela guarda su propio «ya pedí más»: se remonta por lote
@@ -135,6 +152,13 @@ function ImportsReviewScreenBody() {
           }
         />
       </AsyncRegion>
+
+      <ImportReviewSheet
+        open={importSheet.open}
+        onOpenChange={importSheet.setOpen}
+        item={reviewing}
+        display={display}
+      />
     </div>
   )
 }

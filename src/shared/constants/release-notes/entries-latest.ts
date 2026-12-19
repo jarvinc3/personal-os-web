@@ -2,6 +2,16 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.0",
+    highlights: [
+      "En Imports en revisión, tocar un import abre una hoja para resolverlo según lo que falte: confirmar el pago de una tarjeta, asignar una cuenta o tarjeta, poner la fecha, enlazar un reverso con su movimiento original o descartarlo con un motivo obligatorio.",
+      "Si el servidor todavía necesita otro dato, la hoja sigue abierta y te dice qué falta.",
+      "En Movimientos ves arriba un aviso cuando hay imports pendientes, con cuántos hay y un toque para abrir la revisión; desaparece cuando no queda ninguno.",
+      "Movimientos estrena el selector de mes compartido y la lista suma meses sin tope al hacer scroll; al elegir una fecha lejana te lleva a ese día.",
+      "En Propuestas, la nota de las sugerencias ahora dice que vienen de correos de tus bancos ya guardados.",
+    ],
+  },
+  {
     version: "0.134.8",
     highlights: [
       "En Productos, al deslizar una institución con las tarjetas apiladas, solo se mueve la tarjeta de adelante; las de atrás quedan quietas y, al soltar, la de adelante pasa atrás y la siguiente queda al frente.",
@@ -281,18 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.114.4",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los conjuntos de valores del catálogo, los préstamos, las metas y los ajustes de Finanzas.",
-    ],
-  },
-  {
-    version: "0.114.3",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro los umbrales de presupuesto y los ciclos de cobro.",
-    ],
-  },
-  {
-    version: "0.114.2",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro los estados, los tipos y las esperas de los movimientos.",
     ],
   },
 ]

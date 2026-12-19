@@ -10,24 +10,31 @@ import type { ImportReviewItem } from "@/src/modules/finance/shared/types/entiti
 import { Card } from "@/src/shared/components/ui/card"
 import {
   Item,
+  ItemActions,
   ItemContent,
   ItemDescription,
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
-import { CircleAlertIcon, MailOpenIcon } from "lucide-react"
+import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
+import { ChevronRightIcon, CircleAlertIcon, MailOpenIcon } from "lucide-react"
 import { Fragment } from "react"
 
 type ImportReviewCardProps = {
   item: ImportReviewItem
   display: FinanceMoneyDisplay
+  onPress?: () => void
 }
 
 /**
  * Un correo que no se pudo importar: primero el movimiento detectado, después
  * el motivo de la revisión y solo los datos que el candidato trae.
  */
-export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
+export function ImportReviewCard({
+  item,
+  display,
+  onPress,
+}: ImportReviewCardProps) {
   const amount =
     item.candidate.amount !== null && item.candidate.currency ? (
       <Money
@@ -39,8 +46,13 @@ export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
   const rows = importReviewRows(item.candidate, display)
   const received = importReviewReceivedLabel(item.createdAt, display.locale)
 
-  return (
-    <Card className="w-full gap-3 bg-card p-3">
+  const card = (
+    <Card
+      className={cn(
+        "w-full gap-3 bg-card p-3",
+        onPress && "transition-colors duration-150 group-hover:bg-muted/40"
+      )}
+    >
       <Item variant="plain" className="items-start gap-3 p-0">
         <ItemMedia className="text-muted-foreground">
           <MailOpenIcon className="size-4" aria-hidden />
@@ -55,6 +67,14 @@ export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
             </ItemDescription>
           ) : null}
         </ItemContent>
+        {onPress ? (
+          <ItemActions className="self-start">
+            <ChevronRightIcon
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden
+            />
+          </ItemActions>
+        ) : null}
       </Item>
 
       <p className="flex items-start gap-1.5 rounded-xl bg-muted/60 p-2 text-xs">
@@ -82,5 +102,22 @@ export function ImportReviewCard({ item, display }: ImportReviewCardProps) {
         <span className="text-xs text-muted-foreground">{received}</span>
       ) : null}
     </Card>
+  )
+
+  if (!onPress) {
+    return card
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onPress}
+      className={cn(
+        "group block w-full rounded-2xl text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        PRESSABLE_CLASS
+      )}
+    >
+      {card}
+    </button>
   )
 }

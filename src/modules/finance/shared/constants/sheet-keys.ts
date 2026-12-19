@@ -48,6 +48,7 @@ export const FINANCE_SHEET_KEYS = {
   subscriptionDetected: "subscription-detected-sheet",
   subscriptionDay: "subscription-day-sheet",
   proposalFilters: "product-proposal-filters-sheet",
+  importReview: "import-review-sheet",
   changeBaseCurrency: "change-base-currency-sheet",
   addCurrency: "add-currency-sheet",
   financeSettingsDisplay: "finance-settings-display-sheet",

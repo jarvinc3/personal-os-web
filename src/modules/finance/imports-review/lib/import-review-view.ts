@@ -11,6 +11,7 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 
 const NOT_FOUND_STATUS = 404
+const STILL_PENDING_STATUS = 422
 
 /** El back manda códigos estables; el texto visible vive aquí y puede cambiar. */
 const IMPORT_REVIEW_REASON_LABELS: Record<string, string> = {
@@ -215,6 +216,55 @@ export function importReviewReceivedLabel(
     return null
   }
   return `En revisión desde el ${formatCalendarDate(createdAt, locale)}`
+}
+
+export type ImportReviewPendingFailure = {
+  reason: string | null
+}
+
+/** El back rechazó la resolución porque todavía falta algo por corregir. */
+export function importReviewPendingFailure(
+  error: unknown
+): ImportReviewPendingFailure | null {
+  if (!(error instanceof ApiError) || error.status !== STILL_PENDING_STATUS) {
+    return null
+  }
+  return { reason: error.reason }
+}
+
+/** Fecha de operación o sugerida, ya recortada para el campo de fecha. */
+export function importReviewInitialDate(
+  candidate: ImportReviewCandidate
+): string {
+  const value = candidate.transactionDate ?? candidate.suggestedTransactionDate
+  return value ? value.slice(0, 10) : ""
+}
+
+export function importReviewPendingLabel(count: number): string {
+  if (count <= 0) {
+    return ""
+  }
+  if (count === 1) {
+    return "Tienes 1 movimiento por revisar"
+  }
+  return `Tienes ${count} movimientos por revisar`
+}
+
+export function shouldShowImportReviewBanner(input: {
+  isEnabled: boolean
+  error: unknown
+  count: number
+}): boolean {
+  if (!input.isEnabled) {
+    return false
+  }
+  if (isImportReviewEndpointUnavailable(input.error)) {
+    return false
+  }
+  if (input.error) {
+    return false
+  }
+  return input.count > 0
 }
 
 /** El endpoint no existe en un entorno sin desplegar; tampoco hay endpoint propio del back. */

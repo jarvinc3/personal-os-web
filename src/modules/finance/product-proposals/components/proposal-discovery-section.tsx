@@ -29,9 +29,9 @@ export function ProposalDiscoverySection({
   return (
     <SummarySection title="Propuestas de correo" icon={MailSearchIcon}>
       <p className="px-1 text-sm text-muted-foreground">
-        Sugerencias a partir de correos de BHD ya guardados que no se pudieron
-        asignar a un producto. No se lee Gmail en vivo. Nada se crea hasta que
-        lo apruebes.
+        Sugerencias a partir de correos de tus bancos ya guardados que no se
+        pudieron asignar a un producto. No se lee Gmail en vivo. Nada se crea
+        hasta que lo apruebes.
       </p>
       <Button
         type="button"

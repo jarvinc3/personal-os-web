@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.3",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los umbrales de presupuesto y los ciclos de cobro.",
+    ],
+  },
+  {
+    version: "0.114.2",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los estados, los tipos y las esperas de los movimientos.",
+    ],
+  },
+  {
     version: "0.114.1",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los valores compartidos de Finanzas.",
@@ -282,12 +294,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Una suscripción activa con la fecha de cobro pasada aparece marcada como «Vencida».",
       "Pausar una suscripción ahora pide confirmación; reanudarla no.",
       "El detalle de un presupuesto muestra su cabecera al instante y carga sus gastos en segundo plano.",
-    ],
-  },
-  {
-    version: "0.58.5",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
     ],
   },
 ]
