@@ -14,7 +14,7 @@ Dueño: `personal-os-back/docs/modules/finance/`. Query keys: `src/modules/finan
 | Correos                                          | La conexión de Gmail y su sincronización viven en Inteligencia (`intelligence/email/*`). Finance solo consume `imports/review` y las propuestas de correo (`intelligence/email/product-proposals`).                                                                                                                                                           |
 | Tipos de moneda (`/settings/finance/currencies`) | `exchange-rates?base&quotes` (tasas de hoy UTC, `rate: null` si falta), `base-currency` (POST con rebase)                                                                                                                                                                                                                                                     |
 
-Imports en revisión (`/finance/imports/review`): `GET` devuelve la cola y `POST /finance/imports/review/:id/resolve` acepta `SET_DATE`, `SET_DESTINATION`, `LINK_REVERSAL`, `DISCARD` y `CONFIRM_CARD_PAYMENT` (con `cardId` y/o `accountId` opcionales). Un 422 con `reason` mantiene el import en revisión y la web muestra el motivo traducido.
+Imports en revisión (`/finance/imports/review`): `GET` devuelve la cola y `POST /finance/imports/review/:id/resolve` acepta `SET_DATE`, `SET_DESTINATION`, `LINK_REVERSAL` (con `originalTransactionId`), `DISCARD` y `CONFIRM_CARD_PAYMENT` (con `cardId` y/o `accountId` opcionales). Un 422 con `reason` en `details` mantiene el import en revisión y la web muestra el motivo traducido.
 
 Mutaciones de cuentas/tarjetas/préstamos/instituciones/txs confirmadas invalidan `FINANCE_BALANCE_SHEET_QUERY_KEY`.
 

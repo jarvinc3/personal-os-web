@@ -59,16 +59,19 @@ export function ImportReviewSheetContent({
     destination: sheet.destination,
     card: sheet.card,
     account: sheet.account,
+    originalTransaction: sheet.originalTransaction,
     onDateChange: sheet.setDate,
   }
   const actions = {
     openDestination: () => sheet.picker.openPicker("destination"),
     openCard: () => sheet.picker.openPicker("card"),
     openAccount: () => sheet.picker.openPicker("account"),
+    openOriginal: () => sheet.picker.openPicker("original"),
   }
   const catalog = {
     accounts: sheet.accounts,
     cards: sheet.cards,
+    categories: sheet.categories,
   }
 
   return (
@@ -112,7 +115,16 @@ export function ImportReviewSheetContent({
           institutions: sheet.institutions,
           accounts: sheet.accounts,
           cards: sheet.cards,
+          categories: sheet.categories,
         }}
+        original={
+          sheet.plan.showOriginal
+            ? {
+                candidate: item.candidate,
+                onSelect: sheet.selectOriginal,
+              }
+            : null
+        }
         display={display}
         onSelectDestination={sheet.selectDestination}
         onSelectCard={sheet.selectCard}

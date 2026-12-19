@@ -1,5 +1,6 @@
 "use client"
 
+import { ImportReviewOriginalSheet } from "@/src/modules/finance/imports-review/components/import-review-original-sheet"
 import type { ImportReviewPicker } from "@/src/modules/finance/imports-review/hooks/use-import-review-selection"
 import type { ImportReviewDestinationPlan } from "@/src/modules/finance/imports-review/lib/import-review-actions"
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
@@ -7,7 +8,10 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceCategory,
   FinanceInstitution,
+  FinanceTransaction,
+  ImportReviewCandidate,
 } from "@/src/modules/finance/shared/types/entities.types"
 
 type ImportReviewPickerKey = Exclude<ImportReviewPicker, "none">
@@ -20,7 +24,12 @@ type ImportReviewSheetPickersProps = {
     institutions: FinanceInstitution[]
     accounts: FinanceAccount[]
     cards: FinanceCard[]
+    categories: readonly FinanceCategory[]
   }
+  original: {
+    candidate: ImportReviewCandidate
+    onSelect: (transaction: FinanceTransaction) => void
+  } | null
   display: FinanceMoneyDisplay
   onSelectDestination: (value: string) => void
   onSelectCard: (value: string) => void
@@ -32,6 +41,7 @@ export function ImportReviewSheetPickers({
   closeHandlerFor,
   destinationKind,
   catalog,
+  original,
   display,
   onSelectDestination,
   onSelectCard,
@@ -42,6 +52,7 @@ export function ImportReviewSheetPickers({
     destinationKind === "card" || destinationKind === "card-payment"
   const showAccount =
     destinationKind === "account" || destinationKind === "card-payment"
+  const creditCards = catalog.cards.filter((card) => card.type === "CREDIT")
 
   return (
     <>
@@ -63,7 +74,7 @@ export function ImportReviewSheetPickers({
           onOpenChange={closeHandlerFor("card")}
           institutions={catalog.institutions}
           accounts={[]}
-          cards={catalog.cards}
+          cards={creditCards}
           display={display}
           onSelect={onSelectCard}
         />
@@ -79,6 +90,17 @@ export function ImportReviewSheetPickers({
           accountsOnly
           display={display}
           onSelect={onSelectAccount}
+        />
+      ) : null}
+
+      {original ? (
+        <ImportReviewOriginalSheet
+          open={picker === "original"}
+          onOpenChange={closeHandlerFor("original")}
+          candidate={original.candidate}
+          categories={catalog.categories}
+          display={display}
+          onSelect={original.onSelect}
         />
       ) : null}
     </>

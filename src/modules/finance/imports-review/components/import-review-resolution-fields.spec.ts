@@ -11,6 +11,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 
 const DISPLAY: FinanceMoneyDisplay = {
@@ -56,10 +57,40 @@ const CARD: FinanceCard = {
   balances: [],
 }
 
+const ORIGINAL_TRANSACTION: FinanceTransaction = {
+  id: "tx-original",
+  type: "DEBIT",
+  status: "CONFIRMED",
+  editable: "FULL",
+  amount: "1500.00",
+  currency: "DOP",
+  ledgerAmount: "1500.00",
+  ledgerCurrency: "DOP",
+  amountBaseCurrency: "1500.00",
+  exchangeRate: null,
+  accountId: "account-1",
+  accountName: "Cuenta corriente",
+  cardId: null,
+  cardName: null,
+  categoryId: null,
+  merchant: "Compra original",
+  merchantName: "Compra original",
+  notes: null,
+  source: null,
+  transactionDate: "2026-11-09T12:00:00.000Z",
+  description: null,
+  transferGroupId: null,
+  transferToAccountId: null,
+  transferToAccountName: null,
+  transferToCardId: null,
+  transferToCardName: null,
+}
+
 function renderFields(input: {
   reason: string | null
   date?: string
   disabled?: boolean
+  originalTransaction?: FinanceTransaction | null
 }): string {
   const noop = () => {}
   const queryClient = new QueryClient({
@@ -76,14 +107,16 @@ function renderFields(input: {
           destination: "",
           card: "",
           account: "",
+          originalTransaction: input.originalTransaction ?? null,
           onDateChange: noop,
         },
         actions: {
           openDestination: noop,
           openCard: noop,
           openAccount: noop,
+          openOriginal: noop,
         },
-        catalog: { accounts: [ACCOUNT], cards: [CARD] },
+        catalog: { accounts: [ACCOUNT], cards: [CARD], categories: [] },
         display: DISPLAY,
         disabled: input.disabled ?? false,
       })
@@ -137,6 +170,24 @@ describe("ImportReviewResolutionFields", () => {
     assert.match(withDate, /Fecha de la operación/)
     assert.match(withDate, /10 nov 2026/)
     assert.match(withoutDate, /Elegir fecha/)
+  })
+
+  it("pide el movimiento original para un reverso", () => {
+    const html = renderFields({ reason: "REVERSAL_ORIGINAL_AMBIGUOUS" })
+
+    assert.match(html, /Movimiento original/)
+    assert.match(html, /Elige el movimiento original/)
+  })
+
+  it("muestra el movimiento original elegido como fila compacta", () => {
+    const html = renderFields({
+      reason: "REVERSAL_ORIGINAL_AMBIGUOUS",
+      originalTransaction: ORIGINAL_TRANSACTION,
+    })
+
+    assert.match(html, /Compra original/)
+    assert.match(html, /1,500/)
+    assert.doesNotMatch(html, /Elige el movimiento original/)
   })
 
   it("no pinta campos cuando el motivo no pide ninguno", () => {

@@ -20,6 +20,7 @@ describe("resolveImportReviewPlan", () => {
   it("pide la tarjeta o la cuenta de origen según el motivo del pago", () => {
     for (const reason of [
       "CARD_PAYMENT_CARD_NOT_FOUND",
+      "CARD_PAYMENT_CARD_NOT_CREDIT",
       "CARD_PAYMENT_CARD_AMBIGUOUS",
     ]) {
       const plan = resolveImportReviewPlan(reason)
@@ -73,6 +74,7 @@ describe("resolveImportReviewPlan", () => {
       const plan = resolveImportReviewPlan(reason)
       assert.equal(plan.primaryAction, "LINK_REVERSAL")
       assert.deepEqual(plan.destination, { kind: "none" })
+      assert.equal(plan.showOriginal, true)
     }
   })
 
@@ -82,6 +84,7 @@ describe("resolveImportReviewPlan", () => {
       assert.equal(plan.primaryAction, null)
       assert.deepEqual(plan.destination, { kind: "none" })
       assert.equal(plan.showDate, false)
+      assert.equal(plan.showOriginal, false)
       assert.equal(plan.proposalsLink, false)
     }
   })

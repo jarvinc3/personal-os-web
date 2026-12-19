@@ -1,6 +1,6 @@
 "use client"
 
-import { ListChecksIcon } from "lucide-react"
+import { ChevronDownIcon, LinkIcon, ListChecksIcon } from "lucide-react"
 
 import { FinanceDateField } from "@/src/modules/finance/shared/components/forms/date-field"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
@@ -8,7 +8,10 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceCategory,
+  FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { TransactionMovementRow } from "@/src/modules/finance/transactions"
 import type {
   ImportReviewDestinationPlan,
   ImportReviewPlan,
@@ -19,12 +22,21 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@/src/shared/components/ui/field"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
 type ImportReviewResolutionValues = {
   date: string
   destination: string
   card: string
   account: string
+  originalTransaction: FinanceTransaction | null
   onDateChange: (value: string) => void
 }
 
@@ -32,11 +44,13 @@ type ImportReviewResolutionActions = {
   openDestination: () => void
   openCard: () => void
   openAccount: () => void
+  openOriginal: () => void
 }
 
 type ImportReviewResolutionCatalog = {
   accounts: FinanceAccount[]
   cards: FinanceCard[]
+  categories: readonly FinanceCategory[]
 }
 
 type ImportReviewResolutionFieldsProps = {
@@ -81,6 +95,60 @@ function ImportDestinationField({
         placeholder={placeholder}
         onClick={onOpen}
       />
+    </Field>
+  )
+}
+
+function OriginalTransactionField({
+  originalTransaction,
+  categories,
+  display,
+  disabled,
+  onOpen,
+}: {
+  originalTransaction: FinanceTransaction | null
+  categories: readonly FinanceCategory[]
+  display: FinanceMoneyDisplay
+  disabled: boolean
+  onOpen: () => void
+}) {
+  return (
+    <Field className="gap-1">
+      <FieldLabel className="text-sm text-muted-foreground">
+        Movimiento original
+      </FieldLabel>
+      {originalTransaction ? (
+        <TransactionMovementRow
+          transaction={originalTransaction}
+          categories={categories}
+          display={display}
+          variant="compact"
+          onPress={disabled ? undefined : onOpen}
+        />
+      ) : (
+        <Item
+          render={<button type="button" disabled={disabled} onClick={onOpen} />}
+          className={cn(
+            "h-14 gap-3 bg-card px-3 disabled:opacity-50",
+            PRESSABLE_CLASS
+          )}
+        >
+          <ItemMedia className="text-muted-foreground">
+            <LinkIcon className="size-4" aria-hidden />
+          </ItemMedia>
+          <ItemContent className="min-w-0">
+            <ItemTitle className="w-full">
+              Elige el movimiento original
+            </ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <ChevronDownIcon
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden
+            />
+          </ItemActions>
+        </Item>
+      )}
     </Field>
   )
 }
@@ -182,12 +250,25 @@ export function ImportReviewResolutionFields({
   display,
   disabled,
 }: ImportReviewResolutionFieldsProps) {
-  if (!plan.showDate && plan.destination.kind === "none") {
+  if (
+    !plan.showDate &&
+    plan.destination.kind === "none" &&
+    !plan.showOriginal
+  ) {
     return null
   }
 
   return (
     <SummarySection title="Completar datos" icon={ListChecksIcon}>
+      {plan.showOriginal ? (
+        <OriginalTransactionField
+          originalTransaction={values.originalTransaction}
+          categories={catalog.categories}
+          display={display}
+          disabled={disabled}
+          onOpen={actions.openOriginal}
+        />
+      ) : null}
       {plan.showDate ? (
         <FinanceDateField
           label="Fecha de la operación"

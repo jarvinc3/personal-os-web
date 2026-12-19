@@ -18,6 +18,18 @@ function readResponseDetails(value: unknown): Record<string, unknown> | null {
   return value as Record<string, unknown>
 }
 
+function readErrorReason(body: ApiErrorBody): string | null {
+  if (typeof body.reason === "string" && body.reason.trim()) {
+    return body.reason.trim()
+  }
+  const details = readResponseDetails(body.details)
+  const nested = details?.reason
+  if (typeof nested === "string" && nested.trim()) {
+    return nested.trim()
+  }
+  return null
+}
+
 export class ApiError extends Error {
   readonly status: number
   readonly code?: string
@@ -108,10 +120,7 @@ export function mapStatusToError(
   const requestId =
     typeof body.requestId === "string" ? body.requestId : undefined
   const path = typeof body.path === "string" ? body.path : fallbackPath
-  const reason =
-    typeof body.reason === "string" && body.reason.trim()
-      ? body.reason.trim()
-      : null
+  const reason = readErrorReason(body)
 
   switch (status) {
     case 401:

@@ -267,8 +267,10 @@ describe("importReviewPendingFailure", () => {
   it("lee el motivo nuevo de un 422 que deja el import en revisión", () => {
     const error = mapStatusToError(422, {
       message: "El import sigue en revisión",
-      importId: "import-1",
-      reason: "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS",
+      details: {
+        importId: "import-1",
+        reason: "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS",
+      },
     })
 
     assert.deepEqual(importReviewPendingFailure(error), {

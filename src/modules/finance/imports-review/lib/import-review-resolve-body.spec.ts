@@ -12,6 +12,7 @@ const EMPTY_SELECTION = {
   destination: "",
   card: "",
   account: "",
+  originalTransactionId: "",
 }
 
 describe("buildImportReviewResolveBody", () => {
@@ -66,7 +67,7 @@ describe("buildImportReviewResolveBody", () => {
     }
   })
 
-  it("arma LINK_REVERSAL con o sin movimiento original", () => {
+  it("exige el movimiento original para LINK_REVERSAL", () => {
     const withoutOriginal = buildImportReviewResolveBody({
       action: "LINK_REVERSAL",
     })
@@ -75,10 +76,7 @@ describe("buildImportReviewResolveBody", () => {
       originalTransactionId: " tx-original ",
     })
 
-    assert.equal(withoutOriginal.ok, true)
-    if (withoutOriginal.ok) {
-      assert.deepEqual(withoutOriginal.body, { action: "LINK_REVERSAL" })
-    }
+    assert.equal(withoutOriginal.ok, false)
     assert.equal(withOriginal.ok, true)
     if (withOriginal.ok) {
       assert.deepEqual(withOriginal.body, {
@@ -225,7 +223,7 @@ describe("buildImportReviewPlanBody", () => {
     }
   })
 
-  it("vincula el reverso sin original cuando no hay selector", () => {
+  it("no arma LINK_REVERSAL sin movimiento original elegido", () => {
     const payload = buildImportReviewPlanBody(
       resolveImportReviewPlan("REVERSAL_ORIGINAL_AMBIGUOUS"),
       EMPTY_SELECTION,
@@ -233,9 +231,23 @@ describe("buildImportReviewPlanBody", () => {
     )
 
     assert.ok(payload)
+    assert.equal(payload.ok, false)
+  })
+
+  it("vincula el reverso con el movimiento original elegido", () => {
+    const payload = buildImportReviewPlanBody(
+      resolveImportReviewPlan("REVERSAL_ORIGINAL_AMBIGUOUS"),
+      { ...EMPTY_SELECTION, originalTransactionId: "tx-original" },
+      "America/Santo_Domingo"
+    )
+
+    assert.ok(payload)
     assert.equal(payload.ok, true)
     if (payload.ok) {
-      assert.deepEqual(payload.body, { action: "LINK_REVERSAL" })
+      assert.deepEqual(payload.body, {
+        action: "LINK_REVERSAL",
+        originalTransactionId: "tx-original",
+      })
     }
   })
 

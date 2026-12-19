@@ -12,7 +12,7 @@ import {
 export type ImportReviewResolveBody =
   | { action: "SET_DATE"; transactionDate: string }
   | { action: "SET_DESTINATION"; accountId?: string; cardId?: string }
-  | { action: "LINK_REVERSAL"; originalTransactionId?: string }
+  | { action: "LINK_REVERSAL"; originalTransactionId: string }
   | { action: "CONFIRM_CARD_PAYMENT"; cardId?: string; accountId?: string }
   | { action: "DISCARD"; reason: string }
 
@@ -21,6 +21,7 @@ export type ImportReviewSelection = {
   destination: string
   card: string
   account: string
+  originalTransactionId: string
 }
 
 export type ImportReviewResolveInput = {
@@ -76,11 +77,14 @@ function buildLinkReversalBody(
   input: ImportReviewResolveInput
 ): PayloadResult<ImportReviewResolveBody> {
   const originalTransactionId = optionalText(input.originalTransactionId)
+  if (!originalTransactionId) {
+    return { ok: false, error: "Elige el movimiento original" }
+  }
   return {
     ok: true,
     body: {
       action: IMPORT_REVIEW_ACTIONS.linkReversal,
-      ...(originalTransactionId ? { originalTransactionId } : {}),
+      originalTransactionId,
     },
   }
 }
@@ -179,9 +183,10 @@ const PLAN_BODY_BUILDERS: Record<
       accountId: account.accountId,
     })
   },
-  LINK_REVERSAL: () =>
+  LINK_REVERSAL: (_plan, selection) =>
     buildImportReviewResolveBody({
       action: IMPORT_REVIEW_ACTIONS.linkReversal,
+      originalTransactionId: selection.originalTransactionId,
     }),
 }
 

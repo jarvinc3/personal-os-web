@@ -31,6 +31,7 @@ export type ImportReviewPlan = {
   primaryAction: ImportReviewPrimaryAction | null
   destination: ImportReviewDestinationPlan
   showDate: boolean
+  showOriginal: boolean
   proposalsLink: boolean
 }
 
@@ -46,12 +47,14 @@ function reasonPlan(input: {
   primaryAction: ImportReviewPrimaryAction | null
   destination: ImportReviewDestinationPlan
   showDate?: boolean
+  showOriginal?: boolean
   proposalsLink?: boolean
 }): ImportReviewPlan {
   return {
     primaryAction: input.primaryAction,
     destination: input.destination,
     showDate: input.showDate ?? false,
+    showOriginal: input.showOriginal ?? false,
     proposalsLink: input.proposalsLink ?? false,
   }
 }
@@ -59,6 +62,7 @@ function reasonPlan(input: {
 const REVERSAL_PLAN = reasonPlan({
   primaryAction: "LINK_REVERSAL",
   destination: NO_DESTINATION,
+  showOriginal: true,
 })
 
 const TRANSFER_ACCOUNT_PLAN = reasonPlan({
@@ -78,6 +82,10 @@ const DIRECT_PLANS: Record<string, ImportReviewPlan> = {
     destination: CARD_PAYMENT_DESTINATION,
   }),
   CARD_PAYMENT_CARD_NOT_FOUND: reasonPlan({
+    primaryAction: "SET_DESTINATION",
+    destination: CARD_DESTINATION,
+  }),
+  CARD_PAYMENT_CARD_NOT_CREDIT: reasonPlan({
     primaryAction: "SET_DESTINATION",
     destination: CARD_DESTINATION,
   }),
