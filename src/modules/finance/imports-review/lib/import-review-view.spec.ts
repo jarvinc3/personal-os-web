@@ -1,13 +1,16 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { ApiError } from "@/src/config/api-client.utils.ts"
+import { ApiError, mapStatusToError } from "@/src/config/api-client.utils.ts"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { ImportReviewCandidate } from "@/src/modules/finance/shared/types/entities.types"
 
 import {
   importReviewAmountLabel,
+  importReviewInitialDate,
   importReviewMovementLabel,
+  importReviewPendingFailure,
+  importReviewPendingLabel,
   importReviewProductLabel,
   importReviewReasonLabel,
   importReviewReceivedLabel,
@@ -15,6 +18,7 @@ import {
   isImportReviewEndpointUnavailable,
   readImportReviewCandidate,
   readImportReviewItem,
+  shouldShowImportReviewBanner,
 } from "./import-review-view.ts"
 import { importReviewEndpointPayload } from "./import-review.fixtures.ts"
 
@@ -256,5 +260,112 @@ describe("isImportReviewEndpointUnavailable", () => {
     )
     assert.equal(isImportReviewEndpointUnavailable(new Error("fallo")), false)
     assert.equal(isImportReviewEndpointUnavailable(null), false)
+  })
+})
+
+describe("importReviewPendingFailure", () => {
+  it("lee el motivo nuevo de un 422 que deja el import en revisión", () => {
+    const error = mapStatusToError(422, {
+      message: "El import sigue en revisión",
+      importId: "import-1",
+      reason: "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS",
+    })
+
+    assert.deepEqual(importReviewPendingFailure(error), {
+      reason: "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS",
+    })
+  })
+
+  it("conserva un 422 sin motivo y no confunde otros fallos", () => {
+    assert.deepEqual(
+      importReviewPendingFailure(
+        new ApiError(422, "El import sigue en revisión")
+      ),
+      { reason: null }
+    )
+    assert.equal(
+      importReviewPendingFailure(new ApiError(400, "Acción inválida")),
+      null
+    )
+    assert.equal(
+      importReviewPendingFailure(new ApiError(404, "No existe")),
+      null
+    )
+    assert.equal(importReviewPendingFailure(new Error("sin red")), null)
+  })
+})
+
+describe("importReviewInitialDate", () => {
+  it("toma la fecha de operación y si no la sugerida", () => {
+    assert.equal(importReviewInitialDate(candidateOf()), "2026-11-10")
+    assert.equal(
+      importReviewInitialDate(
+        candidateOf({
+          transactionDate: null,
+          suggestedTransactionDate: "2026-11-11T00:00:00.000Z",
+        })
+      ),
+      "2026-11-11"
+    )
+  })
+
+  it("queda vacía sin ninguna fecha", () => {
+    assert.equal(
+      importReviewInitialDate(
+        candidateOf({ transactionDate: null, suggestedTransactionDate: null })
+      ),
+      ""
+    )
+  })
+})
+
+describe("importReviewPendingLabel", () => {
+  it("usa singular para un pendiente y plural para varios", () => {
+    assert.equal(importReviewPendingLabel(1), "Tienes 1 movimiento por revisar")
+    assert.equal(
+      importReviewPendingLabel(4),
+      "Tienes 4 movimientos por revisar"
+    )
+  })
+
+  it("no escribe aviso cuando no hay pendientes", () => {
+    assert.equal(importReviewPendingLabel(0), "")
+    assert.equal(importReviewPendingLabel(-1), "")
+  })
+})
+
+describe("shouldShowImportReviewBanner", () => {
+  it("se oculta sin módulo, con 0 pendientes o si la consulta falla", () => {
+    assert.equal(
+      shouldShowImportReviewBanner({ isEnabled: false, error: null, count: 2 }),
+      false
+    )
+    assert.equal(
+      shouldShowImportReviewBanner({ isEnabled: true, error: null, count: 0 }),
+      false
+    )
+    assert.equal(
+      shouldShowImportReviewBanner({
+        isEnabled: true,
+        error: new ApiError(404, "Not Found"),
+        count: 2,
+      }),
+      false
+    )
+    assert.equal(
+      shouldShowImportReviewBanner({
+        isEnabled: true,
+        error: new ApiError(500, "Server Error"),
+        count: 2,
+      }),
+      false
+    )
+  })
+
+  it("se muestra habilitado con pendientes y sin error", () => {
+    assert.equal(
+      shouldShowImportReviewBanner({ isEnabled: true, error: null, count: 2 }),
+      true
+    )
   })
 })

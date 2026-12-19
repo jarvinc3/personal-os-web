@@ -1,8 +1,10 @@
 import assert from "node:assert/strict"
-import { describe, it } from "node:test"
+import { after, before, describe, it } from "node:test"
 
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
+
+import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 import { ImportReviewCard } from "@/src/modules/finance/imports-review/components/import-review-card"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -49,9 +51,19 @@ function item(overrides: Partial<ImportReviewItem> = {}): ImportReviewItem {
   }
 }
 
-function render(review: ImportReviewItem): string {
+let dom: Awaited<ReturnType<typeof installTestDom>>
+
+before(async () => {
+  dom = await installTestDom()
+})
+
+after(async () => {
+  await dom?.cleanup()
+})
+
+function render(review: ImportReviewItem, onPress?: () => void): string {
   return renderToStaticMarkup(
-    createElement(ImportReviewCard, { item: review, display: DISPLAY })
+    createElement(ImportReviewCard, { item: review, display: DISPLAY, onPress })
   )
 }
 
@@ -104,5 +116,30 @@ describe("ImportReviewCard", () => {
 
   it("sin fecha de recepcion no agrega el aviso de revision", () => {
     assert.doesNotMatch(render(item({ createdAt: "" })), /En revisión desde/)
+  })
+
+  it("se pinta como boton con chevron y foco visible al abrir revision", () => {
+    const html = render(item(), () => {})
+
+    assert.match(html, /^<button[^>]*type="button"/)
+    assert.match(html, /focus-visible:ring-3/)
+    assert.match(html, /lucide-chevron-right/)
+  })
+
+  it("avisa al pulsar la card para abrir la hoja de revision", async () => {
+    let opened = 0
+    await dom.render(
+      createElement(ImportReviewCard, {
+        item: item(),
+        display: DISPLAY,
+        onPress: () => {
+          opened += 1
+        },
+      })
+    )
+    const button = dom.container.querySelector<HTMLButtonElement>("button")
+    assert.ok(button, "la card debe ser un botón")
+    button.click()
+    assert.equal(opened, 1)
   })
 })

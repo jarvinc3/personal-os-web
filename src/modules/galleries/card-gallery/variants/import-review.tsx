@@ -14,8 +14,12 @@ export const importReviewVariants: readonly GalleryVariant[] = [
     label: "Compra",
     propLabel: "Con comercio y referencia",
     height: "≈ 230 px",
-    render: ({ display }) => (
-      <ImportReviewCard item={galleryReviewPurchase} display={display} />
+    render: ({ display, notifyTap }) => (
+      <ImportReviewCard
+        item={galleryReviewPurchase}
+        display={display}
+        onPress={notifyTap}
+      />
     ),
   },
   {
@@ -23,8 +27,12 @@ export const importReviewVariants: readonly GalleryVariant[] = [
     label: "Transferencia enviada",
     propLabel: "Con la cuenta de origen",
     height: "≈ 210 px",
-    render: ({ display }) => (
-      <ImportReviewCard item={galleryReviewTransfer} display={display} />
+    render: ({ display, notifyTap }) => (
+      <ImportReviewCard
+        item={galleryReviewTransfer}
+        display={display}
+        onPress={notifyTap}
+      />
     ),
   },
   {
@@ -32,8 +40,12 @@ export const importReviewVariants: readonly GalleryVariant[] = [
     label: "Pago de tarjeta",
     propLabel: "Cuenta de origen y tarjeta",
     height: "≈ 210 px",
-    render: ({ display }) => (
-      <ImportReviewCard item={galleryReviewCardPayment} display={display} />
+    render: ({ display, notifyTap }) => (
+      <ImportReviewCard
+        item={galleryReviewCardPayment}
+        display={display}
+        onPress={notifyTap}
+      />
     ),
   },
   {
@@ -41,8 +53,12 @@ export const importReviewVariants: readonly GalleryVariant[] = [
     label: "Sin moneda",
     propLabel: "Omite el importe y explica el motivo",
     height: "≈ 210 px",
-    render: ({ display }) => (
-      <ImportReviewCard item={galleryReviewMissingCurrency} display={display} />
+    render: ({ display, notifyTap }) => (
+      <ImportReviewCard
+        item={galleryReviewMissingCurrency}
+        display={display}
+        onPress={notifyTap}
+      />
     ),
   },
 ]

@@ -7,6 +7,8 @@ export type ApiErrorBody = {
   existingMerchantId?: string | null
   /** Contexto extra del fallo; hoy el 409 del pago de tarjeta trae el candidato. */
   details?: unknown
+  /** Motivo legible del back para rechazos que se corrigen (hoy el 422 de imports). */
+  reason?: unknown
 }
 
 function readResponseDetails(value: unknown): Record<string, unknown> | null {
@@ -25,6 +27,8 @@ export class ApiError extends Error {
   readonly retryAfterMs: number | null
   /** Cuerpo `details` del error, cuando el back lo manda. */
   readonly details: Record<string, unknown> | null
+  /** Motivo del back cuando lo incluye en el cuerpo del error. */
+  readonly reason: string | null
 
   constructor(
     status: number,
@@ -36,6 +40,7 @@ export class ApiError extends Error {
       existingMerchantId?: string | null
       retryAfterMs?: number | null
       responseDetails?: Record<string, unknown> | null
+      reason?: string | null
     }
   ) {
     super(message)
@@ -47,6 +52,7 @@ export class ApiError extends Error {
     this.existingMerchantId = extras?.existingMerchantId ?? null
     this.retryAfterMs = extras?.retryAfterMs ?? null
     this.details = extras?.responseDetails ?? null
+    this.reason = extras?.reason ?? null
   }
 }
 
@@ -102,6 +108,10 @@ export function mapStatusToError(
   const requestId =
     typeof body.requestId === "string" ? body.requestId : undefined
   const path = typeof body.path === "string" ? body.path : fallbackPath
+  const reason =
+    typeof body.reason === "string" && body.reason.trim()
+      ? body.reason.trim()
+      : null
 
   switch (status) {
     case 401:
@@ -165,7 +175,8 @@ export function mapStatusToError(
         messageFromBody ?? "Error en la solicitud",
         code,
         requestId,
-        path
+        path,
+        { reason }
       )
   }
 }

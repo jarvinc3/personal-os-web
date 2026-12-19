@@ -52,6 +52,18 @@ describe("mapStatusToError", () => {
     })
   })
 
+  it("conserva el motivo del rechazo 422", () => {
+    const error = mapStatusToError(422, {
+      message: "El import sigue en revisión",
+      importId: "import-1",
+      reason: "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS",
+    })
+
+    assert.equal(error.status, 422)
+    assert.equal(error.message, "El import sigue en revisión")
+    assert.equal(error.reason, "CARD_PAYMENT_SOURCE_ACCOUNT_AMBIGUOUS")
+  })
+
   it("conserva el comercio que ya tiene el nombre", () => {
     const error = mapStatusToError(409, {
       message: "Ese nombre ya existe",
