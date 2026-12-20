@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.1] - 2026-12-20
+
+### Corregido
+
+- En Imports en revisión, al enlazar un reverso con su movimiento original, reintentar la carga después de un error pide la página que faltó en lugar de recargar la lista desde el inicio.
+
 ## [0.135.0] - 2026-12-19
 
 ### Agregado
