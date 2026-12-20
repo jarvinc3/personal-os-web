@@ -1,11 +1,9 @@
 import type { components } from "@/src/config/api-contract/api-schema"
 
 type ImportReviewSchemas = components["schemas"]
-type ContractImportReviewAction =
-  ImportReviewSchemas["ResolveImportReviewDto"]["action"]
 
 export type ImportReviewAction =
-  ContractImportReviewAction | "CONFIRM_CARD_PAYMENT"
+  ImportReviewSchemas["ResolveImportReviewDto"]["action"]
 
 export type ImportReviewResolution =
   ImportReviewSchemas["ImportReviewResolutionResponseDto"]
