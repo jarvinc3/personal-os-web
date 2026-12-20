@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.2",
+    highlights: [
+      "Sin cambios visibles: esta versión sincroniza el contrato del API con el servidor.",
+    ],
+  },
+  {
     version: "0.135.1",
     highlights: [
       "En Imports en revisión, al reintentar la carga de más movimientos originales después de un error, la lista pide la página que faltó.",
@@ -285,12 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.114.6",
     highlights: [
       "Sin cambios visibles: esta versión documenta la regla de acciones de las hojas y del detalle.",
-    ],
-  },
-  {
-    version: "0.114.5",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro la relevancia, el veredicto y los tiempos de consulta de Inteligencia.",
     ],
   },
 ]
