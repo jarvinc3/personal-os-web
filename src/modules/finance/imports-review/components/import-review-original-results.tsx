@@ -2,8 +2,9 @@
 
 import { SearchIcon } from "lucide-react"
 
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type { ImportReviewOriginalsQuery } from "@/src/modules/finance/imports-review/hooks/use-import-review-originals"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type {
   FinanceCategory,
   FinanceTransaction,
@@ -21,44 +22,30 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 
-type ImportReviewOriginalResultsState = {
-  isPending: boolean
-  isError: boolean
-  isFetching: boolean
-  isFetchingNextPage: boolean
-  hasNextPage: boolean
-  error: unknown
-}
-
 type ImportReviewOriginalResultsProps = {
-  transactions: readonly FinanceTransaction[]
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
-  state: ImportReviewOriginalResultsState
-  onRetry: () => void
-  onLoadMore: () => void
+  query: ImportReviewOriginalsQuery
   onSelect: (transaction: FinanceTransaction) => void
 }
 
 export function ImportReviewOriginalResults({
-  transactions,
   categories,
   display,
-  state,
-  onRetry,
-  onLoadMore,
+  query,
   onSelect,
 }: ImportReviewOriginalResultsProps) {
-  if (state.isError && transactions.length === 0) {
+  const transactions = query.transactions
+  if (query.errorState === "full") {
     return (
       <ErrorState
-        message={financeErrorMessage(state.error)}
-        onRetry={onRetry}
-        isRetrying={state.isFetching}
+        message={financeErrorMessage(query.error)}
+        onRetry={query.onRetry}
+        isRetrying={query.isFetching}
       />
     )
   }
-  if (state.isPending) {
+  if (query.isPending) {
     return (
       <div className="flex flex-col gap-2 px-3 py-2" aria-hidden>
         {Array.from({ length: 3 }, (_, index) => (
@@ -96,17 +83,17 @@ export function ImportReviewOriginalResults({
           />
         ))}
       </div>
-      {state.isError ? (
+      {query.errorState === "inline" ? (
         <InfiniteListErrorFooter
           title="No se pudieron cargar más movimientos"
-          isRetrying={state.isFetchingNextPage}
-          onRetry={onRetry}
+          isRetrying={query.isFetchingNextPage}
+          onRetry={query.onLoadMore}
         />
       ) : (
         <InfiniteListSentinel
-          hasNextPage={state.hasNextPage}
-          isFetchingNextPage={state.isFetchingNextPage}
-          onLoadMore={onLoadMore}
+          hasNextPage={query.hasNextPage}
+          isFetchingNextPage={query.isFetchingNextPage}
+          onLoadMore={query.onLoadMore}
         />
       )}
     </>
