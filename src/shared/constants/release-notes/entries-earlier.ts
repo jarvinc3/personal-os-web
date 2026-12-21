@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.116.0",
+    highlights: [
+      "Ajustes → Apariencia estrena la Galería de gráficas: cada tipo con sus variantes, datos de ejemplo, repetición de la animación y cambio de datos. Todavía no reemplaza las gráficas de las pantallas; eso llega en la siguiente entrega.",
+    ],
+  },
+  {
+    version: "0.115.3",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los componentes de subida y la sección de apariencia de una institución.",
+    ],
+  },
+  {
     version: "0.115.2",
     highlights: [
       "El color de una cuenta, una tarjeta, una categoría o una institución se elige ahora en el mismo campo: ves la muestra, el código del color y una flecha para abrir la paleta. En tarjetas e instituciones el campo deja de verse como un texto suelto dentro de la hoja.",
@@ -279,20 +291,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Los recurrentes detectados, las bandejas de correo y el historial de sincronización se ven con su card y su estado.",
       "Patrimonio muestra cada producto con su card, su color y sus marcas.",
       "Las vistas previas de institución, tarjeta y cuenta son las cards reales.",
-    ],
-  },
-  {
-    version: "0.60.1",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
-    ],
-  },
-  {
-    version: "0.60.0",
-    highlights: [
-      "La galería de cards es permanente y ahora se abre desde el índice /dev; muestra las variantes reales de cada entidad.",
-      "Institución, cuenta, tarjeta, préstamo, meta, cobro, presupuesto y comercio se ven en tamaño compacto cuando son un dato de otra pantalla.",
-      "El detalle de un movimiento muestra su categoría y las cards de su cuenta, tarjeta y comercio.",
     ],
   },
 ]

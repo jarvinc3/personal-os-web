@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.7",
+    highlights: [
+      "El detalle de un movimiento ahora usa el color de su tipo en el encabezado y en la tarjeta principal: rojo en gastos, verde en ingresos, azul en transferencias y pagos de tarjeta y ámbar en reajustes. El tipo de movimiento aparece como texto en lugar de la categoría.",
+      "La tarjeta o cuenta, la categoría, el comercio o el origen y la planificación quedan dentro de Movimiento junto con la fecha, la descripción y las notas; las secciones Detalles y Planificación se eliminan.",
+      "Desde las opciones del movimiento puedes vincularlo a una cuota, cobro o meta o quitar el vínculo, y Trazabilidad muestra la señal del correo y el correo de origen con acceso para abrirlo.",
+      "El detalle de una transferencia o de un pago de tarjeta usa la misma estructura y mantiene sus productos, la ruta, la tasa y el monto recibido.",
+    ],
+  },
+  {
     version: "0.135.6",
     highlights: [
       "En Movimientos, la lupa de la cabecera abre una hoja para buscar por comercio o descripción y abrir el detalle del movimiento que elijas.",
@@ -283,18 +292,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.116.1",
     highlights: [
       "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle, y estabiliza una prueba del agente.",
-    ],
-  },
-  {
-    version: "0.116.0",
-    highlights: [
-      "Ajustes → Apariencia estrena la Galería de gráficas: cada tipo con sus variantes, datos de ejemplo, repetición de la animación y cambio de datos. Todavía no reemplaza las gráficas de las pantallas; eso llega en la siguiente entrega.",
-    ],
-  },
-  {
-    version: "0.115.3",
-    highlights: [
-      "Sin cambios visibles: esta versión ordena por dentro los componentes de subida y la sección de apariencia de una institución.",
     ],
   },
 ]
