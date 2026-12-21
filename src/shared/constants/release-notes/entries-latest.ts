@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.4",
+    highlights: [
+      "En una tarjeta con saldos en varias monedas, abrir «Conciliar» desde un pendiente ya muestra la moneda que falta por conciliar y su saldo en la app, en lugar de la moneda principal.",
+      "En la hoja de conciliación de una tarjeta con varias monedas puedes elegir otra moneda; al cambiarla se actualizan el saldo y el formulario para esa moneda.",
+    ],
+  },
+  {
     version: "0.135.3",
     highlights: [
       "En Movimientos, un pago de tarjeta se muestra como «Pago de tarjeta» con la ruta de tu cuenta a tu tarjeta y las dos tarjetas de producto, en lugar de verse como una transferencia entre la misma cuenta.",
@@ -286,12 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "El logo de una institución y el de un comercio se cambia arrastrando la imagen o eligiéndola: el logo guardado aparece como un archivo más, lo reemplazas y, en el comercio, lo quitas. Si falla, el motivo se lee en el propio campo.",
       "Importar un estado de cuenta ya no es un botón escondido: arrastras el PDF o lo eliges en la zona de subida y ves cómo avanza. Si el PDF pide contraseña, la hoja te la pide y sigue con el mismo archivo; al terminar se abre el resultado, y si el servidor lo rechaza ves el motivo y puedes quitar el archivo.",
-    ],
-  },
-  {
-    version: "0.115.0",
-    highlights: [
-      "Sin cambios visibles: esta versión prepara la subida de archivos que después usan los logos y la importación de estados de cuenta.",
     ],
   },
 ]

@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.115.0",
+    highlights: [
+      "Sin cambios visibles: esta versión prepara la subida de archivos que después usan los logos y la importación de estados de cuenta.",
+    ],
+  },
+  {
     version: "0.114.6",
     highlights: [
       "Sin cambios visibles: esta versión documenta la regla de acciones de las hojas y del detalle.",
@@ -287,12 +293,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.58.9",
     highlights: [
       "Al crear la cuenta o iniciar sesión, la contraseña puede tener 6 caracteres como mínimo, siempre con mayúsculas, minúsculas y números.",
-    ],
-  },
-  {
-    version: "0.58.8",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
     ],
   },
 ]

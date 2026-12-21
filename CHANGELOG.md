@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.4] - 2026-12-21
+
+### Corregido
+
+- En una tarjeta con saldos en varias monedas, abrir «Conciliar» desde un pendiente de Productos, del detalle de la tarjeta o de la lista de irregularidades usa la moneda del pendiente en lugar de la principal y muestra el saldo en la app de esa moneda.
+- La hoja de conciliación de una tarjeta con varias monedas permite elegir el saldo por moneda; al cambiarlo se actualizan el saldo mostrado, el objetivo de conciliación y los valores del formulario.
+
 ## [0.135.3] - 2026-12-21
 
 ### Corregido
