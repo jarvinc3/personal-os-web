@@ -17,6 +17,7 @@ import {
   transferSchema,
   type TransferFormValues,
 } from "@/src/modules/finance/transactions/lib/transfer/transfer-form"
+import { shouldReplacePickerAfterTarget } from "@/src/modules/finance/transactions/lib/transfer/guided-transfer"
 import { transferDefaults } from "@/src/modules/finance/transactions/lib/transfer/transfer-form-values"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { usePicker } from "@/src/shared/hooks/use-picker"
@@ -90,7 +91,12 @@ export function useTransferForm({
     isEdit,
     transfer,
   })
-  const guided = useGuidedTransfer({ isEdit, openPicker, amountFieldRef })
+  const guided = useGuidedTransfer({
+    isEdit,
+    openPicker,
+    amountFieldRef,
+    picker,
+  })
 
   const submit = useTransferSubmit({
     isEdit,
@@ -116,10 +122,19 @@ export function useTransferForm({
     }
     setValue(field, next, { shouldValidate: true })
     if (field === "fromTarget") {
-      guided.advanceToDestination()
+      const replacesPicker =
+        shouldReplacePickerAfterTarget({
+          isEdit,
+          step: guided.guidedStep,
+          selected: "from",
+        }) && guided.advanceToDestination()
+      if (!replacesPicker) {
+        closeHandlerFor(picker)(false)
+      }
       return
     }
     guided.advanceToAmount()
+    closeHandlerFor(picker)(false)
   }
 
   function selectCurrency(next: string) {

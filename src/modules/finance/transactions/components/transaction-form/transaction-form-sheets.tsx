@@ -10,10 +10,15 @@ import type {
   FinanceCategory,
   FinanceCategoryType,
   FinanceInstitution,
+  FinanceMerchant,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { MerchantPickerSheet } from "@/src/modules/finance/transactions/components/transaction-form/merchant-picker-sheet"
+import { TransactionPlanningPickerSheet } from "@/src/modules/finance/transactions/components/transaction-form/transaction-planning-picker-sheet"
+import type { TransactionPlanningState } from "@/src/modules/finance/transactions/hooks/form/use-transaction-planning"
+import type { PlanningTarget } from "@/src/modules/finance/transactions/lib/transaction/planning/planning-link-compatibility"
 
 export type TransactionFormPicker =
-  "none" | "category" | "currency" | "destination"
+  "none" | "category" | "currency" | "destination" | "merchant" | "planning"
 
 type TransactionFormSheetsProps = {
   picker: TransactionFormPicker
@@ -26,9 +31,12 @@ type TransactionFormSheetsProps = {
   accounts: FinanceAccount[]
   cards: FinanceCard[]
   display: FinanceMoneyDisplay
+  planning: TransactionPlanningState
   onSelectCategory: (categoryId: string) => void
   onSelectCurrency: (currency: string) => void
   onSelectDestination: (destination: string) => void
+  onSelectMerchant: (merchant: FinanceMerchant) => void
+  onSelectPlanning: (target: PlanningTarget) => void
 }
 
 export function TransactionFormSheets({
@@ -42,10 +50,14 @@ export function TransactionFormSheets({
   accounts,
   cards,
   display,
+  planning,
   onSelectCategory,
   onSelectCurrency,
   onSelectDestination,
+  onSelectMerchant,
+  onSelectPlanning,
 }: TransactionFormSheetsProps) {
+  const isIncome = categoryType === "INCOME"
   return (
     <>
       <CategoryPickerSheet
@@ -69,8 +81,26 @@ export function TransactionFormSheets({
         institutions={institutions}
         accounts={accounts}
         cards={cards}
+        accountsOnly={isIncome}
         display={{ ...display, currency: currency || display.currency }}
         onSelect={onSelectDestination}
+      />
+
+      <MerchantPickerSheet
+        open={picker === "merchant"}
+        onOpenChange={closeHandlerFor("merchant")}
+        kind={isIncome ? "ORIGIN" : "MERCHANT"}
+        display={display}
+        onSelect={onSelectMerchant}
+      />
+
+      <TransactionPlanningPickerSheet
+        open={picker === "planning"}
+        onOpenChange={closeHandlerFor("planning")}
+        targets={planning.targets}
+        selected={planning.selected}
+        display={display}
+        onSelect={onSelectPlanning}
       />
     </>
   )

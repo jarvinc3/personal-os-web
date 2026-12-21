@@ -23,15 +23,23 @@ import {
 import type {
   FinanceMerchant,
   FinanceMerchantDuplicate,
+  FinanceMerchantKind,
   FinanceMerchantSuggestion,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 export type MerchantsQueryParams = {
+  kind?: FinanceMerchantKind
   search?: string
   dateFrom?: string
   dateTo?: string
+}
+
+export function merchantListParams(
+  params: MerchantsQueryParams = {}
+): Record<string, string | number | boolean | undefined | null> {
+  return { limit: FINANCE_LIST_PAGE_SIZE, ...params }
 }
 
 function invalidateMerchants(
@@ -53,7 +61,7 @@ export function useMerchants(
   return useInfiniteFinanceList<FinancePaginated<FinanceMerchant>>({
     queryKey: [...FINANCE_MERCHANTS_QUERY_KEY, "list", params],
     endpoint: API_ENDPOINTS.FINANCE.MERCHANTS,
-    params: { limit: FINANCE_LIST_PAGE_SIZE, ...params },
+    params: merchantListParams(params),
     enabled,
   })
 }

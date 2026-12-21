@@ -2,6 +2,17 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.61.0",
+    highlights: [
+      "Las suscripciones se ven compactas en los pagos próximos, las alertas y el calendario.",
+      "La categoría se ve como una píldora con su emoji y su color donde se menciona, y con su importe en Inicio.",
+      "El estado de cuenta y los movimientos que sobran al importar usan la misma fila que Movimientos.",
+      "Los recurrentes detectados, las bandejas de correo y el historial de sincronización se ven con su card y su estado.",
+      "Patrimonio muestra cada producto con su card, su color y sus marcas.",
+      "Las vistas previas de institución, tarjeta y cuenta son las cards reales.",
+    ],
+  },
+  {
     version: "0.60.1",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
@@ -282,14 +293,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Al guardar un gasto o un ingreso vuelves a Movimientos con el movimiento que acabas de registrar. Si abriste el formulario desde una cuenta o una tarjeta, vuelves a esa pantalla con el movimiento en su historial.",
       "Una meta de ahorro que pasa de su objetivo muestra el avance real y cuánto es el excedente. Al registrar un aporte que se pasa de la meta, la app te avisa antes de guardarlo.",
-    ],
-  },
-  {
-    version: "0.47.4",
-    highlights: [
-      "En el formulario de una suscripción, la cuenta o la tarjeta se ve a simple vista. Si la dejas vacía, la app te avisa: los pagos que registres no moverán ningún saldo hasta que la asignes, y el detalle te deja hacerlo.",
-      "El historial de una cuenta y de una tarjeta marca los movimientos revertidos en gris con su etiqueta, y muestra si una transferencia entró o salió, con signo y color.",
-      "El reparto de una conciliación muestra los nombres en español (Impuesto DGII, Comisión, Otro) y el monto completo, sin cortar los decimales.",
     ],
   },
 ]

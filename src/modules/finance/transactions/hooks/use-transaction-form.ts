@@ -1,14 +1,14 @@
 "use client"
 
-import { useEffect } from "react"
-
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { isCardPaymentTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { useTransactionFormDefaults } from "@/src/modules/finance/transactions/hooks/use-transaction-form-defaults"
 import { useTransactionFormFields } from "@/src/modules/finance/transactions/hooks/use-transaction-form-fields"
-import { useTransactionFormQueries } from "@/src/modules/finance/transactions/hooks/use-transaction-form-queries"
 import { useTransactionFormNavigation } from "@/src/modules/finance/transactions/hooks/use-transaction-form-navigation"
+import { useTransactionFormQueries } from "@/src/modules/finance/transactions/hooks/use-transaction-form-queries"
 import { useTransactionMerchantSuggestion } from "@/src/modules/finance/transactions/hooks/use-transaction-merchant-suggestion"
+import { useTransactionGuidedEffects } from "@/src/modules/finance/transactions/hooks/form/use-transaction-guided-effects"
+import { useTransactionPlanning } from "@/src/modules/finance/transactions/hooks/form/use-transaction-planning"
 import {
   EMPTY_TRANSACTION_PREFILL,
   type TransactionPrefill,
@@ -35,7 +35,10 @@ export function useTransactionForm({
   enabled: boolean
 }) {
   const prefill = initialPrefill ?? EMPTY_TRANSACTION_PREFILL
-  const queries = useTransactionFormQueries({ enabled })
+  const queries = useTransactionFormQueries({
+    enabled,
+    planningEnabled: enabled && mode === "create",
+  })
   const fields = useTransactionFormFields({
     mode,
     initialType,
@@ -57,7 +60,17 @@ export function useTransactionForm({
     locked: fields.locked,
     categories: queries.categories,
   })
-
+  const planning = useTransactionPlanning({
+    isEdit: fields.isEdit,
+    type: fields.type,
+    destination: fields.destination ?? "",
+    currency: fields.currency ?? "",
+    amount: fields.formValues.amount ?? "",
+    status: fields.formValues.status ?? "CONFIRMED",
+    installments: queries.planningInstallments,
+    goals: queries.planningGoals,
+    receivables: queries.planningReceivables,
+  })
   useTransactionFormDefaults({
     control: fields.control,
     isEdit: fields.isEdit,
@@ -75,28 +88,24 @@ export function useTransactionForm({
     getValues: fields.getValues,
     setValue: fields.setValue,
   })
-
-  const { isEdit } = fields
-  const { guidedStep, guidedDestinationOpenedRef } = navigation
-  const { openPicker } = fields
-  useEffect(() => {
-    if (
-      isEdit ||
-      guidedStep !== "destination" ||
-      guidedDestinationOpenedRef.current
-    ) {
-      return
-    }
-    guidedDestinationOpenedRef.current = true
-    openPicker("destination")
-  }, [isEdit, guidedStep, openPicker, guidedDestinationOpenedRef])
+  useTransactionGuidedEffects({
+    isEdit: fields.isEdit,
+    guidedStep: navigation.guidedStep,
+    picker: fields.picker,
+    openPicker: fields.openPicker,
+    amountFieldRef: navigation.amountFieldRef,
+    categoryOpenedRef: navigation.guidedCategoryOpenedRef,
+    destinationOpenedRef: navigation.guidedDestinationOpenedRef,
+    amountFocusedRef: navigation.guidedAmountFocusedRef,
+  })
 
   return {
     queries,
     fields,
     navigation,
     merchant,
-    isEdit,
+    planning,
+    isEdit: fields.isEdit,
     isTransferLeg:
       Boolean(transaction?.transferGroupId) || transaction?.type === "TRANSFER",
     isCardPayment: transaction ? isCardPaymentTransaction(transaction) : false,

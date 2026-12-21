@@ -8,6 +8,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { TransactionAmountField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-amount-field"
 import { TransactionDestinationField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-destination-field"
 import { TransactionMerchantField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-merchant-field"
+import { TransactionPlanningField } from "@/src/modules/finance/transactions/components/transaction-form/transaction-planning-field"
 import { LedgerDateStatusField } from "@/src/modules/finance/transactions/components/transactions-list/ledger-date-status-field"
 import type { TransactionFormState } from "@/src/modules/finance/transactions/hooks/use-transaction-form"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
@@ -48,9 +49,9 @@ export function TransactionMovementFields({
         amountRef={form.navigation.amountFieldRef}
         onCommit={() => {
           void fields.trigger("amount")
-          form.navigation.advanceToDestination()
+          form.navigation.finishGuidedFlow()
         }}
-        onBlur={form.navigation.advanceToDestination}
+        onBlur={form.navigation.finishGuidedFlow}
         onCurrencyPress={() => fields.openPicker("currency")}
       />
 
@@ -85,7 +86,12 @@ export function TransactionMovementFields({
                   label: fields.type === "CREDIT" ? "Recibido" : "Pagado",
                   switchId: fields.statusSwitchId,
                   disabled: fields.locked,
-                  onChange: statusField.onChange,
+                  onChange: (value) => {
+                    statusField.onChange(value)
+                    if (value !== "CONFIRMED") {
+                      form.planning.clear()
+                    }
+                  },
                 }}
               />
             )}
@@ -100,7 +106,19 @@ export function TransactionMovementFields({
         suggestion={form.merchant.merchantSuggestion}
         suggestionCategoryName={form.merchant.merchantSuggestionCategoryName}
         onApplySuggestion={fields.applyMerchantSuggestion}
+        onOpenPicker={() => fields.openPicker("merchant")}
       />
+
+      {fields.isEdit ? null : (
+        <TransactionPlanningField
+          selectedLabel={form.planning.selected?.label ?? null}
+          canOpen={form.planning.canOpen}
+          reason={form.planning.reason}
+          isSelectionCompatible={form.planning.isSelectionCompatible}
+          onOpen={() => fields.openPicker("planning")}
+          onClear={form.planning.clear}
+        />
+      )}
     </SummarySection>
   )
 }

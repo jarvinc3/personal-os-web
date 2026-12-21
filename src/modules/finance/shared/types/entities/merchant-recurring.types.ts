@@ -1,8 +1,13 @@
 export type FinanceMerchantCategorySource = "MANUAL" | "LEARNED" | "KEYWORD"
 
+export const FINANCE_MERCHANT_KINDS = ["MERCHANT", "ORIGIN"] as const
+export type FinanceMerchantKind = (typeof FINANCE_MERCHANT_KINDS)[number]
+
 export type FinanceMerchant = {
   id: string
   name: string
+  /** Comercio para gastos u origen para ingresos; el back lo resuelve al alta. */
+  kind?: FinanceMerchantKind
   normalizedKey: string
   aliases: string[]
   categoryId: string | null

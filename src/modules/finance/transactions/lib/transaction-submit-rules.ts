@@ -29,14 +29,16 @@ export function canSubmitTransaction({
   isEdit,
   targetsReady,
   hasTargets,
+  planningValid = true,
 }: {
   isSubmitting: boolean
   formIsValid: boolean
   isEdit: boolean
   targetsReady: boolean
   hasTargets: boolean
+  planningValid?: boolean
 }): boolean {
-  if (isSubmitting || !formIsValid) {
+  if (isSubmitting || !formIsValid || !planningValid) {
     return false
   }
   return isEdit || (targetsReady && hasTargets)

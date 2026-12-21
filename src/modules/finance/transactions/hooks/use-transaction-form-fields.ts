@@ -1,12 +1,18 @@
 "use client"
 
 import { useCallback, useId } from "react"
-import { useForm, useWatch } from "react-hook-form"
+import {
+  useForm,
+  useWatch,
+  type UseFormGetValues,
+  type UseFormSetValue,
+} from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { useFinanceAmountEntry } from "@/src/modules/finance/shared/hooks/money/use-finance-amount-entry"
 import { categoryTypeForTransaction } from "@/src/modules/finance/shared/lib/catalog/category-tree"
+import { splitLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/form/ledger-target"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -29,6 +35,38 @@ import {
   type TransactionFormValues,
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
 import { usePicker } from "@/src/shared/hooks/use-picker"
+
+function clearIncompatibleTypeFields({
+  categories,
+  isEdit,
+  next,
+  getValues,
+  setValue,
+  openPicker,
+}: {
+  categories: FinanceCategory[]
+  isEdit: boolean
+  next: MovementType
+  getValues: UseFormGetValues<TransactionFormValues>
+  setValue: UseFormSetValue<TransactionFormValues>
+  openPicker: (picker: TransactionFormPicker) => void
+}): void {
+  const expected = categoryTypeForTransaction(next)
+  const current = categories.find((item) => item.id === getValues("categoryId"))
+  if (current && current.type !== expected) {
+    setValue("categoryId", CATALOG_NONE)
+    openPicker("category")
+  }
+  if (isEdit) {
+    return
+  }
+  if (getValues("merchant").trim()) {
+    setValue("merchant", "", { shouldDirty: true })
+  }
+  if (next === "CREDIT" && splitLedgerTarget(getValues("destination")).cardId) {
+    setValue("destination", CATALOG_NONE, { shouldValidate: true })
+  }
+}
 
 export function useTransactionFormFields({
   mode,
@@ -105,14 +143,14 @@ export function useTransactionFormFields({
   )
 
   function clearIncompatibleCategory(next: MovementType) {
-    const expected = categoryTypeForTransaction(next)
-    const current = categories.find(
-      (item) => item.id === getValues("categoryId")
-    )
-    if (current && current.type !== expected) {
-      setValue("categoryId", CATALOG_NONE)
-      openPicker("category")
-    }
+    clearIncompatibleTypeFields({
+      categories,
+      isEdit,
+      next,
+      getValues,
+      setValue,
+      openPicker,
+    })
   }
 
   return {

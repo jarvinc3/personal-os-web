@@ -46,6 +46,7 @@ export function TransactionFormDialogs({
               body: pending.body,
               values: pending.values,
               account: pending.account,
+              planningLink: pending.planningLink,
             })
           }
         }}
@@ -73,7 +74,10 @@ export function TransactionFormDialogs({
           const pending = overdraft
           submit.setPendingOverdraft(null)
           if (pending) {
-            void submit.submitTransactionBody(pending.body)
+            void submit.submitTransactionBody(
+              pending.body,
+              pending.planningLink
+            )
           }
         }}
       />

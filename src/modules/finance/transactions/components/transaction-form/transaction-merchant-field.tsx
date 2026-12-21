@@ -1,16 +1,18 @@
 "use client"
 
+import { ChevronDownIcon, HandCoinsIcon, StoreIcon } from "lucide-react"
+import { Controller, type Control, type FieldErrors } from "react-hook-form"
+
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
+  InputGroupButton,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
 import type { FinanceMerchantSuggestion } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionFormValues } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
 import type { MovementType } from "@/src/modules/finance/transactions/lib/transaction/transaction-form-values"
-import { HandCoinsIcon, StoreIcon } from "lucide-react"
-import { Controller, type Control, type FieldErrors } from "react-hook-form"
 
 type TransactionMerchantFieldProps = {
   control: Control<TransactionFormValues>
@@ -19,6 +21,7 @@ type TransactionMerchantFieldProps = {
   suggestion: FinanceMerchantSuggestion | null
   suggestionCategoryName: string | null
   onApplySuggestion: (name: string, categoryId: string | null) => void
+  onOpenPicker: () => void
 }
 
 export function TransactionMerchantField({
@@ -28,7 +31,10 @@ export function TransactionMerchantField({
   suggestion,
   suggestionCategoryName,
   onApplySuggestion,
+  onOpenPicker,
 }: TransactionMerchantFieldProps) {
+  const isIncome = type === "CREDIT"
+  const pickerLabel = isIncome ? "Elegir origen" : "Elegir comercio"
   return (
     <Controller
       control={control}
@@ -43,11 +49,11 @@ export function TransactionMerchantField({
               htmlFor="transaction-merchant"
               className="pl-2 text-sm text-muted-foreground"
             >
-              {type === "CREDIT" ? "Origen" : "Comercio"}
+              {isIncome ? "Origen" : "Comercio"}
             </FieldLabel>
             <InputGroup className="h-10 overflow-hidden px-1">
               <InputGroupAddon align="inline-start">
-                {type === "CREDIT" ? (
+                {isIncome ? (
                   <HandCoinsIcon className="text-muted-foreground" />
                 ) : (
                   <StoreIcon className="text-muted-foreground" />
@@ -60,6 +66,15 @@ export function TransactionMerchantField({
                 onBlur={field.onBlur}
                 aria-invalid={errors.merchant ? true : undefined}
               />
+              <InputGroupAddon align="inline-end">
+                <InputGroupButton
+                  size="icon-sm"
+                  aria-label={pickerLabel}
+                  onClick={onOpenPicker}
+                >
+                  <ChevronDownIcon className="size-4" aria-hidden="true" />
+                </InputGroupButton>
+              </InputGroupAddon>
             </InputGroup>
             {errors.merchant?.message ? (
               <FieldError>{errors.merchant.message}</FieldError>
