@@ -145,7 +145,7 @@ function CardDetailScreenBody({ cardId }: CardDetailScreenProps) {
         money={detail.money}
         baseCurrency={detail.baseCurrency}
         currencies={detail.balances.map((balance) => balance.currency)}
-        primaryBalance={detail.balances[0]}
+        balances={detail.balances}
         firstStatement={detail.statements.first}
         sheets={sheets}
       />

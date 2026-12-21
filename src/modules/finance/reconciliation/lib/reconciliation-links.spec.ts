@@ -88,6 +88,36 @@ describe("reconciliationProductHref", () => {
     )
   })
 
+  it("keeps the pending card currency in the reconciliation link", () => {
+    assert.equal(
+      reconciliationProductHref({
+        item: {
+          kind: "card",
+          accountId: null,
+          cardId: "card-1",
+          currency: "DOP",
+        },
+        ...products,
+      }),
+      "/finance/institutions/inst-1/cards/card-1?sheet=card-reconciliation-sheet&currency=DOP"
+    )
+  })
+
+  it("keeps accounts single-currency without a currency query", () => {
+    assert.equal(
+      reconciliationProductHref({
+        item: {
+          kind: "account",
+          accountId: "acc-1",
+          cardId: null,
+          currency: "DOP",
+        },
+        ...products,
+      }),
+      "/finance/institutions/inst-1/accounts/acc-1?sheet=account-reconciliation-sheet"
+    )
+  })
+
   it("returns null when the product is not loaded", () => {
     assert.equal(
       reconciliationProductHref({

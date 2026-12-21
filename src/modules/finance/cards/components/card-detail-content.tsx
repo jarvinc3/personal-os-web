@@ -3,7 +3,10 @@
 import { CardStatementsSection } from "@/src/modules/finance/cards/components/statements/card-statements-section"
 import type { CardDetailStatements } from "@/src/modules/finance/cards/hooks/use-card-detail"
 import { IrregularitiesSection } from "@/src/modules/finance/integrity"
-import { ReconciliationsSection } from "@/src/modules/finance/reconciliation"
+import {
+  reconciliationSheetHref,
+  ReconciliationsSection,
+} from "@/src/modules/finance/reconciliation"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
@@ -96,8 +99,12 @@ export function CardDetailContent({
         reconciliationItems={reconciliations}
         display={money}
         driftHref={() => null}
-        reconciliationHref={() =>
-          `${pathname}?sheet=${FINANCE_SHEET_KEYS.cardReconciliation}`
+        reconciliationHref={(item) =>
+          reconciliationSheetHref({
+            pathname,
+            sheetKey: FINANCE_SHEET_KEYS.cardReconciliation,
+            currency: item.currency,
+          })
         }
         recalculatePending={recalculatePending}
         onRecalculate={onRecalculate}

@@ -76,6 +76,8 @@ A fin de mes el saldo de la app casi nunca coincide con el banco (impuestos, com
 5. El historial de "Conciliaciones" vive en el detalle; el producto aparece como conciliado o pendiente del mes en Productos. En Productos, debajo de ese indicador, la tarjeta "Cargos bancarios" suma los ajustes por mes, banco y tipo.
 6. Borrar el último cierre lo revierte (toast "Deshacer" y papelera); restaurarlo no duplica el efecto.
 
+Cada conciliación corresponde a una moneda del producto (`card:${cardId}:${currency}` en el back). Si la tarjeta tiene saldos en varias monedas, la hoja permite elegir entre sus saldos y, al abrirla desde un pendiente de Productos, del detalle de la tarjeta o de la lista de irregularidades, empieza en la moneda de ese pendiente y muestra su saldo en la app. Cambiar de moneda actualiza el saldo y reinicia el formulario de la conciliación. Las cuentas y las tarjetas de una sola moneda conservan su único saldo sin selector.
+
 ### Integridad interna de saldos (invariante I1)
 
 El saldo guardado de cada cuenta y tarjeta debe ser siempre la suma de sus movimientos confirmados. No es una conciliación contra el banco: es la app comprobando que no se contradice a sí misma.

@@ -3,7 +3,12 @@
 import { CardPaymentSheet } from "@/src/modules/finance/cards/components/card-payment-sheet"
 import type { CardRowSheetsState } from "@/src/modules/finance/cards/hooks/use-card-row-sheets"
 import { CardBalanceSheet } from "@/src/modules/finance/catalog"
-import { ReconciliationSheet } from "@/src/modules/finance/reconciliation"
+import {
+  ReconciliationSheet,
+  reconciliationTargetForCurrency,
+  type ReconciliationBalance,
+  type ReconciliationSheetTarget,
+} from "@/src/modules/finance/reconciliation"
 import { InstrumentHistorySheet } from "@/src/modules/finance/shared/components/instrument-history-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { resolveCardDisplayBalances } from "@/src/modules/finance/shared/lib/instruments/cards/card-balances"
@@ -31,6 +36,43 @@ function payingCurrencies(
   return currencies.length > 0 ? currencies : [fallbackCurrency]
 }
 
+type CardReconciliationSelection = {
+  balances: readonly ReconciliationBalance[]
+  target: ReconciliationSheetTarget
+}
+
+function cardReconciliationSelection({
+  card,
+  accounts,
+  currency,
+  fallbackCurrency,
+}: {
+  card: FinanceCard | null
+  accounts: readonly FinanceAccount[]
+  currency: string | null
+  fallbackCurrency: string
+}): CardReconciliationSelection | null {
+  if (!card) {
+    return null
+  }
+  const balances = resolveCardDisplayBalances(card, accounts)
+  const primary = balances[0]
+  return {
+    balances,
+    target: reconciliationTargetForCurrency({
+      target: {
+        kind: "card",
+        id: card.id,
+        currency: primary?.currency ?? fallbackCurrency,
+        name: card.name,
+        balance: primary?.balance ?? "0",
+      },
+      balances,
+      currency,
+    }),
+  }
+}
+
 export function CardRowSheets({
   sheets,
   accounts,
@@ -38,9 +80,12 @@ export function CardRowSheets({
   defaultCurrency,
 }: CardRowSheetsProps) {
   const { balancingCard, payingCard, historyCard, reconcilingCard } = sheets
-  const reconcilingBalance = reconcilingCard
-    ? resolveCardDisplayBalances(reconcilingCard, accounts)[0]
-    : undefined
+  const reconciliation = cardReconciliationSelection({
+    card: reconcilingCard,
+    accounts,
+    currency: sheets.reconciliationCurrency,
+    fallbackCurrency: money.currency,
+  })
 
   return (
     <>
@@ -70,17 +115,12 @@ export function CardRowSheets({
           helpSheetKey={FINANCE_SHEET_KEYS.cardHistory}
         />
       ) : null}
-      {reconcilingCard ? (
+      {reconcilingCard && reconciliation ? (
         <ReconciliationSheet
           open={sheets.cardReconciliation.open}
           onOpenChange={sheets.cardReconciliation.setOpen}
-          target={{
-            kind: "card",
-            id: reconcilingCard.id,
-            currency: reconcilingBalance?.currency ?? money.currency,
-            name: reconcilingCard.name,
-            balance: reconcilingBalance?.balance ?? "0",
-          }}
+          target={reconciliation.target}
+          balances={reconciliation.balances}
           display={money}
           helpSheetKey={FINANCE_SHEET_KEYS.cardReconciliation}
         />
