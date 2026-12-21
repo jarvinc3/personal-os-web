@@ -135,6 +135,8 @@ function TransactionDetailScreenBody({
             router.push(href)
           }
         }}
+        onOpenLink={() => setLinkOpen(true)}
+        onOpenUnlink={() => setOpenDialog("unlink")}
         onAskConfirmation={setOpenDialog}
       />
 

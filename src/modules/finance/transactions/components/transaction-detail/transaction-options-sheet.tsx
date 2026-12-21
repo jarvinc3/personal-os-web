@@ -14,8 +14,12 @@ type TransactionOptionsSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   onEdit: () => void
+  onOpenLink: () => void
+  onOpenUnlink: () => void
   onAskConfirmation: (dialog: TransactionDialogName) => void
 }
+
+type SheetOptionId = TransactionDetailAction | "planning"
 
 export function TransactionOptionsSheet({
   transaction,
@@ -23,16 +27,27 @@ export function TransactionOptionsSheet({
   open,
   onOpenChange,
   onEdit,
+  onOpenLink,
+  onOpenUnlink,
   onAskConfirmation,
 }: TransactionOptionsSheetProps) {
-  const handlers: Record<TransactionDetailAction, () => void> = {
+  const handlers: Record<SheetOptionId, () => void> = {
     edit: onEdit,
     confirm: () => onAskConfirmation("confirm"),
     unconfirm: () => onAskConfirmation("unconfirm"),
     reverse: () => onAskConfirmation("reverse"),
     delete: () => onAskConfirmation("delete"),
+    planning: () => {
+      if (transaction.planningLink) {
+        onOpenUnlink()
+        return
+      }
+      onOpenLink()
+    },
   }
-  const options = transactionDetailOptions(transaction).map((option) => ({
+  const options = transactionDetailOptions(transaction, {
+    includePlanning: true,
+  }).map((option) => ({
     ...option,
     onPress: handlers[option.id],
   }))

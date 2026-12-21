@@ -1,11 +1,18 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { CheckIcon, ClockIcon, Trash2Icon } from "lucide-react"
+import {
+  CheckIcon,
+  ClockIcon,
+  LinkIcon,
+  Trash2Icon,
+  UnlinkIcon,
+} from "lucide-react"
 
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   transactionDetailOptions,
+  transactionPlanningOption,
   transactionRowName,
 } from "./transaction-detail-options.ts"
 
@@ -121,5 +128,60 @@ describe("transactionDetailOptions", () => {
       options.map((option) => option.id),
       ["confirm", "delete"]
     )
+  })
+
+  it("deja las opciones de la lista sin planificación por defecto", () => {
+    const options = transactionDetailOptions(transaction({}))
+
+    assert.equal(
+      options.some((option) => (option.id as string) === "planning"),
+      false
+    )
+  })
+
+  it("agrega Vincular planificación al sheet del detalle", () => {
+    const options = transactionDetailOptions(transaction({}), {
+      includePlanning: true,
+    })
+
+    assert.deepEqual(
+      options.map((option) => option.id),
+      ["edit", "confirm", "planning", "delete"]
+    )
+    const planning = options.find((option) => option.id === "planning")
+    assert.equal(planning?.title, "Vincular planificación")
+    assert.equal(planning?.icon, LinkIcon)
+  })
+
+  it("ofrece Quitar vínculo cuando el movimiento ya está vinculado", () => {
+    const options = transactionDetailOptions(
+      transaction({
+        planningLink: {
+          kind: "SAVINGS_CONTRIBUTION",
+          targetId: "goal-1",
+          label: "Meta viaje",
+        },
+      }),
+      { includePlanning: true }
+    )
+    const planning = options.find((option) => option.id === "planning")
+
+    assert.equal(planning?.title, "Quitar vínculo")
+    assert.equal(planning?.icon, UnlinkIcon)
+  })
+
+  it("no ofrece planificación en transferencias ni en pagos de tarjeta", () => {
+    for (const movement of [
+      transaction({ type: "TRANSFER", transferGroupId: "tg-1" }),
+      transaction({ type: "CARD_PAYMENT", transferGroupId: "tg-card" }),
+    ]) {
+      assert.equal(transactionPlanningOption(movement), null)
+      assert.deepEqual(
+        transactionDetailOptions(movement, { includePlanning: true }).map(
+          (option) => option.id
+        ),
+        transactionDetailOptions(movement).map((option) => option.id)
+      )
+    }
   })
 })

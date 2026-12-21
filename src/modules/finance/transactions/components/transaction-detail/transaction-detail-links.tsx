@@ -1,7 +1,7 @@
 "use client"
 
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import { DetailField } from "@/src/modules/finance/transactions/components/transaction-detail/detail-field"
 import {
   ALERT_SOFT_TONE_CLASS_NAME,
   Alert,
@@ -9,7 +9,6 @@ import {
   AlertTitle,
 } from "@/src/shared/components/ui/alert"
 import { Button } from "@/src/shared/components/ui/button"
-import { SummarySection } from "@/src/shared/components/data-display/summary"
 import {
   CopyIcon,
   GitMergeIcon,
@@ -71,54 +70,53 @@ export function TransactionDuplicateAlert({
   )
 }
 
-type TransactionDetailLinksProps = {
+type TransactionPlanningFieldProps = {
   transaction: FinanceTransaction
   unlinking: boolean
   onOpenLink: () => void
   onOpenUnlink: () => void
 }
 
-export function TransactionDetailLinks({
+export function TransactionPlanningField({
   transaction,
   unlinking,
   onOpenLink,
   onOpenUnlink,
-}: TransactionDetailLinksProps) {
-  if (isTransferTransaction(transaction)) {
-    return null
-  }
-
+}: TransactionPlanningFieldProps) {
   return (
-    <SummarySection title="Planificación" icon={TargetIcon}>
+    <DetailField label="Planificación">
       {transaction.planningLink ? (
-        <>
-          <p className="px-1 text-sm font-medium">
-            {transaction.planningLink.label}
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-2.5">
+          <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
+            <TargetIcon
+              className="size-4 shrink-0 text-muted-foreground"
+              aria-hidden
+            />
+            <span className="truncate">{transaction.planningLink.label}</span>
+          </span>
           <Button
             type="button"
             variant="outline"
             size="sm"
-            className="self-start"
             disabled={unlinking}
             onClick={onOpenUnlink}
           >
             <UnlinkIcon className="size-4 shrink-0" />
             Quitar vínculo
           </Button>
-        </>
+        </div>
       ) : (
         <Button
           type="button"
           variant="outline"
           size="sm"
-          className="self-start"
+          className="w-fit"
           onClick={onOpenLink}
         >
           <LinkIcon className="size-4 shrink-0" />
           Vincular a cuota, cobro o meta
         </Button>
       )}
-    </SummarySection>
+    </DetailField>
   )
 }

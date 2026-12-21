@@ -1,9 +1,11 @@
 import {
   CheckIcon,
   ClockIcon,
+  LinkIcon,
   PencilIcon,
   RotateCcwIcon,
   Trash2Icon,
+  UnlinkIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -27,10 +29,42 @@ export type TransactionDetailOption = {
   quickAction?: boolean
 }
 
+export type TransactionPlanningOption = {
+  id: "planning"
+  title: string
+  icon: LucideIcon
+}
+
+export type TransactionDetailSheetOption =
+  TransactionDetailOption | TransactionPlanningOption
+
+/** Opción de planificación del detalle: no aplica a transferencias ni pagos de tarjeta. */
+export function transactionPlanningOption(
+  transaction: FinanceTransaction
+): TransactionPlanningOption | null {
+  if (isTransferTransaction(transaction)) {
+    return null
+  }
+  const linked = Boolean(transaction.planningLink)
+  return {
+    id: "planning",
+    title: linked ? "Quitar vínculo" : "Vincular planificación",
+    icon: linked ? UnlinkIcon : LinkIcon,
+  }
+}
+
 /** Opciones del menú del detalle, en el orden que devuelve la regla. */
 export function transactionDetailOptions(
   transaction: FinanceTransaction
-): readonly TransactionDetailOption[] {
+): readonly TransactionDetailOption[]
+export function transactionDetailOptions(
+  transaction: FinanceTransaction,
+  options: { includePlanning: true }
+): readonly TransactionDetailSheetOption[]
+export function transactionDetailOptions(
+  transaction: FinanceTransaction,
+  options?: { includePlanning?: boolean }
+): readonly TransactionDetailSheetOption[] {
   const isTransfer = isTransferTransaction(transaction)
   const label: Record<
     TransactionDetailAction,
@@ -60,8 +94,19 @@ export function transactionDetailOptions(
     },
   }
 
-  return transactionDetailActions(transaction).map((action) => ({
+  const base = transactionDetailActions(transaction).map((action) => ({
     id: action,
     ...label[action],
   }))
+
+  if (!options?.includePlanning) {
+    return base
+  }
+  const planning = transactionPlanningOption(transaction)
+  if (!planning) {
+    return base
+  }
+  const regular = base.filter((option) => option.id !== "delete")
+  const destructive = base.filter((option) => option.id === "delete")
+  return [...regular, planning, ...destructive]
 }

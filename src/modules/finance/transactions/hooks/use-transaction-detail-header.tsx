@@ -5,7 +5,10 @@ import { useMemo } from "react"
 
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import { transferOperationLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
+import {
+  transactionDetailAccentColor,
+  transferOperationLabel,
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
@@ -43,6 +46,9 @@ export function useTransactionDetailHeader({
     transaction && isTransferTransaction(transaction)
       ? transferOperationLabel(transaction)
       : "Movimiento"
+  const accentColor = transaction
+    ? transactionDetailAccentColor(transaction)
+    : ACCENT_FALLBACK_COLOR
 
   usePageHeader(
     {
@@ -50,8 +56,8 @@ export function useTransactionDetailHeader({
       title,
       onBack: handleBack,
       actions: headerActions,
-      accentColor: ACCENT_FALLBACK_COLOR,
+      accentColor,
     },
-    [handleBack, title, headerActions]
+    [handleBack, title, headerActions, accentColor]
   )
 }
