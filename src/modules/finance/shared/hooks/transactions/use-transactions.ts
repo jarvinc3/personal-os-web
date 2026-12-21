@@ -16,6 +16,7 @@ import {
   timelineMonthQuery,
   toUserWallClock,
   type FinanceTransactionsQuery,
+  type TimelineTransactionFilters,
 } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import {
   FINANCE_TRANSACTIONS_QUERY_KEY,
@@ -42,10 +43,7 @@ export function useTransactions(
   })
 }
 
-export type TimelineTransactionFilters = Omit<
-  FinanceTransactionsQuery,
-  "cursor" | "limit"
->
+export type { TimelineTransactionFilters }
 
 export function useTimelineTransactions(
   enabled: boolean,
@@ -59,6 +57,7 @@ export function useTimelineTransactions(
       month: currentMonthKey,
       get: (path) => apiGet(path),
       timeZone,
+      filters,
     }),
     enabled,
   })

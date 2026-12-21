@@ -1,4 +1,6 @@
 export const FINANCE_SHEET_KEYS = {
+  transactionSearch: "transaction-search-sheet",
+  transactionFilters: "transaction-filters-sheet",
   institutionOptions: "institution-options-sheet",
   account: "account-sheet",
   accountBalance: "account-balance-sheet",

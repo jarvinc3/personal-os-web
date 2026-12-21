@@ -85,3 +85,14 @@ export function groupCommitmentsByMonth(
   }
   return byMonth
 }
+
+export function scheduledCommitmentDescription(
+  commitment: Pick<ScheduledCommitment, "kind" | "hasPaymentMethod">
+): string {
+  const kindLabel =
+    commitment.kind === "LOAN" ? "Cuota de préstamo" : "Suscripción"
+  if (commitment.hasPaymentMethod) {
+    return kindLabel
+  }
+  return `${kindLabel} · Sin método de pago`
+}

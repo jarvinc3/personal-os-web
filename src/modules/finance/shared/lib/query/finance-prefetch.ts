@@ -71,6 +71,11 @@ export function prefetchFinanceCurrentMonth({
   now?: Date
 }) {
   return queryClient.prefetchQuery(
-    timelineMonthQuery({ month: monthKeyFromDate(now), get, timeZone })
+    timelineMonthQuery({
+      month: monthKeyFromDate(now),
+      get,
+      timeZone,
+      filters: {},
+    })
   )
 }

@@ -70,6 +70,24 @@ describe("buildTransactionsSearchParams", () => {
     })
     assert.equal(new URLSearchParams(qs).get("possibleDuplicates"), "true")
   })
+
+  it("sends the numeric amount bounds, including zero, and omits absent ones", () => {
+    const full = new URLSearchParams(
+      buildTransactionsSearchParams({
+        limit: 20,
+        amountMin: 0,
+        amountMax: 125.5,
+      })
+    )
+    assert.equal(full.get("amountMin"), "0")
+    assert.equal(full.get("amountMax"), "125.5")
+
+    const onlyMax = new URLSearchParams(
+      buildTransactionsSearchParams({ limit: 20, amountMax: 50 })
+    )
+    assert.equal(onlyMax.has("amountMin"), false)
+    assert.equal(onlyMax.get("amountMax"), "50")
+  })
 })
 
 describe("transactionsFromPayload", () => {
@@ -442,6 +460,7 @@ describe("timelineMonthQuery", () => {
       "timeline",
       "month",
       "2026-10",
+      {},
       laPaz,
     ])
     assert.equal(query.staleTime, 5 * 60 * 1000)
@@ -449,6 +468,47 @@ describe("timelineMonthQuery", () => {
     assert.match(paths[0] ?? "", /dateFrom=2026-10-01T04%3A00/)
     assert.match(paths[0] ?? "", /dateTo=2026-11-01T03%3A59/)
     assert.match(paths[0] ?? "", /limit=100/)
+  })
+
+  it("keeps the filters in the month query key and request", async () => {
+    const paths: string[] = []
+    const filters = {
+      type: "DEBIT" as const,
+      categoryId: "cat-1",
+      accountId: "acc-1",
+      amountMin: 10,
+      amountMax: 50,
+    }
+    const query = timelineMonthQuery({
+      month: "2026-10",
+      timeZone: laPaz,
+      filters,
+      get: async (path) => {
+        paths.push(path)
+        return { items: [], nextCursor: null, hasMore: false }
+      },
+    })
+
+    assert.deepEqual(
+      query.queryKey,
+      timelineMonthQueryKey("2026-10", laPaz, filters)
+    )
+    assert.deepEqual(query.queryKey, [
+      ...FINANCE_TRANSACTIONS_QUERY_KEY,
+      "timeline",
+      "month",
+      "2026-10",
+      filters,
+      laPaz,
+    ])
+    await query.queryFn()
+    const params = new URLSearchParams(paths[0]?.split("?")[1])
+    assert.equal(params.get("type"), "DEBIT")
+    assert.equal(params.get("categoryId"), "cat-1")
+    assert.equal(params.get("accountId"), "acc-1")
+    assert.equal(params.get("amountMin"), "10")
+    assert.equal(params.get("amountMax"), "50")
+    assert.match(paths[0] ?? "", /dateFrom=2026-10-01T04%3A00/)
   })
 })
 

@@ -5,7 +5,17 @@ import {
   financeLoadErrorMessage,
 } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/src/shared/components/ui/empty"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import { EraserIcon, SlidersHorizontalIcon } from "lucide-react"
 
 type LoadFailure = {
   failed: boolean
@@ -17,18 +27,22 @@ type TransactionsListFeedbackProps = {
   timeline: LoadFailure
   commitments: LoadFailure
   skeleton: boolean
+  noFilteredMovements: boolean
+  onClearFilters: () => void
   onRetryTimeline: () => void
   onRetryCommitments: () => void
 }
 
 /**
- * Lo que la lista muestra antes de pintar los meses: el fallo del timeline, el
- * de los compromisos programados y el esqueleto de la primera carga.
+ * Lo que la lista muestra antes de pintar los meses: fallos, esqueleto de la
+ * primera carga y el vacío cuando los filtros no dejan movimientos.
  */
 export function TransactionsListFeedback({
   timeline,
   commitments,
   skeleton,
+  noFilteredMovements,
+  onClearFilters,
   onRetryTimeline,
   onRetryCommitments,
 }: TransactionsListFeedbackProps) {
@@ -56,6 +70,27 @@ export function TransactionsListFeedback({
             <Skeleton key={index} className="h-12 w-full rounded-xl" />
           ))}
         </div>
+      ) : null}
+
+      {noFilteredMovements ? (
+        <Empty className="py-10">
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <SlidersHorizontalIcon />
+            </EmptyMedia>
+            <EmptyTitle>No hay movimientos con estos filtros</EmptyTitle>
+            <EmptyDescription>
+              Prueba a cambiar los filtros o límpialos para ver todos los
+              movimientos.
+            </EmptyDescription>
+          </EmptyHeader>
+          <EmptyContent>
+            <Button type="button" variant="outline" onClick={onClearFilters}>
+              <EraserIcon aria-hidden="true" />
+              Limpiar filtros
+            </Button>
+          </EmptyContent>
+        </Empty>
       ) : null}
     </>
   )

@@ -1,14 +1,19 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
 import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
 
 import {
   groupCommitmentsByMonth,
   loanCommitments,
+  scheduledCommitmentDescription,
   subscriptionCommitments,
 } from "./scheduled-commitments.ts"
 
@@ -143,5 +148,48 @@ describe("groupCommitmentsByMonth", () => {
       grouped.get("2026-11")?.map((item) => item.name),
       ["Earlier", "Banco", "Later"]
     )
+  })
+})
+
+describe("scheduledCommitmentDescription", () => {
+  it("no repite el dia y conserva el tipo y el aviso de metodo de pago", () => {
+    assert.equal(
+      scheduledCommitmentDescription({
+        kind: "SUBSCRIPTION",
+        hasPaymentMethod: true,
+      }),
+      "Suscripción"
+    )
+    assert.equal(
+      scheduledCommitmentDescription({
+        kind: "LOAN",
+        hasPaymentMethod: false,
+      }),
+      "Cuota de préstamo · Sin método de pago"
+    )
+  })
+
+  it("pinta la card con monto y estado pero sin repetir el dia", () => {
+    const [commitment] = subscriptionCommitments([
+      charge({ date: "2026-11-05" }),
+    ])
+    assert.ok(commitment)
+    const html = renderToStaticMarkup(
+      createElement(ScheduledCommitments, {
+        commitments: [commitment],
+        display: {
+          currency: "DOP",
+          showCents: true,
+          compactNumbers: false,
+          locale: "es-DO",
+        },
+      })
+    )
+
+    assert.match(html, /Spotify/)
+    assert.match(html, /Suscripción/)
+    assert.match(html, /5\.99/)
+    assert.match(html, /Programado/)
+    assert.doesNotMatch(html, /2026|5 nov/i)
   })
 })

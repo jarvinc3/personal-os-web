@@ -1,49 +1,42 @@
 "use client"
 
 import type { RefObject } from "react"
-import { useRouter } from "next/navigation"
 
 import { MonthFlowSummary } from "@/src/modules/finance/shared/components/month-flow-summary"
 import type { TimelineMonth } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
-import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
-import { FinanceTransactionSearch } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search"
 import { selectionCountLabel } from "@/src/shared/components/shell/selection-action-bar"
 import { MonthPicker } from "@/src/shared/components/forms/month-picker"
 import { Button } from "@/src/shared/components/ui/button"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { XIcon } from "lucide-react"
+import { SearchIcon, SlidersHorizontalIcon, XIcon } from "lucide-react"
 
 type TransactionsChromeProps = {
   chromeRef: RefObject<HTMLDivElement | null>
-  enabled: boolean
   display: FinanceMoneyDisplay
-  categories: FinanceCategory[]
   activeDate: Date
   activeMonth: TimelineMonth | undefined
+  activeFilterCount: number
   onChangeDate: (date: Date) => void
-  onNavigateMonth: (date: Date) => void
   onConfirmDate: (date: Date) => void
-  rowActions: TransactionRowActions
+  onOpenSearch: () => void
+  onOpenFilters: () => void
   /** Resumen de la selección en la cabecera, mientras el modo está activo. */
   selection: { count: number; busy: boolean; onExit: () => void } | null
 }
 
 export function TransactionsChrome({
   chromeRef,
-  enabled,
   display,
-  categories,
   activeDate,
   activeMonth,
+  activeFilterCount,
   onChangeDate,
-  onNavigateMonth,
   onConfirmDate,
-  rowActions,
+  onOpenSearch,
+  onOpenFilters,
   selection,
 }: TransactionsChromeProps) {
-  const router = useRouter()
+  const filtersActive = activeFilterCount > 0
 
   return (
     <div
@@ -67,23 +60,52 @@ export function TransactionsChrome({
           </Button>
         </div>
       ) : null}
-      <FinanceTransactionSearch
-        enabled={enabled}
-        display={display}
-        categories={categories}
-        rowActions={rowActions}
-        onSelect={(id) => router.push(APP_ROUTES.app.financeTransaction(id))}
-      />
-      <MonthPicker
-        className="mx-2 md:mx-0"
-        value={activeDate}
-        onChange={onChangeDate}
-        onNavigate={onNavigateMonth}
-        onConfirm={onConfirmDate}
-        locale={display.locale}
-        variant="default"
-        align="center"
-      />
+      <div className="mx-2 flex min-w-0 items-center gap-2 md:mx-0">
+        <MonthPicker
+          className="min-w-0 flex-1"
+          value={activeDate}
+          onChange={onChangeDate}
+          onConfirm={onConfirmDate}
+          locale={display.locale}
+          variant="default"
+          align="start"
+          showNavControls={false}
+        />
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-10 rounded-full"
+            aria-label="Buscar movimientos"
+            onClick={onOpenSearch}
+          >
+            <SearchIcon aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            variant={filtersActive ? "default" : "outline"}
+            size="icon"
+            className="relative size-10 rounded-full"
+            aria-label={
+              filtersActive
+                ? `Filtrar movimientos (${activeFilterCount} activos)`
+                : "Filtrar movimientos"
+            }
+            onClick={onOpenFilters}
+          >
+            <SlidersHorizontalIcon aria-hidden="true" />
+            {filtersActive ? (
+              <span
+                aria-hidden="true"
+                className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground ring-2 ring-background"
+              >
+                {activeFilterCount}
+              </span>
+            ) : null}
+          </Button>
+        </div>
+      </div>
       <div className="mx-2 md:mx-0">
         <MonthFlowSummary
           income={activeMonth?.totals.income}

@@ -20,6 +20,8 @@ const DISPLAY: FinanceMoneyDisplay = {
 
 const FALLBACK_COLOR = "var(--muted-foreground)"
 const TRANSFER_COLOR = "var(--info)"
+const EXPENSE_COLOR = "var(--destructive)"
+const INCOME_COLOR = "var(--success)"
 
 function category(overrides: Partial<FinanceCategory> = {}): FinanceCategory {
   return {
@@ -118,11 +120,44 @@ describe("transactionMovementModel", () => {
     assert.equal(movement.color, FALLBACK_COLOR)
   })
 
-  it("un movimiento sin categoria se queda sin icono", () => {
-    const movement = model(transaction({ categoryId: null }), [category()])
+  it("un movimiento sin categoria se queda sin icono y usa el color de su tipo", () => {
+    const debit = model(transaction({ categoryId: null, type: "DEBIT" }), [
+      category(),
+    ])
+    const credit = model(transaction({ categoryId: null, type: "CREDIT" }), [
+      category(),
+    ])
+    const adjustment = model(
+      transaction({ categoryId: null, type: "ADJUSTMENT" }),
+      [category()]
+    )
 
-    assert.equal(movement.icon, undefined)
-    assert.equal(movement.color, FALLBACK_COLOR)
+    assert.equal(debit.icon, undefined)
+    assert.equal(debit.color, EXPENSE_COLOR)
+    assert.equal(credit.icon, undefined)
+    assert.equal(credit.color, INCOME_COLOR)
+    assert.equal(adjustment.color, FALLBACK_COLOR)
+  })
+
+  it("con categoria conserva el color aunque el tipo sea gasto o ingreso", () => {
+    const movement = model(
+      transaction({ categoryId: "cat-1", type: "CREDIT" }),
+      [category({ color: "#00AA00", type: "INCOME" })]
+    )
+
+    assert.equal(movement.color, "#00AA00")
+  })
+
+  it("una transferencia sin categoria sigue usando el color de transferencia", () => {
+    const movement = model(
+      transaction({
+        type: "TRANSFER",
+        categoryId: null,
+        transferGroupId: "grp-1",
+      })
+    )
+
+    assert.equal(movement.color, TRANSFER_COLOR)
   })
 
   it("la transferencia usa su color y el sentido origen destino", () => {

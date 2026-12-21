@@ -69,6 +69,8 @@ export type MonthPickerProps = {
   renderDayContent?: (date: Date) => ReactNode
   /** Solo variant="week": muestra las flechas dobles que cambian de mes. */
   showMonthArrows?: boolean
+  /** Muestra las flechas de periodo en la cabecera; por defecto sí. */
+  showNavControls?: boolean
   labels?: Partial<MonthPickerLabels>
   className?: string
 }

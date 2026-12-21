@@ -23,10 +23,17 @@ export type FinanceTransactionsQuery = {
   dateFrom?: string
   dateTo?: string
   search?: string
+  amountMin?: number
+  amountMax?: number
   possibleDuplicates?: boolean
 }
 
-const OPTIONAL_KEYS = [
+export type TimelineTransactionFilters = Omit<
+  FinanceTransactionsQuery,
+  "cursor" | "limit"
+>
+
+export const TRANSACTION_QUERY_FILTER_KEYS = [
   "transferGroupId",
   "accountId",
   "cardId",
@@ -37,6 +44,9 @@ const OPTIONAL_KEYS = [
   "dateFrom",
   "dateTo",
   "search",
+  "amountMin",
+  "amountMax",
+  "possibleDuplicates",
 ] as const
 
 export function buildTransactionsSearchParams(
@@ -50,11 +60,20 @@ export function buildTransactionsSearchParams(
   if (query.cursor) {
     params.set("cursor", query.cursor)
   }
-  if (query.possibleDuplicates) {
-    params.set("possibleDuplicates", "true")
-  }
-  for (const key of OPTIONAL_KEYS) {
+  for (const key of TRANSACTION_QUERY_FILTER_KEYS) {
     const value = query[key]
+    if (typeof value === "boolean") {
+      if (value) {
+        params.set(key, "true")
+      }
+      continue
+    }
+    if (typeof value === "number") {
+      if (Number.isFinite(value)) {
+        params.set(key, String(value))
+      }
+      continue
+    }
     if (
       typeof value === "string" &&
       value.trim() &&
