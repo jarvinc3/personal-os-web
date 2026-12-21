@@ -29,11 +29,15 @@ type TransactionDetailHeaderProps = {
   categories: readonly FinanceCategory[]
 }
 
-function movementIcon(
-  transaction: FinanceTransaction,
-  categories: readonly FinanceCategory[],
+function movementIcon({
+  transaction,
+  categories,
+  isTransfer,
+}: {
+  transaction: FinanceTransaction
+  categories: readonly FinanceCategory[]
   isTransfer: boolean
-): string | undefined {
+}): string | undefined {
   if (isTransfer || !transaction.categoryId) {
     return undefined
   }
@@ -138,7 +142,7 @@ export function TransactionDetailHeader({
 }: TransactionDetailHeaderProps) {
   const isTransfer = isTransferTransaction(tx)
   const isInactive = isInactiveTransactionStatus(tx.status)
-  const icon = movementIcon(tx, categories, isTransfer)
+  const icon = movementIcon({ transaction: tx, categories, isTransfer })
   const sign = displayedMovementSign(tx)
   const side = movementSideMoney(tx)
   const title = movementTitle(tx, isTransfer)

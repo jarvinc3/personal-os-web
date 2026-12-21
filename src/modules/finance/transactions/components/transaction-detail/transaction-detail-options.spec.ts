@@ -12,6 +12,7 @@ import {
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   transactionDetailOptions,
+  transactionDetailSheetOptions,
   transactionPlanningOption,
   transactionRowName,
 } from "./transaction-detail-options.ts"
@@ -131,18 +132,15 @@ describe("transactionDetailOptions", () => {
   })
 
   it("deja las opciones de la lista sin planificación por defecto", () => {
-    const options = transactionDetailOptions(transaction({}))
+    const ids: readonly string[] = transactionDetailOptions(
+      transaction({})
+    ).map((option) => option.id)
 
-    assert.equal(
-      options.some((option) => (option.id as string) === "planning"),
-      false
-    )
+    assert.equal(ids.includes("planning"), false)
   })
 
   it("agrega Vincular planificación al sheet del detalle", () => {
-    const options = transactionDetailOptions(transaction({}), {
-      includePlanning: true,
-    })
+    const options = transactionDetailSheetOptions(transaction({}))
 
     assert.deepEqual(
       options.map((option) => option.id),
@@ -154,15 +152,14 @@ describe("transactionDetailOptions", () => {
   })
 
   it("ofrece Quitar vínculo cuando el movimiento ya está vinculado", () => {
-    const options = transactionDetailOptions(
+    const options = transactionDetailSheetOptions(
       transaction({
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
           targetId: "goal-1",
           label: "Meta viaje",
         },
-      }),
-      { includePlanning: true }
+      })
     )
     const planning = options.find((option) => option.id === "planning")
 
@@ -177,9 +174,7 @@ describe("transactionDetailOptions", () => {
     ]) {
       assert.equal(transactionPlanningOption(movement), null)
       assert.deepEqual(
-        transactionDetailOptions(movement, { includePlanning: true }).map(
-          (option) => option.id
-        ),
+        transactionDetailSheetOptions(movement).map((option) => option.id),
         transactionDetailOptions(movement).map((option) => option.id)
       )
     }

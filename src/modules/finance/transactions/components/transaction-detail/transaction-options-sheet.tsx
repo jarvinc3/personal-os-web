@@ -5,8 +5,11 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { formatTransactionDate } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionDialogName } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-detail-dialogs"
-import type { TransactionDetailAction } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
-import { transactionDetailOptions } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-options"
+import {
+  TRANSACTION_PLANNING_OPTION_ID,
+  transactionDetailSheetOptions,
+  type TransactionDetailSheetOption,
+} from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-options"
 
 type TransactionOptionsSheetProps = {
   transaction: FinanceTransaction
@@ -19,7 +22,7 @@ type TransactionOptionsSheetProps = {
   onAskConfirmation: (dialog: TransactionDialogName) => void
 }
 
-type SheetOptionId = TransactionDetailAction | "planning"
+type SheetOptionId = TransactionDetailSheetOption["id"]
 
 export function TransactionOptionsSheet({
   transaction,
@@ -37,7 +40,7 @@ export function TransactionOptionsSheet({
     unconfirm: () => onAskConfirmation("unconfirm"),
     reverse: () => onAskConfirmation("reverse"),
     delete: () => onAskConfirmation("delete"),
-    planning: () => {
+    [TRANSACTION_PLANNING_OPTION_ID]: () => {
       if (transaction.planningLink) {
         onOpenUnlink()
         return
@@ -45,9 +48,7 @@ export function TransactionOptionsSheet({
       onOpenLink()
     },
   }
-  const options = transactionDetailOptions(transaction, {
-    includePlanning: true,
-  }).map((option) => ({
+  const options = transactionDetailSheetOptions(transaction).map((option) => ({
     ...option,
     onPress: handlers[option.id],
   }))

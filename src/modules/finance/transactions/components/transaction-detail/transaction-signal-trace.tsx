@@ -17,6 +17,8 @@ import {
 } from "@/src/shared/components/ui/item"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
 
+const TRACE_NOT_AVAILABLE = "No disponible"
+
 export function TransactionSignalTrace({
   transaction,
 }: {
@@ -38,7 +40,7 @@ export function TransactionSignalTrace({
             </ItemMedia>
             <ItemContent>
               <ItemTitle className="line-clamp-2 text-sm font-medium break-words">
-                {trace.signalId ? `ID ${trace.signalId}` : "No disponible"}
+                {trace.signalId ? `ID ${trace.signalId}` : TRACE_NOT_AVAILABLE}
               </ItemTitle>
             </ItemContent>
           </Item>
@@ -78,7 +80,7 @@ export function TransactionSignalTrace({
               </ItemMedia>
               <ItemContent>
                 <ItemTitle className="text-sm font-medium">
-                  No disponible
+                  {TRACE_NOT_AVAILABLE}
                 </ItemTitle>
               </ItemContent>
             </Item>

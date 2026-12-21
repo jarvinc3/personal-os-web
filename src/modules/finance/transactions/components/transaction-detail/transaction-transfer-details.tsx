@@ -151,10 +151,10 @@ function RateField({
   estimated: boolean
   isCardPayment: boolean
 }) {
+  if (!rateLabel && !estimated) {
+    return null
+  }
   if (!rateLabel) {
-    if (!estimated) {
-      return null
-    }
     return (
       <p className="text-xs text-muted-foreground">{rateNote(isCardPayment)}</p>
     )

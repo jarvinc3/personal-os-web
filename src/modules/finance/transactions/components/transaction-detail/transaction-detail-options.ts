@@ -29,8 +29,10 @@ export type TransactionDetailOption = {
   quickAction?: boolean
 }
 
+export const TRANSACTION_PLANNING_OPTION_ID = "planning" as const
+
 export type TransactionPlanningOption = {
-  id: "planning"
+  id: typeof TRANSACTION_PLANNING_OPTION_ID
   title: string
   icon: LucideIcon
 }
@@ -47,24 +49,16 @@ export function transactionPlanningOption(
   }
   const linked = Boolean(transaction.planningLink)
   return {
-    id: "planning",
+    id: TRANSACTION_PLANNING_OPTION_ID,
     title: linked ? "Quitar vínculo" : "Vincular planificación",
     icon: linked ? UnlinkIcon : LinkIcon,
   }
 }
 
-/** Opciones del menú del detalle, en el orden que devuelve la regla. */
+/** Opciones del menú del movimiento, en el orden que devuelve la regla. */
 export function transactionDetailOptions(
   transaction: FinanceTransaction
-): readonly TransactionDetailOption[]
-export function transactionDetailOptions(
-  transaction: FinanceTransaction,
-  options: { includePlanning: true }
-): readonly TransactionDetailSheetOption[]
-export function transactionDetailOptions(
-  transaction: FinanceTransaction,
-  options?: { includePlanning?: boolean }
-): readonly TransactionDetailSheetOption[] {
+): readonly TransactionDetailOption[] {
   const isTransfer = isTransferTransaction(transaction)
   const label: Record<
     TransactionDetailAction,
@@ -94,19 +88,22 @@ export function transactionDetailOptions(
     },
   }
 
-  const base = transactionDetailActions(transaction).map((action) => ({
+  return transactionDetailActions(transaction).map((action) => ({
     id: action,
     ...label[action],
   }))
+}
 
-  if (!options?.includePlanning) {
-    return base
-  }
+/** Opciones del sheet del detalle: suma la planificación antes de las acciones destructivas. */
+export function transactionDetailSheetOptions(
+  transaction: FinanceTransaction
+): readonly TransactionDetailSheetOption[] {
+  const options = transactionDetailOptions(transaction)
   const planning = transactionPlanningOption(transaction)
   if (!planning) {
-    return base
+    return options
   }
-  const regular = base.filter((option) => option.id !== "delete")
-  const destructive = base.filter((option) => option.id === "delete")
+  const regular = options.filter((option) => option.id !== "delete")
+  const destructive = options.filter((option) => option.id === "delete")
   return [...regular, planning, ...destructive]
 }
