@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.2] - 2026-12-20
+
+### Cambiado
+
+- El contrato versionado del API sigue al back: `POST /api/finance/imports/review/{id}/resolve` acepta `CONFIRM_CARD_PAYMENT` con `cardId` y/o `accountId` opcionales. Los tipos regenerados en `src/config/api-contract/api-schema.ts` ya traen la acción y el tipo local que la añadía se elimina; la app se comporta igual ([personal-os-back#743](https://github.com/jarvinc3/personal-os-back/pull/743)).
+
+## [0.135.1] - 2026-12-20
+
+### Corregido
+
+- En Imports en revisión, al enlazar un reverso con su movimiento original, reintentar la carga después de un error pide la página que faltó en lugar de recargar la lista desde el inicio.
+
 ## [0.135.0] - 2026-12-19
 
 ### Agregado

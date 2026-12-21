@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.5",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro la relevancia, el veredicto y los tiempos de consulta de Inteligencia.",
+    ],
+  },
+  {
+    version: "0.114.4",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena por dentro los conjuntos de valores del catálogo, los préstamos, las metas y los ajustes de Finanzas.",
+    ],
+  },
+  {
     version: "0.114.3",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los umbrales de presupuesto y los ciclos de cobro.",
@@ -284,16 +296,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "El comercio de un movimiento se muestra tal como lo escribiste.",
       "Los nombres de las opciones y del menú de acciones ya no se cortan en el móvil, y el total de la dona de Suscripciones se ve completo.",
       "Al editar una suscripción, el selector de fecha empieza cerrado.",
-    ],
-  },
-  {
-    version: "0.58.6",
-    highlights: [
-      "La hora de cada movimiento se ve en tu zona horaria en la lista, el detalle y el formulario, y coincide en los tres.",
-      "En Planificación, la cabecera muestra siempre el resumen de la pestaña en la que estás y la pestaña activa se lee bien.",
-      "Una suscripción activa con la fecha de cobro pasada aparece marcada como «Vencida».",
-      "Pausar una suscripción ahora pide confirmación; reanudarla no.",
-      "El detalle de un presupuesto muestra su cabecera al instante y carga sus gastos en segundo plano.",
     ],
   },
 ]

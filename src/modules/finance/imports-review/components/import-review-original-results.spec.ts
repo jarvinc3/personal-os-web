@@ -1,12 +1,14 @@
 import assert from "node:assert/strict"
-import { describe, it } from "node:test"
+import { after, before, beforeEach, describe, it } from "node:test"
 
-import { createElement } from "react"
+import { act, createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 import { ImportReviewOriginalResults } from "@/src/modules/finance/imports-review/components/import-review-original-results"
+import type { ImportReviewOriginalsQuery } from "@/src/modules/finance/imports-review/hooks/use-import-review-originals"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 const DISPLAY: FinanceMoneyDisplay = {
   currency: "DOP",
@@ -15,13 +17,16 @@ const DISPLAY: FinanceMoneyDisplay = {
   locale: "es-DO",
 }
 
-const STATE = {
+const QUERY: ImportReviewOriginalsQuery = {
+  transactions: [],
+  error: null,
+  errorState: "none",
   isPending: false,
-  isError: false,
   isFetching: false,
   isFetchingNextPage: false,
   hasNextPage: false,
-  error: null,
+  onRetry: () => {},
+  onLoadMore: () => {},
 }
 
 const PURCHASE: FinanceTransaction = {
@@ -54,17 +59,18 @@ const PURCHASE: FinanceTransaction = {
 
 function renderResults(input: {
   transactions?: readonly FinanceTransaction[]
-  state?: Partial<typeof STATE>
+  query?: Partial<ImportReviewOriginalsQuery>
 }): string {
   const noop = () => {}
   return renderToStaticMarkup(
     createElement(ImportReviewOriginalResults, {
-      transactions: input.transactions ?? [],
       categories: [],
       display: DISPLAY,
-      state: { ...STATE, ...input.state },
-      onRetry: noop,
-      onLoadMore: noop,
+      query: {
+        ...QUERY,
+        transactions: input.transactions ?? [],
+        ...input.query,
+      },
       onSelect: noop,
     })
   )
@@ -73,8 +79,8 @@ function renderResults(input: {
 describe("ImportReviewOriginalResults", () => {
   it("muestra el error inicial con reintento", () => {
     const html = renderResults({
-      state: {
-        isError: true,
+      query: {
+        errorState: "full",
         error: new Error("fallo de red"),
       },
     })
@@ -84,7 +90,7 @@ describe("ImportReviewOriginalResults", () => {
   })
 
   it("muestra esqueleto mientras carga", () => {
-    const html = renderResults({ state: { isPending: true } })
+    const html = renderResults({ query: { isPending: true } })
 
     assert.match(html, /aria-hidden="true"/)
   })
@@ -106,7 +112,10 @@ describe("ImportReviewOriginalResults", () => {
   it("agrega el pie de error si falla la siguiente página", () => {
     const html = renderResults({
       transactions: [PURCHASE],
-      state: { isError: true, error: new Error("siguiente página") },
+      query: {
+        errorState: "inline",
+        error: new Error("siguiente página"),
+      },
     })
 
     assert.match(html, /No se pudieron cargar más movimientos/)
@@ -116,9 +125,95 @@ describe("ImportReviewOriginalResults", () => {
   it("deja el centinela de scroll cuando hay más páginas", () => {
     const html = renderResults({
       transactions: [PURCHASE],
-      state: { hasNextPage: true },
+      query: { hasNextPage: true },
     })
 
     assert.match(html, /Cargar más/)
+  })
+})
+
+describe("ImportReviewOriginalResults retries", () => {
+  let dom: Awaited<ReturnType<typeof installTestDom>>
+
+  before(async () => {
+    dom = await installTestDom()
+  })
+
+  after(async () => {
+    await dom?.cleanup()
+  })
+
+  beforeEach(async () => {
+    await dom.render(null)
+  })
+
+  function retryButton(): HTMLButtonElement {
+    const button = Array.from(
+      dom.container.ownerDocument.querySelectorAll<HTMLButtonElement>("button")
+    ).find((candidate) => candidate.textContent?.includes("Reintentar"))
+    assert.ok(button, "falta el botón Reintentar")
+    return button
+  }
+
+  it("reintenta el error inicial con onRetry", async () => {
+    let retries = 0
+    let loads = 0
+    await dom.render(
+      createElement(ImportReviewOriginalResults, {
+        categories: [],
+        display: DISPLAY,
+        query: {
+          ...QUERY,
+          transactions: [],
+          errorState: "full",
+          error: new Error("fallo de red"),
+          onRetry: () => {
+            retries += 1
+          },
+          onLoadMore: () => {
+            loads += 1
+          },
+        },
+        onSelect: () => {},
+      })
+    )
+
+    await act(async () => {
+      retryButton().click()
+    })
+
+    assert.equal(retries, 1)
+    assert.equal(loads, 0)
+  })
+
+  it("reintenta la siguiente página fallida con onLoadMore", async () => {
+    let retries = 0
+    let loads = 0
+    await dom.render(
+      createElement(ImportReviewOriginalResults, {
+        categories: [],
+        display: DISPLAY,
+        query: {
+          ...QUERY,
+          transactions: [PURCHASE],
+          errorState: "inline",
+          error: new Error("siguiente página"),
+          onRetry: () => {
+            retries += 1
+          },
+          onLoadMore: () => {
+            loads += 1
+          },
+        },
+        onSelect: () => {},
+      })
+    )
+
+    await act(async () => {
+      retryButton().click()
+    })
+
+    assert.equal(loads, 1)
+    assert.equal(retries, 0)
   })
 })

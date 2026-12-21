@@ -2,6 +2,16 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.58.6",
+    highlights: [
+      "La hora de cada movimiento se ve en tu zona horaria en la lista, el detalle y el formulario, y coincide en los tres.",
+      "En Planificación, la cabecera muestra siempre el resumen de la pestaña en la que estás y la pestaña activa se lee bien.",
+      "Una suscripción activa con la fecha de cobro pasada aparece marcada como «Vencida».",
+      "Pausar una suscripción ahora pide confirmación; reanudarla no.",
+      "El detalle de un presupuesto muestra su cabecera al instante y carga sus gastos en segundo plano.",
+    ],
+  },
+  {
     version: "0.58.5",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
@@ -283,18 +293,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
       "Al crear una tarjeta de crédito ya queda con la deuda que escribes, no con el límite completo. Un saldo vacío cuenta como 0.",
       "La tarjeta de Finanzas del inicio muestra los mismos ingresos y gastos del mes que Movimientos, incluidos los de hoy.",
       "El mensaje de WhatsApp de cobros saluda por el primer nombre, dice cuántos cobros son y cuánto deben en cada moneda.",
-    ],
-  },
-  {
-    version: "0.45.8",
-    highlights: [
-      "El detalle de un préstamo ya abre siempre: si una cuota llega sin un capital legible, el plan de amortización muestra esa fila y deja el saldo restante en blanco, en vez de caer en una pantalla de error.",
-    ],
-  },
-  {
-    version: "0.45.7",
-    highlights: [
-      "En el detalle de una cuenta en dólares, los totales de ingresos y egresos del mes ya se muestran en dólares y suman solo los movimientos de esa cuenta.",
     ],
   },
 ]

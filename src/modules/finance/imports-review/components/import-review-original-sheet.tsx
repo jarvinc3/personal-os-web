@@ -3,26 +3,15 @@
 import { SearchIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { filterReversalOriginals } from "@/src/modules/finance/imports-review/lib/reversal-originals"
 import { ImportReviewOriginalResults } from "@/src/modules/finance/imports-review/components/import-review-original-results"
+import { useImportReviewOriginals } from "@/src/modules/finance/imports-review/hooks/use-import-review-originals"
 import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
-import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
-import {
-  FINANCE_LIST_PAGE_SIZE,
-  infiniteListItems,
-} from "@/src/modules/finance/shared/lib/query/finance-query-options"
-import { toUserWallClock } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import {
-  FINANCE_TRANSACTIONS_QUERY_KEY,
-  type FinancePaginated,
-} from "@/src/modules/finance/shared/types/api.types"
 import type {
   FinanceCategory,
   FinanceTransaction,
   ImportReviewCandidate,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
@@ -32,7 +21,6 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
-import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 
 type ImportReviewOriginalSheetProps = {
   open: boolean
@@ -56,32 +44,10 @@ export function ImportReviewOriginalSheet({
   onSelect,
 }: ImportReviewOriginalSheetProps) {
   const [search, setSearch] = useState("")
-  const timeZone = useUserTimeZone()
-  const trimmedSearch = search.trim()
-  const query = useInfiniteFinanceList<FinancePaginated<FinanceTransaction>>({
-    queryKey: [
-      ...FINANCE_TRANSACTIONS_QUERY_KEY,
-      "import-review-originals",
-      trimmedSearch,
-      timeZone,
-    ],
-    endpoint: API_ENDPOINTS.FINANCE.TRANSACTIONS,
-    params: {
-      limit: FINANCE_LIST_PAGE_SIZE,
-      type: "DEBIT",
-      status: "CONFIRMED",
-      search: trimmedSearch,
-    },
-    select: (data) => ({
-      ...data,
-      pages: data.pages.map((page) => ({
-        ...page,
-        items: page.items.map((transaction) =>
-          toUserWallClock(transaction, timeZone)
-        ),
-      })),
-    }),
+  const originals = useImportReviewOriginals({
     enabled: open,
+    search,
+    candidate,
   })
 
   useEffect(() => {
@@ -119,22 +85,9 @@ export function ImportReviewOriginalSheet({
           </Field>
 
           <ImportReviewOriginalResults
-            transactions={filterReversalOriginals(
-              infiniteListItems(query.data),
-              candidate
-            )}
             categories={categories}
             display={display}
-            state={{
-              isPending: query.isPending,
-              isError: query.isError,
-              isFetching: query.isFetching,
-              isFetchingNextPage: query.isFetchingNextPage,
-              hasNextPage: query.hasNextPage,
-              error: query.error,
-            }}
-            onRetry={() => void query.refetch()}
-            onLoadMore={() => void query.fetchNextPage()}
+            query={originals}
             onSelect={choose}
           />
         </SheetBody>

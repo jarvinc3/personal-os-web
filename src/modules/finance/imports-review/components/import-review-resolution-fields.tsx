@@ -99,19 +99,21 @@ function ImportDestinationField({
   )
 }
 
+type OriginalTransactionFieldProps = {
+  originalTransaction: FinanceTransaction | null
+  categories: readonly FinanceCategory[]
+  display: FinanceMoneyDisplay
+  disabled: boolean
+  onOpen: () => void
+}
+
 function OriginalTransactionField({
   originalTransaction,
   categories,
   display,
   disabled,
   onOpen,
-}: {
-  originalTransaction: FinanceTransaction | null
-  categories: readonly FinanceCategory[]
-  display: FinanceMoneyDisplay
-  disabled: boolean
-  onOpen: () => void
-}) {
+}: OriginalTransactionFieldProps) {
   return (
     <Field className="gap-1">
       <FieldLabel className="text-sm text-muted-foreground">

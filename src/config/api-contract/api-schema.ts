@@ -1127,7 +1127,7 @@ export type paths = {
         };
         get?: never;
         put?: never;
-        /** Fija fecha o destino, enlaza el reverso o descarta un import */
+        /** Fija fecha o destino, confirma un pago de tarjeta, enlaza el reverso o descarta un import */
         post: operations["ImportReviewController_resolve"];
         delete?: never;
         options?: never;
@@ -4815,18 +4815,18 @@ export type components = {
         };
         ResolveImportReviewDto: {
             /**
-             * @description SET_DATE fija la fecha, SET_DESTINATION elige cuenta o tarjeta, LINK_REVERSAL enlaza el original y DISCARD descarta el import.
+             * @description SET_DATE fija la fecha, SET_DESTINATION elige cuenta o tarjeta, LINK_REVERSAL enlaza el original, CONFIRM_CARD_PAYMENT confirma un pago de tarjeta y DISCARD descarta el import.
              * @enum {string}
              */
-            action: "SET_DATE" | "SET_DESTINATION" | "LINK_REVERSAL" | "DISCARD";
+            action: "SET_DATE" | "SET_DESTINATION" | "LINK_REVERSAL" | "CONFIRM_CARD_PAYMENT" | "DISCARD";
             /**
              * Format: date-time
              * @description Fecha de operación para SET_DATE
              */
             transactionDate?: string;
-            /** @description Cuenta de destino para SET_DESTINATION */
+            /** @description Cuenta de destino para SET_DESTINATION o cuenta de origen para CONFIRM_CARD_PAYMENT */
             accountId?: string;
-            /** @description Tarjeta de destino para SET_DESTINATION */
+            /** @description Tarjeta de destino para SET_DESTINATION o tarjeta pagada para CONFIRM_CARD_PAYMENT */
             cardId?: string;
             /** @description Movimiento original para LINK_REVERSAL */
             originalTransactionId?: string;
