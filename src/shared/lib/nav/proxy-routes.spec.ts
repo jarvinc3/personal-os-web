@@ -18,6 +18,18 @@ function redirect(
   return resolveRouteRedirect({ pathname, search, hasUser })
 }
 
+function requireRedirect(
+  pathname: string,
+  hasUser: boolean,
+  search = ""
+): string {
+  const targetPath = redirect(pathname, hasUser, search)
+  if (!targetPath) {
+    throw new Error(`Expected a redirect for ${pathname}${search}`)
+  }
+  return targetPath
+}
+
 function loginHref(next: string): string {
   return `${LOGIN}?next=${encodeURIComponent(next)}`
 }
@@ -78,7 +90,7 @@ describe("resolveRedirectUrl", () => {
   }
 
   it("codifica el next en la query sin meterlo en el pathname", () => {
-    const targetPath = redirect(
+    const targetPath = requireRedirect(
       "/finance/transactions",
       false,
       "?sheet=release-notes-sheet"
@@ -90,10 +102,10 @@ describe("resolveRedirectUrl", () => {
 
     const url = redirectUrl(
       "/finance/transactions?sheet=release-notes-sheet",
-      targetPath ?? ""
+      targetPath
     )
 
-    assert.equal(url.pathname, "/login")
+    assert.equal(url.pathname, LOGIN)
     assert.equal(
       url.search,
       "?next=%2Ffinance%2Ftransactions%3Fsheet%3Drelease-notes-sheet"
@@ -104,17 +116,17 @@ describe("resolveRedirectUrl", () => {
   })
 
   it("reemplaza la query original aunque tenga varios parámetros", () => {
-    const targetPath = redirect(
+    const targetPath = requireRedirect(
       "/finance/transactions",
       false,
       "?month=2026-12&tab=pending"
     )
     const url = redirectUrl(
       "/finance/transactions?month=2026-12&tab=pending",
-      targetPath ?? ""
+      targetPath
     )
 
-    assert.equal(url.pathname, "/login")
+    assert.equal(url.pathname, LOGIN)
     assert.equal(
       url.search,
       "?next=%2Ffinance%2Ftransactions%3Fmonth%3D2026-12%26tab%3Dpending"
@@ -122,18 +134,18 @@ describe("resolveRedirectUrl", () => {
   })
 
   it("manda la raíz sin sesión al login sin query", () => {
-    const targetPath = redirect("/", false)
-    const url = redirectUrl("/", targetPath ?? "")
+    const targetPath = requireRedirect("/", false)
+    const url = redirectUrl("/", targetPath)
 
-    assert.equal(url.pathname, "/login")
+    assert.equal(url.pathname, LOGIN)
     assert.equal(url.search, "")
   })
 
   it("con sesión manda la raíz y el login a home sin query", () => {
-    const homeFromRoot = redirectUrl("/", redirect("/", true) ?? "")
+    const homeFromRoot = redirectUrl("/", requireRedirect("/", true))
     const homeFromLogin = redirectUrl(
       "/login?next=%2Ffinance%2Ftransactions",
-      redirect("/login", true) ?? ""
+      requireRedirect("/login", true)
     )
 
     assert.equal(homeFromRoot.pathname, "/home")
