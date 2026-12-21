@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.3",
+    highlights: [
+      "En Movimientos, un pago de tarjeta se muestra como «Pago de tarjeta» con la ruta de tu cuenta a tu tarjeta y las dos tarjetas de producto, en lugar de verse como una transferencia entre la misma cuenta.",
+      "La acción Editar ya no aparece en un pago de tarjeta, porque todavía no tiene un formulario propio para editarlo.",
+    ],
+  },
+  {
     version: "0.135.2",
     highlights: [
       "Sin cambios visibles: esta versión sincroniza el contrato del API con el servidor.",
@@ -285,12 +292,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.115.0",
     highlights: [
       "Sin cambios visibles: esta versión prepara la subida de archivos que después usan los logos y la importación de estados de cuenta.",
-    ],
-  },
-  {
-    version: "0.114.6",
-    highlights: [
-      "Sin cambios visibles: esta versión documenta la regla de acciones de las hojas y del detalle.",
     ],
   },
 ]

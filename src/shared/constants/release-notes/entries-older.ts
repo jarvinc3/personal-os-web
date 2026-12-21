@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.58.7",
+    highlights: [
+      "Las fechas de Finanzas se ven igual en toda la app, con la abreviatura «sep» y sin fechas en formato técnico.",
+      "El comercio de un movimiento se muestra tal como lo escribiste.",
+      "Los nombres de las opciones y del menú de acciones ya no se cortan en el móvil, y el total de la dona de Suscripciones se ve completo.",
+      "Al editar una suscripción, el selector de fecha empieza cerrado.",
+    ],
+  },
+  {
     version: "0.58.6",
     highlights: [
       "La hora de cada movimiento se ve en tu zona horaria en la lista, el detalle y el formulario, y coincide en los tres.",
@@ -285,14 +294,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Al transferir entre monedas ya ves la tasa del día y puedes escribir la que usó el banco o el monto que recibiste. Antes de guardar ves cuánto entrará en la cuenta destino.",
       "El detalle de la transferencia muestra lo enviado, lo recibido y la tasa. Si dejaste la tasa del día, te avisa que es una estimación.",
-    ],
-  },
-  {
-    version: "0.45.9",
-    highlights: [
-      "Al crear una tarjeta de crédito ya queda con la deuda que escribes, no con el límite completo. Un saldo vacío cuenta como 0.",
-      "La tarjeta de Finanzas del inicio muestra los mismos ingresos y gastos del mes que Movimientos, incluidos los de hoy.",
-      "El mensaje de WhatsApp de cobros saluda por el primer nombre, dice cuántos cobros son y cuánto deben en cada moneda.",
     ],
   },
 ]

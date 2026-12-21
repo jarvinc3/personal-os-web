@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.114.6",
+    highlights: [
+      "Sin cambios visibles: esta versión documenta la regla de acciones de las hojas y del detalle.",
+    ],
+  },
+  {
     version: "0.114.5",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro la relevancia, el veredicto y los tiempos de consulta de Inteligencia.",
@@ -287,15 +293,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.58.8",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
-    ],
-  },
-  {
-    version: "0.58.7",
-    highlights: [
-      "Las fechas de Finanzas se ven igual en toda la app, con la abreviatura «sep» y sin fechas en formato técnico.",
-      "El comercio de un movimiento se muestra tal como lo escribiste.",
-      "Los nombres de las opciones y del menú de acciones ya no se cortan en el móvil, y el total de la dona de Suscripciones se ve completo.",
-      "Al editar una suscripción, el selector de fecha empieza cerrado.",
     ],
   },
 ]
