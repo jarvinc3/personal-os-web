@@ -3,7 +3,11 @@
 import { CardPaymentSheet } from "@/src/modules/finance/cards/components/card-payment-sheet"
 import type { CardDetailSheetParams } from "@/src/modules/finance/cards/hooks/use-card-detail-sheets"
 import { CardBalanceSheet } from "@/src/modules/finance/catalog"
-import { ReconciliationSheet } from "@/src/modules/finance/reconciliation"
+import {
+  ReconciliationSheet,
+  reconciliationTargetForCurrency,
+  type ReconciliationBalance,
+} from "@/src/modules/finance/reconciliation"
 import { InstrumentHistorySheet } from "@/src/modules/finance/shared/components/instrument-history-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -17,7 +21,7 @@ type CardDetailSheetsProps = {
   money: FinanceMoneyDisplay
   baseCurrency: string
   currencies: readonly string[]
-  primaryBalance: { balance: string } | undefined
+  balances?: readonly ReconciliationBalance[]
   firstStatement: FinanceCardStatement | undefined
   sheets: CardDetailSheetParams
 }
@@ -27,10 +31,24 @@ export function CardDetailSheets({
   money,
   baseCurrency,
   currencies,
-  primaryBalance,
+  balances,
   firstStatement,
   sheets,
 }: CardDetailSheetsProps) {
+  const balanceOptions = balances ?? card.balances
+  const primaryBalance = balanceOptions[0]
+  const reconciliationTarget = reconciliationTargetForCurrency({
+    target: {
+      kind: "card",
+      id: card.id,
+      currency: money.currency,
+      name: card.name,
+      balance: primaryBalance?.balance ?? "0",
+    },
+    balances: balanceOptions,
+    currency: sheets.reconciliationCurrency,
+  })
+
   return (
     <>
       <CardBalanceSheet
@@ -59,13 +77,8 @@ export function CardDetailSheets({
       <ReconciliationSheet
         open={sheets.reconciliation.open}
         onOpenChange={sheets.reconciliation.setOpen}
-        target={{
-          kind: "card",
-          id: card.id,
-          currency: money.currency,
-          name: card.name,
-          balance: primaryBalance?.balance ?? "0",
-        }}
+        target={reconciliationTarget}
+        balances={balanceOptions}
         display={money}
         helpSheetKey={FINANCE_SHEET_KEYS.cardReconciliation}
       />

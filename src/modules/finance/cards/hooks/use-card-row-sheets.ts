@@ -1,5 +1,8 @@
 "use client"
 
+import { useSearchParams } from "next/navigation"
+
+import { RECONCILIATION_CURRENCY_QUERY_KEY } from "@/src/modules/finance/reconciliation"
 import { useSheetListEntity } from "@/src/modules/finance/shared/hooks/forms/use-sheet-entity"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
@@ -11,11 +14,16 @@ type CardRowSheetsInput = {
 }
 
 export function useCardRowSheets({ cards, cardsPending }: CardRowSheetsInput) {
+  const searchParams = useSearchParams()
   const cardBalance = useSheetParam(FINANCE_SHEET_KEYS.cardBalance)
   const cardPayment = useSheetParam(FINANCE_SHEET_KEYS.cardPayment)
   const cardHistory = useSheetParam(FINANCE_SHEET_KEYS.cardHistory)
   const cardReconciliation = useSheetParam(
-    FINANCE_SHEET_KEYS.cardReconciliation
+    FINANCE_SHEET_KEYS.cardReconciliation,
+    {
+      clearParams: [RECONCILIATION_CURRENCY_QUERY_KEY],
+      clearOnOpen: [RECONCILIATION_CURRENCY_QUERY_KEY],
+    }
   )
   const balancingCard = useSheetListEntity(
     cardBalance.open,
@@ -55,6 +63,9 @@ export function useCardRowSheets({ cards, cardsPending }: CardRowSheetsInput) {
     cardPayment,
     cardHistory,
     cardReconciliation,
+    reconciliationCurrency: cardReconciliation.open
+      ? searchParams.get(RECONCILIATION_CURRENCY_QUERY_KEY)
+      : null,
     balancingCard,
     payingCard,
     historyCard,

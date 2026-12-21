@@ -1,12 +1,18 @@
 "use client"
 
 import { SaveIcon, XIcon } from "lucide-react"
+import { useState } from "react"
 
 import { ReconciliationBalanceSection } from "@/src/modules/finance/reconciliation/components/reconciliation-balance-section"
+import { ReconciliationCurrenciesSection } from "@/src/modules/finance/reconciliation/components/reconciliation-currencies-section"
 import { ReconciliationLinesSection } from "@/src/modules/finance/reconciliation/components/reconciliation-lines-section"
 import { useReconciliationLines } from "@/src/modules/finance/reconciliation/hooks/use-reconciliation-lines"
 import { useReconciliationValues } from "@/src/modules/finance/reconciliation/hooks/use-reconciliation-values"
-import type { ReconciliationSheetTarget } from "@/src/modules/finance/reconciliation/lib/reconciliation-target"
+import {
+  reconciliationTargetForCurrency,
+  type ReconciliationBalance,
+  type ReconciliationSheetTarget,
+} from "@/src/modules/finance/reconciliation/lib/reconciliation-target"
 import { useCreateReconciliation } from "@/src/modules/finance/shared/hooks/transactions/use-reconciliations"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
@@ -20,30 +26,81 @@ import {
   DrawerContent,
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
-import { Spinner } from "@/src/shared/components/ui/spinner"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 type ReconciliationSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   target: ReconciliationSheetTarget
+  balances?: readonly ReconciliationBalance[]
   display: FinanceMoneyDisplay
   helpSheetKey: SheetGlossaryKey
 }
 
-export function ReconciliationSheet({
+export function ReconciliationSheet(props: ReconciliationSheetProps) {
+  const { open, target } = props
+
+  return (
+    <ReconciliationSheetForm
+      key={`${open}:${target.kind}:${target.id}:${target.currency}`}
+      {...props}
+    />
+  )
+}
+
+type ReconciliationSheetFooterProps = {
+  canSubmit: boolean
+  onCancel: () => void
+  onSubmit: () => void
+}
+
+function ReconciliationSheetFooter({
+  canSubmit,
+  onCancel,
+  onSubmit,
+}: ReconciliationSheetFooterProps) {
+  return (
+    <DrawerFooter className={SHEET_FOOTER_CLASS}>
+      <Button
+        type="button"
+        variant="outline"
+        className="flex-1"
+        onClick={onCancel}
+      >
+        <XIcon className="size-4 shrink-0" aria-hidden="true" />
+        Cancelar
+      </Button>
+      <Button className="flex-1" disabled={!canSubmit} onClick={onSubmit}>
+        <SaveIcon className="size-4 shrink-0" />
+        Conciliar
+      </Button>
+    </DrawerFooter>
+  )
+}
+
+function ReconciliationSheetForm({
   open,
   onOpenChange,
   target,
+  balances,
   display,
   helpSheetKey,
 }: ReconciliationSheetProps) {
   const createMutation = useCreateReconciliation()
-  const values = useReconciliationValues({ open, target })
-  const moneyDisplay = { ...display, currency: target.currency }
+  const [selectedCurrency, setSelectedCurrency] = useState(target.currency)
+  const balanceOptions = balances ?? []
+  const canChooseCurrency = target.kind === "card" && balanceOptions.length > 1
+  const activeTarget = reconciliationTargetForCurrency({
+    target,
+    balances: balanceOptions,
+    currency: selectedCurrency,
+  })
+  const values = useReconciliationValues({ open, target: activeTarget })
+  const moneyDisplay = { ...display, currency: activeTarget.currency }
   const lines = useReconciliationLines({
     suggestion: values.previewQuery.data?.suggestedAdjustments,
     difference: values.difference,
+    resetKey: `${activeTarget.kind}:${activeTarget.id}:${activeTarget.currency}`,
   })
   const canSubmit =
     values.previewBody !== null &&
@@ -82,12 +139,21 @@ export function ReconciliationSheet({
           actions={<SheetHelpAction sheetKey={helpSheetKey} />}
         />
         <SheetBody pending={createMutation.isPending}>
+          {canChooseCurrency ? (
+            <ReconciliationCurrenciesSection
+              balances={balanceOptions}
+              selectedCurrency={activeTarget.currency}
+              display={display}
+              onSelect={setSelectedCurrency}
+            />
+          ) : null}
+
           <ReconciliationBalanceSection
             appBalance={values.appBalance}
             realBalance={values.realBalance}
             asOfDate={values.asOfDate}
             difference={values.difference}
-            currency={target.currency}
+            currency={activeTarget.currency}
             display={moneyDisplay}
             onRealBalanceChange={values.setRealBalance}
             onAsOfDateChange={values.setAsOfDate}
@@ -99,7 +165,7 @@ export function ReconciliationSheet({
               linesTotal={lines.total}
               difference={values.difference}
               matches={lines.matches}
-              currency={target.currency}
+              currency={activeTarget.currency}
               display={moneyDisplay}
               onUpdate={lines.update}
               onAdd={lines.add}
@@ -108,29 +174,11 @@ export function ReconciliationSheet({
           ) : null}
         </SheetBody>
         {createMutation.isPending ? null : (
-          <DrawerFooter className={SHEET_FOOTER_CLASS}>
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              onClick={() => onOpenChange(false)}
-            >
-              <XIcon className="size-4 shrink-0" aria-hidden="true" />
-              Cancelar
-            </Button>
-            <Button
-              className="flex-1"
-              disabled={!canSubmit}
-              onClick={() => void onSubmit()}
-            >
-              {createMutation.isPending ? (
-                <Spinner data-icon="inline-start" />
-              ) : (
-                <SaveIcon className="size-4 shrink-0" />
-              )}
-              {createMutation.isPending ? "Guardando…" : "Conciliar"}
-            </Button>
-          </DrawerFooter>
+          <ReconciliationSheetFooter
+            canSubmit={canSubmit}
+            onCancel={() => onOpenChange(false)}
+            onSubmit={() => void onSubmit()}
+          />
         )}
       </DrawerContent>
     </Drawer>

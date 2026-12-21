@@ -13,18 +13,20 @@ type ReconciliationValuesInput = {
   target: ReconciliationSheetTarget
 }
 
+function targetKeyFor({ open, target }: ReconciliationValuesInput): string {
+  return `${open}:${target.kind}:${target.id}:${target.currency}`
+}
+
 export function useReconciliationValues({
   open,
   target,
 }: ReconciliationValuesInput) {
+  const targetKey = targetKeyFor({ open, target })
   const [realBalance, setRealBalance] = useState(target.balance)
   const [asOfDate, setAsOfDate] = useState(todayDateInput())
-  const [previousTargetKey, setPreviousTargetKey] = useState(
-    `${open}:${target.kind}:${target.id}`
-  )
+  const [previousTargetKey, setPreviousTargetKey] = useState(targetKey)
 
-  // Resets the sheet while rendering when it opens or the product changes.
-  const targetKey = `${open}:${target.kind}:${target.id}`
+  // Resets the sheet while rendering when it opens, the product or its currency changes.
   if (targetKey !== previousTargetKey) {
     setPreviousTargetKey(targetKey)
     setRealBalance(target.balance)
