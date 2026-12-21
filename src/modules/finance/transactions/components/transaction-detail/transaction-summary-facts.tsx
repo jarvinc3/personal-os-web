@@ -9,7 +9,10 @@ import type {
   FinanceCard,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { transactionTypeLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
+import {
+  transactionTypeLabel,
+  transferOperationLabel,
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { ArrowLeftRightIcon, ReceiptIcon } from "lucide-react"
 
@@ -30,7 +33,7 @@ export function TransactionSummaryFacts({
 }: TransactionSummaryFactsProps) {
   return (
     <SummarySection
-      title={isTransfer ? "Transferencia" : "Movimiento"}
+      title={isTransfer ? transferOperationLabel(transaction) : "Movimiento"}
       icon={isTransfer ? ArrowLeftRightIcon : ReceiptIcon}
     >
       <FactRow label="Tipo" value={transactionTypeLabel(transaction.type)} />

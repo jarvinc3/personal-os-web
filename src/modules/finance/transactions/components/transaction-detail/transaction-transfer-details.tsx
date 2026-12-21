@@ -7,7 +7,10 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { transferDirectionLabel } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import {
+  isCardPaymentTransaction,
+  transferDirectionLabel,
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import {
   Item,
   ItemActions,
@@ -47,6 +50,7 @@ export function TransactionTransferDetails({
   display,
 }: TransactionTransferDetailsProps) {
   const formatLocale = useFormatLocale()
+  const isCardPayment = isCardPaymentTransaction(transaction)
   const crossRate = crossCurrencyRate(transaction)
   const originAccount = transaction.accountId
     ? (accounts.find((item) => item.id === transaction.accountId) ?? null)
@@ -115,8 +119,9 @@ export function TransactionTransferDetails({
       ) : null}
       {transaction.transferEstimated ? (
         <p className="px-1 text-xs text-muted-foreground">
-          La tasa es la del día. Edita la transferencia para indicar la tasa o
-          el monto que recibiste.
+          {isCardPayment
+            ? "La tasa es la del día."
+            : "La tasa es la del día. Edita la transferencia para indicar la tasa o el monto que recibiste."}
         </p>
       ) : null}
     </>

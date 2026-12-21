@@ -21,10 +21,8 @@ function statementType(type: string): FinanceTransactionType {
     case "CREDIT":
     case "TRANSFER":
     case "ADJUSTMENT":
-      return type
-    // The app has no card-payment type: the row reads it as a transfer.
     case "CARD_PAYMENT":
-      return "TRANSFER"
+      return type
     default:
       throw new Error(`Unknown statement movement type: ${type}`)
   }

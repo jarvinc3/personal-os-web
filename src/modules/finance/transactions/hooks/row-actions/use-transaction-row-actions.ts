@@ -11,19 +11,20 @@ import {
   useDeleteTransaction,
   useRestoreTransaction,
 } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   transactionDetailOptions,
   transactionRowName,
 } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-options"
-import type { TransactionDetailAction } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
+import {
+  transactionEditHref,
+  type TransactionDetailAction,
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import {
   invalidateTransactionBudgets,
   useTransactionRowStatus,
 } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-status"
-import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 
@@ -90,12 +91,12 @@ export function useTransactionRowActions(): TransactionRowActions {
 
   function optionsFor(transaction: FinanceTransaction): RecordOption[] {
     const handlers: Record<TransactionDetailAction, () => void> = {
-      edit: () =>
-        router.push(
-          isTransferTransaction(transaction)
-            ? APP_ROUTES.app.financeTransferEdit(transaction.id)
-            : APP_ROUTES.app.financeTransactionEdit(transaction.id)
-        ),
+      edit: () => {
+        const href = transactionEditHref(transaction)
+        if (href) {
+          router.push(href)
+        }
+      },
       confirm: () => void status.runStatus(transaction, "confirm"),
       unconfirm: () => void status.runStatus(transaction, "unconfirm"),
       reverse: () => setDialog({ action: "reverse", transaction }),

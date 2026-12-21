@@ -106,4 +106,20 @@ describe("transactionDetailOptions", () => {
       ["edit", "confirm", "delete"]
     )
   })
+
+  it("oculta Editar en un pago de tarjeta", () => {
+    const options = transactionDetailOptions(
+      transaction({
+        type: "CARD_PAYMENT",
+        status: "PENDING",
+        editable: "FULL",
+        transferGroupId: "tg-card",
+      })
+    )
+
+    assert.deepEqual(
+      options.map((option) => option.id),
+      ["confirm", "delete"]
+    )
+  })
 })

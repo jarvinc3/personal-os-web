@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.3] - 2026-12-21
+
+### Corregido
+
+- En Movimientos, un pago de tarjeta se muestra como «Pago de tarjeta» con la ruta de la cuenta de origen a la tarjeta de destino y las dos tarjetas de producto, en lugar de aparecer como una transferencia entre la misma cuenta.
+- Un pago de tarjeta ya no ofrece Editar, porque todavía no tiene formulario propio de edición y abrir el de transferencia mostraba datos incorrectos.
+
 ## [0.135.2] - 2026-12-20
 
 ### Cambiado

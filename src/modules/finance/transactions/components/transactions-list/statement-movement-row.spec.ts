@@ -61,6 +61,13 @@ describe("StatementMovementRow", () => {
     )
   })
 
+  it("el pago de tarjeta usa la marca de operación", () => {
+    assert.match(
+      render(movement({ type: "CARD_PAYMENT" })),
+      /lucide-arrow-left-right/
+    )
+  })
+
   it("la ultima linea de la lista no arrastra el borde de separacion", () => {
     const html = render(movement(), false)
 

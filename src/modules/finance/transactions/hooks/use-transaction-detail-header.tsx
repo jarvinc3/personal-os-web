@@ -5,6 +5,7 @@ import { useMemo } from "react"
 
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { transferOperationLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
@@ -40,7 +41,7 @@ export function useTransactionDetailHeader({
   const handleBack = useBackTo(APP_ROUTES.app.financeTransactions)
   const title =
     transaction && isTransferTransaction(transaction)
-      ? "Transferencia"
+      ? transferOperationLabel(transaction)
       : "Movimiento"
 
   usePageHeader(

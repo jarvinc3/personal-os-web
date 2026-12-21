@@ -3,6 +3,7 @@ export const FINANCE_TRANSACTION_TYPES = [
   "CREDIT",
   "TRANSFER",
   "ADJUSTMENT",
+  "CARD_PAYMENT",
 ] as const
 export type FinanceTransactionType = (typeof FINANCE_TRANSACTION_TYPES)[number]
 
@@ -14,6 +15,7 @@ export const FINANCE_TRANSACTION_TYPE_LABEL: Record<
   CREDIT: "Ingreso",
   TRANSFER: "Transferencia",
   ADJUSTMENT: "Reajuste",
+  CARD_PAYMENT: "Pago de tarjeta",
 }
 
 export const FINANCE_CATEGORY_TYPES = ["EXPENSE", "INCOME"] as const

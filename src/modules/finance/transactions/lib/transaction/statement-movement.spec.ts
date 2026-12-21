@@ -102,6 +102,12 @@ describe("fromStatementLine", () => {
     assert.equal(row.title, "Movimiento")
   })
 
+  it("keeps the card payment type in a statement line", () => {
+    const row = fromStatementLine({ ...line, type: "CARD_PAYMENT" })
+
+    assert.equal(row.type, "CARD_PAYMENT")
+  })
+
   it("fails on a type the movement row does not know", () => {
     assert.throws(() => fromStatementLine({ ...line, type: "FEE" }))
   })
@@ -124,10 +130,10 @@ describe("fromStatementImportExtra", () => {
     assert.equal(row.title, "Cargo de la app")
   })
 
-  it("reads a card payment as a transfer", () => {
+  it("keeps the card payment type instead of reading it as a transfer", () => {
     const row = fromStatementImportExtra({ ...extra, type: "CARD_PAYMENT" })
 
-    assert.equal(row.type, "TRANSFER")
+    assert.equal(row.type, "CARD_PAYMENT")
   })
 
   it("fails on a type the movement row does not know", () => {

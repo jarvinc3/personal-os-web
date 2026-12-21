@@ -11,6 +11,7 @@ import {
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { transferStatusCopy } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
 export type TransactionStatusActions = {
@@ -45,7 +46,7 @@ export function useTransactionStatusActions(
         : confirmMutation.mutateAsync(transaction.id))
       appToast.success({
         text1: isTransfer
-          ? "Transferencia confirmada"
+          ? transferStatusCopy(transaction).confirmed
           : "Movimiento confirmado",
       })
     } catch (error) {
@@ -64,7 +65,7 @@ export function useTransactionStatusActions(
         : unconfirmMutation.mutateAsync(transaction.id))
       appToast.success({
         text1: isTransfer
-          ? "Transferencia desbloqueada para editar"
+          ? transferStatusCopy(transaction).unlocked
           : "Movimiento desbloqueado para editar",
       })
     } catch (error) {
@@ -82,7 +83,9 @@ export function useTransactionStatusActions(
         ? reverseTransferMutation.mutateAsync(transaction.id)
         : reverseMutation.mutateAsync(transaction.id))
       appToast.success({
-        text1: isTransfer ? "Transferencia reversada" : "Movimiento reversado",
+        text1: isTransfer
+          ? transferStatusCopy(transaction).reversed
+          : "Movimiento reversado",
       })
     } catch (error) {
       appToast.error({ text1: financeErrorMessage(error) })

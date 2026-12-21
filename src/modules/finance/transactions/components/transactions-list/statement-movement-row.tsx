@@ -2,7 +2,10 @@
 
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import { movementSign } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import {
+  isTransferTransaction,
+  movementSign,
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import { MovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-row"
 import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
@@ -35,7 +38,10 @@ export function StatementMovementRow({
       leading={
         <MovementTypeMark
           type={movement.type}
-          isTransfer={movement.type === "TRANSFER"}
+          isTransfer={isTransferTransaction({
+            type: movement.type,
+            transferGroupId: null,
+          })}
           sign={sign}
         />
       }
