@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.59.0",
+    highlights: [
+      "Nueva galería provisional para revisar las cards de cada entidad y sus variantes antes de aplicarlas en la app.",
+      "Se abre desde Inicio y usa datos de ejemplo; se retira cuando los diseños estén aprobados.",
+    ],
+  },
+  {
     version: "0.58.9",
     highlights: [
       "Al crear la cuenta o iniciar sesión, la contraseña puede tener 6 caracteres como mínimo, siempre con mayúsculas, minúsculas y números.",
@@ -285,12 +292,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
       "El detalle de la tarjeta muestra la utilización real aunque la deuda pase del límite, y avisa cuánto es el sobregiro.",
       "El resumen del préstamo cuadra el interés total con las cuotas que ves, y la última cuota aparece con su monto ajustado.",
       "Al eliminar un movimiento, el diálogo lo nombra por su descripción e indica el monto antes de confirmar.",
-    ],
-  },
-  {
-    version: "0.47.1",
-    highlights: [
-      "Sin cambios visibles: orden interno de los tipos y del detalle de movimiento para que sea más fácil mantenerlos.",
     ],
   },
 ]
