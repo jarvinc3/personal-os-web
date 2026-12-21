@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.115.1",
+    highlights: [
+      "El logo de una institución y el de un comercio se cambia arrastrando la imagen o eligiéndola: el logo guardado aparece como un archivo más, lo reemplazas y, en el comercio, lo quitas. Si falla, el motivo se lee en el propio campo.",
+      "Importar un estado de cuenta ya no es un botón escondido: arrastras el PDF o lo eliges en la zona de subida y ves cómo avanza. Si el PDF pide contraseña, la hoja te la pide y sigue con el mismo archivo; al terminar se abre el resultado, y si el servidor lo rechaza ves el motivo y puedes quitar el archivo.",
+    ],
+  },
+  {
     version: "0.115.0",
     highlights: [
       "Sin cambios visibles: esta versión prepara la subida de archivos que después usan los logos y la importación de estados de cuenta.",
@@ -287,12 +294,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Nueva galería provisional para revisar las cards de cada entidad y sus variantes antes de aplicarlas en la app.",
       "Se abre desde Inicio y usa datos de ejemplo; se retira cuando los diseños estén aprobados.",
-    ],
-  },
-  {
-    version: "0.58.9",
-    highlights: [
-      "Al crear la cuenta o iniciar sesión, la contraseña puede tener 6 caracteres como mínimo, siempre con mayúsculas, minúsculas y números.",
     ],
   },
 ]
