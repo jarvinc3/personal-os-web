@@ -44,10 +44,10 @@ const transaction: FinanceTransaction = {
   transferToCardName: null,
 }
 
-function renderHeader(): string {
+function renderHeader(movement: FinanceTransaction = transaction): string {
   return renderToStaticMarkup(
     createElement(TransactionDetailHeader, {
-      transaction,
+      transaction: movement,
       display,
       categories: [],
     })
@@ -64,5 +64,23 @@ describe("TransactionDetailHeader", () => {
     )
     assert.doesNotMatch(html, /Visa Premia/)
     assert.doesNotMatch(html, /Ahorros/)
+  })
+
+  it("un pago de tarjeta muestra la ruta de la cuenta a la tarjeta y el subtítulo Pago de tarjeta", () => {
+    const html = renderHeader({
+      ...transaction,
+      type: "CARD_PAYMENT",
+      transferGroupId: "tg-card",
+      cardId: null,
+      cardName: null,
+      accountId: "acc-1",
+      accountName: "Cuenta BHD ****0016",
+      transferToCardId: "card-1",
+      transferToCardName: "Visa Premia ****0016",
+    })
+
+    assert.match(html, /Cuenta BHD \*\*\*\*0016 → Visa Premia \*\*\*\*0016/)
+    assert.match(html, /Pago de tarjeta/)
+    assert.doesNotMatch(html, /Transferencia/)
   })
 })

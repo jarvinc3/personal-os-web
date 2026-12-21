@@ -9,10 +9,28 @@ export function canReverseTransaction(
   return tx.status === "CONFIRMED"
 }
 
+export function isCardPaymentTransaction(
+  item: Pick<FinanceTransaction, "type">
+): boolean {
+  return item.type === "CARD_PAYMENT"
+}
+
+/** Transferencia o pago de tarjeta: operación con origen y destino propios. */
 export function isTransferTransaction(
   item: Pick<FinanceTransaction, "type" | "transferGroupId">
 ): boolean {
-  return item.type === "TRANSFER" || Boolean(item.transferGroupId)
+  return (
+    item.type === "TRANSFER" ||
+    isCardPaymentTransaction(item) ||
+    Boolean(item.transferGroupId)
+  )
+}
+
+/** Transferencia entre cuentas: la única que edita el formulario de transferencia. */
+export function isAccountTransferTransaction(
+  item: Pick<FinanceTransaction, "type" | "transferGroupId">
+): boolean {
+  return !isCardPaymentTransaction(item) && isTransferTransaction(item)
 }
 
 const NON_COUNTING_STATUSES: ReadonlySet<FinanceTransactionStatus> = new Set([

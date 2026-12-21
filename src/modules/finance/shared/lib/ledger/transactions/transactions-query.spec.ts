@@ -6,6 +6,9 @@ import {
   canReverseTransaction,
   fetchAllTransactionPages,
   formatTransactionDate,
+  isAccountTransferTransaction,
+  isCardPaymentTransaction,
+  isTransferTransaction,
   mergeTransactionsById,
   movementSideMoney,
   movementTouchesInstrument,
@@ -139,6 +142,11 @@ describe("visibleTransactionTotals", () => {
         type: "TRANSFER",
         amountBaseCurrency: "50.00",
         transferGroupId: "grp-1",
+      },
+      {
+        type: "CARD_PAYMENT",
+        amountBaseCurrency: "75.00",
+        transferGroupId: "grp-card",
       },
       {
         type: "DEBIT",
@@ -339,6 +347,32 @@ describe("transferDirectionLabel", () => {
       }),
       "Nómina → Ahorros"
     )
+  })
+
+  it("joins an origin account with its destination card", () => {
+    assert.equal(
+      transferDirectionLabel({
+        accountName: "Cuenta BHD ****0016",
+        cardName: null,
+        transferToAccountName: null,
+        transferToCardName: "Visa Premia ****0016",
+      }),
+      "Cuenta BHD ****0016 → Visa Premia ****0016"
+    )
+  })
+})
+
+describe("transaction type predicates", () => {
+  it("recognizes a card payment as an operation with origin and destination", () => {
+    const payment = { type: "CARD_PAYMENT", transferGroupId: null } as const
+    const transfer = { type: "TRANSFER", transferGroupId: null } as const
+
+    assert.equal(isCardPaymentTransaction(payment), true)
+    assert.equal(isTransferTransaction(payment), true)
+    assert.equal(isAccountTransferTransaction(payment), false)
+    assert.equal(isCardPaymentTransaction(transfer), false)
+    assert.equal(isTransferTransaction(transfer), true)
+    assert.equal(isAccountTransferTransaction(transfer), true)
   })
 })
 

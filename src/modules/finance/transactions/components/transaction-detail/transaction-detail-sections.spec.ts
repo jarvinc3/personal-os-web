@@ -241,10 +241,39 @@ describe("TransactionDetailSections", () => {
     })
 
     assert.match(html, /Transferencia/)
+    assert.doesNotMatch(html, /Pago de tarjeta/)
     assert.match(html, /Ahorros/)
     assert.match(html, /Efectivo/)
     assert.doesNotMatch(html, /Tarjeta/)
     assert.doesNotMatch(html, /Detalles/)
     assert.doesNotMatch(html, /href="\/finance\//)
+  })
+
+  it("un pago de tarjeta muestra Pago de tarjeta, la ruta y la cuenta origen con la tarjeta destino", () => {
+    const html = renderSections({
+      transaction: transaction({
+        type: "CARD_PAYMENT",
+        transferGroupId: "tg-card",
+        accountId: account.id,
+        accountName: account.name,
+        transferToCardId: card.id,
+        transferToCardName: card.name,
+        transferToAmount: "10.00",
+        transferToCurrency: "DOP",
+        description: "Pago mensual",
+      }),
+      account,
+      accounts: [account],
+      cards: [card],
+    })
+
+    assert.equal(html.match(/Pago de tarjeta/g)?.length, 3)
+    assert.equal(html.match(/Ahorros → Visa Premia/g)?.length, 2)
+    assert.ok((html.match(/Ahorros/g)?.length ?? 0) >= 3)
+    assert.ok((html.match(/Visa Premia/g)?.length ?? 0) >= 3)
+    assert.match(html, /Ruta/)
+    assert.match(html, /Tipo/)
+    assert.doesNotMatch(html, /Transferencia/)
+    assert.doesNotMatch(html, /Detalles/)
   })
 })

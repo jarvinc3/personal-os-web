@@ -34,6 +34,8 @@ Un movimiento `REVERSED` lleva la etiqueta “Revertido” en la lista y el deta
 
 El detalle muestra un solo producto bajo la cabecera: la tarjeta compacta si el movimiento tiene tarjeta y, si no, la cuenta compacta; nunca las dos. La tarjeta abre el detalle del producto y una cuenta sin institución abre el de efectivo. Si el producto no está en el catálogo cargado, se muestra el nombre que trae el movimiento, sin enlace. En una transferencia no se agrega esa tarjeta: el origen y el destino van en la sección «Transferencia». La sección «Detalles» guarda solo la categoría y el comercio.
 
+Un pago de tarjeta (`CARD_PAYMENT`) se muestra como «Pago de tarjeta» en el encabezado de la pantalla, su subtítulo, el título de la sección y el campo Tipo; conserva la ruta origen → destino y las dos tarjetas de producto (cuenta de origen y tarjeta de destino). Como todavía no tiene formulario de edición propio, su menú no ofrece Editar y las rutas de edición de transferencia y movimiento lo rechazan.
+
 El detalle muestra `planningLink` y permite vincular el movimiento a una cuota de préstamo, un cobro o una meta (`POST/DELETE /transactions/:id/link`). Vincular no crea un movimiento nuevo y quitar el vínculo revierte el efecto.
 
 Cuando el movimiento se importó desde una señal, el detalle muestra su id de señal y el correo de origen usando `aiMetadata.signalId` y `aiMetadata.sourceEmailMessageId`. El correo abre su detalle por la hoja de Inteligencia en la URL; cerrar la hoja vuelve al movimiento de origen. Si el movimiento no tiene señal, la sección explica que no hay trazabilidad de correo. El id de la señal va debajo de «Señal de correo» y se parte en varias líneas en móvil, así que la etiqueta se lee completa.

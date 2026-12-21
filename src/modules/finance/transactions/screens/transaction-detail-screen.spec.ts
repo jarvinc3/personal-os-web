@@ -10,7 +10,10 @@ import type {
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import type { UserProfile } from "@/src/modules/settings/types/profile.types"
-import { HeaderProvider } from "@/src/shared/context/header-context"
+import {
+  HeaderProvider,
+  useHeaderContext,
+} from "@/src/shared/context/header-context"
 import { TabBarVisibilityProvider } from "@/src/shared/context/tab-bar-context"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 import { TestNextRouter } from "@/src/shared/lib/fixtures/test-next-router"
@@ -187,6 +190,11 @@ after(async () => {
   await dom?.cleanup()
 })
 
+function HeaderTitleProbe() {
+  const { config } = useHeaderContext()
+  return createElement("output", { "data-test": "page-title" }, config.title)
+}
+
 function renderScreen(movement: FinanceTransaction): Promise<void> {
   globalThis.fetch = (input, init) => apiStub(movement)(input, init)
   const queryClient = new QueryClient({
@@ -202,6 +210,7 @@ function renderScreen(movement: FinanceTransaction): Promise<void> {
         createElement(
           HeaderProvider,
           null,
+          createElement(HeaderTitleProbe),
           createElement(
             TestNextRouter,
             { initialPath: `/finance/transactions/${TRANSACTION_ID}` },
@@ -245,6 +254,40 @@ describe("TransactionDetailScreen", () => {
     await dom.waitForScreen(() => {
       assert.match(dom.container.textContent ?? "", /Transferencia/)
       assert.match(dom.container.textContent ?? "", /Traspaso/)
+      assert.equal(
+        document.querySelector('[data-test="page-title"]')?.textContent,
+        "Transferencia"
+      )
+    })
+  })
+
+  it("renderiza un pago de tarjeta como Pago de tarjeta con su ruta y sus dos productos", async () => {
+    await renderScreen(
+      transaction({
+        type: "CARD_PAYMENT",
+        transferGroupId: "tg-card",
+        editable: "METADATA",
+        cardId: null,
+        cardName: null,
+        transferToCardId: "card-1",
+        transferToCardName: "Visa Premia",
+        transferToAmount: "10.00",
+        transferToCurrency: "DOP",
+        description: "Pago mensual",
+      })
+    )
+
+    await dom.waitForScreen(() => {
+      const text = dom.container.textContent ?? ""
+      assert.equal(text.match(/Ahorros → Visa Premia/g)?.length, 2)
+      assert.match(text, /Pago de tarjeta/)
+      assert.match(text, /Ruta/)
+      assert.ok((text.match(/Ahorros/g)?.length ?? 0) >= 3)
+      assert.ok((text.match(/Visa Premia/g)?.length ?? 0) >= 3)
+      assert.equal(
+        document.querySelector('[data-test="page-title"]')?.textContent,
+        "Pago de tarjeta"
+      )
     })
   })
 })

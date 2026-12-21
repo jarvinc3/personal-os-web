@@ -12,7 +12,10 @@ import {
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { formatFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import { PermanentDeletionDialog } from "@/src/modules/finance/shared/components/permanent-deletion-dialog"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import {
+  isCardPaymentTransaction,
+  isTransferTransaction,
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionActionDialog } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-action-dialog"
 import type { TransactionResolutionActions } from "@/src/modules/finance/transactions/hooks/use-transaction-resolution-actions"
@@ -31,6 +34,9 @@ type TransactionDetailDialogsProps = {
 }
 
 function accountLabel(transaction: FinanceTransaction): string {
+  if (isCardPaymentTransaction(transaction)) {
+    return "la cuenta y la tarjeta"
+  }
   if (transaction.cardName) {
     return `la tarjeta ${transaction.cardName}`
   }
@@ -38,6 +44,35 @@ function accountLabel(transaction: FinanceTransaction): string {
     return `la cuenta ${transaction.accountName}`
   }
   return "la cuenta del movimiento"
+}
+
+type ConfirmCopyInput = {
+  transaction: FinanceTransaction
+  amount: string
+  affectedLabel: string
+}
+
+function confirmCopy({
+  transaction,
+  amount,
+  affectedLabel,
+}: ConfirmCopyInput): { title: string; description: string } {
+  if (isCardPaymentTransaction(transaction)) {
+    return {
+      title: "¿Confirmar el pago de tarjeta?",
+      description: `${amount} pasa a contar en el saldo de la cuenta y de la tarjeta.`,
+    }
+  }
+  if (isTransferTransaction(transaction)) {
+    return {
+      title: "¿Confirmar la transferencia?",
+      description: `${amount} pasa a contar en el saldo de las dos cuentas.`,
+    }
+  }
+  return {
+    title: "¿Confirmar el movimiento?",
+    description: `${amount} pasa a contar en el saldo de ${affectedLabel}.`,
+  }
 }
 
 export function TransactionDetailDialogs({
@@ -48,11 +83,15 @@ export function TransactionDetailDialogs({
   status,
   resolution,
 }: TransactionDetailDialogsProps) {
-  const isTransfer = isTransferTransaction(transaction)
   const affectedAccountLabel = accountLabel(transaction)
   const formattedAmount = formatFinanceMoney(transaction.amount, {
     ...display,
     currency: transaction.currency,
+  })
+  const confirm = confirmCopy({
+    transaction,
+    amount: formattedAmount,
+    affectedLabel: affectedAccountLabel,
   })
   const dialogFor = (name: TransactionDialogName) => ({
     open: open === name,
@@ -64,16 +103,8 @@ export function TransactionDetailDialogs({
       <TransactionActionDialog
         {...dialogFor("confirm")}
         icon={CheckIcon}
-        title={
-          isTransfer
-            ? "¿Confirmar la transferencia?"
-            : "¿Confirmar el movimiento?"
-        }
-        description={
-          isTransfer
-            ? `${formattedAmount} pasa a contar en el saldo de las dos cuentas.`
-            : `${formattedAmount} pasa a contar en el saldo de ${affectedAccountLabel}.`
-        }
+        title={confirm.title}
+        description={confirm.description}
         actionLabel="Confirmar"
         pendingLabel="Confirmando…"
         pending={status.pending.confirming}

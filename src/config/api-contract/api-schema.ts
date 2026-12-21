@@ -5302,7 +5302,7 @@ export type components = {
             /** @enum {string} */
             kind: "OPERATION";
             /** @enum {string} */
-            operationType: "TRANSFER";
+            operationType: "TRANSFER" | "CARD_PAYMENT";
             legs: components["schemas"]["TransactionOperationLegResponseDto"][];
         };
         TransactionResponseDto: {

@@ -55,12 +55,12 @@ export function TransactionForm({
     defaultAccountId,
     enabled,
   })
-  const { queries, fields, isEdit, isTransferLeg } = form
+  const { queries, fields, isEdit, isTransferLeg, isCardPayment } = form
   const submit = useTransactionFormSubmit({
     transaction,
     isEdit,
     metadataOnly: fields.metadataOnly,
-    isTransferLeg,
+    isTransferLeg: isTransferLeg || isCardPayment,
     accounts: queries.accounts,
     display,
     timeZone: fields.timeZone,
@@ -69,13 +69,12 @@ export function TransactionForm({
     handleSubmit: fields.handleSubmit,
   })
 
-  if (isTransferLeg) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        Las transferencias no se editan por pierna. Elimínalas o confírmalas
-        desde el detalle.
-      </p>
-    )
+  const blockedEditMessage = isCardPayment
+    ? "Los pagos de tarjeta todavía no se editan desde aquí."
+    : "Las transferencias no se editan por pierna. Elimínalas o confírmalas desde el detalle."
+
+  if (isTransferLeg || isCardPayment) {
+    return <p className="text-sm text-muted-foreground">{blockedEditMessage}</p>
   }
 
   const categoryType = resolveCategoryType(fields.type)

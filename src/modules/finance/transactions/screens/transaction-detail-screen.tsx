@@ -11,7 +11,6 @@ import { useTransactionStatusActions } from "@/src/modules/finance/transactions/
 import { FinanceGate } from "@/src/modules/finance/layout/finance-gate"
 import { MissingRecord } from "@/src/modules/finance/shared/components/layout/missing-record"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { LinkTransactionSheet } from "@/src/modules/finance/transactions/components/transaction-detail/link-transaction-sheet"
 import {
   TransactionDetailDialogs,
@@ -20,6 +19,7 @@ import {
 import { TransactionDetailSections } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-sections"
 import { TransactionDetailLoadError } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-load-error"
 import { TransactionOptionsSheet } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-options-sheet"
+import { transactionEditHref } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
@@ -129,13 +129,12 @@ function TransactionDetailScreenBody({
         display={display}
         open={openOptionsSheet}
         onOpenChange={setOpenOptionsSheet}
-        onEdit={() =>
-          router.push(
-            isTransferTransaction(tx)
-              ? APP_ROUTES.app.financeTransferEdit(tx.id)
-              : APP_ROUTES.app.financeTransactionEdit(tx.id)
-          )
-        }
+        onEdit={() => {
+          const href = transactionEditHref(tx)
+          if (href) {
+            router.push(href)
+          }
+        }}
         onAskConfirmation={setOpenDialog}
       />
 

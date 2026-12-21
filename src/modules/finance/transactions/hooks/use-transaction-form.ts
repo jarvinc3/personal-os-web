@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { isCardPaymentTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { useTransactionFormDefaults } from "@/src/modules/finance/transactions/hooks/use-transaction-form-defaults"
 import { useTransactionFormFields } from "@/src/modules/finance/transactions/hooks/use-transaction-form-fields"
 import { useTransactionFormQueries } from "@/src/modules/finance/transactions/hooks/use-transaction-form-queries"
@@ -98,6 +99,7 @@ export function useTransactionForm({
     isEdit,
     isTransferLeg:
       Boolean(transaction?.transferGroupId) || transaction?.type === "TRANSFER",
+    isCardPayment: transaction ? isCardPaymentTransaction(transaction) : false,
   }
 }
 

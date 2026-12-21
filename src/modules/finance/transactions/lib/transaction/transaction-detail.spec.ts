@@ -11,8 +11,10 @@ import {
   canConfirmTransaction,
   canUnlockConfirmedTransaction,
   transactionDetailActions,
+  transactionEditHref,
   transactionProduct,
   transactionTypeLabel,
+  transferStatusCopy,
 } from "./transaction-detail.ts"
 
 function transaction(
@@ -51,7 +53,47 @@ function transaction(
 describe("transactionTypeLabel", () => {
   it("translates known types and keeps unknown ones", () => {
     assert.equal(transactionTypeLabel("TRANSFER"), "Transferencia")
+    assert.equal(transactionTypeLabel("CARD_PAYMENT"), "Pago de tarjeta")
     assert.equal(transactionTypeLabel("SOMETHING"), "SOMETHING")
+  })
+})
+
+describe("transferStatusCopy", () => {
+  it("keeps transfer copy and names card payments", () => {
+    assert.deepEqual(transferStatusCopy(transaction({ type: "TRANSFER" })), {
+      confirmed: "Transferencia confirmada",
+      pending: "Transferencia marcada como pendiente",
+      unlocked: "Transferencia desbloqueada para editar",
+      reversed: "Transferencia reversada",
+    })
+    assert.deepEqual(
+      transferStatusCopy(transaction({ type: "CARD_PAYMENT" })),
+      {
+        confirmed: "Pago de tarjeta confirmado",
+        pending: "Pago de tarjeta marcado como pendiente",
+        unlocked: "Pago de tarjeta desbloqueado para editar",
+        reversed: "Pago de tarjeta reversado",
+      }
+    )
+  })
+})
+
+describe("transactionEditHref", () => {
+  it("routes a transfer to its edit form and a card payment nowhere", () => {
+    assert.equal(
+      transactionEditHref(transaction({ type: "TRANSFER" })),
+      "/finance/transfers/tx-1/edit"
+    )
+    assert.equal(
+      transactionEditHref(
+        transaction({ type: "CARD_PAYMENT", transferGroupId: "tg-card" })
+      ),
+      null
+    )
+    assert.equal(
+      transactionEditHref(transaction({ type: "DEBIT" })),
+      "/finance/transactions/tx-1/edit"
+    )
   })
 })
 
@@ -104,6 +146,31 @@ describe("transaction detail actions", () => {
         transaction({ type: "TRANSFER", status: "PENDING", editable: "NOTES" })
       ),
       ["edit", "confirm", "delete"]
+    )
+  })
+
+  it("does not offer Editar for a card payment", () => {
+    assert.deepEqual(
+      transactionDetailActions(
+        transaction({
+          type: "CARD_PAYMENT",
+          status: "PENDING",
+          editable: "FULL",
+          transferGroupId: "tg-card",
+        })
+      ),
+      ["confirm", "delete"]
+    )
+    assert.deepEqual(
+      transactionDetailActions(
+        transaction({
+          type: "CARD_PAYMENT",
+          status: "CONFIRMED",
+          editable: "METADATA",
+          transferGroupId: "tg-card",
+        })
+      ),
+      ["unconfirm", "reverse", "delete"]
     )
   })
 
@@ -280,6 +347,23 @@ describe("transactionProduct", () => {
         type: "TRANSFER",
         transferGroupId: "tg-1",
         cardId: null,
+      }),
+      account,
+      card: null,
+      accounts: [account],
+      cards: [productCard],
+    })
+
+    assert.equal(product, null)
+  })
+
+  it("no muestra producto extra en un pago de tarjeta porque su cuenta y tarjeta viven en la sección", () => {
+    const product = transactionProduct({
+      transaction: transaction({
+        type: "CARD_PAYMENT",
+        transferGroupId: "tg-card",
+        accountId: account.id,
+        transferToCardId: productCard.id,
       }),
       account,
       card: null,

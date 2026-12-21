@@ -143,6 +143,25 @@ describe("transactionMovementModel", () => {
     assert.equal(movement.title, "Ahorro → Corriente")
   })
 
+  it("un pago de tarjeta usa la ruta de la cuenta a la tarjeta y el color de transferencia", () => {
+    const movement = model(
+      transaction({
+        type: "CARD_PAYMENT",
+        categoryId: "cat-1",
+        accountName: "Cuenta BHD ****0016",
+        transferGroupId: "grp-card",
+        transferToCardId: "card-1",
+        transferToCardName: "Visa Premia ****0016",
+      }),
+      [category({ icon: "comida", color: "#AA0000" })]
+    )
+
+    assert.equal(movement.isTransfer, true)
+    assert.equal(movement.icon, undefined)
+    assert.equal(movement.color, TRANSFER_COLOR)
+    assert.equal(movement.title, "Cuenta BHD ****0016 → Visa Premia ****0016")
+  })
+
   it("una transferencia entre monedas muestra la tasa del cambio", () => {
     const movement = model(
       transaction({

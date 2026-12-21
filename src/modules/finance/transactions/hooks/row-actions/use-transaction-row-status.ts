@@ -14,6 +14,7 @@ import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/t
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { FINANCE_BUDGETS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { transferStatusCopy } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 
@@ -36,16 +37,23 @@ function statusSuccessText(
   transaction: FinanceTransaction,
   action: TransactionStatusAction
 ): string {
-  const transfer = isTransferTransaction(transaction)
+  if (isTransferTransaction(transaction)) {
+    const copy = transferStatusCopy(transaction)
+    if (action === "confirm") {
+      return copy.confirmed
+    }
+    if (action === "unconfirm") {
+      return copy.pending
+    }
+    return copy.reversed
+  }
   if (action === "confirm") {
-    return transfer ? "Transferencia confirmada" : "Movimiento confirmado"
+    return "Movimiento confirmado"
   }
   if (action === "unconfirm") {
-    return transfer
-      ? "Transferencia marcada como pendiente"
-      : "Movimiento marcado como pendiente"
+    return "Movimiento marcado como pendiente"
   }
-  return transfer ? "Transferencia reversada" : "Movimiento reversado"
+  return "Movimiento reversado"
 }
 
 export function useTransactionRowStatus(): TransactionRowStatusRunner {
