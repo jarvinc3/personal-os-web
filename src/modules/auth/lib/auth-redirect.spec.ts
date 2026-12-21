@@ -79,6 +79,10 @@ describe("resolveLoginNextTarget", () => {
       login("/finance/transactions?tab=pending"),
       "/finance/transactions?tab=pending"
     )
+    assert.equal(
+      login("/finance/transactions?sheet=release-notes-sheet"),
+      "/finance/transactions?sheet=release-notes-sheet"
+    )
   })
 
   it("sin destino cae en Inicio", () => {
