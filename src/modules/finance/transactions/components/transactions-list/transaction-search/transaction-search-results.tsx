@@ -95,15 +95,16 @@ export function TransactionSearchResults({
   }
 
   return (
-    <CommandGroup heading="Resultados">
+    <CommandGroup heading="Resultados" className="flex flex-col gap-2 p-1">
       {panel.items.map((transaction) => (
         <CommandItem
           key={transaction.id}
           value={transaction.id}
           onSelect={() => onSelect(transaction.id)}
-          className="shrink-0 p-0 [&>svg]:hidden"
+          className="shrink-0 cursor-pointer overflow-hidden rounded-2xl border border-border bg-card p-0 text-foreground transition-colors hover:bg-muted/50 data-selected:border-ring data-selected:bg-muted/50 data-selected:ring-[3px] data-selected:ring-ring/50 [&>svg]:hidden"
         >
           <RowActionSurface
+            className="w-full"
             actions={recordOptionsToRowActions(
               rowActions.optionsFor(transaction)
             )}

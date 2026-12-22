@@ -60,13 +60,13 @@ export function CategoryPickerQuickRows({
           key={search}
           render={<button type="button" onClick={onSelectNone} />}
           className={cn(
-            "gap-3 bg-card px-3 py-3",
+            "gap-3 border-border bg-card px-3 py-3",
             PRESSABLE_CLASS,
             searching && "animate-search-flash"
           )}
         >
-          <ItemMedia className="text-muted-foreground">
-            <TagsIcon className="size-5" aria-hidden />
+          <ItemMedia variant="icon" className="text-muted-foreground">
+            <TagsIcon aria-hidden />
           </ItemMedia>
           <ItemContent className="min-w-0">
             <ItemTitle className="w-full">{noneLabel}</ItemTitle>

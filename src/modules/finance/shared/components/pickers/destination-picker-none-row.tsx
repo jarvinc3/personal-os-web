@@ -8,6 +8,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
+import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
 type DestinationPickerNoneRowProps = {
   label: string
@@ -21,10 +22,10 @@ export function DestinationPickerNoneRow({
   return (
     <Item
       render={<button type="button" onClick={() => onChoose("")} />}
-      className="gap-3 bg-card px-3 py-3"
+      className={cn("gap-3 border-border bg-card px-3 py-3", PRESSABLE_CLASS)}
     >
-      <ItemMedia className="text-muted-foreground">
-        <WalletIcon className="size-4" aria-hidden />
+      <ItemMedia variant="icon" className="text-muted-foreground">
+        <WalletIcon aria-hidden />
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full">{label}</ItemTitle>

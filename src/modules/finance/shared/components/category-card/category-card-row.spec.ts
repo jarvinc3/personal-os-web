@@ -113,4 +113,28 @@ describe("CategoryCardRow", () => {
     assert.match(markup, /color-mix\(in srgb, #AA0000 32%/)
     assert.match(markup, /color-mix\(in srgb, #AA0000 18%/)
   })
+
+  it("pinta igual la card del padre con expandir y la de una hoja", () => {
+    const leaf = render({ color: "#AA0000", onPress: () => {} })
+    const parent = render({
+      color: "#AA0000",
+      onPress: () => {},
+      trailing: createElement(
+        "button",
+        { type: "button", "aria-label": "Expandir Comida" },
+        "v"
+      ),
+    })
+
+    for (const markup of [leaf, parent]) {
+      assert.match(markup, /rounded-2xl border border-border/)
+      assert.match(markup, /bg-\[var\(--category-row-bg\)\]/)
+      assert.match(markup, /--category-row-bg:color-mix\(in srgb, #AA0000 32%/)
+    }
+    assert.match(parent, /aria-label="Expandir Comida"/)
+    assert.ok(
+      parent.indexOf('aria-label="Expandir Comida"') >
+        parent.indexOf("</button>")
+    )
+  })
 })

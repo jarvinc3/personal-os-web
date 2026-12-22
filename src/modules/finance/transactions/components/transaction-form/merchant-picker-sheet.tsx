@@ -1,46 +1,43 @@
 "use client"
 
-import { PlusIcon, SearchIcon, StoreIcon } from "lucide-react"
+import { PlusIcon, StoreIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
-import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Button } from "@/src/shared/components/ui/button"
-import { Field } from "@/src/shared/components/ui/field"
-import {
-  Item,
-  ItemContent,
-  ItemMedia,
-  ItemTitle,
-} from "@/src/shared/components/ui/item"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
-import {
-  Drawer,
-  DrawerContent,
-  DrawerFooter,
-} from "@/src/shared/components/ui/drawer"
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import { useMerchants } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
 import { FINANCE_SEARCH_DEBOUNCE_MS } from "@/src/modules/finance/shared/constants/timings"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { PickerKindTabs } from "@/src/modules/finance/shared/components/pickers/shared/picker-kind-tabs"
+import { PickerSearchField } from "@/src/modules/finance/shared/components/pickers/shared/picker-search-field"
 import type {
   FinanceMerchant,
   FinanceMerchantKind,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { MerchantEditSheet } from "@/src/modules/finance/merchants"
 import { MerchantPickerResults } from "@/src/modules/finance/transactions/components/transaction-form/merchant-picker-results"
+import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
+import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
+import {
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
 type MerchantPickerSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  /** Sin tipo, lista comercios y orígenes juntos. */
+  /** Sin tipo, muestra tabs Comercios/Orígenes; por defecto Comercios. */
   kind?: FinanceMerchantKind
   display: FinanceMoneyDisplay
   selectedId?: string | null
@@ -83,6 +80,16 @@ function copyFor(kind?: FinanceMerchantKind): MerchantPickerCopy {
   return COPY_BY_KIND[kind]
 }
 
+const MERCHANT_KIND_TABS = [
+  { value: "MERCHANT", label: "Comercios" },
+  { value: "ORIGIN", label: "Orígenes" },
+] as const satisfies readonly {
+  value: FinanceMerchantKind
+  label: string
+}[]
+
+const DEFAULT_MERCHANT_KIND: FinanceMerchantKind = "MERCHANT"
+
 function MerchantNoneRow({
   label,
   onSelect,
@@ -93,10 +100,10 @@ function MerchantNoneRow({
   return (
     <Item
       render={<button type="button" onClick={onSelect} />}
-      className="gap-3 bg-card px-3 py-3"
+      className={cn("gap-3 border-border bg-card px-3 py-3", PRESSABLE_CLASS)}
     >
-      <ItemMedia className="text-muted-foreground">
-        <StoreIcon className="size-4" aria-hidden />
+      <ItemMedia variant="icon" className="text-muted-foreground">
+        <StoreIcon aria-hidden />
       </ItemMedia>
       <ItemContent className="min-w-0">
         <ItemTitle className="w-full">{label}</ItemTitle>
@@ -104,41 +111,10 @@ function MerchantNoneRow({
     </Item>
   )
 }
-
 const CREATE_LABELS = {
   MERCHANT: "Nuevo comercio",
   ORIGIN: "Nuevo origen",
 } satisfies Record<FinanceMerchantKind, string>
-
-function MerchantPickerSearch({
-  searchLabel,
-  search,
-  onSearchChange,
-}: {
-  searchLabel: string
-  search: string
-  onSearchChange: (value: string) => void
-}) {
-  return (
-    <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
-      <Field className="gap-0.5">
-        <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
-          <InputGroupAddon align="inline-start">
-            <SearchIcon className="text-muted-foreground" />
-          </InputGroupAddon>
-          <InputGroupInput
-            type="search"
-            value={search}
-            onChange={(event) => onSearchChange(event.target.value)}
-            placeholder="Buscar"
-            aria-label={searchLabel}
-            autoComplete="off"
-          />
-        </InputGroup>
-      </Field>
-    </div>
-  )
-}
 
 function MerchantPickerCreateFooter({
   kind,
@@ -185,19 +161,16 @@ function MerchantPickerCreateSheet({
   )
 }
 
-export function MerchantPickerSheet({
+function useMerchantPickerList({
   open,
-  onOpenChange,
   kind,
-  display,
-  selectedId = null,
-  onSelect,
-  none,
-  onCreated,
-}: MerchantPickerSheetProps) {
-  const [search, setSearch] = useState("")
+  search,
+}: {
+  open: boolean
+  kind: FinanceMerchantKind
+  search: string
+}) {
   const [debouncedSearch, setDebouncedSearch] = useState("")
-  const [creating, setCreating] = useState(false)
 
   useEffect(() => {
     const timer = window.setTimeout(
@@ -209,24 +182,56 @@ export function MerchantPickerSheet({
 
   useEffect(() => {
     if (!open) {
-      // El picker se reinicia al abrirse de nuevo, igual que el de categorías.
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSearch("")
       setDebouncedSearch("")
-      setCreating(false)
     }
   }, [open])
 
   const listQuery = useMerchants(open, {
-    ...(kind ? { kind } : {}),
+    kind,
     search: debouncedSearch.trim() || undefined,
   })
   const categories = useCategories(open).data ?? []
   const items = infiniteListItems(listQuery.data).filter(
-    (merchant) => !kind || merchant.kind === undefined || merchant.kind === kind
+    (merchant) => merchant.kind === undefined || merchant.kind === kind
   )
-  const isLoading = listQuery.isPending && !listQuery.data
+  return {
+    listQuery,
+    categories,
+    items,
+    isLoading: listQuery.isPending && !listQuery.data,
+    debouncedSearch,
+  }
+}
+
+export function MerchantPickerSheet({
+  open,
+  onOpenChange,
+  kind,
+  display,
+  selectedId = null,
+  onSelect,
+  none,
+  onCreated,
+}: MerchantPickerSheetProps) {
+  const [search, setSearch] = useState("")
+  const [creating, setCreating] = useState(false)
+  const [activeKind, setActiveKind] = useState<FinanceMerchantKind | null>(null)
+  const effectiveKind = kind ?? activeKind ?? DEFAULT_MERCHANT_KIND
+  const showKindTabs = kind === undefined
+  const { listQuery, categories, items, isLoading, debouncedSearch } =
+    useMerchantPickerList({ open, kind: effectiveKind, search })
   const copy = copyFor(kind)
+
+  useEffect(() => {
+    if (!open) {
+      // El picker se reinicia al abrirse de nuevo, igual que el de categorías.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearch("")
+      setCreating(false)
+      setActiveKind(null)
+    }
+  }, [open])
 
   function choose(merchant: FinanceMerchant) {
     onSelect(merchant)
@@ -252,10 +257,19 @@ export function MerchantPickerSheet({
           onClose={() => onOpenChange(false)}
         />
         <SheetBody>
-          <MerchantPickerSearch
-            searchLabel={copy.searchLabel}
-            search={search}
-            onSearchChange={setSearch}
+          {showKindTabs ? (
+            <PickerKindTabs
+              value={effectiveKind}
+              options={MERCHANT_KIND_TABS}
+              ariaLabel="Tipo de comercio u origen"
+              onChange={setActiveKind}
+            />
+          ) : null}
+          <PickerSearchField
+            value={search}
+            onValueChange={setSearch}
+            placeholder="Buscar"
+            ariaLabel={copy.searchLabel}
           />
           {none ? (
             <MerchantNoneRow
@@ -267,7 +281,7 @@ export function MerchantPickerSheet({
             />
           ) : null}
           <MerchantPickerResults
-            kind={kind}
+            kind={effectiveKind}
             items={items}
             categories={categories}
             display={display}
@@ -286,21 +300,17 @@ export function MerchantPickerSheet({
             onSelect={choose}
           />
         </SheetBody>
-        {kind ? (
-          <MerchantPickerCreateFooter
-            kind={kind}
-            onCreate={() => setCreating(true)}
-          />
-        ) : null}
-      </DrawerContent>
-      {kind ? (
-        <MerchantPickerCreateSheet
-          kind={kind}
-          open={open && creating}
-          onClose={() => setCreating(false)}
-          onCreated={handleCreated}
+        <MerchantPickerCreateFooter
+          kind={effectiveKind}
+          onCreate={() => setCreating(true)}
         />
-      ) : null}
+      </DrawerContent>
+      <MerchantPickerCreateSheet
+        kind={effectiveKind}
+        open={open && creating}
+        onClose={() => setCreating(false)}
+        onCreated={handleCreated}
+      />
     </Drawer>
   )
 }

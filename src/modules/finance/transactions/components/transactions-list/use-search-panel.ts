@@ -27,6 +27,16 @@ export function useSearchPanel({ enabled, open }: SearchPanelInput) {
     return () => window.clearTimeout(timer)
   }, [trimmedSearch])
 
+  useEffect(() => {
+    if (!open) {
+      // La búsqueda vive mientras la paleta está abierta; al cerrar se limpia
+      // para que al reabrir no vuelvan el texto ni resultados viejos.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSearch("")
+      setDebouncedSearch("")
+    }
+  }, [open])
+
   function clearSearch() {
     setSearch("")
     setDebouncedSearch("")

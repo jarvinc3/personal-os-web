@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckIcon, EraserIcon, XIcon } from "lucide-react"
+import { CheckIcon, EraserIcon } from "lucide-react"
 import { useState } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -25,7 +25,6 @@ import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use
 import { useMerchant } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -99,27 +98,11 @@ function resolveSelectedMerchant({
   return queriedMerchant
 }
 
-function TransactionFilterHeaderMenu({ onClear }: { onClear: () => void }) {
-  return (
-    <SheetHeaderMenu
-      label="Opciones de los filtros"
-      actions={[
-        {
-          id: "clear",
-          label: "Limpiar filtros",
-          icon: EraserIcon,
-          onSelect: onClear,
-        },
-      ]}
-    />
-  )
-}
-
 function TransactionFilterFooter({
-  onCancel,
+  onClear,
   onApply,
 }: {
-  onCancel: () => void
+  onClear: () => void
   onApply: () => void
 }) {
   return (
@@ -128,10 +111,10 @@ function TransactionFilterFooter({
         type="button"
         variant="outline"
         className="flex-1"
-        onClick={onCancel}
+        onClick={onClear}
       >
-        <XIcon aria-hidden="true" />
-        Cancelar
+        <EraserIcon aria-hidden="true" />
+        Limpiar filtros
       </Button>
       <Button type="button" className="flex-1" onClick={onApply}>
         <CheckIcon aria-hidden="true" />
@@ -215,7 +198,6 @@ function TransactionFilterSheetForm({
           title="Filtrar movimientos"
           description="Acota la lista y sus totales. El rango de fechas lo da el calendario."
           onClose={() => onOpenChange(false)}
-          actions={<TransactionFilterHeaderMenu onClear={clearDraft} />}
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -239,10 +221,7 @@ function TransactionFilterSheetForm({
             />
           </div>
         </SheetBody>
-        <TransactionFilterFooter
-          onCancel={() => onOpenChange(false)}
-          onApply={applyFilters}
-        />
+        <TransactionFilterFooter onClear={clearDraft} onApply={applyFilters} />
       </DrawerContent>
       <TransactionFilterEntityPickers
         picker={picker}

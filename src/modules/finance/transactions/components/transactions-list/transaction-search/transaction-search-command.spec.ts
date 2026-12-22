@@ -224,12 +224,65 @@ describe("TransactionSearchCommand", () => {
       "[data-slot='command-item']"
     )
     assert.ok(item)
+    assert.match(item.className, /rounded-2xl/)
+    assert.match(item.className, /border border-border/)
+    assert.match(item.className, /bg-card/)
+    assert.match(item.className, /cursor-pointer/)
+    assert.match(item.className, /hover:bg-muted\/50/)
+    assert.match(item.className, /data-selected:ring-/)
+    assert.equal(item.querySelector("button"), null)
+    const group = item.closest<HTMLElement>("[data-slot='command-group']")
+    assert.match(group?.className ?? "", /gap-2/)
     await act(async () => {
       item.click()
     })
 
     assert.deepEqual(selected, ["tx-1"])
     assert.deepEqual(closed, [false])
+  })
+
+  it("limpia el texto y los resultados al cerrar y volver a abrir", async () => {
+    responseState.items = [transaction("tx-1")]
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    })
+    function renderOpen(open: boolean): Promise<void> {
+      return dom.render(
+        createElement(
+          QueryClientProvider,
+          { client: queryClient },
+          createElement(command.TransactionSearchCommand, {
+            open,
+            onOpenChange: () => {},
+            enabled: true,
+            display: DISPLAY,
+            categories: [],
+            rowActions: ROW_ACTIONS,
+            onSelect: () => {},
+          })
+        )
+      )
+    }
+
+    await renderOpen(true)
+    await act(async () => {
+      writeIntoInput(searchInput(), "super")
+    })
+    await dom.waitForScreen(() => {
+      assert.match(document.body.textContent ?? "", /Supermercado/)
+    })
+
+    await renderOpen(false)
+    await renderOpen(true)
+
+    await dom.waitForScreen(() => {
+      assert.equal(searchInput().value, "")
+      assert.match(
+        document.body.textContent ?? "",
+        /Escribe un comercio o una descripción para buscar\./
+      )
+      assert.doesNotMatch(document.body.textContent ?? "", /Supermercado/)
+    })
   })
 
   it("recorre los resultados con flechas y selecciona con Enter", async () => {

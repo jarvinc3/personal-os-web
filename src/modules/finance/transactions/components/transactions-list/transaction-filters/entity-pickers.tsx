@@ -24,6 +24,16 @@ export type TransactionFilterPicker = "category" | "merchant" | "destination"
 /** DestinationPickerSheet entrega "" al elegir la fila sin cuenta ni tarjeta. */
 const NO_DESTINATION = ""
 
+function noneMerchantLabel(kind: FinanceMerchantKind | undefined): string {
+  if (kind === "MERCHANT") {
+    return "Todos los comercios"
+  }
+  if (kind === "ORIGIN") {
+    return "Todos los orígenes"
+  }
+  return "Todos los comercios y orígenes"
+}
+
 type TransactionFilterEntityPickersProps = {
   picker: TransactionFilterPicker | "none"
   closeHandlerFor: (
@@ -85,7 +95,10 @@ export function TransactionFilterEntityPickers({
         selectedId={
           draft.merchantId === TRANSACTION_FILTER_ALL ? null : draft.merchantId
         }
-        none={{ label: "Todos los comercios", onSelect: onSelectNoneMerchant }}
+        none={{
+          label: noneMerchantLabel(merchantKind),
+          onSelect: onSelectNoneMerchant,
+        }}
         onSelect={onSelectMerchant}
       />
       <DestinationPickerSheet

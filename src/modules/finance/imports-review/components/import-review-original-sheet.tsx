@@ -1,11 +1,11 @@
 "use client"
 
-import { SearchIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { ImportReviewOriginalResults } from "@/src/modules/finance/imports-review/components/import-review-original-results"
 import { useImportReviewOriginals } from "@/src/modules/finance/imports-review/hooks/use-import-review-originals"
 import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
+import { PickerSearchField } from "@/src/modules/finance/shared/components/pickers/shared/picker-search-field"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceCategory,
@@ -15,12 +15,6 @@ import type {
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
-import { Field } from "@/src/shared/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
 
 type ImportReviewOriginalSheetProps = {
   open: boolean
@@ -68,22 +62,12 @@ export function ImportReviewOriginalSheet({
       <DrawerContent>
         <SheetHeader title="Movimiento original" />
         <SheetBody>
-          <Field className="gap-0.5">
-            <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
-              <InputGroupAddon align="inline-start">
-                <SearchIcon className="text-muted-foreground" />
-              </InputGroupAddon>
-              <InputGroupInput
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar comercio o descripción"
-                aria-label="Buscar movimiento original"
-                autoComplete="off"
-              />
-            </InputGroup>
-          </Field>
-
+          <PickerSearchField
+            value={search}
+            onValueChange={setSearch}
+            placeholder="Buscar comercio o descripción"
+            ariaLabel="Buscar movimiento original"
+          />
           <ImportReviewOriginalResults
             categories={categories}
             display={display}

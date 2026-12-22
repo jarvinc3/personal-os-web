@@ -88,4 +88,61 @@ describe("SheetHeader", () => {
     await renderHeader({ title: "Detalle", pending: true, onClose: () => {} })
     assert.equal(closeButton(), null)
   })
+
+  it("posiciona la X a la izquierda y las acciones a la derecha en móvil", async () => {
+    await renderHeader({
+      title:
+        "Un título largo que debe poder partirse sin chocar con los botones",
+      description: "Descripción de apoyo",
+      actions: createElement(
+        "button",
+        { type: "button", "aria-label": "Ayuda" },
+        "?"
+      ),
+      onClose: () => {},
+    })
+
+    const close = closeButton()
+    assert.ok(close, "falta la X")
+    assert.match(close.className, /absolute/)
+    assert.match(close.className, /top-3/)
+    assert.match(close.className, /left-3/)
+    assert.match(close.className, /md:static/)
+
+    const help = closeButton("Ayuda")
+    assert.ok(help, "falta la acción")
+    const actions = help.parentElement
+    assert.ok(actions, "falta el contenedor de acciones")
+    assert.match(actions.className, /absolute/)
+    assert.match(actions.className, /right-3/)
+    assert.match(actions.className, /top-3/)
+    assert.match(actions.className, /md:static/)
+
+    const title = window.document.querySelector('[data-slot="drawer-title"]')
+    assert.ok(title, "falta el título")
+    assert.match(title.className, /break-words/)
+    const content = title.parentElement
+    assert.ok(content, "falta el bloque de título y descripción")
+    assert.match(content.className, /px-20/)
+    assert.match(content.className, /text-center/)
+    assert.match(content.className, /md:px-0/)
+    assert.match(content.className, /md:text-left/)
+  })
+
+  it("conserva la acción inicial a la izquierda y su hueco en el título", async () => {
+    await renderHeader({
+      title: "Detalle",
+      startAction: createElement(
+        "button",
+        { type: "button", "aria-label": "Volver" },
+        "<"
+      ),
+    })
+
+    assert.ok(closeButton("Volver"), "falta la acción inicial")
+    const title = window.document.querySelector('[data-slot="drawer-title"]')
+    const content = title?.parentElement
+    assert.ok(content, "falta el bloque del título")
+    assert.match(content.className, /md:px-20/)
+  })
 })

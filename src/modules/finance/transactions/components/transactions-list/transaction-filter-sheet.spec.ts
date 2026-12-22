@@ -278,6 +278,7 @@ describe("TransactionFilterSheet", () => {
     await waitForText("Elegir categoría")
 
     const picker = topDrawer()
+    assert.equal(picker.querySelector('[role="tab"]'), null)
     assert.ok(buttonIn(picker, "Nómina"))
     assert.equal(buttonIn(picker, "Comida"), undefined)
 
@@ -358,37 +359,110 @@ describe("TransactionFilterSheet", () => {
     assert.deepEqual(cleared.applied[0], {})
   })
 
-  it("limpia los filtros desde el menú de opciones", async () => {
+  it("limpia los filtros desde el pie sin cerrar y aplica vacío", async () => {
+    const closed: boolean[] = []
     const { applied } = await renderSheet({
       filters: { categoryId: "cat-food", amountMin: 10 },
+      onOpenChange: (open) => closed.push(open),
     })
     await waitForText("Filtrar movimientos")
 
-    const trigger = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Opciones de los filtros"]'
+    const drawer = topDrawer()
+    assert.ok(buttonIn(drawer, "Limpiar filtros"), "falta Limpiar filtros")
+    assert.equal(buttonIn(drawer, "Cancelar"), undefined)
+    assert.equal(
+      document.querySelector('button[aria-label="Opciones de los filtros"]'),
+      null
     )
-    assert.ok(trigger, "falta el menú de opciones")
+
+    await clickButton(drawer, "Limpiar filtros")
+    await dom.waitForScreen(() => {
+      assert.ok(buttonIn(topDrawer(), "Todas las categorías"))
+    })
+    assert.deepEqual(closed, [])
+
+    await applyFilters()
+    assert.equal(applied.length, 1)
+    assert.deepEqual(applied[0], {})
+    assert.deepEqual(closed, [false])
+  })
+
+  it("cierra con la X del encabezado sin aplicar", async () => {
+    const closed: boolean[] = []
+    const { applied } = await renderSheet({
+      onOpenChange: (open) => closed.push(open),
+    })
+    await waitForText("Filtrar movimientos")
+
+    const close = topDrawer().querySelector<HTMLButtonElement>(
+      'button[aria-label="Cerrar"]'
+    )
+    assert.ok(close, "falta la X del encabezado")
     await act(async () => {
-      trigger.click()
+      close.click()
+    })
+    assert.deepEqual(closed, [false])
+    assert.equal(applied.length, 0)
+  })
+
+  it("sin tipo fijo abre categoría y comercio con tabs", async () => {
+    const { applied } = await renderSheet()
+    await waitForText("Filtrar movimientos")
+
+    await clickButton(topDrawer(), "Todas las categorías")
+    await waitForText("Elegir categoría")
+    const categoryPicker = topDrawer()
+    assert.ok(
+      Array.from(categoryPicker.querySelectorAll('[role="tab"]')).some((tab) =>
+        (tab.textContent ?? "").includes("Gasto")
+      ),
+      "falta la pestaña Gasto"
+    )
+    assert.ok(
+      Array.from(categoryPicker.querySelectorAll('[role="tab"]')).some((tab) =>
+        (tab.textContent ?? "").includes("Ingreso")
+      ),
+      "falta la pestaña Ingreso"
+    )
+    const incomeTab = Array.from(
+      categoryPicker.querySelectorAll<HTMLElement>('[role="tab"]')
+    ).find((tab) => (tab.textContent ?? "").includes("Ingreso"))
+    assert.ok(incomeTab)
+    await act(async () => {
+      incomeTab.click()
     })
     await dom.waitForScreen(() => {
-      assert.ok(
-        Array.from(document.querySelectorAll('[role="menuitem"]')).some(
-          (item) => (item.textContent ?? "").includes("Limpiar filtros")
-        )
-      )
+      assert.ok(buttonIn(topDrawer(), "Nómina"))
+      assert.equal(buttonIn(topDrawer(), "Comida"), undefined)
     })
-    const clear = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((item) => (item.textContent ?? "").includes("Limpiar filtros"))
-    assert.ok(clear)
-    await act(async () => {
-      clear.click()
-    })
+    await clickButton(topDrawer(), "Nómina")
     await applyFilters()
 
     assert.equal(applied.length, 1)
-    assert.deepEqual(applied[0], {})
+    assert.deepEqual(applied[0], { categoryId: "cat-salary" })
+
+    await dom.render(null)
+    await renderSheet()
+    await waitForText("Filtrar movimientos")
+    await clickButton(topDrawer(), "Todos los comercios y orígenes")
+    await waitForText("Elegir comercio u origen")
+    const merchantPicker = topDrawer()
+    assert.ok(
+      Array.from(merchantPicker.querySelectorAll('[role="tab"]')).some((tab) =>
+        (tab.textContent ?? "").includes("Comercios")
+      ),
+      "falta la pestaña Comercios"
+    )
+    const originsTab = Array.from(
+      merchantPicker.querySelectorAll<HTMLElement>('[role="tab"]')
+    ).find((tab) => (tab.textContent ?? "").includes("Orígenes"))
+    assert.ok(originsTab, "falta la pestaña Orígenes")
+    await act(async () => {
+      originsTab.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(buttonIn(topDrawer(), "Nuevo origen"))
+    })
   })
 
   it("valida el rango de montos sin aplicar", async () => {

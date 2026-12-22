@@ -29,12 +29,24 @@ import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { FilterSelect } from "./filter-select"
 import { STATUS_OPTIONS, TYPE_OPTIONS } from "./filter-options"
 
+function merchantPlaceholderFor(type: TransactionFilterDraft["type"]): string {
+  if (type === "DEBIT") {
+    return "Todos los comercios"
+  }
+  if (type === "CREDIT") {
+    return "Todos los orígenes"
+  }
+  return "Todos los comercios y orígenes"
+}
+
 function MerchantFilterTrigger({
   merchant,
+  placeholder,
   display,
   onClick,
 }: {
   merchant: FinanceMerchant | null
+  placeholder: string
   display: FinanceMoneyDisplay
   onClick: () => void
 }) {
@@ -58,7 +70,7 @@ function MerchantFilterTrigger({
         <StoreIcon className="size-4" aria-hidden />
       </ItemMedia>
       <ItemContent className="min-w-0">
-        <ItemTitle className="w-full">Todos los comercios</ItemTitle>
+        <ItemTitle className="w-full">{placeholder}</ItemTitle>
       </ItemContent>
       <ItemActions>
         <ChevronDownIcon
@@ -135,6 +147,7 @@ export function TransactionFilterMovementFields({
         </FieldLabel>
         <MerchantFilterTrigger
           merchant={merchant}
+          placeholder={merchantPlaceholderFor(draft.type)}
           display={display}
           onClick={onOpenMerchant}
         />

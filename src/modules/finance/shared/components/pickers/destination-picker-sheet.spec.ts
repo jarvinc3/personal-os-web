@@ -84,6 +84,7 @@ function descriptionText(): string {
 async function renderSheet(input: {
   title?: string
   description?: string
+  noneLabel?: string
   onSelect?: (destination: string) => void
 }): Promise<void> {
   await dom.render(
@@ -98,6 +99,7 @@ async function renderSheet(input: {
         cards: [],
         display: DISPLAY,
         accountsOnly: true,
+        ...(input.noneLabel ? { noneLabel: input.noneLabel } : {}),
         title: input.title,
         description: input.description,
         onSelect: input.onSelect ?? (() => {}),
@@ -117,6 +119,20 @@ describe("DestinationPickerSheet", () => {
       institution.click()
     })
     assert.equal(titleText(), "Banco Prueba")
+  })
+
+  it("pinta la fila de todas como card con icono redondo y sin chevron", async () => {
+    await renderSheet({ noneLabel: "Todas las cuentas y tarjetas" })
+    const none = findButton("Todas las cuentas y tarjetas")
+    assert.ok(none, "falta la fila de todas")
+    assert.match(none.className, /rounded-2xl/)
+    assert.match(none.className, /border-border/)
+    assert.match(none.className, /bg-card/)
+    assert.match(none.className, /cursor-pointer/)
+    const media = none.querySelector("[data-slot='item-media']")
+    assert.equal(media?.getAttribute("data-variant"), "icon")
+    assert.equal(none.querySelector(".lucide-chevron-down"), null)
+    assert.equal(none.querySelector(".lucide-chevron-right"), null)
   })
 
   it("muestra el paso y su propósito, y mantiene el paso al entrar a la institución", async () => {

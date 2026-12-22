@@ -1,5 +1,6 @@
 "use client"
 
+import { PickerSearchField } from "@/src/modules/finance/shared/components/pickers/shared/picker-search-field"
 import { COUNTRY_OPTIONS } from "@/src/modules/finance/shared/lib/accounts/countries"
 import {
   EMPTY_COMPACT_CLASS_NAME,
@@ -20,18 +21,12 @@ import {
   DrawerContent,
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
-import { Field } from "@/src/shared/components/ui/field"
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import { foldSearchText } from "@/src/shared/lib/format/search-text"
-import { CheckIcon, SearchIcon, XIcon } from "lucide-react"
+import { CheckIcon, XIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 
 type CountryPickerSheetProps = {
@@ -74,23 +69,12 @@ export function CountryPickerSheet({
       <DrawerContent>
         <SheetHeader title="País" />
         <SheetBody>
-          <div className="sticky top-0 z-10 shrink-0 bg-background">
-            <Field className="gap-0.5">
-              <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
-                <InputGroupAddon align="inline-start">
-                  <SearchIcon className="text-muted-foreground" />
-                </InputGroupAddon>
-                <InputGroupInput
-                  type="search"
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Buscar país"
-                  aria-label="Buscar país"
-                  autoComplete="off"
-                />
-              </InputGroup>
-            </Field>
-          </div>
+          <PickerSearchField
+            value={search}
+            onValueChange={setSearch}
+            placeholder="Buscar país"
+            ariaLabel="Buscar país"
+          />
           {visible.length === 0 ? (
             <Empty className={EMPTY_COMPACT_CLASS_NAME}>
               <EmptyHeader>

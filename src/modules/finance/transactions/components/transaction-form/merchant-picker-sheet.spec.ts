@@ -45,6 +45,14 @@ const CREATED: FinanceMerchant = {
   monthMovements: 0,
 }
 
+const MERCHANT: FinanceMerchant = {
+  ...CREATED,
+  id: "merchant-shop",
+  name: "Peluquería",
+  kind: "MERCHANT",
+  normalizedKey: "peluqueria",
+}
+
 const CATEGORIES = [
   {
     id: "cat-expense",
@@ -101,6 +109,7 @@ beforeEach(async () => {
 function stubApi(
   input: {
     categories?: typeof CATEGORIES
+    merchants?: FinanceMerchant[]
     postStatus?: number
   } = {}
 ): void {
@@ -128,7 +137,11 @@ function stubApi(
         return Promise.resolve(jsonResponse(CREATED, 201))
       }
       return Promise.resolve(
-        jsonResponse({ items: [], nextCursor: null, hasMore: false })
+        jsonResponse({
+          items: input.merchants ?? [],
+          nextCursor: null,
+          hasMore: false,
+        })
       )
     }
     return Promise.resolve(jsonResponse(null))
@@ -168,7 +181,8 @@ function writeInput(input: HTMLInputElement, value: string): void {
 }
 
 async function renderPicker(input: {
-  kind: "MERCHANT" | "ORIGIN"
+  kind?: "MERCHANT" | "ORIGIN"
+  none?: { label: string; onSelect: () => void }
   onOpenChange?: (open: boolean) => void
   onSelect?: (merchant: FinanceMerchant) => void
   onCreated?: (merchant: FinanceMerchant) => void
@@ -186,7 +200,8 @@ async function renderPicker(input: {
         createElement(pickerSheet.MerchantPickerSheet, {
           open: true,
           onOpenChange: input.onOpenChange ?? (() => {}),
-          kind: input.kind,
+          ...(input.kind ? { kind: input.kind } : {}),
+          ...(input.none ? { none: input.none } : {}),
           display: DISPLAY,
           onSelect: input.onSelect ?? (() => {}),
           onCreated: input.onCreated,
@@ -197,6 +212,82 @@ async function renderPicker(input: {
 }
 
 describe("MerchantPickerSheet", () => {
+  it("sin kind muestra tabs Comercios/Orígenes con Comercios por defecto", async () => {
+    stubApi({ merchants: [MERCHANT, CREATED] })
+    await renderPicker({})
+
+    await dom.waitForScreen(() => {
+      assert.match(document.body.textContent ?? "", /Elegir comercio u origen/)
+    })
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="tab"]')
+    )
+    assert.deepEqual(
+      tabs.map((tab) => (tab.textContent ?? "").trim()),
+      ["Comercios", "Orígenes"]
+    )
+    assert.ok(findButton("Nuevo comercio"), "falta Nuevo comercio")
+    assert.equal(findButton("Nuevo origen"), undefined)
+    const search = document.querySelector<HTMLInputElement>(
+      'input[aria-label="Buscar comercio u origen"]'
+    )
+    assert.ok(search, "falta el buscador sin kind")
+    assert.ok(
+      search.closest("div[class*='sticky']"),
+      "el buscador debe quedar sticky"
+    )
+    await dom.waitForScreen(() => {
+      assert.ok(findButton("Peluquería"))
+      assert.equal(findButton("Deuda Juan"), undefined)
+    })
+
+    const originsTab = tabs.find((tab) =>
+      (tab.textContent ?? "").includes("Orígenes")
+    )
+    assert.ok(originsTab)
+    await act(async () => {
+      originsTab.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(findButton("Nuevo origen"), "falta Nuevo origen")
+      assert.ok(findButton("Deuda Juan"))
+      assert.equal(findButton("Peluquería"), undefined)
+    })
+  })
+
+  it("pinta la fila de todos como card con icono redondo y sin chevron", async () => {
+    stubApi({ merchants: [MERCHANT] })
+    let cleared = 0
+    await renderPicker({
+      none: {
+        label: "Todos los comercios y orígenes",
+        onSelect: () => {
+          cleared += 1
+        },
+      },
+    })
+
+    let none: HTMLButtonElement | undefined
+    await dom.waitForScreen(() => {
+      none = findButton("Todos los comercios y orígenes")
+      assert.ok(none, "falta la fila de todos")
+    })
+    assert.ok(none)
+    assert.match(none.className, /rounded-2xl/)
+    assert.match(none.className, /border-border/)
+    assert.match(none.className, /bg-card/)
+    assert.match(none.className, /cursor-pointer/)
+    const media = none.querySelector("[data-slot='item-media']")
+    assert.equal(media?.getAttribute("data-variant"), "icon")
+    assert.equal(none.querySelector(".lucide-chevron-down"), null)
+    assert.equal(none.querySelector(".lucide-chevron-right"), null)
+
+    await act(async () => {
+      none.click()
+    })
+    assert.equal(cleared, 1)
+  })
+
   it("muestra el botón Nuevo comercio sin Cancelar y el vacío actualizado", async () => {
     stubApi()
     await renderPicker({ kind: "MERCHANT" })

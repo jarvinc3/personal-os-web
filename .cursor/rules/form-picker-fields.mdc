@@ -14,6 +14,9 @@ Un picker abierto desde una hoja (un formulario o los filtros) se anida con `use
 - La hoja va después del contenido, con `open` y `onOpenChange`. Al elegir, escribe el valor y cierra.
 - Origen y destino que no pueden ser iguales: la segunda hoja excluye el valor ya elegido (`excludeTarget`).
 - Si la hoja lleva búsqueda, aplica las reglas de listas largas de [ui-shared-components.mdc](./ui-shared-components.mdc).
+- La búsqueda de un picker usa `PickerSearchField`: `sticky top-0` sobre `bg-popover` (misma superficie que el drawer), a ancho completo del cuerpo y sin que el contenido asome detrás.
+- Sin `categoryType` fijo, `CategoryPickerSheet` muestra tabs Gasto/Ingreso (`PickerKindTabs`) con `initialCategoryType` o el tipo de la categoría elegida; `MerchantPickerSheet` sin `kind` muestra tabs Comercios/Orígenes (Comercios por defecto).
+- La fila «todas/ninguno» de los pickers va como una card más: borde, `bg-card`, icono en `ItemMedia variant="icon"` y sin chevron.
 
 En un formulario, el estado de esas hojas es uno solo: unión de literales (`usePicker<"category" | "currency" | "destination">`) y `closeHandlerFor`. No un `useState` por hoja.
 

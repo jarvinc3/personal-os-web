@@ -7,33 +7,41 @@ import { CategoryPickerQuickRows } from "@/src/modules/finance/shared/components
 import { CategoryPickerResults } from "@/src/modules/finance/shared/components/pickers/category-picker-results"
 import { CategoryPickerSearch } from "@/src/modules/finance/shared/components/pickers/category-picker-search"
 import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
+import {
+  PickerKindTabs,
+  type PickerKindTabOption,
+} from "@/src/modules/finance/shared/components/pickers/shared/picker-kind-tabs"
+import { useCategoryPickerSheetState } from "@/src/modules/finance/shared/components/pickers/shared/use-category-picker-sheet-state"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { toggleCategorySelection } from "@/src/modules/finance/shared/lib/catalog/category-selection"
 import {
-  filterCategoriesByType,
-  groupCategoriesByParent,
-  searchCategoryGroups,
-  sortCategoriesNewestFirst,
-} from "@/src/modules/finance/shared/lib/catalog/category-tree"
+  FINANCE_CATEGORY_TYPES,
+  FINANCE_CATEGORY_TYPE_LABEL,
+} from "@/src/modules/finance/shared/types/entities.types"
 import type {
   FinanceCategory,
   FinanceCategoryType,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { foldSearchText } from "@/src/shared/lib/format/search-text"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
-import { useEffect, useMemo, useState } from "react"
 
 const DEFAULT_NONE_LABEL = "Sin categoría"
 const NO_EXCLUDED_IDS: string[] = []
+const CATEGORY_TYPE_TABS: readonly PickerKindTabOption<FinanceCategoryType>[] =
+  FINANCE_CATEGORY_TYPES.map((value) => ({
+    value,
+    label: FINANCE_CATEGORY_TYPE_LABEL[value],
+  }))
 
 type CategoryPickerSheetBaseProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   categories: FinanceCategory[]
-  /** Si no se indica, lista categorías de gasto e ingreso. */
+  /** Restringe a un tipo sin tabs; si falta, el picker muestra Gasto/Ingreso. */
   categoryType?: FinanceCategoryType
+  /** Pestaña inicial cuando no hay `categoryType` fijo. */
+  initialCategoryType?: FinanceCategoryType
   /** Lists only root categories. Used to pick a parent category. */
   onlyParents?: boolean
   /** Hides these ids. Used to exclude the category being edited. */
@@ -61,13 +69,26 @@ type CategoryPickerSheetMultipleProps = CategoryPickerSheetBaseProps & {
 export type CategoryPickerSheetProps =
   CategoryPickerSheetSingleProps | CategoryPickerSheetMultipleProps
 
-function categoriesForType(
-  categories: FinanceCategory[],
-  categoryType: FinanceCategoryType | undefined
-): FinanceCategory[] {
-  return categoryType
-    ? filterCategoriesByType(categories, categoryType)
-    : categories
+function categoryPickerTrailing({
+  multiple,
+  selected,
+  categoryId,
+  expand,
+}: {
+  multiple: boolean
+  selected: ReadonlySet<string>
+  categoryId: string
+  expand?: ReactNode
+}): ReactNode {
+  if (!multiple || !selected.has(categoryId)) {
+    return expand
+  }
+  return (
+    <>
+      <CheckIcon className="size-4 text-primary" aria-hidden />
+      {expand}
+    </>
+  )
 }
 
 // A picker can be replaced by another sheet without a close callback,
@@ -78,6 +99,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
     onOpenChange,
     categories,
     categoryType,
+    initialCategoryType,
     onlyParents = false,
     excludeIds = NO_EXCLUDED_IDS,
     noneLabel = DEFAULT_NONE_LABEL,
@@ -85,44 +107,19 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
     description,
     onCreate,
   } = props
-  const [search, setSearch] = useState("")
-  const [manualOpen, setManualOpen] = useState<Record<string, boolean>>({})
-  const typedCategories = useMemo(
-    () => categoriesForType(categories, categoryType),
-    [categories, categoryType]
-  )
-  const groups = useMemo(() => {
-    const excluded = new Set(excludeIds)
-    const typed = typedCategories.filter((item) => !excluded.has(item.id))
-    const pool = onlyParents
-      ? typed.filter((item) => item.parentId == null)
-      : typed
-    return groupCategoriesByParent(sortCategoriesNewestFirst(pool))
-  }, [typedCategories, onlyParents, excludeIds])
-  const hits = useMemo(
-    () => searchCategoryGroups(groups, search),
-    [groups, search]
-  )
-  const searching = foldSearchText(search).length > 0
-  const typedName = search.trim()
-  const exactMatch =
-    typedName.length > 0 &&
-    typedCategories.some(
-      (item) => foldSearchText(item.name) === foldSearchText(typedName)
-    )
-  const canCreate = Boolean(onCreate) && typedName.length > 0 && !exactMatch
-  const showNone =
-    !searching || foldSearchText(noneLabel).includes(foldSearchText(search))
-  const selectedIds = props.multiple ? props.value : []
-  const selected = new Set(selectedIds)
-
-  useEffect(() => {
-    if (!open) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSearch("")
-      setManualOpen({})
-    }
-  }, [open])
+  const state = useCategoryPickerSheetState({
+    open,
+    categories,
+    categoryType,
+    initialCategoryType,
+    onlyParents,
+    excludeIds,
+    noneLabel,
+    value: props.value,
+    multiple: Boolean(props.multiple),
+    onCreate,
+  })
+  const selectedIds = state.selectedIds
 
   function select(categoryId: string) {
     if (props.multiple) {
@@ -137,50 +134,58 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
     if (!onCreate) {
       return
     }
-    void onCreate(typedName)
+    void onCreate(state.typedName)
   }
 
-  function renderTrailing(categoryId: string, expand?: ReactNode) {
-    if (!props.multiple || !selected.has(categoryId)) {
-      return expand
-    }
-    return (
-      <>
-        <CheckIcon className="size-4 text-primary" aria-hidden />
-        {expand}
-      </>
-    )
-  }
+  const renderTrailing = (categoryId: string, expand?: ReactNode) =>
+    categoryPickerTrailing({
+      multiple: Boolean(props.multiple),
+      selected: state.selected,
+      categoryId,
+      expand,
+    })
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <SheetHeader title={title} description={description} />
         <SheetBody>
-          <CategoryPickerSearch search={search} onSearchChange={setSearch} />
-
+          {state.showTypeTabs ? (
+            <PickerKindTabs
+              value={state.resolvedType}
+              options={CATEGORY_TYPE_TABS}
+              ariaLabel="Tipo de categoría"
+              onChange={state.changeType}
+            />
+          ) : null}
+          <CategoryPickerSearch
+            search={state.search}
+            onSearchChange={state.setSearch}
+          />
           <CategoryPickerQuickRows
-            typedName={typedName}
-            canCreate={canCreate}
+            typedName={state.typedName}
+            canCreate={state.canCreate}
             onCreate={createFromSearch}
-            showNone={showNone}
+            showNone={state.showNone}
             noneLabel={noneLabel}
-            search={search}
-            searching={searching}
+            search={state.search}
+            searching={state.searching}
             isMultiple={Boolean(props.multiple)}
             hasSelection={selectedIds.length > 0}
             onSelectNone={() => select(CATALOG_NONE)}
           />
-
           <CategoryPickerResults
-            hits={hits}
-            hasGroups={groups.length > 0}
-            hasNoneRow={showNone}
-            search={search}
-            searching={searching}
-            manualOpen={manualOpen}
+            hits={state.hits}
+            hasGroups={state.groups.length > 0}
+            hasNoneRow={state.showNone}
+            search={state.search}
+            searching={state.searching}
+            manualOpen={state.manualOpen}
             onToggleManual={(categoryId, next) =>
-              setManualOpen((current) => ({ ...current, [categoryId]: next }))
+              state.setManualOpen((current) => ({
+                ...current,
+                [categoryId]: next,
+              }))
             }
             renderTrailing={renderTrailing}
             onSelect={select}

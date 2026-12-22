@@ -122,6 +122,17 @@ const PICKER_CATEGORIES: FinanceCategory[] = [
   },
 ]
 
+const INCOME_CATEGORY: FinanceCategory = {
+  id: "category-salary",
+  name: "Salario",
+  icon: "wallet",
+  color: null,
+  parentId: null,
+  isSystem: false,
+  type: "INCOME",
+  createdAt: "2026-12-03T12:00:00.000Z",
+}
+
 function pickerButton(text: string): HTMLButtonElement | undefined {
   return Array.from(
     document.querySelectorAll<HTMLButtonElement>("button")
@@ -143,13 +154,24 @@ async function renderPickerSheet(input: {
   onChange?: (ids: string[]) => void
   title?: string
   description?: string
-  categoryType?: "EXPENSE" | "INCOME"
+  noneLabel?: string
+  categoryType?: "EXPENSE" | "INCOME" | null
+  initialCategoryType?: "EXPENSE" | "INCOME"
+  categories?: FinanceCategory[]
+  onCreate?: (name: string) => void
 }): Promise<void> {
   const common = {
     open: input.open ?? true,
     onOpenChange: input.onOpenChange ?? (() => {}),
-    categories: PICKER_CATEGORIES,
-    categoryType: input.categoryType ?? ("EXPENSE" as const),
+    categories: input.categories ?? PICKER_CATEGORIES,
+    ...(input.categoryType === null
+      ? {}
+      : { categoryType: input.categoryType ?? ("EXPENSE" as const) }),
+    ...(input.initialCategoryType
+      ? { initialCategoryType: input.initialCategoryType }
+      : {}),
+    ...(input.onCreate ? { onCreate: input.onCreate } : {}),
+    ...(input.noneLabel ? { noneLabel: input.noneLabel } : {}),
     title: input.title,
     description: input.description,
   }
@@ -378,6 +400,133 @@ describe("CategoryPickerSheet", () => {
       trigger.click()
     })
     assert.ok(pickerButton("Restaurantes"))
+  })
+
+  it("sin categoryType muestra tabs Gasto/Ingreso y filtra la lista activa", async () => {
+    await renderPickerSheet({
+      categoryType: null,
+      categories: [...PICKER_CATEGORIES, INCOME_CATEGORY],
+    })
+
+    const tabs = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="tab"]')
+    )
+    assert.deepEqual(
+      tabs.map((tab) => (tab.textContent ?? "").trim()),
+      ["Gasto", "Ingreso"]
+    )
+    assert.ok(pickerButton("Comida"), "falta la categoría de gasto")
+    assert.equal(pickerButton("Salario"), undefined)
+
+    const incomeTab = tabs.find((tab) =>
+      (tab.textContent ?? "").includes("Ingreso")
+    )
+    assert.ok(incomeTab)
+    await act(async () => {
+      incomeTab.click()
+    })
+
+    await dom.waitForScreen(() => {
+      assert.ok(pickerButton("Salario"), "falta la categoría de ingreso")
+      assert.equal(pickerButton("Comida"), undefined)
+    })
+  })
+
+  it("usa initialCategoryType y si falta resuelve el tipo de la categoría elegida", async () => {
+    const categories = [...PICKER_CATEGORIES, INCOME_CATEGORY]
+    await renderPickerSheet({
+      categoryType: null,
+      categories,
+      initialCategoryType: "INCOME",
+    })
+    assert.ok(pickerButton("Salario"))
+    assert.equal(pickerButton("Comida"), undefined)
+
+    await renderPickerSheet({ open: false })
+    await renderPickerSheet({
+      categoryType: null,
+      categories,
+      value: "category-salary",
+    })
+    assert.ok(pickerButton("Salario"))
+    assert.equal(pickerButton("Comida"), undefined)
+  })
+
+  it("con categoryType fijo no pinta tabs", async () => {
+    await renderPickerSheet({})
+    assert.equal(document.querySelector('[role="tab"]'), null)
+  })
+
+  it("los tabs funcionan con búsqueda, selección múltiple y crear categoría", async () => {
+    const changes: string[][] = []
+    const created: string[] = []
+    await renderPickerSheet({
+      categoryType: null,
+      categories: [...PICKER_CATEGORIES, INCOME_CATEGORY],
+      multiple: true,
+      value: [],
+      onChange: (ids) => changes.push(ids),
+      onCreate: (name) => created.push(name),
+    })
+
+    const incomeTab = Array.from(
+      document.querySelectorAll<HTMLElement>('[role="tab"]')
+    ).find((tab) => (tab.textContent ?? "").includes("Ingreso"))
+    assert.ok(incomeTab)
+    await act(async () => {
+      incomeTab.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(pickerButton("Salario"))
+    })
+
+    await act(async () => {
+      writeCategorySearch("Salario")
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(pickerButton("Salario"))
+    })
+
+    await act(async () => {
+      writeCategorySearch("Bono")
+    })
+    await dom.waitForScreen(() => {
+      const create = pickerButton("Crear")
+      assert.ok(create, "falta crear categoría desde la búsqueda")
+    })
+    const create = pickerButton("Crear")
+    assert.ok(create)
+    await act(async () => {
+      create.click()
+    })
+    assert.deepEqual(created, ["Bono"])
+
+    await act(async () => {
+      writeCategorySearch("")
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(pickerButton("Salario"))
+    })
+    const salary = pickerButton("Salario")
+    assert.ok(salary)
+    await act(async () => {
+      salary.click()
+    })
+    assert.deepEqual(changes, [["category-salary"]])
+  })
+
+  it("pinta la fila Sin categoría como card con icono redondo y sin chevron", async () => {
+    await renderPickerSheet({ noneLabel: "Todas las categorías" })
+    const none = pickerButton("Todas las categorías")
+    assert.ok(none, "falta la fila de ninguna categoría")
+    assert.match(none.className, /rounded-2xl/)
+    assert.match(none.className, /border-border/)
+    assert.match(none.className, /bg-card/)
+    assert.match(none.className, /cursor-pointer/)
+    const media = none.querySelector("[data-slot='item-media']")
+    assert.equal(media?.getAttribute("data-variant"), "icon")
+    assert.equal(none.querySelector(".lucide-chevron-down"), null)
+    assert.equal(none.querySelector(".lucide-chevron-right"), null)
   })
 
   it("en modo múltiple expande y togglea la hija sin cerrar", async () => {
