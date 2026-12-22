@@ -1,7 +1,7 @@
 import {
-  BrandLogo,
-  CardNetworkMark,
-} from "@/src/modules/finance/shared/components/brand-logo"
+  BrandLogoStack,
+  type BrandLogoStackItem,
+} from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { transactionInstrumentLabel } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { ReactNode } from "react"
@@ -22,23 +22,27 @@ export function TransactionInstrument({
   }
 
   const name = transaction.accountName ?? transaction.cardName ?? label
+  const networkLogos: BrandLogoStackItem[] = transaction.cardId
+    ? [
+        {
+          kind: "network",
+          network: transaction.network,
+          logoUrl: transaction.networkLogoUrl,
+        },
+      ]
+    : []
+  const logos: BrandLogoStackItem[] = [
+    {
+      kind: "brand",
+      name,
+      logoUrl: transaction.institutionLogoUrl,
+    },
+    ...networkLogos,
+  ]
 
   return (
-    <span className="flex w-full min-w-0 items-center gap-1.5">
-      <BrandLogo
-        name={name}
-        logoUrl={transaction.institutionLogoUrl}
-        size={16}
-        className="shrink-0 text-[0.5rem]"
-      />
-      {transaction.cardId ? (
-        <CardNetworkMark
-          network={transaction.network}
-          logoUrl={transaction.networkLogoUrl}
-          size={16}
-          className="shrink-0 text-[0.5rem]"
-        />
-      ) : null}
+    <span className="flex w-full min-w-0 items-center gap-2">
+      <BrandLogoStack logos={logos} size={16} logoClassName="text-[0.5rem]" />
       <span className="min-w-0 truncate">{label}</span>
       {suffix ? <span className="shrink-0">{suffix}</span> : null}
     </span>

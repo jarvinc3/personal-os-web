@@ -3,6 +3,10 @@
 import { parseISO } from "date-fns"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
+import {
+  BrandLogoStack,
+  type BrandLogoStackItem,
+} from "@/src/modules/finance/shared/components/brand-logo-stack"
 import type { SubscriptionCalendarDay } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { subscriptionDayLogos } from "@/src/modules/finance/subscriptions/lib/subscription-calendar"
 import { Badge } from "@/src/shared/components/ui/badge"
@@ -62,6 +66,13 @@ export function CalendarDayCell({
 
   const logos = subscriptionDayLogos(day.charges)
   const isPair = logos.logos.length === 2
+  const stackLogos: BrandLogoStackItem[] = isPair
+    ? logos.logos.map((charge) => ({
+        kind: "brand",
+        name: charge.name,
+        logoUrl: charge.logoUrl,
+      }))
+    : []
 
   return (
     <button
@@ -83,16 +94,12 @@ export function CalendarDayCell({
           )}
         >
           {isPair ? (
-            <span className="flex flex-col items-center gap-0.5">
-              {logos.logos.map((charge) => (
-                <BrandLogo
-                  key={charge.id}
-                  name={charge.name}
-                  logoUrl={charge.logoUrl}
-                  sizeClassName="size-3 sm:size-5"
-                />
-              ))}
-            </span>
+            <BrandLogoStack
+              logos={stackLogos}
+              size={16}
+              sizeClassName="size-3 sm:size-5"
+              ringClassName="ring-1 ring-background"
+            />
           ) : (
             <BrandLogo
               name={logos.logos[0]!.name}

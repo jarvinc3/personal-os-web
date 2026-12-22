@@ -1,9 +1,6 @@
 "use client"
 
-import {
-  BrandLogo,
-  CardNetworkMark,
-} from "@/src/modules/finance/shared/components/brand-logo"
+import { BrandLogoStack } from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import { FINANCE_CARD_TYPE_LABEL } from "@/src/modules/finance/shared/constants/catalog"
 import { CardUtilizationPanel } from "@/src/modules/finance/cards/components/card-utilization-panel"
@@ -125,18 +122,23 @@ export function CardVisual({ card, balances, display }: CardVisualProps) {
           <p className={cn("tracking-[0.2em]", surfaceText.body)}>
             •••• {card.lastFour ?? "····"}
           </p>
-          <span className="inline-flex items-center gap-1">
-            <BrandLogo
-              name={card.institutionName}
-              logoUrl={card.institutionLogoUrl}
-              size={28}
-            />
-            <CardNetworkMark
-              network={card.network}
-              logoUrl={card.networkLogoUrl}
-              size={28}
-            />
-          </span>
+          <BrandLogoStack
+            size={28}
+            ringClassName="ring-2 ring-zinc-900"
+            surfaceColor={card.color}
+            logos={[
+              {
+                kind: "brand",
+                name: card.institutionName,
+                logoUrl: card.institutionLogoUrl,
+              },
+              {
+                kind: "network",
+                network: card.network,
+                logoUrl: card.networkLogoUrl,
+              },
+            ]}
+          />
         </div>
       </div>
 

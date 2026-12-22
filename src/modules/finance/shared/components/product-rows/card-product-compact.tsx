@@ -3,10 +3,7 @@
 import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 
-import {
-  BrandLogo,
-  CardNetworkMark,
-} from "@/src/modules/finance/shared/components/brand-logo"
+import { BrandLogoStack } from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
@@ -74,17 +71,23 @@ export function CardProductCompact({
       ariaLabel={`Abrir ${card.name}`}
     >
       <EntitySurface shape="slashes" className={cn(disabled && "opacity-45")} />
-      <BrandLogo
-        name={card.institutionName}
-        logoUrl={card.institutionLogoUrl}
+      <BrandLogoStack
+        className="relative z-10"
         size={22}
-        className="relative z-10 shrink-0"
-      />
-      <CardNetworkMark
-        network={card.network}
-        logoUrl={card.networkLogoUrl}
-        size={22}
-        className="relative z-10 shrink-0"
+        ringClassName="ring-2 ring-zinc-900"
+        surfaceColor={card.color}
+        logos={[
+          {
+            kind: "brand",
+            name: card.institutionName,
+            logoUrl: card.institutionLogoUrl,
+          },
+          {
+            kind: "network",
+            network: card.network,
+            logoUrl: card.networkLogoUrl,
+          },
+        ]}
       />
       <span
         className={cn(
