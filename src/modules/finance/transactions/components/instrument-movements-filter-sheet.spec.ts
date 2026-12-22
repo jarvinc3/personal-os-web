@@ -94,6 +94,10 @@ describe("InstrumentMovementsFilterSheet", () => {
     )
     assert.ok(closeButton(), "falta la X del encabezado")
     assert.equal(menuTrigger(), null)
+    assert.doesNotMatch(
+      document.body.textContent ?? "",
+      /Tipo de movimiento y rango de fechas/
+    )
   })
 
   it("limpia los filtros desde el pie", async () => {

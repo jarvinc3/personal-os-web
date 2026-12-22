@@ -57,11 +57,7 @@ export function InstrumentMovementsFilterSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title="Filtros"
-          description="Tipo de movimiento y rango de fechas"
-          onClose={() => onOpenChange(false)}
-        />
+        <SheetHeader title="Filtros" onClose={() => onOpenChange(false)} />
         <SheetBody>
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap gap-2">

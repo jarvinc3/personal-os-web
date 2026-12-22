@@ -48,7 +48,6 @@ function ReviewFiltersSheetForm({
       <DrawerContent>
         <SheetHeader
           title="Filtros de revisión"
-          description="Acota los correos de esta pestaña."
           onClose={() => onOpenChange(false)}
         />
         <SheetBody>

@@ -105,6 +105,10 @@ describe("ReviewFiltersSheet", () => {
       document.querySelector('button[aria-label="Opciones de filtros"]'),
       null
     )
+    assert.doesNotMatch(
+      document.body.textContent ?? "",
+      /Acota los correos de esta pestaña\./
+    )
   })
 
   it("limpia el borrador desde el pie sin aplicarlo", async () => {
