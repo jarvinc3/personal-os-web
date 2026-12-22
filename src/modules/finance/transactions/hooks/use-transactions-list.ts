@@ -48,9 +48,10 @@ export function useTransactionsList({
   const categoriesQuery = useCategories(enabled)
   const cardsQuery = useCards(enabled)
   const loansQuery = useLoans(enabled && !hasActiveFilters)
+  const today = todayDateInput()
   const scheduled = resolveScheduledMonthsQuery({
     currentMonthKey: ledger.currentMonthKey,
-    today: todayDateInput(),
+    today,
     range: ledger.range,
   })
   const upcomingQuery = useSubscriptionsUpcoming(
@@ -64,7 +65,7 @@ export function useTransactionsList({
           loans: loansQuery.data ?? [],
           charges: upcomingQuery.data?.items ?? [],
           currentMonthKey: ledger.currentMonthKey,
-          today: scheduled.today,
+          today,
         }),
         filters
       ),
@@ -72,7 +73,7 @@ export function useTransactionsList({
       loansQuery.data,
       upcomingQuery.data?.items,
       ledger.currentMonthKey,
-      scheduled.today,
+      today,
       filters,
     ]
   )

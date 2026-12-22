@@ -119,7 +119,6 @@ export function scheduledMonthsWindow({
 }
 
 export type ScheduledMonthsQuery = {
-  readonly today: string
   readonly hasVisibleMonth: boolean
   readonly dateFrom: string
   readonly dateTo: string
@@ -140,7 +139,6 @@ export function resolveScheduledMonthsQuery({
     visibleFrom: format(range.from, "yyyy-MM-dd"),
   })
   return {
-    today,
     hasVisibleMonth: window.months.some((month) =>
       isMonthInRange(range, month)
     ),
