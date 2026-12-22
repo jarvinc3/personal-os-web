@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.5",
+    highlights: [
+      "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
+    ],
+  },
+  {
     version: "0.100.4",
     highlights: [
       "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
@@ -284,14 +290,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "En Productos, las instituciones se mueven con un deslizamiento horizontal y el botón Desplegar las abre en fila para verlas todas.",
       "La pila vuelve a empezar donde la dejaste y recuerda si prefieres verla apilada o desplegada.",
-    ],
-  },
-  {
-    version: "0.47.10",
-    highlights: [
-      "Al ver una transferencia entre monedas, cada cuenta muestra su propio monto: lo que salió y lo que llegó, con la tasa usada.",
-      "Si un monto lleva más de dos decimales o pasa del máximo, el campo te lo dice antes de guardar.",
-      "Una cuenta de efectivo se guarda siempre en Efectivo, aunque la estés creando desde un banco.",
     ],
   },
 ]

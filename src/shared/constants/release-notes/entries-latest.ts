@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.12",
+    highlights: [
+      "En Nueva transacción, Comercio u Origen se elige de una lista con búsqueda o se crea en el momento, y el movimiento muestra la card del comercio elegido.",
+      "Los selectores de Nueva transacción y Nueva transferencia te dicen en qué paso estás y para qué, y al entrar en una institución conservan su nombre como subtítulo.",
+      "Las categorías con subcategorías se abren y cierran con su chevrón, y en Nueva transferencia la comisión tiene una ayuda breve.",
+    ],
+  },
+  {
     version: "0.135.11",
     highlights: [
       "En el detalle de un movimiento, la categoría se ve como su propia card (y «Sin categoría» si falta) debajo de Comercio u Origen; la fecha, la descripción, las notas y la tasa se leen en bloques con fondo y borde.",
@@ -278,17 +286,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Al elegir varios cobros aparece una barra flotante que dice cuántos llevas, cuánto falta y ofrece «Compartir», con el mismo estilo de la barra de pestañas.",
       "Un botón de la barra te saca de la selección; al deseleccionar todo también se va sola.",
-    ],
-  },
-  {
-    version: "0.118.3",
-    highlights: [
-      "El texto de los detalles de Finanzas se lee sobre cualquier color: si el fondo es claro, va en negro.",
-      "Inicio ya no queda en blanco cuando los resúmenes de Finanzas tardan o fallan: cada uno muestra su forma, el aviso y un botón para reintentar.",
-      "Si abres un enlace de la app sin sesión, al entrar vuelves a esa pantalla y no a Inicio.",
-      "Los accesos de Ajustes → Finanzas y el botón de las guías avisan mientras abren la vista, sin dobles toques.",
-      "Al vaciar datos, si los conteos cambiaron, el diálogo se queda abierto con la lista nueva para confirmar otra vez.",
-      "Los puntos suspensivos se ven igual en toda la app.",
     ],
   },
 ]
