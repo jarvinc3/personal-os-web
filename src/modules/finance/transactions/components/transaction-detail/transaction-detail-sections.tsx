@@ -1,14 +1,8 @@
 "use client"
 
-import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
-import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
-import { FactRow } from "@/src/modules/finance/transactions/components/transaction-detail/fact-row"
 import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-facts"
 import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-header"
-import {
-  TransactionDetailLinks,
-  TransactionDuplicateAlert,
-} from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
+import { TransactionDuplicateAlert } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
 import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-reversal-notice"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-signal-trace"
 import { transactionProduct } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
@@ -74,29 +68,6 @@ export function TransactionDetailSections({
         categories={categories}
       />
 
-      {product?.kind === "card" ? (
-        <CardProductRow
-          card={product.card}
-          accounts={accounts}
-          display={display}
-          variant="compact"
-          href={product.href}
-        />
-      ) : null}
-
-      {product?.kind === "account" ? (
-        <AccountProductRow
-          account={product.account}
-          display={display}
-          variant="compact"
-          href={product.href}
-        />
-      ) : null}
-
-      {product?.kind === "name" ? (
-        <FactRow label={product.label} value={product.name} isLast />
-      ) : null}
-
       <TransactionReversalNotice
         transaction={transaction}
         onOpenOriginal={onOpenOriginal}
@@ -116,11 +87,8 @@ export function TransactionDetailSections({
         categories={categories}
         accounts={accounts}
         cards={cards}
+        product={product}
         merchant={merchant}
-      />
-
-      <TransactionDetailLinks
-        transaction={transaction}
         unlinking={unlinking}
         onOpenLink={onOpenLink}
         onOpenUnlink={onOpenUnlink}

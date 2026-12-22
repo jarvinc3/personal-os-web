@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, it } from "node:test"
 
-import { act, createElement } from "react"
+import { createElement } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
@@ -96,54 +96,49 @@ function transaction(
   }
 }
 
-async function renderDetails({
-  transaction: movement = transaction(),
-  categories = [category],
-  merchant: merchantSource = merchant,
-}: {
-  transaction?: FinanceTransaction
-  categories?: readonly FinanceCategory[]
-  merchant?: FinanceMerchant | null
-} = {}): Promise<HTMLElement> {
-  await dom.render(
-    createElement(details.TransactionDetailsFacts, {
-      transaction: movement,
-      display,
-      categories,
-      merchant: merchantSource,
-    })
-  )
-  const trigger = dom.container.querySelector<HTMLButtonElement>(
-    '[data-slot="collapsible-trigger"]'
-  )
-  assert.ok(trigger, "no encontré el botón de Detalles")
-  await act(async () => {
-    trigger.click()
-  })
+type DetailsProps = Parameters<DetailsModule["TransactionDetailsFacts"]>[0]
+
+async function renderDetails(
+  overrides: Partial<DetailsProps> = {}
+): Promise<HTMLElement> {
+  const props: DetailsProps = {
+    transaction: transaction(),
+    display,
+    categories: [category],
+    accounts: [],
+    product: null,
+    merchant,
+    unlinking: false,
+    onOpenLink: () => {},
+    onOpenUnlink: () => {},
+    ...overrides,
+  }
+  await dom.render(createElement(details.TransactionDetailsFacts, props))
   return dom.container
 }
 
 describe("TransactionDetailsFacts", () => {
-  it("deja la categoría y el comercio, sin la cuenta ni la tarjeta", async () => {
-    const container = await renderDetails()
+  it("muestra Tarjeta o cuenta, Categoría y Comercio como campos con etiqueta arriba", async () => {
+    const container = await renderDetails({
+      product: { kind: "name", label: "Tarjeta", name: "Visa Premia" },
+    })
     const text = container.textContent ?? ""
 
+    assert.match(text, /Tarjeta o cuenta/)
+    assert.match(text, /Visa Premia/)
+    assert.match(text, /Categoría/)
+    assert.match(text, /Súper/)
+    assert.match(text, /Comercio/)
     assert.match(text, /Súper Ejemplo/)
     assert.ok(container.querySelector('a[href="/finance/merchants/mer-1"]'))
-    assert.doesNotMatch(text, /Ahorros/)
-    assert.doesNotMatch(text, /Visa Premia/)
-    assert.doesNotMatch(text, /Tarjeta/)
-    assert.doesNotMatch(text, /Cuenta/)
   })
 
-  it("cuando el comercio no está cargado queda su nombre", async () => {
+  it("cuando el comercio no está cargado queda su nombre y Sin categoría", async () => {
     const container = await renderDetails({
       transaction: transaction({
         categoryId: null,
         merchant: "Súper Ejemplo",
         merchantName: "Súper Ejemplo",
-        cardId: null,
-        cardName: null,
       }),
       merchant: null,
     })
@@ -156,7 +151,6 @@ describe("TransactionDetailsFacts", () => {
       container.querySelector('a[href^="/finance/merchants/"]'),
       null
     )
-    assert.doesNotMatch(text, /Ahorros/)
   })
 
   it("pinta el comercio cargado aunque no tenga categoría", async () => {
@@ -169,5 +163,74 @@ describe("TransactionDetailsFacts", () => {
     assert.match(text, /Sin categoría/)
     assert.match(text, /Súper Ejemplo/)
     assert.ok(container.querySelector('a[href="/finance/merchants/mer-1"]'))
+  })
+
+  it("en un ingreso usa la etiqueta Origen", async () => {
+    const container = await renderDetails({
+      transaction: transaction({ type: "CREDIT" }),
+    })
+    const text = container.textContent ?? ""
+
+    assert.match(text, /Origen/)
+    assert.doesNotMatch(text, /Comercio/)
+  })
+
+  it("muestra el botón para vincular y llama a onOpenLink", async () => {
+    let linked = 0
+    const container = await renderDetails({
+      onOpenLink: () => {
+        linked += 1
+      },
+    })
+    const button = Array.from(container.querySelectorAll("button")).find(
+      (item) => item.textContent?.includes("Vincular a cuota, cobro o meta")
+    )
+    assert.ok(button)
+    button.click()
+
+    assert.match(container.textContent ?? "", /Planificación/)
+    assert.equal(linked, 1)
+  })
+
+  it("muestra el vínculo existente y permite quitarlo", async () => {
+    let unlinked = 0
+    const container = await renderDetails({
+      transaction: transaction({
+        planningLink: {
+          kind: "SAVINGS_CONTRIBUTION",
+          targetId: "goal-1",
+          label: "Meta viaje",
+        },
+      }),
+      onOpenUnlink: () => {
+        unlinked += 1
+      },
+    })
+    const button = Array.from(container.querySelectorAll("button")).find(
+      (item) => item.textContent?.includes("Quitar vínculo")
+    )
+    assert.ok(button)
+    button.click()
+
+    assert.match(container.textContent ?? "", /Meta viaje/)
+    assert.equal(unlinked, 1)
+  })
+
+  it("deshabilita Quitar vínculo mientras se está quitando", async () => {
+    const container = await renderDetails({
+      transaction: transaction({
+        planningLink: {
+          kind: "SAVINGS_CONTRIBUTION",
+          targetId: "goal-1",
+          label: "Meta viaje",
+        },
+      }),
+      unlinking: true,
+    })
+    const button = Array.from(container.querySelectorAll("button")).find(
+      (item) => item.textContent?.includes("Quitar vínculo")
+    )
+    assert.ok(button)
+    assert.equal(button.disabled, true)
   })
 })

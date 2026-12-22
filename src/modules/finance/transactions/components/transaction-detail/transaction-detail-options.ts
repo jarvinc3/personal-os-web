@@ -1,9 +1,11 @@
 import {
   CheckIcon,
   ClockIcon,
+  LinkIcon,
   PencilIcon,
   RotateCcwIcon,
   Trash2Icon,
+  UnlinkIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -27,7 +29,33 @@ export type TransactionDetailOption = {
   quickAction?: boolean
 }
 
-/** Opciones del menú del detalle, en el orden que devuelve la regla. */
+export const TRANSACTION_PLANNING_OPTION_ID = "planning" as const
+
+export type TransactionPlanningOption = {
+  id: typeof TRANSACTION_PLANNING_OPTION_ID
+  title: string
+  icon: LucideIcon
+}
+
+export type TransactionDetailSheetOption =
+  TransactionDetailOption | TransactionPlanningOption
+
+/** Opción de planificación del detalle: no aplica a transferencias ni pagos de tarjeta. */
+export function transactionPlanningOption(
+  transaction: FinanceTransaction
+): TransactionPlanningOption | null {
+  if (isTransferTransaction(transaction)) {
+    return null
+  }
+  const linked = Boolean(transaction.planningLink)
+  return {
+    id: TRANSACTION_PLANNING_OPTION_ID,
+    title: linked ? "Quitar vínculo" : "Vincular planificación",
+    icon: linked ? UnlinkIcon : LinkIcon,
+  }
+}
+
+/** Opciones del menú del movimiento, en el orden que devuelve la regla. */
 export function transactionDetailOptions(
   transaction: FinanceTransaction
 ): readonly TransactionDetailOption[] {
@@ -64,4 +92,18 @@ export function transactionDetailOptions(
     id: action,
     ...label[action],
   }))
+}
+
+/** Opciones del sheet del detalle: suma la planificación antes de las acciones destructivas. */
+export function transactionDetailSheetOptions(
+  transaction: FinanceTransaction
+): readonly TransactionDetailSheetOption[] {
+  const options = transactionDetailOptions(transaction)
+  const planning = transactionPlanningOption(transaction)
+  if (!planning) {
+    return options
+  }
+  const regular = options.filter((option) => option.id !== "delete")
+  const destructive = options.filter((option) => option.id === "delete")
+  return [...regular, planning, ...destructive]
 }

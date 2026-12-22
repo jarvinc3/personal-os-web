@@ -15,8 +15,44 @@ import {
   isTransferTransaction,
 } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
+import { ACCENT_FALLBACK_COLOR } from "@/src/shared/lib/format/accent-gradient"
 
 import { canEditTransaction, canUnlockTransaction } from "./transaction-edit.ts"
+
+const TRANSACTION_DETAIL_ACCENT: Record<FinanceTransactionType, string> = {
+  DEBIT: "#b91c1c",
+  CREDIT: "#15803d",
+  TRANSFER: "#0369a1",
+  CARD_PAYMENT: "#0369a1",
+  ADJUSTMENT: "#b45309",
+}
+
+const TRANSACTION_DETAIL_TONE_TOKEN: Record<FinanceTransactionType, string> = {
+  DEBIT: "var(--destructive)",
+  CREDIT: "var(--success)",
+  TRANSFER: "var(--info)",
+  CARD_PAYMENT: "var(--info)",
+  ADJUSTMENT: "var(--warning)",
+}
+
+const TRANSACTION_DETAIL_FALLBACK_TOKEN = "var(--muted-foreground)"
+
+/** Acento del encabezado de página: usa hex porque el header no acepta `var()` directo. */
+export function transactionDetailAccentColor(
+  transaction: Pick<FinanceTransaction, "type">
+): string {
+  return TRANSACTION_DETAIL_ACCENT[transaction.type] ?? ACCENT_FALLBACK_COLOR
+}
+
+/** Token semántico de color para la card principal y secciones del detalle. */
+export function transactionDetailToneToken(
+  transaction: Pick<FinanceTransaction, "type">
+): string {
+  return (
+    TRANSACTION_DETAIL_TONE_TOKEN[transaction.type] ??
+    TRANSACTION_DETAIL_FALLBACK_TOKEN
+  )
+}
 
 export function transactionTypeLabel(type: string): string {
   if (type in FINANCE_TRANSACTION_TYPE_LABEL) {

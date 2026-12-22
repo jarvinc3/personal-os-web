@@ -10,7 +10,9 @@ import type {
 import {
   canConfirmTransaction,
   canUnlockConfirmedTransaction,
+  transactionDetailAccentColor,
   transactionDetailActions,
+  transactionDetailToneToken,
   transactionEditHref,
   transactionProduct,
   transactionTypeLabel,
@@ -49,6 +51,66 @@ function transaction(
     ...overrides,
   }
 }
+
+describe("transaction detail colors", () => {
+  it("gives the page header an accent hex per movement type", () => {
+    assert.equal(
+      transactionDetailAccentColor(transaction({ type: "DEBIT" })),
+      "#b91c1c"
+    )
+    assert.equal(
+      transactionDetailAccentColor(transaction({ type: "CREDIT" })),
+      "#15803d"
+    )
+    assert.equal(
+      transactionDetailAccentColor(transaction({ type: "TRANSFER" })),
+      "#0369a1"
+    )
+    assert.equal(
+      transactionDetailAccentColor(transaction({ type: "CARD_PAYMENT" })),
+      "#0369a1"
+    )
+    assert.equal(
+      transactionDetailAccentColor(transaction({ type: "ADJUSTMENT" })),
+      "#b45309"
+    )
+    assert.equal(
+      transactionDetailAccentColor(
+        transaction({ type: "UNKNOWN" as FinanceTransaction["type"] })
+      ),
+      "#1B4332"
+    )
+  })
+
+  it("maps each type to its semantic CSS token", () => {
+    assert.equal(
+      transactionDetailToneToken(transaction({ type: "DEBIT" })),
+      "var(--destructive)"
+    )
+    assert.equal(
+      transactionDetailToneToken(transaction({ type: "CREDIT" })),
+      "var(--success)"
+    )
+    assert.equal(
+      transactionDetailToneToken(transaction({ type: "TRANSFER" })),
+      "var(--info)"
+    )
+    assert.equal(
+      transactionDetailToneToken(transaction({ type: "CARD_PAYMENT" })),
+      "var(--info)"
+    )
+    assert.equal(
+      transactionDetailToneToken(transaction({ type: "ADJUSTMENT" })),
+      "var(--warning)"
+    )
+    assert.equal(
+      transactionDetailToneToken(
+        transaction({ type: "UNKNOWN" as FinanceTransaction["type"] })
+      ),
+      "var(--muted-foreground)"
+    )
+  })
+})
 
 describe("transactionTypeLabel", () => {
   it("translates known types and keeps unknown ones", () => {

@@ -9,6 +9,8 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceCategory,
+  FinanceMerchant,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionDetailSections } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-sections"
@@ -66,6 +68,30 @@ const card: FinanceCard = {
   color: null,
   isActive: true,
   balances: [],
+}
+
+const category: FinanceCategory = {
+  id: "cat-1",
+  name: "Súper",
+  icon: "🛒",
+  color: "#16A34A",
+  parentId: null,
+  isSystem: false,
+  type: "EXPENSE",
+  createdAt: "2026-10-01T00:00:00.000Z",
+}
+
+const merchant: FinanceMerchant = {
+  id: "mer-1",
+  name: "Súper Ejemplo",
+  normalizedKey: "super ejemplo",
+  aliases: [],
+  categoryId: category.id,
+  categorySource: "USER",
+  logoUrl: null,
+  createdAt: "2026-10-01T00:00:00.000Z",
+  monthSpend: "1200.00",
+  monthMovements: 2,
 }
 
 function transaction(
@@ -141,7 +167,7 @@ const CARD_HREF = "/finance/institutions/inst-1/cards/card-1"
 const ACCOUNT_HREF = "/finance/institutions/inst-1/accounts/acc-1"
 
 describe("TransactionDetailSections", () => {
-  it("muestra la tarjeta compacta bajo la cabecera y enlaza a su detalle", () => {
+  it("muestra la tarjeta compacta dentro de Movimiento y enlaza a su detalle", () => {
     const html = renderSections({
       transaction: transaction({
         cardId: card.id,
@@ -155,10 +181,11 @@ describe("TransactionDetailSections", () => {
     assert.match(html, new RegExp(`href="${CARD_HREF}"`))
     assert.equal(html.split(CARD_HREF).length - 1, 1)
     assert.match(html, /Abrir Visa Premia/)
-    assert.ok(html.indexOf(CARD_HREF) < html.indexOf("Movimiento"))
+    assert.match(html, /Tarjeta o cuenta/)
+    assert.ok(html.indexOf("Movimiento") < html.indexOf(CARD_HREF))
   })
 
-  it("muestra la cuenta compacta con su ruta de institución cuando no hay tarjeta", () => {
+  it("muestra la cuenta compacta con su ruta de institución dentro de Movimiento", () => {
     const html = renderSections({
       transaction: transaction({
         accountId: account.id,
@@ -170,7 +197,8 @@ describe("TransactionDetailSections", () => {
 
     assert.match(html, new RegExp(`href="${ACCOUNT_HREF}"`))
     assert.match(html, /Ahorros/)
-    assert.ok(html.indexOf(ACCOUNT_HREF) < html.indexOf("Movimiento"))
+    assert.match(html, /Tarjeta o cuenta/)
+    assert.ok(html.indexOf("Movimiento") < html.indexOf(ACCOUNT_HREF))
     assert.doesNotMatch(html, /\/cards\//)
   })
 
@@ -196,7 +224,7 @@ describe("TransactionDetailSections", () => {
       }),
     })
 
-    assert.match(html, /Tarjeta/)
+    assert.match(html, /Tarjeta o cuenta/)
     assert.match(html, /Visa Premia/)
     assert.doesNotMatch(html, /href="\/finance\//)
   })
@@ -209,20 +237,91 @@ describe("TransactionDetailSections", () => {
       }),
     })
 
-    assert.match(html, /Cuenta/)
+    assert.match(html, /Tarjeta o cuenta/)
     assert.match(html, /Ahorros/)
     assert.doesNotMatch(html, /href="\/finance\//)
   })
 
-  it("no muestra producto cuando el movimiento no tiene producto ni nombres", () => {
+  it("muestra el texto de respaldo cuando no hay producto ni nombres", () => {
     const html = renderSections()
 
-    assert.doesNotMatch(html, /Tarjeta/)
-    assert.doesNotMatch(html, /Cuenta/)
+    assert.match(html, /Tarjeta o cuenta/)
+    assert.match(html, />—</)
     assert.doesNotMatch(html, /href="\/finance\//)
   })
 
-  it("en una transferencia omite la tarjeta extra y deja origen y destino en Transferencia", () => {
+  it("ordena los campos de Movimiento y conserva categoría, comercio, planificación, descripción y notas", () => {
+    const html = renderSections({
+      transaction: transaction({
+        cardId: card.id,
+        cardName: card.name,
+        categoryId: category.id,
+        merchant: merchant.name,
+        merchantName: merchant.name,
+        notes: "Notas guardadas",
+        planningLink: {
+          kind: "SAVINGS_CONTRIBUTION",
+          targetId: "goal-1",
+          label: "Meta viaje",
+        },
+      }),
+      card,
+      cards: [card],
+      categories: [category],
+      merchant,
+    })
+
+    const labels = [
+      "Tarjeta o cuenta",
+      "Categoría",
+      "Comercio",
+      "Planificación",
+      "Fecha",
+      "Descripción",
+      "Notas",
+    ]
+    let previous = -1
+    for (const label of labels) {
+      const index = html.indexOf(`>${label}<`)
+      assert.ok(index > previous, `${label} debería ir en orden`)
+      previous = index
+    }
+
+    assert.match(html, /Súper/)
+    assert.match(html, /Súper Ejemplo/)
+    assert.match(html, /href="\/finance\/merchants\/mer-1"/)
+    assert.match(html, /Meta viaje/)
+    assert.match(html, /Quitar vínculo/)
+    assert.match(html, /Notas guardadas/)
+    assert.match(html, /Compra de la semana/)
+    assert.equal(html.match(/Planificación/g)?.length, 1)
+    assert.doesNotMatch(html, /Detalles/)
+    assert.doesNotMatch(html, />Tipo</)
+    assert.doesNotMatch(html, /En moneda base/)
+  })
+
+  it("en un ingreso etiqueta Origen y muestra los textos de respaldo", () => {
+    const html = renderSections({
+      transaction: transaction({
+        type: "CREDIT",
+        amount: "100.00",
+        description: null,
+        notes: null,
+      }),
+    })
+
+    assert.match(html, /Ingreso/)
+    assert.match(html, /Origen/)
+    assert.doesNotMatch(html, />Comercio</)
+    assert.match(html, /Sin categoría/)
+    assert.match(html, /Sin comercio/)
+    assert.match(html, /Vincular a cuota, cobro o meta/)
+    assert.match(html, /Sin notas/)
+    assert.match(html, />—</)
+    assert.match(html, /var\(--success\)/)
+  })
+
+  it("no muestra Planificación en una transferencia y conserva sus campos con la nueva estructura", () => {
     const html = renderSections({
       transaction: transaction({
         type: "TRANSFER",
@@ -234,6 +333,7 @@ describe("TransactionDetailSections", () => {
         transferToAmount: "10.00",
         transferToCurrency: "DOP",
         description: "Compra de dólares",
+        notes: "Traspaso mensual",
       }),
       account,
       accounts: [account, cashAccount],
@@ -241,15 +341,54 @@ describe("TransactionDetailSections", () => {
     })
 
     assert.match(html, /Transferencia/)
-    assert.doesNotMatch(html, /Pago de tarjeta/)
+    assert.match(html, /var\(--info\)/)
+    assert.match(html, /Origen/)
+    assert.match(html, /Destino/)
+    assert.match(html, /Ruta/)
+    assert.match(html, /Monto recibido/)
     assert.match(html, /Ahorros/)
     assert.match(html, /Efectivo/)
-    assert.doesNotMatch(html, /Tarjeta/)
+    assert.match(html, /Ahorros → Efectivo/)
+    assert.match(html, /Compra de dólares/)
+    assert.match(html, /Traspaso mensual/)
+    assert.doesNotMatch(html, /Pago de tarjeta/)
+    assert.doesNotMatch(html, /Tarjeta o cuenta/)
+    assert.doesNotMatch(html, /Categoría/)
+    assert.doesNotMatch(html, /Comercio/)
+    assert.doesNotMatch(html, /Planificación/)
     assert.doesNotMatch(html, /Detalles/)
+    assert.doesNotMatch(html, />Tipo</)
+    assert.doesNotMatch(html, /En moneda base/)
     assert.doesNotMatch(html, /href="\/finance\//)
   })
 
-  it("un pago de tarjeta muestra Pago de tarjeta, la ruta y la cuenta origen con la tarjeta destino", () => {
+  it("una transferencia en otra moneda muestra la tasa estimada y su nota", () => {
+    const html = renderSections({
+      transaction: transaction({
+        type: "TRANSFER",
+        transferGroupId: "tg-fx",
+        accountId: account.id,
+        accountName: account.name,
+        transferToAccountId: cashAccount.id,
+        transferToAccountName: cashAccount.name,
+        currency: "USD",
+        transferToCurrency: "DOP",
+        exchangeRate: "58.5",
+        transferEstimated: true,
+        transferToAmount: "585.00",
+        description: "Compra de dólares",
+      }),
+      account,
+      accounts: [account, cashAccount],
+    })
+
+    assert.match(html, /Tasa estimada/)
+    assert.match(html, /1 USD = 58\.5 DOP/)
+    assert.match(html, /La tasa es la del día\./)
+    assert.match(html, /Monto recibido/)
+  })
+
+  it("un pago de tarjeta muestra su tipo, la ruta y los productos de origen y destino", () => {
     const html = renderSections({
       transaction: transaction({
         type: "CARD_PAYMENT",
@@ -267,13 +406,74 @@ describe("TransactionDetailSections", () => {
       cards: [card],
     })
 
-    assert.equal(html.match(/Pago de tarjeta/g)?.length, 3)
-    assert.equal(html.match(/Ahorros → Visa Premia/g)?.length, 2)
-    assert.ok((html.match(/Ahorros/g)?.length ?? 0) >= 3)
-    assert.ok((html.match(/Visa Premia/g)?.length ?? 0) >= 3)
+    assert.match(html, /Pago de tarjeta/)
+    assert.match(html, /var\(--info\)/)
+    assert.match(html, /Ahorros → Visa Premia/)
+    assert.match(html, /Origen/)
+    assert.match(html, /Destino/)
     assert.match(html, /Ruta/)
-    assert.match(html, /Tipo/)
+    assert.match(html, /Monto recibido/)
+    assert.match(html, /Pago mensual/)
+    assert.match(html, /Sin notas/)
+    assert.ok((html.match(/Ahorros/g)?.length ?? 0) >= 2)
+    assert.ok((html.match(/Visa Premia/g)?.length ?? 0) >= 2)
     assert.doesNotMatch(html, /Transferencia/)
     assert.doesNotMatch(html, /Detalles/)
+    assert.doesNotMatch(html, /Tarjeta o cuenta/)
+    assert.doesNotMatch(html, />Tipo</)
+    assert.doesNotMatch(html, /En moneda base/)
+  })
+
+  it("muestra Trazabilidad con señal y correo cuando existen ambos datos", () => {
+    const html = renderSections({
+      transaction: transaction({
+        aiMetadata: {
+          signalId: "signal-123",
+          sourceEmailMessageId: "message-456",
+        },
+      }),
+    })
+
+    assert.match(html, /Trazabilidad/)
+    assert.match(html, /Señal del correo/)
+    assert.match(html, /Correo de origen/)
+    assert.match(html, /ID signal-123/)
+    assert.match(html, /message-456/)
+    assert.match(html, /Ver correo/)
+    assert.match(
+      html,
+      /href="\/intelligence\?sheet=intelligence-message&amp;sheetId=message-456&amp;returnToTransactionId=tx-1"/
+    )
+  })
+
+  it("completa con No disponible la mitad que falte en Trazabilidad", () => {
+    const onlySignal = renderSections({
+      transaction: transaction({
+        aiMetadata: { signalId: "signal-123" },
+      }),
+    })
+    assert.match(onlySignal, /Señal del correo/)
+    assert.match(onlySignal, /Correo de origen/)
+    assert.match(onlySignal, /No disponible/)
+    assert.doesNotMatch(onlySignal, /Ver correo/)
+    assert.doesNotMatch(onlySignal, /href="\/intelligence/)
+
+    const onlyEmail = renderSections({
+      transaction: transaction({
+        aiMetadata: { sourceEmailMessageId: "message-456" },
+      }),
+    })
+    assert.match(onlyEmail, /Señal del correo/)
+    assert.match(onlyEmail, /No disponible/)
+    assert.match(onlyEmail, /Ver correo/)
+    assert.match(onlyEmail, /message-456/)
+  })
+
+  it("oculta Trazabilidad cuando no hay señal ni correo de origen", () => {
+    const html = renderSections()
+
+    assert.doesNotMatch(html, /Trazabilidad/)
+    assert.doesNotMatch(html, /Señal del correo/)
+    assert.doesNotMatch(html, /Correo de origen/)
   })
 })

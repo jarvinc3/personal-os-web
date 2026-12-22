@@ -192,7 +192,12 @@ after(async () => {
 
 function HeaderTitleProbe() {
   const { config } = useHeaderContext()
-  return createElement("output", { "data-test": "page-title" }, config.title)
+  return createElement(
+    "div",
+    null,
+    createElement("output", { "data-test": "page-title" }, config.title),
+    createElement("output", { "data-test": "page-accent" }, config.accentColor)
+  )
 }
 
 function renderScreen(movement: FinanceTransaction): Promise<void> {
@@ -230,10 +235,38 @@ describe("TransactionDetailScreen", () => {
 
     await dom.waitForScreen(() => {
       assert.match(dom.container.textContent ?? "", /Compra de la semana/)
+      assert.match(dom.container.textContent ?? "", /Notas/)
+      assert.match(dom.container.textContent ?? "", /Sin notas/)
+      assert.equal(
+        document.querySelector('[data-test="page-accent"]')?.textContent,
+        "#b91c1c"
+      )
       assert.ok(
         dom.container.querySelector(
           'a[href="/finance/institutions/inst-1/cards/card-1"]'
         )
+      )
+    })
+  })
+
+  it("pinta el encabezado de un ingreso en verde y usa Origen", async () => {
+    await renderScreen(
+      transaction({
+        type: "CREDIT",
+        amount: "100.00",
+        description: "Salario",
+        accountId: "acc-1",
+        cardId: null,
+        cardName: null,
+      })
+    )
+
+    await dom.waitForScreen(() => {
+      assert.match(dom.container.textContent ?? "", /Ingreso/)
+      assert.match(dom.container.textContent ?? "", /Origen/)
+      assert.equal(
+        document.querySelector('[data-test="page-accent"]')?.textContent,
+        "#15803d"
       )
     })
   })
@@ -257,6 +290,10 @@ describe("TransactionDetailScreen", () => {
       assert.equal(
         document.querySelector('[data-test="page-title"]')?.textContent,
         "Transferencia"
+      )
+      assert.equal(
+        document.querySelector('[data-test="page-accent"]')?.textContent,
+        "#0369a1"
       )
     })
   })
@@ -287,6 +324,10 @@ describe("TransactionDetailScreen", () => {
       assert.equal(
         document.querySelector('[data-test="page-title"]')?.textContent,
         "Pago de tarjeta"
+      )
+      assert.equal(
+        document.querySelector('[data-test="page-accent"]')?.textContent,
+        "#0369a1"
       )
     })
   })

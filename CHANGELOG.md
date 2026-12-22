@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.7] - 2026-12-21
+
+### Cambiado
+
+- El detalle de un movimiento pinta su encabezado y su tarjeta principal con el color de su tipo (gasto, ingreso, transferencia, pago de tarjeta o reajuste), muestra el tipo como texto en lugar del chip de categoría y deja el monto con la etiqueta a la izquierda y el valor a la derecha, sin la fecha en la tarjeta principal.
+- La tarjeta o cuenta, la categoría, el comercio o el origen y la planificación pasan a ser campos de la sección Movimiento, junto con la fecha, la descripción y las notas; desaparecen las secciones Detalles y Planificación separadas y los campos Tipo y En moneda base.
+- El menú de opciones del movimiento permite vincular la planificación o quitar el vínculo según su estado.
+- La sección Trazabilidad usa el mismo formato de campos y muestra la señal del correo y el correo de origen, con «Ver correo» cuando está disponible y «No disponible» cuando falta uno.
+- El detalle de transferencia y de pago de tarjeta sigue la misma estructura del detalle de movimiento y conserva sus productos, ruta, tasa y monto recibido.
+
 ## [0.135.6] - 2026-12-21
 
 ### Agregado

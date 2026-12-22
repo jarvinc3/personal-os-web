@@ -1,12 +1,10 @@
 "use client"
 
 import { BrandLogo } from "@/src/modules/finance/shared/components/brand-logo"
-import { CategoryCard } from "@/src/modules/finance/shared/components/category-card"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   displayedMovementSign,
-  formatTransactionDate,
   isInactiveTransactionStatus,
   isTransferTransaction,
   movementSideMoney,
@@ -16,28 +14,125 @@ import {
   FINANCE_TRANSACTION_STATUS_LABEL,
   type FinanceCategory,
   type FinanceTransaction,
-  type FinanceTransactionStatus,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
-import { transactionTypeLabel } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
-import { Badge, badgeVariants } from "@/src/shared/components/ui/badge"
+import {
+  transactionDetailToneToken,
+  transactionTypeLabel,
+} from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
+import { Badge } from "@/src/shared/components/ui/badge"
 import { cn } from "@/src/shared/lib/utils"
-import type { VariantProps } from "class-variance-authority"
-
-type BadgeVariant = VariantProps<typeof badgeVariants>["variant"]
-
-const STATUS_BADGE_VARIANT: Record<FinanceTransactionStatus, BadgeVariant> = {
-  PENDING: "warning",
-  CONFIRMED: "success",
-  DECLINED: "destructive",
-  CANCELLED: "secondary",
-  REVERSED: "info",
-}
 
 type TransactionDetailHeaderProps = {
   transaction: FinanceTransaction
   display: FinanceMoneyDisplay
   categories: readonly FinanceCategory[]
+}
+
+function movementIcon({
+  transaction,
+  categories,
+  isTransfer,
+}: {
+  transaction: FinanceTransaction
+  categories: readonly FinanceCategory[]
+  isTransfer: boolean
+}): string | undefined {
+  if (isTransfer || !transaction.categoryId) {
+    return undefined
+  }
+  const category = categories.find((item) => item.id === transaction.categoryId)
+  if (!category) {
+    return undefined
+  }
+  const parent = category.parentId
+    ? categories.find((item) => item.id === category.parentId)
+    : undefined
+  return category.icon?.trim() || parent?.icon?.trim() || undefined
+}
+
+function movementTitle(
+  transaction: FinanceTransaction,
+  isTransfer: boolean
+): string {
+  if (isTransfer) {
+    return transferDirectionLabel(transaction)
+  }
+  return (
+    transaction.merchantName ??
+    transaction.merchant ??
+    transaction.description ??
+    transaction.accountName ??
+    "Movimiento"
+  )
+}
+
+function HeaderLeading({
+  transaction,
+  title,
+  icon,
+  isTransfer,
+  sign,
+  isInactive,
+}: {
+  transaction: FinanceTransaction
+  title: string
+  icon: string | undefined
+  isTransfer: boolean
+  sign: "+" | "−" | null
+  isInactive: boolean
+}) {
+  return (
+    <span
+      className={cn(
+        "flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/15",
+        isInactive && "opacity-50"
+      )}
+    >
+      {transaction.merchantLogoUrl ? (
+        <BrandLogo
+          name={title}
+          logoUrl={transaction.merchantLogoUrl}
+          size={40}
+        />
+      ) : (
+        <HeaderLeadingFallback
+          transaction={transaction}
+          icon={icon}
+          isTransfer={isTransfer}
+          sign={sign}
+        />
+      )}
+    </span>
+  )
+}
+
+function HeaderLeadingFallback({
+  transaction,
+  icon,
+  isTransfer,
+  sign,
+}: {
+  transaction: FinanceTransaction
+  icon: string | undefined
+  isTransfer: boolean
+  sign: "+" | "−" | null
+}) {
+  if (icon) {
+    return (
+      <span className="text-lg" aria-hidden>
+        {icon}
+      </span>
+    )
+  }
+  return (
+    <MovementTypeMark
+      type={transaction.type}
+      isTransfer={isTransfer}
+      sign={sign}
+      size={24}
+    />
+  )
 }
 
 export function TransactionDetailHeader({
@@ -47,95 +142,59 @@ export function TransactionDetailHeader({
 }: TransactionDetailHeaderProps) {
   const isTransfer = isTransferTransaction(tx)
   const isInactive = isInactiveTransactionStatus(tx.status)
-  const category = tx.categoryId
-    ? (categories.find((item) => item.id === tx.categoryId) ?? null)
-    : null
-  const parent = category?.parentId
-    ? (categories.find((item) => item.id === category.parentId) ?? null)
-    : null
-  const icon = isTransfer
-    ? undefined
-    : category?.icon?.trim() || parent?.icon?.trim()
+  const icon = movementIcon({ transaction: tx, categories, isTransfer })
   const sign = displayedMovementSign(tx)
   const side = movementSideMoney(tx)
-  const title = isTransfer
-    ? transferDirectionLabel(tx)
-    : (tx.merchantName ??
-      tx.merchant ??
-      tx.description ??
-      tx.accountName ??
-      "Movimiento")
-  const dateLabel = formatTransactionDate(tx.transactionDate, display.locale)
+  const title = movementTitle(tx, isTransfer)
+  const typeLabel = transactionTypeLabel(tx.type)
+  const toneToken = transactionDetailToneToken(tx)
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4">
+    <div
+      className="relative flex flex-col gap-3 overflow-hidden rounded-2xl p-4 text-white"
+      style={{
+        backgroundImage: `linear-gradient(160deg, color-mix(in srgb, ${toneToken} 68%, #000) 0%, color-mix(in srgb, ${toneToken} 48%, #000) 100%)`,
+      }}
+    >
       <div className="flex items-start gap-3">
-        <span
-          className={cn(
-            "flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-muted",
-            isInactive && "opacity-50"
-          )}
-        >
-          {tx.merchantLogoUrl ? (
-            <BrandLogo name={title} logoUrl={tx.merchantLogoUrl} size={40} />
-          ) : icon ? (
-            <span className="text-lg" aria-hidden>
-              {icon}
-            </span>
-          ) : (
-            <MovementTypeMark
-              type={tx.type}
-              isTransfer={isTransfer}
-              sign={sign}
-              size={24}
-            />
-          )}
-        </span>
+        <HeaderLeading
+          transaction={tx}
+          title={title}
+          icon={icon}
+          isTransfer={isTransfer}
+          sign={sign}
+          isInactive={isInactive}
+        />
         <div className="min-w-0 flex-1">
           <p
             className={cn(
-              "truncate text-sm font-semibold",
-              isInactive && "opacity-50"
+              "truncate text-sm font-semibold text-white",
+              isInactive && "line-through opacity-70"
             )}
           >
             {title}
           </p>
-          {category && !isTransfer ? (
-            <CategoryCard
-              name={category.name}
-              icon={category.icon}
-              color={category.color}
-              isSystem={category.isSystem}
-              variant="chip"
-            />
-          ) : (
-            <p className="truncate text-xs text-muted-foreground">
-              {transactionTypeLabel(tx.type)}
-            </p>
-          )}
+          <p className="truncate text-xs text-white/80">{typeLabel}</p>
         </div>
-        <Badge variant={STATUS_BADGE_VARIANT[tx.status]}>
+        <Badge variant="tinted">
           {FINANCE_TRANSACTION_STATUS_LABEL[tx.status]}
         </Badge>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <p className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+      <div className="flex items-center justify-between gap-3">
+        <p className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-white/75 uppercase">
           Monto
         </p>
         <Money
           value={side.amount}
           display={{ ...display, currency: side.currency }}
           sign={sign ?? undefined}
-          tone="auto"
           className={cn(
-            "text-xl font-bold",
-            isInactive && "text-muted-foreground line-through opacity-50"
+            "min-w-0 text-right text-xl font-bold text-white",
+            isInactive && "line-through opacity-60"
           )}
         />
       </div>
-
-      <p className="truncate text-xs text-muted-foreground">{dateLabel}</p>
     </div>
   )
 }

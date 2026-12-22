@@ -5,8 +5,11 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { formatTransactionDate } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionDialogName } from "@/src/modules/finance/transactions/components/transaction-detail/dialogs/transaction-detail-dialogs"
-import type { TransactionDetailAction } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
-import { transactionDetailOptions } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-options"
+import {
+  TRANSACTION_PLANNING_OPTION_ID,
+  transactionDetailSheetOptions,
+  type TransactionDetailSheetOption,
+} from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-options"
 
 type TransactionOptionsSheetProps = {
   transaction: FinanceTransaction
@@ -14,8 +17,12 @@ type TransactionOptionsSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   onEdit: () => void
+  onOpenLink: () => void
+  onOpenUnlink: () => void
   onAskConfirmation: (dialog: TransactionDialogName) => void
 }
+
+type SheetOptionId = TransactionDetailSheetOption["id"]
 
 export function TransactionOptionsSheet({
   transaction,
@@ -23,16 +30,25 @@ export function TransactionOptionsSheet({
   open,
   onOpenChange,
   onEdit,
+  onOpenLink,
+  onOpenUnlink,
   onAskConfirmation,
 }: TransactionOptionsSheetProps) {
-  const handlers: Record<TransactionDetailAction, () => void> = {
+  const handlers: Record<SheetOptionId, () => void> = {
     edit: onEdit,
     confirm: () => onAskConfirmation("confirm"),
     unconfirm: () => onAskConfirmation("unconfirm"),
     reverse: () => onAskConfirmation("reverse"),
     delete: () => onAskConfirmation("delete"),
+    [TRANSACTION_PLANNING_OPTION_ID]: () => {
+      if (transaction.planningLink) {
+        onOpenUnlink()
+        return
+      }
+      onOpenLink()
+    },
   }
-  const options = transactionDetailOptions(transaction).map((option) => ({
+  const options = transactionDetailSheetOptions(transaction).map((option) => ({
     ...option,
     onPress: handlers[option.id],
   }))

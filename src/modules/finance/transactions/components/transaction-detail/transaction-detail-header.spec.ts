@@ -6,7 +6,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { formatTransactionDate } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceCategory,
+  FinanceTransaction,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-header"
 
 const display: FinanceMoneyDisplay = {
@@ -14,6 +17,17 @@ const display: FinanceMoneyDisplay = {
   showCents: true,
   compactNumbers: false,
   locale: "es-DO",
+}
+
+const category: FinanceCategory = {
+  id: "cat-1",
+  name: "Súper",
+  icon: "🛒",
+  color: "#16A34A",
+  parentId: null,
+  isSystem: false,
+  type: "EXPENSE",
+  createdAt: "2026-10-01T00:00:00.000Z",
 }
 
 const transaction: FinanceTransaction = {
@@ -44,29 +58,48 @@ const transaction: FinanceTransaction = {
   transferToCardName: null,
 }
 
-function renderHeader(movement: FinanceTransaction = transaction): string {
+function renderHeader(
+  movement: FinanceTransaction = transaction,
+  categories: readonly FinanceCategory[] = []
+): string {
   return renderToStaticMarkup(
     createElement(TransactionDetailHeader, {
       transaction: movement,
       display,
-      categories: [],
+      categories,
     })
   )
 }
 
 describe("TransactionDetailHeader", () => {
-  it("muestra la fecha sin repetir el nombre del producto al pie", () => {
+  it("muestra el tipo, pinta el fondo del gasto, quita la fecha y no repite el producto", () => {
     const html = renderHeader()
-
-    assert.match(
-      html,
-      new RegExp(formatTransactionDate(transaction.transactionDate, "es-DO"))
+    const dateLabel = formatTransactionDate(
+      transaction.transactionDate,
+      "es-DO"
     )
+
+    assert.match(html, /var\(--destructive\)/)
+    assert.match(html, /Gasto/)
+    assert.match(html, /Monto/)
+    assert.match(html, /− DOP \$10\.00/)
+    assert.ok(html.indexOf("Monto") < html.indexOf("DOP"))
+    assert.doesNotMatch(html, new RegExp(dateLabel))
     assert.doesNotMatch(html, /Visa Premia/)
     assert.doesNotMatch(html, /Ahorros/)
+    assert.match(html, /Completado/)
   })
 
-  it("un pago de tarjeta muestra la ruta de la cuenta a la tarjeta y el subtítulo Pago de tarjeta", () => {
+  it("reemplaza el chip de categoría por el texto del tipo de movimiento", () => {
+    const html = renderHeader({ ...transaction, categoryId: category.id }, [
+      category,
+    ])
+
+    assert.match(html, /Gasto/)
+    assert.doesNotMatch(html, /Súper/)
+  })
+
+  it("un pago de tarjeta muestra la ruta, el tipo y el fondo azul", () => {
     const html = renderHeader({
       ...transaction,
       type: "CARD_PAYMENT",
@@ -81,6 +114,38 @@ describe("TransactionDetailHeader", () => {
 
     assert.match(html, /Cuenta BHD \*\*\*\*0016 → Visa Premia \*\*\*\*0016/)
     assert.match(html, /Pago de tarjeta/)
+    assert.match(html, /var\(--info\)/)
     assert.doesNotMatch(html, /Transferencia/)
+  })
+
+  it("cambia el color según el tipo: ingreso verde, transferencia azul y reajuste ámbar", () => {
+    assert.match(renderHeader({ ...transaction, type: "CREDIT" }), /Ingreso/)
+    assert.match(
+      renderHeader({ ...transaction, type: "CREDIT" }),
+      /var\(--success\)/
+    )
+    assert.match(
+      renderHeader({
+        ...transaction,
+        type: "TRANSFER",
+        transferGroupId: "tg-1",
+      }),
+      /var\(--info\)/
+    )
+    assert.match(
+      renderHeader({ ...transaction, type: "ADJUSTMENT" }),
+      /Reajuste/
+    )
+    assert.match(
+      renderHeader({ ...transaction, type: "ADJUSTMENT" }),
+      /var\(--warning\)/
+    )
+  })
+
+  it("un movimiento inactivo mantiene el monto tachado y atenuado", () => {
+    const html = renderHeader({ ...transaction, status: "REVERSED" })
+
+    assert.match(html, /Revertido/)
+    assert.match(html, /line-through/)
   })
 })

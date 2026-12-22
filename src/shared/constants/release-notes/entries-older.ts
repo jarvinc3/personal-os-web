@@ -2,6 +2,20 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.60.1",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
+    ],
+  },
+  {
+    version: "0.60.0",
+    highlights: [
+      "La galería de cards es permanente y ahora se abre desde el índice /dev; muestra las variantes reales de cada entidad.",
+      "Institución, cuenta, tarjeta, préstamo, meta, cobro, presupuesto y comercio se ven en tamaño compacto cuando son un dato de otra pantalla.",
+      "El detalle de un movimiento muestra su categoría y las cards de su cuenta, tarjeta y comercio.",
+    ],
+  },
+  {
     version: "0.59.0",
     highlights: [
       "Nueva galería provisional para revisar las cards de cada entidad y sus variantes antes de aplicarlas en la app.",
@@ -276,22 +290,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
       "En el formulario de una suscripción, la cuenta o la tarjeta se ve a simple vista. Si la dejas vacía, la app te avisa: los pagos que registres no moverán ningún saldo hasta que la asignes, y el detalle te deja hacerlo.",
       "El historial de una cuenta y de una tarjeta marca los movimientos revertidos en gris con su etiqueta, y muestra si una transferencia entró o salió, con signo y color.",
       "El reparto de una conciliación muestra los nombres en español (Impuesto DGII, Comisión, Otro) y el monto completo, sin cortar los decimales.",
-    ],
-  },
-  {
-    version: "0.47.3",
-    highlights: [
-      "Sin cambios visibles: orden interno de la configuración de Finanzas para que sea más fácil de mantener.",
-    ],
-  },
-  {
-    version: "0.47.2",
-    highlights: [
-      "El menú lateral muestra solo las apps que tienes activas, en el mismo orden de siempre, y se actualiza al encenderlas o apagarlas. Keep Awake sigue fijo.",
-      "La descripción de Apariencia y las opciones de vista de Proyectos ya se leen en español: Tablero, Lista y Cronograma.",
-      "El detalle de la tarjeta muestra la utilización real aunque la deuda pase del límite, y avisa cuánto es el sobregiro.",
-      "El resumen del préstamo cuadra el interés total con las cuotas que ves, y la última cuota aparece con su monto ajustado.",
-      "Al eliminar un movimiento, el diálogo lo nombra por su descripción e indica el monto antes de confirmar.",
     ],
   },
 ]
