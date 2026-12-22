@@ -43,26 +43,8 @@ after(async () => {
   await dom?.cleanup()
 })
 
-function menuItem(label: string): HTMLElement | null {
-  return (
-    Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((item) => (item.textContent ?? "").includes(label)) ?? null
-  )
-}
-
-async function openMenu(): Promise<void> {
-  const trigger = document.querySelector<HTMLButtonElement>(
-    'button[aria-label="Opciones del día"]'
-  )
-  assert.ok(trigger, "falta el menú de tres puntos")
-  await act(async () => {
-    trigger.click()
-  })
-}
-
 describe("SubscriptionDaySheet", () => {
-  it("no lleva pie y agrega desde el menú de tres puntos", async () => {
+  it("deja Agregar en el pie y sin menú de tres puntos", async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     })
@@ -94,23 +76,22 @@ describe("SubscriptionDaySheet", () => {
       )
     )
 
-    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
+    )
+    assert.ok(footer, "falta el pie de la hoja")
+    const add = Array.from(footer.querySelectorAll("button")).find((button) =>
+      (button.textContent ?? "").includes("Agregar")
+    )
+    assert.ok(add, "falta Agregar en el pie")
+    assert.equal(add.disabled, false)
     assert.equal(
-      Array.from(document.querySelectorAll("button")).some((button) =>
-        (button.textContent ?? "").includes("Agregar")
-      ),
-      false
+      document.querySelector('button[aria-label="Opciones del día"]'),
+      null
     )
 
-    await openMenu()
-    await dom.waitForScreen(() => {
-      assert.ok(menuItem("Agregar"), "falta Agregar en el menú")
-    })
-
-    const item = menuItem("Agregar")
-    assert.ok(item)
     await act(async () => {
-      item.click()
+      add.click()
     })
 
     assert.deepEqual(added, [DATE])
@@ -304,7 +285,7 @@ describe("SubscriptionDaySheet", () => {
     assert.match(document.body.textContent ?? "", /Sin suscripciones este día/)
   })
 
-  it("pinta la carga sin pie y con el menú de tres puntos", async () => {
+  it("pinta la carga con el pie deshabilitado y sin menú", async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     })
@@ -327,10 +308,18 @@ describe("SubscriptionDaySheet", () => {
       )
     )
 
-    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
-    assert.ok(
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
+    )
+    assert.ok(footer, "falta el pie de la hoja")
+    const add = Array.from(footer.querySelectorAll("button")).find((button) =>
+      (button.textContent ?? "").includes("Agregar")
+    )
+    assert.ok(add, "falta Agregar en el pie")
+    assert.equal(add.disabled, true)
+    assert.equal(
       document.querySelector('button[aria-label="Opciones del día"]'),
-      "falta el menú de tres puntos"
+      null
     )
   })
 })

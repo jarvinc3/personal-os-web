@@ -123,10 +123,20 @@ describe("SheetHeader", () => {
     assert.match(title.className, /break-words/)
     const content = title.parentElement
     assert.ok(content, "falta el bloque de título y descripción")
+    assert.match(content.className, /gap-2/)
+    assert.doesNotMatch(content.className, /-space-y-2/)
     assert.match(content.className, /px-20/)
     assert.match(content.className, /text-center/)
     assert.match(content.className, /md:px-0/)
     assert.match(content.className, /md:text-left/)
+
+    const description = window.document.querySelector(
+      '[data-slot="drawer-description"]'
+    )
+    assert.ok(description, "falta la descripción")
+    assert.match(description.className, /text-sm/)
+    assert.match(description.className, /leading-tight/)
+    assert.match(description.className, /break-words/)
   })
 
   it("conserva la acción inicial a la izquierda y su hueco en el título", async () => {

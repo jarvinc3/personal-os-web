@@ -24,6 +24,7 @@ type CategoryCardRowProps = {
   trailing?: ReactNode
   isLast: boolean
   variant: "default" | "pick"
+  showOwnership?: boolean
   disabled: boolean
   className?: string
 }
@@ -82,11 +83,13 @@ function categoryRowMedia({
 function categoryOwnershipMark({
   variant,
   isSystem,
+  showOwnership,
 }: {
   variant: "default" | "pick"
   isSystem: boolean
+  showOwnership: boolean
 }): ReactNode {
-  if (variant === "pick") {
+  if (!showOwnership || variant === "pick") {
     return null
   }
   return (
@@ -189,13 +192,18 @@ export function CategoryCardRow({
   trailing,
   isLast,
   variant,
+  showOwnership = false,
   disabled,
   className,
 }: CategoryCardRowProps) {
   const empty = variant === "pick"
   const interactive = Boolean(onPress) && !disabled
   const media = categoryRowMedia({ leading, emoji, color, empty })
-  const ownershipMark = categoryOwnershipMark({ variant, isSystem })
+  const ownershipMark = categoryOwnershipMark({
+    variant,
+    isSystem,
+    showOwnership,
+  })
   const content = categoryRowContent({ label, description })
 
   if (!interactive) {
@@ -208,7 +216,7 @@ export function CategoryCardRow({
       >
         {media}
         {content}
-        {variant !== "pick" || trailing ? (
+        {ownershipMark || trailing ? (
           <ItemActions>
             {ownershipMark}
             {trailing}
@@ -230,7 +238,7 @@ export function CategoryCardRow({
       >
         {media}
         {content}
-        {variant !== "pick" ? <ItemActions>{ownershipMark}</ItemActions> : null}
+        {ownershipMark ? <ItemActions>{ownershipMark}</ItemActions> : null}
       </Item>
       {trailing ? (
         <div className="flex shrink-0 items-center pr-2">{trailing}</div>

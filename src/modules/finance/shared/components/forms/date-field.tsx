@@ -40,6 +40,8 @@ type FinanceDateFieldProps = {
   minDate?: string
   /** Control que comparte la fila del disparador. El panel abierto sigue a ancho completo. */
   aside?: ReactNode
+  /** En móvil el aside se apila debajo del disparador; desde sm comparten fila. */
+  stackAsideOnMobile?: boolean
   /** El valor pasa a ser `YYYY-MM-DDTHH:mm` y el panel añade la hora. */
   withTime?: boolean
 }
@@ -71,6 +73,7 @@ export function FinanceDateField({
   maxYear,
   minDate,
   aside,
+  stackAsideOnMobile = false,
   withTime = false,
 }: FinanceDateFieldProps) {
   const formatLocale = useFormatLocale()
@@ -110,6 +113,7 @@ export function FinanceDateField({
       disabled={disabled}
       defaultOpen={!hasValue && !optional}
       aside={aside}
+      stackAsideOnMobile={stackAsideOnMobile}
       footer={(close) => (
         <DateFieldFooter
           withTime={withTime}

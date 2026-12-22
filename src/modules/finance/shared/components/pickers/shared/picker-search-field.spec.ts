@@ -56,10 +56,13 @@ describe("PickerSearchField", () => {
     assert.equal(input.getAttribute("placeholder"), "Buscar comercio")
     const wrapper = input.closest<HTMLElement>("div[class*='sticky']")
     assert.ok(wrapper, "falta el contenedor sticky")
-    assert.match(wrapper.className, /sticky top-0 z-10/)
+    assert.match(wrapper.className, /sticky -top-4 z-10/)
     assert.match(wrapper.className, /bg-popover/)
     assert.match(wrapper.className, /-mx-4/)
+    assert.match(wrapper.className, /-mt-4/)
     assert.match(wrapper.className, /px-4/)
+    assert.match(wrapper.className, /pt-6/)
+    assert.match(wrapper.className, /pb-2/)
 
     await act(async () => {
       writeIntoInput(input, "abc")

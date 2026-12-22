@@ -37,10 +37,11 @@ export function LedgerDateStatusField({
       error={date.error}
       withTime
       disabled={date.disabled}
+      stackAsideOnMobile
       aside={
         <Field
           orientation="horizontal"
-          className="h-11 w-auto shrink-0 gap-2 rounded-xl border border-border bg-card px-3"
+          className="h-11 w-full justify-between gap-2 rounded-xl border border-border bg-card px-3 sm:w-auto sm:shrink-0 sm:justify-start"
         >
           <FieldLabel htmlFor={status.switchId} className="text-sm font-medium">
             {status.label}

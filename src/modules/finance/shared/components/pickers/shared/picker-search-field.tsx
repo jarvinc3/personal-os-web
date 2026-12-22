@@ -24,7 +24,7 @@ export function PickerSearchField({
   ariaLabel,
 }: PickerSearchFieldProps) {
   return (
-    <div className="sticky top-0 z-10 -mx-4 shrink-0 bg-popover px-4 py-2">
+    <div className="sticky -top-4 z-10 -mx-4 -mt-4 shrink-0 bg-popover px-4 pt-6 pb-2">
       <Field className="gap-0.5">
         <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
           <InputGroupAddon align="inline-start">

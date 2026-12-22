@@ -24,6 +24,7 @@ export function CategoryCard({
   trailing,
   isLast = true,
   variant = "default",
+  showOwnership = false,
   disabled = false,
   className,
 }: {
@@ -38,8 +39,9 @@ export function CategoryCard({
   leading?: ReactNode
   trailing?: ReactNode
   isLast?: boolean
-  /** Hides the system/personal mark. Used by the transaction category picker. */
   variant?: "default" | "pick" | "chip" | "inline"
+  /** Marca sistema/personal; solo la vista de Categorías la pide. */
+  showOwnership?: boolean
   disabled?: boolean
   className?: string
 }) {
@@ -73,6 +75,7 @@ export function CategoryCard({
       trailing={trailing}
       isLast={isLast}
       variant={variant}
+      showOwnership={showOwnership}
       disabled={disabled}
       className={className}
     />

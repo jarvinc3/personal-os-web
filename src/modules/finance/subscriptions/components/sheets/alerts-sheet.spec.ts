@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, it } from "node:test"
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { act, createElement } from "react"
+import { createElement } from "react"
 
 import { FINANCE_SUBSCRIPTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
@@ -35,16 +35,8 @@ after(async () => {
   await dom?.cleanup()
 })
 
-function menuItem(label: string): HTMLElement | null {
-  return (
-    Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((item) => (item.textContent ?? "").includes(label)) ?? null
-  )
-}
-
 describe("AlertsSheet", () => {
-  it("no lleva pie y deja Marcar vistas en el menú junto a la ayuda", async () => {
+  it("deja Marcar vistas en el pie junto a la ayuda y sin menú de tres puntos", async () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false } },
     })
@@ -68,24 +60,25 @@ describe("AlertsSheet", () => {
       )
     )
 
-    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
+    )
+    assert.ok(footer, "falta el pie de la hoja")
+    const markAll = Array.from(footer.querySelectorAll("button")).find(
+      (button) => (button.textContent ?? "").includes("Marcar vistas")
+    )
+    assert.ok(markAll, "falta Marcar vistas en el pie")
+    assert.equal(markAll.disabled, true)
     assert.ok(
       document.querySelector(
         'button[aria-label="Ver los conceptos de esta hoja"]'
       ),
       "falta la ayuda del encabezado"
     )
-
-    const trigger = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Opciones de las alertas"]'
+    assert.equal(
+      document.querySelector('button[aria-label="Opciones de las alertas"]'),
+      null
     )
-    assert.ok(trigger, "falta el menú de tres puntos")
-    await act(async () => {
-      trigger.click()
-    })
-    await dom.waitForScreen(() => {
-      assert.ok(menuItem("Marcar vistas"), "falta Marcar vistas")
-    })
   })
 
   it("pinta el vacío cuando no hay alertas", async () => {
@@ -198,15 +191,18 @@ describe("AlertsSheet", () => {
     )
 
     assert.match(document.body.textContent ?? "", /Música/)
-    const trigger = document.querySelector<HTMLButtonElement>(
-      'button[aria-label="Opciones de las alertas"]'
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
     )
-    assert.ok(trigger, "falta el menú de tres puntos")
-    await act(async () => {
-      trigger.click()
-    })
-    await dom.waitForScreen(() => {
-      assert.ok(menuItem("Marcar vistas"), "falta Marcar vistas")
-    })
+    assert.ok(footer, "falta el pie de la hoja")
+    const markAll = Array.from(footer.querySelectorAll("button")).find(
+      (button) => (button.textContent ?? "").includes("Marcar vistas")
+    )
+    assert.ok(markAll, "falta Marcar vistas en el pie")
+    assert.equal(markAll.disabled, false)
+    assert.equal(
+      document.querySelector('button[aria-label="Opciones de las alertas"]'),
+      null
+    )
   })
 })

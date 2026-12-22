@@ -22,12 +22,31 @@ type WheelFieldProps = {
   defaultOpen?: boolean
   /** Control que comparte la fila del disparador. El panel sigue a ancho completo. */
   aside?: ReactNode
+  /** En móvil el aside se apila debajo del disparador; desde sm comparten fila. */
+  stackAsideOnMobile?: boolean
   /**
    * Pie del panel. Si no se pasa, queda el botón Listo a la derecha.
    * `close` cierra el panel.
    */
   footer?: (close: () => void) => ReactNode
   children: ReactNode
+}
+
+function wheelRowClassName(stackAsideOnMobile: boolean): string {
+  return cn(
+    "flex w-full gap-2",
+    stackAsideOnMobile ? "flex-col sm:flex-row sm:items-center" : "items-center"
+  )
+}
+
+function wheelAsideClassName(stackAsideOnMobile: boolean): string {
+  return cn(
+    stackAsideOnMobile ? "w-full sm:w-auto sm:shrink-0" : "w-auto shrink-0"
+  )
+}
+
+function wheelTriggerClassName(stackAsideOnMobile: boolean): string {
+  return stackAsideOnMobile ? "w-full sm:w-auto sm:flex-1" : "flex-1"
 }
 
 /**
@@ -42,6 +61,7 @@ export function WheelField({
   disabled = false,
   defaultOpen = false,
   aside,
+  stackAsideOnMobile = false,
   footer,
   children,
 }: WheelFieldProps) {
@@ -68,11 +88,12 @@ export function WheelField({
         onOpenChange={setOpen}
         disabled={disabled}
       >
-        <div className="flex w-full items-center gap-2">
+        <div className={wheelRowClassName(stackAsideOnMobile)}>
           <CollapsibleTrigger
             disabled={disabled}
             className={cn(
-              "flex h-11 min-w-0 flex-1 items-center gap-3 rounded-xl border border-border bg-card px-3 text-left",
+              "flex h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3 text-left",
+              wheelTriggerClassName(stackAsideOnMobile),
               PRESSABLE_CLASS,
               disabled && "opacity-50"
             )}
@@ -92,7 +113,11 @@ export function WheelField({
               aria-hidden
             />
           </CollapsibleTrigger>
-          {aside ? <div className="w-auto shrink-0">{aside}</div> : null}
+          {aside ? (
+            <div className={wheelAsideClassName(stackAsideOnMobile)}>
+              {aside}
+            </div>
+          ) : null}
         </div>
         <CollapsibleContent className="w-full pt-3">
           {children}

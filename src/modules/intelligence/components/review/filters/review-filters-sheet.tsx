@@ -4,7 +4,6 @@ import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { Button } from "@/src/shared/components/ui/button"
 import {
@@ -13,7 +12,7 @@ import {
   DrawerFooter,
 } from "@/src/shared/components/ui/drawer"
 import type { ReviewQueueFilters } from "@/src/modules/intelligence/lib/review/review-queue-filters"
-import { CalendarDaysIcon, CheckIcon, EraserIcon, XIcon } from "lucide-react"
+import { CalendarDaysIcon, CheckIcon, EraserIcon } from "lucide-react"
 
 import { ReviewDateField } from "./review-filter-date-field"
 import { ReviewFiltersClassificationSection } from "./review-filters-classification-section"
@@ -50,19 +49,7 @@ function ReviewFiltersSheetForm({
         <SheetHeader
           title="Filtros de revisión"
           description="Acota los correos de esta pestaña."
-          actions={
-            <SheetHeaderMenu
-              label="Opciones de filtros"
-              actions={[
-                {
-                  id: "clear",
-                  label: "Limpiar filtros",
-                  icon: EraserIcon,
-                  onSelect: draftState.clearDraft,
-                },
-              ]}
-            />
-          }
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -105,9 +92,10 @@ function ReviewFiltersSheetForm({
             type="button"
             variant="outline"
             className="flex-1"
-            onClick={() => onOpenChange(false)}
+            onClick={draftState.clearDraft}
           >
-            <XIcon data-icon="inline-start" /> Cancelar
+            <EraserIcon data-icon="inline-start" />
+            Limpiar filtros
           </Button>
           <Button
             type="button"

@@ -193,7 +193,7 @@ export function TransactionDetailHeader({
         <div className="min-w-0 flex-1">
           <p
             className={cn(
-              "truncate text-sm font-semibold text-white",
+              "min-w-0 text-sm leading-snug font-semibold wrap-anywhere whitespace-normal text-white",
               isInactive && "line-through opacity-70"
             )}
           >

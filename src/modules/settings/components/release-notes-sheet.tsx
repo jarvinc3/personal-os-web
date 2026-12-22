@@ -8,9 +8,16 @@ import {
 import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
-import { FLOATING_SHEET_CONTENT_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import {
+  FLOATING_SHEET_CONTENT_CLASS,
+  SHEET_FOOTER_CLASS,
+} from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import { CheckIcon } from "lucide-react"
 
 export type ReleaseNotesSheetProps = {
@@ -51,22 +58,7 @@ export function ReleaseNotesSheet({
               ? `Cambios desde la versión ${outcome.sinceVersion}`
               : undefined
           }
-          actions={
-            <>
-              <SheetHelpAction sheetKey={RELEASE_NOTES_SHEET_KEY} />
-              <SheetHeaderMenu
-                label="Opciones de novedades"
-                actions={[
-                  {
-                    id: "seen",
-                    label: "Entendido",
-                    icon: CheckIcon,
-                    onSelect: () => setOpen(false),
-                  },
-                ]}
-              />
-            </>
-          }
+          actions={<SheetHelpAction sheetKey={RELEASE_NOTES_SHEET_KEY} />}
           onClose={() => setOpen(false)}
         />
         <SheetBody>
@@ -77,6 +69,16 @@ export function ReleaseNotesSheet({
             />
           ) : null}
         </SheetBody>
+        <DrawerFooter className={SHEET_FOOTER_CLASS}>
+          <Button
+            type="button"
+            className="flex-1"
+            onClick={() => setOpen(false)}
+          >
+            <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+            Entendido
+          </Button>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

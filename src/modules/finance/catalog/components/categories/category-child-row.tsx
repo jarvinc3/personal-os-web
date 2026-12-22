@@ -30,6 +30,7 @@ export function CategoryChildRow({
       color={category.color ?? parentColor}
       isSystem={category.isSystem}
       onPress={onEdit ? () => onEdit(category) : undefined}
+      showOwnership
       trailing={
         <CategoryDragHandle onPointerDown={(event) => controls.start(event)} />
       }

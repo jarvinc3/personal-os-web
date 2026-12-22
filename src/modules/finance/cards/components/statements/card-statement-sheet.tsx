@@ -13,7 +13,13 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import { financeLoadErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import {
   Empty,
   EmptyDescription,
@@ -57,12 +63,7 @@ export function CardStatementSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <CardStatementHeader
-          detail={detail}
-          isEditing={edit.editing}
-          locale={display.locale}
-          onStartEdit={edit.start}
-        />
+        <CardStatementHeader detail={detail} locale={display.locale} />
         <SheetBody>
           {detailQuery.isError ? (
             <ErrorState
@@ -131,6 +132,14 @@ export function CardStatementSheet({
             ) : null}
           </AsyncRegion>
         </SheetBody>
+        {detail && !edit.editing ? (
+          <DrawerFooter className={SHEET_FOOTER_CLASS}>
+            <Button type="button" className="flex-1" onClick={edit.start}>
+              <CalendarIcon className="size-4 shrink-0" aria-hidden="true" />
+              Registrar corte
+            </Button>
+          </DrawerFooter>
+        ) : null}
       </DrawerContent>
     </Drawer>
   )

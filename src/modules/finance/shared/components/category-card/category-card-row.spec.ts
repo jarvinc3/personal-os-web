@@ -24,18 +24,35 @@ function render(
 }
 
 describe("CategoryCardRow", () => {
-  it("pinta el emoji, el nombre y la descripción de una categoría propia", () => {
+  it("pinta el emoji, el nombre y la descripción de una categoría propia sin marca de propiedad", () => {
     const markup = render({ description: "Súper y restaurantes" })
     assert.match(markup, /Comida/)
     assert.match(markup, /icono/)
     assert.match(markup, /Súper y restaurantes/)
+    assert.doesNotMatch(markup, /aria-label="(Personal|Sistema)"/)
+  })
+
+  it("solo pinta el candado del sistema cuando showOwnership está activo", () => {
+    assert.doesNotMatch(render({ isSystem: true }), /lucide-lock/)
+    const markup = render({ isSystem: true, showOwnership: true })
+    assert.match(markup, /aria-label="Sistema"/)
+    assert.match(markup, /lucide-lock/)
+  })
+
+  it("solo pinta la marca personal cuando showOwnership está activo", () => {
+    assert.doesNotMatch(render({ isSystem: false }), /aria-label="Personal"/)
+    const markup = render({ isSystem: false, showOwnership: true })
     assert.match(markup, /aria-label="Personal"/)
   })
 
-  it("pinta el candado de una categoría del sistema", () => {
-    const markup = render({ isSystem: true })
-    assert.match(markup, /aria-label="Sistema"/)
-    assert.match(markup, /lucide-lock/)
+  it("la marca de propiedad no aparece en la variante pick aunque showOwnership esté activo", () => {
+    const markup = render({
+      variant: "pick",
+      isSystem: true,
+      showOwnership: true,
+    })
+    assert.doesNotMatch(markup, /aria-label="(Sistema|Personal)"/)
+    assert.doesNotMatch(markup, /lucide-lock/)
   })
 
   it("dibuja el icono de etiquetas cuando no hay emoji ni icono propio", () => {
@@ -136,5 +153,16 @@ describe("CategoryCardRow", () => {
       parent.indexOf('aria-label="Expandir Comida"') >
         parent.indexOf("</button>")
     )
+  })
+
+  it("pinta la marca de propiedad en la fila interactiva solo con showOwnership", () => {
+    const hidden = render({ isSystem: true, onPress: () => {} })
+    assert.doesNotMatch(hidden, /aria-label="Sistema"/)
+    const visible = render({
+      isSystem: true,
+      showOwnership: true,
+      onPress: () => {},
+    })
+    assert.match(visible, /aria-label="Sistema"/)
   })
 })

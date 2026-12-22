@@ -63,6 +63,7 @@ export function CategoryGroupBlock({
         }
         onPress={onEdit ? () => onEdit(item) : undefined}
         trailing={extra}
+        showOwnership
       />
     )
     if (!optionsFor) {

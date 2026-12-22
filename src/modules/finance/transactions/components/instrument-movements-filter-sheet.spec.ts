@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, it } from "node:test"
 
-import { act, createElement } from "react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { act, createElement } from "react"
 
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
@@ -59,35 +59,20 @@ function footerButton(label: string): HTMLButtonElement {
   return button
 }
 
-function bodyButton(label: string): HTMLButtonElement | null {
-  return (
-    Array.from(document.querySelectorAll<HTMLButtonElement>("button")).find(
-      (item) =>
-        (item.textContent ?? "").includes(label) && !footer().contains(item)
-    ) ?? null
+function menuTrigger(): HTMLButtonElement | null {
+  return document.querySelector<HTMLButtonElement>(
+    'button[aria-label="Opciones de los filtros"]'
   )
 }
 
-function menuItem(label: string): HTMLElement | null {
-  return (
-    Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((item) => (item.textContent ?? "").includes(label)) ?? null
+function closeButton(): HTMLButtonElement | null {
+  return document.querySelector<HTMLButtonElement>(
+    'button[aria-label="Cerrar"]'
   )
-}
-
-async function openMenu(): Promise<void> {
-  const trigger = document.querySelector<HTMLButtonElement>(
-    `button[aria-label="Opciones de los filtros"]`
-  )
-  assert.ok(trigger, "falta el menú de tres puntos")
-  await act(async () => {
-    trigger.click()
-  })
 }
 
 describe("InstrumentMovementsFilterSheet", () => {
-  it("deja Cancelar y Aplicar en el pie y ningún botón de acción en el cuerpo", async () => {
+  it("deja Limpiar filtros y Aplicar en el pie, con la X para cerrar y sin menú", async () => {
     await renderSheet({
       open: true,
       onOpenChange: () => {},
@@ -99,13 +84,19 @@ describe("InstrumentMovementsFilterSheet", () => {
       onDateToChange: () => {},
     })
 
-    assert.ok(footerButton("Cancelar"))
+    assert.ok(footerButton("Limpiar filtros"))
     assert.ok(footerButton("Aplicar"))
-    assert.equal(bodyButton("Aplicar"), null)
-    assert.equal(bodyButton("Limpiar"), null)
+    assert.equal(
+      Array.from(footer().querySelectorAll("button")).some((button) =>
+        (button.textContent ?? "").includes("Cancelar")
+      ),
+      false
+    )
+    assert.ok(closeButton(), "falta la X del encabezado")
+    assert.equal(menuTrigger(), null)
   })
 
-  it("limpia los filtros desde el menú de tres puntos", async () => {
+  it("limpia los filtros desde el pie", async () => {
     const changes: string[] = []
     await renderSheet({
       open: true,
@@ -118,21 +109,14 @@ describe("InstrumentMovementsFilterSheet", () => {
       onDateToChange: (value: string) => changes.push(`to:${value}`),
     })
 
-    await openMenu()
-    await dom.waitForScreen(() => {
-      assert.ok(menuItem("Limpiar"), "falta Limpiar en el menú")
-    })
-
-    const clear = menuItem("Limpiar")
-    assert.ok(clear)
     await act(async () => {
-      clear.click()
+      footerButton("Limpiar filtros").click()
     })
 
     assert.deepEqual(changes, ["flow:ALL", "from:", "to:"])
   })
 
-  it("cierra con Cancelar y con Aplicar", async () => {
+  it("cierra con la X y con Aplicar", async () => {
     const closed: boolean[] = []
     await renderSheet({
       open: true,
@@ -145,8 +129,10 @@ describe("InstrumentMovementsFilterSheet", () => {
       onDateToChange: () => {},
     })
 
+    const close = closeButton()
+    assert.ok(close)
     await act(async () => {
-      footerButton("Cancelar").click()
+      close.click()
     })
     await act(async () => {
       footerButton("Aplicar").click()

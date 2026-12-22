@@ -70,7 +70,7 @@ async function openMenu(): Promise<void> {
 }
 
 describe("InstallmentDetailSheet", () => {
-  it("no lleva pie y deja las acciones en el menú de tres puntos", async () => {
+  it("deja Pagar cuota en el pie y Ver movimiento en el menú de tres puntos", async () => {
     const paid: number[] = []
     await dom.render(
       createElement(
@@ -87,14 +87,14 @@ describe("InstallmentDetailSheet", () => {
       )
     )
 
-    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
-    assert.equal(document.body.textContent?.includes("Cerrar"), false)
-    assert.equal(
-      Array.from(document.querySelectorAll("button")).some((button) =>
-        (button.textContent ?? "").includes("Pagar cuota")
-      ),
-      false
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
     )
+    assert.ok(footer, "falta el pie de la hoja")
+    const payFooter = Array.from(footer.querySelectorAll("button")).find(
+      (button) => (button.textContent ?? "").includes("Pagar cuota")
+    )
+    assert.ok(payFooter, "falta Pagar cuota en el pie")
     assert.ok(
       document.querySelector(
         'button[aria-label="Ver los conceptos de esta hoja"]'
@@ -104,9 +104,9 @@ describe("InstallmentDetailSheet", () => {
 
     await openMenu()
     await dom.waitForScreen(() => {
-      assert.ok(menuItem("Pagar cuota"), "falta Pagar cuota en el menú")
       assert.ok(menuItem("Ver movimiento"), "falta Ver movimiento en el menú")
     })
+    assert.equal(menuItem("Pagar cuota"), null)
 
     const link = menuItem("Ver movimiento")
     assert.ok(link)
@@ -116,15 +116,13 @@ describe("InstallmentDetailSheet", () => {
       APP_ROUTES.app.financeTransaction("tx-1")
     )
 
-    const pay = menuItem("Pagar cuota")
-    assert.ok(pay)
     await act(async () => {
-      pay.click()
+      payFooter.click()
     })
     assert.deepEqual(paid, [1])
   })
 
-  it("pinta el detalle vacío sin acciones de movimiento", async () => {
+  it("pinta el detalle vacío con Pagar cuota en el pie y sin menú", async () => {
     await dom.render(
       createElement(
         TestNextRouter,
@@ -140,14 +138,20 @@ describe("InstallmentDetailSheet", () => {
       )
     )
 
-    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
+    const footer = document.querySelector<HTMLElement>(
+      "[data-slot='drawer-footer']"
+    )
     assert.ok(
+      footer && (footer.textContent ?? "").includes("Pagar cuota"),
+      "falta Pagar cuota en el pie"
+    )
+    assert.equal(
       document.querySelector('button[aria-label="Opciones de la cuota"]'),
-      "falta el menú de tres puntos"
+      null
     )
   })
 
-  it("oculta el menú cuando la cuota no tiene acciones", async () => {
+  it("oculta el pie y el menú cuando la cuota no tiene acciones", async () => {
     await dom.render(
       createElement(
         TestNextRouter,
@@ -161,6 +165,7 @@ describe("InstallmentDetailSheet", () => {
       )
     )
 
+    assert.equal(document.querySelector("[data-slot='drawer-footer']"), null)
     assert.equal(
       document.querySelector('button[aria-label="Opciones de la cuota"]'),
       null

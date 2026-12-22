@@ -10,12 +10,13 @@ Las acciones de una entidad se pintan en el pie de la hoja, en el menú del enca
 
 ## Hoja o cajón
 
-- El pie es `DrawerFooter` con `SHEET_FOOTER_CLASS`: **Cancelar** a la izquierda y la acción primaria a la derecha (Guardar, Crear, Confirmar, Aplicar). No se va con el scroll: el `SheetBody` es lo único que rueda.
-- Cualquier otra acción de la hoja (duplicar, archivar, exportar, compartir, eliminar) va en el menú de tres puntos a la derecha del título, dentro de `actions` de `SheetHeader`. El menú abre la hoja de acciones del registro o un `DropdownMenu`, según lo que ya use la entidad.
+- En una hoja de formulario, el pie es `DrawerFooter` con `SHEET_FOOTER_CLASS`: **Cancelar** a la izquierda y la acción primaria a la derecha (Guardar, Crear, Confirmar, Aplicar). No se va con el scroll: el `SheetBody` es lo único que rueda.
+- La acción principal de una hoja que no es formulario va también al pie como botón primario con su icono, aunque sea su única acción. Si la hoja no tiene acción principal, no lleva pie.
+- El menú de tres puntos (`SheetHeaderMenu`, a la derecha del título dentro de `actions` de `SheetHeader`) es solo para acciones secundarias o destructivas: duplicar, archivar, exportar, compartir, eliminar o enlazar a otro movimiento. Si el menú tiene una única acción principal, se mueve al pie; si no queda ninguna acción de registro, el menú no se pinta.
 - Una acción destructiva del menú pide confirmación con `AlertDialog` antes de ejecutarse ([`confirm-important-changes.mdc`](./confirm-important-changes.mdc)).
-- Una hoja de solo lectura no lleva pie: se cierra con la X del encabezado o deslizando hacia abajo. Cualquier acción de su registro va al menú de tres puntos del encabezado, que convive con la ayuda de `SheetHelpAction` cuando la hoja la tenga.
-- Excepción escrita (drawer de filtros): `TransactionFilterSheet` cierra con la X del encabezado y su pie lleva **Limpiar filtros** y **Aplicar filtros**; limpiar solo resetea el borrador sin cerrar y la X no aplica. No se duplica limpiar en el menú del encabezado.
-- Prohibido: botones de acción dentro del `SheetBody`, un segundo pie de acciones en el contenido, o la misma acción en el pie y en el menú.
+- Una hoja de solo lectura sin acción principal no lleva pie: se cierra con la X del encabezado o deslizando hacia abajo. Las acciones de su registro van al menú de tres puntos del encabezado, que convive con la ayuda de `SheetHelpAction` cuando la hoja la tenga.
+- Excepción escrita (hojas de filtros): `TransactionFilterSheet`, `InstrumentMovementsFilterSheet` y `ReviewFiltersSheet` cierran con la X del encabezado y su pie lleva **Limpiar filtros** y **Aplicar** (o **Aplicar filtros**); limpiar solo resetea el borrador sin cerrar y la X no aplica. No se duplica limpiar en el menú del encabezado.
+- Prohibido: botones de acción dentro del `SheetBody`, un segundo pie de acciones en el contenido, un menú de tres puntos con una sola acción principal, o la misma acción en el pie y en el menú.
 
 **Excepción escrita**: un pie puede llevar hasta tres decisiones cuando decidir es lo único que hace la hoja; hoy es el repaso de un correo (Confirmar, Corregir y Rechazar). La destructiva va al final y en rojo, sin Cancelar, y la hoja se cierra con la X del encabezado o deslizando hacia abajo. No es permiso para otros pies de tres: una hoja con un dato que guardar sigue con Cancelar y su acción primaria.
 

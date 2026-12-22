@@ -9,7 +9,6 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 import {
@@ -18,7 +17,6 @@ import {
   CheckIcon,
   EraserIcon,
   LayersIcon,
-  XIcon,
 } from "lucide-react"
 
 const FLOW_FILTERS = [
@@ -62,19 +60,7 @@ export function InstrumentMovementsFilterSheet({
         <SheetHeader
           title="Filtros"
           description="Tipo de movimiento y rango de fechas"
-          actions={
-            <SheetHeaderMenu
-              label="Opciones de los filtros"
-              actions={[
-                {
-                  id: "clear",
-                  label: "Limpiar",
-                  icon: EraserIcon,
-                  onSelect: clearFilters,
-                },
-              ]}
-            />
-          }
+          onClose={() => onOpenChange(false)}
         />
         <SheetBody>
           <div className="flex flex-col gap-4">
@@ -115,17 +101,17 @@ export function InstrumentMovementsFilterSheet({
             type="button"
             variant="outline"
             className="flex-1"
-            onClick={() => onOpenChange(false)}
+            onClick={clearFilters}
           >
-            <XIcon className="size-4 shrink-0" aria-hidden="true" />
-            Cancelar
+            <EraserIcon aria-hidden="true" />
+            Limpiar filtros
           </Button>
           <Button
             type="button"
             className="flex-1"
             onClick={() => onOpenChange(false)}
           >
-            <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
+            <CheckIcon aria-hidden="true" />
             Aplicar
           </Button>
         </DrawerFooter>

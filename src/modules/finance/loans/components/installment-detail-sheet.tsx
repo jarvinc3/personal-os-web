@@ -13,9 +13,15 @@ import {
   SheetHeaderMenu,
   type SheetHeaderMenuAction,
 } from "@/src/shared/components/sheets/sheet-header-menu"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import { cn } from "@/src/shared/lib/utils"
 import {
   Item,
@@ -38,35 +44,19 @@ type InstallmentDetailSheetProps = {
 
 function buildInstallmentMenuActions({
   installment,
-  canPay,
-  onPay,
 }: {
   installment: FinanceLoanInstallment | null
-  canPay: boolean
-  onPay: (() => void) | undefined
 }): SheetHeaderMenuAction[] {
-  return [
-    ...(canPay && onPay
-      ? [
-          {
-            id: "pay",
-            label: "Pagar cuota",
-            icon: HandCoinsIcon,
-            onSelect: onPay,
-          },
-        ]
-      : []),
-    ...(installment?.transactionId
-      ? [
-          {
-            id: "view-movement",
-            label: "Ver movimiento",
-            icon: ReceiptIcon,
-            href: APP_ROUTES.app.financeTransaction(installment.transactionId),
-          },
-        ]
-      : []),
-  ]
+  return installment?.transactionId
+    ? [
+        {
+          id: "view-movement",
+          label: "Ver movimiento",
+          icon: ReceiptIcon,
+          href: APP_ROUTES.app.financeTransaction(installment.transactionId),
+        },
+      ]
+    : []
 }
 
 export function InstallmentDetailSheet({
@@ -77,11 +67,7 @@ export function InstallmentDetailSheet({
   canPay = false,
   onPay,
 }: InstallmentDetailSheetProps) {
-  const menuActions = buildInstallmentMenuActions({
-    installment,
-    canPay,
-    onPay,
-  })
+  const menuActions = buildInstallmentMenuActions({ installment })
 
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
@@ -141,6 +127,14 @@ export function InstallmentDetailSheet({
             </div>
           ) : null}
         </SheetBody>
+        {canPay && onPay ? (
+          <DrawerFooter className={SHEET_FOOTER_CLASS}>
+            <Button type="button" className="flex-1" onClick={onPay}>
+              <HandCoinsIcon className="size-4 shrink-0" aria-hidden="true" />
+              Pagar cuota
+            </Button>
+          </DrawerFooter>
+        ) : null}
       </DrawerContent>
     </Drawer>
   )

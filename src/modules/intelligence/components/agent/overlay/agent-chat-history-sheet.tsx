@@ -6,8 +6,13 @@ import type { AgentConversationSummary } from "@/src/modules/intelligence/types/
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import { PlusIcon } from "lucide-react"
 
 export function AgentChatHistorySheet({
@@ -32,20 +37,6 @@ export function AgentChatHistorySheet({
       <DrawerContent layerClassName="z-[100]">
         <SheetHeader
           title="Conversaciones"
-          actions={
-            <SheetHeaderMenu
-              label="Opciones de conversaciones"
-              actions={[
-                {
-                  id: "new-chat",
-                  label: "Nuevo chat",
-                  icon: PlusIcon,
-                  onSelect: onNewChat,
-                },
-              ]}
-              layerClassName="z-[110]"
-            />
-          }
           onClose={() => onOpenChange(false)}
         />
         <SheetBody>
@@ -57,6 +48,12 @@ export function AgentChatHistorySheet({
             onSelect={onSelect}
           />
         </SheetBody>
+        <DrawerFooter className={SHEET_FOOTER_CLASS}>
+          <Button type="button" className="flex-1" onClick={onNewChat}>
+            <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
+            Nuevo chat
+          </Button>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

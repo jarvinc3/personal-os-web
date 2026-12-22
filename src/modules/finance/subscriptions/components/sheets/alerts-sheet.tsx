@@ -24,7 +24,7 @@ import type {
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { SheetHeaderMenu } from "@/src/shared/components/sheets/sheet-header-menu"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import { SheetHelpAction } from "@/src/modules/help"
 import {
@@ -36,8 +36,14 @@ import {
   type AlertSoftTone,
 } from "@/src/shared/components/ui/alert"
 import { Badge } from "@/src/shared/components/ui/badge"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
+import { Button } from "@/src/shared/components/ui/button"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
+import { Spinner } from "@/src/shared/components/ui/spinner"
 import {
   Empty,
   EmptyDescription,
@@ -125,26 +131,7 @@ export function AlertsSheet({
           title="Alertas"
           description="Subidas de precio y cobros que no cuadran."
           actions={
-            <>
-              <SheetHelpAction
-                sheetKey={FINANCE_SHEET_KEYS.subscriptionAlerts}
-              />
-              <SheetHeaderMenu
-                label="Opciones de las alertas"
-                actions={[
-                  {
-                    id: "mark-seen",
-                    label: "Marcar vistas",
-                    icon: CheckCheckIcon,
-                    disabled: alerts.length === 0,
-                    busy: dismissAll.isPending,
-                    onSelect: () => {
-                      void markAllSeen()
-                    },
-                  },
-                ]}
-              />
-            </>
+            <SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.subscriptionAlerts} />
           }
         />
         <SheetBody>
@@ -189,6 +176,21 @@ export function AlertsSheet({
             ))}
           </div>
         </SheetBody>
+        <DrawerFooter className={SHEET_FOOTER_CLASS}>
+          <Button
+            type="button"
+            className="flex-1"
+            disabled={alerts.length === 0 || dismissAll.isPending}
+            onClick={() => void markAllSeen()}
+          >
+            {dismissAll.isPending ? (
+              <Spinner data-icon="inline-start" />
+            ) : (
+              <CheckCheckIcon data-icon="inline-start" />
+            )}
+            Marcar vistas
+          </Button>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   )

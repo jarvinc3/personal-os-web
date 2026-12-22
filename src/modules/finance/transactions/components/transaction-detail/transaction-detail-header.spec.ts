@@ -236,6 +236,29 @@ describe("TransactionDetailHeader", () => {
     }
   })
 
+  it("deja que un título largo haga salto de línea sin truncarlo", () => {
+    const longTitle =
+      "Supermercado con un nombre muy largo que necesita varias líneas para verse completo"
+    const html = renderHeader({ ...transaction, merchantName: longTitle })
+    const titleMatch = html.match(/<p class="([^"]*)"[^>]*>Supermercado/)
+    assert.ok(titleMatch, "falta el título principal")
+    assert.doesNotMatch(titleMatch[1], /truncate/)
+    assert.match(titleMatch[1], /wrap-anywhere/)
+    assert.match(titleMatch[1], /whitespace-normal/)
+    assert.match(html, new RegExp(longTitle))
+    assert.match(html, /data-status="CONFIRMED"/)
+    assert.match(html, /− DOP \$10\.00/)
+  })
+
+  it("parte una palabra muy larga sin desbordar", () => {
+    const unbroken = `Comercio${"x".repeat(80)}`
+    const html = renderHeader({ ...transaction, merchantName: unbroken })
+    const titleMatch = html.match(/<p class="([^"]*)"[^>]*>Comercio/)
+    assert.ok(titleMatch, "falta el título principal")
+    assert.match(titleMatch[1], /wrap-anywhere/)
+    assert.match(html, new RegExp(unbroken))
+  })
+
   it("aplica el badge de estado igual en transferencias y pagos de tarjeta", () => {
     for (const movement of [
       { ...transaction, type: "TRANSFER" as const, transferGroupId: "tg-1" },

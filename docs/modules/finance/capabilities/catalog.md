@@ -55,7 +55,7 @@ Instituciones, cuentas, tarjetas y categorías se pintan con sus cards. La compl
 - Institución: `InstitutionWalletCard` completa en la pila y el detalle; compacta en los selectores de institución, destino y catálogo y en la vista previa del formulario (`detail`: `none`, `counts` o `balance`). El catálogo muestra además el tipo y el país junto al nombre.
 - Cuenta: `AccountProductRow` completa en las listas y el detalle; compacta en los selectores de destino, «Cuenta o tarjeta», el detalle de préstamo o meta y la vista previa del formulario.
 - Tarjeta: `CardProductRow` completa en las listas y el detalle; compacta en «Cuenta o tarjeta», los vencimientos de Inicio, el método de pago de una suscripción y la vista previa. `CardVisual` es la cara de la tarjeta en el detalle y la vista previa.
-- Categoría: `CategoryCard` en `default` para el catálogo, `pick` en los selectores, `chip` en Inicio, el resumen y las cards de suscripción y comercio, e `inline` para menciones en una línea.
+- Categoría: `CategoryCard` en `default` para el catálogo, `pick` en los selectores, `chip` en Inicio, el resumen y las cards de suscripción y comercio, e `inline` para menciones en una línea. La marca de propiedad (`LockIcon` para sistema, `UserIcon` para personal) solo se muestra en la vista dedicada de Categorías con `showOwnership`; pickers, detalle, comercios, suscripciones, resumen y triggers no la pintan.
 
 La papelera no tiene entidades completas: sus instantáneas traen tipo, etiqueta y logo, así que se pintan con la tarjeta compacta de registro (`RecycleBinRow`) sin saldos ni contadores.
 

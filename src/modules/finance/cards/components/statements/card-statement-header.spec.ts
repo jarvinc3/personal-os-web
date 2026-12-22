@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, it } from "node:test"
 
-import { act, createElement } from "react"
+import { createElement } from "react"
 
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 import { TestNextRouter } from "@/src/shared/lib/fixtures/test-next-router"
@@ -73,23 +73,9 @@ function menuTrigger(): HTMLButtonElement | null {
   )
 }
 
-function menuItem(label: string): HTMLElement | null {
-  return (
-    Array.from(
-      document.querySelectorAll<HTMLElement>('[role="menuitem"]')
-    ).find((item) => (item.textContent ?? "").includes(label)) ?? null
-  )
-}
-
 describe("CardStatementHeader", () => {
-  it("deja Registrar corte en el menú junto a la ayuda", async () => {
-    const edits: number[] = []
-    await renderHeader({
-      detail: DETAIL,
-      isEditing: false,
-      locale: "es-DO",
-      onStartEdit: () => edits.push(1),
-    })
+  it("deja solo la ayuda en el encabezado y no el menú de tres puntos", async () => {
+    await renderHeader({ detail: DETAIL, locale: "es-DO" })
 
     assert.ok(
       document.querySelector(
@@ -97,47 +83,12 @@ describe("CardStatementHeader", () => {
       ),
       "falta la ayuda del encabezado"
     )
-    const trigger = menuTrigger()
-    assert.ok(trigger, "falta el menú de tres puntos")
-    await act(async () => {
-      trigger.click()
-    })
-    await dom.waitForScreen(() => {
-      assert.ok(menuItem("Registrar corte"), "falta Registrar corte")
-    })
-
-    const item = menuItem("Registrar corte")
-    assert.ok(item)
-    await act(async () => {
-      item.click()
-    })
-    assert.deepEqual(edits, [1])
-  })
-
-  it("pinta el encabezado sin detalle ni menú", async () => {
-    await renderHeader({
-      detail: undefined,
-      isEditing: false,
-      locale: "es-DO",
-      onStartEdit: () => {},
-    })
-
     assert.equal(menuTrigger(), null)
-    assert.ok(
-      document.querySelector(
-        'button[aria-label="Ver los conceptos de esta hoja"]'
-      ),
-      "falta la ayuda del encabezado"
-    )
+    assert.match(document.body.textContent ?? "", /Corte/)
   })
 
-  it("no muestra el menú mientras se edita el corte", async () => {
-    await renderHeader({
-      detail: DETAIL,
-      isEditing: true,
-      locale: "es-DO",
-      onStartEdit: () => {},
-    })
+  it("pinta el encabezado sin detalle y sin menú", async () => {
+    await renderHeader({ detail: undefined, locale: "es-DO" })
 
     assert.equal(menuTrigger(), null)
     assert.ok(
