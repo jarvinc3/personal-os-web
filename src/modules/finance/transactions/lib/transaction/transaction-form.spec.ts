@@ -66,4 +66,35 @@ describe("transactionSchema", () => {
       false
     )
   })
+
+  it("rejects an income assigned to a card", () => {
+    const parsed = transactionSchema.safeParse({
+      ...validTransaction,
+      type: "CREDIT",
+      destination: "card:card-1",
+    })
+    assert.equal(parsed.success, false)
+    assert.equal(
+      parsed.error?.issues[0]?.message,
+      "Los ingresos se asignan a una cuenta, no a una tarjeta"
+    )
+  })
+
+  it("accepts an income assigned to an account and an expense on a card", () => {
+    assert.equal(
+      transactionSchema.safeParse({
+        ...validTransaction,
+        type: "CREDIT",
+        destination: "account:account-1",
+      }).success,
+      true
+    )
+    assert.equal(
+      transactionSchema.safeParse({
+        ...validTransaction,
+        destination: "card:card-1",
+      }).success,
+      true
+    )
+  })
 })

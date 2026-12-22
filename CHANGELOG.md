@@ -2,6 +2,20 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.8] - 2026-12-21
+
+### Agregado
+
+- En Nueva transacción, el flujo guiado ahora pide categoría, luego cuenta o tarjeta y después enfoca el monto o abre la calculadora.
+- El campo Comercio en un gasto y Origen en un ingreso permite elegir uno existente desde un drawer con búsqueda, filtrado por tipo, sin quitar la opción de escribir uno nuevo.
+- En Nueva transacción se puede vincular el movimiento a una cuota de préstamo, una meta de ahorro o un cobro compatible; el vínculo se aplica después de guardar y avisa si falla.
+
+### Corregido
+
+- El selector de cuenta o tarjeta dice «Seleccionar institución», lleva el botón Atrás al pie y en un ingreso solo muestra cuentas.
+- Al crear una transferencia, elegir la cuenta de origen abre enseguida el selector de destino sin cerrar el drawer.
+- Un ingreso ya no se puede guardar asignado a una tarjeta.
+
 ## [0.135.7] - 2026-12-21
 
 ### Cambiado

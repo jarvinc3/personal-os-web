@@ -38,6 +38,7 @@ export function TransferFormSheets({
   onSelectTarget,
   onSelectCurrency,
 }: TransferFormSheetsProps) {
+  const targetPicker = picker === "to" ? "to" : "from"
   return (
     <>
       <FinanceCurrencyPickerSheet
@@ -49,13 +50,15 @@ export function TransferFormSheets({
 
       <DestinationPickerSheet
         open={picker === "from" || picker === "to"}
-        onOpenChange={closeHandlerFor(picker === "to" ? "to" : "from")}
+        onOpenChange={closeHandlerFor(targetPicker)}
         institutions={institutions}
         accounts={accounts}
         cards={cards}
-        accountsOnly={picker === "from" || picker === "to"}
+        accountsOnly
         display={{ ...display, currency: currency || display.currency }}
         excludeTarget={excludeTarget}
+        closeOnSelect={false}
+        resetKey={targetPicker}
         onSelect={onSelectTarget}
       />
     </>

@@ -58,6 +58,10 @@ describe("canSubmitTransaction", () => {
       true
     )
   })
+
+  it("blocks saving when the planning link is no longer compatible", () => {
+    assert.equal(canSubmitTransaction({ ...base, planningValid: false }), false)
+  })
 })
 
 describe("resolveCategoryType", () => {

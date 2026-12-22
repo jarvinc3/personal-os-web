@@ -21,6 +21,7 @@ import {
   type BudgetOverage,
 } from "@/src/modules/finance/transactions/lib/transaction/budget-overage"
 import type { TransactionFormValues } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
+import type { PlanningLinkSelection } from "@/src/modules/finance/transactions/lib/transaction/planning/planning-link-compatibility"
 import { useTransactionOverdraftGuard } from "@/src/modules/finance/transactions/hooks/use-transaction-overdraft-guard"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 
@@ -29,6 +30,7 @@ export type PendingBudgetOverage = {
   values: TransactionFormValues
   account: FinanceAccount | null
   overage: BudgetOverage
+  planningLink: PlanningLinkSelection | null
 }
 
 export function useTransactionFormSubmit({
@@ -40,6 +42,8 @@ export function useTransactionFormSubmit({
   display,
   timeZone,
   budgetStatus,
+  planningLink,
+  planningLinkIsValid,
   onDone,
   handleSubmit,
 }: {
@@ -56,6 +60,8 @@ export function useTransactionFormSubmit({
       data?: Parameters<typeof budgetOverageForExpense>[0]["budgets"]
     }>
   }
+  planningLink: PlanningLinkSelection | null
+  planningLinkIsValid: boolean
   onDone: () => void
   handleSubmit: UseFormHandleSubmit<TransactionFormValues>
 }) {
@@ -78,6 +84,13 @@ export function useTransactionFormSubmit({
       } catch (error) {
         appToast.error({ text1: financeErrorMessage(error) })
       }
+      return
+    }
+    if (planningLink && !planningLinkIsValid) {
+      appToast.error({
+        text1:
+          "El vínculo de planificación ya no es compatible con el movimiento.",
+      })
       return
     }
     const target = splitLedgerTarget(values.destination)
@@ -109,12 +122,14 @@ export function useTransactionFormSubmit({
             amount: values.amount,
           })
         : null
+    const linkToApply = isEdit ? null : planningLink
     if (overage) {
       setPendingBudgetOverage({
         body: payload.body,
         values,
         account,
         overage,
+        planningLink: linkToApply,
       })
       return
     }
@@ -123,6 +138,7 @@ export function useTransactionFormSubmit({
       body: payload.body,
       values,
       account,
+      planningLink: linkToApply,
     })
   })
 

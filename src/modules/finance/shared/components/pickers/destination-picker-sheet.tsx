@@ -1,6 +1,5 @@
 "use client"
 
-import { ChevronLeftIcon } from "lucide-react"
 import { useEffect, useMemo, useState } from "react"
 
 import { DestinationPickerDrilldown } from "@/src/modules/finance/shared/components/pickers/destination-picker-drilldown"
@@ -16,7 +15,6 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { Button } from "@/src/shared/components/ui/button"
 import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import { useTabsBehavior } from "@/src/shared/hooks/use-tabs-behavior"
 
@@ -34,6 +32,13 @@ type DestinationPickerSheetProps = {
   accountsOnly?: boolean
   /** Fila para dejar la elección sin cuenta. */
   noneLabel?: string
+  /**
+   * El padre puede reemplazar este picker por otro al elegir (por ejemplo
+   * origen -> destino); en ese caso no debe disparar un cierre obsoleto.
+   */
+  closeOnSelect?: boolean
+  /** Reinicia el drill-down cuando el padre reutiliza el mismo drawer. */
+  resetKey?: string | null
 }
 
 export function DestinationPickerSheet({
@@ -47,11 +52,14 @@ export function DestinationPickerSheet({
   excludeTarget = null,
   accountsOnly = false,
   noneLabel,
+  closeOnSelect = true,
+  resetKey = null,
 }: DestinationPickerSheetProps) {
   const [institutionId, setInstitutionId] = useState<string | null>(null)
   const [tab, setTab] = useState("accounts")
+  const effectiveTab = accountsOnly ? "accounts" : tab
   const tabsBehavior = useTabsBehavior({
-    value: tab,
+    value: effectiveTab,
     onValueChange: (next) => {
       if (typeof next === "string") {
         setTab(next)
@@ -75,19 +83,26 @@ export function DestinationPickerSheet({
   useEffect(() => {
     if (open) {
       // Reset the drill-down when the sheet opens, including when it replaces
-      // another picker that was open.
+      // another picker that was open, or when the parent reuses the drawer.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setInstitutionId(null)
       setTab("accounts")
     }
-  }, [open])
+  }, [open, resetKey])
 
   function choose(destination: string) {
     if (excludeTarget && destination === excludeTarget) {
       return
     }
     onSelect(destination)
-    onOpenChange(false)
+    if (closeOnSelect) {
+      onOpenChange(false)
+    }
+  }
+
+  function goBack() {
+    setInstitutionId(null)
+    setTab("accounts")
   }
 
   return (
@@ -97,25 +112,7 @@ export function DestinationPickerSheet({
           title={
             selected?.kind === "institution"
               ? selected.name
-              : accountsOnly
-                ? "Cuenta"
-                : "Cuenta o tarjeta"
-          }
-          startAction={
-            selected ? (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setInstitutionId(null)
-                  setTab("accounts")
-                }}
-              >
-                <ChevronLeftIcon />
-                Atrás
-              </Button>
-            ) : null
+              : "Seleccionar institución"
           }
         />
         <SheetBody>
@@ -151,7 +148,10 @@ export function DestinationPickerSheet({
             />
           )}
         </SheetBody>
-        <PickerCancelFooter onCancel={() => onOpenChange(false)} />
+        <PickerCancelFooter
+          onCancel={() => onOpenChange(false)}
+          onBack={selected ? goBack : undefined}
+        />
       </DrawerContent>
     </Drawer>
   )

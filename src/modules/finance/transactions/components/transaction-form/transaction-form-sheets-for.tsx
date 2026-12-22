@@ -16,7 +16,7 @@ export function TransactionFormSheetsFor({
   defaultCurrency: string
   categoryType: FinanceCategoryType
 }) {
-  const { fields, queries, navigation } = form
+  const { fields, queries, navigation, planning } = form
   return (
     <TransactionFormSheets
       picker={fields.picker}
@@ -29,15 +29,21 @@ export function TransactionFormSheetsFor({
       accounts={queries.accounts}
       cards={queries.cards}
       display={display}
+      planning={planning}
       onSelectCategory={(next) => {
         fields.setValue("categoryId", next)
-        navigation.advanceToAmount()
+        navigation.advanceToDestination()
       }}
       onSelectCurrency={(next) => fields.setValue("currency", next)}
       onSelectDestination={(next) => {
+        planning.clear()
         fields.setValue("destination", next, { shouldValidate: true })
-        navigation.finishGuidedFlow()
+        navigation.advanceToAmount()
       }}
+      onSelectMerchant={(merchant) => {
+        fields.applyMerchantSuggestion(merchant.name, merchant.categoryId)
+      }}
+      onSelectPlanning={(target) => planning.select(target)}
     />
   )
 }

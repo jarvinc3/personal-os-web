@@ -6,8 +6,13 @@ import type { UseFormGetValues } from "react-hook-form"
 import type { FinanceMoneyFieldHandle } from "@/src/modules/finance/shared/components/forms/money-field"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type { TransactionFormValues } from "@/src/modules/finance/transactions/lib/transaction/transaction-form"
+import {
+  initialGuidedStep,
+  nextGuidedStep,
+  type TransactionGuidedStep,
+} from "@/src/modules/finance/transactions/lib/transaction/guided/guided-transaction-flow"
 
-export type GuidedStep = "category" | "amount" | "destination" | "done"
+export type GuidedStep = TransactionGuidedStep
 
 export function useTransactionFormNavigation({
   isEdit,
@@ -17,41 +22,37 @@ export function useTransactionFormNavigation({
   getValues: UseFormGetValues<TransactionFormValues>
 }) {
   const [guidedStep, setGuidedStep] = useState<GuidedStep>(() =>
-    isEdit ? "done" : "category"
+    initialGuidedStep(isEdit)
   )
   const amountFieldRef = useRef<FinanceMoneyFieldHandle>(null)
+  const guidedCategoryOpenedRef = useRef(false)
   const guidedDestinationOpenedRef = useRef(false)
+  const guidedAmountFocusedRef = useRef(false)
 
-  function finishGuidedFlow() {
-    setGuidedStep("done")
+  function advanceToDestination() {
+    setGuidedStep((step) => nextGuidedStep(step, "categorySelected", isEdit))
   }
 
   function advanceToAmount() {
-    if (isEdit || guidedStep !== "category") {
-      return
-    }
-    setGuidedStep("amount")
-    window.setTimeout(() => amountFieldRef.current?.focusAmount(), 0)
+    setGuidedStep((step) => nextGuidedStep(step, "destinationSelected", isEdit))
   }
 
-  /** The amount is the step that sends the form to the destination. */
-  function advanceToDestination() {
-    if (isEdit) {
-      return
-    }
+  function finishGuidedFlow() {
     const amount = parseFinanceMoney(getValues("amount"))
     if (amount === null || amount <= 0) {
       return
     }
-    setGuidedStep("destination")
+    setGuidedStep((step) => nextGuidedStep(step, "amountCommitted", isEdit))
   }
 
   return {
     guidedStep,
     amountFieldRef,
+    guidedCategoryOpenedRef,
     guidedDestinationOpenedRef,
+    guidedAmountFocusedRef,
     finishGuidedFlow,
-    advanceToAmount,
     advanceToDestination,
+    advanceToAmount,
   }
 }

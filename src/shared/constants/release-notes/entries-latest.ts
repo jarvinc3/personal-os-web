@@ -2,6 +2,16 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.8",
+    highlights: [
+      "En Nueva transacción, el flujo te guía por categoría, cuenta o tarjeta y monto, en ese orden; al elegir el destino el cursor queda listo en el monto o se abre la calculadora.",
+      "En el campo Comercio u Origen ya puedes elegir uno existente desde una lista con búsqueda, además de seguir escribiendo uno nuevo.",
+      "Puedes vincular un gasto o ingreso nuevo a una cuota de préstamo, una meta de ahorro o un cobro compatible; si el vínculo no se puede aplicar, el movimiento queda guardado y te avisamos.",
+      "El selector de cuenta o tarjeta ahora dice «Seleccionar institución», tiene Atrás en el pie y en un ingreso solo muestra cuentas.",
+      "Al crear una transferencia, después de elegir la cuenta de origen se abre directamente la de destino.",
+    ],
+  },
+  {
     version: "0.135.7",
     highlights: [
       "El detalle de un movimiento ahora usa el color de su tipo en el encabezado y en la tarjeta principal: rojo en gastos, verde en ingresos, azul en transferencias y pagos de tarjeta y ámbar en reajustes. El tipo de movimiento aparece como texto en lugar de la categoría.",
@@ -280,18 +290,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.117.1",
     highlights: [
       "Sin cambios visibles: esta versión agrega una prueba que vigila el orden y la numeración de las notas de Novedades.",
-    ],
-  },
-  {
-    version: "0.117.0",
-    highlights: [
-      "Las gráficas de la app usan el set propio: Uso, suscripciones, presupuestos, metas, préstamos, cobros, tarjetas, conciliación, agente y Productos. Productos pasa a barras radiales y la galería de Apariencia ya abre cada tipo.",
-    ],
-  },
-  {
-    version: "0.116.1",
-    highlights: [
-      "Sin cambios visibles: esta versión cierra las dudas de la regla de acciones de las hojas y del detalle, y estabiliza una prueba del agente.",
     ],
   },
 ]
