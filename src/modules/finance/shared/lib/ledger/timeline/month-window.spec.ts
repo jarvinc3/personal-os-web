@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  currentMonthJumpDirection,
   dateInMonthKey,
   extendMonthRange,
   initialMonthRange,
@@ -11,6 +12,7 @@ import {
   listYearMonths,
   monthKey,
   monthStartFromKey,
+  nextMonthKey,
   parseMonthKey,
   previousMonthsBounds,
   rangeForSelectedMonth,
@@ -187,6 +189,49 @@ describe("monthKey", () => {
   it("pads the month and round-trips", () => {
     assert.equal(monthKey(2026, 9), "2026-09")
     assert.deepEqual(parseMonthKey("2026-09"), { year: 2026, month: 9 })
+  })
+})
+
+describe("nextMonthKey", () => {
+  it("pasa de diciembre a enero del año siguiente", () => {
+    assert.equal(nextMonthKey("2026-12"), "2027-01")
+  })
+
+  it("avanza un mes dentro del mismo año", () => {
+    assert.equal(nextMonthKey("2026-01"), "2026-02")
+    assert.equal(nextMonthKey("2026-11"), "2026-12")
+  })
+})
+
+describe("currentMonthJumpDirection", () => {
+  it("no muestra el atajo cuando el mes activo es el actual", () => {
+    assert.equal(
+      currentMonthJumpDirection({
+        activeMonthKey: "2026-10",
+        currentMonthKey: "2026-10",
+      }),
+      null
+    )
+  })
+
+  it("apunta hacia abajo si el mes actual queda después del activo", () => {
+    assert.equal(
+      currentMonthJumpDirection({
+        activeMonthKey: "2025-12",
+        currentMonthKey: "2026-01",
+      }),
+      "down"
+    )
+  })
+
+  it("apunta hacia arriba si el mes actual queda antes del activo", () => {
+    assert.equal(
+      currentMonthJumpDirection({
+        activeMonthKey: "2027-02",
+        currentMonthKey: "2026-12",
+      }),
+      "up"
+    )
   })
 })
 

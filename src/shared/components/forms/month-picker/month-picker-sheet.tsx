@@ -1,4 +1,4 @@
-import { CheckIcon, XIcon } from "lucide-react"
+import { CalendarDaysIcon, CheckIcon, XIcon } from "lucide-react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -25,6 +25,7 @@ type MonthPickerSheetProps = {
   onDraftChange: (date: Date) => void
   onCancel: () => void
   onConfirm: () => void
+  onSelectMonth?: () => void
 }
 
 /** Hoja con las ruedas de día, mes y año; confirma o revierte la fecha. */
@@ -39,6 +40,7 @@ export function MonthPickerSheet({
   onDraftChange,
   onCancel,
   onConfirm,
+  onSelectMonth,
 }: MonthPickerSheetProps) {
   return (
     <Drawer
@@ -62,21 +64,34 @@ export function MonthPickerSheet({
           />
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>
-          <ButtonGroup className="w-full">
-            <Button
-              type="button"
-              variant="outline"
-              className="flex-1"
-              onClick={onCancel}
-            >
-              <XIcon aria-hidden="true" />
-              {labels.cancel}
-            </Button>
-            <Button type="button" className="flex-1" onClick={onConfirm}>
-              <CheckIcon aria-hidden="true" />
-              {labels.confirm}
-            </Button>
-          </ButtonGroup>
+          <div className="flex w-full flex-col gap-2">
+            {onSelectMonth ? (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={onSelectMonth}
+              >
+                <CalendarDaysIcon aria-hidden="true" />
+                {labels.selectMonth}
+              </Button>
+            ) : null}
+            <ButtonGroup className="w-full">
+              <Button
+                type="button"
+                variant="outline"
+                className="flex-1"
+                onClick={onCancel}
+              >
+                <XIcon aria-hidden="true" />
+                {labels.cancel}
+              </Button>
+              <Button type="button" className="flex-1" onClick={onConfirm}>
+                <CheckIcon aria-hidden="true" />
+                {labels.confirm}
+              </Button>
+            </ButtonGroup>
+          </div>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

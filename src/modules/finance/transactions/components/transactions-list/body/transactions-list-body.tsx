@@ -5,6 +5,7 @@ import type { RefObject } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import { FINANCE_TRANSACTIONS_QUERY_KEY } from "@/src/modules/finance/shared/types/api.types"
+import { CurrentMonthJumpButton } from "@/src/modules/finance/transactions/components/transactions-list/current-month-jump-button"
 import { FinanceMonthSection } from "@/src/modules/finance/transactions/components/transactions-list/month-section"
 import { TransactionsFab } from "@/src/modules/finance/transactions/components/transactions-list/transactions-fab"
 import { TransactionsListFeedback } from "@/src/modules/finance/transactions/components/transactions-list/transactions-list-feedback"
@@ -100,12 +101,20 @@ export function TransactionsListBody({
       </div>
 
       {selection.active ? null : (
-        <TransactionsFab
-          enabled={enabled}
-          hasTargets={hasTargets}
-          canTransfer={canTransfer}
-          isFetching={timelineQuery.isFetching}
-        />
+        <>
+          <CurrentMonthJumpButton
+            activeMonthKey={ledger.activeMonthKey}
+            currentMonthKey={ledger.currentMonthKey}
+            topOffset={scroll.timelineOffset}
+            onJump={ledger.goToCurrentMonth}
+          />
+          <TransactionsFab
+            enabled={enabled}
+            hasTargets={hasTargets}
+            canTransfer={canTransfer}
+            isFetching={timelineQuery.isFetching}
+          />
+        </>
       )}
     </>
   )

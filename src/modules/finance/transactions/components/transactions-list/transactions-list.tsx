@@ -90,6 +90,7 @@ export function FinanceTransactionsList({
         activeFilterCount={activeFilterCount}
         onChangeDate={ledger.changePickerDate}
         onConfirmDate={ledger.selectDate}
+        onSelectMonth={ledger.selectMonth}
         onOpenSearch={() => searchSheet.setOpen(true)}
         onOpenFilters={() => filtersSheet.setOpen(true)}
         selection={

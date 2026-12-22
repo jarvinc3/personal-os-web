@@ -22,6 +22,33 @@ export function monthKeyFromDate(date: Date): MonthKey {
   return monthKey(date.getFullYear(), date.getMonth() + 1)
 }
 
+export function nextMonthKey(key: MonthKey): MonthKey {
+  const { year, month } = parseMonthKey(key)
+  if (month === 12) {
+    return monthKey(year + 1, 1)
+  }
+  return monthKey(year, month + 1)
+}
+
+export type CurrentMonthJumpDirection = "up" | "down"
+
+/**
+ * El timeline va en orden ascendente: si el mes activo es anterior al actual,
+ * el actual queda abajo y se salta hacia abajo; si es posterior, hacia arriba.
+ */
+export function currentMonthJumpDirection({
+  activeMonthKey,
+  currentMonthKey,
+}: {
+  activeMonthKey: MonthKey
+  currentMonthKey: MonthKey
+}): CurrentMonthJumpDirection | null {
+  if (activeMonthKey === currentMonthKey) {
+    return null
+  }
+  return activeMonthKey < currentMonthKey ? "down" : "up"
+}
+
 export function monthStartFromKey(key: MonthKey): Date {
   const parsed = parseMonthKey(key)
   return new Date(parsed.year, parsed.month - 1, 1)

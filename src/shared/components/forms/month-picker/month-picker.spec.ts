@@ -82,6 +82,40 @@ describe("MonthPicker", () => {
     assert.deepEqual(groups, ["Día", "Mes", "Año"])
   })
 
+  it("sin onSelectMonth no muestra la acción de ir al mes", async () => {
+    await renderPicker({})
+
+    await act(async () => {
+      trigger()?.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(buttonByText("Confirmar"))
+    })
+
+    assert.equal(buttonByText("Ir al mes"), undefined)
+  })
+
+  it("Ir al mes entrega el borrador y cierra la hoja", async () => {
+    const selectedMonths: Date[] = []
+    await renderPicker({
+      onSelectMonth: (date) => selectedMonths.push(date),
+    })
+
+    await act(async () => {
+      trigger()?.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(buttonByText("Ir al mes"))
+    })
+    await act(async () => {
+      buttonByText("Ir al mes")?.click()
+    })
+
+    assert.equal(selectedMonths.length, 1)
+    assert.equal(selectedMonths[0]?.getTime(), FIXED_DATE.getTime())
+    assert.equal(trigger()?.getAttribute("aria-expanded"), "false")
+  })
+
   it("Confirma entrega la fecha del borrador", async () => {
     const confirmed: Date[] = []
     await renderPicker({ onConfirm: (date) => confirmed.push(date) })

@@ -38,6 +38,7 @@ type TimelineMonths = {
   userTookOverRef: RefObject<boolean>
   changePickerDate: (date: Date) => void
   selectMonth: (date: Date) => void
+  goToCurrentMonth: () => void
   selectDate: (date: Date) => void
   clearScrollRequest: (id: number) => void
   followScrolledMonth: (key: MonthKey) => void
@@ -109,6 +110,10 @@ export function useTimelineMonths(): TimelineMonths {
     [commitSelection]
   )
 
+  const goToCurrentMonth = useCallback(() => {
+    selectMonth(new Date())
+  }, [selectMonth])
+
   const selectDate = useCallback(
     (date: Date) => {
       commitSelection(date, format(date, "yyyy-MM-dd"))
@@ -147,6 +152,7 @@ export function useTimelineMonths(): TimelineMonths {
     userTookOverRef,
     changePickerDate,
     selectMonth,
+    goToCurrentMonth,
     selectDate,
     clearScrollRequest,
     followScrolledMonth,

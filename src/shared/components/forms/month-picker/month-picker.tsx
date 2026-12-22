@@ -66,6 +66,7 @@ export function MonthPicker({
   value,
   onChange,
   onConfirm,
+  onSelectMonth,
   onNavigate,
   min,
   max,
@@ -90,6 +91,7 @@ export function MonthPicker({
     value,
     onChange,
     onConfirm,
+    onSelectMonth,
     onNavigate,
     min,
     max,
@@ -162,6 +164,7 @@ export function MonthPicker({
         onDraftChange={controller.changeDraft}
         onCancel={controller.cancelSheet}
         onConfirm={controller.confirmSheet}
+        onSelectMonth={onSelectMonth ? controller.selectMonthSheet : undefined}
       />
     </div>
   )

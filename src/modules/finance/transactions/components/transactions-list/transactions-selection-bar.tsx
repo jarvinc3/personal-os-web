@@ -11,16 +11,23 @@ import {
   type BulkActionAvailability,
   type TransactionBulkAction,
 } from "@/src/modules/finance/transactions/lib/transaction/selection/transaction-bulk-actions"
-import type { TabBarSelectionAction } from "@/src/shared/context/tab-bar-context"
+import type {
+  TabBarSelectionAction,
+  TabBarSelectionTone,
+} from "@/src/shared/context/tab-bar-context"
 
 const ACTION_LAYOUT: Record<
   TransactionBulkAction,
-  { readonly label: string; readonly icon: LucideIcon }
+  {
+    readonly label: string
+    readonly icon: LucideIcon
+    readonly tone: TabBarSelectionTone
+  }
 > = {
-  confirm: { label: "Confirmar", icon: CheckIcon },
-  unconfirm: { label: "Pendiente", icon: ClockIcon },
-  reverse: { label: "Reversar", icon: RotateCcwIcon },
-  delete: { label: "Eliminar", icon: Trash2Icon },
+  confirm: { label: "Confirmar", icon: CheckIcon, tone: "success" },
+  unconfirm: { label: "Pendiente", icon: ClockIcon, tone: "warning" },
+  reverse: { label: "Reversar", icon: RotateCcwIcon, tone: "info" },
+  delete: { label: "Eliminar", icon: Trash2Icon, tone: "danger" },
 }
 
 type TransactionSelectionActionsInput = {
@@ -43,6 +50,8 @@ export function transactionSelectionActions({
     id: action,
     label: ACTION_LAYOUT[action].label,
     icon: ACTION_LAYOUT[action].icon,
+    tone: ACTION_LAYOUT[action].tone,
+    variant: "outline" as const,
     disabled: running || !availability[action],
     onSelect: () => onRequest(action),
   }))

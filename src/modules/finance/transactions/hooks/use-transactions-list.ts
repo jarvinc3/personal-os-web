@@ -1,6 +1,5 @@
 "use client"
 
-import { endOfMonth, format } from "date-fns"
 import { useMemo, useState } from "react"
 import type { RefObject } from "react"
 
@@ -18,11 +17,11 @@ import {
 } from "@/src/modules/finance/shared/lib/ledger/transactions/transaction-filters"
 import type { TimelineTransactionFilters } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { buildTimelineMonths } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
-import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
+import { isMonthInRange } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   groupCommitmentsByMonth,
-  loanCommitments,
-  subscriptionCommitments,
+  scheduledCommitmentsForMonth,
+  scheduledMonthWindow,
 } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import { useTimelineMonths } from "@/src/modules/finance/transactions/hooks/use-timeline-months"
 import { useTimelineScroll } from "@/src/modules/finance/transactions/hooks/use-timeline-scroll"
@@ -49,32 +48,34 @@ export function useTransactionsList({
   const categoriesQuery = useCategories(enabled)
   const cardsQuery = useCards(enabled)
   const loansQuery = useLoans(enabled && !hasActiveFilters)
-  const today = todayDateInput()
-  const rangeStartDay = format(ledger.range.from, "yyyy-MM-dd")
-  const rangeEndDay = format(endOfMonth(ledger.range.to), "yyyy-MM-dd")
-  const upcomingFrom = rangeStartDay > today ? rangeStartDay : today
-  const hasUpcomingWindow = upcomingFrom <= rangeEndDay
+  const scheduledMonth = scheduledMonthWindow(ledger.currentMonthKey)
+  const isScheduledMonthInRange = isMonthInRange(
+    ledger.range,
+    scheduledMonth.monthKey
+  )
   const upcomingQuery = useSubscriptionsUpcoming(
-    enabled && hasUpcomingWindow && !hasActiveFilters,
+    enabled && isScheduledMonthInRange && !hasActiveFilters,
     {
-      from: upcomingFrom,
-      to: rangeEndDay,
+      from: scheduledMonth.dateFrom,
+      to: scheduledMonth.dateTo,
     }
   )
-
   const commitments = useMemo(
     () =>
       commitmentsForTransactionFilters(
-        [
-          ...loanCommitments({
-            loans: loansQuery.data ?? [],
-            fromDate: today,
-          }),
-          ...subscriptionCommitments(upcomingQuery.data?.items ?? []),
-        ],
+        scheduledCommitmentsForMonth({
+          loans: loansQuery.data ?? [],
+          charges: upcomingQuery.data?.items ?? [],
+          currentMonthKey: ledger.currentMonthKey,
+        }),
         filters
       ),
-    [loansQuery.data, upcomingQuery.data?.items, today, filters]
+    [
+      loansQuery.data,
+      upcomingQuery.data?.items,
+      ledger.currentMonthKey,
+      filters,
+    ]
   )
   const commitmentsByMonth = useMemo(
     () => groupCommitmentsByMonth(commitments),

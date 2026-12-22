@@ -2,6 +2,12 @@ import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
 } from "@/src/modules/finance/shared/types/entities.types"
+import {
+  isoMonthBounds,
+  nextMonthKey,
+  parseMonthKey,
+  type MonthKey,
+} from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 
 export type ScheduledCommitmentKind = "LOAN" | "SUBSCRIPTION"
 
@@ -63,6 +69,51 @@ export function subscriptionCommitments(
     date: charge.date.slice(0, 10),
     hasPaymentMethod: charge.paymentMethod !== null,
   }))
+}
+
+/** Keeps only the commitments due in the given `YYYY-MM` calendar month. */
+export function commitmentsInMonth(
+  commitments: readonly ScheduledCommitment[],
+  month: MonthKey
+): ScheduledCommitment[] {
+  return commitments.filter(
+    (commitment) => commitment.date.slice(0, 7) === month
+  )
+}
+
+export type ScheduledMonthWindow = {
+  readonly monthKey: MonthKey
+  readonly dateFrom: string
+  readonly dateTo: string
+}
+
+/** The calendar month right after the current one, with inclusive ISO bounds. */
+export function scheduledMonthWindow(
+  currentMonthKey: MonthKey
+): ScheduledMonthWindow {
+  const monthKeyValue = nextMonthKey(currentMonthKey)
+  const { year, month } = parseMonthKey(monthKeyValue)
+  return { monthKey: monthKeyValue, ...isoMonthBounds(year, month) }
+}
+
+/** Loan and subscription commitments that belong in the next month only. */
+export function scheduledCommitmentsForMonth({
+  loans,
+  charges,
+  currentMonthKey,
+}: {
+  loans: readonly FinanceLoan[]
+  charges: readonly FinanceSubscriptionUpcomingCharge[]
+  currentMonthKey: MonthKey
+}): ScheduledCommitment[] {
+  const { monthKey, dateFrom } = scheduledMonthWindow(currentMonthKey)
+  return commitmentsInMonth(
+    [
+      ...loanCommitments({ loans, fromDate: dateFrom }),
+      ...subscriptionCommitments(charges),
+    ],
+    monthKey
+  )
 }
 
 /** Commitments grouped by `YYYY-MM`, each month ordered by date and name. */

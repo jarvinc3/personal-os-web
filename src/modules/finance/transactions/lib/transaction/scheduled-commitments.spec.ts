@@ -8,12 +8,15 @@ import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { nextMonthKey } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
 
 import {
+  commitmentsInMonth,
   groupCommitmentsByMonth,
   loanCommitments,
   scheduledCommitmentDescription,
+  scheduledCommitmentsForMonth,
   subscriptionCommitments,
 } from "./scheduled-commitments.ts"
 
@@ -129,6 +132,54 @@ describe("subscriptionCommitments", () => {
     assert.equal(commitments[0]?.hasPaymentMethod, true)
     assert.equal(commitments[1]?.hasPaymentMethod, false)
     assert.equal(commitments[1]?.referenceId, "sub-2")
+  })
+})
+
+describe("commitmentsInMonth", () => {
+  it("desde diciembre solo deja los programados de enero", () => {
+    const scheduledMonth = nextMonthKey("2026-12")
+    const commitments = [
+      ...loanCommitments({
+        loans: [
+          loan({ id: "dec", nextDueDate: "2026-12-20" }),
+          loan({ id: "jan", nextDueDate: "2027-01-15" }),
+          loan({ id: "feb", nextDueDate: "2027-02-15" }),
+        ],
+        fromDate: "2027-01-01",
+      }),
+      ...subscriptionCommitments([
+        charge({ id: "sub-dec", date: "2026-12-25" }),
+        charge({ id: "sub-jan", date: "2027-01-05" }),
+        charge({ id: "sub-feb", date: "2027-02-05" }),
+      ]),
+    ]
+
+    assert.equal(scheduledMonth, "2027-01")
+    assert.deepEqual(
+      commitmentsInMonth(commitments, scheduledMonth).map((item) => item.id),
+      ["loan:jan", "sub-jan"]
+    )
+  })
+
+  it("arma solo los programados del mes siguiente al actual", () => {
+    const commitments = scheduledCommitmentsForMonth({
+      loans: [
+        loan({ id: "dec", nextDueDate: "2026-12-20" }),
+        loan({ id: "jan", nextDueDate: "2027-01-15" }),
+        loan({ id: "feb", nextDueDate: "2027-02-15" }),
+      ],
+      charges: [
+        charge({ id: "sub-dec", date: "2026-12-25" }),
+        charge({ id: "sub-jan", date: "2027-01-05" }),
+        charge({ id: "sub-feb", date: "2027-02-05" }),
+      ],
+      currentMonthKey: "2026-12",
+    })
+
+    assert.deepEqual(
+      commitments.map((item) => item.id),
+      ["loan:jan", "sub-jan"]
+    )
   })
 })
 

@@ -228,6 +228,14 @@ describe("transactionSelectionActions", () => {
       actions.some((action) => action.disabled),
       false
     )
+    assert.deepEqual(
+      actions.map((action) => action.tone),
+      ["success", "warning", "info", "danger"]
+    )
+    assert.equal(
+      actions.every((action) => action.variant === "outline"),
+      true
+    )
   })
 
   it("deshabilita lo que la selección no acepta y todo mientras corre una tanda", () => {

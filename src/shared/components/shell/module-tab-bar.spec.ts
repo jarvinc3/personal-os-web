@@ -102,6 +102,10 @@ function buttonNamed(label: string): HTMLButtonElement | null {
   )
 }
 
+function buttonIconClass(label: string): string {
+  return buttonNamed(label)?.querySelector("svg")?.getAttribute("class") ?? ""
+}
+
 const selection: TabBarSelectionMode = {
   count: 2,
   actions: [
@@ -109,12 +113,16 @@ const selection: TabBarSelectionMode = {
       id: "confirm",
       label: "Confirmar",
       icon: CheckIcon,
+      tone: "success",
+      variant: "outline",
       onSelect: () => {},
     },
     {
       id: "unconfirm",
       label: "Pendiente",
       icon: ClockIcon,
+      tone: "warning",
+      variant: "outline",
       disabled: true,
       onSelect: () => {},
     },
@@ -122,12 +130,16 @@ const selection: TabBarSelectionMode = {
       id: "reverse",
       label: "Reversar",
       icon: RotateCcwIcon,
+      tone: "info",
+      variant: "outline",
       onSelect: () => {},
     },
     {
       id: "delete",
       label: "Eliminar",
       icon: Trash2Icon,
+      tone: "danger",
+      variant: "outline",
       onSelect: () => {},
     },
   ],
@@ -183,6 +195,23 @@ describe("ModuleTabBar en modo selección", () => {
     })
 
     assert.deepEqual(calls, ["confirm", "exit"])
+  })
+
+  it("pinta la cuenta en dos líneas y aplica el tono de cada acción", async () => {
+    await renderBar(selection)
+
+    await dom.waitForScreen(() => {
+      assert.ok(buttonNamed("Confirmar"))
+    })
+    const group = dom.container.querySelector<HTMLElement>(
+      '[role="group"][aria-label="Acciones de la selección"]'
+    )
+    assert.match(group?.className ?? "", /flex-col/)
+    assert.ok(group?.querySelector('svg[aria-hidden="true"]'))
+    assert.match(buttonIconClass("Confirmar"), /text-success/)
+    assert.match(buttonIconClass("Pendiente"), /text-warning/)
+    assert.match(buttonIconClass("Reversar"), /text-info/)
+    assert.match(buttonIconClass("Eliminar"), /text-destructive/)
   })
 
   it("deshabilita la X mientras hay una acción en curso", async () => {

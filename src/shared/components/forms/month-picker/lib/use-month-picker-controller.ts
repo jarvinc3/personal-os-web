@@ -18,6 +18,7 @@ export type MonthPickerController = {
   openSheet: () => void
   cancelSheet: () => void
   confirmSheet: () => void
+  selectMonthSheet: () => void
   changeDraft: (next: Date) => void
   navigate: (next: Date, direction: -1 | 1) => void
   canSwipe: (direction: -1 | 1) => boolean
@@ -28,6 +29,7 @@ type UseMonthPickerControllerInput = {
   value: Date
   onChange: (date: Date) => void
   onConfirm?: (date: Date) => void
+  onSelectMonth?: (date: Date) => void
   onNavigate?: (date: Date) => void
   min?: Date
   max?: Date
@@ -39,6 +41,7 @@ export function useMonthPickerController({
   value,
   onChange,
   onConfirm,
+  onSelectMonth,
   onNavigate,
   min,
   max,
@@ -67,6 +70,11 @@ export function useMonthPickerController({
 
   function confirmSheet() {
     onConfirm?.(draft)
+    setSheetOpen(false)
+  }
+
+  function selectMonthSheet() {
+    onSelectMonth?.(draft)
     setSheetOpen(false)
   }
 
@@ -104,6 +112,7 @@ export function useMonthPickerController({
     openSheet,
     cancelSheet,
     confirmSheet,
+    selectMonthSheet,
     changeDraft,
     navigate,
     canSwipe,

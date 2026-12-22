@@ -25,6 +25,7 @@ export type MonthPickerLabels = {
   title: string
   cancel: string
   confirm: string
+  selectMonth: string
   day: string
   month: string
   year: string
@@ -39,6 +40,7 @@ export const DEFAULT_MONTH_PICKER_LABELS: MonthPickerLabels = {
   title: "Seleccionar fecha",
   cancel: "Cancelar",
   confirm: "Confirmar",
+  selectMonth: "Ir al mes",
   day: "Día",
   month: "Mes",
   year: "Año",
@@ -48,6 +50,8 @@ export type MonthPickerProps = {
   value: Date
   onChange: (date: Date) => void
   onConfirm?: (date: Date) => void
+  /** Acción opcional de la hoja para ir al mes del borrador sin confirmar el día. */
+  onSelectMonth?: (date: Date) => void
   /** Flechas y swipe de periodo; la hoja solo emite onChange y onConfirm. */
   onNavigate?: (date: Date) => void
   min?: Date

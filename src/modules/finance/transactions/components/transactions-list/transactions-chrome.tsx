@@ -18,6 +18,7 @@ type TransactionsChromeProps = {
   activeFilterCount: number
   onChangeDate: (date: Date) => void
   onConfirmDate: (date: Date) => void
+  onSelectMonth: (date: Date) => void
   onOpenSearch: () => void
   onOpenFilters: () => void
   /** Resumen de la selección en la cabecera, mientras el modo está activo. */
@@ -32,6 +33,7 @@ export function TransactionsChrome({
   activeFilterCount,
   onChangeDate,
   onConfirmDate,
+  onSelectMonth,
   onOpenSearch,
   onOpenFilters,
   selection,
@@ -66,6 +68,7 @@ export function TransactionsChrome({
           value={activeDate}
           onChange={onChangeDate}
           onConfirm={onConfirmDate}
+          onSelectMonth={onSelectMonth}
           locale={display.locale}
           variant="default"
           align="start"

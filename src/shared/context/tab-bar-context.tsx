@@ -11,12 +11,19 @@ import {
   type ReactNode,
 } from "react"
 
+export type TabBarSelectionTone = "success" | "warning" | "info" | "danger"
+
+export type TabBarSelectionVariant = "outline" | "secondary"
+
 /** Una acción que la vista expone en el tab bar mientras está en selección. */
 export type TabBarSelectionAction = {
   readonly id: string
   readonly label: string
   readonly icon: LucideIcon
   readonly disabled?: boolean
+  readonly tone?: TabBarSelectionTone
+  readonly variant?: TabBarSelectionVariant
+  readonly iconClassName?: string
   readonly onSelect: () => void
 }
 
@@ -60,6 +67,9 @@ function sameAction(
     current.label === next.label &&
     current.icon === next.icon &&
     current.disabled === next.disabled &&
+    current.tone === next.tone &&
+    current.variant === next.variant &&
+    current.iconClassName === next.iconClassName &&
     current.onSelect === next.onSelect
   )
 }
