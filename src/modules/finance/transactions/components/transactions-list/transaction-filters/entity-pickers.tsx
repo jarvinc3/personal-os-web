@@ -21,6 +21,9 @@ import { MerchantPickerSheet } from "@/src/modules/finance/transactions/componen
 
 export type TransactionFilterPicker = "category" | "merchant" | "destination"
 
+/** DestinationPickerSheet entrega "" al elegir la fila sin cuenta ni tarjeta. */
+const NO_DESTINATION = ""
+
 type TransactionFilterEntityPickersProps = {
   picker: TransactionFilterPicker | "none"
   closeHandlerFor: (
@@ -82,8 +85,7 @@ export function TransactionFilterEntityPickers({
         selectedId={
           draft.merchantId === TRANSACTION_FILTER_ALL ? null : draft.merchantId
         }
-        noneLabel="Todos los comercios"
-        onSelectNone={onSelectNoneMerchant}
+        none={{ label: "Todos los comercios", onSelect: onSelectNoneMerchant }}
         onSelect={onSelectMerchant}
       />
       <DestinationPickerSheet
@@ -97,7 +99,9 @@ export function TransactionFilterEntityPickers({
         onSelect={(destination) =>
           onPatch({
             instrument:
-              destination === "" ? TRANSACTION_FILTER_ALL : destination,
+              destination === NO_DESTINATION
+                ? TRANSACTION_FILTER_ALL
+                : destination,
           })
         }
       />

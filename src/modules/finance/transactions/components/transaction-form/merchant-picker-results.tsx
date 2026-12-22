@@ -38,22 +38,33 @@ type MerchantPickerResultsProps = {
   onSelect: (merchant: FinanceMerchant) => void
 }
 
-const EMPTY_COPY: Record<
-  FinanceMerchantKind | "ALL",
-  { title: string; description: string }
-> = {
-  MERCHANT: {
-    title: "Sin comercios",
-    description: "Escribe el nombre en el campo para crear uno nuevo.",
-  },
-  ORIGIN: {
-    title: "Sin orígenes",
-    description: "Escribe el origen en el campo para crear uno nuevo.",
-  },
-  ALL: {
-    title: "Sin comercios u orígenes",
-    description: "Todavía no hay comercios ni orígenes guardados.",
-  },
+type MerchantPickerEmptyCopy = {
+  title: string
+  description: string
+}
+
+const EMPTY_COPY_BY_KIND: Record<FinanceMerchantKind, MerchantPickerEmptyCopy> =
+  {
+    MERCHANT: {
+      title: "Sin comercios",
+      description: "Escribe el nombre en el campo para crear uno nuevo.",
+    },
+    ORIGIN: {
+      title: "Sin orígenes",
+      description: "Escribe el origen en el campo para crear uno nuevo.",
+    },
+  }
+
+const EMPTY_COPY_ALL: MerchantPickerEmptyCopy = {
+  title: "Sin comercios u orígenes",
+  description: "Todavía no hay comercios ni orígenes guardados.",
+}
+
+function emptyCopyFor(kind?: FinanceMerchantKind): MerchantPickerEmptyCopy {
+  if (!kind) {
+    return EMPTY_COPY_ALL
+  }
+  return EMPTY_COPY_BY_KIND[kind]
 }
 
 export function MerchantPickerResults({
@@ -74,7 +85,7 @@ export function MerchantPickerResults({
   onSelect,
 }: MerchantPickerResultsProps) {
   const EmptyIcon = kind === "ORIGIN" ? HandCoinsIcon : StoreIcon
-  const empty = EMPTY_COPY[kind ?? "ALL"]
+  const empty = emptyCopyFor(kind)
   return (
     <>
       {isError ? (

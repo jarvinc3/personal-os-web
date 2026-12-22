@@ -40,14 +40,39 @@ type MerchantPickerSheetProps = {
   selectedId?: string | null
   onSelect: (merchant: FinanceMerchant) => void
   /** Fila opcional para volver a «todos». */
-  noneLabel?: string
-  onSelectNone?: () => void
+  none?: { label: string; onSelect: () => void }
 }
 
-const TITLES: Record<FinanceMerchantKind | "ALL", string> = {
-  MERCHANT: "Elegir comercio",
-  ORIGIN: "Elegir origen",
-  ALL: "Elegir comercio u origen",
+type MerchantPickerCopy = {
+  title: string
+  description: string
+  searchLabel: string
+}
+
+const COPY_BY_KIND: Record<FinanceMerchantKind, MerchantPickerCopy> = {
+  MERCHANT: {
+    title: "Elegir comercio",
+    description: "Elige uno existente o escribe uno nuevo.",
+    searchLabel: "Buscar comercio",
+  },
+  ORIGIN: {
+    title: "Elegir origen",
+    description: "Elige uno existente o escribe uno nuevo.",
+    searchLabel: "Buscar origen",
+  },
+}
+
+const COPY_ALL: MerchantPickerCopy = {
+  title: "Elegir comercio u origen",
+  description: "Elige un comercio u origen existente.",
+  searchLabel: "Buscar comercio u origen",
+}
+
+function copyFor(kind?: FinanceMerchantKind): MerchantPickerCopy {
+  if (!kind) {
+    return COPY_ALL
+  }
+  return COPY_BY_KIND[kind]
 }
 
 function MerchantNoneRow({
@@ -79,8 +104,7 @@ export function MerchantPickerSheet({
   display,
   selectedId = null,
   onSelect,
-  noneLabel,
-  onSelectNone,
+  none,
 }: MerchantPickerSheetProps) {
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
@@ -111,28 +135,17 @@ export function MerchantPickerSheet({
     (merchant) => !kind || merchant.kind === undefined || merchant.kind === kind
   )
   const isLoading = listQuery.isPending && !listQuery.data
+  const copy = copyFor(kind)
 
   function choose(merchant: FinanceMerchant) {
     onSelect(merchant)
     onOpenChange(false)
   }
 
-  function chooseNone() {
-    onSelectNone?.()
-    onOpenChange(false)
-  }
-
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title={TITLES[kind ?? "ALL"]}
-          description={
-            kind
-              ? "Elige uno existente o escribe uno nuevo."
-              : "Elige un comercio u origen existente."
-          }
-        />
+        <SheetHeader title={copy.title} description={copy.description} />
         <SheetBody>
           <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
             <Field className="gap-0.5">
@@ -145,20 +158,20 @@ export function MerchantPickerSheet({
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Buscar"
-                  aria-label={
-                    kind === "MERCHANT"
-                      ? "Buscar comercio"
-                      : kind === "ORIGIN"
-                        ? "Buscar origen"
-                        : "Buscar comercio u origen"
-                  }
+                  aria-label={copy.searchLabel}
                   autoComplete="off"
                 />
               </InputGroup>
             </Field>
           </div>
-          {noneLabel && onSelectNone ? (
-            <MerchantNoneRow label={noneLabel} onSelect={chooseNone} />
+          {none ? (
+            <MerchantNoneRow
+              label={none.label}
+              onSelect={() => {
+                none.onSelect()
+                onOpenChange(false)
+              }}
+            />
           ) : null}
           <MerchantPickerResults
             kind={kind}
