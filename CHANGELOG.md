@@ -2,6 +2,22 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.10] - 2026-12-21
+
+### Agregado
+
+- En Movimientos, la lupa abre una paleta de búsqueda modal con input enfocado, una sola X para limpiar, ayuda inicial, carga con skeleton, resultados con la fila canónica de movimiento, vacío con opción de limpiar, error con reintento y selección con clic o teclado que navega al detalle. Usa el componente `Command` de shadcn adaptado a Base UI y suma la dependencia `cmdk`.
+
+### Cambiado
+
+- En el drawer de filtros de Movimientos, Categoría, Comercio u origen y Cuenta o tarjeta dejan de ser selects inline y se eligen en el drawer de su entidad, anidado sobre el filtro y conservando el borrador; se elimina el campo Buscar comercio inline. Tipo y Estado mantienen su select con icono líder y cada opción del desplegable lleva su icono representativo.
+- `SelectTrigger` exige `icon` en TypeScript en todos los usos del repo y se quitan los iconos manuales duplicados dentro de los disparadores. La regla de que Categoría, Comercio/Origen, Cuenta/Tarjeta y los catálogos largos se eligen en su drawer de entidad, también en filtros, queda explícita en `AGENTS.md`, `.cursor/rules` y `docs/architecture/ui-components.md`.
+- Se agrega la ficha de `Command` a la galería de componentes de Apariencia.
+
+### Corregido
+
+- En la búsqueda de Movimientos, el campo de búsqueda ya no muestra dos X: usa un input de texto y un solo botón para limpiar el contenido.
+
 ## [0.135.9] - 2026-12-21
 
 ### Cambiado

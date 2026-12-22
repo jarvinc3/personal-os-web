@@ -6,7 +6,9 @@ alwaysApply: false
 
 # Campos de selección
 
-En cualquier vista, un valor que sale de una lista larga o de un catálogo (categoría, cuenta o tarjeta, moneda, institución, país) no se elige en un `Select` inline: se abre una hoja de selección desde una fila disparadora.
+En cualquier vista, un valor que sale de una lista larga o de un catálogo (categoría, comercio u origen, cuenta o tarjeta, moneda, institución, país) no se elige en un `Select` inline: se abre una hoja de selección desde una fila disparadora. Esto rige también en los filtros: Categoría, Comercio/Origen y Cuenta/Tarjeta abren su drawer de entidad (`CategoryPickerSheet`, `MerchantPickerSheet`, `DestinationPickerSheet`) desde un disparador canónico (`CategoryTrigger`, `MerchantCard` compacta, `DestinationTrigger`); el `Select` solo se usa para listas cortas y cerradas como Tipo o Estado, con icono líder obligatorio y icono en cada opción cuando el filtro lo pide.
+
+Un picker abierto desde una hoja (un formulario o los filtros) se anida con `usePicker` y `?picker=` para no cerrar la hoja padre y conservar su borrador. El encabezado de cada picker indica propósito y acción («Elegir categoría», «Elegir comercio u origen», «Seleccionar institución»); en un flujo guiado, indica también el paso.
 
 - La fila muestra el valor elegido (icono y nombre) y abre la hoja al tocarla. Sin valor: "Sin categoría", "Elige origen", "Elegir fecha".
 - La hoja va después del contenido, con `open` y `onOpenChange`. Al elegir, escribe el valor y cierra.

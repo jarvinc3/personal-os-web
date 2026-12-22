@@ -55,11 +55,18 @@ export function FilterSelect({
         <SelectContent alignItemWithTrigger={false} side="bottom">
           <SelectGroup>
             <SelectLabel>{label}</SelectLabel>
-            {options.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
+            {options.map((option) => {
+              const OptionIcon = option.icon
+              return (
+                <SelectItem key={option.value} value={option.value}>
+                  <OptionIcon
+                    className="size-4 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  {option.label}
+                </SelectItem>
+              )
+            })}
           </SelectGroup>
         </SelectContent>
       </Select>

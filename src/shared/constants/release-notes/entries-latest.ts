@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.10",
+    highlights: [
+      "En Movimientos, la lupa abre una paleta de búsqueda con resultados, carga, vacío y reintento; puedes moverte con el teclado y elegir un movimiento para abrir su detalle.",
+      "En los filtros de Movimientos, Categoría, Comercio u origen y Cuenta o tarjeta se eligen en su propio drawer, sin selects largos en el formulario, y Tipo y Estado muestran su icono.",
+      "El campo de búsqueda de Movimientos tiene una sola X para limpiar el texto.",
+    ],
+  },
+  {
     version: "0.135.9",
     highlights: [
       "En Movimientos las tarjetas quedan más compactas y el icono queda más cerca del texto.",
@@ -287,12 +295,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Las gráficas se sienten más pulidas: el resaltado vuelve suave al salir, el tooltip queda donde tocás en el móvil, se lee bien en claro y oscuro y cambiar los datos de la galería ya no reinicia la animación.",
       "El anillo de patrimonio ya no se desarma al cambiar de moneda, y las barras y líneas ajustan su escala sin salirse de su espacio.",
-    ],
-  },
-  {
-    version: "0.118.0",
-    highlights: [
-      "Las gráficas siguen al puntero: el tooltip viaja con el cursor y se fija con un toque, el resto del gráfico se atenúa y el elemento que mirás crece. También entran en cascada cuando cambiás los datos o repetís la animación en Apariencia.",
     ],
   },
 ]

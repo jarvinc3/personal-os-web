@@ -1,36 +1,51 @@
 "use client"
 
-import { LandmarkIcon, WalletIcon } from "lucide-react"
+import { WalletIcon } from "lucide-react"
 
+import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { TransactionFilterDraft } from "@/src/modules/finance/shared/lib/ledger/transactions/transaction-filters"
+import type {
+  FinanceAccount,
+  FinanceCard,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { FieldError } from "@/src/shared/components/ui/field"
+import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 
 import { AmountField } from "./amount-field"
-import { FilterSelect } from "./filter-select"
-import type { FilterOption } from "./filter-options"
 
 export function TransactionFilterAmountFields({
   draft,
-  instrumentOptions,
+  accounts,
+  cards,
+  display,
   error,
+  onOpenDestination,
   onPatch,
 }: {
   draft: TransactionFilterDraft
-  instrumentOptions: readonly FilterOption[]
+  accounts: readonly FinanceAccount[]
+  cards: readonly FinanceCard[]
+  display: FinanceMoneyDisplay
   error: string | null
+  onOpenDestination: () => void
   onPatch: (patch: Partial<TransactionFilterDraft>) => void
 }) {
   return (
     <SummarySection title="Cuenta y monto" icon={WalletIcon}>
-      <FilterSelect
-        id="transaction-filter-instrument"
-        label="Cuenta o tarjeta"
-        icon={LandmarkIcon}
-        value={draft.instrument}
-        options={instrumentOptions}
-        onChange={(instrument) => onPatch({ instrument })}
-      />
+      <Field className="gap-1">
+        <FieldLabel className="text-sm text-muted-foreground">
+          Cuenta o tarjeta
+        </FieldLabel>
+        <DestinationTrigger
+          destination={draft.instrument}
+          accounts={[...accounts]}
+          cards={[...cards]}
+          display={display}
+          placeholder="Todas las cuentas y tarjetas"
+          onClick={onOpenDestination}
+        />
+      </Field>
       <div className="grid gap-3 sm:grid-cols-2">
         <AmountField
           id="transaction-filter-amount-min"

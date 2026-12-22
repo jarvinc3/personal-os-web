@@ -9,7 +9,7 @@ export const selectDoc: GalleryComponentMeta = {
   whenToUse:
     "Una lista corta y conocida donde el usuario ve todas las opciones de un vistazo.",
   whenNotToUse:
-    "Un catálogo largo: se elige en una hoja desde una fila disparadora.",
+    "Un catálogo largo o una entidad (Categoría, Comercio/Origen, Cuenta/Tarjeta): se elige en el drawer de su entidad, también en filtros.",
   importPath: "@/src/shared/components/ui/select",
   snippet: `import {
   Select,
@@ -73,7 +73,8 @@ export const selectDoc: GalleryComponentMeta = {
     {
       name: "icon (trigger)",
       type: "LucideIcon",
-      description: "Icono líder del dato dentro del SelectTrigger.",
+      description:
+        "Icono líder obligatorio del dato dentro del SelectTrigger; en filtros, cada opción puede llevar el suyo.",
     },
     {
       name: "disabled",

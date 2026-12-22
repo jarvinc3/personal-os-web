@@ -38,6 +38,8 @@ export async function installTestDom(): Promise<TestDom> {
   window.ResizeObserver = TestResizeObserver as unknown as typeof ResizeObserver
   window.IntersectionObserver =
     TestIntersectionObserver as unknown as typeof IntersectionObserver
+  globalThis.ResizeObserver = window.ResizeObserver
+  globalThis.IntersectionObserver = window.IntersectionObserver
   Object.defineProperty(window, "innerWidth", {
     configurable: true,
     value: 390,

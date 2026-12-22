@@ -8,7 +8,7 @@ import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet
 import { TransactionsListBody } from "@/src/modules/finance/transactions/components/transactions-list/body/transactions-list-body"
 import { TransactionsActionOverlays } from "@/src/modules/finance/transactions/components/transactions-list/row-actions/transactions-action-overlays"
 import { TransactionFilterSheet } from "@/src/modules/finance/transactions/components/transactions-list/transaction-filter-sheet"
-import { TransactionSearchSheet } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search-sheet"
+import { TransactionSearchCommand } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search/transaction-search-command"
 import { TransactionsChrome } from "@/src/modules/finance/transactions/components/transactions-list/transactions-chrome"
 import { TransactionsSelectionLayer } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-layer"
 import { transactionSelectionActions } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-bar"
@@ -116,13 +116,14 @@ export function FinanceTransactionsList({
 
       <TransactionsActionOverlays rowActions={rowActions} display={display} />
 
-      <TransactionSearchSheet
+      <TransactionSearchCommand
         open={searchSheet.open}
         onOpenChange={searchSheet.setOpen}
         enabled={enabled}
         display={display}
         categories={categories}
         rowActions={rowActions}
+        closeOnSelect={false}
         onSelect={(id) => router.replace(APP_ROUTES.app.financeTransaction(id))}
       />
 
@@ -134,6 +135,7 @@ export function FinanceTransactionsList({
         accounts={accounts}
         cards={cards}
         categories={categories}
+        display={display}
         onApply={setFilters}
       />
     </div>

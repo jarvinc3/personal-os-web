@@ -91,8 +91,10 @@ export function ReconciliationLinesSection({
                 }
                 items={RECONCILIATION_KIND_ITEMS}
               >
-                <SelectTrigger className="relative w-full cursor-pointer pl-9">
-                  <TagsIcon className="pointer-events-none absolute left-3 size-4.5 text-muted-foreground" />
+                <SelectTrigger
+                  icon={TagsIcon}
+                  className="w-full cursor-pointer"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.2",
+    highlights: [
+      "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
+      "La hoja de zona horaria llena la pantalla y deja a la vista la zona que ya tienes.",
+      "El color propio se elige con un círculo limpio en vez de un cuadro.",
+      "El comparativo de gastos del mes ya no muestra -100 % cuando el mes todavía no lleva gastos.",
+    ],
+  },
+  {
     version: "0.100.1",
     highlights: [
       "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
@@ -281,19 +290,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.47.8",
     highlights: [
       "Cuando ya conciliaste todos los productos del mes, el aviso de productos sin conciliar deja de aparecer.",
-    ],
-  },
-  {
-    version: "0.47.7",
-    highlights: [
-      "El aviso de productos sin conciliar cuenta lo mismo que muestra, resume los que sobran con «+N más» y te lleva a conciliar el producto con un toque.",
-      "Al crear un presupuesto ya no aparece una categoría elegida: la eliges tú, y si escribes una que no existe puedes crearla desde el mismo selector.",
-    ],
-  },
-  {
-    version: "0.47.6",
-    highlights: [
-      "Sin cambios visibles: ajustes internos en el formulario de movimientos y en el reparto de conciliación para que sea más fácil mantenerlos.",
     ],
   },
 ]

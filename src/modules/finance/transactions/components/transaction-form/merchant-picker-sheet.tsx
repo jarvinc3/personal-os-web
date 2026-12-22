@@ -1,11 +1,17 @@
 "use client"
 
-import { SearchIcon } from "lucide-react"
+import { SearchIcon, StoreIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Field } from "@/src/shared/components/ui/field"
+import {
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import {
   InputGroup,
   InputGroupAddon,
@@ -28,16 +34,68 @@ import { MerchantPickerResults } from "@/src/modules/finance/transactions/compon
 type MerchantPickerSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  kind: FinanceMerchantKind
+  /** Sin tipo, lista comercios y orígenes juntos. */
+  kind?: FinanceMerchantKind
   display: FinanceMoneyDisplay
   selectedId?: string | null
   onSelect: (merchant: FinanceMerchant) => void
+  /** Fila opcional para volver a «todos». */
+  none?: { label: string; onSelect: () => void }
 }
 
-const TITLES = {
-  MERCHANT: "Elegir comercio",
-  ORIGIN: "Elegir origen",
-} satisfies Record<FinanceMerchantKind, string>
+type MerchantPickerCopy = {
+  title: string
+  description: string
+  searchLabel: string
+}
+
+const COPY_BY_KIND: Record<FinanceMerchantKind, MerchantPickerCopy> = {
+  MERCHANT: {
+    title: "Elegir comercio",
+    description: "Elige uno existente o escribe uno nuevo.",
+    searchLabel: "Buscar comercio",
+  },
+  ORIGIN: {
+    title: "Elegir origen",
+    description: "Elige uno existente o escribe uno nuevo.",
+    searchLabel: "Buscar origen",
+  },
+}
+
+const COPY_ALL: MerchantPickerCopy = {
+  title: "Elegir comercio u origen",
+  description: "Elige un comercio u origen existente.",
+  searchLabel: "Buscar comercio u origen",
+}
+
+function copyFor(kind?: FinanceMerchantKind): MerchantPickerCopy {
+  if (!kind) {
+    return COPY_ALL
+  }
+  return COPY_BY_KIND[kind]
+}
+
+function MerchantNoneRow({
+  label,
+  onSelect,
+}: {
+  label: string
+  onSelect: () => void
+}) {
+  return (
+    <Item
+      render={<button type="button" onClick={onSelect} />}
+      className="gap-3 bg-card px-3 py-3"
+    >
+      <ItemMedia className="text-muted-foreground">
+        <StoreIcon className="size-4" aria-hidden />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">{label}</ItemTitle>
+      </ItemContent>
+    </Item>
+  )
+}
 
 export function MerchantPickerSheet({
   open,
@@ -46,6 +104,7 @@ export function MerchantPickerSheet({
   display,
   selectedId = null,
   onSelect,
+  none,
 }: MerchantPickerSheetProps) {
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
@@ -68,14 +127,15 @@ export function MerchantPickerSheet({
   }, [open])
 
   const listQuery = useMerchants(open, {
-    kind,
+    ...(kind ? { kind } : {}),
     search: debouncedSearch.trim() || undefined,
   })
   const categories = useCategories(open).data ?? []
   const items = infiniteListItems(listQuery.data).filter(
-    (merchant) => merchant.kind === undefined || merchant.kind === kind
+    (merchant) => !kind || merchant.kind === undefined || merchant.kind === kind
   )
   const isLoading = listQuery.isPending && !listQuery.data
+  const copy = copyFor(kind)
 
   function choose(merchant: FinanceMerchant) {
     onSelect(merchant)
@@ -85,10 +145,7 @@ export function MerchantPickerSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title={TITLES[kind]}
-          description="Elige uno existente o escribe uno nuevo."
-        />
+        <SheetHeader title={copy.title} description={copy.description} />
         <SheetBody>
           <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
             <Field className="gap-0.5">
@@ -101,14 +158,21 @@ export function MerchantPickerSheet({
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Buscar"
-                  aria-label={
-                    kind === "MERCHANT" ? "Buscar comercio" : "Buscar origen"
-                  }
+                  aria-label={copy.searchLabel}
                   autoComplete="off"
                 />
               </InputGroup>
             </Field>
           </div>
+          {none ? (
+            <MerchantNoneRow
+              label={none.label}
+              onSelect={() => {
+                none.onSelect()
+                onOpenChange(false)
+              }}
+            />
+          ) : null}
           <MerchantPickerResults
             kind={kind}
             items={items}

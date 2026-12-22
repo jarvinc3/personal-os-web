@@ -32,7 +32,8 @@ type CategoryPickerSheetBaseProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   categories: FinanceCategory[]
-  categoryType: FinanceCategoryType
+  /** Si no se indica, lista categorías de gasto e ingreso. */
+  categoryType?: FinanceCategoryType
   /** Lists only root categories. Used to pick a parent category. */
   onlyParents?: boolean
   /** Hides these ids. Used to exclude the category being edited. */
@@ -57,6 +58,15 @@ type CategoryPickerSheetMultipleProps = CategoryPickerSheetBaseProps & {
 export type CategoryPickerSheetProps =
   CategoryPickerSheetSingleProps | CategoryPickerSheetMultipleProps
 
+function categoriesForType(
+  categories: FinanceCategory[],
+  categoryType: FinanceCategoryType | undefined
+): FinanceCategory[] {
+  return categoryType
+    ? filterCategoriesByType(categories, categoryType)
+    : categories
+}
+
 export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   const {
     open,
@@ -70,16 +80,18 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   } = props
   const [search, setSearch] = useState("")
   const [manualOpen, setManualOpen] = useState<Record<string, boolean>>({})
+  const typedCategories = useMemo(
+    () => categoriesForType(categories, categoryType),
+    [categories, categoryType]
+  )
   const groups = useMemo(() => {
     const excluded = new Set(excludeIds)
-    const typed = filterCategoriesByType(categories, categoryType).filter(
-      (item) => !excluded.has(item.id)
-    )
+    const typed = typedCategories.filter((item) => !excluded.has(item.id))
     const pool = onlyParents
       ? typed.filter((item) => item.parentId == null)
       : typed
     return groupCategoriesByParent(sortCategoriesNewestFirst(pool))
-  }, [categories, categoryType, onlyParents, excludeIds])
+  }, [typedCategories, onlyParents, excludeIds])
   const hits = useMemo(
     () => searchCategoryGroups(groups, search),
     [groups, search]
@@ -88,7 +100,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   const typedName = search.trim()
   const exactMatch =
     typedName.length > 0 &&
-    filterCategoriesByType(categories, categoryType).some(
+    typedCategories.some(
       (item) => foldSearchText(item.name) === foldSearchText(typedName)
     )
   const canCreate = Boolean(onCreate) && typedName.length > 0 && !exactMatch
@@ -138,7 +150,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader title="Categoría" />
+        <SheetHeader title="Elegir categoría" />
         <SheetBody>
           <CategoryPickerSearch search={search} onSearchChange={setSearch} />
 

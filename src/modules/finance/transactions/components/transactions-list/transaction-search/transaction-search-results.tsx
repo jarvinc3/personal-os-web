@@ -1,6 +1,6 @@
 "use client"
 
-import { SearchIcon, XIcon } from "lucide-react"
+import { EraserIcon, SearchIcon } from "lucide-react"
 
 import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -12,6 +12,7 @@ import type { TransactionRowActions } from "@/src/modules/finance/transactions/h
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { Button } from "@/src/shared/components/ui/button"
+import { CommandGroup, CommandItem } from "@/src/shared/components/ui/command"
 import {
   Empty,
   EmptyContent,
@@ -58,7 +59,7 @@ export function TransactionSearchResults({
 
   if (panel.isDebouncing || panel.resultsQuery.isPending) {
     return (
-      <div className="flex flex-col gap-2" aria-hidden>
+      <div className="flex flex-col gap-2 p-1" aria-hidden>
         {Array.from({ length: 3 }, (_, index) => (
           <Skeleton key={index} className="h-12 w-full rounded-xl" />
         ))}
@@ -85,7 +86,7 @@ export function TransactionSearchResults({
             variant="outline"
             onClick={panel.clearSearch}
           >
-            <XIcon />
+            <EraserIcon />
             Limpiar búsqueda
           </Button>
         </EmptyContent>
@@ -94,18 +95,13 @@ export function TransactionSearchResults({
   }
 
   return (
-    <div
-      id={panel.listId}
-      role="listbox"
-      aria-label="Resultados de búsqueda"
-      className="flex flex-col gap-2"
-    >
+    <CommandGroup heading="Resultados">
       {panel.items.map((transaction) => (
-        <div
+        <CommandItem
           key={transaction.id}
-          role="option"
-          aria-selected={false}
-          className="shrink-0"
+          value={transaction.id}
+          onSelect={() => onSelect(transaction.id)}
+          className="shrink-0 p-0 [&>svg]:hidden"
         >
           <RowActionSurface
             actions={recordOptionsToRowActions(
@@ -116,11 +112,11 @@ export function TransactionSearchResults({
               transaction={transaction}
               categories={categories}
               display={display}
-              onPress={() => onSelect(transaction.id)}
+              showChevron
             />
           </RowActionSurface>
-        </div>
+        </CommandItem>
       ))}
-    </div>
+    </CommandGroup>
   )
 }
