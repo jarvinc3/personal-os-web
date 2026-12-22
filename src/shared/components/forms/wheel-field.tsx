@@ -32,21 +32,25 @@ type WheelFieldProps = {
   children: ReactNode
 }
 
-function wheelRowClassName(stackAsideOnMobile: boolean): string {
-  return cn(
-    "flex w-full gap-2",
-    stackAsideOnMobile ? "flex-col sm:flex-row sm:items-center" : "items-center"
-  )
+type WheelFieldLayout = {
+  rowClassName: string
+  triggerClassName: string
+  asideClassName: string
 }
 
-function wheelAsideClassName(stackAsideOnMobile: boolean): string {
-  return cn(
-    stackAsideOnMobile ? "w-full sm:w-auto sm:shrink-0" : "w-auto shrink-0"
-  )
-}
-
-function wheelTriggerClassName(stackAsideOnMobile: boolean): string {
-  return stackAsideOnMobile ? "w-full sm:w-auto sm:flex-1" : "flex-1"
+function wheelFieldLayout(stackAsideOnMobile: boolean): WheelFieldLayout {
+  if (stackAsideOnMobile) {
+    return {
+      rowClassName: "flex w-full flex-col gap-2 sm:flex-row sm:items-center",
+      triggerClassName: "w-full sm:w-auto sm:flex-1",
+      asideClassName: "w-full sm:w-auto sm:shrink-0",
+    }
+  }
+  return {
+    rowClassName: "flex w-full items-center gap-2",
+    triggerClassName: "flex-1",
+    asideClassName: "w-auto shrink-0",
+  }
 }
 
 /**
@@ -66,6 +70,7 @@ export function WheelField({
   children,
 }: WheelFieldProps) {
   const [open, setOpen] = useState(defaultOpen)
+  const layout = wheelFieldLayout(stackAsideOnMobile)
 
   function close() {
     setOpen(false)
@@ -88,12 +93,12 @@ export function WheelField({
         onOpenChange={setOpen}
         disabled={disabled}
       >
-        <div className={wheelRowClassName(stackAsideOnMobile)}>
+        <div className={layout.rowClassName}>
           <CollapsibleTrigger
             disabled={disabled}
             className={cn(
               "flex h-11 min-w-0 items-center gap-3 rounded-xl border border-border bg-card px-3 text-left",
-              wheelTriggerClassName(stackAsideOnMobile),
+              layout.triggerClassName,
               PRESSABLE_CLASS,
               disabled && "opacity-50"
             )}
@@ -113,11 +118,7 @@ export function WheelField({
               aria-hidden
             />
           </CollapsibleTrigger>
-          {aside ? (
-            <div className={wheelAsideClassName(stackAsideOnMobile)}>
-              {aside}
-            </div>
-          ) : null}
+          {aside ? <div className={layout.asideClassName}>{aside}</div> : null}
         </div>
         <CollapsibleContent className="w-full pt-3">
           {children}
