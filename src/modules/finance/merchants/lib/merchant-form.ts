@@ -18,11 +18,6 @@ export const merchantSchema = z.object({
 
 export type MerchantFormValues = z.infer<typeof merchantSchema>
 
-export const CATEGORY_TYPE_OPTIONS = [
-  { value: "EXPENSE" as const, label: "Gasto" },
-  { value: "INCOME" as const, label: "Ingreso" },
-]
-
 export function formValuesFrom(
   merchant: FinanceMerchant | null
 ): MerchantFormValues {
@@ -39,12 +34,4 @@ export function defaultCategoryTypeForMerchantKind(
   kind: FinanceMerchantKind
 ): FinanceCategoryType {
   return kind === "ORIGIN" ? "INCOME" : "EXPENSE"
-}
-
-export function categoryTypeFrom(
-  pickedType: FinanceCategoryType | null,
-  selectedType: FinanceCategoryType | undefined,
-  fallback: FinanceCategoryType = "EXPENSE"
-): FinanceCategoryType {
-  return pickedType ?? selectedType ?? fallback
 }

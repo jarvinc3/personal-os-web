@@ -20,6 +20,105 @@ import type { MerchantFormValues } from "@/src/modules/finance/merchants/lib/mer
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 
+function merchantBody(values: MerchantFormValues) {
+  return {
+    categoryId: values.categoryId === CATALOG_NONE ? null : values.categoryId,
+    aliases: values.aliases,
+    ...(values.domain === undefined ? {} : { domain: values.domain }),
+  }
+}
+
+async function uploadCreatedLogo({
+  merchantId,
+  file,
+  kind,
+  logoMutation,
+}: {
+  merchantId: string
+  file: File
+  kind: FinanceMerchantKind
+  logoMutation: ReturnType<typeof useUploadMerchantLogo>
+}): Promise<FinanceMerchant | null> {
+  try {
+    return await logoMutation.mutateAsync({ id: merchantId, file })
+  } catch (error) {
+    appToast.error({
+      text1:
+        kind === "ORIGIN"
+          ? "El origen se creó, pero no se pudo subir el logo"
+          : "El comercio se creó, pero no se pudo subir el logo",
+      text2: financeErrorMessage(error),
+    })
+    return null
+  }
+}
+
+type MerchantMutations = {
+  createMutation: ReturnType<typeof useCreateMerchant>
+  updateMutation: ReturnType<typeof useUpdateMerchant>
+  deleteLogoMutation: ReturnType<typeof useDeleteMerchantLogo>
+  logoMutation: ReturnType<typeof useUploadMerchantLogo>
+}
+
+async function submitMerchantValues({
+  values,
+  isCreate,
+  kind,
+  merchant,
+  pendingLogoFile,
+  onCreated,
+  mutations,
+}: {
+  values: MerchantFormValues
+  isCreate: boolean
+  kind: FinanceMerchantKind
+  merchant: FinanceMerchant | null
+  pendingLogoFile: File | null
+  onCreated?: (merchant: FinanceMerchant) => void
+  mutations: MerchantMutations
+}): Promise<void> {
+  const { createMutation, updateMutation, deleteLogoMutation, logoMutation } =
+    mutations
+  const body = merchantBody(values)
+  if (isCreate) {
+    const created = await createMutation.mutateAsync({
+      name: values.name.trim(),
+      ...body,
+      kind,
+    })
+    appToast.success({
+      text1: kind === "ORIGIN" ? "Origen creado" : "Comercio creado",
+    })
+    let result = created
+    if (pendingLogoFile) {
+      const withLogo = await uploadCreatedLogo({
+        merchantId: created.id,
+        file: pendingLogoFile,
+        kind,
+        logoMutation,
+      })
+      if (withLogo) {
+        result = withLogo
+      }
+    }
+    onCreated?.(result)
+    return
+  }
+  if (!merchant) {
+    return
+  }
+  await updateMutation.mutateAsync({
+    id: merchant.id,
+    body: { name: values.name.trim(), ...body },
+  })
+  if (values.removeLogo) {
+    await deleteLogoMutation.mutateAsync(merchant.id)
+  }
+  appToast.success({
+    text1: kind === "ORIGIN" ? "Origen actualizado" : "Comercio actualizado",
+  })
+}
+
 export function useMerchantEditActions({
   merchant,
   isCreate,
@@ -29,6 +128,8 @@ export function useMerchantEditActions({
   handleSubmit,
   setValue,
   setConflictMerchantId,
+  pendingLogoFile = null,
+  onLogoUploaded,
 }: {
   merchant: FinanceMerchant | null
   isCreate: boolean
@@ -38,16 +139,20 @@ export function useMerchantEditActions({
   handleSubmit: UseFormHandleSubmit<MerchantFormValues>
   setValue: UseFormSetValue<MerchantFormValues>
   setConflictMerchantId: (id: string | null) => void
+  /** Logo elegido en el alta: se sube al comercio recién creado. */
+  pendingLogoFile?: File | null
+  onLogoUploaded?: (file: File | null) => void
 }) {
   const updateMutation = useUpdateMerchant()
   const createMutation = useCreateMerchant()
   const logoMutation = useUploadMerchantLogo()
   const deleteLogoMutation = useDeleteMerchantLogo()
-  // La subida del logo no bloquea la hoja: el propio campo muestra su avance.
+  // La subida del logo en edición no bloquea la hoja: el campo muestra su avance.
   const isPending =
     createMutation.isPending ||
     updateMutation.isPending ||
-    deleteLogoMutation.isPending
+    deleteLogoMutation.isPending ||
+    (isCreate && logoMutation.isPending)
   const submitForm = useMemo(
     () => createSheetSubmit(handleSubmit),
     [handleSubmit]
@@ -55,35 +160,21 @@ export function useMerchantEditActions({
 
   const onSubmit = submitForm(async (values: MerchantFormValues) => {
     setConflictMerchantId(null)
-    const body = {
-      categoryId: values.categoryId === CATALOG_NONE ? null : values.categoryId,
-      aliases: values.aliases,
-      ...(values.domain === undefined ? {} : { domain: values.domain }),
-    }
     try {
-      if (isCreate) {
-        const created = await createMutation.mutateAsync({
-          name: values.name.trim(),
-          ...body,
-          kind,
-        })
-        appToast.success({
-          text1: kind === "ORIGIN" ? "Origen creado" : "Comercio creado",
-        })
-        onCreated?.(created)
-      } else {
-        if (!merchant) {
-          return
-        }
-        await updateMutation.mutateAsync({
-          id: merchant.id,
-          body: { name: values.name.trim(), ...body },
-        })
-        if (values.removeLogo) {
-          await deleteLogoMutation.mutateAsync(merchant.id)
-        }
-        appToast.success({ text1: "Comercio actualizado" })
-      }
+      await submitMerchantValues({
+        values,
+        isCreate,
+        kind,
+        merchant,
+        pendingLogoFile,
+        onCreated,
+        mutations: {
+          createMutation,
+          updateMutation,
+          deleteLogoMutation,
+          logoMutation,
+        },
+      })
       onOpenChange(false)
     } catch (error) {
       const existingId = merchantIdFromConflict(error)
@@ -120,6 +211,7 @@ export function useMerchantEditActions({
       await logoMutation.mutateAsync({ id: merchant.id, file })
       setValue("removeLogo", false)
       setValue("domain", undefined)
+      onLogoUploaded?.(file)
     } catch (error) {
       throw new Error(financeErrorMessage(error), { cause: error })
     }

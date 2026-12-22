@@ -17,6 +17,7 @@ import {
   type FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
+import { transactionStatusMark } from "@/src/modules/finance/transactions/components/transaction-form/transaction-status-mark"
 import {
   transactionDetailToneToken,
   transactionTypeLabel,
@@ -170,6 +171,8 @@ export function TransactionDetailHeader({
   const title = movementTitle(tx, isTransfer)
   const typeLabel = transactionTypeLabel(tx.type)
   const toneToken = transactionDetailToneToken(tx)
+  const statusMark = transactionStatusMark(tx.status)
+  const StatusIcon = statusMark.icon
 
   return (
     <div
@@ -198,7 +201,17 @@ export function TransactionDetailHeader({
           </p>
           <p className="truncate text-xs text-white/80">{typeLabel}</p>
         </div>
-        <Badge variant="tinted">
+        <Badge
+          variant="ghost"
+          data-status={tx.status}
+          className="gap-1 border hover:bg-transparent"
+          style={{
+            borderColor: `color-mix(in srgb, ${statusMark.token} 75%, white)`,
+            backgroundColor: `color-mix(in srgb, ${statusMark.token} 32%, rgb(0 0 0 / 0.55))`,
+            color: `color-mix(in srgb, ${statusMark.token} 45%, white)`,
+          }}
+        >
+          <StatusIcon className="size-3 shrink-0" aria-hidden />
           {FINANCE_TRANSACTION_STATUS_LABEL[tx.status]}
         </Badge>
       </div>

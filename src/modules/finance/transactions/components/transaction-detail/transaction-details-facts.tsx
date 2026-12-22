@@ -60,13 +60,23 @@ function ProductFieldValue({
   return <span className="text-sm font-medium">{product.name}</span>
 }
 
+const CATEGORY_CARD_CLASS =
+  "rounded-2xl border border-border bg-muted/60 shadow-xs"
+
 function CategoryFieldValue({
   category,
 }: {
   category: FinanceCategory | null
 }) {
   if (!category) {
-    return <CategoryCard name="Sin categoría" icon={null} isSystem={false} />
+    return (
+      <CategoryCard
+        name="Sin categoría"
+        icon={null}
+        isSystem={false}
+        className={CATEGORY_CARD_CLASS}
+      />
+    )
   }
   return (
     <CategoryCard
@@ -74,6 +84,7 @@ function CategoryFieldValue({
       icon={category.icon}
       color={category.color}
       isSystem={category.isSystem}
+      className={CATEGORY_CARD_CLASS}
     />
   )
 }

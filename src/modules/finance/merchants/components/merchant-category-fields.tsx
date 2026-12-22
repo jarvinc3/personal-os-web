@@ -1,35 +1,18 @@
 "use client"
 
-import { CircleCheckIcon } from "lucide-react"
-import type { FieldErrors, UseFormSetValue } from "react-hook-form"
+import { CircleCheckIcon, TagIcon } from "lucide-react"
+import type { FieldErrors } from "react-hook-form"
 
 import { CategoryTrigger } from "@/src/modules/finance/shared/components/pickers/category-trigger"
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@/src/shared/components/ui/toggle-group"
-import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
-import type {
-  FinanceCategory,
-  FinanceCategoryType,
-} from "@/src/modules/finance/shared/types/entities.types"
+import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
 import type { MerchantFormValues } from "@/src/modules/finance/merchants/lib/merchant-form"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Badge } from "@/src/shared/components/ui/badge"
 import { Button } from "@/src/shared/components/ui/button"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
-import { StoreIcon } from "lucide-react"
-
-const CATEGORY_TYPE_OPTIONS = [
-  { value: "EXPENSE" as const, label: "Gasto" },
-  { value: "INCOME" as const, label: "Ingreso" },
-]
 
 export function MerchantCategoryFields({
   errors,
-  setValue,
-  categoryType,
-  onPickType,
   selectedCategory,
   suggested,
   isPending,
@@ -37,9 +20,6 @@ export function MerchantCategoryFields({
   onConfirmSuggested,
 }: {
   errors: FieldErrors<MerchantFormValues>
-  setValue: UseFormSetValue<MerchantFormValues>
-  categoryType: FinanceCategoryType
-  onPickType: (type: FinanceCategoryType) => void
   selectedCategory: FinanceCategory | null
   suggested: boolean
   isPending: boolean
@@ -47,32 +27,7 @@ export function MerchantCategoryFields({
   onConfirmSuggested: () => void
 }) {
   return (
-    <SummarySection title="Categoría" icon={StoreIcon}>
-      <ToggleGroup
-        value={[categoryType]}
-        onValueChange={(next) => {
-          if (next.length === 0) {
-            return
-          }
-          const nextType = next[0]
-          onPickType(nextType)
-          setValue("categoryId", CATALOG_NONE, { shouldDirty: true })
-        }}
-        variant="outline"
-        size="sm"
-        aria-label="Tipo de categoría"
-      >
-        {CATEGORY_TYPE_OPTIONS.map((option) => (
-          <ToggleGroupItem
-            key={option.value}
-            value={option.value}
-            className="rounded-full"
-          >
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-
+    <SummarySection title="Categoría" icon={TagIcon}>
       <Field className="gap-1">
         <FieldLabel className="flex items-center gap-2 text-sm text-muted-foreground">
           Categoría por defecto
@@ -89,10 +44,11 @@ export function MerchantCategoryFields({
           type="button"
           variant="outline"
           size="sm"
+          className="w-fit"
           disabled={isPending}
           onClick={onConfirmSuggested}
         >
-          <CircleCheckIcon className="size-4 shrink-0" />
+          <CircleCheckIcon className="size-4 shrink-0" aria-hidden />
           Confirmar categoría
         </Button>
       ) : null}

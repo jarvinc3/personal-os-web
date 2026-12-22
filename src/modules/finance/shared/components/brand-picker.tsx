@@ -27,9 +27,14 @@ export type BrandHit = { name: string; domain: string }
 
 type BrandPickerProps = {
   onSelect: (brand: BrandHit) => void
+  /** Copy opcional para el campo de búsqueda; por defecto, la copia de marca. */
+  placeholder?: string
 }
 
-export function BrandPicker({ onSelect }: BrandPickerProps) {
+export function BrandPicker({
+  onSelect,
+  placeholder = "Buscar banco o marca",
+}: BrandPickerProps) {
   const [query, setQuery] = useState("")
   const [results, setResults] = useState<{ q: string; rows: BrandHit[] }>({
     q: "",
@@ -76,8 +81,8 @@ export function BrandPicker({ onSelect }: BrandPickerProps) {
         <InputGroupInput
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Buscar banco o marca"
-          aria-label="Buscar banco o marca"
+          placeholder={placeholder}
+          aria-label={placeholder}
           autoComplete="off"
         />
       </InputGroup>

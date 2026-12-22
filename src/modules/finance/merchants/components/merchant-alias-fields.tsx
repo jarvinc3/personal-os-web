@@ -2,7 +2,7 @@
 
 import { PlusIcon, TagsIcon, XIcon } from "lucide-react"
 
-import { SummarySection } from "@/src/shared/components/data-display/summary"
+import type { FinanceMerchantKind } from "@/src/modules/finance/shared/types/entities.types"
 import { Button } from "@/src/shared/components/ui/button"
 import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import {
@@ -12,26 +12,25 @@ import {
 } from "@/src/shared/components/ui/input-group"
 
 export function MerchantAliasFields({
+  kind = "MERCHANT",
   aliases,
   aliasDraft,
   onAliasDraftChange,
   onAddAlias,
   onRemoveAlias,
 }: {
+  kind?: FinanceMerchantKind
   aliases: string[]
   aliasDraft: string
   onAliasDraftChange: (value: string) => void
   onAddAlias: () => void
   onRemoveAlias: (alias: string) => void
 }) {
+  const isOrigin = kind === "ORIGIN"
+
   return (
-    <SummarySection title="Nombres alternativos" icon={TagsIcon}>
-      {aliases.length === 0 ? (
-        <p className="px-2 text-xs text-muted-foreground">
-          Sin nombres alternativos. Agrega las otras formas en que el banco
-          escribe este comercio.
-        </p>
-      ) : (
+    <div className="flex flex-col gap-2">
+      {aliases.length > 0 ? (
         <div className="flex flex-wrap gap-2 px-2">
           {aliases.map((alias) => (
             <span
@@ -50,24 +49,28 @@ export function MerchantAliasFields({
             </span>
           ))}
         </div>
-      )}
-      <Field className="gap-0.5">
+      ) : null}
+      <Field className="gap-1">
         <FieldLabel
           htmlFor="merchant-alias"
-          className="pl-2 text-sm text-muted-foreground"
+          className="text-sm text-muted-foreground"
         >
-          Nuevo nombre
+          {isOrigin ? "Otros nombres del origen" : "Nuevo nombre"}
         </FieldLabel>
         <InputGroup className="h-10 overflow-hidden px-1">
           <InputGroupAddon align="inline-start">
-            <TagsIcon className="text-muted-foreground" />
+            <TagsIcon className="text-muted-foreground" aria-hidden />
           </InputGroupAddon>
           <InputGroupInput
             id="merchant-alias"
             value={aliasDraft}
             onChange={(event) => onAliasDraftChange(event.target.value)}
             onBlur={() => undefined}
-            placeholder="Como aparece en el banco"
+            placeholder={
+              isOrigin
+                ? "Como aparece en el origen"
+                : "Como aparece en el banco"
+            }
           />
         </InputGroup>
       </Field>
@@ -75,12 +78,13 @@ export function MerchantAliasFields({
         type="button"
         variant="outline"
         size="sm"
+        className="w-fit"
         disabled={!aliasDraft.trim()}
         onClick={onAddAlias}
       >
-        <PlusIcon className="size-4 shrink-0" />
+        <PlusIcon className="size-4 shrink-0" aria-hidden />
         Agregar nombre
       </Button>
-    </SummarySection>
+    </div>
   )
 }

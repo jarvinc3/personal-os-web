@@ -87,8 +87,8 @@ export function TransactionPlanningField({
       <Button
         type="button"
         variant="outline"
-        size="sm"
-        className="w-fit"
+        size="lg"
+        className="h-10 w-full sm:w-fit"
         disabled={unlinking}
         onClick={onOpenUnlink}
         aria-label={removeLabel}
@@ -104,8 +104,8 @@ export function TransactionPlanningField({
     <Button
       type="button"
       variant="outline"
-      size="sm"
-      className="w-fit"
+      size="lg"
+      className="h-10 w-full sm:w-fit"
       onClick={onOpenLink}
     >
       <LinkIcon className="size-4 shrink-0" aria-hidden />

@@ -20,29 +20,28 @@ export function DetailField({
   className,
   variant = "plain",
 }: DetailFieldProps) {
-  const content = (
-    <>
-      <span className="text-xs font-medium text-muted-foreground">{label}</span>
-      <div className="min-w-0 text-sm text-foreground">{children}</div>
-    </>
+  const labelNode = (
+    <span className="text-xs font-medium text-muted-foreground">{label}</span>
+  )
+  const valueNode = (
+    <div className="min-w-0 text-sm text-foreground">{children}</div>
   )
 
   if (variant === "boxed") {
     return (
-      <Card
-        className={cn(
-          "gap-1.5 rounded-xl border border-border bg-muted/50 p-3",
-          className
-        )}
-      >
-        {content}
-      </Card>
+      <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
+        {labelNode}
+        <Card className="gap-1.5 rounded-xl border border-border bg-muted/50 p-3">
+          {valueNode}
+        </Card>
+      </div>
     )
   }
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      {content}
+      {labelNode}
+      {valueNode}
     </div>
   )
 }

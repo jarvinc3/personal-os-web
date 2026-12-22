@@ -134,6 +134,9 @@ describe("TransactionDetailsFacts", () => {
     assert.ok(categoryCard)
     assert.match(categoryCard.textContent ?? "", /🛒/)
     assert.match(categoryCard.getAttribute("style") ?? "", /color-mix/)
+    assert.match(categoryCard.className, /rounded-2xl/)
+    assert.match(categoryCard.className, /border-border/)
+    assert.match(categoryCard.className, /bg-muted\/60/)
     assert.equal(container.querySelector(".h-7.rounded-full"), null)
   })
 
@@ -148,6 +151,9 @@ describe("TransactionDetailsFacts", () => {
     assert.ok(categoryCard)
     assert.match(categoryCard.textContent ?? "", /Sin categoría/)
     assert.ok(categoryCard.querySelector(".lucide-tags"))
+    assert.match(categoryCard.className, /rounded-2xl/)
+    assert.match(categoryCard.className, /border-border/)
+    assert.match(categoryCard.className, /bg-muted\/60/)
     assert.equal(container.querySelector(".h-7.rounded-full"), null)
   })
 
@@ -168,20 +174,25 @@ describe("TransactionDetailsFacts", () => {
     const cards = Array.from(
       container.querySelectorAll<HTMLElement>('[data-slot="card"]')
     )
-    const productBox = cards.find((card) =>
-      card.textContent?.includes("Tarjeta o cuenta")
-    )
-    const merchantBox = cards.find((card) =>
-      card.textContent?.includes("Comercio")
-    )
-
-    assert.ok(productBox)
-    assert.ok(merchantBox)
-    for (const box of [productBox, merchantBox]) {
+    assert.ok(cards.length >= 2)
+    for (const box of cards) {
       assert.match(box.className, /border-border/)
       assert.match(box.className, /bg-muted\/50/)
       assert.match(box.className, /p-3/)
+      assert.doesNotMatch(box.textContent ?? "", /Tarjeta o cuenta|Comercio/)
     }
+    const text = container.textContent ?? ""
+    assert.match(text, /Tarjeta o cuenta/)
+    assert.match(text, /Comercio/)
+    const labels = Array.from(container.querySelectorAll("span")).filter(
+      (span) => span.textContent === "Tarjeta o cuenta"
+    )
+    assert.equal(labels.length, 1)
+    assert.equal(
+      labels[0]?.closest('[data-slot="card"]'),
+      null,
+      "la etiqueta debe quedar fuera de la card"
+    )
     assert.ok(container.querySelector('[data-slot="item"]'))
   })
 
@@ -283,6 +294,10 @@ describe("TransactionPlanningField", () => {
     assert.ok(button)
     assert.match(button.textContent ?? "", /Quitar vínculo/)
     assert.ok(button.querySelector(".lucide-unlink"))
+    assert.match(button.className, /\bw-full\b/)
+    assert.match(button.className, /sm:w-fit/)
+    assert.match(button.className, /\bh-10\b/)
+    assert.doesNotMatch(button.className, /\bh-7\b/)
     assert.match(button.getAttribute("aria-label") ?? "", /Meta viaje/)
     assert.match(button.getAttribute("title") ?? "", /Meta viaje/)
     assert.doesNotMatch(container.textContent ?? "", /Planificación/)

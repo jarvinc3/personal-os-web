@@ -167,10 +167,10 @@ function boxedFieldClasses(html: string, label: string): string {
   const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
   const match = html.match(
     new RegExp(
-      `<div[^>]*data-slot="card"[^>]*class="([^"]+)"[^>]*>\\s*<span[^>]*>${escaped}</span>`
+      `<span[^>]*>${escaped}</span>\\s*<div[^>]*data-slot="card"[^>]*class="([^"]+)"`
     )
   )
-  assert.ok(match, `${label} debería estar dentro de una Card`)
+  assert.ok(match, `${label} debería ir fuera y encima de una Card`)
   return match[1]
 }
 

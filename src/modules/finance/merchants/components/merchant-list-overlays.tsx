@@ -12,11 +12,16 @@ type MerchantListOverlaysProps = {
     onOpenChange: (open: boolean) => void
     merchant: FinanceMerchant | null
   }
+  create?: {
+    open: boolean
+    onOpenChange: (open: boolean) => void
+  }
   actions: MerchantListActions
 }
 
 export function MerchantListOverlays({
   edit,
+  create,
   actions,
 }: MerchantListOverlaysProps) {
   return (
@@ -26,6 +31,16 @@ export function MerchantListOverlays({
           open={edit.open}
           onOpenChange={edit.onOpenChange}
           merchant={edit.merchant}
+        />
+      ) : null}
+
+      {create ? (
+        <MerchantEditSheet
+          mode="create"
+          kind="MERCHANT"
+          merchant={null}
+          open={create.open}
+          onOpenChange={create.onOpenChange}
         />
       ) : null}
 

@@ -12,15 +12,46 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-const STATUS_MARK: Record<
-  FinanceTransactionStatus,
-  { icon: LucideIcon; className: string }
-> = {
-  CONFIRMED: { icon: CircleCheckIcon, className: "text-success" },
-  PENDING: { icon: ClockIcon, className: "text-warning" },
-  DECLINED: { icon: CircleXIcon, className: "text-destructive" },
-  CANCELLED: { icon: BanIcon, className: "text-muted-foreground" },
-  REVERSED: { icon: Undo2Icon, className: "text-info" },
+export type TransactionStatusMarkMeta = {
+  icon: LucideIcon
+  className: string
+  token: string
+}
+
+const STATUS_MARK: Record<FinanceTransactionStatus, TransactionStatusMarkMeta> =
+  {
+    CONFIRMED: {
+      icon: CircleCheckIcon,
+      className: "text-success",
+      token: "var(--success)",
+    },
+    PENDING: {
+      icon: ClockIcon,
+      className: "text-warning",
+      token: "var(--warning)",
+    },
+    DECLINED: {
+      icon: CircleXIcon,
+      className: "text-destructive",
+      token: "var(--destructive)",
+    },
+    CANCELLED: {
+      icon: BanIcon,
+      className: "text-muted-foreground",
+      token: "var(--muted-foreground)",
+    },
+    REVERSED: {
+      icon: Undo2Icon,
+      className: "text-info",
+      token: "var(--info)",
+    },
+  }
+
+/** Icono y tono semántico del estado: una sola fuente para chips y marcas. */
+export function transactionStatusMark(
+  status: FinanceTransactionStatus
+): TransactionStatusMarkMeta {
+  return STATUS_MARK[status]
 }
 
 export function TransactionStatusMark({
@@ -28,7 +59,7 @@ export function TransactionStatusMark({
 }: {
   status: FinanceTransactionStatus
 }) {
-  const mark = STATUS_MARK[status]
+  const mark = transactionStatusMark(status)
   const Icon = mark.icon
   const label = FINANCE_TRANSACTION_STATUS_LABEL[status]
 

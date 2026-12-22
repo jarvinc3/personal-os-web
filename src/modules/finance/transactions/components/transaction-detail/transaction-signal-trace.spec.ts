@@ -1,23 +1,40 @@
 import assert from "node:assert/strict"
 import { after, before, beforeEach, describe, it } from "node:test"
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { act, createElement } from "react"
 
+import type { AiEmailMessageDetail } from "@/src/modules/intelligence"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-signal-trace"
+import { TestNextRouter } from "@/src/shared/lib/fixtures/test-next-router"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
+import { formatDateTime } from "@/src/shared/lib/format/date-format"
 
 let dom: Awaited<ReturnType<typeof installTestDom>>
+let supabase: ReturnType<
+  (typeof import("@/src/config/supabase/client"))["getSupabaseBrowserClient"]
+>
+let originalFetch: typeof fetch
+let fetchImpl: typeof fetch
 
 before(async () => {
   dom = await installTestDom()
+  originalFetch = globalThis.fetch
+  const { getSupabaseBrowserClient } =
+    await import("@/src/config/supabase/client")
+  supabase = getSupabaseBrowserClient()
 })
 
 beforeEach(async () => {
+  fetchImpl = originalFetch
+  globalThis.fetch = ((input, init) => fetchImpl(input, init)) as typeof fetch
   await dom.render(null)
 })
 
 after(async () => {
+  await supabase.auth.dispose()
+  globalThis.fetch = originalFetch
   await dom?.cleanup()
 })
 
@@ -54,13 +71,56 @@ function transaction(
   }
 }
 
+function messageDetail(
+  overrides: Partial<AiEmailMessageDetail> = {}
+): AiEmailMessageDetail {
+  return {
+    id: "message-456",
+    receivedAt: "2026-12-15T14:30:00.000Z",
+    fromAddress: "avisos@banco.com",
+    fromDomain: "banco.com",
+    subject: "Cargo de tu tarjeta",
+    processingStatus: "PROCESSED",
+    contentFingerprint: "fingerprint",
+    classificationProvider: null,
+    classificationModel: null,
+    userId: "user-1",
+    connectionId: "conn-1",
+    providerMessageId: "provider-1",
+    providerThreadId: null,
+    templateFingerprint: null,
+    classification: null,
+    classificationPath: null,
+    createdAt: "2026-12-15T14:30:00.000Z",
+    updatedAt: "2026-12-15T14:31:00.000Z",
+    content: null,
+    provenance: { observations: [], verifications: [] },
+    classifications: [],
+    ...overrides,
+  }
+}
+
 async function renderTrace(
-  metadata: Record<string, unknown> | null
+  metadata: Record<string, unknown> | null,
+  queryClient?: QueryClient
 ): Promise<HTMLElement> {
-  await dom.render(
-    createElement(TransactionSignalTrace, {
-      transaction: transaction({ aiMetadata: metadata ?? undefined }),
+  const client =
+    queryClient ??
+    new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     })
+  await dom.render(
+    createElement(
+      QueryClientProvider,
+      { client },
+      createElement(
+        TestNextRouter,
+        null,
+        createElement(TransactionSignalTrace, {
+          transaction: transaction({ aiMetadata: metadata ?? undefined }),
+        })
+      )
+    )
   )
   return dom.container
 }
@@ -79,11 +139,21 @@ async function openTrace(container: HTMLElement): Promise<void> {
 }
 
 describe("TransactionSignalTrace", () => {
-  it("arranca cerrada, sin Señal del correo, y al abrir muestra el correo enlazado", async () => {
-    const container = await renderTrace({
-      signalId: "signal-123",
-      sourceEmailMessageId: "message-456",
+  it("arranca cerrada, sin Señal del correo, y al abrir muestra el correo útil enlazado", async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
     })
+    client.setQueryData(
+      ["intelligence", "message", "message-456"],
+      messageDetail()
+    )
+    const container = await renderTrace(
+      {
+        signalId: "signal-123",
+        sourceEmailMessageId: "message-456",
+      },
+      client
+    )
     const trigger = container.querySelector<HTMLButtonElement>(
       '[data-slot="collapsible-trigger"]'
     )
@@ -97,10 +167,23 @@ describe("TransactionSignalTrace", () => {
 
     const text = container.textContent ?? ""
     assert.match(text, /Correo de origen/)
-    assert.match(text, /message-456/)
+    assert.match(text, /Cargo de tu tarjeta/)
+    assert.match(text, /avisos@banco\.com/)
+    assert.match(
+      text,
+      new RegExp(
+        formatDateTime("2026-12-15T14:30:00.000Z", "es-DO").replace(
+          /[.*+?^${}()|[\]\\]/g,
+          "\\$&"
+        )
+      )
+    )
     assert.match(text, /Ver correo/)
+    assert.doesNotMatch(text, /message-456/)
     assert.doesNotMatch(text, /Señal del correo/)
     assert.doesNotMatch(text, /ID signal-123/)
+    assert.ok(container.querySelector(".lucide-chevron-right"))
+    assert.ok(container.querySelector(".lucide-mail"))
     const link = container.querySelector<HTMLAnchorElement>(
       'a[href^="/intelligence?sheet=intelligence-message"]'
     )
@@ -108,6 +191,55 @@ describe("TransactionSignalTrace", () => {
     assert.match(
       link.getAttribute("href") ?? "",
       /sheetId=message-456&returnToTransactionId=tx-1/
+    )
+  })
+
+  it("mientras carga muestra un placeholder sin el id crudo", async () => {
+    fetchImpl = (() => new Promise<Response>(() => {})) as typeof fetch
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: 0 } },
+    })
+    const container = await renderTrace(
+      { sourceEmailMessageId: "message-456" },
+      client
+    )
+    await openTrace(container)
+
+    await dom.waitForScreen(() => {
+      assert.ok(container.querySelector('[data-slot="skeleton"]'))
+    })
+    const text = container.textContent ?? ""
+    assert.match(text, /Ver correo/)
+    assert.doesNotMatch(text, /message-456/)
+  })
+
+  it("si el correo falla muestra un fallback digno y conserva el enlace", async () => {
+    fetchImpl = (() =>
+      Promise.resolve(
+        new Response(JSON.stringify({ message: "No encontrado" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json" },
+        })
+      )) as typeof fetch
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: 0 } },
+    })
+    const container = await renderTrace(
+      { sourceEmailMessageId: "message-456" },
+      client
+    )
+    await openTrace(container)
+
+    await dom.waitForScreen(() => {
+      assert.match(container.textContent ?? "", /No se pudo cargar el correo/)
+    })
+    const text = container.textContent ?? ""
+    assert.match(text, /Ver correo/)
+    assert.doesNotMatch(text, /message-456/)
+    assert.ok(
+      container.querySelector(
+        'a[href^="/intelligence?sheet=intelligence-message"]'
+      )
     )
   })
 
@@ -125,12 +257,22 @@ describe("TransactionSignalTrace", () => {
   })
 
   it("con solo correo mantiene el enlace sin mostrar la señal", async () => {
-    const container = await renderTrace({ sourceEmailMessageId: "message-456" })
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false, staleTime: Infinity } },
+    })
+    client.setQueryData(
+      ["intelligence", "message", "message-456"],
+      messageDetail()
+    )
+    const container = await renderTrace(
+      { sourceEmailMessageId: "message-456" },
+      client
+    )
     await openTrace(container)
 
     const text = container.textContent ?? ""
     assert.match(text, /Correo de origen/)
-    assert.match(text, /message-456/)
+    assert.match(text, /Cargo de tu tarjeta/)
     assert.match(text, /Ver correo/)
     assert.doesNotMatch(text, /Señal del correo/)
     assert.ok(

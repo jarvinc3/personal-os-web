@@ -187,4 +187,69 @@ describe("TransactionDetailHeader", () => {
     assert.match(html, /Revertido/)
     assert.match(html, /line-through/)
   })
+
+  it("pinta el badge de estado con su icono y el color del estado", () => {
+    const cases = [
+      {
+        status: "CONFIRMED" as const,
+        icon: "lucide-circle-check",
+        token: "--success",
+        label: "Completado",
+      },
+      {
+        status: "PENDING" as const,
+        icon: "lucide-clock",
+        token: "--warning",
+        label: "Pendiente",
+      },
+      {
+        status: "DECLINED" as const,
+        icon: "lucide-circle-x",
+        token: "--destructive",
+        label: "Rechazado",
+      },
+      {
+        status: "CANCELLED" as const,
+        icon: "lucide-ban",
+        token: "--muted-foreground",
+        label: "Cancelado",
+      },
+      {
+        status: "REVERSED" as const,
+        icon: "lucide-undo-2",
+        token: "--info",
+        label: "Revertido",
+      },
+    ]
+
+    for (const item of cases) {
+      const html = renderHeader({ ...transaction, status: item.status })
+      const badge = html.match(
+        new RegExp(`<span[^>]*data-status="${item.status}"[^>]*>`)
+      )
+      assert.ok(badge, `falta el badge de ${item.status}`)
+      assert.match(badge[0], new RegExp(item.token))
+      assert.match(badge[0], /color-mix/)
+      assert.doesNotMatch(badge[0], /bg-white\/15/)
+      assert.match(html, new RegExp(item.icon))
+      assert.match(html, new RegExp(item.label))
+    }
+  })
+
+  it("aplica el badge de estado igual en transferencias y pagos de tarjeta", () => {
+    for (const movement of [
+      { ...transaction, type: "TRANSFER" as const, transferGroupId: "tg-1" },
+      {
+        ...transaction,
+        type: "CARD_PAYMENT" as const,
+        transferGroupId: "tg-card",
+        status: "PENDING" as const,
+      },
+    ]) {
+      const html = renderHeader(movement)
+      assert.match(html, /data-status=/)
+      assert.match(html, /color-mix/)
+      assert.match(html, /lucide-/)
+    }
+  })
 })

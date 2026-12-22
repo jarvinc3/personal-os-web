@@ -19,6 +19,7 @@ import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/fina
 import { infiniteListItems } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import { hasSuggestedCategory } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
 import { merchantMonthParams } from "@/src/modules/finance/merchants/lib/merchant-query"
+import { Button } from "@/src/shared/components/ui/button"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 import { useBackTo } from "@/src/shared/hooks/use-back-to"
@@ -32,7 +33,7 @@ import {
 } from "@/src/shared/components/ui/empty"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { StoreIcon } from "lucide-react"
+import { PlusIcon, StoreIcon } from "lucide-react"
 import { useMemo, useState } from "react"
 
 export function MerchantsScreen() {
@@ -40,6 +41,46 @@ export function MerchantsScreen() {
     <FinanceGate>
       <MerchantsScreenBody />
     </FinanceGate>
+  )
+}
+
+function MerchantCreateRow({
+  search,
+  onSearchChange,
+  onCreate,
+}: {
+  search: string
+  onSearchChange: (value: string) => void
+  onCreate: () => void
+}) {
+  return (
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="min-w-0 flex-1">
+        <MerchantSearchField value={search} onChange={onSearchChange} />
+      </div>
+      <Button type="button" className="w-full sm:w-auto" onClick={onCreate}>
+        <PlusIcon className="size-4 shrink-0" aria-hidden />
+        Nuevo comercio
+      </Button>
+    </div>
+  )
+}
+
+function MerchantsEmptyState({ search }: { search: string }) {
+  return (
+    <Empty className="py-8">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <StoreIcon />
+        </EmptyMedia>
+        <EmptyTitle>Sin comercios</EmptyTitle>
+        <EmptyDescription>
+          {search.trim()
+            ? "Ningún comercio coincide con la búsqueda."
+            : "Los comercios aparecen cuando registras o importas movimientos."}
+        </EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   )
 }
 
@@ -67,6 +108,7 @@ function MerchantsScreenBody() {
   const categoriesQuery = useCategories(isEnabled)
   const categories = categoriesQuery.data ?? []
   const editSheet = useSheetParam(FINANCE_SHEET_KEYS.merchantEdit)
+  const createSheet = useSheetParam(FINANCE_SHEET_KEYS.merchantCreate)
   const editingMerchant = useSheetListEntity(
     editSheet.open,
     editSheet.sheetId,
@@ -86,7 +128,11 @@ function MerchantsScreenBody() {
 
   return (
     <div className="flex flex-col gap-4">
-      <MerchantSearchField value={search} onChange={setSearch} />
+      <MerchantCreateRow
+        search={search}
+        onSearchChange={setSearch}
+        onCreate={() => createSheet.setOpen(true)}
+      />
 
       {listQuery.isError ? (
         <ErrorState
@@ -106,21 +152,7 @@ function MerchantsScreenBody() {
           </div>
         }
         empty={items.length === 0}
-        emptyFallback={
-          <Empty className="py-8">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <StoreIcon />
-              </EmptyMedia>
-              <EmptyTitle>Sin comercios</EmptyTitle>
-              <EmptyDescription>
-                {search.trim()
-                  ? "Ningún comercio coincide con la búsqueda."
-                  : "Los comercios aparecen cuando registras o importas movimientos."}
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        }
+        emptyFallback={<MerchantsEmptyState search={search} />}
       >
         <SummarySection title="Comercios" icon={StoreIcon}>
           {items.map((merchant) => (
@@ -156,6 +188,10 @@ function MerchantsScreenBody() {
           open: editSheet.open,
           onOpenChange: editSheet.setOpen,
           merchant: editingMerchant,
+        }}
+        create={{
+          open: createSheet.open,
+          onOpenChange: createSheet.setOpen,
         }}
         actions={actions}
       />

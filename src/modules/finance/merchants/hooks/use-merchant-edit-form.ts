@@ -1,20 +1,18 @@
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 
 import { brandPreviewUrl } from "@/src/modules/finance/shared/components/brand-logo"
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-discard-changes"
 import type {
-  FinanceCategoryType,
   FinanceMerchant,
   FinanceMerchantKind,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { hasSuggestedCategory } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
 import {
-  categoryTypeFrom,
   defaultCategoryTypeForMerchantKind,
   formValuesFrom,
   merchantSchema,
@@ -53,6 +51,55 @@ function useCategoryPickerMode(categoryPicker: "route" | "local") {
   return { picker, openPicker, closeHandlerFor, resetLocalPicker }
 }
 
+function usePendingLogoFile() {
+  const [pendingLogoFile, setPendingLogoFileState] = useState<File | null>(null)
+  const [pendingLogoPreviewUrl, setPendingLogoPreviewUrl] = useState<
+    string | null
+  >(null)
+  const pendingLogoUrlRef = useRef<string | null>(null)
+
+  const setPendingLogoFile = useCallback((file: File | null) => {
+    if (pendingLogoUrlRef.current) {
+      URL.revokeObjectURL(pendingLogoUrlRef.current)
+      pendingLogoUrlRef.current = null
+    }
+    const previewUrl = file ? URL.createObjectURL(file) : null
+    pendingLogoUrlRef.current = previewUrl
+    setPendingLogoFileState(file)
+    setPendingLogoPreviewUrl(previewUrl)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (!pendingLogoUrlRef.current) {
+        return
+      }
+      URL.revokeObjectURL(pendingLogoUrlRef.current)
+      pendingLogoUrlRef.current = null
+    }
+  }, [])
+
+  return { pendingLogoFile, pendingLogoPreviewUrl, setPendingLogoFile }
+}
+
+function merchantBrandLogoUrl({
+  removeLogo,
+  previewDomain,
+  merchant,
+}: {
+  removeLogo: boolean
+  previewDomain: string | null
+  merchant: FinanceMerchant | null
+}): string | null {
+  if (removeLogo) {
+    return null
+  }
+  if (previewDomain) {
+    return brandPreviewUrl(previewDomain)
+  }
+  return merchant?.logoUrl ?? null
+}
+
 export function useMerchantEditForm({
   open,
   onOpenChange,
@@ -72,11 +119,12 @@ export function useMerchantEditForm({
     () => categoriesQuery.data ?? [],
     [categoriesQuery.data]
   )
-  const [pickedType, setPickedType] = useState<FinanceCategoryType | null>(null)
   const [aliasDraft, setAliasDraft] = useState("")
   const [conflictMerchantId, setConflictMerchantId] = useState<string | null>(
     null
   )
+  const { pendingLogoFile, pendingLogoPreviewUrl, setPendingLogoFile } =
+    usePendingLogoFile()
   const categoryPickerState = useCategoryPickerMode(categoryPicker)
   const { picker, openPicker, closeHandlerFor } = categoryPickerState
   const categoryTypeDefault = defaultCategoryTypeForMerchantKind(kind)
@@ -95,7 +143,7 @@ export function useMerchantEditForm({
     if (!next) {
       setConflictMerchantId(null)
       setAliasDraft("")
-      setPickedType(null)
+      setPendingLogoFile(null)
       categoryPickerState.resetLocalPicker()
     }
     onOpenChange(next)
@@ -120,11 +168,12 @@ export function useMerchantEditForm({
     categories.find((category) => category.id === values.categoryId) ?? null
   const previewDomain =
     values.domain === undefined ? (merchant?.domain ?? null) : values.domain
-  const previewLogo = values.removeLogo
-    ? null
-    : previewDomain
-      ? brandPreviewUrl(previewDomain)
-      : merchant?.logoUrl
+  const brandLogoUrl = merchantBrandLogoUrl({
+    removeLogo: values.removeLogo ?? false,
+    previewDomain,
+    merchant,
+  })
+  const previewLogo = pendingLogoPreviewUrl ?? brandLogoUrl
 
   return {
     categories,
@@ -134,6 +183,7 @@ export function useMerchantEditForm({
     setValue,
     isDirty,
     requestOpenChange,
+    closeAfterSave: () => handleOpenChange(false),
     discardChangesDialog,
     picker,
     openPicker,
@@ -143,15 +193,15 @@ export function useMerchantEditForm({
     aliasDraft,
     setAliasDraft,
     selectedCategory,
-    categoryType: categoryTypeFrom(
-      pickedType,
-      selectedCategory?.type,
-      categoryTypeDefault
-    ),
-    setPickedType,
+    initialCategoryType: selectedCategory?.type ?? categoryTypeDefault,
     suggested: merchant ? hasSuggestedCategory(merchant) : false,
     previewDomain,
+    brandLogoUrl,
     previewLogo,
+    pendingLogoFile,
+    pendingLogoPreviewUrl,
+    setPendingLogoFile,
+    clearPendingLogo: () => setPendingLogoFile(null),
     conflictMerchantId,
     setConflictMerchantId,
   }
