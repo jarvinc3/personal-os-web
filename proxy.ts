@@ -1,5 +1,8 @@
 import { updateSession } from "@/src/config/supabase/proxy"
-import { resolveRouteRedirect } from "@/src/shared/lib/nav/proxy-routes"
+import {
+  resolveRedirectUrl,
+  resolveRouteRedirect,
+} from "@/src/shared/lib/nav/proxy-routes"
 import {
   CONTENT_SECURITY_POLICY_HEADER,
   CSP_NONCE_HEADER,
@@ -46,8 +49,10 @@ export async function proxy(request: NextRequest) {
     return response
   }
 
-  const url = request.nextUrl.clone()
-  url.pathname = targetPath
+  const url = resolveRedirectUrl({
+    requestUrl: request.nextUrl,
+    targetPath,
+  })
 
   const redirect = NextResponse.redirect(url)
   if (policy) {

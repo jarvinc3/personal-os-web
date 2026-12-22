@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.5] - 2026-12-21
+
+### Corregido
+
+- Al iniciar sesión en otro dispositivo, entrar a una ruta protegida sin sesión ya no deja una URL de login rota con «%3F» ni devuelve un 404: el login conserva la vista pedida y vuelve a ella al iniciar sesión.
+- El botón de volver de la página 404 ahora regresa a la pantalla anterior y, si no hay historial, va a Inicio en lugar de la landing.
+
 ## [0.135.4] - 2026-12-21
 
 ### Corregido

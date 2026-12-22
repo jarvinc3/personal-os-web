@@ -27,6 +27,25 @@ function loginHrefFor(pathname: string, search: string): string {
 }
 
 /**
+ * URL final de una redirección del proxy. Reemplaza la ruta y la query de la
+ * petición para que el `next` codificado no quede atrapado en el pathname.
+ */
+export function resolveRedirectUrl({
+  requestUrl,
+  targetPath,
+}: {
+  requestUrl: Pick<URL, "origin" | "href">
+  targetPath: string
+}): URL {
+  const target = new URL(targetPath, requestUrl.origin)
+  const redirectUrl = new URL(requestUrl.href)
+  redirectUrl.pathname = target.pathname
+  redirectUrl.search = target.search
+  redirectUrl.hash = target.hash
+  return redirectUrl
+}
+
+/**
  * Ruta a la que `proxy.ts` debe mandar una petición, o `null` si sigue su
  * curso. Sin sesión, `/` va a `/login`; con sesión, `/` y `/login` van a
  * `/home`; una ruta protegida sin sesión va a `/login` con `next`.

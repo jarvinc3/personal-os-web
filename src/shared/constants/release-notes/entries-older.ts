@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.58.9",
+    highlights: [
+      "Al crear la cuenta o iniciar sesión, la contraseña puede tener 6 caracteres como mínimo, siempre con mayúsculas, minúsculas y números.",
+    ],
+  },
+  {
     version: "0.58.8",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena detalles internos del proyecto.",
@@ -285,14 +291,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.47.1",
     highlights: [
       "Sin cambios visibles: orden interno de los tipos y del detalle de movimiento para que sea más fácil mantenerlos.",
-    ],
-  },
-  {
-    version: "0.47.0",
-    highlights: [
-      "El detalle de una transferencia permite confirmarla, marcarla como pendiente para editarla o reversarla. Al reversar, los saldos vuelven a su lugar.",
-      "Registrar el pago de una suscripción ya crea el gasto en su cuenta o tarjeta y lo cuenta en el mes. Si la suscripción no tiene método de pago, la app te pide asignarlo primero.",
-      "Los pagos de tarjeta aparecen en Movimientos y en el historial de la cuenta y de la tarjeta.",
     ],
   },
 ]

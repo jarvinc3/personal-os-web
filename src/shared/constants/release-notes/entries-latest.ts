@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.5",
+    highlights: [
+      "Al iniciar sesión en otro dispositivo, entrar a una vista protegida ya no muestra un error 404: el login te recuerda la vista que pediste y te lleva de vuelta después de iniciar sesión.",
+      "El botón de volver de la página 404 ahora te regresa a la pantalla anterior o a Inicio, en lugar de llevarte a la landing.",
+    ],
+  },
+  {
     version: "0.135.4",
     highlights: [
       "En una tarjeta con saldos en varias monedas, abrir «Conciliar» desde un pendiente ya muestra la moneda que falta por conciliar y su saldo en la app, en lugar de la moneda principal.",
@@ -286,13 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.115.2",
     highlights: [
       "El color de una cuenta, una tarjeta, una categoría o una institución se elige ahora en el mismo campo: ves la muestra, el código del color y una flecha para abrir la paleta. En tarjetas e instituciones el campo deja de verse como un texto suelto dentro de la hoja.",
-    ],
-  },
-  {
-    version: "0.115.1",
-    highlights: [
-      "El logo de una institución y el de un comercio se cambia arrastrando la imagen o eligiéndola: el logo guardado aparece como un archivo más, lo reemplazas y, en el comercio, lo quitas. Si falla, el motivo se lee en el propio campo.",
-      "Importar un estado de cuenta ya no es un botón escondido: arrastras el PDF o lo eliges en la zona de subida y ves cómo avanza. Si el PDF pide contraseña, la hoja te la pide y sigue con el mismo archivo; al terminar se abre el resultado, y si el servidor lo rechaza ves el motivo y puedes quitar el archivo.",
     ],
   },
 ]
