@@ -2,6 +2,33 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.15] - 2026-12-22
+
+### Agregado
+
+- En Movimientos, la hoja del selector de fecha suma «Ir al mes», que cierra la hoja y lleva al banner del mes elegido sin confirmar un día; «Confirmar» sigue sirviendo para ir a un día concreto.
+- Cuando el mes activo no es el mes calendario actual, un botón flotante con chevron salta al banner del mes en curso: apunta hacia abajo si el actual queda debajo (meses pasados) y hacia arriba si queda arriba (meses futuros). Tiene fondo translúcido con blur e icono del color primario con trazo grueso, se coloca debajo del chrome sticky sin tapar el resumen de ingresos y gastos y deja aire por encima de las sugerencias y del tab bar.
+
+### Cambiado
+
+- En Movimientos, la barra de selección muestra arriba la cuenta con un icono de selección y debajo las acciones en botones contorneados con su icono semántico: Confirmar verde, Pendiente ámbar, Reversar azul y Eliminar en rojo.
+- Los programados de Movimientos se muestran solo en el mes calendario en curso, desde hoy, y en el mes inmediatamente siguiente: si hoy es diciembre de 2026 se ven diciembre de 2026 y enero de 2027, y febrero de 2027 en adelante ya no los repite.
+- La búsqueda fija de los selectores compartidos llega hasta el borde superior real del área de scroll y tapa por completo el contenido que pasa por detrás.
+- La marca de sistema o personal de las cards de categoría se muestra solo en la vista dedicada de Categorías; desaparece de selectores, detalle, comercios y demás vistas.
+- En todas las hojas, `SheetHeader` ajusta la separación entre título y descripción y mantiene la descripción con interlineado compacto.
+- En móvil, el toggle Completado/Recibido/Pagado queda debajo de fecha y hora y, al abrir la rueda, pasa debajo del panel desplegable; en escritorio sigue en fila con el selector.
+- Las acciones principales de las hojas pasan al pie como botón primario: Entendido en Novedades, Marcar vistas en Alertas, Agregar en el día de Suscripciones, Registrar corte en Estado de cuenta, Pagar cuota en Cuota y Nuevo chat en Conversaciones. El menú de tres puntos queda solo para acciones secundarias o destructivas y no duplica acciones del pie.
+- Los drawers de filtros de Movimientos, de movimientos de un producto y de revisión reemplazan Cancelar por Limpiar filtros en el pie y quitan su menú de tres puntos; la X del encabezado cierra sin aplicar.
+
+### Corregido
+
+- En el detalle de un movimiento o transferencia, el título de la card grande superior hace salto de línea y se ve completo aunque sea largo, sin cortarse con puntos suspensivos.
+- El diálogo de búsqueda de movimientos deja margen horizontal en móvil en lugar de ocupar todo el ancho.
+
+### Eliminado
+
+- La descripción de los drawers de filtros de Movimientos, de movimientos de un producto y de revisión.
+
 ## [0.135.14] - 2026-12-22
 
 ### Agregado

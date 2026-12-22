@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.10",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
+    ],
+  },
+  {
     version: "0.100.9",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
@@ -285,13 +291,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "El aviso de sobrepago de un cobro muestra el sobrante real y deja elegir a qué otro cobro va la diferencia.",
       "Un monto escrito con separador de miles se lee completo: 3,003 sobre 3,000 avisa que sobran 3.00.",
-    ],
-  },
-  {
-    version: "0.49.1",
-    highlights: [
-      "El formulario de Gasto abre completo: la categoría se elige cuando la tocas y el campo Comercio queda a la vista.",
-      "Si pasas una cuenta a Efectivo, la institución queda en Efectivo sin perder lo demás que escribiste.",
     ],
   },
 ]

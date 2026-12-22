@@ -2,6 +2,16 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.15",
+    highlights: [
+      "En Movimientos, al seleccionar varios movimientos la barra muestra arriba la cuenta con su icono y debajo las acciones con su color: Confirmar en verde, Pendiente en ámbar, Reversar en azul y Eliminar en rojo. El selector de fecha suma «Ir al mes» para saltar al mes sin elegir un día, y un botón flotante translúcido con blur, icono primario y chevron te devuelve al mes actual cuando estás en otro.",
+      "Los programados de Movimientos se muestran solo en el mes en curso, desde hoy, y en el mes siguiente; los meses futuros más lejanos ya no repiten cuotas ni suscripciones.",
+      "La búsqueda fija de los selectores llega hasta arriba y tapa el contenido que pasa por detrás. La marca de sistema o personal de las categorías queda solo en la vista de Categorías.",
+      "Las hojas ajustan el espacio entre título y descripción. En el detalle de un movimiento o transferencia el título largo pasa a varias líneas en la card superior, y en móvil el toggle Completado, Recibido o Pagado queda debajo de la fecha y, al abrir la rueda, debajo de ella. El diálogo de búsqueda de movimientos deja margen a los lados y los filtros ya no tienen descripción.",
+      "Las acciones principales de las hojas pasan al pie como botón primario: Entendido en Novedades, Marcar vistas en Alertas, Agregar en el día de Suscripciones, Registrar corte en Estado de cuenta, Pagar cuota en Cuota y Nuevo chat en Conversaciones. El menú de tres puntos queda solo para acciones secundarias o destructivas.",
+    ],
+  },
+  {
     version: "0.135.14",
     highlights: [
       "En Movimientos, los resultados de la búsqueda se ven como las cards del timeline, con borde, redondeo y hover, y al cerrar la búsqueda se limpia el texto y se borran los resultados anteriores.",
@@ -283,13 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "Ajustes → Desarrollo → Arquitectura abre la galería de diagramas del sistema: Web, Back y Finanzas, con búsqueda y filtro por grupo.",
       "Cada diagrama abre en una pestaña nueva y funciona sin conexión, con sus controles de tema, zoom y exportar.",
       "Solo lo ve una cuenta ADMIN fuera de producción; en producción la ruta no existe.",
-    ],
-  },
-  {
-    version: "0.122.0",
-    highlights: [
-      "Si un borrado es demasiado grande para la papelera, la app te avisa y te deja confirmar el borrado definitivo: continuar no se puede restaurar, y cancelar no borra nada.",
-      "Vale para cuentas, tarjetas, instituciones, comercios, categorías y movimientos, y se confirma o se cancela con el teclado.",
     ],
   },
 ]
