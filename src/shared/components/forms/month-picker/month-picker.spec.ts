@@ -202,4 +202,26 @@ describe("MonthPicker", () => {
       0
     )
   })
+
+  it("puede ocultar las flechas de periodo y mantener la hoja funcionando", async () => {
+    await renderPicker({ align: "start", showNavControls: false })
+
+    assert.equal(
+      dom.container.querySelectorAll('button[aria-label="Mes anterior"]')
+        .length,
+      0
+    )
+    assert.equal(
+      dom.container.querySelectorAll('button[aria-label="Mes siguiente"]')
+        .length,
+      0
+    )
+    await act(async () => {
+      trigger()?.click()
+    })
+    await dom.waitForScreen(() => {
+      assert.ok(buttonByText("Confirmar"))
+    })
+    assert.ok(drawerPopup())
+  })
 })

@@ -25,6 +25,8 @@ import {
 } from "@/src/modules/finance/transactions/lib/transfer/transfer-fx"
 
 const TRANSFER_COLOR = "var(--info)"
+const EXPENSE_COLOR = "var(--destructive)"
+const INCOME_COLOR = "var(--success)"
 const FALLBACK_COLOR = "var(--muted-foreground)"
 const FALLBACK_TITLE = "Movimiento"
 
@@ -48,6 +50,33 @@ type TransactionMovementModelInput = {
   instrument?: FinanceInstrumentRef
 }
 
+function movementColor({
+  transaction,
+  categoryColor,
+  isTransfer,
+}: {
+  transaction: Pick<FinanceTransaction, "type" | "categoryId">
+  categoryColor: string | undefined
+  isTransfer: boolean
+}): string {
+  if (isTransfer) {
+    return TRANSFER_COLOR
+  }
+  if (categoryColor) {
+    return categoryColor
+  }
+  if (transaction.categoryId) {
+    return FALLBACK_COLOR
+  }
+  if (transaction.type === "DEBIT") {
+    return EXPENSE_COLOR
+  }
+  if (transaction.type === "CREDIT") {
+    return INCOME_COLOR
+  }
+  return FALLBACK_COLOR
+}
+
 export function transactionMovementModel({
   transaction,
   categories,
@@ -67,9 +96,8 @@ export function transactionMovementModel({
   const icon = isTransfer
     ? undefined
     : category?.icon?.trim() || parent?.icon?.trim()
-  const color = isTransfer
-    ? TRANSFER_COLOR
-    : category?.color?.trim() || parent?.color?.trim() || FALLBACK_COLOR
+  const categoryColor = category?.color?.trim() || parent?.color?.trim()
+  const color = movementColor({ transaction, categoryColor, isTransfer })
   const crossRate =
     isTransfer && instrument ? crossCurrencyRate(transaction) : null
   const title = isTransfer

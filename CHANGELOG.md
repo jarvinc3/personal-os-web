@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.6] - 2026-12-21
+
+### Agregado
+
+- En Movimientos, la lupa de la cabecera abre una hoja para buscar por comercio o descripción; muestra la ayuda inicial, la carga, los resultados, el vacío y el error, y al elegir un resultado abre su detalle.
+- En Movimientos, el botón de filtros abre una hoja para acotar por tipo, estado, categoría, cuenta o tarjeta, comercio u origen y rango de monto. Los filtros se aplican a todos los meses, al resumen y a los totales; con filtros activos se ocultan los programados y, si no queda ningún movimiento, se ofrece limpiar los filtros. El botón muestra cuántos filtros hay activos.
+
+### Cambiado
+
+- En Movimientos, el selector de mes queda a la izquierda, sin flechas de cambio de mes, y a su derecha aparecen los botones de búsqueda y filtros. El buscador deja de estar incrustado en la cabecera.
+- Las tarjetas de gasto e ingreso sin categoría se tiñen con su color correspondiente (rojo o verde), igual que las transferencias.
+- Los movimientos programados usan la misma estructura que las tarjetas de movimiento y ya no repiten el día en la descripción.
+
 ## [0.135.5] - 2026-12-21
 
 ### Corregido

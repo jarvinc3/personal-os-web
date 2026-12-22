@@ -19,6 +19,7 @@ type MonthPickerHeaderProps = {
   variant: MonthPickerVariant
   align: MonthPickerAlign
   showMonthArrows: boolean
+  showNavControls: boolean
   labels: MonthPickerLabels
   navDirection: -1 | 0 | 1
   sheetOpen: boolean
@@ -36,6 +37,7 @@ export function MonthPickerHeader({
   variant,
   align,
   showMonthArrows,
+  showNavControls,
   labels,
   navDirection,
   sheetOpen,
@@ -87,11 +89,15 @@ export function MonthPickerHeader({
     return (
       <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
         <div className="flex items-center">
-          <MonthPickerNavControls {...navProps} placement="prev" />
+          {showNavControls ? (
+            <MonthPickerNavControls {...navProps} placement="prev" />
+          ) : null}
         </div>
         <div className="flex justify-center">{trigger}</div>
         <div className="flex items-center">
-          <MonthPickerNavControls {...navProps} placement="next" />
+          {showNavControls ? (
+            <MonthPickerNavControls {...navProps} placement="next" />
+          ) : null}
         </div>
       </div>
     )
@@ -100,9 +106,11 @@ export function MonthPickerHeader({
   return (
     <div className="flex items-center justify-between gap-2">
       {trigger}
-      <div className="flex items-center">
-        <MonthPickerNavControls {...navProps} placement="all" />
-      </div>
+      {showNavControls ? (
+        <div className="flex items-center">
+          <MonthPickerNavControls {...navProps} placement="all" />
+        </div>
+      ) : null}
     </div>
   )
 }

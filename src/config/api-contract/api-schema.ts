@@ -5538,6 +5538,8 @@ export type components = {
             id: string;
             name: string;
             normalizedKey: string;
+            /** @enum {string} */
+            kind: "MERCHANT" | "ORIGIN";
             aliases: string[];
             categoryId: string | null;
             /** @enum {string|null} */
@@ -5559,6 +5561,8 @@ export type components = {
         MerchantSuggestResponseDto: {
             merchantId: string;
             name: string;
+            /** @enum {string} */
+            kind: "MERCHANT" | "ORIGIN";
             categoryId: string | null;
             /** @enum {string|null} */
             categorySource: "MANUAL" | "LEARNED" | "KEYWORD" | null;
@@ -5567,6 +5571,12 @@ export type components = {
             /** @example Supermercado Nacional */
             name: string;
             categoryId?: Record<string, never> | null;
+            /**
+             * @description Expense merchant or income origin
+             * @default MERCHANT
+             * @enum {string}
+             */
+            kind: "MERCHANT" | "ORIGIN";
             /** @description Brand domain from the logo search */
             domain?: Record<string, never> | null;
             /** @description Other names the merchant appears with */
@@ -5576,6 +5586,8 @@ export type components = {
             id: string;
             name: string;
             normalizedKey: string;
+            /** @enum {string} */
+            kind: "MERCHANT" | "ORIGIN";
             aliases: string[];
             categoryId: string | null;
             /** @enum {string|null} */
@@ -9756,6 +9768,8 @@ export interface operations {
                 dateFrom?: string;
                 dateTo?: string;
                 search?: string;
+                amountMin?: number;
+                amountMax?: number;
                 includeAdjustments?: boolean;
                 groupOperations?: boolean;
                 possibleDuplicates?: boolean;
@@ -10264,6 +10278,7 @@ export interface operations {
     MerchantsController_list: {
         parameters: {
             query?: {
+                kind?: "MERCHANT" | "ORIGIN";
                 search?: string;
                 /** @description Start of the spend window (ISO date) */
                 dateFrom?: string;
@@ -10314,6 +10329,7 @@ export interface operations {
             query?: {
                 /** @description Raw merchant text typed by the user */
                 merchant?: string;
+                kind?: "MERCHANT" | "ORIGIN";
             };
             header?: never;
             path?: never;

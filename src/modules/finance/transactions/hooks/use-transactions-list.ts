@@ -1,7 +1,7 @@
 "use client"
 
 import { endOfMonth, format } from "date-fns"
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import type { RefObject } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -11,6 +11,12 @@ import { useCards } from "@/src/modules/finance/shared/hooks/instruments/use-car
 import { useLoans } from "@/src/modules/finance/shared/hooks/instruments/use-loans"
 import { useSubscriptionsUpcoming } from "@/src/modules/finance/shared/hooks/planning/use-subscriptions"
 import { useTimelineTransactions } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
+import {
+  commitmentsForTransactionFilters,
+  countActiveTransactionFilterGroups,
+  hasActiveTransactionFilters,
+} from "@/src/modules/finance/shared/lib/ledger/transactions/transaction-filters"
+import type { TimelineTransactionFilters } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { buildTimelineMonths } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
 import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
@@ -36,35 +42,47 @@ export function useTransactionsList({
   timelineRef,
 }: TransactionsListInput) {
   const ledger = useTimelineMonths()
+  const [filters, setFilters] = useState<TimelineTransactionFilters>({})
+  const hasActiveFilters = hasActiveTransactionFilters(filters)
+  const activeFilterCount = countActiveTransactionFilterGroups(filters)
   const accountsQuery = useAccounts(enabled)
   const categoriesQuery = useCategories(enabled)
   const cardsQuery = useCards(enabled)
-  const loansQuery = useLoans(enabled)
+  const loansQuery = useLoans(enabled && !hasActiveFilters)
   const today = todayDateInput()
   const rangeStartDay = format(ledger.range.from, "yyyy-MM-dd")
   const rangeEndDay = format(endOfMonth(ledger.range.to), "yyyy-MM-dd")
   const upcomingFrom = rangeStartDay > today ? rangeStartDay : today
   const hasUpcomingWindow = upcomingFrom <= rangeEndDay
-  const upcomingQuery = useSubscriptionsUpcoming(enabled && hasUpcomingWindow, {
-    from: upcomingFrom,
-    to: rangeEndDay,
-  })
+  const upcomingQuery = useSubscriptionsUpcoming(
+    enabled && hasUpcomingWindow && !hasActiveFilters,
+    {
+      from: upcomingFrom,
+      to: rangeEndDay,
+    }
+  )
 
   const commitments = useMemo(
-    () => [
-      ...loanCommitments({
-        loans: loansQuery.data ?? [],
-        fromDate: today,
-      }),
-      ...subscriptionCommitments(upcomingQuery.data?.items ?? []),
-    ],
-    [loansQuery.data, upcomingQuery.data?.items, today]
+    () =>
+      commitmentsForTransactionFilters(
+        [
+          ...loanCommitments({
+            loans: loansQuery.data ?? [],
+            fromDate: today,
+          }),
+          ...subscriptionCommitments(upcomingQuery.data?.items ?? []),
+        ],
+        filters
+      ),
+    [loansQuery.data, upcomingQuery.data?.items, today, filters]
   )
   const commitmentsByMonth = useMemo(
     () => groupCommitmentsByMonth(commitments),
     [commitments]
   )
-  const commitmentsError = loansQuery.error ?? upcomingQuery.error
+  const commitmentsError = hasActiveFilters
+    ? null
+    : (loansQuery.error ?? upcomingQuery.error)
   const accounts = accountsQuery.data ?? []
   const cards = cardsQuery.data ?? []
   const categories = categoriesQuery.data ?? []
@@ -74,7 +92,7 @@ export function useTransactionsList({
   const timelineQuery = useTimelineTransactions(
     enabled,
     ledger.years,
-    {},
+    filters,
     ledger.currentMonthKey
   )
   const weekStartsOn = useWeekStartsOn()
@@ -122,6 +140,11 @@ export function useTransactionsList({
     categories,
     hasTargets,
     canTransfer,
+    filters,
+    setFilters,
+    hasActiveFilters,
+    activeFilterCount,
+    clearFilters: () => setFilters({}),
     timeline,
     activeMonth,
     timelineQuery,
@@ -130,3 +153,5 @@ export function useTransactionsList({
     upcomingQuery,
   }
 }
+
+export type TransactionsListModel = ReturnType<typeof useTransactionsList>

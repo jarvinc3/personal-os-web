@@ -140,6 +140,7 @@ describe("prefetchFinanceCurrentMonth", () => {
         "timeline",
         "month",
         "2026-10",
+        {},
         laPaz,
       ])
     )

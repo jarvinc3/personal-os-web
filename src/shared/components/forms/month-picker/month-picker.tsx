@@ -78,6 +78,7 @@ export function MonthPicker({
   indicator = "dots",
   renderDayContent,
   showMonthArrows = true,
+  showNavControls = true,
   labels,
   className,
 }: MonthPickerProps) {
@@ -119,6 +120,7 @@ export function MonthPicker({
         variant={variant}
         align={align}
         showMonthArrows={showMonthArrows}
+        showNavControls={showNavControls}
         labels={messages}
         navDirection={controller.navDirection}
         sheetOpen={controller.sheetOpen}

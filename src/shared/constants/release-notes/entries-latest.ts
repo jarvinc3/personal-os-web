@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.6",
+    highlights: [
+      "En Movimientos, la lupa de la cabecera abre una hoja para buscar por comercio o descripción y abrir el detalle del movimiento que elijas.",
+      "En Movimientos puedes filtrar por tipo, estado, categoría, cuenta o tarjeta, comercio u origen y rango de monto; los filtros se aplican a todos los meses y a los totales, y el botón te dice cuántos hay activos. Con filtros activos no se mezclan los movimientos programados.",
+      "El selector de mes queda a la izquierda sin flechas de cambio de mes, y a su derecha están los botones de búsqueda y filtros. Los gastos e ingresos sin categoría se tiñen de rojo o verde, y los programados se ven como el resto de movimientos sin repetir el día.",
+    ],
+  },
+  {
     version: "0.135.5",
     highlights: [
       "Al iniciar sesión en otro dispositivo, entrar a una vista protegida ya no muestra un error 404: el login te recuerda la vista que pediste y te lleva de vuelta después de iniciar sesión.",
@@ -287,12 +295,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.115.3",
     highlights: [
       "Sin cambios visibles: esta versión ordena por dentro los componentes de subida y la sección de apariencia de una institución.",
-    ],
-  },
-  {
-    version: "0.115.2",
-    highlights: [
-      "El color de una cuenta, una tarjeta, una categoría o una institución se elige ahora en el mismo campo: ves la muestra, el código del color y una flecha para abrir la paleta. En tarjetas e instituciones el campo deja de verse como un texto suelto dentro de la hoja.",
     ],
   },
 ]

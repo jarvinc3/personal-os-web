@@ -11,18 +11,24 @@ import {
   buildTransactionsSearchParams,
   transactionsFromPayload,
   type FinanceTransactionsQuery,
+  type TimelineTransactionFilters,
 } from "./transactions-query-params.ts"
 import {
   zonedMonthEnd,
   zonedMonthStart,
 } from "@/src/shared/lib/format/zoned-time"
 
-export function timelineMonthQueryKey(month: MonthKey, timeZone: string) {
+export function timelineMonthQueryKey(
+  month: MonthKey,
+  timeZone: string,
+  filters: TimelineTransactionFilters = {}
+) {
   return [
     ...FINANCE_TRANSACTIONS_QUERY_KEY,
     "timeline",
     "month",
     month,
+    filters,
     timeZone,
   ] as const
 }
@@ -31,18 +37,21 @@ export function timelineMonthQuery({
   month,
   get,
   timeZone,
+  filters = {},
 }: {
   month: MonthKey
   get: (path: string) => Promise<unknown>
   timeZone: string
+  filters?: TimelineTransactionFilters
 }) {
   const parsed = parseMonthKey(month)
   return {
-    queryKey: timelineMonthQueryKey(month, timeZone),
+    queryKey: timelineMonthQueryKey(month, timeZone, filters),
     staleTime: FINANCE_TIMELINE_STALE_TIME_MS,
     queryFn: () =>
       fetchAllTransactionPages({
         query: {
+          ...filters,
           dateFrom: zonedMonthStart(parsed.year, parsed.month, timeZone),
           dateTo: zonedMonthEnd(parsed.year, parsed.month, timeZone),
           limit: FINANCE_TIMELINE_PAGE_SIZE,
