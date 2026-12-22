@@ -110,6 +110,7 @@ export function FinanceTransactionsList({
         list={list}
         selection={selection}
         rowActions={rowActions}
+        chromeRef={chromeRef}
         timelineRef={timelineRef}
       />
 

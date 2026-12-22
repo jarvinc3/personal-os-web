@@ -101,7 +101,7 @@ function sheetHeaderContentClassName({
   showClose: boolean
 }): string {
   return cn(
-    "flex min-w-0 flex-1 flex-col gap-2 text-center md:text-left",
+    "flex min-w-0 flex-1 flex-col gap-1 text-center md:text-left",
     hasTrailingButtons ? "px-20 md:px-0" : "px-0",
     showStartAction && (showClose ? "pl-24 md:px-20" : "pl-14 md:px-20")
   )

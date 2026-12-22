@@ -123,7 +123,7 @@ describe("SheetHeader", () => {
     assert.match(title.className, /break-words/)
     const content = title.parentElement
     assert.ok(content, "falta el bloque de título y descripción")
-    assert.match(content.className, /gap-2/)
+    assert.match(content.className, /gap-1/)
     assert.doesNotMatch(content.className, /-space-y-2/)
     assert.match(content.className, /px-20/)
     assert.match(content.className, /text-center/)

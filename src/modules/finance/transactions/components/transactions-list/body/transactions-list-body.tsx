@@ -19,6 +19,7 @@ type TransactionsListBodyProps = {
   list: TransactionsListModel
   selection: TransactionSelectionMode
   rowActions: TransactionRowActions
+  chromeRef: RefObject<HTMLDivElement | null>
   timelineRef: RefObject<HTMLDivElement | null>
 }
 
@@ -28,6 +29,7 @@ export function TransactionsListBody({
   list,
   selection,
   rowActions,
+  chromeRef,
   timelineRef,
 }: TransactionsListBodyProps) {
   const queryClient = useQueryClient()
@@ -105,7 +107,7 @@ export function TransactionsListBody({
           <CurrentMonthJumpButton
             activeMonthKey={ledger.activeMonthKey}
             currentMonthKey={ledger.currentMonthKey}
-            topOffset={scroll.timelineOffset}
+            chromeRef={chromeRef}
             onJump={ledger.goToCurrentMonth}
           />
           <TransactionsFab

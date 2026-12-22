@@ -22,7 +22,10 @@ type WheelFieldProps = {
   defaultOpen?: boolean
   /** Control que comparte la fila del disparador. El panel sigue a ancho completo. */
   aside?: ReactNode
-  /** En móvil el aside se apila debajo del disparador; desde sm comparten fila. */
+  /**
+   * En móvil el aside se apila debajo del disparador (y debajo del panel si
+   * está abierto); desde sm comparten fila.
+   */
   stackAsideOnMobile?: boolean
   /**
    * Pie del panel. Si no se pasa, queda el botón Listo a la derecha.
@@ -33,23 +36,27 @@ type WheelFieldProps = {
 }
 
 type WheelFieldLayout = {
-  rowClassName: string
+  containerClassName: string
   triggerClassName: string
   asideClassName: string
+  contentClassName: string
 }
 
 function wheelFieldLayout(stackAsideOnMobile: boolean): WheelFieldLayout {
   if (stackAsideOnMobile) {
     return {
-      rowClassName: "flex w-full flex-col gap-2 sm:flex-row sm:items-center",
-      triggerClassName: "w-full sm:w-auto sm:flex-1",
-      asideClassName: "w-full sm:w-auto sm:shrink-0",
+      containerClassName:
+        "flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center",
+      triggerClassName: "order-1 w-full sm:w-auto sm:flex-1",
+      asideClassName: "order-3 w-full sm:order-2 sm:w-auto sm:shrink-0",
+      contentClassName: "order-2 w-full sm:order-3 sm:basis-full sm:pt-1",
     }
   }
   return {
-    rowClassName: "flex w-full items-center gap-2",
+    containerClassName: "flex w-full flex-wrap items-center gap-x-2",
     triggerClassName: "flex-1",
     asideClassName: "w-auto shrink-0",
+    contentClassName: "w-full basis-full pt-3",
   }
 }
 
@@ -93,7 +100,7 @@ export function WheelField({
         onOpenChange={setOpen}
         disabled={disabled}
       >
-        <div className={layout.rowClassName}>
+        <div className={layout.containerClassName}>
           <CollapsibleTrigger
             disabled={disabled}
             className={cn(
@@ -119,27 +126,27 @@ export function WheelField({
             />
           </CollapsibleTrigger>
           {aside ? <div className={layout.asideClassName}>{aside}</div> : null}
+          <CollapsibleContent className={layout.contentClassName}>
+            {children}
+            {footer ? (
+              footer(close)
+            ) : (
+              <div className="mt-3 flex w-full items-center">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className={cn("ml-auto", PRESSABLE_CLASS)}
+                  disabled={disabled}
+                  onClick={close}
+                >
+                  <CheckIcon className="size-4 shrink-0" />
+                  Listo
+                </Button>
+              </div>
+            )}
+          </CollapsibleContent>
         </div>
-        <CollapsibleContent className="w-full pt-3">
-          {children}
-          {footer ? (
-            footer(close)
-          ) : (
-            <div className="mt-3 flex w-full items-center">
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                className={cn("ml-auto", PRESSABLE_CLASS)}
-                disabled={disabled}
-                onClick={close}
-              >
-                <CheckIcon className="size-4 shrink-0" />
-                Listo
-              </Button>
-            </div>
-          )}
-        </CollapsibleContent>
       </Collapsible>
       {error ? <FieldError>{error}</FieldError> : null}
     </Field>

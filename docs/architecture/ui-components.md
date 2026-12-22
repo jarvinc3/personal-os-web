@@ -84,7 +84,7 @@ Un `Input type="number"` para cantidades **sí** es válido; no es fecha/hora. D
 
 `WheelField` (y `FinanceDateField`, `DayWheel`, que lo usan) es la presentación de una rueda:
 
-- El panel abierto ocupa **todo el ancho** del bloque que lo contiene. Si el disparador comparte fila con otro control, ese control va en `aside`, para que el panel siga a ancho completo.
+- El panel abierto ocupa **todo el ancho** del bloque que lo contiene. Si el disparador comparte fila con otro control, ese control va en `aside`, para que el panel siga a ancho completo. Con `stackAsideOnMobile`, en móvil el `aside` se apila debajo del disparador y, cuando el panel está abierto, pasa debajo del panel; desde `sm` vuelve a compartir fila con el disparador.
 - El pie del panel deja los atajos a la izquierda (`Hoy`, y `Sin fecha` si aplica). A la derecha, al fondo, va un botón `Listo`. Se habilita cuando ya hay un valor elegido. Al pulsarlo, cierra el panel. El valor ya quedó escrito al elegirlo.
 - `ChoiceGrid` recibe `accentColor` del módulo. El icono va sobre un fondo tenue de ese color. La celda elegida resalta con el fondo de ese acento al 10 % (`activeRowStyle`) y el borde del mismo color.
 
@@ -178,7 +178,7 @@ Cada hoja compone `Drawer`, `DrawerContent`, `SheetHeader`, `SheetBody` y `Drawe
 
 ### Cabecera y cierre de hoja
 
-`SheetHeader` ([`sheet-header.tsx`](../../src/shared/components/sheets/sheet-header.tsx)) es la cabecera de toda hoja. En móvil los botones van absolutos sin ocupar layout: la X de cerrar a la izquierda (`onClose`) y las acciones/menú a la derecha; título y descripción quedan centrados, con padding lateral y `break-words` para que un título largo no choque con los botones. El bloque separa título y descripción con `gap-2` (sin margen negativo) y la descripción usa `text-sm leading-tight`. En escritorio el título queda a la izquierda y las acciones y la X a la derecha. Respeta `startAction`, `pending`, `closeLabel`, `titleRef` y `titleTabIndex`; `SheetHeaderMenu` sigue en `actions`, con su menú `align="end"`.
+`SheetHeader` ([`sheet-header.tsx`](../../src/shared/components/sheets/sheet-header.tsx)) es la cabecera de toda hoja. En móvil los botones van absolutos sin ocupar layout: la X de cerrar a la izquierda (`onClose`) y las acciones/menú a la derecha; título y descripción quedan centrados, con padding lateral y `break-words` para que un título largo no choque con los botones. El bloque separa título y descripción con `gap-1` (sin margen negativo) y la descripción usa `text-sm leading-tight`. En escritorio el título queda a la izquierda y las acciones y la X a la derecha. Respeta `startAction`, `pending`, `closeLabel`, `titleRef` y `titleTabIndex`; `SheetHeaderMenu` sigue en `actions`, con su menú `align="end"`.
 
 Una hoja sin pie se cierra con la X del encabezado o deslizando hacia abajo; una hoja con pie de formulario cierra con Cancelar y no repite la X en la cabecera. Los pickers con `PickerCancelFooter` no llevan X en `SheetHeader`. Excepción escrita (hojas de filtros): `TransactionFilterSheet`, `InstrumentMovementsFilterSheet` y `ReviewFiltersSheet` cierran con la X y su pie lleva **Limpiar filtros** (icono `EraserIcon`) y **Aplicar**; limpiar solo resetea el borrador sin cerrar y la X no aplica.
 

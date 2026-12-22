@@ -75,11 +75,14 @@ describe("LedgerDateStatusField", () => {
     assert.ok(asideWrapper, "falta el wrapper del aside")
     assert.match(asideWrapper.className, /w-full/)
     assert.match(asideWrapper.className, /sm:w-auto/)
+    assert.match(asideWrapper.className, /order-3/)
+    assert.match(asideWrapper.className, /sm:order-2/)
 
     const row = asideWrapper.parentElement
     assert.ok(row, "falta la fila del selector y el toggle")
     assert.match(row.className, /flex-col/)
     assert.match(row.className, /sm:flex-row/)
+    assert.match(row.className, /sm:flex-wrap/)
 
     const trigger = row.querySelector<HTMLButtonElement>(
       '[data-slot="collapsible-trigger"]'
@@ -88,6 +91,44 @@ describe("LedgerDateStatusField", () => {
     assert.match(trigger.className, /min-w-0/)
     assert.match(trigger.className, /w-full/)
     assert.match(trigger.className, /sm:flex-1/)
+    assert.match(trigger.className, /order-1/)
+  })
+
+  it("en móvil el toggle queda debajo del panel abierto y en escritorio conserva la fila", async () => {
+    await dom.render(
+      createElement(
+        wheel.WheelField,
+        {
+          valueLabel: "9:07 a. m.",
+          icon: ClockIcon,
+          defaultOpen: true,
+          stackAsideOnMobile: true,
+          aside: createElement("span", null, "toggle"),
+        },
+        createElement("span", null, "rueda")
+      )
+    )
+
+    const aside = Array.from(document.querySelectorAll("span")).find(
+      (item) => item.textContent === "toggle"
+    )
+    assert.ok(aside, "falta el aside")
+    const asideWrapper = aside.parentElement
+    const row = asideWrapper?.parentElement
+    assert.ok(asideWrapper && row, "falta el contenedor del WheelField")
+    const content = row.querySelector<HTMLElement>(
+      '[data-slot="collapsible-content"]'
+    )
+    assert.ok(content, "falta el panel abierto de la rueda")
+    assert.equal(content.parentElement, row)
+
+    assert.match(row.className, /flex-col/)
+    assert.match(row.className, /sm:flex-row/)
+    assert.match(asideWrapper.className, /order-3/)
+    assert.match(asideWrapper.className, /sm:order-2/)
+    assert.match(content.className, /order-2/)
+    assert.match(content.className, /sm:order-3/)
+    assert.match(content.className, /sm:basis-full/)
   })
 
   it("mantiene en fila el aside de WheelField cuando no se pide apilar", async () => {
