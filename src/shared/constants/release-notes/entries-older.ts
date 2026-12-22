@@ -2,6 +2,20 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.4",
+    highlights: [
+      "El monto de la tarjeta se lee bien tanto en los colores claros como en los oscuros.",
+      "Los bloques pequeños de las pantallas llevan el mismo redondeo que el resto del sistema.",
+      "Los issues y los PRs nuevos se agregan solos al Project 3.",
+    ],
+  },
+  {
+    version: "0.100.3",
+    highlights: [
+      "La hoja de zona horaria abre con tu zona a la vista y resaltada, también en escritorio.",
+    ],
+  },
+  {
     version: "0.100.2",
     highlights: [
       "El catálogo de instituciones muestra los logos de Banco Popular y Banco Santa Cruz.",
@@ -278,18 +292,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
       "Al ver una transferencia entre monedas, cada cuenta muestra su propio monto: lo que salió y lo que llegó, con la tasa usada.",
       "Si un monto lleva más de dos decimales o pasa del máximo, el campo te lo dice antes de guardar.",
       "Una cuenta de efectivo se guarda siempre en Efectivo, aunque la estés creando desde un banco.",
-    ],
-  },
-  {
-    version: "0.47.9",
-    highlights: [
-      "Al crear una categoría desde el presupuesto, la hoja se cierra y la categoría queda elegida.",
-    ],
-  },
-  {
-    version: "0.47.8",
-    highlights: [
-      "Cuando ya conciliaste todos los productos del mes, el aviso de productos sin conciliar deja de aparecer.",
     ],
   },
 ]

@@ -298,7 +298,7 @@ describe("TransactionDetailScreen", () => {
     })
   })
 
-  it("renderiza un pago de tarjeta como Pago de tarjeta con su ruta y sus dos productos", async () => {
+  it("renderiza un pago de tarjeta como Pago de tarjeta con sus dos productos y sin Ruta", async () => {
     await renderScreen(
       transaction({
         type: "CARD_PAYMENT",
@@ -316,11 +316,13 @@ describe("TransactionDetailScreen", () => {
 
     await dom.waitForScreen(() => {
       const text = dom.container.textContent ?? ""
-      assert.equal(text.match(/Ahorros → Visa Premia/g)?.length, 2)
+      assert.equal(text.match(/Ahorros → Visa Premia/g)?.length, 1)
       assert.match(text, /Pago de tarjeta/)
-      assert.match(text, /Ruta/)
-      assert.ok((text.match(/Ahorros/g)?.length ?? 0) >= 3)
-      assert.ok((text.match(/Visa Premia/g)?.length ?? 0) >= 3)
+      assert.match(text, /Monto/)
+      assert.doesNotMatch(text, /Ruta/)
+      assert.doesNotMatch(text, /Monto recibido/)
+      assert.ok((text.match(/Ahorros/g)?.length ?? 0) >= 2)
+      assert.ok((text.match(/Visa Premia/g)?.length ?? 0) >= 2)
       assert.equal(
         document.querySelector('[data-test="page-title"]')?.textContent,
         "Pago de tarjeta"

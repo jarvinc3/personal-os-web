@@ -1,6 +1,5 @@
 import { AccountProductRow } from "@/src/modules/finance/shared/components/product-rows/account-product-row"
 import { CardProductRow } from "@/src/modules/finance/shared/components/product-rows/card-product-row"
-import { Money } from "@/src/modules/finance/shared/components/money"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -8,10 +7,7 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import { useFormatLocale } from "@/src/modules/settings/hooks/use-format-locale"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
-import {
-  isCardPaymentTransaction,
-  transferDirectionLabel,
-} from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import { isCardPaymentTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import { DetailField } from "@/src/modules/finance/transactions/components/transaction-detail/detail-field"
 import {
   crossCurrencyRate,
@@ -83,7 +79,7 @@ function OriginField({
     )
   }
   return (
-    <DetailField label="Origen">
+    <DetailField label="Origen" variant="boxed">
       <span className="text-sm">
         {transaction.accountName ?? transaction.cardName ?? "—"}
       </span>
@@ -132,7 +128,7 @@ function DestinationField({
     )
   }
   return (
-    <DetailField label="Destino">
+    <DetailField label="Destino" variant="boxed">
       <span className="text-sm">
         {transaction.transferToAccountName ??
           transaction.transferToCardName ??
@@ -156,11 +152,15 @@ function RateField({
   }
   if (!rateLabel) {
     return (
-      <p className="text-xs text-muted-foreground">{rateNote(isCardPayment)}</p>
+      <DetailField label="Tasa" variant="boxed">
+        <p className="text-xs text-muted-foreground">
+          {rateNote(isCardPayment)}
+        </p>
+      </DetailField>
     )
   }
   return (
-    <DetailField label={estimated ? "Tasa estimada" : "Tasa"}>
+    <DetailField label={estimated ? "Tasa estimada" : "Tasa"} variant="boxed">
       <span className="text-sm tabular-nums">{rateLabel}</span>
       {estimated ? (
         <p className="mt-1 text-xs text-muted-foreground">
@@ -207,27 +207,11 @@ export function TransactionTransferDetails({
         display={display}
       />
 
-      <DetailField label="Ruta">
-        <span className="text-sm">{transferDirectionLabel(transaction)}</span>
-      </DetailField>
-
       <RateField
         rateLabel={rateLabel}
         estimated={Boolean(transaction.transferEstimated)}
         isCardPayment={isCardPayment}
       />
-
-      {transaction.transferToAmount ? (
-        <DetailField label="Monto recibido">
-          <Money
-            value={transaction.transferToAmount}
-            display={{
-              ...display,
-              currency: transaction.transferToCurrency ?? transaction.currency,
-            }}
-          />
-        </DetailField>
-      ) : null}
     </>
   )
 }

@@ -2,6 +2,18 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.47.9",
+    highlights: [
+      "Al crear una categoría desde el presupuesto, la hoja se cierra y la categoría queda elegida.",
+    ],
+  },
+  {
+    version: "0.47.8",
+    highlights: [
+      "Cuando ya conciliaste todos los productos del mes, el aviso de productos sin conciliar deja de aparecer.",
+    ],
+  },
+  {
     version: "0.47.7",
     highlights: [
       "El aviso de productos sin conciliar cuenta lo mismo que muestra, resume los que sobran con «+N más» y te lleva a conciliar el producto con un toque.",
