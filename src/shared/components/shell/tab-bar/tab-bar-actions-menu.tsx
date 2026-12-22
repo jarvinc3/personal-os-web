@@ -4,10 +4,11 @@ import type { ModuleFabAction } from "@/src/shared/components/fab/module-fab-con
 import { cn } from "@/src/shared/lib/utils"
 import { motion } from "framer-motion"
 
+import { TAB_BAR_EASE, TAB_BAR_FADE_DURATION } from "./tab-bar-motion"
 import { TAB_BAR_ACTION_TONES } from "./tab-bar-tones"
 
 type TabBarActionsMenuProps = {
-  actions: ModuleFabAction[]
+  actions: readonly ModuleFabAction[]
   label: string
   columnCount: number
   reduceMotion: boolean
@@ -27,7 +28,10 @@ export function TabBarActionsMenu({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.2 }}
+      transition={{
+        duration: reduceMotion ? 0 : TAB_BAR_FADE_DURATION,
+        ease: TAB_BAR_EASE,
+      }}
       role="group"
       aria-label={label}
       className="grid w-full gap-2 p-2"

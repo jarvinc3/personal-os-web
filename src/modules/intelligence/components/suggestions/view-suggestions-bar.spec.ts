@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { after, before, describe, it } from "node:test"
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { AnimatePresence } from "framer-motion"
 import { act, createElement } from "react"
 
 import type { ViewSuggestionScope } from "@/src/modules/intelligence/lib/suggestions/view-suggestions"
@@ -158,6 +159,38 @@ function renderBar({
         aboveTabBar,
         onSelect: () => {},
       })
+    )
+  )
+}
+
+/** Monta la barra bajo AnimatePresence para probar su salida animada. */
+function renderBarInPresence({
+  visible,
+  scope,
+  api,
+}: {
+  visible: boolean
+  scope: ViewSuggestionScope
+  api: SuggestionsApi
+}) {
+  globalThis.fetch = api.serve as typeof fetch
+  queryClient.removeQueries()
+
+  return dom.render(
+    createElement(
+      QueryClientProvider,
+      { client: queryClient },
+      createElement(
+        AnimatePresence,
+        null,
+        visible
+          ? createElement(ViewSuggestionsBar, {
+              key: "suggestions",
+              scope,
+              onSelect: () => {},
+            })
+          : null
+      )
     )
   )
 }
@@ -343,6 +376,23 @@ describe("ViewSuggestionsBar", () => {
       "cada aviso que se abre se suelta"
     )
     assert.equal(offsetProperty(), "")
+  })
+
+  it("al ocultarse limpia el hueco reservado de inmediato aunque anime la salida", async () => {
+    const scope = { route: "/finance/transactions" }
+    const api = createSuggestionsApi()
+
+    await renderBarInPresence({ visible: true, scope, api })
+    await dom.waitForScreen(() => {
+      assert.equal(dismissButtons().length, SUGGESTIONS.length)
+    })
+    assert.equal(offsetProperty(), "8px")
+
+    await renderBarInPresence({ visible: false, scope, api })
+    assert.equal(offsetProperty(), "")
+    await dom.waitForScreen(() => {
+      assert.equal(barContainer(), null)
+    })
   })
 
   it("cierra la confirmación sin descartar cuando se cancela", async () => {

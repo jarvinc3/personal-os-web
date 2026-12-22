@@ -3,7 +3,7 @@
 import { ProgressRing } from "@/src/shared/components/data-display/progress-ring"
 import type { HoldProgressHandlers } from "@/src/shared/hooks/use-hold-progress"
 import { motion } from "framer-motion"
-import { Plus, SparklesIcon } from "lucide-react"
+import { Plus, SparklesIcon, XIcon } from "lucide-react"
 
 type TabBarMenuButtonProps = {
   label: string
@@ -62,6 +62,29 @@ export function TabBarAgentButton({ onLaunch }: { onLaunch: () => void }) {
       className="flex size-12 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-lg ring-1 ring-border"
     >
       <SparklesIcon className="size-5" aria-hidden />
+    </button>
+  )
+}
+
+type TabBarSelectionExitButtonProps = {
+  disabled?: boolean
+  onExit: () => void
+}
+
+/** Cancela el modo selección; comparte el círculo del botón derecho del tab bar. */
+export function TabBarSelectionExitButton({
+  disabled = false,
+  onExit,
+}: TabBarSelectionExitButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-label="Salir de la selección"
+      disabled={disabled}
+      onClick={onExit}
+      className="flex size-12 shrink-0 items-center justify-center rounded-full bg-background text-foreground shadow-lg ring-1 ring-border disabled:pointer-events-none disabled:opacity-40"
+    >
+      <XIcon className="size-5" aria-hidden="true" />
     </button>
   )
 }

@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.9] - 2026-12-21
+
+### Cambiado
+
+- En Movimientos, las tarjetas quedan más compactas: el icono o logo se acerca al texto sin pegarse al borde ni desalinear el monto y el chevron.
+- En el modo selección de Movimientos, la marca circular ocupa el lugar del icono de cada fila y las acciones viven en la barra de pestañas general en lugar de una barra flotante. La barra oculta pestañas y atajos, muestra cuántos movimientos llevas, las acciones Confirmar, Pendiente, Reversar y Eliminar y una X para salir, y también se muestra centrada abajo en escritorio.
+- Las sugerencias del agente se ocultan con una animación mientras hay una selección activa en Movimientos y vuelven al salir, sin dejar espacio reservado.
+
+### Corregido
+
+- La acción rápida de deslizar una fila de Movimientos para marcarla pendiente ahora dice «Pendiente» y cabe entera en la tira sin desbordar ni partirse.
+
 ## [0.135.8] - 2026-12-21
 
 ### Agregado

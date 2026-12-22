@@ -1,5 +1,3 @@
-"use client"
-
 import {
   CheckIcon,
   ClockIcon,
@@ -13,54 +11,39 @@ import {
   type BulkActionAvailability,
   type TransactionBulkAction,
 } from "@/src/modules/finance/transactions/lib/transaction/selection/transaction-bulk-actions"
-import {
-  SelectionActionBar,
-  type SelectionAction,
-} from "@/src/shared/components/shell/selection-action-bar"
+import type { TabBarSelectionAction } from "@/src/shared/context/tab-bar-context"
 
 const ACTION_LAYOUT: Record<
   TransactionBulkAction,
   { readonly label: string; readonly icon: LucideIcon }
 > = {
   confirm: { label: "Confirmar", icon: CheckIcon },
-  unconfirm: { label: "Marcar pendiente", icon: ClockIcon },
+  unconfirm: { label: "Pendiente", icon: ClockIcon },
   reverse: { label: "Reversar", icon: RotateCcwIcon },
   delete: { label: "Eliminar", icon: Trash2Icon },
 }
 
-type TransactionSelectionBarProps = {
-  count: number
+type TransactionSelectionActionsInput = {
   availability: BulkActionAvailability
   running: boolean
   onRequest: (action: TransactionBulkAction) => void
-  onClear: () => void
 }
 
 /**
- * Las cuatro acciones en lote. Cada una se habilita solo si la selección
- * entera la acepta, y todas quedan deshabilitadas mientras corre una.
+ * Las cuatro acciones en lote tal como las pinta el tab bar en modo selección.
+ * Cada una se habilita solo si la selección entera la acepta y todas quedan
+ * deshabilitadas mientras corre una.
  */
-export function TransactionSelectionBar({
-  count,
+export function transactionSelectionActions({
   availability,
   running,
   onRequest,
-  onClear,
-}: TransactionSelectionBarProps) {
-  const actions: SelectionAction[] = TRANSACTION_BULK_ACTIONS.map((action) => ({
+}: TransactionSelectionActionsInput): TabBarSelectionAction[] {
+  return TRANSACTION_BULK_ACTIONS.map((action) => ({
     id: action,
     label: ACTION_LAYOUT[action].label,
     icon: ACTION_LAYOUT[action].icon,
     disabled: running || !availability[action],
     onSelect: () => onRequest(action),
   }))
-
-  return (
-    <SelectionActionBar
-      selection={{ count }}
-      actions={actions}
-      onClear={onClear}
-      clearDisabled={running}
-    />
-  )
 }

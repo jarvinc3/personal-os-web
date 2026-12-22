@@ -47,14 +47,17 @@ Hoy el único `ModuleAppNav` cableado es `FINANCE_APP_NAV`. El Centro de ayuda (
 
 ## Chrome: dos superficies
 
-| Superficie      | Dónde                                    | Comportamiento                                                                                                                                                            |
-| --------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sidebar desktop | `AppSidebar`                             | Módulo con `items`: collapsible; hijos siempre visibles en el menú (incluye `showInTabBar: false`). Sidebar colapsado: dropdown a la derecha con **todas** las secciones. |
-| Tab bar móvil   | `ModuleTabBar` vía `ModuleSectionLayout` | `md:hidden`, fijo abajo, siempre visible (no se oculta al scroll). Filtra `showInTabBar === false`.                                                                       |
+| Superficie           | Dónde                                         | Comportamiento                                                                                                                                                                                                                                                  |
+| -------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sidebar desktop      | `AppSidebar`                                  | Módulo con `items`: collapsible; hijos siempre visibles en el menú (incluye `showInTabBar: false`). Sidebar colapsado: dropdown a la derecha con **todas** las secciones.                                                                                       |
+| Tab bar móvil        | `ModuleTabBar` vía `ModuleSectionLayout`      | `md:hidden`, fijo abajo, siempre visible (no se oculta al scroll). Filtra `showInTabBar === false`.                                                                                                                                                             |
+| Tab bar en selección | `ModuleTabBar` + `useRegisterTabBarSelection` | La pantalla registra su modo selección; el tab bar oculta pestañas y atajos, pinta las acciones de la selección con su cuenta y una X, y queda visible en móvil y escritorio (centrado abajo, con margen seguro). En escritorio el tab bar normal sigue oculto. |
 
 Regla de activo: `isModuleSectionActive(item, pathname)` — href (+ hijos si no `matchExact`) o `extraActiveHrefs`.
 
 En escritorio, `ModuleSectionLayout` reserva 80 px a la derecha cuando la vista registra un botón flotante (`ExpandableFab`), para que el FAB no tape badges ni contadores de las filas que pasan por debajo. En móvil el FAB cuelga del tab bar y el carril no aplica.
+
+En modo selección, `ModuleTabBar` sale de su `md:hidden` solo mientras la pantalla registra ese modo con `useRegisterTabBarSelection` (`src/shared/context/tab-bar-context.tsx`). Las pestañas y atajos se cambian por las acciones de la selección con `AnimatePresence`/`layout` y `useReducedMotion`; en anchos chicos las acciones son solo icono con `aria-label`/`title` y desde `sm` muestran su texto. La pantalla deja relleno inferior mientras dura la selección.
 
 ### Menú lateral en móvil
 

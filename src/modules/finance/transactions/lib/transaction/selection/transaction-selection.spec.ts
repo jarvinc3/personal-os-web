@@ -1,7 +1,12 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { TransactionsSelectionLayer } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-layer"
+import type { TransactionBulkActions } from "@/src/modules/finance/transactions/hooks/use-transaction-bulk-actions"
 
 import {
   readTransactionSelection,
@@ -160,5 +165,31 @@ describe("selectedTransactions", () => {
 
   it("returns nothing when the selection is empty", () => {
     assert.deepEqual(selectedTransactions([transaction("tx-1")], []), [])
+  })
+})
+
+describe("TransactionsSelectionLayer", () => {
+  it("no pinta la barra flotante de selección: las acciones viven en el tab bar", () => {
+    const bulk: TransactionBulkActions = {
+      availability: {
+        confirm: true,
+        unconfirm: true,
+        reverse: true,
+        delete: true,
+      },
+      runningAction: null,
+      dialogAction: null,
+      request: () => {},
+      confirmPending: async () => {},
+      dismissDialog: () => {},
+    }
+
+    const markup = renderToStaticMarkup(
+      createElement(TransactionsSelectionLayer, { bulk, count: 2 })
+    )
+
+    assert.doesNotMatch(markup, /Acciones de la selección/)
+    assert.doesNotMatch(markup, /role="region"/)
+    assert.doesNotMatch(markup, /Salir de la selección/)
   })
 })

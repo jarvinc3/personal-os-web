@@ -6,6 +6,7 @@ import { createElement } from "react"
 import { useAgentChatContexts } from "@/src/modules/intelligence/components/agent/overlay/use-agent-chat-contexts"
 import {
   TabBarVisibilityProvider,
+  useRegisterTabBarSelection,
   useRegisterTabBarVisible,
   useTabBarVisible,
 } from "@/src/shared/context/tab-bar-context"
@@ -27,8 +28,17 @@ after(async () => {
 })
 
 /** Deja el contexto resuelto en el panel: la prueba lo lee, no lo recuerda. */
-function ContextsProbe({ withTabBar = true }: { withTabBar?: boolean }) {
+const ACTIVE_SELECTION = { count: 1, actions: [], onExit: () => {} } as const
+
+function ContextsProbe({
+  withTabBar = true,
+  selecting = false,
+}: {
+  withTabBar?: boolean
+  selecting?: boolean
+}) {
   useRegisterTabBarVisible(withTabBar)
+  useRegisterTabBarSelection(selecting ? ACTIVE_SELECTION : null)
   const { showSuggestionsBar } = useAgentChatContexts()
   const tabBarVisible = useTabBarVisible()
 
@@ -45,7 +55,10 @@ function contextsPanel(): HTMLElement | null {
 
 async function renderAt(
   path: string,
-  { withTabBar = true }: { withTabBar?: boolean } = {}
+  {
+    withTabBar = true,
+    selecting = false,
+  }: { withTabBar?: boolean; selecting?: boolean } = {}
 ): Promise<void> {
   await dom.render(
     createElement(
@@ -55,7 +68,7 @@ async function renderAt(
         TestNextRouter,
         // El router de prueba guarda la ruta en estado: la clave lo remonta por ruta.
         { initialPath: path, key: path },
-        createElement(ContextsProbe, { withTabBar })
+        createElement(ContextsProbe, { withTabBar, selecting })
       )
     )
   )
@@ -82,6 +95,18 @@ describe("useAgentChatContexts", () => {
     await renderAt("/finance")
 
     assert.equal(contextsPanel()?.dataset.showSuggestions, "true")
+  })
+
+  it("esconde la barra de sugerencias mientras hay selección activa y la devuelve al salir", async () => {
+    await renderAt("/finance/transactions", { selecting: true })
+    await dom.waitForScreen(() => {
+      assert.equal(contextsPanel()?.dataset.showSuggestions, "false")
+    })
+
+    await renderAt("/finance/transactions", { selecting: false })
+    await dom.waitForScreen(() => {
+      assert.equal(contextsPanel()?.dataset.showSuggestions, "true")
+    })
   })
 
   it("muestra la barra en escritorio aunque la vista no tenga tab bar", async () => {

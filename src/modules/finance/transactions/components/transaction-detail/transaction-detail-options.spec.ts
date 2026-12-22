@@ -91,6 +91,7 @@ describe("transactionDetailOptions", () => {
       ["edit", "unconfirm", "reverse", "delete"]
     )
     const unconfirm = options.find((option) => option.id === "unconfirm")
+    assert.equal(unconfirm?.title, "Pendiente")
     assert.equal(unconfirm?.icon, ClockIcon)
     assert.equal(unconfirm?.quickAction, true)
     assert.equal(

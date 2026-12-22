@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { motion, useIsPresent, useReducedMotion } from "framer-motion"
 
 import { SuggestionDiscardDialog } from "@/src/modules/intelligence/components/suggestions/suggestion-discard-dialog"
 import { ViewSuggestionsRow } from "@/src/modules/intelligence/components/suggestions/view-suggestions-row"
@@ -24,6 +25,9 @@ const FLOATING_PLACEMENT_CLASS: Record<BarPlacement, string> = {
 
 const DESKTOP_FOOTER_CLASS =
   "md:static md:z-auto md:shrink-0 md:border-t md:border-border/60 md:bg-background md:px-6 md:py-2"
+
+const EASE = [0.22, 1, 0.36, 1] as const
+const FADE_DURATION = 0.2
 
 function placementOf(aboveTabBar: boolean): BarPlacement {
   return aboveTabBar ? "above-tab-bar" : "bottom"
@@ -59,6 +63,8 @@ export function ViewSuggestionsBar({
     null
   )
   const containerRef = useRef<HTMLDivElement>(null)
+  const isPresent = useIsPresent()
+  const reduceMotion = useReducedMotion() === true
   const suggestions = suggestionsQuery.data?.suggestions ?? []
   const viewLabel = agentContextViewLabel({
     route: scope.route,
@@ -69,7 +75,7 @@ export function ViewSuggestionsBar({
 
   useEffect(() => {
     const element = containerRef.current
-    if (!element || suggestions.length === 0) {
+    if (!element || !isPresent || suggestions.length === 0) {
       document.documentElement.style.removeProperty("--view-suggestions-offset")
       return
     }
@@ -89,7 +95,7 @@ export function ViewSuggestionsBar({
       observer?.disconnect()
       document.documentElement.style.removeProperty("--view-suggestions-offset")
     }
-  }, [suggestions.length])
+  }, [suggestions.length, isPresent])
 
   if (suggestions.length === 0) {
     return null
@@ -106,11 +112,18 @@ export function ViewSuggestionsBar({
 
   return (
     <>
-      <div
+      <motion.div
         ref={containerRef}
         data-slot="view-suggestions-bar"
         data-placement={placement}
         className={placementClassName(placement)}
+        initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        transition={{
+          duration: reduceMotion ? 0 : FADE_DURATION,
+          ease: EASE,
+        }}
       >
         <div className="pointer-events-auto mx-auto w-full max-w-3xl">
           <ViewSuggestionsRow
@@ -121,7 +134,7 @@ export function ViewSuggestionsBar({
             onRequestDismiss={setDismissTarget}
           />
         </div>
-      </div>
+      </motion.div>
       <SuggestionDiscardDialog
         suggestion={dismissTarget}
         viewLabel={viewLabel}

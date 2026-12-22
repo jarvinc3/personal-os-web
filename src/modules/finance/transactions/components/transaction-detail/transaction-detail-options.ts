@@ -75,7 +75,7 @@ export function transactionDetailOptions(
     },
     confirm: { title: "Confirmar", icon: CheckIcon, quickAction: true },
     unconfirm: {
-      title: "Marcar como pendiente",
+      title: "Pendiente",
       icon: ClockIcon,
       quickAction: true,
     },
