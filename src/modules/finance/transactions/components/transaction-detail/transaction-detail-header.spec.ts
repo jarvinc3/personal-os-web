@@ -99,7 +99,7 @@ describe("TransactionDetailHeader", () => {
     assert.doesNotMatch(html, /Súper/)
   })
 
-  it("un pago de tarjeta muestra la ruta, el tipo y el fondo azul", () => {
+  it("un pago de tarjeta muestra la ruta, el tipo, el fondo azul y conserva Monto", () => {
     const html = renderHeader({
       ...transaction,
       type: "CARD_PAYMENT",
@@ -110,12 +110,51 @@ describe("TransactionDetailHeader", () => {
       accountName: "Cuenta BHD ****0016",
       transferToCardId: "card-1",
       transferToCardName: "Visa Premia ****0016",
+      transferToAmount: "99.00",
+      transferToCurrency: "DOP",
     })
 
     assert.match(html, /Cuenta BHD \*\*\*\*0016 → Visa Premia \*\*\*\*0016/)
     assert.match(html, /Pago de tarjeta/)
     assert.match(html, /var\(--info\)/)
+    assert.match(html, />Monto</)
+    assert.match(html, /DOP \$10\.00/)
+    assert.doesNotMatch(html, /Monto recibido/)
+    assert.doesNotMatch(html, /DOP \$99\.00/)
     assert.doesNotMatch(html, /Transferencia/)
+  })
+
+  it("una transferencia titula Monto recibido y usa el monto y la moneda recibidos", () => {
+    const html = renderHeader({
+      ...transaction,
+      type: "TRANSFER",
+      transferGroupId: "tg-1",
+      amount: "100.00",
+      currency: "USD",
+      transferToAmount: "5850.00",
+      transferToCurrency: "DOP",
+    })
+
+    assert.match(html, /Monto recibido/)
+    assert.doesNotMatch(html, />Monto</)
+    assert.match(html, /DOP \$5,850\.00/)
+    assert.doesNotMatch(html, /USD \$100\.00/)
+    assert.ok(html.indexOf("Monto recibido") < html.indexOf("DOP"))
+  })
+
+  it("una transferencia sin monto recibido usa el monto de la transacción", () => {
+    const html = renderHeader({
+      ...transaction,
+      type: "TRANSFER",
+      transferGroupId: "tg-1",
+      status: "REVERSED",
+      amount: "12.50",
+      currency: "DOP",
+    })
+
+    assert.match(html, /Monto recibido/)
+    assert.match(html, /DOP \$12\.50/)
+    assert.match(html, /line-through/)
   })
 
   it("cambia el color según el tipo: ingreso verde, transferencia azul y reajuste ámbar", () => {

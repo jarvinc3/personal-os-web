@@ -2,11 +2,15 @@
 
 import { TransactionDetailFacts } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-facts"
 import { TransactionDetailHeader } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-header"
-import { TransactionDuplicateAlert } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
+import {
+  TransactionDuplicateAlert,
+  TransactionPlanningField,
+} from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
 import { TransactionReversalNotice } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-reversal-notice"
 import { TransactionSignalTrace } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-signal-trace"
 import { transactionProduct } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type {
   FinanceAccount,
   FinanceCard,
@@ -89,12 +93,18 @@ export function TransactionDetailSections({
         cards={cards}
         product={product}
         merchant={merchant}
-        unlinking={unlinking}
-        onOpenLink={onOpenLink}
-        onOpenUnlink={onOpenUnlink}
       />
 
       <TransactionSignalTrace transaction={transaction} />
+
+      {isTransferTransaction(transaction) ? null : (
+        <TransactionPlanningField
+          transaction={transaction}
+          unlinking={unlinking}
+          onOpenLink={onOpenLink}
+          onOpenUnlink={onOpenUnlink}
+        />
+      )}
     </div>
   )
 }

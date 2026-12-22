@@ -31,22 +31,17 @@ export function TransactionSignalTrace({
   }
 
   return (
-    <SummarySection title="Trazabilidad" icon={GitBranchIcon}>
+    <SummarySection
+      title="Trazabilidad"
+      icon={GitBranchIcon}
+      collapsible
+      defaultOpen={false}
+    >
       <div className="flex flex-col gap-3 p-1">
-        <DetailField label="Señal del correo">
-          <Item variant="default" className="px-3 py-2">
-            <ItemMedia variant="icon">
-              <GitBranchIcon />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle className="line-clamp-2 text-sm font-medium break-words">
-                {trace.signalId ? `ID ${trace.signalId}` : TRACE_NOT_AVAILABLE}
-              </ItemTitle>
-            </ItemContent>
-          </Item>
-        </DetailField>
-
-        <DetailField label="Correo de origen">
+        <DetailField
+          label="Correo de origen"
+          variant={trace.sourceEmailMessageId ? "plain" : "boxed"}
+        >
           {trace.sourceEmailMessageId ? (
             <Item
               variant="default"
@@ -74,16 +69,9 @@ export function TransactionSignalTrace({
               </ItemActions>
             </Item>
           ) : (
-            <Item variant="default" className="px-3 py-2">
-              <ItemMedia variant="icon">
-                <MailIcon />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle className="text-sm font-medium">
-                  {TRACE_NOT_AVAILABLE}
-                </ItemTitle>
-              </ItemContent>
-            </Item>
+            <span className="text-sm text-muted-foreground">
+              {TRACE_NOT_AVAILABLE}
+            </span>
           )}
         </DetailField>
       </div>

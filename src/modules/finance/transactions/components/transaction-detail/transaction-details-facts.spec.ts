@@ -9,6 +9,7 @@ import type {
   FinanceMerchant,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { TransactionPlanningField } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 type DetailsModule =
@@ -41,7 +42,7 @@ const display: FinanceMoneyDisplay = {
 const category: FinanceCategory = {
   id: "cat-1",
   name: "Súper",
-  icon: null,
+  icon: "🛒",
   color: "#16A34A",
   parentId: null,
   isSystem: false,
@@ -108,9 +109,6 @@ async function renderDetails(
     accounts: [],
     product: null,
     merchant,
-    unlinking: false,
-    onOpenLink: () => {},
-    onOpenUnlink: () => {},
     ...overrides,
   }
   await dom.render(createElement(details.TransactionDetailsFacts, props))
@@ -118,7 +116,7 @@ async function renderDetails(
 }
 
 describe("TransactionDetailsFacts", () => {
-  it("muestra Tarjeta o cuenta, Categoría y Comercio como campos con etiqueta arriba", async () => {
+  it("muestra Tarjeta o cuenta, Comercio y Categoría en orden con cards de entidad", async () => {
     const container = await renderDetails({
       product: { kind: "name", label: "Tarjeta", name: "Visa Premia" },
     })
@@ -126,11 +124,65 @@ describe("TransactionDetailsFacts", () => {
 
     assert.match(text, /Tarjeta o cuenta/)
     assert.match(text, /Visa Premia/)
-    assert.match(text, /Categoría/)
-    assert.match(text, /Súper/)
     assert.match(text, /Comercio/)
     assert.match(text, /Súper Ejemplo/)
+    assert.match(text, /Categoría/)
+    assert.match(text, /Súper/)
+    assert.ok(text.indexOf("Comercio") < text.indexOf("Categoría"))
     assert.ok(container.querySelector('a[href="/finance/merchants/mer-1"]'))
+    const categoryCard = container.querySelector('[data-slot="item"]')
+    assert.ok(categoryCard)
+    assert.match(categoryCard.textContent ?? "", /🛒/)
+    assert.match(categoryCard.getAttribute("style") ?? "", /color-mix/)
+    assert.equal(container.querySelector(".h-7.rounded-full"), null)
+  })
+
+  it("sin categoría pinta la card canónica Sin categoría con TagsIcon", async () => {
+    const container = await renderDetails({
+      transaction: transaction({ categoryId: null }),
+    })
+    const text = container.textContent ?? ""
+
+    assert.match(text, /Sin categoría/)
+    const categoryCard = container.querySelector('[data-slot="item"]')
+    assert.ok(categoryCard)
+    assert.match(categoryCard.textContent ?? "", /Sin categoría/)
+    assert.ok(categoryCard.querySelector(".lucide-tags"))
+    assert.equal(container.querySelector(".h-7.rounded-full"), null)
+  })
+
+  it("envuelve en Card los textos de respaldo y no las cards de entidad", async () => {
+    const container = await renderDetails({
+      transaction: transaction({
+        categoryId: null,
+        accountId: null,
+        accountName: null,
+        cardId: null,
+        cardName: null,
+        merchant: null,
+        merchantName: null,
+      }),
+      product: null,
+      merchant: null,
+    })
+    const cards = Array.from(
+      container.querySelectorAll<HTMLElement>('[data-slot="card"]')
+    )
+    const productBox = cards.find((card) =>
+      card.textContent?.includes("Tarjeta o cuenta")
+    )
+    const merchantBox = cards.find((card) =>
+      card.textContent?.includes("Comercio")
+    )
+
+    assert.ok(productBox)
+    assert.ok(merchantBox)
+    for (const box of [productBox, merchantBox]) {
+      assert.match(box.className, /border-border/)
+      assert.match(box.className, /bg-muted\/50/)
+      assert.match(box.className, /p-3/)
+    }
+    assert.ok(container.querySelector('[data-slot="item"]'))
   })
 
   it("cuando el comercio no está cargado queda su nombre y Sin categoría", async () => {
@@ -174,27 +226,47 @@ describe("TransactionDetailsFacts", () => {
     assert.match(text, /Origen/)
     assert.doesNotMatch(text, /Comercio/)
   })
+})
 
-  it("muestra el botón para vincular y llama a onOpenLink", async () => {
+type PlanningProps = Parameters<typeof TransactionPlanningField>[0]
+
+async function renderPlanning(
+  overrides: Partial<PlanningProps> = {}
+): Promise<HTMLElement> {
+  await dom.render(
+    createElement(TransactionPlanningField, {
+      transaction: transaction(),
+      unlinking: false,
+      onOpenLink: () => {},
+      onOpenUnlink: () => {},
+      ...overrides,
+    })
+  )
+  return dom.container
+}
+
+describe("TransactionPlanningField", () => {
+  it("sin vínculo muestra solo el botón Vincular con icono y abre el vínculo", async () => {
     let linked = 0
-    const container = await renderDetails({
+    const container = await renderPlanning({
       onOpenLink: () => {
         linked += 1
       },
     })
-    const button = Array.from(container.querySelectorAll("button")).find(
-      (item) => item.textContent?.includes("Vincular a cuota, cobro o meta")
-    )
-    assert.ok(button)
-    button.click()
+    const button = container.querySelector("button")
 
-    assert.match(container.textContent ?? "", /Planificación/)
+    assert.ok(button)
+    assert.match(button.textContent ?? "", /Vincular a cuota, cobro o meta/)
+    assert.ok(button.querySelector(".lucide-link"))
+    assert.doesNotMatch(container.textContent ?? "", /Planificación/)
+    assert.equal(container.querySelector('[data-slot="card"]'), null)
+    button.click()
     assert.equal(linked, 1)
   })
 
-  it("muestra el vínculo existente y permite quitarlo", async () => {
+  it("con vínculo muestra solo el botón para quitarlo y nombra la etiqueta", async () => {
     let unlinked = 0
-    const container = await renderDetails({
+    const container = await renderPlanning({
       transaction: transaction({
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
@@ -206,18 +278,21 @@ describe("TransactionDetailsFacts", () => {
         unlinked += 1
       },
     })
-    const button = Array.from(container.querySelectorAll("button")).find(
-      (item) => item.textContent?.includes("Quitar vínculo")
-    )
-    assert.ok(button)
-    button.click()
+    const button = container.querySelector("button")
 
-    assert.match(container.textContent ?? "", /Meta viaje/)
+    assert.ok(button)
+    assert.match(button.textContent ?? "", /Quitar vínculo/)
+    assert.ok(button.querySelector(".lucide-unlink"))
+    assert.match(button.getAttribute("aria-label") ?? "", /Meta viaje/)
+    assert.match(button.getAttribute("title") ?? "", /Meta viaje/)
+    assert.doesNotMatch(container.textContent ?? "", /Planificación/)
+    assert.equal(container.querySelector('[data-slot="card"]'), null)
+    button.click()
     assert.equal(unlinked, 1)
   })
 
   it("deshabilita Quitar vínculo mientras se está quitando", async () => {
-    const container = await renderDetails({
+    const container = await renderPlanning({
       transaction: transaction({
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
@@ -227,9 +302,8 @@ describe("TransactionDetailsFacts", () => {
       }),
       unlinking: true,
     })
-    const button = Array.from(container.querySelectorAll("button")).find(
-      (item) => item.textContent?.includes("Quitar vínculo")
-    )
+    const button = container.querySelector("button")
+
     assert.ok(button)
     assert.equal(button.disabled, true)
   })

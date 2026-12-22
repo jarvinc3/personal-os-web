@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.11] - 2026-12-21
+
+### Cambiado
+
+- En el detalle de un movimiento, la categoría se ve como su card (o la card «Sin categoría» si falta) y queda debajo de Comercio/Origen; la fecha, la descripción, las notas y los campos de texto del detalle se muestran en bloques con borde, fondo y padding.
+- La planificación sale de la sección Movimiento y queda al final del detalle como un solo botón para vincular o quitar el vínculo, sin etiqueta ni contenedor.
+- Trazabilidad ahora es una sección plegable cerrada por defecto: muestra solo el correo de origen con «Ver correo» o «No disponible» y ya no pinta la señal del correo.
+- En el detalle de una transferencia, la tarjeta superior dice «Monto recibido» y usa el monto y la moneda recibidos cuando existen; los pagos de tarjeta conservan «Monto».
+
+### Eliminado
+
+- En una transferencia se quitan el campo Ruta y el Monto recibido duplicado del cuerpo.
+
 ## [0.135.10] - 2026-12-21
 
 ### Agregado

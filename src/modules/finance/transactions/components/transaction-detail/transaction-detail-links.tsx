@@ -1,7 +1,6 @@
 "use client"
 
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import { DetailField } from "@/src/modules/finance/transactions/components/transaction-detail/detail-field"
 import {
   ALERT_SOFT_TONE_CLASS_NAME,
   Alert,
@@ -13,7 +12,6 @@ import {
   CopyIcon,
   GitMergeIcon,
   LinkIcon,
-  TargetIcon,
   UnlinkIcon,
   XIcon,
 } from "lucide-react"
@@ -83,40 +81,35 @@ export function TransactionPlanningField({
   onOpenLink,
   onOpenUnlink,
 }: TransactionPlanningFieldProps) {
+  if (transaction.planningLink) {
+    const removeLabel = `Quitar vínculo de ${transaction.planningLink.label}`
+    return (
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        className="w-fit"
+        disabled={unlinking}
+        onClick={onOpenUnlink}
+        aria-label={removeLabel}
+        title={removeLabel}
+      >
+        <UnlinkIcon className="size-4 shrink-0" aria-hidden />
+        Quitar vínculo
+      </Button>
+    )
+  }
+
   return (
-    <DetailField label="Planificación">
-      {transaction.planningLink ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-2.5">
-          <span className="flex min-w-0 items-center gap-2 text-sm font-medium">
-            <TargetIcon
-              className="size-4 shrink-0 text-muted-foreground"
-              aria-hidden
-            />
-            <span className="truncate">{transaction.planningLink.label}</span>
-          </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={unlinking}
-            onClick={onOpenUnlink}
-          >
-            <UnlinkIcon className="size-4 shrink-0" />
-            Quitar vínculo
-          </Button>
-        </div>
-      ) : (
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          className="w-fit"
-          onClick={onOpenLink}
-        >
-          <LinkIcon className="size-4 shrink-0" />
-          Vincular a cuota, cobro o meta
-        </Button>
-      )}
-    </DetailField>
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      className="w-fit"
+      onClick={onOpenLink}
+    >
+      <LinkIcon className="size-4 shrink-0" aria-hidden />
+      Vincular a cuota, cobro o meta
+    </Button>
   )
 }

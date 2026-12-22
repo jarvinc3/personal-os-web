@@ -20,9 +20,6 @@ type TransactionDetailFactsProps = {
   cards: readonly FinanceCard[]
   product: TransactionProduct | null
   merchant: FinanceMerchant | null
-  unlinking: boolean
-  onOpenLink: () => void
-  onOpenUnlink: () => void
 }
 
 export function TransactionDetailFacts({
@@ -33,9 +30,6 @@ export function TransactionDetailFacts({
   cards,
   product,
   merchant,
-  unlinking,
-  onOpenLink,
-  onOpenUnlink,
 }: TransactionDetailFactsProps) {
   return (
     <TransactionSummaryFacts
@@ -47,9 +41,6 @@ export function TransactionDetailFacts({
       product={product}
       merchant={merchant}
       isTransfer={isTransferTransaction(transaction)}
-      unlinking={unlinking}
-      onOpenLink={onOpenLink}
-      onOpenUnlink={onOpenUnlink}
     />
   )
 }

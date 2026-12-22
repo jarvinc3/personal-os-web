@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.11",
+    highlights: [
+      "En el detalle de un movimiento, la categoría se ve como su propia card (y «Sin categoría» si falta) debajo de Comercio u Origen; la fecha, la descripción, las notas y la tasa se leen en bloques con fondo y borde.",
+      "La planificación queda al final del detalle como un solo botón para vincular o quitar el vínculo, sin etiqueta aparte.",
+      "Trazabilidad ahora es una sección plegable que empieza cerrada y solo muestra el correo de origen con «Ver correo» o «No disponible»; la señal del correo ya no aparece.",
+      "En una transferencia, la tarjeta superior dice «Monto recibido» y muestra el monto que llegó a la cuenta o tarjeta de destino; se eliminan la ruta y el monto recibido duplicado del cuerpo. En un pago de tarjeta la tarjeta superior sigue diciendo «Monto».",
+    ],
+  },
+  {
     version: "0.135.10",
     highlights: [
       "En Movimientos, la lupa abre una paleta de búsqueda con resultados, carga, vacío y reintento; puedes moverte con el teclado y elegir un movimiento para abrir su detalle.",
@@ -280,21 +289,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "Los accesos de Ajustes → Finanzas y el botón de las guías avisan mientras abren la vista, sin dobles toques.",
       "Al vaciar datos, si los conteos cambiaron, el diálogo se queda abierto con la lista nueva para confirmar otra vez.",
       "Los puntos suspensivos se ven igual en toda la app.",
-    ],
-  },
-  {
-    version: "0.118.2",
-    highlights: [
-      "Productos estrena una dona segmentada para el patrimonio: toca un sector o una institución de la leyenda para ver su monto en el centro, y cambia de moneda con el botón junto al título.",
-      "El monto del centro ya no redondea de más: 1.589.341 se muestra como 1.5 M.",
-      "Las sugerencias se leen mejor sobre el contenido y el fondo se desvanece bajo la barra de pestañas; Instituciones y Atajos usan el mismo título que Patrimonio neto.",
-    ],
-  },
-  {
-    version: "0.118.1",
-    highlights: [
-      "Las gráficas se sienten más pulidas: el resaltado vuelve suave al salir, el tooltip queda donde tocás en el móvil, se lee bien en claro y oscuro y cambiar los datos de la galería ya no reinicia la animación.",
-      "El anillo de patrimonio ya no se desarma al cambiar de moneda, y las barras y líneas ajustan su escala sin salirse de su espacio.",
     ],
   },
 ]

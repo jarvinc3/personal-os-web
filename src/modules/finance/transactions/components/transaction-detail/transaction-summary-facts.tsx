@@ -25,9 +25,6 @@ type TransactionSummaryFactsProps = {
   product: TransactionProduct | null
   merchant: FinanceMerchant | null
   isTransfer: boolean
-  unlinking: boolean
-  onOpenLink: () => void
-  onOpenUnlink: () => void
 }
 
 export function TransactionSummaryFacts({
@@ -39,9 +36,6 @@ export function TransactionSummaryFacts({
   product,
   merchant,
   isTransfer,
-  unlinking,
-  onOpenLink,
-  onOpenUnlink,
 }: TransactionSummaryFactsProps) {
   const description = transaction.description?.trim()
     ? transaction.description
@@ -69,23 +63,20 @@ export function TransactionSummaryFacts({
             accounts={accounts}
             product={product}
             merchant={merchant}
-            unlinking={unlinking}
-            onOpenLink={onOpenLink}
-            onOpenUnlink={onOpenUnlink}
           />
         )}
 
-        <DetailField label="Fecha">
+        <DetailField label="Fecha" variant="boxed">
           <span className="text-sm">
             {formatTransactionDate(transaction.transactionDate, display.locale)}
           </span>
         </DetailField>
 
-        <DetailField label="Descripción">
+        <DetailField label="Descripción" variant="boxed">
           <p className="text-sm break-words whitespace-normal">{description}</p>
         </DetailField>
 
-        <DetailField label="Notas">
+        <DetailField label="Notas" variant="boxed">
           <p className="text-sm break-words whitespace-normal">{notes}</p>
         </DetailField>
       </div>

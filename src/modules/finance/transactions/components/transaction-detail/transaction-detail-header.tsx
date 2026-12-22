@@ -5,6 +5,7 @@ import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import {
   displayedMovementSign,
+  isAccountTransferTransaction,
   isInactiveTransactionStatus,
   isTransferTransaction,
   movementSideMoney,
@@ -65,6 +66,27 @@ function movementTitle(
     transaction.accountName ??
     "Movimiento"
   )
+}
+
+function headerAmount(transaction: FinanceTransaction): {
+  amount: string
+  currency: string
+  label: string
+} {
+  const isAccountTransfer = isAccountTransferTransaction(transaction)
+  const receivedSide =
+    isAccountTransfer && transaction.transferToAmount
+      ? {
+          amount: transaction.transferToAmount,
+          currency: transaction.transferToCurrency ?? transaction.currency,
+        }
+      : null
+  const side = receivedSide ?? movementSideMoney(transaction)
+  return {
+    amount: side.amount,
+    currency: side.currency,
+    label: isAccountTransfer ? "Monto recibido" : "Monto",
+  }
 }
 
 function HeaderLeading({
@@ -144,7 +166,7 @@ export function TransactionDetailHeader({
   const isInactive = isInactiveTransactionStatus(tx.status)
   const icon = movementIcon({ transaction: tx, categories, isTransfer })
   const sign = displayedMovementSign(tx)
-  const side = movementSideMoney(tx)
+  const amount = headerAmount(tx)
   const title = movementTitle(tx, isTransfer)
   const typeLabel = transactionTypeLabel(tx.type)
   const toneToken = transactionDetailToneToken(tx)
@@ -183,11 +205,11 @@ export function TransactionDetailHeader({
 
       <div className="flex items-center justify-between gap-3">
         <p className="shrink-0 text-[11px] font-medium tracking-[0.16em] text-white/75 uppercase">
-          Monto
+          {amount.label}
         </p>
         <Money
-          value={side.amount}
-          display={{ ...display, currency: side.currency }}
+          value={amount.amount}
+          display={{ ...display, currency: amount.currency }}
           sign={sign ?? undefined}
           className={cn(
             "min-w-0 text-right text-xl font-bold text-white",

@@ -12,7 +12,6 @@ import type {
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { DetailField } from "@/src/modules/finance/transactions/components/transaction-detail/detail-field"
-import { TransactionPlanningField } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
 import type { TransactionProduct } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
 
@@ -23,9 +22,6 @@ type TransactionDetailsFactsProps = {
   accounts: readonly FinanceAccount[]
   product: TransactionProduct | null
   merchant: FinanceMerchant | null
-  unlinking: boolean
-  onOpenLink: () => void
-  onOpenUnlink: () => void
 }
 
 function ProductFieldValue({
@@ -70,7 +66,7 @@ function CategoryFieldValue({
   category: FinanceCategory | null
 }) {
   if (!category) {
-    return <span className="text-sm text-muted-foreground">Sin categoría</span>
+    return <CategoryCard name="Sin categoría" icon={null} isSystem={false} />
   }
   return (
     <CategoryCard
@@ -78,7 +74,6 @@ function CategoryFieldValue({
       icon={category.icon}
       color={category.color}
       isSystem={category.isSystem}
-      variant="chip"
     />
   )
 }
@@ -119,9 +114,6 @@ export function TransactionDetailsFacts({
   accounts,
   product,
   merchant,
-  unlinking,
-  onOpenLink,
-  onOpenUnlink,
 }: TransactionDetailsFactsProps) {
   const category = transaction.categoryId
     ? (categories.find((item) => item.id === transaction.categoryId) ?? null)
@@ -130,10 +122,14 @@ export function TransactionDetailsFacts({
     ? (categories.find((item) => item.id === merchant.categoryId) ?? null)
     : null
   const merchantLabel = transaction.type === "CREDIT" ? "Origen" : "Comercio"
+  const productIsCard = product?.kind === "card" || product?.kind === "account"
 
   return (
     <>
-      <DetailField label="Tarjeta o cuenta">
+      <DetailField
+        label="Tarjeta o cuenta"
+        variant={productIsCard ? "plain" : "boxed"}
+      >
         <ProductFieldValue
           product={product}
           accounts={accounts}
@@ -141,11 +137,7 @@ export function TransactionDetailsFacts({
         />
       </DetailField>
 
-      <DetailField label="Categoría">
-        <CategoryFieldValue category={category} />
-      </DetailField>
-
-      <DetailField label={merchantLabel}>
+      <DetailField label={merchantLabel} variant={merchant ? "plain" : "boxed"}>
         <MerchantFieldValue
           transaction={transaction}
           merchant={merchant}
@@ -154,12 +146,9 @@ export function TransactionDetailsFacts({
         />
       </DetailField>
 
-      <TransactionPlanningField
-        transaction={transaction}
-        unlinking={unlinking}
-        onOpenLink={onOpenLink}
-        onOpenUnlink={onOpenUnlink}
-      />
+      <DetailField label="Categoría">
+        <CategoryFieldValue category={category} />
+      </DetailField>
     </>
   )
 }
