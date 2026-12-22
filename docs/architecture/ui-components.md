@@ -314,7 +314,7 @@ Viven en `src/modules/finance/shared/components/forms/`. No copiarlos a otros m�
 - Cuenta o tarjeta: `DestinationTrigger` + `DestinationPickerSheet`; institución: `InstitutionTrigger` + `InstitutionPickerSheet`; categoría: `CategoryTrigger` + `CategoryPickerSheet`; país: `CountryTrigger` + `CountryPickerSheet`. `DestinationPickerSheet` acepta `noneLabel` cuando la elección puede quedar vacía. No se elige un catálogo largo en un `Select` inline.
 - Cerrar un formulario con cambios sin guardar: `useDiscardChanges` (`src/modules/finance/shared/hooks/forms/use-discard-changes.tsx`).
 - `Field` / `FieldLabel` / `FieldError` (`src/shared/components/ui/field.tsx`) → etiqueta y error en cualquier control con etiqueta, no solo en un formulario que envía
-- Campos de texto y select, en cualquier vista: icono líder del tipo de dato (`Field` + `InputGroup` con `InputGroupAddon`, `SelectTrigger` con `icon`). Placeholder solo como ejemplo o formato. Un catálogo largo abre hoja, no un `Select` inline. Estado binario en una fila: icono + `aria-label`, no la etiqueta cruda.
+- Campos de texto y select, en cualquier vista: icono líder del tipo de dato (`Field` + `InputGroup` con `InputGroupAddon`, `SelectTrigger` con `icon` obligatorio en TypeScript). Placeholder solo como ejemplo o formato. `Select` solo para listas cortas y cerradas (Tipo, Estado), con icono representativo en cada opción del desplegable cuando el filtro lo pide. Categoría, Comercio/Origen, Cuenta/Tarjeta y cualquier catálogo largo **nunca** se eligen con `Select` inline: en formularios y filtros se abre el drawer de su entidad (`CategoryPickerSheet`, `MerchantPickerSheet`, `DestinationPickerSheet`) desde su disparador canónico (`CategoryTrigger`, `MerchantCard` compacta, `DestinationTrigger`). Un selector abierto desde una hoja (también la de filtros) se anida con `usePicker` (`?picker=`) para conservar el borrador y no cerrar la hoja padre; su encabezado indica propósito y acción («Elegir categoría», «Elegir comercio u origen», «Seleccionar institución») y el paso en flujo guiado. Estado binario en una fila: icono + `aria-label`, no la etiqueta cruda.
 
 ### Botón de registrar o guardar
 
@@ -357,4 +357,4 @@ Molde: `transaction-form.tsx` y `transfer-form.tsx`. No copiar los componentes d
 
 ## Primitivos shadcn
 
-`Button`, `Input` (texto/número), `Switch`, `Select`, `Collapsible`, etc. en `src/shared/components/ui/`. Usarlos. No sustituyen a las ruedas de fecha/hora.
+`Button`, `Input` (texto/número), `Switch`, `Select`, `Collapsible`, `Command` / `CommandDialog`, etc. en `src/shared/components/ui/`. Usarlos. No sustituyen a las ruedas de fecha/hora. La paleta modal de búsqueda usa `Command` (`src/shared/components/ui/command.tsx`, ficha en la galería de overlays) y su `CommandInput` usa un solo control para limpiar.

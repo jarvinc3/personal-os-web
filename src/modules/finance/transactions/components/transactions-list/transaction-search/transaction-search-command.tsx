@@ -1,24 +1,25 @@
 "use client"
 
-import { SearchIcon, XIcon } from "lucide-react"
+import { XIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceCategory } from "@/src/modules/finance/shared/types/entities.types"
-import { TransactionSearchResults } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search-results"
+import { TransactionSearchResults } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search/transaction-search-results"
 import { useSearchPanel } from "@/src/modules/finance/transactions/components/transactions-list/use-search-panel"
 import type { TransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
-import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
-import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
 import {
-  InputGroup,
+  Command,
+  CommandDialog,
+  CommandInput,
+  CommandList,
+} from "@/src/shared/components/ui/command"
+import {
   InputGroupAddon,
   InputGroupButton,
-  InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
 
-type TransactionSearchSheetProps = {
+type TransactionSearchCommandProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   enabled: boolean
@@ -26,9 +27,11 @@ type TransactionSearchSheetProps = {
   categories: readonly FinanceCategory[]
   rowActions: TransactionRowActions
   onSelect: (id: string) => void
+  /** La navegación al detalle cierra la paleta por URL; no hace falta cerrarla antes. */
+  closeOnSelect?: boolean
 }
 
-export function TransactionSearchSheet({
+export function TransactionSearchCommand({
   open,
   onOpenChange,
   enabled,
@@ -36,7 +39,8 @@ export function TransactionSearchSheet({
   categories,
   rowActions,
   onSelect,
-}: TransactionSearchSheetProps) {
+  closeOnSelect = true,
+}: TransactionSearchCommandProps) {
   const panel = useSearchPanel({ enabled, open })
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -48,31 +52,33 @@ export function TransactionSearchSheet({
     return () => window.clearTimeout(timer)
   }, [open])
 
+  function choose(id: string) {
+    onSelect(id)
+    if (closeOnSelect) {
+      onOpenChange(false)
+    }
+  }
+
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent>
-        <SheetHeader
-          title="Buscar movimientos"
-          description="Encuentra un movimiento por comercio o descripción."
-          onClose={() => onOpenChange(false)}
-        />
-        <SheetBody className="gap-3">
-          <InputGroup className="h-11 shrink-0 overflow-hidden px-1">
-            <InputGroupAddon align="inline-start">
-              <SearchIcon className="text-muted-foreground" aria-hidden />
-            </InputGroupAddon>
-            <InputGroupInput
-              ref={inputRef}
-              type="search"
-              autoFocus
-              value={panel.search}
-              onChange={(event) => panel.setSearch(event.target.value)}
-              placeholder="Buscar comercio o descripción"
-              aria-label="Buscar movimientos"
-              aria-controls={panel.listId}
-              autoComplete="off"
-            />
-            {panel.search ? (
+    <CommandDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Buscar movimientos"
+      description="Encuentra un movimiento por comercio o descripción."
+      className="max-w-xl"
+    >
+      <Command shouldFilter={false} loop label="Buscar movimientos">
+        <CommandInput
+          ref={inputRef}
+          autoFocus
+          value={panel.search}
+          onValueChange={panel.setSearch}
+          placeholder="Buscar comercio o descripción"
+          aria-label="Buscar movimientos"
+          autoComplete="off"
+          aria-controls={panel.listId}
+          trailing={
+            panel.search ? (
               <InputGroupAddon align="inline-end">
                 <InputGroupButton
                   aria-label="Limpiar búsqueda"
@@ -81,17 +87,23 @@ export function TransactionSearchSheet({
                   <XIcon aria-hidden />
                 </InputGroupButton>
               </InputGroupAddon>
-            ) : null}
-          </InputGroup>
+            ) : null
+          }
+        />
+        <CommandList
+          id={panel.listId}
+          aria-label="Resultados de búsqueda"
+          className="max-h-[min(60vh,24rem)] p-1"
+        >
           <TransactionSearchResults
             panel={panel}
             categories={categories}
             display={display}
             rowActions={rowActions}
-            onSelect={onSelect}
+            onSelect={choose}
           />
-        </SheetBody>
-      </DrawerContent>
-    </Drawer>
+        </CommandList>
+      </Command>
+    </CommandDialog>
   )
 }

@@ -35,8 +35,11 @@ export function ReviewTransactionDirectionField({
         value={value}
         onValueChange={(next) => onChange((next ?? "") as TransactionDirection)}
       >
-        <SelectTrigger id={`direction-${fieldId}`} className="w-full">
-          <ArrowLeftRight className="size-4" aria-hidden="true" />
+        <SelectTrigger
+          id={`direction-${fieldId}`}
+          icon={ArrowLeftRight}
+          className="w-full"
+        >
           <SelectValue placeholder="Sin dirección">
             {(current: string | null) =>
               reviewSelectLabel(

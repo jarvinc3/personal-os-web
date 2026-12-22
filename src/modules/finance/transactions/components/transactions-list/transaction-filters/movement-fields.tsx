@@ -1,42 +1,90 @@
 "use client"
 
 import {
+  ChevronDownIcon,
   ListFilterIcon,
-  SearchIcon,
   SlidersHorizontalIcon,
   StoreIcon,
-  TagIcon,
 } from "lucide-react"
 
+import { CategoryTrigger } from "@/src/modules/finance/shared/components/pickers/category-trigger"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { TransactionFilterDraft } from "@/src/modules/finance/shared/lib/ledger/transactions/transaction-filters"
+import type {
+  FinanceCategory,
+  FinanceMerchant,
+} from "@/src/modules/finance/shared/types/entities.types"
+import { MerchantCard } from "@/src/modules/finance/merchants"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Field, FieldLabel } from "@/src/shared/components/ui/field"
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/src/shared/components/ui/input-group"
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
+import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
 
 import { FilterSelect } from "./filter-select"
-import {
-  STATUS_OPTIONS,
-  TYPE_OPTIONS,
-  type FilterOption,
-} from "./filter-options"
+import { STATUS_OPTIONS, TYPE_OPTIONS } from "./filter-options"
+
+function MerchantFilterTrigger({
+  merchant,
+  display,
+  onClick,
+}: {
+  merchant: FinanceMerchant | null
+  display: FinanceMoneyDisplay
+  onClick: () => void
+}) {
+  if (merchant) {
+    return (
+      <MerchantCard
+        merchant={merchant}
+        display={display}
+        variant="compact"
+        onPress={onClick}
+      />
+    )
+  }
+
+  return (
+    <Item
+      render={<button type="button" onClick={onClick} />}
+      className={cn("h-14 gap-3 bg-card px-3", PRESSABLE_CLASS)}
+    >
+      <ItemMedia className="text-muted-foreground">
+        <StoreIcon className="size-4" aria-hidden />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">Todos los comercios</ItemTitle>
+      </ItemContent>
+      <ItemActions>
+        <ChevronDownIcon
+          className="size-4 shrink-0 text-muted-foreground"
+          aria-hidden
+        />
+      </ItemActions>
+    </Item>
+  )
+}
 
 export function TransactionFilterMovementFields({
   draft,
-  categoryOptions,
-  merchantOptions,
-  merchantSearch,
-  onMerchantSearchChange,
+  category,
+  merchant,
+  display,
+  onOpenCategory,
+  onOpenMerchant,
   onPatch,
 }: {
   draft: TransactionFilterDraft
-  categoryOptions: readonly FilterOption[]
-  merchantOptions: readonly FilterOption[]
-  merchantSearch: string
-  onMerchantSearchChange: (value: string) => void
+  category: FinanceCategory | null
+  merchant: FinanceMerchant | null
+  display: FinanceMoneyDisplay
+  onOpenCategory: () => void
+  onOpenMerchant: () => void
   onPatch: (patch: Partial<TransactionFilterDraft>) => void
 }) {
   function changeType(value: string) {
@@ -71,42 +119,26 @@ export function TransactionFilterMovementFields({
         options={STATUS_OPTIONS}
         onChange={changeStatus}
       />
-      <FilterSelect
-        id="transaction-filter-category"
-        label="Categoría"
-        icon={TagIcon}
-        value={draft.categoryId}
-        options={categoryOptions}
-        onChange={(categoryId) => onPatch({ categoryId })}
-      />
       <Field className="gap-1">
-        <FieldLabel
-          htmlFor="transaction-filter-merchant-search"
-          className="text-sm text-muted-foreground"
-        >
-          Buscar comercio
+        <FieldLabel className="text-sm text-muted-foreground">
+          Categoría
         </FieldLabel>
-        <InputGroup className="h-11 overflow-hidden px-1">
-          <InputGroupAddon align="inline-start">
-            <SearchIcon className="text-muted-foreground" aria-hidden />
-          </InputGroupAddon>
-          <InputGroupInput
-            id="transaction-filter-merchant-search"
-            type="search"
-            value={merchantSearch}
-            onChange={(event) => onMerchantSearchChange(event.target.value)}
-            autoComplete="off"
-          />
-        </InputGroup>
+        <CategoryTrigger
+          category={category}
+          placeholder="Todas las categorías"
+          onClick={onOpenCategory}
+        />
       </Field>
-      <FilterSelect
-        id="transaction-filter-merchant"
-        label="Comercio u origen"
-        icon={StoreIcon}
-        value={draft.merchantId}
-        options={merchantOptions}
-        onChange={(merchantId) => onPatch({ merchantId })}
-      />
+      <Field className="gap-1">
+        <FieldLabel className="text-sm text-muted-foreground">
+          Comercio u origen
+        </FieldLabel>
+        <MerchantFilterTrigger
+          merchant={merchant}
+          display={display}
+          onClick={onOpenMerchant}
+        />
+      </Field>
     </SummarySection>
   )
 }

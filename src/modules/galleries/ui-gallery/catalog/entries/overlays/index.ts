@@ -1,4 +1,5 @@
 import { alertDialogDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/alert-dialog"
+import { commandDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/command"
 import { dialogDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/dialog"
 import { drawerDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/drawer"
 import { popoverDoc } from "@/src/modules/galleries/ui-gallery/catalog/entries/overlays/popover"
@@ -12,6 +13,7 @@ import type { GalleryComponentMeta } from "@/src/modules/galleries/ui-gallery/ca
 
 export const overlaysDocs: readonly GalleryComponentMeta[] = [
   alertDialogDoc,
+  commandDoc,
   dialogDoc,
   drawerDoc,
   popoverDoc,

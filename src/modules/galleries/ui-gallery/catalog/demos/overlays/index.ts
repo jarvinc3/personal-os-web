@@ -3,6 +3,10 @@ import {
   alertDialogVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/alert-dialog"
 import {
+  commandDemos,
+  commandVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/command"
+import {
   dialogDemos,
   dialogVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/overlays/dialog"
@@ -43,6 +47,7 @@ import type {
 
 export const overlaysDemoMap: GalleryDemoMap = {
   "alert-dialog": alertDialogDemos,
+  command: commandDemos,
   dialog: dialogDemos,
   drawer: drawerDemos,
   popover: popoverDemos,
@@ -55,6 +60,7 @@ export const overlaysDemoMap: GalleryDemoMap = {
 
 export const overlaysVariantDemoMap: GalleryVariantDemoMap = {
   "alert-dialog": alertDialogVariantDemos,
+  command: commandVariantDemos,
   dialog: dialogVariantDemos,
   drawer: drawerVariantDemos,
   popover: popoverVariantDemos,

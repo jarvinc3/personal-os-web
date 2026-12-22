@@ -1,3 +1,5 @@
+import { SlidersHorizontalIcon } from "lucide-react"
+
 import {
   Select,
   SelectContent,
@@ -23,7 +25,7 @@ export const selectDemos: readonly GalleryDemoItem[] = [
     defaultValue="Cómoda"
     items={DENSITIES.map((name) => ({ value: name, label: name }))}
   >
-    <SelectTrigger className="w-full" aria-label="Densidad">
+    <SelectTrigger icon={SlidersHorizontalIcon} className="w-full" aria-label="Densidad">
       <SelectValue placeholder="Elige una densidad" />
     </SelectTrigger>
     <SelectContent>
@@ -41,7 +43,7 @@ export const selectDemos: readonly GalleryDemoItem[] = [
     disabled
     items={DENSITIES.map((name) => ({ value: name, label: name }))}
   >
-    <SelectTrigger className="w-full" aria-label="Densidad fija">
+    <SelectTrigger icon={SlidersHorizontalIcon} className="w-full" aria-label="Densidad fija">
       <SelectValue />
     </SelectTrigger>
     <SelectContent>
@@ -62,7 +64,11 @@ export const selectDemos: readonly GalleryDemoItem[] = [
           defaultValue="Cómoda"
           items={DENSITIES.map((name) => ({ value: name, label: name }))}
         >
-          <SelectTrigger className="w-full" aria-label="Densidad">
+          <SelectTrigger
+            icon={SlidersHorizontalIcon}
+            className="w-full"
+            aria-label="Densidad"
+          >
             <SelectValue placeholder="Elige una densidad" />
           </SelectTrigger>
           <SelectContent>
@@ -80,7 +86,11 @@ export const selectDemos: readonly GalleryDemoItem[] = [
           disabled
           items={DENSITIES.map((name) => ({ value: name, label: name }))}
         >
-          <SelectTrigger className="w-full" aria-label="Densidad fija">
+          <SelectTrigger
+            icon={SlidersHorizontalIcon}
+            className="w-full"
+            aria-label="Densidad fija"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -104,7 +114,11 @@ export const selectVariantDemos: GalleryVariantGroupDemos = {
       label: "sm",
       node: (
         <Select defaultValue="Cómoda">
-          <SelectTrigger size="sm" aria-label="Densidad pequeña">
+          <SelectTrigger
+            icon={SlidersHorizontalIcon}
+            size="sm"
+            aria-label="Densidad pequeña"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -123,7 +137,7 @@ export const selectVariantDemos: GalleryVariantGroupDemos = {
       label: "default",
       node: (
         <Select defaultValue="Cómoda">
-          <SelectTrigger aria-label="Densidad">
+          <SelectTrigger icon={SlidersHorizontalIcon} aria-label="Densidad">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -144,7 +158,7 @@ export const selectVariantDemos: GalleryVariantGroupDemos = {
       label: "normal",
       node: (
         <Select defaultValue="Cómoda">
-          <SelectTrigger aria-label="Densidad">
+          <SelectTrigger icon={SlidersHorizontalIcon} aria-label="Densidad">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -163,7 +177,11 @@ export const selectVariantDemos: GalleryVariantGroupDemos = {
       label: "invalid",
       node: (
         <Select defaultValue="Cómoda">
-          <SelectTrigger aria-label="Densidad con error" aria-invalid>
+          <SelectTrigger
+            icon={SlidersHorizontalIcon}
+            aria-label="Densidad con error"
+            aria-invalid
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -182,7 +200,10 @@ export const selectVariantDemos: GalleryVariantGroupDemos = {
       label: "disabled",
       node: (
         <Select defaultValue="Compacta" disabled>
-          <SelectTrigger aria-label="Densidad fija">
+          <SelectTrigger
+            icon={SlidersHorizontalIcon}
+            aria-label="Densidad fija"
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

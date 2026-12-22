@@ -2,6 +2,19 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.47.7",
+    highlights: [
+      "El aviso de productos sin conciliar cuenta lo mismo que muestra, resume los que sobran con «+N más» y te lleva a conciliar el producto con un toque.",
+      "Al crear un presupuesto ya no aparece una categoría elegida: la eliges tú, y si escribes una que no existe puedes crearla desde el mismo selector.",
+    ],
+  },
+  {
+    version: "0.47.6",
+    highlights: [
+      "Sin cambios visibles: ajustes internos en el formulario de movimientos y en el reparto de conciliación para que sea más fácil mantenerlos.",
+    ],
+  },
+  {
     version: "0.47.5",
     highlights: [
       "Al guardar un gasto o un ingreso vuelves a Movimientos con el movimiento que acabas de registrar. Si abriste el formulario desde una cuenta o una tarjeta, vuelves a esa pantalla con el movimiento en su historial.",

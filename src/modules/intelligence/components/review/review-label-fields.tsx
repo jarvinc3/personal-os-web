@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/src/shared/components/ui/select"
-import { Layers3, Tag } from "lucide-react"
+import { Layers3, Tag, Tags } from "lucide-react"
 
 export type ReviewRelevance = "" | "relevant" | "irrelevant"
 
@@ -66,8 +66,11 @@ export function ReviewLabelFields<T extends SemanticType>({
             }
             disabled={relevanceLocked}
           >
-            <SelectTrigger id={`relevance-${fieldId}`} className="w-full">
-              <Tag className="size-4" aria-hidden="true" />
+            <SelectTrigger
+              id={`relevance-${fieldId}`}
+              icon={Tag}
+              className="w-full"
+            >
               <SelectValue placeholder="Sin etiqueta">
                 {(value: string | null) =>
                   reviewSelectLabel(value, RELEVANCE_LABELS, "Sin etiqueta")
@@ -91,8 +94,11 @@ export function ReviewLabelFields<T extends SemanticType>({
             value={semanticType}
             onValueChange={(value) => value && onSemanticTypeChange(value as T)}
           >
-            <SelectTrigger id={`semantic-${fieldId}`} className="w-full">
-              <Tag className="size-4" aria-hidden="true" />
+            <SelectTrigger
+              id={`semantic-${fieldId}`}
+              icon={Tags}
+              className="w-full"
+            >
               <SelectValue placeholder="Elige un tipo">
                 {(value: string | null) =>
                   reviewSelectLabel(

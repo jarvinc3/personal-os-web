@@ -37,8 +37,11 @@ export function ReviewTransactionKindField({
         value={value}
         onValueChange={(next) => onChange((next ?? "") as TransactionKind)}
       >
-        <SelectTrigger id={`kind-${fieldId}`} className="w-full">
-          <ReceiptText className="size-4" aria-hidden="true" />
+        <SelectTrigger
+          id={`kind-${fieldId}`}
+          icon={ReceiptText}
+          className="w-full"
+        >
           <SelectValue placeholder="Elige un tipo">
             {(current: string | null) =>
               reviewSelectLabel(

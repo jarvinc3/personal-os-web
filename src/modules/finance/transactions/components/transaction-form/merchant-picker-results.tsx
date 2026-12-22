@@ -21,7 +21,7 @@ import type {
 import { MerchantCard } from "@/src/modules/finance/merchants"
 
 type MerchantPickerResultsProps = {
-  kind: FinanceMerchantKind
+  kind?: FinanceMerchantKind
   items: readonly FinanceMerchant[]
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
@@ -38,7 +38,10 @@ type MerchantPickerResultsProps = {
   onSelect: (merchant: FinanceMerchant) => void
 }
 
-const EMPTY_COPY = {
+const EMPTY_COPY: Record<
+  FinanceMerchantKind | "ALL",
+  { title: string; description: string }
+> = {
   MERCHANT: {
     title: "Sin comercios",
     description: "Escribe el nombre en el campo para crear uno nuevo.",
@@ -47,7 +50,11 @@ const EMPTY_COPY = {
     title: "Sin orígenes",
     description: "Escribe el origen en el campo para crear uno nuevo.",
   },
-} satisfies Record<FinanceMerchantKind, { title: string; description: string }>
+  ALL: {
+    title: "Sin comercios u orígenes",
+    description: "Todavía no hay comercios ni orígenes guardados.",
+  },
+}
 
 export function MerchantPickerResults({
   kind,
@@ -66,8 +73,8 @@ export function MerchantPickerResults({
   onLoadMore,
   onSelect,
 }: MerchantPickerResultsProps) {
-  const EmptyIcon = kind === "MERCHANT" ? StoreIcon : HandCoinsIcon
-  const empty = EMPTY_COPY[kind]
+  const EmptyIcon = kind === "ORIGIN" ? HandCoinsIcon : StoreIcon
+  const empty = EMPTY_COPY[kind ?? "ALL"]
   return (
     <>
       {isError ? (

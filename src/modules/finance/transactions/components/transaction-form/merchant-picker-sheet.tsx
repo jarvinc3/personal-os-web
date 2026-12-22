@@ -1,11 +1,17 @@
 "use client"
 
-import { SearchIcon } from "lucide-react"
+import { SearchIcon, StoreIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { Field } from "@/src/shared/components/ui/field"
+import {
+  Item,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/src/shared/components/ui/item"
 import {
   InputGroup,
   InputGroupAddon,
@@ -28,16 +34,43 @@ import { MerchantPickerResults } from "@/src/modules/finance/transactions/compon
 type MerchantPickerSheetProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
-  kind: FinanceMerchantKind
+  /** Sin tipo, lista comercios y orígenes juntos. */
+  kind?: FinanceMerchantKind
   display: FinanceMoneyDisplay
   selectedId?: string | null
   onSelect: (merchant: FinanceMerchant) => void
+  /** Fila opcional para volver a «todos». */
+  noneLabel?: string
+  onSelectNone?: () => void
 }
 
-const TITLES = {
+const TITLES: Record<FinanceMerchantKind | "ALL", string> = {
   MERCHANT: "Elegir comercio",
   ORIGIN: "Elegir origen",
-} satisfies Record<FinanceMerchantKind, string>
+  ALL: "Elegir comercio u origen",
+}
+
+function MerchantNoneRow({
+  label,
+  onSelect,
+}: {
+  label: string
+  onSelect: () => void
+}) {
+  return (
+    <Item
+      render={<button type="button" onClick={onSelect} />}
+      className="gap-3 bg-card px-3 py-3"
+    >
+      <ItemMedia className="text-muted-foreground">
+        <StoreIcon className="size-4" aria-hidden />
+      </ItemMedia>
+      <ItemContent className="min-w-0">
+        <ItemTitle className="w-full">{label}</ItemTitle>
+      </ItemContent>
+    </Item>
+  )
+}
 
 export function MerchantPickerSheet({
   open,
@@ -46,6 +79,8 @@ export function MerchantPickerSheet({
   display,
   selectedId = null,
   onSelect,
+  noneLabel,
+  onSelectNone,
 }: MerchantPickerSheetProps) {
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
@@ -68,12 +103,12 @@ export function MerchantPickerSheet({
   }, [open])
 
   const listQuery = useMerchants(open, {
-    kind,
+    ...(kind ? { kind } : {}),
     search: debouncedSearch.trim() || undefined,
   })
   const categories = useCategories(open).data ?? []
   const items = infiniteListItems(listQuery.data).filter(
-    (merchant) => merchant.kind === undefined || merchant.kind === kind
+    (merchant) => !kind || merchant.kind === undefined || merchant.kind === kind
   )
   const isLoading = listQuery.isPending && !listQuery.data
 
@@ -82,12 +117,21 @@ export function MerchantPickerSheet({
     onOpenChange(false)
   }
 
+  function chooseNone() {
+    onSelectNone?.()
+    onOpenChange(false)
+  }
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
         <SheetHeader
-          title={TITLES[kind]}
-          description="Elige uno existente o escribe uno nuevo."
+          title={TITLES[kind ?? "ALL"]}
+          description={
+            kind
+              ? "Elige uno existente o escribe uno nuevo."
+              : "Elige un comercio u origen existente."
+          }
         />
         <SheetBody>
           <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
@@ -102,13 +146,20 @@ export function MerchantPickerSheet({
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Buscar"
                   aria-label={
-                    kind === "MERCHANT" ? "Buscar comercio" : "Buscar origen"
+                    kind === "MERCHANT"
+                      ? "Buscar comercio"
+                      : kind === "ORIGIN"
+                        ? "Buscar origen"
+                        : "Buscar comercio u origen"
                   }
                   autoComplete="off"
                 />
               </InputGroup>
             </Field>
           </div>
+          {noneLabel && onSelectNone ? (
+            <MerchantNoneRow label={noneLabel} onSelect={chooseNone} />
+          ) : null}
           <MerchantPickerResults
             kind={kind}
             items={items}
