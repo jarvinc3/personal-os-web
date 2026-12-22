@@ -1,9 +1,12 @@
+import { format } from "date-fns"
+
 import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
 } from "@/src/modules/finance/shared/types/entities.types"
 import {
   isoMonthBounds,
+  isMonthInRange,
   nextMonthKey,
   parseMonthKey,
   type MonthKey,
@@ -71,49 +74,100 @@ export function subscriptionCommitments(
   }))
 }
 
-/** Keeps only the commitments due in the given `YYYY-MM` calendar month. */
-export function commitmentsInMonth(
+/** Current and next calendar months where scheduled notices are allowed. */
+export function scheduledMonths(
+  currentMonthKey: MonthKey
+): readonly [MonthKey, MonthKey] {
+  return [currentMonthKey, nextMonthKey(currentMonthKey)]
+}
+
+/** Keeps only the commitments due in any of the allowed `YYYY-MM` months. */
+export function commitmentsInMonths(
   commitments: readonly ScheduledCommitment[],
-  month: MonthKey
+  months: readonly MonthKey[]
 ): ScheduledCommitment[] {
-  return commitments.filter(
-    (commitment) => commitment.date.slice(0, 7) === month
+  const allowed = new Set(months)
+  return commitments.filter((commitment) =>
+    allowed.has(commitment.date.slice(0, 7))
   )
 }
 
-export type ScheduledMonthWindow = {
-  readonly monthKey: MonthKey
+export type ScheduledMonthsWindow = {
+  readonly months: readonly [MonthKey, MonthKey]
   readonly dateFrom: string
   readonly dateTo: string
 }
 
-/** The calendar month right after the current one, with inclusive ISO bounds. */
-export function scheduledMonthWindow(
+/** Inclusive subscription window: from today (or visible start) to next month end. */
+export function scheduledMonthsWindow({
+  currentMonthKey,
+  today,
+  visibleFrom,
+}: {
   currentMonthKey: MonthKey
-): ScheduledMonthWindow {
-  const monthKeyValue = nextMonthKey(currentMonthKey)
-  const { year, month } = parseMonthKey(monthKeyValue)
-  return { monthKey: monthKeyValue, ...isoMonthBounds(year, month) }
+  today: string
+  visibleFrom: string
+}): ScheduledMonthsWindow {
+  const months = scheduledMonths(currentMonthKey)
+  const current = parseMonthKey(months[0])
+  const next = parseMonthKey(months[1])
+  const currentStart = isoMonthBounds(current.year, current.month).dateFrom
+  const nextEnd = isoMonthBounds(next.year, next.month).dateTo
+  const afterToday = today > currentStart ? today : currentStart
+  const dateFrom = visibleFrom > afterToday ? visibleFrom : afterToday
+  return { months, dateFrom, dateTo: nextEnd }
 }
 
-/** Loan and subscription commitments that belong in the next month only. */
-export function scheduledCommitmentsForMonth({
+export type ScheduledMonthsQuery = {
+  readonly today: string
+  readonly hasVisibleMonth: boolean
+  readonly dateFrom: string
+  readonly dateTo: string
+}
+
+export function resolveScheduledMonthsQuery({
+  currentMonthKey,
+  today,
+  range,
+}: {
+  currentMonthKey: MonthKey
+  today: string
+  range: { from: Date; to: Date }
+}): ScheduledMonthsQuery {
+  const window = scheduledMonthsWindow({
+    currentMonthKey,
+    today,
+    visibleFrom: format(range.from, "yyyy-MM-dd"),
+  })
+  return {
+    today,
+    hasVisibleMonth: window.months.some((month) =>
+      isMonthInRange(range, month)
+    ),
+    dateFrom: window.dateFrom,
+    dateTo: window.dateTo,
+  }
+}
+
+/** Loan and subscription commitments due from today in current or next month. */
+export function scheduledCommitmentsForMonths({
   loans,
   charges,
   currentMonthKey,
+  today,
 }: {
   loans: readonly FinanceLoan[]
   charges: readonly FinanceSubscriptionUpcomingCharge[]
   currentMonthKey: MonthKey
+  today: string
 }): ScheduledCommitment[] {
-  const { monthKey, dateFrom } = scheduledMonthWindow(currentMonthKey)
-  return commitmentsInMonth(
+  return commitmentsInMonths(
     [
-      ...loanCommitments({ loans, fromDate: dateFrom }),
+      ...loanCommitments({ loans, fromDate: today }),
       ...subscriptionCommitments(charges),
     ],
-    monthKey
-  )
+    scheduledMonths(currentMonthKey)
+  ).filter((commitment) => commitment.date >= today)
 }
 
 /** Commitments grouped by `YYYY-MM`, each month ordered by date and name. */

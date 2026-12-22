@@ -65,7 +65,7 @@ export function TransactionSearchCommand({
       onOpenChange={onOpenChange}
       title="Buscar movimientos"
       description="Encuentra un movimiento por comercio o descripción."
-      className="max-w-xl"
+      className="max-sm:top-1/2 max-sm:-translate-y-1/2 sm:max-w-xl"
     >
       <Command shouldFilter={false} loop label="Buscar movimientos">
         <CommandInput

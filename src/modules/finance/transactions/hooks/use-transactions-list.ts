@@ -16,12 +16,12 @@ import {
   hasActiveTransactionFilters,
 } from "@/src/modules/finance/shared/lib/ledger/transactions/transaction-filters"
 import type { TimelineTransactionFilters } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
+import { todayDateInput } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { buildTimelineMonths } from "@/src/modules/finance/shared/lib/ledger/timeline/group-transactions-timeline"
-import { isMonthInRange } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import {
   groupCommitmentsByMonth,
-  scheduledCommitmentsForMonth,
-  scheduledMonthWindow,
+  resolveScheduledMonthsQuery,
+  scheduledCommitmentsForMonths,
 } from "@/src/modules/finance/transactions/lib/transaction/scheduled-commitments"
 import { useTimelineMonths } from "@/src/modules/finance/transactions/hooks/use-timeline-months"
 import { useTimelineScroll } from "@/src/modules/finance/transactions/hooks/use-timeline-scroll"
@@ -48,25 +48,23 @@ export function useTransactionsList({
   const categoriesQuery = useCategories(enabled)
   const cardsQuery = useCards(enabled)
   const loansQuery = useLoans(enabled && !hasActiveFilters)
-  const scheduledMonth = scheduledMonthWindow(ledger.currentMonthKey)
-  const isScheduledMonthInRange = isMonthInRange(
-    ledger.range,
-    scheduledMonth.monthKey
-  )
+  const scheduled = resolveScheduledMonthsQuery({
+    currentMonthKey: ledger.currentMonthKey,
+    today: todayDateInput(),
+    range: ledger.range,
+  })
   const upcomingQuery = useSubscriptionsUpcoming(
-    enabled && isScheduledMonthInRange && !hasActiveFilters,
-    {
-      from: scheduledMonth.dateFrom,
-      to: scheduledMonth.dateTo,
-    }
+    enabled && scheduled.hasVisibleMonth && !hasActiveFilters,
+    { from: scheduled.dateFrom, to: scheduled.dateTo }
   )
   const commitments = useMemo(
     () =>
       commitmentsForTransactionFilters(
-        scheduledCommitmentsForMonth({
+        scheduledCommitmentsForMonths({
           loans: loansQuery.data ?? [],
           charges: upcomingQuery.data?.items ?? [],
           currentMonthKey: ledger.currentMonthKey,
+          today: scheduled.today,
         }),
         filters
       ),
@@ -74,6 +72,7 @@ export function useTransactionsList({
       loansQuery.data,
       upcomingQuery.data?.items,
       ledger.currentMonthKey,
+      scheduled.today,
       filters,
     ]
   )

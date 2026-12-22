@@ -235,6 +235,10 @@ describe("TransactionFilterSheet", () => {
     await renderSheet()
     await waitForText("Filtrar movimientos")
 
+    assert.doesNotMatch(
+      topDrawer().textContent ?? "",
+      /Acota la lista y sus totales/
+    )
     assert.equal(document.querySelector("#transaction-filter-category"), null)
     assert.equal(document.querySelector("#transaction-filter-merchant"), null)
     assert.equal(document.querySelector("#transaction-filter-instrument"), null)

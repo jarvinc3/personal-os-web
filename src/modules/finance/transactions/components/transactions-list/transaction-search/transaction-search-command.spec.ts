@@ -168,6 +168,21 @@ function clearButtons(): HTMLButtonElement[] {
 }
 
 describe("TransactionSearchCommand", () => {
+  it("conserva el margen horizontal en móvil y amplía el ancho desde sm", async () => {
+    await renderCommand()
+
+    await dom.waitForScreen(() => {
+      assert.ok(document.querySelector("[data-slot='dialog-content']"))
+    })
+    const content = document.querySelector<HTMLElement>(
+      "[data-slot='dialog-content']"
+    )
+    assert.ok(content)
+    assert.match(content.className, /max-w-\[calc\(100%-2rem\)\]/)
+    assert.match(content.className, /sm:max-w-xl/)
+    assert.doesNotMatch(content.className, /(?:^|\s)max-w-xl(?:\s|$)/)
+  })
+
   it("enfoca el input, muestra la ayuda inicial y limpia con una sola X", async () => {
     await renderCommand()
 

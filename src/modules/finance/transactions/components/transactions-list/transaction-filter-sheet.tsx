@@ -196,7 +196,6 @@ function TransactionFilterSheetForm({
       <DrawerContent>
         <SheetHeader
           title="Filtrar movimientos"
-          description="Acota la lista y sus totales. El rango de fechas lo da el calendario."
           onClose={() => onOpenChange(false)}
         />
         <SheetBody>

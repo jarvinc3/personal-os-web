@@ -8,15 +8,17 @@ import type {
   FinanceLoan,
   FinanceSubscriptionUpcomingCharge,
 } from "@/src/modules/finance/shared/types/entities.types"
-import { nextMonthKey } from "@/src/modules/finance/shared/lib/ledger/timeline/month-window"
 import { ScheduledCommitments } from "@/src/modules/finance/transactions/components/transactions-list/scheduled-commitments"
 
 import {
-  commitmentsInMonth,
+  commitmentsInMonths,
   groupCommitmentsByMonth,
   loanCommitments,
+  resolveScheduledMonthsQuery,
   scheduledCommitmentDescription,
-  scheduledCommitmentsForMonth,
+  scheduledCommitmentsForMonths,
+  scheduledMonths,
+  scheduledMonthsWindow,
   subscriptionCommitments,
 } from "./scheduled-commitments.ts"
 
@@ -135,9 +137,86 @@ describe("subscriptionCommitments", () => {
   })
 })
 
-describe("commitmentsInMonth", () => {
-  it("desde diciembre solo deja los programados de enero", () => {
-    const scheduledMonth = nextMonthKey("2026-12")
+describe("scheduledMonths", () => {
+  it("en diciembre de 2026 permite diciembre y enero de 2027", () => {
+    assert.deepEqual(scheduledMonths("2026-12"), ["2026-12", "2027-01"])
+  })
+})
+
+describe("scheduledMonthsWindow", () => {
+  it("cubre desde hoy hasta el fin del mes siguiente", () => {
+    const window = scheduledMonthsWindow({
+      currentMonthKey: "2026-12",
+      today: "2026-12-15",
+      visibleFrom: "2026-12-01",
+    })
+
+    assert.deepEqual(window, {
+      months: ["2026-12", "2027-01"],
+      dateFrom: "2026-12-15",
+      dateTo: "2027-01-31",
+    })
+  })
+
+  it("empieza en el rango visible si arranca después de hoy", () => {
+    const window = scheduledMonthsWindow({
+      currentMonthKey: "2026-12",
+      today: "2026-12-15",
+      visibleFrom: "2027-01-01",
+    })
+
+    assert.equal(window.dateFrom, "2027-01-01")
+    assert.equal(window.dateTo, "2027-01-31")
+  })
+})
+
+describe("resolveScheduledMonthsQuery", () => {
+  it("habilita la consulta si el rango visible incluye solo el mes siguiente", () => {
+    const query = resolveScheduledMonthsQuery({
+      currentMonthKey: "2026-12",
+      today: "2026-12-15",
+      range: {
+        from: new Date(2027, 0, 1),
+        to: new Date(2027, 0, 1),
+      },
+    })
+
+    assert.equal(query.hasVisibleMonth, true)
+    assert.equal(query.dateFrom, "2027-01-01")
+    assert.equal(query.dateTo, "2027-01-31")
+  })
+
+  it("habilita la consulta si el rango visible incluye solo el mes actual", () => {
+    const query = resolveScheduledMonthsQuery({
+      currentMonthKey: "2026-12",
+      today: "2026-12-15",
+      range: {
+        from: new Date(2026, 11, 1),
+        to: new Date(2026, 11, 1),
+      },
+    })
+
+    assert.equal(query.hasVisibleMonth, true)
+    assert.equal(query.dateFrom, "2026-12-15")
+    assert.equal(query.dateTo, "2027-01-31")
+  })
+
+  it("no habilita la consulta en un mes futuro lejano", () => {
+    const query = resolveScheduledMonthsQuery({
+      currentMonthKey: "2026-12",
+      today: "2026-12-15",
+      range: {
+        from: new Date(2027, 2, 1),
+        to: new Date(2027, 2, 1),
+      },
+    })
+
+    assert.equal(query.hasVisibleMonth, false)
+  })
+})
+
+describe("commitmentsInMonths", () => {
+  it("solo deja los meses permitidos", () => {
     const commitments = [
       ...loanCommitments({
         loans: [
@@ -145,7 +224,7 @@ describe("commitmentsInMonth", () => {
           loan({ id: "jan", nextDueDate: "2027-01-15" }),
           loan({ id: "feb", nextDueDate: "2027-02-15" }),
         ],
-        fromDate: "2027-01-01",
+        fromDate: "2026-12-15",
       }),
       ...subscriptionCommitments([
         charge({ id: "sub-dec", date: "2026-12-25" }),
@@ -154,31 +233,38 @@ describe("commitmentsInMonth", () => {
       ]),
     ]
 
-    assert.equal(scheduledMonth, "2027-01")
     assert.deepEqual(
-      commitmentsInMonth(commitments, scheduledMonth).map((item) => item.id),
-      ["loan:jan", "sub-jan"]
+      commitmentsInMonths(commitments, scheduledMonths("2026-12")).map(
+        (item) => item.id
+      ),
+      ["loan:dec", "loan:jan", "sub-dec", "sub-jan"]
     )
   })
+})
 
-  it("arma solo los programados del mes siguiente al actual", () => {
-    const commitments = scheduledCommitmentsForMonth({
+describe("scheduledCommitmentsForMonths", () => {
+  it("en diciembre muestra diciembre y enero, y oculta febrero y posteriores", () => {
+    const commitments = scheduledCommitmentsForMonths({
       loans: [
+        loan({ id: "dec-past", nextDueDate: "2026-12-10" }),
         loan({ id: "dec", nextDueDate: "2026-12-20" }),
         loan({ id: "jan", nextDueDate: "2027-01-15" }),
         loan({ id: "feb", nextDueDate: "2027-02-15" }),
+        loan({ id: "mar", nextDueDate: "2027-03-15" }),
       ],
       charges: [
+        charge({ id: "sub-dec-past", date: "2026-12-10" }),
         charge({ id: "sub-dec", date: "2026-12-25" }),
         charge({ id: "sub-jan", date: "2027-01-05" }),
         charge({ id: "sub-feb", date: "2027-02-05" }),
       ],
       currentMonthKey: "2026-12",
+      today: "2026-12-15",
     })
 
     assert.deepEqual(
       commitments.map((item) => item.id),
-      ["loan:jan", "sub-jan"]
+      ["loan:dec", "loan:jan", "sub-dec", "sub-jan"]
     )
   })
 })
