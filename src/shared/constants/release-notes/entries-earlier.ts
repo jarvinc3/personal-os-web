@@ -2,6 +2,19 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.121.1",
+    highlights: [
+      "Sin cambios visibles: la app ya reconoce el borrado definitivo que publica el servidor, sin usarlo todavía en ninguna pantalla.",
+    ],
+  },
+  {
+    version: "0.121.0",
+    highlights: [
+      "Al elegir varios cobros aparece una barra flotante que dice cuántos llevas, cuánto falta y ofrece «Compartir», con el mismo estilo de la barra de pestañas.",
+      "Un botón de la barra te saca de la selección; al deseleccionar todo también se va sola.",
+    ],
+  },
+  {
     version: "0.118.3",
     highlights: [
       "El texto de los detalles de Finanzas se lee sobre cualquier color: si el fondo es claro, va en negro.",
@@ -277,22 +290,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     version: "0.100.10",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
-    ],
-  },
-  {
-    version: "0.100.9",
-    highlights: [
-      "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
-    ],
-  },
-  {
-    version: "0.100.6",
-    highlights: [
-      "El chat con el agente se ve como el mockup: el tab bar se convierte en el campo de texto y en escritorio abre como una ventana centrada.",
-      "El agente puede proponer un cambio de tope de presupuesto y tú lo aplicas con un botón.",
-      "Las sugerencias muestran tus datos reales y cada una se puede descartar.",
-      "El chat explica por qué falló una respuesta y permite reintentar el mismo turno.",
-      "El glosario de presupuesto explica qué es el tope.",
     ],
   },
 ]

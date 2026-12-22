@@ -2,6 +2,28 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.14] - 2026-12-22
+
+### Agregado
+
+- En la vista Comercios, el botón Nuevo comercio abre el formulario de alta y refresca la lista al guardar.
+- En el formulario de comercio u origen se puede elegir y subir un logo propio desde la creación, con una card de vista previa que se actualiza mientras escribes y muestra el logo de marca o dominio, el logo propio, las iniciales, la categoría y los alias.
+- El selector de categoría muestra las pestañas Gasto e Ingreso dentro del drawer cuando no tiene un tipo fijo, y el de comercio u origen muestra Comercios y Orígenes cuando no tiene un tipo fijo.
+
+### Cambiado
+
+- En Movimientos, los resultados de la búsqueda usan la misma card del timeline (borde, redondeo, separación, hover y cursor) y al cerrar la búsqueda se limpian el texto y los resultados anteriores.
+- En el drawer de filtros de Movimientos, el pie queda con Limpiar filtros y Aplicar filtros; se quita Cancelar y la X del encabezado solo cierra sin aplicar. Categoría y Comercio u origen abren su picker con pestañas cuando el filtro de tipo es todos.
+- Los selectores compartidos de categoría, comercio u origen, cuenta o tarjeta, moneda y país muestran la fila de «Todas» como una card con icono en fondo redondeado y sin chevron; la búsqueda queda fija arriba con el fondo del drawer; las categorías padre e hijas comparten la misma card con el tinte de su color.
+- En móvil, las cabeceras de las hojas colocan la X a la izquierda y las acciones a la derecha en posición absoluta, sin ocupar layout, con título y descripción centrados.
+- En el detalle de un movimiento o transferencia, el badge de estado muestra icono y colores según el estado; las cards de categoría y «Sin categoría» llevan borde, redondeo y fondo propio; las etiquetas de Fecha, Descripción, Notas y Tasa quedan fuera de la card; Trazabilidad muestra el asunto, el remitente y la fecha del correo de origen, y «Ver correo» lleva chevron; el botón de vincular planificación es más grande y ocupa todo el ancho en móvil.
+- El formulario de comercio u origen se reduce a dos secciones (datos y categoría) con la vista previa fuera de ellas, quita la descripción inicial de nombres alternativos, usa textos de origen en lugar de comercio cuando el tipo es origen y el selector de categoría lleva sus pestañas dentro del drawer.
+
+### Corregido
+
+- En el selector de categorías, las categorías padre con hijas usan el mismo fondo y tinte que las hijas, sin cambiar a un color distinto.
+- El campo de búsqueda de los selectores compartidos ya no se mueve al hacer scroll ni tiene un fondo distinto al del drawer.
+
 ## [0.135.13] - 2026-12-21
 
 ### Cambiado

@@ -2,6 +2,20 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.49.0",
+    highlights: [
+      "Ya puedes elegir tu zona horaria en Ajustes, Cuenta, Zona horaria; la primera vez se toma del navegador.",
+      "Las horas de Finanzas se muestran en tu zona, incluido el ajuste de saldo que crea la conciliación.",
+    ],
+  },
+  {
+    version: "0.48.0",
+    highlights: [
+      "En Productos, las instituciones se mueven con un deslizamiento horizontal y el botón Desplegar las abre en fila para verlas todas.",
+      "La pila vuelve a empezar donde la dejaste y recuerda si prefieres verla apilada o desplegada.",
+    ],
+  },
+  {
     version: "0.47.10",
     highlights: [
       "Al ver una transferencia entre monedas, cada cuenta muestra su propio monto: lo que salió y lo que llegó, con la tasa usada.",

@@ -2,6 +2,22 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.9",
+    highlights: [
+      "Sin cambios visibles: esta versión solo ordena el código de las pantallas de detalle de Finanzas.",
+    ],
+  },
+  {
+    version: "0.100.6",
+    highlights: [
+      "El chat con el agente se ve como el mockup: el tab bar se convierte en el campo de texto y en escritorio abre como una ventana centrada.",
+      "El agente puede proponer un cambio de tope de presupuesto y tú lo aplicas con un botón.",
+      "Las sugerencias muestran tus datos reales y cada una se puede descartar.",
+      "El chat explica por qué falló una respuesta y permite reintentar el mismo turno.",
+      "El glosario de presupuesto explica qué es el tope.",
+    ],
+  },
+  {
     version: "0.100.5",
     highlights: [
       "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
@@ -276,20 +292,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "El formulario de Gasto abre completo: la categoría se elige cuando la tocas y el campo Comercio queda a la vista.",
       "Si pasas una cuenta a Efectivo, la institución queda en Efectivo sin perder lo demás que escribiste.",
-    ],
-  },
-  {
-    version: "0.49.0",
-    highlights: [
-      "Ya puedes elegir tu zona horaria en Ajustes, Cuenta, Zona horaria; la primera vez se toma del navegador.",
-      "Las horas de Finanzas se muestran en tu zona, incluido el ajuste de saldo que crea la conciliación.",
-    ],
-  },
-  {
-    version: "0.48.0",
-    highlights: [
-      "En Productos, las instituciones se mueven con un deslizamiento horizontal y el botón Desplegar las abre en fila para verlas todas.",
-      "La pila vuelve a empezar donde la dejaste y recuerda si prefieres verla apilada o desplegada.",
     ],
   },
 ]

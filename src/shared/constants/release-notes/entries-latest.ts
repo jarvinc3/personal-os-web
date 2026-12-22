@@ -2,6 +2,16 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.14",
+    highlights: [
+      "En Movimientos, los resultados de la búsqueda se ven como las cards del timeline, con borde, redondeo y hover, y al cerrar la búsqueda se limpia el texto y se borran los resultados anteriores.",
+      "En los filtros de Movimientos, el pie tiene Limpiar filtros y Aplicar filtros, y Categoría y Comercio u origen se eligen en su drawer con pestañas para gastos e ingresos y para comercios u orígenes. En los selectores, la búsqueda queda fija arriba y las cards de «Todas» se ven como las demás.",
+      "En el móvil, las cabeceras de las hojas reparten la X a la izquierda y las acciones a la derecha sin mover el título, que queda centrado.",
+      "El detalle de un movimiento o transferencia muestra el estado con su icono y color, la categoría como card y los campos de texto con borde y fondo, con las etiquetas fuera de la card. En Trazabilidad se ven el asunto, el remitente y la fecha del correo de origen, y el botón de vincular planificación es más grande y ocupa todo el ancho en móvil.",
+      "El formulario de comercio u origen estrena una card de vista previa con su logo, permite subir un logo propio desde la creación, usa textos de «origen» cuando corresponde y elige la categoría en un drawer con pestañas. La vista Comercios suma un botón Nuevo comercio.",
+    ],
+  },
+  {
     version: "0.135.13",
     highlights: [
       "Los logos del banco y de la red de la tarjeta ahora se ven apilados y ligeramente superpuestos en las tarjetas y los movimientos, con un borde que los separa para distinguir ambos.",
@@ -280,19 +290,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Si un borrado es demasiado grande para la papelera, la app te avisa y te deja confirmar el borrado definitivo: continuar no se puede restaurar, y cancelar no borra nada.",
       "Vale para cuentas, tarjetas, instituciones, comercios, categorías y movimientos, y se confirma o se cancela con el teclado.",
-    ],
-  },
-  {
-    version: "0.121.1",
-    highlights: [
-      "Sin cambios visibles: la app ya reconoce el borrado definitivo que publica el servidor, sin usarlo todavía en ninguna pantalla.",
-    ],
-  },
-  {
-    version: "0.121.0",
-    highlights: [
-      "Al elegir varios cobros aparece una barra flotante que dice cuántos llevas, cuánto falta y ofrece «Compartir», con el mismo estilo de la barra de pestañas.",
-      "Un botón de la barra te saca de la selección; al deseleccionar todo también se va sola.",
     ],
   },
 ]
