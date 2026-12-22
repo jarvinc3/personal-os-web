@@ -1,3 +1,4 @@
+import { installmentDueTotal } from "@/src/modules/finance/shared/lib/instruments/loans/loan-payment"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
 import type {
   FinanceLoanInstallment,
@@ -71,7 +72,7 @@ const PENDING_REASON = "Solo se puede vincular un movimiento confirmado."
 const ACCOUNT_REASON = "Requiere cuenta de origen."
 const EMPTY_DEBIT_REASON = "No hay cuotas ni metas compatibles."
 const EMPTY_CREDIT_REASON = "No hay cobros compatibles."
-const RECEIVABLE_TOLERANCE = 0.005
+const AMOUNT_TOLERANCE = 0.005
 
 function isUnpaidInstallment(installment: FinanceLoanInstallment): boolean {
   return (
@@ -119,10 +120,29 @@ function receivableTarget(
   }
 }
 
+function installmentMatchesMovement(
+  candidate: PlanningInstallmentCandidate,
+  currency: string,
+  amount: number
+): boolean {
+  if (candidate.currency.trim().toUpperCase() !== currency) {
+    return false
+  }
+  return amount <= installmentDueTotal(candidate.installment) + AMOUNT_TOLERANCE
+}
+
 function debitTargets(input: PlanningCompatibilityInput): PlanningTarget[] {
-  const installments = input.installments
-    .filter(({ installment }) => isUnpaidInstallment(installment))
-    .map(installmentTarget)
+  const amount = parseFinanceMoney(input.amount)
+  const currency = input.currency.trim().toUpperCase()
+  const installments =
+    amount === null
+      ? []
+      : input.installments
+          .filter(({ installment }) => isUnpaidInstallment(installment))
+          .filter((candidate) =>
+            installmentMatchesMovement(candidate, currency, amount)
+          )
+          .map(installmentTarget)
   const goals = input.goals
     .filter(
       (goal) =>
@@ -147,7 +167,7 @@ function receivableMatchesAmount(
   }
   const paid = parseFinanceMoney(receivable.paidAmount) ?? 0
   const pending = total - paid
-  return pending > 0 && amount <= pending + RECEIVABLE_TOLERANCE
+  return pending > 0 && amount <= pending + AMOUNT_TOLERANCE
 }
 
 function creditTargets(input: PlanningCompatibilityInput): PlanningTarget[] {

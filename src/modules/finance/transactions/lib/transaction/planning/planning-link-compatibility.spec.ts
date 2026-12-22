@@ -155,6 +155,65 @@ describe("planningCompatibility en gasto", () => {
     )
   })
 
+  it("en gasto solo ofrece cuotas de la misma moneda y que cubran el monto", () => {
+    const installments = [
+      candidate(
+        "loan-ok",
+        "Banco X",
+        installment({
+          id: "inst-ok",
+          loanId: "loan-ok",
+          installmentNo: 1,
+        })
+      ),
+      candidate(
+        "loan-usd",
+        "Banco USD",
+        installment({
+          id: "inst-usd",
+          loanId: "loan-usd",
+          installmentNo: 1,
+        }),
+        "USD"
+      ),
+      candidate(
+        "loan-small",
+        "Banco Pequeño",
+        installment({
+          id: "inst-small",
+          loanId: "loan-small",
+          installmentNo: 1,
+          amount: "200.00",
+          principal: "180.00",
+          interest: "20.00",
+        })
+      ),
+    ]
+
+    const normal = planningCompatibility(
+      baseInput({ currency: "DOP", amount: "250.00", installments })
+    )
+    const withTolerance = planningCompatibility(
+      baseInput({ currency: "DOP", amount: "250.005", installments })
+    )
+    const above = planningCompatibility(
+      baseInput({ currency: "DOP", amount: "250.006", installments })
+    )
+
+    assert.equal(normal.isEligible, true)
+    assert.equal(normal.reason, null)
+    assert.deepEqual(
+      normal.targets.map((target) => target.label),
+      ["Cuota 1: Banco X"]
+    )
+    assert.deepEqual(
+      withTolerance.targets.map((target) => target.label),
+      ["Cuota 1: Banco X"]
+    )
+    assert.deepEqual(above.targets, [])
+    assert.equal(above.reason, "No hay cuotas ni metas compatibles.")
+  })
+
   it("no ofrece destinos con tarjeta ni con estado pendiente", () => {
     const card = planningCompatibility(
       baseInput({ accountId: null, cardId: "card-1" })
