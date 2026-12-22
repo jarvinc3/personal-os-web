@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.1",
+    highlights: [
+      "El selector de color muestra el valor hex del color propio y el campo de monto conserva el símbolo de la moneda en todos sus estados.",
+      "La cifra grande de la calculadora agrupa los miles, como el total.",
+      "Las tarjetas de cuenta y de tarjeta mantienen legible el monto sobre su decoración.",
+    ],
+  },
+  {
     version: "0.61.0",
     highlights: [
       "Las suscripciones se ven compactas en los pagos próximos, las alertas y el calendario.",
@@ -286,13 +294,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.47.6",
     highlights: [
       "Sin cambios visibles: ajustes internos en el formulario de movimientos y en el reparto de conciliación para que sea más fácil mantenerlos.",
-    ],
-  },
-  {
-    version: "0.47.5",
-    highlights: [
-      "Al guardar un gasto o un ingreso vuelves a Movimientos con el movimiento que acabas de registrar. Si abriste el formulario desde una cuenta o una tarjeta, vuelves a esa pantalla con el movimiento en su historial.",
-      "Una meta de ahorro que pasa de su objetivo muestra el avance real y cuánto es el excedente. Al registrar un aporte que se pasa de la meta, la app te avisa antes de guardarlo.",
     ],
   },
 ]

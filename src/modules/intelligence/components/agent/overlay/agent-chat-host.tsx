@@ -17,6 +17,7 @@ import { useAgentChatOpen } from "@/src/modules/intelligence/components/agent/ov
 import { ViewSuggestionsBar } from "@/src/modules/intelligence/components/suggestions/view-suggestions-bar"
 import { useAgentChatLauncher } from "@/src/shared/components/agent-chat/agent-chat-launcher"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
+import { AnimatePresence } from "framer-motion"
 
 const CLEAR_OVERLAY_PARAMS = [
   AGENT_CHAT_CONTEXT_PARAM,
@@ -111,14 +112,16 @@ export function AgentChatHost() {
 
   return (
     <>
-      {showSuggestionsBar ? (
-        <ViewSuggestionsBar
-          key={contexts.suggestionScopeKey}
-          scope={contexts.suggestionScope}
-          aboveTabBar={contexts.tabBarVisible}
-          onSelect={(suggestion) => open({ suggestionId: suggestion.id })}
-        />
-      ) : null}
+      <AnimatePresence initial={false}>
+        {showSuggestionsBar ? (
+          <ViewSuggestionsBar
+            key={contexts.suggestionScopeKey}
+            scope={contexts.suggestionScope}
+            aboveTabBar={contexts.tabBarVisible}
+            onSelect={(suggestion) => open({ suggestionId: suggestion.id })}
+          />
+        ) : null}
+      </AnimatePresence>
       {overlay.open ? (
         <AgentChatOverlay
           conversationId={overlay.sheetId}

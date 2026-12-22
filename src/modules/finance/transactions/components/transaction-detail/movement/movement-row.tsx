@@ -56,6 +56,7 @@ export function MovementRow({
       variant={interactive ? "default" : "plain"}
       className={cn(
         className,
+        "gap-2",
         !interactive && !isLast && "border-b border-border/60"
       )}
       style={
@@ -67,16 +68,21 @@ export function MovementRow({
       }
       render={
         onPress ? (
-          <button type="button" onClick={onPress} />
+          <button
+            type="button"
+            aria-pressed={selection ? selection.selected : undefined}
+            onClick={onPress}
+          />
         ) : href ? (
           <Link href={href} />
         ) : undefined
       }
     >
       {selection ? (
-        <PlanningProgressSelectionMark selected={selection.selected} />
-      ) : null}
-      {leading ? (
+        <ItemMedia className="h-10 w-max min-w-10 rounded-full px-1">
+          <PlanningProgressSelectionMark selected={selection.selected} />
+        </ItemMedia>
+      ) : leading ? (
         <ItemMedia className="h-10 w-max min-w-10 rounded-full px-1">
           {leading}
         </ItemMedia>

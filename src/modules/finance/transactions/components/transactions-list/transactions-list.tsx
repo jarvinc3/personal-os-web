@@ -11,12 +11,14 @@ import { TransactionFilterSheet } from "@/src/modules/finance/transactions/compo
 import { TransactionSearchSheet } from "@/src/modules/finance/transactions/components/transactions-list/transaction-search-sheet"
 import { TransactionsChrome } from "@/src/modules/finance/transactions/components/transactions-list/transactions-chrome"
 import { TransactionsSelectionLayer } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-layer"
+import { transactionSelectionActions } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-bar"
 import { useTransactionBulkActions } from "@/src/modules/finance/transactions/hooks/use-transaction-bulk-actions"
 import { useTransactionRowActions } from "@/src/modules/finance/transactions/hooks/row-actions/use-transaction-row-actions"
 import { useTransactionSelection } from "@/src/modules/finance/transactions/hooks/use-transaction-selection"
 import { useTransactionsList } from "@/src/modules/finance/transactions/hooks/use-transactions-list"
 import { selectedTransactions } from "@/src/modules/finance/transactions/lib/transaction/selection/transaction-selection"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
+import { useRegisterTabBarSelection } from "@/src/shared/context/tab-bar-context"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -54,13 +56,30 @@ export function FinanceTransactionsList({
   )
   const bulk = useTransactionBulkActions({ selected, selection })
   const rowActions = useTransactionRowActions()
+  const running = bulk.runningAction !== null
+
+  useRegisterTabBarSelection(
+    selection.active
+      ? {
+          count: selected.length,
+          actions: transactionSelectionActions({
+            availability: bulk.availability,
+            running,
+            onRequest: bulk.request,
+          }),
+          onExit: selection.exit,
+          exitDisabled: running,
+        }
+      : null
+  )
 
   return (
     <div
       className={cn(
         "-mx-4 flex flex-col bg-card md:mx-0 md:bg-background",
-        // La barra de selección queda fija: deja aire para no tapar la última fila.
-        selection.active && "pb-32 md:pb-24"
+        // La selección vive en el tab bar: deja aire para no tapar la última fila.
+        selection.active &&
+          "pb-[calc(8rem+env(safe-area-inset-bottom))] md:pb-28"
       )}
     >
       <TransactionsChrome
@@ -93,11 +112,7 @@ export function FinanceTransactionsList({
         timelineRef={timelineRef}
       />
 
-      <TransactionsSelectionLayer
-        selection={selection}
-        bulk={bulk}
-        count={selected.length}
-      />
+      <TransactionsSelectionLayer bulk={bulk} count={selected.length} />
 
       <TransactionsActionOverlays rowActions={rowActions} display={display} />
 

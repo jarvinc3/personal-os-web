@@ -105,4 +105,50 @@ describe("MovementRow", () => {
     assert.match(html, /pendiente/)
     assert.doesNotMatch(html, /lucide-chevron-right/)
   })
+
+  it("es más compacta entre el icono y el contenido sin tocar otras vistas", () => {
+    const html = renderToStaticMarkup(
+      createElement(MovementRow, {
+        title: "Compra",
+        leading,
+        value,
+      })
+    )
+
+    assert.match(html, /gap-2/)
+    assert.doesNotMatch(html, /gap-3/)
+  })
+
+  it("en selección la marca ocupa el lugar del icono y no pinta el leading", () => {
+    const selected = renderToStaticMarkup(
+      createElement(MovementRow, {
+        title: "Compra",
+        leading,
+        value,
+        selection: { selected: true },
+        onPress: () => {},
+      })
+    )
+    const unselected = renderToStaticMarkup(
+      createElement(MovementRow, {
+        title: "Compra",
+        leading,
+        value,
+        selection: { selected: false },
+        onPress: () => {},
+      })
+    )
+
+    assert.doesNotMatch(selected, /icono/)
+    assert.match(selected, /data-slot="item-media"/)
+    assert.match(selected, /lucide-check/)
+    assert.match(selected, /border-info/)
+    assert.match(selected, /aria-pressed="true"/)
+
+    assert.doesNotMatch(unselected, /icono/)
+    assert.match(unselected, /data-slot="item-media"/)
+    assert.doesNotMatch(unselected, /lucide-check/)
+    assert.match(unselected, /border-border/)
+    assert.match(unselected, /aria-pressed="false"/)
+  })
 })

@@ -6,7 +6,9 @@ import type { ModuleNavItem } from "@/src/shared/types/module-nav.types"
 import { motion } from "framer-motion"
 import Link from "next/link"
 
-const TAB_FADE_MS = 200
+import { TAB_BAR_EASE, TAB_BAR_FADE_DURATION } from "./tab-bar-motion"
+
+const TAB_FADE_MS = Math.round(TAB_BAR_FADE_DURATION * 1000)
 
 type TabBarTabsProps = {
   items: ModuleNavItem[]
@@ -23,7 +25,10 @@ export function TabBarTabs({
   reduceMotion,
   onItemPrefetch,
 }: TabBarTabsProps) {
-  const fade = { duration: reduceMotion ? 0 : 0.2 }
+  const fade = {
+    duration: reduceMotion ? 0 : TAB_BAR_FADE_DURATION,
+    ease: TAB_BAR_EASE,
+  }
   const transitionDuration = reduceMotion ? "0ms" : `${TAB_FADE_MS}ms`
 
   return (

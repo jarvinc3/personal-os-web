@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.9",
+    highlights: [
+      "En Movimientos las tarjetas quedan más compactas y el icono queda más cerca del texto.",
+      "Al deslizar una fila para marcarla pendiente, la acción dice «Pendiente» y ya no se corta.",
+      "Al seleccionar movimientos, la marca circular ocupa el lugar del icono y las acciones (Confirmar, Pendiente, Reversar y Eliminar) pasan a la barra de pestañas, que también aparece en escritorio con una X para salir.",
+      "Mientras seleccionas en Movimientos, las sugerencias del agente se apartan con una animación y vuelven al salir.",
+    ],
+  },
+  {
     version: "0.135.8",
     highlights: [
       "En Nueva transacción, el flujo te guía por categoría, cuenta o tarjeta y monto, en ese orden; al elegir el destino el cursor queda listo en el monto o se abre la calculadora.",
@@ -284,12 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.118.0",
     highlights: [
       "Las gráficas siguen al puntero: el tooltip viaja con el cursor y se fija con un toque, el resto del gráfico se atenúa y el elemento que mirás crece. También entran en cascada cuando cambiás los datos o repetís la animación en Apariencia.",
-    ],
-  },
-  {
-    version: "0.117.1",
-    highlights: [
-      "Sin cambios visibles: esta versión agrega una prueba que vigila el orden y la numeración de las notas de Novedades.",
     ],
   },
 ]

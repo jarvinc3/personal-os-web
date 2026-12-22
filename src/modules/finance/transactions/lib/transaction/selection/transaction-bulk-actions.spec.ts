@@ -1,7 +1,10 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
+import { CheckIcon, ClockIcon, RotateCcwIcon, Trash2Icon } from "lucide-react"
+
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import { transactionSelectionActions } from "@/src/modules/finance/transactions/components/transactions-list/transactions-selection-bar"
 
 import {
   acceptsBulkAction,
@@ -197,5 +200,81 @@ describe("bulkFailureNames", () => {
       bulkFailureNames(["Uno", "Dos", "Tres", "Cuatro", "Cinco"]),
       "Uno, Dos, Tres y 2 más"
     )
+  })
+})
+
+describe("transactionSelectionActions", () => {
+  it("mapea las cuatro acciones en lote con Pendiente y sus iconos", () => {
+    const actions = transactionSelectionActions({
+      availability: {
+        confirm: true,
+        unconfirm: true,
+        reverse: true,
+        delete: true,
+      },
+      running: false,
+      onRequest: () => {},
+    })
+
+    assert.deepEqual(
+      actions.map((action) => action.label),
+      ["Confirmar", "Pendiente", "Reversar", "Eliminar"]
+    )
+    assert.deepEqual(
+      actions.map((action) => action.icon),
+      [CheckIcon, ClockIcon, RotateCcwIcon, Trash2Icon]
+    )
+    assert.equal(
+      actions.some((action) => action.disabled),
+      false
+    )
+  })
+
+  it("deshabilita lo que la selección no acepta y todo mientras corre una tanda", () => {
+    const availability = {
+      confirm: false,
+      unconfirm: true,
+      reverse: false,
+      delete: true,
+    }
+    const staticActions = transactionSelectionActions({
+      availability,
+      running: false,
+      onRequest: () => {},
+    })
+    assert.deepEqual(
+      staticActions.map((action) => action.disabled),
+      [true, false, true, false]
+    )
+
+    const runningActions = transactionSelectionActions({
+      availability,
+      running: true,
+      onRequest: () => {},
+    })
+    assert.equal(
+      runningActions.every((action) => action.disabled),
+      true
+    )
+  })
+
+  it("pide la acción elegida al pulsarla", () => {
+    const requested: string[] = []
+    const actions = transactionSelectionActions({
+      availability: {
+        confirm: true,
+        unconfirm: true,
+        reverse: true,
+        delete: true,
+      },
+      running: false,
+      onRequest: (action) => requested.push(action),
+    })
+
+    for (const action of actions) {
+      action.onSelect()
+    }
+
+    assert.deepEqual(requested, ["confirm", "unconfirm", "reverse", "delete"])
   })
 })
