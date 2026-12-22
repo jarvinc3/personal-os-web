@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.13] - 2026-12-21
+
+### Cambiado
+
+- Los logos de institución y red de tarjeta en las cards de producto, la cara de la tarjeta, las filas de movimiento y la búsqueda se muestran apilados y ligeramente superpuestos, con un anillo del color de la superficie que separa ambos logos.
+- En Suscripciones, el calendario apila con el mismo componente los dos logos de un día con dos cobros.
+
 ## [0.135.12] - 2026-12-21
 
 ### Agregado

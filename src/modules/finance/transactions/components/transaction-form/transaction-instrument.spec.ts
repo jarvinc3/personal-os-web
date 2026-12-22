@@ -72,6 +72,34 @@ describe("TransactionInstrument", () => {
     assert.match(html, /aria-label="Visa"/)
   })
 
+  it("pinta la institución y la red en una pila, no una al lado de la otra", () => {
+    const html = render(
+      transaction({
+        accountName: null,
+        cardId: "card-1",
+        cardName: "Visa Oro",
+        network: "VISA",
+      })
+    )
+
+    assert.match(html, /data-slot="brand-logo-stack"/)
+    assert.match(html, /flex w-full min-w-0 items-center gap-2/)
+    assert.match(html, /margin-left:-4px/)
+    assert.ok(
+      html.indexOf('aria-label="Visa Oro"') < html.indexOf('aria-label="Visa"'),
+      "la institución queda detrás de la red"
+    )
+  })
+
+  it("una cuenta sin tarjeta pinta solo su logo en la pila", () => {
+    const html = render(transaction({ network: "VISA" }))
+
+    assert.match(html, /data-slot="brand-logo-stack"/)
+    assert.equal(html.match(/data-slot="avatar"/g)?.length, 1)
+    assert.doesNotMatch(html, /margin-left:/)
+    assert.doesNotMatch(html, /aria-label="Visa"/)
+  })
+
   it("sin sufijo no agrega texto extra", () => {
     assert.doesNotMatch(render(transaction()), /<span class="shrink-0">/)
     assert.match(render(transaction(), "14:30"), /<span class="shrink-0">14:30/)

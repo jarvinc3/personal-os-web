@@ -22,6 +22,10 @@ import {
   brandLogoDemos,
   brandLogoVariantDemos,
 } from "@/src/modules/galleries/ui-gallery/catalog/demos/montos/brand-logo"
+import {
+  brandLogoStackDemos,
+  brandLogoStackVariantDemos,
+} from "@/src/modules/galleries/ui-gallery/catalog/demos/montos/brand-logo-stack"
 
 import type {
   GalleryDemoMap,
@@ -35,6 +39,7 @@ export const montosDemoMap: GalleryDemoMap = {
   "finance-date-field": financeDateFieldDemos,
   "currency-flag": currencyFlagDemos,
   "brand-logo": brandLogoDemos,
+  "brand-logo-stack": brandLogoStackDemos,
 }
 
 export const montosVariantDemoMap: GalleryVariantDemoMap = {
@@ -44,4 +49,5 @@ export const montosVariantDemoMap: GalleryVariantDemoMap = {
   "finance-date-field": financeDateFieldVariantDemos,
   "currency-flag": currencyFlagVariantDemos,
   "brand-logo": brandLogoVariantDemos,
+  "brand-logo-stack": brandLogoStackVariantDemos,
 }

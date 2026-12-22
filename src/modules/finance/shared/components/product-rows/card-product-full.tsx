@@ -1,9 +1,9 @@
 "use client"
 
 import {
-  BrandLogo,
-  CardNetworkMark,
-} from "@/src/modules/finance/shared/components/brand-logo"
+  BrandLogoStack,
+  cardBrandLogos,
+} from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
@@ -140,18 +140,12 @@ export function CardProductFull({
         <p className="tracking-[0.2em] text-white/80">
           •••• {card.lastFour ?? "····"}
         </p>
-        <span className="inline-flex items-center gap-1">
-          <BrandLogo
-            name={card.institutionName}
-            logoUrl={card.institutionLogoUrl}
-            size={28}
-          />
-          <CardNetworkMark
-            network={card.network}
-            logoUrl={card.networkLogoUrl}
-            size={28}
-          />
-        </span>
+        <BrandLogoStack
+          size={28}
+          ringClassName="ring-2 ring-zinc-900"
+          surfaceColor={card.color}
+          logos={cardBrandLogos(card)}
+        />
       </div>
       {disabled ? <InUseLock onLightSurface={false} /> : null}
     </ProductRowFrame>

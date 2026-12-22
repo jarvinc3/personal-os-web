@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.13",
+    highlights: [
+      "Los logos del banco y de la red de la tarjeta ahora se ven apilados y ligeramente superpuestos en las tarjetas y los movimientos, con un borde que los separa para distinguir ambos.",
+      "En el calendario de suscripciones, los dos logos de un día con dos cobros se ven con la misma pila.",
+    ],
+  },
+  {
     version: "0.135.12",
     highlights: [
       "En Nueva transacción, Comercio u Origen se elige de una lista con búsqueda o se crea en el momento, y el movimiento muestra la card del comercio elegido.",

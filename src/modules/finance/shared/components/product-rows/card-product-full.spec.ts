@@ -97,4 +97,26 @@ describe("CardProductFull", () => {
     assert.doesNotMatch(markup, /cursor-not-allowed/)
     assert.doesNotMatch(markup, /En uso/)
   })
+
+  it("apila la institución y la red con el anillo del color de la tarjeta", () => {
+    const markup = render({ cardOverrides: { color: "#123456" } })
+
+    assert.match(markup, /data-slot="brand-logo-stack"/)
+    assert.equal(markup.match(/data-slot="avatar"/g)?.length, 2)
+    assert.match(markup, /aria-label="Banco"/)
+    assert.match(markup, /aria-label="Visa"/)
+    assert.match(markup, /margin-left:-7px/)
+    assert.equal(markup.match(/--tw-ring-color:#123456/g)?.length, 2)
+    assert.doesNotMatch(markup, /inline-flex items-center gap-1"/)
+    assert.ok(
+      markup.indexOf('aria-label="Banco"') < markup.indexOf('aria-label="Visa"')
+    )
+  })
+
+  it("usa el anillo de la tarjeta oscura cuando no tiene color propio", () => {
+    const markup = render({ cardOverrides: { color: null } })
+
+    assert.equal(markup.match(/ring-2 ring-zinc-900/g)?.length, 2)
+    assert.doesNotMatch(markup, /--tw-ring-color/)
+  })
 })

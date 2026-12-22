@@ -10,6 +10,7 @@ import {
 } from "@/src/shared/components/ui/avatar"
 import { cn } from "@/src/shared/lib/utils"
 import Image from "next/image"
+import type { CSSProperties } from "react"
 
 export { brandInitials } from "@/src/modules/finance/shared/components/brand-initials"
 
@@ -20,6 +21,7 @@ type BrandLogoProps = {
   /** CSS classes for the box; when set they replace the numeric size. */
   sizeClassName?: string
   className?: string
+  style?: CSSProperties
 }
 
 export function BrandLogo({
@@ -28,10 +30,11 @@ export function BrandLogo({
   size = 40,
   sizeClassName,
   className,
+  style,
 }: BrandLogoProps) {
   return (
     <Avatar
-      style={sizeClassName ? undefined : { width: size, height: size }}
+      style={sizeClassName ? style : { width: size, height: size, ...style }}
       className={cn("bg-surface", sizeClassName, className)}
     >
       {logoUrl ? (
@@ -57,14 +60,18 @@ type CardNetworkMarkProps = {
   network?: FinanceCardNetwork | string | null
   logoUrl?: string | null
   size?: number
+  sizeClassName?: string
   className?: string
+  style?: CSSProperties
 }
 
 export function CardNetworkMark({
   network,
   logoUrl,
   size = 28,
+  sizeClassName,
   className,
+  style,
 }: CardNetworkMarkProps) {
   const label =
     network && network in FINANCE_CARD_NETWORK_LABEL
@@ -75,7 +82,9 @@ export function CardNetworkMark({
       name={label}
       logoUrl={logoUrl}
       size={size}
+      sizeClassName={sizeClassName}
       className={className}
+      style={style}
     />
   )
 }
