@@ -12,7 +12,10 @@ import {
 } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
-import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceMerchant,
+  FinanceMerchantKind,
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { MerchantFormValues } from "@/src/modules/finance/merchants/lib/merchant-form"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
 import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
@@ -20,6 +23,8 @@ import { createSheetSubmit } from "@/src/shared/lib/interaction/sheet-form"
 export function useMerchantEditActions({
   merchant,
   isCreate,
+  kind = "MERCHANT",
+  onCreated,
   onOpenChange,
   handleSubmit,
   setValue,
@@ -27,6 +32,8 @@ export function useMerchantEditActions({
 }: {
   merchant: FinanceMerchant | null
   isCreate: boolean
+  kind?: FinanceMerchantKind
+  onCreated?: (merchant: FinanceMerchant) => void
   onOpenChange: (open: boolean) => void
   handleSubmit: UseFormHandleSubmit<MerchantFormValues>
   setValue: UseFormSetValue<MerchantFormValues>
@@ -55,8 +62,15 @@ export function useMerchantEditActions({
     }
     try {
       if (isCreate) {
-        await createMutation.mutateAsync({ name: values.name.trim(), ...body })
-        appToast.success({ text1: "Comercio creado" })
+        const created = await createMutation.mutateAsync({
+          name: values.name.trim(),
+          ...body,
+          kind,
+        })
+        appToast.success({
+          text1: kind === "ORIGIN" ? "Origen creado" : "Comercio creado",
+        })
+        onCreated?.(created)
       } else {
         if (!merchant) {
           return

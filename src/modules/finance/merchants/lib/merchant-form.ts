@@ -4,6 +4,7 @@ import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import type {
   FinanceCategoryType,
   FinanceMerchant,
+  FinanceMerchantKind,
 } from "@/src/modules/finance/shared/types/entities.types"
 
 export const merchantSchema = z.object({
@@ -34,9 +35,16 @@ export function formValuesFrom(
   }
 }
 
+export function defaultCategoryTypeForMerchantKind(
+  kind: FinanceMerchantKind
+): FinanceCategoryType {
+  return kind === "ORIGIN" ? "INCOME" : "EXPENSE"
+}
+
 export function categoryTypeFrom(
   pickedType: FinanceCategoryType | null,
-  selectedType: FinanceCategoryType | undefined
+  selectedType: FinanceCategoryType | undefined,
+  fallback: FinanceCategoryType = "EXPENSE"
 ): FinanceCategoryType {
-  return pickedType ?? selectedType ?? "EXPENSE"
+  return pickedType ?? selectedType ?? fallback
 }

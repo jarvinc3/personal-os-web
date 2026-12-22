@@ -6,6 +6,7 @@ import {
   nextGuidedTransferStep,
   shouldFocusTransferAmount,
   shouldReplacePickerAfterTarget,
+  transferDestinationPickerHeader,
 } from "./guided-transfer.ts"
 
 describe("flujo guiado de nueva transferencia", () => {
@@ -78,6 +79,55 @@ describe("flujo guiado de nueva transferencia", () => {
         alreadyFocused: true,
       }),
       false
+    )
+  })
+})
+
+describe("encabezados de los pickers de transferencia", () => {
+  it("numeran origen y destino durante la creación guiada", () => {
+    assert.deepEqual(
+      transferDestinationPickerHeader({
+        isEdit: false,
+        guidedStep: "from",
+        target: "from",
+      }),
+      {
+        title: "Paso 1 de 3 · Cuenta de origen",
+        description: "Elige de dónde sale el dinero.",
+      }
+    )
+    assert.deepEqual(
+      transferDestinationPickerHeader({
+        isEdit: false,
+        guidedStep: "to",
+        target: "to",
+      }),
+      {
+        title: "Paso 2 de 3 · Cuenta de destino",
+        description: "Elige dónde recibirás el dinero.",
+      }
+    )
+  })
+
+  it("en edición o al reabrir fuera del paso no muestra número de paso", () => {
+    assert.deepEqual(
+      transferDestinationPickerHeader({
+        isEdit: true,
+        guidedStep: "from",
+        target: "from",
+      }),
+      {
+        title: "Cuenta de origen",
+        description: "Elige de dónde sale el dinero.",
+      }
+    )
+    assert.equal(
+      transferDestinationPickerHeader({
+        isEdit: false,
+        guidedStep: "amount",
+        target: "to",
+      }).title,
+      "Cuenta de destino"
     )
   })
 })

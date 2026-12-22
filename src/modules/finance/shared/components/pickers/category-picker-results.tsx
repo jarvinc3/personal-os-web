@@ -18,6 +18,7 @@ import {
   EmptyTitle,
 } from "@/src/shared/components/ui/empty"
 import { ItemGroup } from "@/src/shared/components/ui/item"
+import { cn } from "@/src/shared/lib/utils"
 
 type CategoryPickerResultsProps = {
   hits: CategorySearchHit<FinanceCategory>[]
@@ -81,9 +82,7 @@ export function CategoryPickerResults({
             />
           )
         }
-        const open = searching
-          ? hit.open || Boolean(manualOpen[parent.id])
-          : Boolean(manualOpen[parent.id])
+        const open = manualOpen[parent.id] ?? (searching && hit.open)
         return (
           <Collapsible
             key={parent.id}
@@ -103,10 +102,16 @@ export function CategoryPickerResults({
                 parent.id,
                 <CollapsibleTrigger
                   type="button"
-                  className="flex size-8 shrink-0 items-center justify-center text-muted-foreground"
-                  aria-label={`Expandir ${parent.name}`}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 active:bg-muted"
+                  aria-label={`${open ? "Colapsar" : "Expandir"} ${parent.name}`}
                 >
-                  <ChevronDownIcon className="size-4 transition-transform group-data-open/category:rotate-180" />
+                  <ChevronDownIcon
+                    className={cn(
+                      "size-5 transition-transform",
+                      open && "rotate-180"
+                    )}
+                    aria-hidden="true"
+                  />
                 </CollapsibleTrigger>
               )}
             />

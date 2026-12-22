@@ -16,6 +16,12 @@ import { MerchantPickerSheet } from "@/src/modules/finance/transactions/componen
 import { TransactionPlanningPickerSheet } from "@/src/modules/finance/transactions/components/transaction-form/transaction-planning-picker-sheet"
 import type { TransactionPlanningState } from "@/src/modules/finance/transactions/hooks/form/use-transaction-planning"
 import type { PlanningTarget } from "@/src/modules/finance/transactions/lib/transaction/planning/planning-link-compatibility"
+import {
+  transactionCategoryPickerHeader,
+  transactionDestinationPickerHeader,
+  type TransactionGuidedStep,
+} from "@/src/modules/finance/transactions/lib/transaction/guided/guided-transaction-flow"
+import type { MovementType } from "@/src/modules/finance/transactions/lib/transaction/transaction-form-values"
 
 export type TransactionFormPicker =
   "none" | "category" | "currency" | "destination" | "merchant" | "planning"
@@ -32,6 +38,10 @@ type TransactionFormSheetsProps = {
   cards: FinanceCard[]
   display: FinanceMoneyDisplay
   planning: TransactionPlanningState
+  isEdit: boolean
+  guidedStep: TransactionGuidedStep
+  type: MovementType
+  selectedMerchantId: string | null
   onSelectCategory: (categoryId: string) => void
   onSelectCurrency: (currency: string) => void
   onSelectDestination: (destination: string) => void
@@ -51,6 +61,10 @@ export function TransactionFormSheets({
   cards,
   display,
   planning,
+  isEdit,
+  guidedStep,
+  type,
+  selectedMerchantId,
   onSelectCategory,
   onSelectCurrency,
   onSelectDestination,
@@ -58,6 +72,12 @@ export function TransactionFormSheets({
   onSelectPlanning,
 }: TransactionFormSheetsProps) {
   const isIncome = categoryType === "INCOME"
+  const categoryHeader = transactionCategoryPickerHeader({ isEdit, guidedStep })
+  const destinationHeader = transactionDestinationPickerHeader({
+    isEdit,
+    guidedStep,
+    type,
+  })
   return (
     <>
       <CategoryPickerSheet
@@ -65,6 +85,8 @@ export function TransactionFormSheets({
         onOpenChange={closeHandlerFor("category")}
         categories={categories}
         categoryType={categoryType}
+        title={categoryHeader.title}
+        description={categoryHeader.description}
         onSelect={onSelectCategory}
       />
 
@@ -83,6 +105,8 @@ export function TransactionFormSheets({
         cards={cards}
         accountsOnly={isIncome}
         display={{ ...display, currency: currency || display.currency }}
+        title={destinationHeader.title}
+        description={destinationHeader.description}
         onSelect={onSelectDestination}
       />
 
@@ -91,7 +115,9 @@ export function TransactionFormSheets({
         onOpenChange={closeHandlerFor("merchant")}
         kind={isIncome ? "ORIGIN" : "MERCHANT"}
         display={display}
+        selectedId={selectedMerchantId}
         onSelect={onSelectMerchant}
+        onCreated={onSelectMerchant}
       />
 
       <TransactionPlanningPickerSheet

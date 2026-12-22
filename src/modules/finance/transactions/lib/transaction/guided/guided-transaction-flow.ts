@@ -59,3 +59,34 @@ export function shouldFocusGuidedAmount(input: {
   }
   return input.step === "amount"
 }
+
+export type PickerHeader = {
+  title: string
+  description: string
+}
+
+export function transactionCategoryPickerHeader(input: {
+  isEdit: boolean
+  guidedStep: TransactionGuidedStep
+}): PickerHeader {
+  const guided = !input.isEdit && input.guidedStep === "category"
+  return {
+    title: guided ? "Paso 1 de 3 · Categoría" : "Categoría",
+    description: "Elige la categoría del movimiento.",
+  }
+}
+
+export function transactionDestinationPickerHeader(input: {
+  isEdit: boolean
+  guidedStep: TransactionGuidedStep
+  type: "DEBIT" | "CREDIT"
+}): PickerHeader {
+  const guided = !input.isEdit && input.guidedStep === "destination"
+  return {
+    title: guided ? "Paso 2 de 3 · Cuenta o tarjeta" : "Cuenta o tarjeta",
+    description:
+      input.type === "CREDIT"
+        ? "Elige la cuenta donde recibirás el dinero."
+        : "Elige de dónde sale el dinero.",
+  }
+}

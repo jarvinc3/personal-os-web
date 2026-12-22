@@ -11,7 +11,10 @@ import { MerchantLogoFields } from "@/src/modules/finance/merchants/components/m
 import { useMerchantEditActions } from "@/src/modules/finance/merchants/hooks/use-merchant-edit-actions"
 import { useMerchantAliases } from "@/src/modules/finance/merchants/hooks/use-merchant-aliases"
 import { useMerchantEditForm } from "@/src/modules/finance/merchants/hooks/use-merchant-edit-form"
-import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceMerchant,
+  FinanceMerchantKind,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -24,11 +27,37 @@ import {
 } from "@/src/shared/components/ui/drawer"
 import { Spinner } from "@/src/shared/components/ui/spinner"
 
+function merchantEditCopy({
+  isCreate,
+  isOrigin,
+}: {
+  isCreate: boolean
+  isOrigin: boolean
+}): { title: string; description: string } {
+  if (isCreate) {
+    return {
+      title: isOrigin ? "Nuevo origen" : "Nuevo comercio",
+      description: isOrigin
+        ? "Nombre y categoría del origen; el logo se añade después."
+        : "Nombre y categoría; el logo se añade después.",
+    }
+  }
+  return {
+    title: isOrigin ? "Editar origen" : "Editar comercio",
+    description: isOrigin
+      ? "Nombre, logo, categoría y alias del origen."
+      : "Nombre, logo, categoría y alias.",
+  }
+}
+
 export function MerchantEditSheet({
   open,
   onOpenChange,
   merchant,
   mode = "edit",
+  kind = "MERCHANT",
+  onCreated,
+  categoryPicker = "route",
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -38,12 +67,28 @@ export function MerchantEditSheet({
    * uploaded later, on the merchant that already exists.
    */
   mode?: "edit" | "create"
+  kind?: FinanceMerchantKind
+  onCreated?: (merchant: FinanceMerchant) => void
+  categoryPicker?: "route" | "local"
 }) {
   const isCreate = mode === "create"
-  const form = useMerchantEditForm({ open, onOpenChange, merchant })
+  const resolvedKind = merchant?.kind ?? kind
+  const copy = merchantEditCopy({
+    isCreate,
+    isOrigin: resolvedKind === "ORIGIN",
+  })
+  const form = useMerchantEditForm({
+    open,
+    onOpenChange,
+    merchant,
+    kind: resolvedKind,
+    categoryPicker,
+  })
   const actions = useMerchantEditActions({
     merchant,
     isCreate,
+    kind: resolvedKind,
+    onCreated,
     onOpenChange,
     handleSubmit: form.handleSubmit,
     setValue: form.setValue,
@@ -61,12 +106,8 @@ export function MerchantEditSheet({
       <Drawer open={open} onOpenChange={form.requestOpenChange}>
         <DrawerContent>
           <SheetHeader
-            title={isCreate ? "Nuevo comercio" : "Editar comercio"}
-            description={
-              isCreate
-                ? "Nombre y categoría; el logo se añade después."
-                : "Nombre, logo, categoría y alias."
-            }
+            title={copy.title}
+            description={copy.description}
             pending={actions.isPending}
             actions={
               <SheetHelpAction
@@ -79,39 +120,13 @@ export function MerchantEditSheet({
             }
           />
           <SheetBody pending={actions.isPending}>
-            <MerchantIdentityFields
-              control={form.control}
-              errors={form.errors}
-              merchant={merchant}
-              name={form.name}
-              previewDomain={form.previewDomain}
-              conflictMerchantId={form.conflictMerchantId}
-            />
-            <MerchantLogoFields
+            <MerchantEditFields
               isCreate={isCreate}
-              isUploading={actions.isUploadingLogo}
-              name={form.name}
-              previewLogo={form.previewLogo}
-              setValue={form.setValue}
-              onPickLogo={actions.onPickLogo}
-            />
-            <MerchantAliasFields
-              aliases={form.aliases}
-              aliasDraft={form.aliasDraft}
-              onAliasDraftChange={form.setAliasDraft}
-              onAddAlias={aliases.addAlias}
-              onRemoveAlias={aliases.removeAlias}
-            />
-            <MerchantCategoryFields
-              errors={form.errors}
-              setValue={form.setValue}
-              categoryType={form.categoryType}
-              onPickType={form.setPickedType}
-              selectedCategory={form.selectedCategory}
-              suggested={form.suggested}
-              isPending={actions.isPending}
-              onPickCategory={() => form.openPicker("category")}
-              onConfirmSuggested={() => void actions.confirmSuggestedCategory()}
+              kind={resolvedKind}
+              merchant={merchant}
+              form={form}
+              actions={actions}
+              aliases={aliases}
             />
           </SheetBody>
           <MerchantEditFooter
@@ -133,6 +148,63 @@ export function MerchantEditSheet({
       </Drawer>
 
       {form.discardChangesDialog}
+    </>
+  )
+}
+
+function MerchantEditFields({
+  isCreate,
+  kind,
+  merchant,
+  form,
+  actions,
+  aliases,
+}: {
+  isCreate: boolean
+  kind: FinanceMerchantKind
+  merchant: FinanceMerchant | null
+  form: ReturnType<typeof useMerchantEditForm>
+  actions: ReturnType<typeof useMerchantEditActions>
+  aliases: ReturnType<typeof useMerchantAliases>
+}) {
+  return (
+    <>
+      <MerchantIdentityFields
+        control={form.control}
+        errors={form.errors}
+        merchant={merchant}
+        kind={kind}
+        name={form.name}
+        previewDomain={form.previewDomain}
+        conflictMerchantId={form.conflictMerchantId}
+      />
+      <MerchantLogoFields
+        isCreate={isCreate}
+        kind={kind}
+        isUploading={actions.isUploadingLogo}
+        name={form.name}
+        previewLogo={form.previewLogo}
+        setValue={form.setValue}
+        onPickLogo={actions.onPickLogo}
+      />
+      <MerchantAliasFields
+        aliases={form.aliases}
+        aliasDraft={form.aliasDraft}
+        onAliasDraftChange={form.setAliasDraft}
+        onAddAlias={aliases.addAlias}
+        onRemoveAlias={aliases.removeAlias}
+      />
+      <MerchantCategoryFields
+        errors={form.errors}
+        setValue={form.setValue}
+        categoryType={form.categoryType}
+        onPickType={form.setPickedType}
+        selectedCategory={form.selectedCategory}
+        suggested={form.suggested}
+        isPending={actions.isPending}
+        onPickCategory={() => form.openPicker("category")}
+        onConfirmSuggested={() => void actions.confirmSuggestedCategory()}
+      />
     </>
   )
 }

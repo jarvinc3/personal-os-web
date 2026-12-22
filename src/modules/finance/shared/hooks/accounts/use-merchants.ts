@@ -8,7 +8,6 @@ import {
   apiPostForm,
 } from "@/src/config/api-client"
 import { useInfiniteFinanceList } from "@/src/modules/finance/shared/hooks/query/use-infinite-finance-list"
-import { FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS } from "@/src/modules/finance/shared/constants/timings"
 import { FINANCE_LIST_PAGE_SIZE } from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   type DeletionRequest,
@@ -24,7 +23,6 @@ import type {
   FinanceMerchant,
   FinanceMerchantDuplicate,
   FinanceMerchantKind,
-  FinanceMerchantSuggestion,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { API_ENDPOINTS } from "@/src/shared/constants/api-endpoints"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -74,32 +72,30 @@ export function useMerchant(enabled: boolean, id: string | null) {
   })
 }
 
-export function useMerchantSuggest(enabled: boolean, merchant: string) {
-  const trimmed = merchant.trim()
-  return useQuery({
-    queryKey: [...FINANCE_MERCHANTS_QUERY_KEY, "suggest", trimmed],
-    queryFn: () =>
-      apiGet<FinanceMerchantSuggestion>(
-        `${API_ENDPOINTS.FINANCE.MERCHANT_SUGGEST}?merchant=${encodeURIComponent(trimmed)}`
-      ),
-    enabled: enabled && trimmed.length >= 2,
-    staleTime: FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS,
-  })
-}
-
 export type CreateMerchantBody = {
   name: string
   categoryId: string | null
   aliases: string[]
   /** Brand domain behind the logo; the own image needs an existing merchant. */
   domain?: string | null
+  /** Expense merchant or income origin; the back defaults to MERCHANT. */
+  kind?: FinanceMerchantKind
+}
+
+export function createMerchantPayload(
+  body: CreateMerchantBody
+): CreateMerchantBody {
+  return { ...body, kind: body.kind ?? "MERCHANT" }
 }
 
 export function useCreateMerchant() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (body: CreateMerchantBody) =>
-      apiPost<FinanceMerchant>(API_ENDPOINTS.FINANCE.MERCHANTS, body),
+      apiPost<FinanceMerchant>(
+        API_ENDPOINTS.FINANCE.MERCHANTS,
+        createMerchantPayload(body)
+      ),
     onSuccess: () => invalidateMerchants(queryClient),
   })
 }

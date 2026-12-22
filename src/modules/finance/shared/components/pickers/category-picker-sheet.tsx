@@ -39,6 +39,9 @@ type CategoryPickerSheetBaseProps = {
   /** Hides these ids. Used to exclude the category being edited. */
   excludeIds?: string[]
   noneLabel?: string
+  /** Encabezado del picker; por defecto, «Elegir categoría». */
+  title?: string
+  description?: ReactNode
   /** Creates the typed category; the caller selects it and closes the sheet. */
   onCreate?: (name: string) => void | Promise<void>
 }
@@ -67,6 +70,8 @@ function categoriesForType(
     : categories
 }
 
+// A picker can be replaced by another sheet without a close callback,
+// so reset on the open flag instead of the close handler.
 export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   const {
     open,
@@ -76,6 +81,8 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
     onlyParents = false,
     excludeIds = NO_EXCLUDED_IDS,
     noneLabel = DEFAULT_NONE_LABEL,
+    title = "Elegir categoría",
+    description,
     onCreate,
   } = props
   const [search, setSearch] = useState("")
@@ -111,8 +118,6 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
 
   useEffect(() => {
     if (!open) {
-      // A picker can be replaced by another sheet without a close callback,
-      // so reset on the open flag instead of the close handler.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch("")
       setManualOpen({})
@@ -150,7 +155,7 @@ export function CategoryPickerSheet(props: CategoryPickerSheetProps) {
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader title="Elegir categoría" />
+        <SheetHeader title={title} description={description} />
         <SheetBody>
           <CategoryPickerSearch search={search} onSearchChange={setSearch} />
 

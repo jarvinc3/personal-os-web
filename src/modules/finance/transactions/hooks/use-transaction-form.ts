@@ -6,7 +6,6 @@ import { useTransactionFormDefaults } from "@/src/modules/finance/transactions/h
 import { useTransactionFormFields } from "@/src/modules/finance/transactions/hooks/use-transaction-form-fields"
 import { useTransactionFormNavigation } from "@/src/modules/finance/transactions/hooks/use-transaction-form-navigation"
 import { useTransactionFormQueries } from "@/src/modules/finance/transactions/hooks/use-transaction-form-queries"
-import { useTransactionMerchantSuggestion } from "@/src/modules/finance/transactions/hooks/use-transaction-merchant-suggestion"
 import { useTransactionGuidedEffects } from "@/src/modules/finance/transactions/hooks/form/use-transaction-guided-effects"
 import { useTransactionPlanning } from "@/src/modules/finance/transactions/hooks/form/use-transaction-planning"
 import {
@@ -54,12 +53,6 @@ export function useTransactionForm({
     isEdit: fields.isEdit,
     getValues: fields.getValues,
   })
-  const merchant = useTransactionMerchantSuggestion({
-    control: fields.control,
-    enabled,
-    locked: fields.locked,
-    categories: queries.categories,
-  })
   const planning = useTransactionPlanning({
     isEdit: fields.isEdit,
     type: fields.type,
@@ -103,7 +96,6 @@ export function useTransactionForm({
     queries,
     fields,
     navigation,
-    merchant,
     planning,
     isEdit: fields.isEdit,
     isTransferLeg:

@@ -52,3 +52,26 @@ export function shouldFocusTransferAmount(input: {
   }
   return input.step === "amount"
 }
+
+export type TransferDestinationPickerHeader = {
+  title: string
+  description: string
+}
+
+export function transferDestinationPickerHeader(input: {
+  isEdit: boolean
+  guidedStep: GuidedTransferStep
+  target: "from" | "to"
+}): TransferDestinationPickerHeader {
+  const guided = !input.isEdit && input.guidedStep === input.target
+  if (input.target === "from") {
+    return {
+      title: guided ? "Paso 1 de 3 · Cuenta de origen" : "Cuenta de origen",
+      description: "Elige de dónde sale el dinero.",
+    }
+  }
+  return {
+    title: guided ? "Paso 2 de 3 · Cuenta de destino" : "Cuenta de destino",
+    description: "Elige dónde recibirás el dinero.",
+  }
+}

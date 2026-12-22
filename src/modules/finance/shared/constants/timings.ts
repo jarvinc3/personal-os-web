@@ -7,9 +7,6 @@
 /** El catálogo de monedas cambia con el back; una consulta al día alcanza. */
 export const FINANCE_CURRENCIES_STALE_TIME_MS = 24 * 60 * 60 * 1000
 
-/** La sugerencia de comercios se repite mientras el usuario escribe. */
-export const FINANCE_MERCHANT_SUGGESTION_STALE_TIME_MS = 60_000
-
 /** La línea de tiempo tolera datos de hasta cinco minutos. */
 export const FINANCE_TIMELINE_STALE_TIME_MS = 5 * 60 * 1000
 

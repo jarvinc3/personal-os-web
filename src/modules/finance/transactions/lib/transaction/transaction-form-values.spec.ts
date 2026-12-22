@@ -9,6 +9,7 @@ import {
 } from "./transaction-prefill.ts"
 import {
   destinationFromTransaction,
+  merchantKindForTransactionType,
   movementTypeForTransaction,
   toFormValues,
 } from "./transaction-form-values.ts"
@@ -22,6 +23,13 @@ const PREFILL: TransactionPrefill = {
   merchant: "Farmacia",
   description: "Compra",
 }
+
+describe("merchantKindForTransactionType", () => {
+  it("usa MERCHANT para gastos y ORIGIN para ingresos", () => {
+    assert.equal(merchantKindForTransactionType("DEBIT"), "MERCHANT")
+    assert.equal(merchantKindForTransactionType("CREDIT"), "ORIGIN")
+  })
+})
 
 describe("destinationFromTransaction", () => {
   it("targets the card before the account", () => {

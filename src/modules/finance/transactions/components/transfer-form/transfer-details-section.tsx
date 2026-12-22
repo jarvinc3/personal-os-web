@@ -1,7 +1,12 @@
 "use client"
 
 import type { TransferFormValues } from "@/src/modules/finance/transactions/lib/transfer/transfer-form"
-import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/src/shared/components/ui/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -78,6 +83,10 @@ export function TransferDetailsSection({
                 aria-invalid={errors.feeAmount ? true : undefined}
               />
             </InputGroup>
+            <FieldDescription className="pl-2 text-xs text-muted-foreground">
+              Lo que cobra tu banco por hacer la transferencia. Déjalo vacío si
+              no hubo comisión.
+            </FieldDescription>
             {errors.feeAmount?.message ? (
               <FieldError>{errors.feeAmount.message}</FieldError>
             ) : null}
