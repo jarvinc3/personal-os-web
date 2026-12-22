@@ -151,6 +151,7 @@ export function useTransferForm({
     picker,
     openPicker,
     closeHandlerFor,
+    guidedStep: guided.guidedStep,
     excludeTarget,
     selectTarget,
     selectCurrency,

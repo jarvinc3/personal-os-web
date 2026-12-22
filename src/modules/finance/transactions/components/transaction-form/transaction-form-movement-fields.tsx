@@ -103,9 +103,11 @@ export function TransactionMovementFields({
         control={fields.control}
         errors={fields.errors}
         type={fields.type}
-        suggestion={form.merchant.merchantSuggestion}
-        suggestionCategoryName={form.merchant.merchantSuggestionCategoryName}
-        onApplySuggestion={fields.applyMerchantSuggestion}
+        display={display}
+        categories={queries.categories}
+        selectedMerchant={fields.selectedMerchant}
+        fallbackName={fields.merchantFallbackName}
+        fallbackLogoUrl={fields.merchantFallbackLogoUrl}
         onOpenPicker={() => fields.openPicker("merchant")}
       />
 

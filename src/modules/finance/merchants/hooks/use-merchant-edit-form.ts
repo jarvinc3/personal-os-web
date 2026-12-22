@@ -10,24 +10,62 @@ import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-
 import type {
   FinanceCategoryType,
   FinanceMerchant,
+  FinanceMerchantKind,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { hasSuggestedCategory } from "@/src/modules/finance/merchants/lib/merchant-duplicates"
 import {
   categoryTypeFrom,
+  defaultCategoryTypeForMerchantKind,
   formValuesFrom,
   merchantSchema,
   type MerchantFormValues,
 } from "@/src/modules/finance/merchants/lib/merchant-form"
 import { usePicker } from "@/src/shared/hooks/use-picker"
 
+function useCategoryPickerMode(categoryPicker: "route" | "local") {
+  const urlPicker = usePicker<"none" | "category">("none")
+  const [localPicker, setLocalPicker] = useState<"none" | "category">("none")
+  const picker = categoryPicker === "local" ? localPicker : urlPicker.picker
+
+  function openPicker(next: "category") {
+    if (categoryPicker === "local") {
+      setLocalPicker(next)
+      return
+    }
+    urlPicker.openPicker(next)
+  }
+
+  function closeHandlerFor(current: "category") {
+    if (categoryPicker === "local") {
+      return (next: boolean) => {
+        if (!next) {
+          setLocalPicker("none")
+        }
+      }
+    }
+    return urlPicker.closeHandlerFor(current)
+  }
+
+  function resetLocalPicker() {
+    setLocalPicker("none")
+  }
+
+  return { picker, openPicker, closeHandlerFor, resetLocalPicker }
+}
+
 export function useMerchantEditForm({
   open,
   onOpenChange,
   merchant,
+  kind = "MERCHANT",
+  categoryPicker = "route",
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   merchant: FinanceMerchant | null
+  kind?: FinanceMerchantKind
+  /** Un formulario anidado en otro picker no puede pisar su `?picker=`. */
+  categoryPicker?: "route" | "local"
 }) {
   const categoriesQuery = useCategories(open)
   const categories = useMemo(
@@ -39,9 +77,9 @@ export function useMerchantEditForm({
   const [conflictMerchantId, setConflictMerchantId] = useState<string | null>(
     null
   )
-  const { picker, openPicker, closeHandlerFor } = usePicker<
-    "none" | "category"
-  >("none")
+  const categoryPickerState = useCategoryPickerMode(categoryPicker)
+  const { picker, openPicker, closeHandlerFor } = categoryPickerState
+  const categoryTypeDefault = defaultCategoryTypeForMerchantKind(kind)
   const {
     control,
     handleSubmit,
@@ -57,6 +95,8 @@ export function useMerchantEditForm({
     if (!next) {
       setConflictMerchantId(null)
       setAliasDraft("")
+      setPickedType(null)
+      categoryPickerState.resetLocalPicker()
     }
     onOpenChange(next)
   }
@@ -103,7 +143,11 @@ export function useMerchantEditForm({
     aliasDraft,
     setAliasDraft,
     selectedCategory,
-    categoryType: categoryTypeFrom(pickedType, selectedCategory?.type),
+    categoryType: categoryTypeFrom(
+      pickedType,
+      selectedCategory?.type,
+      categoryTypeDefault
+    ),
     setPickedType,
     suggested: merchant ? hasSuggestedCategory(merchant) : false,
     previewDomain,

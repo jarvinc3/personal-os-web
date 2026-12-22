@@ -103,6 +103,8 @@ export function TransferForm({
         currency={form.fx.currency}
         defaultCurrency={defaultCurrency}
         excludeTarget={form.excludeTarget}
+        isEdit={form.isEdit}
+        guidedStep={form.guidedStep}
         onSelectTarget={form.selectTarget}
         onSelectCurrency={form.selectCurrency}
       />

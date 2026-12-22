@@ -1,10 +1,12 @@
 "use client"
 
-import { SearchIcon, StoreIcon } from "lucide-react"
+import { PlusIcon, SearchIcon, StoreIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
+import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
+import { Button } from "@/src/shared/components/ui/button"
 import { Field } from "@/src/shared/components/ui/field"
 import {
   Item,
@@ -17,8 +19,11 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from "@/src/shared/components/ui/input-group"
-import { Drawer, DrawerContent } from "@/src/shared/components/ui/drawer"
-import { PickerCancelFooter } from "@/src/modules/finance/shared/components/pickers/picker-cancel-footer"
+import {
+  Drawer,
+  DrawerContent,
+  DrawerFooter,
+} from "@/src/shared/components/ui/drawer"
 import { useCategories } from "@/src/modules/finance/shared/hooks/accounts/use-categories"
 import { useMerchants } from "@/src/modules/finance/shared/hooks/accounts/use-merchants"
 import { FINANCE_SEARCH_DEBOUNCE_MS } from "@/src/modules/finance/shared/constants/timings"
@@ -29,6 +34,7 @@ import type {
   FinanceMerchant,
   FinanceMerchantKind,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { MerchantEditSheet } from "@/src/modules/finance/merchants"
 import { MerchantPickerResults } from "@/src/modules/finance/transactions/components/transaction-form/merchant-picker-results"
 
 type MerchantPickerSheetProps = {
@@ -41,6 +47,8 @@ type MerchantPickerSheetProps = {
   onSelect: (merchant: FinanceMerchant) => void
   /** Fila opcional para volver a «todos». */
   none?: { label: string; onSelect: () => void }
+  /** Devuelve el comercio u origen recién creado; si falta, se usa `onSelect`. */
+  onCreated?: (merchant: FinanceMerchant) => void
 }
 
 type MerchantPickerCopy = {
@@ -52,12 +60,12 @@ type MerchantPickerCopy = {
 const COPY_BY_KIND: Record<FinanceMerchantKind, MerchantPickerCopy> = {
   MERCHANT: {
     title: "Elegir comercio",
-    description: "Elige uno existente o escribe uno nuevo.",
+    description: "Elige uno de la lista o crea un comercio nuevo.",
     searchLabel: "Buscar comercio",
   },
   ORIGIN: {
     title: "Elegir origen",
-    description: "Elige uno existente o escribe uno nuevo.",
+    description: "Elige uno de la lista o crea un origen nuevo.",
     searchLabel: "Buscar origen",
   },
 }
@@ -97,6 +105,86 @@ function MerchantNoneRow({
   )
 }
 
+const CREATE_LABELS = {
+  MERCHANT: "Nuevo comercio",
+  ORIGIN: "Nuevo origen",
+} satisfies Record<FinanceMerchantKind, string>
+
+function MerchantPickerSearch({
+  searchLabel,
+  search,
+  onSearchChange,
+}: {
+  searchLabel: string
+  search: string
+  onSearchChange: (value: string) => void
+}) {
+  return (
+    <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
+      <Field className="gap-0.5">
+        <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
+          <InputGroupAddon align="inline-start">
+            <SearchIcon className="text-muted-foreground" />
+          </InputGroupAddon>
+          <InputGroupInput
+            type="search"
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder="Buscar"
+            aria-label={searchLabel}
+            autoComplete="off"
+          />
+        </InputGroup>
+      </Field>
+    </div>
+  )
+}
+
+function MerchantPickerCreateFooter({
+  kind,
+  onCreate,
+}: {
+  kind: FinanceMerchantKind
+  onCreate: () => void
+}) {
+  return (
+    <DrawerFooter className={SHEET_FOOTER_CLASS}>
+      <Button type="button" className="flex-1" onClick={onCreate}>
+        <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
+        {CREATE_LABELS[kind]}
+      </Button>
+    </DrawerFooter>
+  )
+}
+
+function MerchantPickerCreateSheet({
+  kind,
+  open,
+  onClose,
+  onCreated,
+}: {
+  kind: FinanceMerchantKind
+  open: boolean
+  onClose: () => void
+  onCreated: (merchant: FinanceMerchant) => void
+}) {
+  return (
+    <MerchantEditSheet
+      mode="create"
+      kind={kind}
+      categoryPicker="local"
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) {
+          onClose()
+        }
+      }}
+      merchant={null}
+      onCreated={onCreated}
+    />
+  )
+}
+
 export function MerchantPickerSheet({
   open,
   onOpenChange,
@@ -105,9 +193,11 @@ export function MerchantPickerSheet({
   selectedId = null,
   onSelect,
   none,
+  onCreated,
 }: MerchantPickerSheetProps) {
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
+  const [creating, setCreating] = useState(false)
 
   useEffect(() => {
     const timer = window.setTimeout(
@@ -123,6 +213,7 @@ export function MerchantPickerSheet({
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch("")
       setDebouncedSearch("")
+      setCreating(false)
     }
   }, [open])
 
@@ -142,28 +233,30 @@ export function MerchantPickerSheet({
     onOpenChange(false)
   }
 
+  function handleCreated(merchant: FinanceMerchant) {
+    setCreating(false)
+    if (onCreated) {
+      onCreated(merchant)
+    } else {
+      onSelect(merchant)
+    }
+    onOpenChange(false)
+  }
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader title={copy.title} description={copy.description} />
+        <SheetHeader
+          title={copy.title}
+          description={copy.description}
+          onClose={() => onOpenChange(false)}
+        />
         <SheetBody>
-          <div className="sticky -top-5 z-10 bg-background pt-3 pb-1">
-            <Field className="gap-0.5">
-              <InputGroup className="h-10 min-h-10 overflow-hidden px-1">
-                <InputGroupAddon align="inline-start">
-                  <SearchIcon className="text-muted-foreground" />
-                </InputGroupAddon>
-                <InputGroupInput
-                  type="search"
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Buscar"
-                  aria-label={copy.searchLabel}
-                  autoComplete="off"
-                />
-              </InputGroup>
-            </Field>
-          </div>
+          <MerchantPickerSearch
+            searchLabel={copy.searchLabel}
+            search={search}
+            onSearchChange={setSearch}
+          />
           {none ? (
             <MerchantNoneRow
               label={none.label}
@@ -193,8 +286,21 @@ export function MerchantPickerSheet({
             onSelect={choose}
           />
         </SheetBody>
-        <PickerCancelFooter onCancel={() => onOpenChange(false)} />
+        {kind ? (
+          <MerchantPickerCreateFooter
+            kind={kind}
+            onCreate={() => setCreating(true)}
+          />
+        ) : null}
       </DrawerContent>
+      {kind ? (
+        <MerchantPickerCreateSheet
+          kind={kind}
+          open={open && creating}
+          onClose={() => setCreating(false)}
+          onCreated={handleCreated}
+        />
+      ) : null}
     </Drawer>
   )
 }

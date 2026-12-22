@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 
 import { DestinationPickerDrilldown } from "@/src/modules/finance/shared/components/pickers/destination-picker-drilldown"
 import { DestinationPickerGroups } from "@/src/modules/finance/shared/components/pickers/destination-picker-groups"
@@ -39,6 +39,30 @@ type DestinationPickerSheetProps = {
   closeOnSelect?: boolean
   /** Reinicia el drill-down cuando el padre reutiliza el mismo drawer. */
   resetKey?: string | null
+  /** Encabezado del paso; sin él se conserva el título genérico. */
+  title?: string
+  description?: ReactNode
+}
+
+function destinationPickerHeader({
+  title,
+  description,
+  institutionName,
+}: {
+  title: string | undefined
+  description: ReactNode
+  institutionName: string | null
+}): { title: string; description: ReactNode } {
+  if (!institutionName) {
+    return {
+      title: title ?? "Seleccionar institución",
+      description,
+    }
+  }
+  if (title) {
+    return { title, description: institutionName }
+  }
+  return { title: institutionName, description }
 }
 
 export function DestinationPickerSheet({
@@ -54,6 +78,8 @@ export function DestinationPickerSheet({
   noneLabel,
   closeOnSelect = true,
   resetKey = null,
+  title,
+  description,
 }: DestinationPickerSheetProps) {
   const [institutionId, setInstitutionId] = useState<string | null>(null)
   const [tab, setTab] = useState("accounts")
@@ -105,16 +131,18 @@ export function DestinationPickerSheet({
     setTab("accounts")
   }
 
+  const institutionName =
+    selected?.kind === "institution" ? selected.name : null
+  const header = destinationPickerHeader({
+    title,
+    description,
+    institutionName,
+  })
+
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <SheetHeader
-          title={
-            selected?.kind === "institution"
-              ? selected.name
-              : "Seleccionar institución"
-          }
-        />
+        <SheetHeader title={header.title} description={header.description} />
         <SheetBody>
           {noneLabel && !selected ? (
             <DestinationPickerNoneRow label={noneLabel} onChoose={choose} />

@@ -2,6 +2,17 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.118.3",
+    highlights: [
+      "El texto de los detalles de Finanzas se lee sobre cualquier color: si el fondo es claro, va en negro.",
+      "Inicio ya no queda en blanco cuando los resúmenes de Finanzas tardan o fallan: cada uno muestra su forma, el aviso y un botón para reintentar.",
+      "Si abres un enlace de la app sin sesión, al entrar vuelves a esa pantalla y no a Inicio.",
+      "Los accesos de Ajustes → Finanzas y el botón de las guías avisan mientras abren la vista, sin dobles toques.",
+      "Al vaciar datos, si los conteos cambiaron, el diálogo se queda abierto con la lista nueva para confirmar otra vez.",
+      "Los puntos suspensivos se ven igual en toda la app.",
+    ],
+  },
+  {
     version: "0.118.2",
     highlights: [
       "Productos estrena una dona segmentada para el patrimonio: toca un sector o una institución de la leyenda para ver su monto en el centro, y cambia de moneda con el botón junto al título.",
@@ -282,12 +293,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
       "Las sugerencias muestran tus datos reales y cada una se puede descartar.",
       "El chat explica por qué falló una respuesta y permite reintentar el mismo turno.",
       "El glosario de presupuesto explica qué es el tope.",
-    ],
-  },
-  {
-    version: "0.100.5",
-    highlights: [
-      "El detalle de un movimiento vuelve a abrir con su monto, su cuenta o tarjeta, su categoría y sus acciones.",
     ],
   },
 ]

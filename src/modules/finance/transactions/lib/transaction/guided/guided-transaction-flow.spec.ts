@@ -6,6 +6,8 @@ import {
   nextGuidedStep,
   shouldFocusGuidedAmount,
   shouldOpenGuidedPicker,
+  transactionCategoryPickerHeader,
+  transactionDestinationPickerHeader,
 } from "./guided-transaction-flow.ts"
 
 describe("flujo guiado de nueva transacción", () => {
@@ -120,6 +122,69 @@ describe("flujo guiado de nueva transacción", () => {
         alreadyFocused: false,
       }),
       false
+    )
+  })
+})
+
+describe("encabezados de los pickers de nueva transacción", () => {
+  it("numeran el paso mientras el flujo guiado está activo", () => {
+    assert.deepEqual(
+      transactionCategoryPickerHeader({
+        isEdit: false,
+        guidedStep: "category",
+      }),
+      {
+        title: "Paso 1 de 3 · Categoría",
+        description: "Elige la categoría del movimiento.",
+      }
+    )
+    assert.deepEqual(
+      transactionDestinationPickerHeader({
+        isEdit: false,
+        guidedStep: "destination",
+        type: "DEBIT",
+      }),
+      {
+        title: "Paso 2 de 3 · Cuenta o tarjeta",
+        description: "Elige de dónde sale el dinero.",
+      }
+    )
+  })
+
+  it("en un ingreso el destino dice dónde se recibe el dinero", () => {
+    assert.deepEqual(
+      transactionDestinationPickerHeader({
+        isEdit: false,
+        guidedStep: "destination",
+        type: "CREDIT",
+      }),
+      {
+        title: "Paso 2 de 3 · Cuenta o tarjeta",
+        description: "Elige la cuenta donde recibirás el dinero.",
+      }
+    )
+  })
+
+  it("en edición o fuera del paso guiado no muestra número de paso", () => {
+    assert.deepEqual(
+      transactionCategoryPickerHeader({ isEdit: true, guidedStep: "category" }),
+      {
+        title: "Categoría",
+        description: "Elige la categoría del movimiento.",
+      }
+    )
+    assert.equal(
+      transactionCategoryPickerHeader({ isEdit: false, guidedStep: "done" })
+        .title,
+      "Categoría"
+    )
+    assert.equal(
+      transactionDestinationPickerHeader({
+        isEdit: true,
+        guidedStep: "destination",
+        type: "DEBIT",
+      }).title,
+      "Cuenta o tarjeta"
     )
   })
 })

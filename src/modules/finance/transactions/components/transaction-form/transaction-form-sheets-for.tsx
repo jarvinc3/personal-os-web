@@ -30,6 +30,10 @@ export function TransactionFormSheetsFor({
       cards={queries.cards}
       display={display}
       planning={planning}
+      isEdit={form.isEdit}
+      guidedStep={navigation.guidedStep}
+      type={fields.type}
+      selectedMerchantId={fields.selectedMerchant?.id ?? null}
       onSelectCategory={(next) => {
         fields.setValue("categoryId", next)
         navigation.advanceToDestination()
@@ -41,7 +45,7 @@ export function TransactionFormSheetsFor({
         navigation.advanceToAmount()
       }}
       onSelectMerchant={(merchant) => {
-        fields.applyMerchantSuggestion(merchant.name, merchant.categoryId)
+        fields.applyMerchantSelection(merchant)
       }}
       onSelectPlanning={(target) => planning.select(target)}
     />

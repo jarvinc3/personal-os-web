@@ -47,11 +47,11 @@ const EMPTY_COPY_BY_KIND: Record<FinanceMerchantKind, MerchantPickerEmptyCopy> =
   {
     MERCHANT: {
       title: "Sin comercios",
-      description: "Escribe el nombre en el campo para crear uno nuevo.",
+      description: "Crea uno con el botón Nuevo comercio.",
     },
     ORIGIN: {
       title: "Sin orígenes",
-      description: "Escribe el origen en el campo para crear uno nuevo.",
+      description: "Crea uno con el botón Nuevo origen.",
     },
   }
 

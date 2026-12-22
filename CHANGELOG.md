@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.12] - 2026-12-21
+
+### Agregado
+
+- En Nueva transacción, Comercio u Origen se elige desde un selector con búsqueda y la card del comercio elegido; el picker permite crear un comercio u origen nuevo con su `kind` (`MERCHANT` u `ORIGIN`) y deja el creado seleccionado.
+- Los pickers de Nueva transacción y Nueva transferencia muestran el paso y su propósito («Paso 1 de 3 · …») y conservan el nombre de la institución como subtítulo al entrar en ella.
+- En Nueva transferencia, el campo Comisión incluye una ayuda breve.
+
+### Corregido
+
+- En el selector de categorías, las categorías padre tienen un chevrón accesible para expandir y colapsar sus hijas sin cerrar el drawer ni seleccionar al padre; al buscar, los grupos con hijas coincidentes se abren y se pueden colapsar.
+- Cambiar entre Gasto e Ingreso en Nueva transacción limpia el comercio u origen elegido y los datos asociados.
+
 ## [0.135.11] - 2026-12-21
 
 ### Cambiado

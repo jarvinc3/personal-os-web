@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useId } from "react"
+import { useId } from "react"
 import {
   useForm,
   useWatch,
@@ -19,6 +19,7 @@ import type {
   FinanceCategory,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { useTransactionMerchantSelection } from "@/src/modules/finance/transactions/hooks/form/use-transaction-merchant-selection"
 import { useUserTimeZone } from "@/src/modules/settings/hooks/use-user-time-zone"
 import type { TransactionFormPicker } from "@/src/modules/finance/transactions/components/transaction-form/transaction-form-sheets"
 import {
@@ -27,6 +28,7 @@ import {
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-edit"
 import type { TransactionPrefill } from "@/src/modules/finance/transactions/lib/transaction/transaction-prefill"
 import {
+  merchantKindForTransactionType,
   toFormValues,
   type MovementType,
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-form-values"
@@ -59,9 +61,6 @@ function clearIncompatibleTypeFields({
   }
   if (isEdit) {
     return
-  }
-  if (getValues("merchant").trim()) {
-    setValue("merchant", "", { shouldDirty: true })
   }
   if (next === "CREDIT" && splitLedgerTarget(getValues("destination")).cardId) {
     setValue("destination", CATALOG_NONE, { shouldValidate: true })
@@ -128,19 +127,15 @@ export function useTransactionFormFields({
   const currency = useWatch({ control, name: "currency" })
   const selectedCategory =
     categories.find((item) => item.id === categoryId) ?? null
-
-  const applyMerchantSuggestion = useCallback(
-    (suggestedName: string, suggestedCategoryId: string | null) => {
-      setValue("merchant", suggestedName, {
-        shouldDirty: true,
-        shouldValidate: true,
-      })
-      if (suggestedCategoryId && getValues("categoryId") === CATALOG_NONE) {
-        setValue("categoryId", suggestedCategoryId, { shouldDirty: true })
-      }
-    },
-    [getValues, setValue]
-  )
+  const merchantSelection = useTransactionMerchantSelection({
+    enabled,
+    isEdit,
+    transaction,
+    merchantName: formValues.merchant ?? "",
+    kind: merchantKindForTransactionType(type),
+    getValues,
+    setValue,
+  })
 
   function clearIncompatibleCategory(next: MovementType) {
     clearIncompatibleTypeFields({
@@ -151,6 +146,7 @@ export function useTransactionFormFields({
       setValue,
       openPicker,
     })
+    merchantSelection.clearMerchantSelection()
   }
 
   return {
@@ -171,6 +167,9 @@ export function useTransactionFormFields({
     type,
     currency,
     selectedCategory,
+    selectedMerchant: merchantSelection.selectedMerchant,
+    merchantFallbackName: transaction?.merchantName ?? null,
+    merchantFallbackLogoUrl: transaction?.merchantLogoUrl ?? null,
     timeZone,
     statusSwitchId,
     amountEntry,
@@ -178,7 +177,7 @@ export function useTransactionFormFields({
     picker,
     openPicker,
     closeHandlerFor,
-    applyMerchantSuggestion,
+    applyMerchantSelection: merchantSelection.applyMerchantSelection,
     clearIncompatibleCategory,
     enabled,
     accounts,

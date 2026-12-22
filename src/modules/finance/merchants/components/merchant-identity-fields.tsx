@@ -1,10 +1,13 @@
 "use client"
 
-import { StoreIcon } from "lucide-react"
+import { HandCoinsIcon, StoreIcon } from "lucide-react"
 import { Controller, type Control, type FieldErrors } from "react-hook-form"
 
 import type { MerchantFormValues } from "@/src/modules/finance/merchants/lib/merchant-form"
-import type { FinanceMerchant } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceMerchant,
+  FinanceMerchantKind,
+} from "@/src/modules/finance/shared/types/entities.types"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import {
@@ -18,6 +21,7 @@ export function MerchantIdentityFields({
   control,
   errors,
   merchant,
+  kind = "MERCHANT",
   name,
   previewDomain,
   conflictMerchantId,
@@ -25,15 +29,21 @@ export function MerchantIdentityFields({
   control: Control<MerchantFormValues>
   errors: FieldErrors<MerchantFormValues>
   merchant: FinanceMerchant | null
+  kind?: FinanceMerchantKind
   name: string
   previewDomain: string | null | undefined
   conflictMerchantId: string | null
 }) {
+  const isOrigin = kind === "ORIGIN"
+  const entityLabel = isOrigin ? "Origen" : "Comercio"
   return (
-    <SummarySection title="Comercio" icon={StoreIcon}>
+    <SummarySection
+      title={entityLabel}
+      icon={isOrigin ? HandCoinsIcon : StoreIcon}
+    >
       <div className="rounded-xl border border-border bg-muted/40 px-3 py-2.5">
         <p className="truncate text-sm font-medium">
-          {name.trim() || "Comercio"}
+          {name.trim() || entityLabel}
         </p>
         <p className="truncate text-xs text-muted-foreground">
           {previewDomain ?? merchant?.normalizedKey ?? "—"}
