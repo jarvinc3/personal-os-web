@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import {
   BrandLogoStack,
+  cardBrandLogos,
   type BrandLogoStackItem,
 } from "@/src/modules/finance/shared/components/brand-logo-stack"
 
@@ -106,5 +107,49 @@ describe("BrandLogoStack", () => {
 
   it("sin logos no pinta nada", () => {
     assert.equal(render({ logos: [] }), "")
+  })
+})
+
+describe("cardBrandLogos", () => {
+  it("arma la institución detrás y la red encima con los datos de la tarjeta", () => {
+    const logos = cardBrandLogos({
+      institutionName: "Banco Popular",
+      institutionLogoUrl: "https://cdn.test/banco.png",
+      network: "VISA",
+      networkLogoUrl: "https://cdn.test/visa.png",
+    })
+
+    assert.deepEqual(logos, [
+      {
+        kind: "brand",
+        name: "Banco Popular",
+        logoUrl: "https://cdn.test/banco.png",
+      },
+      {
+        kind: "network",
+        network: "VISA",
+        logoUrl: "https://cdn.test/visa.png",
+      },
+    ])
+  })
+
+  it("tolera la tarjeta sin red ni logos", () => {
+    const logos = cardBrandLogos({
+      institutionName: "Banco Popular",
+      institutionLogoUrl: null,
+      network: null,
+      networkLogoUrl: null,
+    })
+
+    assert.deepEqual(logos[0], {
+      kind: "brand",
+      name: "Banco Popular",
+      logoUrl: null,
+    })
+    assert.deepEqual(logos[1], {
+      kind: "network",
+      network: null,
+      logoUrl: null,
+    })
   })
 })

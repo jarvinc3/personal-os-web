@@ -7,6 +7,7 @@ import {
   CardNetworkMark,
 } from "@/src/modules/finance/shared/components/brand-logo"
 import type { FinanceCardNetwork } from "@/src/modules/finance/shared/constants/catalog"
+import type { FinanceCard } from "@/src/modules/finance/shared/types/entities.types"
 import { cn } from "@/src/shared/lib/utils"
 
 /** Parte del diámetro que cada logo tapa al anterior para verse como pila. */
@@ -37,6 +38,29 @@ type BrandLogoStackProps = {
 
 /** El anillo de Tailwind lee `--tw-ring-color`; las cards lo pintan con su color propio. */
 type StackRingStyle = CSSProperties & { "--tw-ring-color"?: string }
+
+type CardBrandSource = Pick<
+  FinanceCard,
+  "institutionName" | "institutionLogoUrl" | "network" | "networkLogoUrl"
+>
+
+/** Logos de una tarjeta para la pila: la institución detrás y la red encima. */
+export function cardBrandLogos(
+  card: CardBrandSource
+): readonly BrandLogoStackItem[] {
+  return [
+    {
+      kind: "brand",
+      name: card.institutionName,
+      logoUrl: card.institutionLogoUrl,
+    },
+    {
+      kind: "network",
+      network: card.network,
+      logoUrl: card.networkLogoUrl,
+    },
+  ]
+}
 
 export function BrandLogoStack({
   logos,

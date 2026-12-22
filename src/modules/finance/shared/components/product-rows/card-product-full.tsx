@@ -1,6 +1,9 @@
 "use client"
 
-import { BrandLogoStack } from "@/src/modules/finance/shared/components/brand-logo-stack"
+import {
+  BrandLogoStack,
+  cardBrandLogos,
+} from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { EntitySurface } from "@/src/modules/finance/shared/components/entity-surface"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import { InUseLock } from "@/src/modules/finance/shared/components/product-rows/in-use-lock"
@@ -141,18 +144,7 @@ export function CardProductFull({
           size={28}
           ringClassName="ring-2 ring-zinc-900"
           surfaceColor={card.color}
-          logos={[
-            {
-              kind: "brand",
-              name: card.institutionName,
-              logoUrl: card.institutionLogoUrl,
-            },
-            {
-              kind: "network",
-              network: card.network,
-              logoUrl: card.networkLogoUrl,
-            },
-          ]}
+          logos={cardBrandLogos(card)}
         />
       </div>
       {disabled ? <InUseLock onLightSurface={false} /> : null}
