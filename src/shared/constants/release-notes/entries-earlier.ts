@@ -2,6 +2,14 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.123.0",
+    highlights: [
+      "Ajustes → Desarrollo → Arquitectura abre la galería de diagramas del sistema: Web, Back y Finanzas, con búsqueda y filtro por grupo.",
+      "Cada diagrama abre en una pestaña nueva y funciona sin conexión, con sus controles de tema, zoom y exportar.",
+      "Solo lo ve una cuenta ADMIN fuera de producción; en producción la ruta no existe.",
+    ],
+  },
+  {
     version: "0.122.0",
     highlights: [
       "Si un borrado es demasiado grande para la papelera, la app te avisa y te deja confirmar el borrado definitivo: continuar no se puede restaurar, y cancelar no borra nada.",
@@ -282,15 +290,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "El carrusel de instituciones de Finanzas → Productos ya no deja un hueco vacío antes de los puntos de navegación.",
       "En la tarjeta de una institución, cada cifra del patrimonio aparece junto a su moneda.",
-    ],
-  },
-  {
-    version: "0.100.11",
-    highlights: [
-      "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
-      "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
-      "Un mes sin movimientos lo dice sobre la imagen del mes.",
-      "Las pestañas de Planificación se anuncian con su nombre aunque en móvil solo se vea el icono.",
     ],
   },
 ]

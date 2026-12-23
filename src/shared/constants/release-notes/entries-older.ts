@@ -2,6 +2,15 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.11",
+    highlights: [
+      "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
+      "La entrada rápida ya no aparece en Inicio ni en Movimientos.",
+      "Un mes sin movimientos lo dice sobre la imagen del mes.",
+      "Las pestañas de Planificación se anuncian con su nombre aunque en móvil solo se vea el icono.",
+    ],
+  },
+  {
     version: "0.100.10",
     highlights: [
       "Sin cambios visibles: esta versión solo ordena el código de Inteligencia.",
@@ -284,13 +293,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.49.4",
     highlights: [
       "Sin cambios visibles: los formularios de movimiento y de transferencia comparten internamente la fecha y su interruptor de estado.",
-    ],
-  },
-  {
-    version: "0.49.3",
-    highlights: [
-      "El aviso de sobrepago de un cobro muestra el sobrante real y deja elegir a qué otro cobro va la diferencia.",
-      "Un monto escrito con separador de miles se lee completo: 3,003 sobre 3,000 avisa que sobran 3.00.",
     ],
   },
 ]

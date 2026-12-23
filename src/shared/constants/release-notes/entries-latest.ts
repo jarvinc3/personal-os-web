@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.16",
+    highlights: [
+      "En Movimientos, al seleccionar varios movimientos la cuenta y su icono quedan centrados arriba, y las acciones ocupan botones más grandes, del mismo tamaño que la X para salir, con más espacio entre ellos y desde el borde.",
+    ],
+  },
+  {
     version: "0.135.15",
     highlights: [
       "En Movimientos, al seleccionar varios movimientos la barra muestra arriba la cuenta con su icono y debajo las acciones con su color: Confirmar en verde, Pendiente en ámbar, Reversar en azul y Eliminar en rojo. El selector de fecha suma «Ir al mes» para saltar al mes sin elegir un día, y un botón flotante translúcido con blur, icono primario y chevron te devuelve al mes actual cuando estás en otro.",
@@ -285,14 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Suscripciones ahora abre con el calendario del mes: cada día muestra sus marcas y al tocarlo se abre una hoja con sus cobros, el total y el botón para agregar una suscripción con esa fecha.",
       "Al cambiar de mes, la cabecera se actualiza con esa selección y el calendario muestra los días de los meses vecinos atenuados; cuando hay cobros dentro de tu ventana de aviso, también ves los próximos cobros. El atajo Calendario desaparece porque el calendario ya vive en la pantalla principal.",
-    ],
-  },
-  {
-    version: "0.123.0",
-    highlights: [
-      "Ajustes → Desarrollo → Arquitectura abre la galería de diagramas del sistema: Web, Back y Finanzas, con búsqueda y filtro por grupo.",
-      "Cada diagrama abre en una pestaña nueva y funciona sin conexión, con sus controles de tema, zoom y exportar.",
-      "Solo lo ve una cuenta ADMIN fuera de producción; en producción la ruta no existe.",
     ],
   },
 ]

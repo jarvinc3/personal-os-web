@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.16] - 2026-12-22
+
+### Cambiado
+
+- En Movimientos, la cápsula de selección del tab bar centra la cuenta y su icono en la parte superior y suma más separación entre filas, botones y bordes. Las cuatro acciones usan botones contorneados de 48 px, del mismo tamaño que el círculo para cerrar la selección, y muestran su texto desde 520 px.
+
 ## [0.135.15] - 2026-12-22
 
 ### Agregado
