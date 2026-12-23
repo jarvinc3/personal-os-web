@@ -1,9 +1,6 @@
 "use client"
 
-import { SquareCheckBigIcon } from "lucide-react"
-
 import { Button } from "@/src/shared/components/ui/button"
-import { selectionCountLabel } from "@/src/shared/components/shell/selection-action-bar"
 import type {
   TabBarSelectionMode,
   TabBarSelectionTone,
@@ -22,43 +19,22 @@ type TabBarSelectionActionsProps = {
 }
 
 /**
- * Contenido del tab bar en modo selección en dos líneas: arriba la cuenta con
- * su icono y abajo las acciones. En anchos chicos las acciones son solo icono
- * con `aria-label` y `title`; desde `min-[520px]` muestran su texto. La cápsula
+ * Acciones del tab bar en modo selección. La cuenta y su icono viven en el
+ * header; aquí solo quedan los botones. En anchos chicos son solo icono con
+ * `aria-label` y `title`; desde `min-[520px]` muestran su texto. La cápsula
  * nunca crece más que el ancho disponible.
  */
 export function TabBarSelectionActions({
   selection,
 }: TabBarSelectionActionsProps) {
-  const countLabel = selectionCountLabel(selection.count)
   const actionColumns = Math.max(selection.actions.length, 1)
 
   return (
     <div
       role="group"
       aria-label="Acciones de la selección"
-      className="flex min-w-0 flex-col gap-2 p-2"
+      className="flex min-w-0 items-center p-2"
     >
-      <div className="flex min-w-0 items-center justify-center gap-2 px-1">
-        <SquareCheckBigIcon
-          aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground"
-        />
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex min-w-0 items-center text-xs font-semibold tabular-nums min-[360px]:text-sm"
-        >
-          <span aria-hidden="true" className="min-[360px]:hidden">
-            {selection.count}
-          </span>
-          <span className="hidden whitespace-nowrap min-[360px]:inline">
-            {countLabel}
-          </span>
-          <span className="sr-only min-[360px]:hidden">{countLabel}</span>
-        </p>
-      </div>
-
       <div
         className="grid min-w-0 gap-2"
         style={{

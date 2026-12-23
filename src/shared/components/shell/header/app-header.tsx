@@ -1,7 +1,7 @@
 "use client"
 
 import { needsWhiteTextShadow } from "@/src/shared/appearance"
-import { HeaderTitle } from "@/src/shared/components/shell/header/header-title"
+import { AppHeaderTitle } from "@/src/shared/components/shell/header/app-header-title"
 import { PrimaryHeader } from "@/src/shared/components/shell/header/primary-header"
 import {
   SecondaryHeader,
@@ -9,6 +9,7 @@ import {
 } from "@/src/shared/components/shell/header/secondary-header"
 import { resolvePageTitle } from "@/src/shared/components/shell/header/page-title"
 import { useHeaderContext } from "@/src/shared/context/header-context"
+import { useTabBarSelection } from "@/src/shared/context/tab-bar-context"
 import { cn } from "@/src/shared/lib/utils"
 import { usePathname, useRouter } from "next/navigation"
 import { useTransition } from "react"
@@ -26,6 +27,7 @@ export function AppHeader() {
   const pathname = usePathname()
   const router = useRouter()
   const { config } = useHeaderContext()
+  const selection = useTabBarSelection()
   const [isBackPending, startBackTransition] = useTransition()
 
   const fallbackTitle = resolvePageTitle(pathname)
@@ -65,13 +67,11 @@ export function AppHeader() {
       ) : (
         <PrimaryHeader
           title={
-            config.subtitle ? (
-              <HeaderTitle title={title} subtitle={config.subtitle} />
-            ) : typeof title === "string" ? (
-              <HeaderTitle title={title} />
-            ) : (
-              title
-            )
+            <AppHeaderTitle
+              title={title}
+              subtitle={config.subtitle}
+              selection={selection}
+            />
           }
           actions={config.actions}
           showNotificationBell={config.showNotificationBell}

@@ -93,15 +93,6 @@ export function FinanceTransactionsList({
         onSelectMonth={ledger.selectMonth}
         onOpenSearch={() => searchSheet.setOpen(true)}
         onOpenFilters={() => filtersSheet.setOpen(true)}
-        selection={
-          selection.active
-            ? {
-                count: selected.length,
-                busy: bulk.runningAction !== null,
-                onExit: selection.exit,
-              }
-            : null
-        }
       />
 
       <TransactionsListBody

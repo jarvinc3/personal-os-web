@@ -28,11 +28,14 @@ export type TabBarSelectionAction = {
 }
 
 /**
- * Modo selección del tab bar. La pantalla lo registra mientras hay elementos
- * elegidos; el tab bar cambia sus pestañas y atajos por estas acciones y una X.
+ * Modo selección de la vista. La pantalla lo registra mientras hay elementos
+ * elegidos: el header reemplaza su título por la cuenta con su icono y el tab
+ * bar cambia sus pestañas y atajos por estas acciones y una X.
  */
 export type TabBarSelectionMode = {
   readonly count: number
+  /** Dato extra bajo la cuenta en el header, como el pendiente de Cobros. */
+  readonly detail?: string
   readonly actions: readonly TabBarSelectionAction[]
   readonly onExit: () => void
   readonly exitDisabled?: boolean
@@ -86,6 +89,7 @@ function sameSelectionMode(
   }
   if (
     current.count !== next.count ||
+    current.detail !== next.detail ||
     current.onExit !== next.onExit ||
     current.exitDisabled !== next.exitDisabled ||
     current.actions.length !== next.actions.length

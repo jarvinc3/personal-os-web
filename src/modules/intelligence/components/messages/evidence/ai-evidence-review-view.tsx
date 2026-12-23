@@ -11,6 +11,7 @@ import {
   reviewQueueApiQuery,
 } from "@/src/modules/intelligence/lib/review/review-queue-filters"
 import { INTELLIGENCE_SHEET_KEYS } from "@/src/modules/intelligence/constants/sheet-keys"
+import { useRegisterTabBarSelection } from "@/src/shared/context/tab-bar-context"
 import { resolveInfiniteListErrorState } from "@/src/shared/lib/feedback/infinite-list-error"
 import { useSheetParam } from "@/src/shared/hooks/use-sheet-params"
 
@@ -22,6 +23,20 @@ import { useReviewQueueActions } from "./use-review-queue-actions"
 import { useReviewSelectionState } from "./use-review-selection-state"
 import { useReviewVerification } from "./use-review-verification"
 
+function useReviewSelectionHeader(
+  selection: ReturnType<typeof useReviewSelectionState>
+): void {
+  useRegisterTabBarSelection(
+    selection.selectionMode
+      ? {
+          count: selection.selectedMessageIds.length,
+          actions: [],
+          onExit: selection.toggleSelectionMode,
+        }
+      : null
+  )
+}
+
 export function AiEvidenceReviewView({
   onOpenMessage,
 }: {
@@ -32,6 +47,7 @@ export function AiEvidenceReviewView({
   const filters = readReviewQueueFilters(searchParams)
   const activeFilters = activeReviewFilters(filters)
   const selection = useReviewSelectionState()
+  useReviewSelectionHeader(selection)
   const { reviewQueueQuery, verifyMutation, verifySelectionMutation } =
     useAiEvidence(true, "review", reviewQueueApiQuery(filters))
   const review = useSheetParam(INTELLIGENCE_SHEET_KEYS.review)

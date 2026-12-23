@@ -108,15 +108,15 @@ function buttonIconClass(label: string): string {
 
 function assertSelectionCapsuleLayout(group: HTMLElement | null): void {
   assert.ok(group, "falta el grupo de acciones")
-  assert.match(group.className, /flex-col/)
-  assert.match(group.className, /gap-2/)
+  assert.match(group.className, /items-center/)
   assert.match(group.className, /p-2/)
-  const countRow = group.firstElementChild
-  assert.ok(countRow, "falta la fila de la cuenta")
-  assert.match(countRow.className, /justify-center/)
-  assert.match(countRow.className, /gap-2/)
-  const actionsRow = group.lastElementChild
+  assert.doesNotMatch(group.className, /flex-col/)
+  assert.doesNotMatch(group.textContent ?? "", /seleccionad/i)
+  assert.equal(group.querySelectorAll('svg[aria-hidden="true"]').length, 4)
+  const actionsRow = group.firstElementChild
   assert.ok(actionsRow, "falta la fila de acciones")
+  assert.equal(actionsRow, group.lastElementChild)
+  assert.match(actionsRow.className, /grid/)
   assert.match(actionsRow.className, /gap-2/)
   const confirm = buttonNamed("Confirmar")
   assert.ok(confirm, "falta Confirmar")
@@ -179,7 +179,7 @@ describe("ModuleTabBar en modo selección", () => {
     assert.equal(buttonNamed("Salir de la selección"), null)
   })
 
-  it("cambia pestañas y atajos por las acciones, la cuenta y la X", async () => {
+  it("cambia pestañas y atajos por las acciones y la X sin la cuenta", async () => {
     const calls: string[] = []
     const withCalls: TabBarSelectionMode = {
       ...selection,
@@ -204,7 +204,7 @@ describe("ModuleTabBar en modo selección", () => {
       assert.ok(buttonNamed("Salir de la selección"))
     })
     assert.doesNotMatch(nav()?.className ?? "", /md:hidden/)
-    assert.match(dom.container.textContent ?? "", /2 seleccionados/)
+    assert.doesNotMatch(dom.container.textContent ?? "", /seleccionad/i)
     assert.equal(buttonNamed("Pendiente")?.disabled, true)
     assert.equal(buttonNamed("Confirmar")?.disabled, false)
 
@@ -218,7 +218,7 @@ describe("ModuleTabBar en modo selección", () => {
     assert.deepEqual(calls, ["confirm", "exit"])
   })
 
-  it("pinta la cuenta en dos líneas y aplica el tono de cada acción", async () => {
+  it("pinta solo botones de acción con el tono de cada uno", async () => {
     await renderBar(selection)
 
     await dom.waitForScreen(() => {
@@ -249,8 +249,8 @@ describe("ModuleTabBar en modo selección", () => {
 
     await dom.waitForScreen(() => {
       assert.ok(buttonNamed("Salir de la selección"))
-      assert.match(dom.container.textContent ?? "", /1 seleccionado/)
     })
+    assert.doesNotMatch(dom.container.textContent ?? "", /seleccionad/i)
     const exit = buttonNamed("Salir de la selección")
     assert.equal(exit?.disabled, true)
     await act(async () => {

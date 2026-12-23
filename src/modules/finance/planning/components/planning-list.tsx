@@ -2,6 +2,7 @@
 
 import { usePlanningList } from "@/src/modules/finance/planning/hooks/use-planning-list"
 import { usePlanningRowActions } from "@/src/modules/finance/planning/hooks/use-planning-row-actions"
+import { usePlanningShareTabBar } from "@/src/modules/finance/planning/hooks/use-planning-share-tab-bar"
 import { PlanningCreateFab } from "@/src/modules/finance/planning/components/planning-create-fab"
 import { PlanningRowOverlays } from "@/src/modules/finance/planning/components/planning-row-overlays"
 import { PlanningTabsList } from "@/src/modules/finance/planning/components/planning-tabs-list"
@@ -13,37 +14,9 @@ import {
   ReceivableShareSheet,
 } from "@/src/modules/finance/receivables"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals"
-import { Money } from "@/src/modules/finance/shared/components/money"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
-import {
-  SelectionActionBar,
-  type SelectionAction,
-  type SelectionDetail,
-} from "@/src/shared/components/shell/selection-action-bar"
 import { Tabs } from "@/src/shared/components/ui/tabs"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
-import { Share2Icon } from "lucide-react"
-
-function sharePendingDetail(
-  totals: readonly { currency: string; pending: number }[],
-  display: FinanceMoneyDisplay
-): SelectionDetail {
-  return {
-    label: "Pendiente",
-    value:
-      totals.length === 0
-        ? "—"
-        : totals.map((total, index) => (
-            <span key={total.currency}>
-              {index > 0 ? " + " : null}
-              <Money
-                value={total.pending}
-                display={{ ...display, currency: total.currency }}
-              />
-            </span>
-          )),
-  }
-}
 
 type FinancePlanningListProps = {
   enabled: boolean
@@ -63,14 +36,11 @@ export function FinancePlanningList({
   const planning = usePlanningList({ enabled, display, tab, onTabChange })
   const rowActions = usePlanningRowActions({ sheets: planning.sheets })
   const share = planning.share
-  const shareSelectedCount = share.selectedForShare.length
-  const shareAction: SelectionAction = {
-    id: "share",
-    label: "Compartir",
-    icon: Share2Icon,
-    disabled: shareSelectedCount === 0,
-    onSelect: () => planning.sheets.setOpenShareSheet(true),
-  }
+  usePlanningShareTabBar({
+    share,
+    onOpenShare: () => planning.sheets.setOpenShareSheet(true),
+    onExit: planning.exitShareMode,
+  })
 
   return (
     <>
@@ -81,7 +51,7 @@ export function FinancePlanningList({
           isRetrying={planning.queries.isRetrying}
         />
       ) : null}
-      {/* Con la barra de selección fija, la lista deja espacio para que no tape la última fila. */}
+      {/* Con la cápsula de selección fija, la lista deja espacio para que no tape la última fila. */}
       <Tabs
         {...planning.tabsBehavior}
         className={
@@ -127,17 +97,6 @@ export function FinancePlanningList({
           onOpenCreate={planning.openCreate}
         />
       )}
-
-      {share.shareMode.active ? (
-        <SelectionActionBar
-          selection={{
-            count: shareSelectedCount,
-            detail: sharePendingDetail(share.sharePendingTotals, display),
-          }}
-          actions={[shareAction]}
-          onClear={() => share.shareMode.exit()}
-        />
-      ) : null}
 
       <SavingsGoalSheet
         open={planning.sheets.openSavingsSheet}
