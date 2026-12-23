@@ -106,6 +106,27 @@ function buttonIconClass(label: string): string {
   return buttonNamed(label)?.querySelector("svg")?.getAttribute("class") ?? ""
 }
 
+function assertSelectionCapsuleLayout(group: HTMLElement | null): void {
+  assert.ok(group, "falta el grupo de acciones")
+  assert.match(group.className, /flex-col/)
+  assert.match(group.className, /gap-2/)
+  assert.match(group.className, /p-2/)
+  const countRow = group.firstElementChild
+  assert.ok(countRow, "falta la fila de la cuenta")
+  assert.match(countRow.className, /justify-center/)
+  assert.match(countRow.className, /gap-2/)
+  const actionsRow = group.lastElementChild
+  assert.ok(actionsRow, "falta la fila de acciones")
+  assert.match(actionsRow.className, /gap-2/)
+  const confirm = buttonNamed("Confirmar")
+  assert.ok(confirm, "falta Confirmar")
+  assert.match(confirm.className, /size-12/)
+  assert.match(confirm.className, /min-\[520px\]:w-auto/)
+  const exit = buttonNamed("Salir de la selección")
+  assert.ok(exit, "falta Salir de la selección")
+  assert.match(exit.className, /size-12/)
+}
+
 const selection: TabBarSelectionMode = {
   count: 2,
   actions: [
@@ -206,8 +227,9 @@ describe("ModuleTabBar en modo selección", () => {
     const group = dom.container.querySelector<HTMLElement>(
       '[role="group"][aria-label="Acciones de la selección"]'
     )
-    assert.match(group?.className ?? "", /flex-col/)
+    assertSelectionCapsuleLayout(group)
     assert.ok(group?.querySelector('svg[aria-hidden="true"]'))
+    assert.match(buttonIconClass("Confirmar"), /size-5/)
     assert.match(buttonIconClass("Confirmar"), /text-success/)
     assert.match(buttonIconClass("Pendiente"), /text-warning/)
     assert.match(buttonIconClass("Reversar"), /text-info/)

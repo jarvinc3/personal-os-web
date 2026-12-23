@@ -37,9 +37,9 @@ export function TabBarSelectionActions({
     <div
       role="group"
       aria-label="Acciones de la selección"
-      className="flex min-w-0 flex-col gap-1 p-1.5"
+      className="flex min-w-0 flex-col gap-2 p-2"
     >
-      <div className="flex min-w-0 items-center gap-1.5 px-1.5">
+      <div className="flex min-w-0 items-center justify-center gap-2 px-1">
         <SquareCheckBigIcon
           aria-hidden="true"
           className="size-4 shrink-0 text-muted-foreground"
@@ -60,7 +60,7 @@ export function TabBarSelectionActions({
       </div>
 
       <div
-        className="grid min-w-0 gap-1"
+        className="grid min-w-0 gap-2"
         style={{
           gridTemplateColumns: `repeat(${actionColumns}, minmax(0, 1fr))`,
         }}
@@ -77,12 +77,12 @@ export function TabBarSelectionActions({
               aria-label={action.label}
               title={action.label}
               onClick={action.onSelect}
-              className="h-9 min-w-9 rounded-full px-0 min-[520px]:px-2.5"
+              className="size-12 rounded-full px-0 min-[520px]:w-auto min-[520px]:px-3"
             >
               <Icon
                 aria-hidden="true"
                 className={cn(
-                  "size-4 shrink-0",
+                  "size-5 shrink-0",
                   action.tone ? TONE_CLASS[action.tone] : undefined,
                   action.iconClassName
                 )}
