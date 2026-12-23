@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.124.0",
+    highlights: [
+      "Suscripciones ahora abre con el calendario del mes: cada día muestra sus marcas y al tocarlo se abre una hoja con sus cobros, el total y el botón para agregar una suscripción con esa fecha.",
+      "Al cambiar de mes, la cabecera se actualiza con esa selección y el calendario muestra los días de los meses vecinos atenuados; cuando hay cobros dentro de tu ventana de aviso, también ves los próximos cobros. El atajo Calendario desaparece porque el calendario ya vive en la pantalla principal.",
+    ],
+  },
+  {
     version: "0.123.0",
     highlights: [
       "Ajustes → Desarrollo → Arquitectura abre la galería de diagramas del sistema: Web, Back y Finanzas, con búsqueda y filtro por grupo.",
@@ -283,13 +290,6 @@ export const RELEASE_NOTES_EARLIER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "En las listas de Finanzas, Ajustes, Inteligencia y Notificaciones, el dato secundario (fechas, correos, conteos) aparece a la derecha junto al valor, y el título tiene más espacio.",
       "Los textos largos de esas filas se recortan con puntos suspensivos para que la fila no se desarme en el móvil.",
-    ],
-  },
-  {
-    version: "0.100.12",
-    highlights: [
-      "El carrusel de instituciones de Finanzas → Productos ya no deja un hueco vacío antes de los puntos de navegación.",
-      "En la tarjeta de una institución, cada cifra del patrimonio aparece junto a su moneda.",
     ],
   },
 ]

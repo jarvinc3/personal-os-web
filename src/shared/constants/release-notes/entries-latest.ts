@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.17",
+    highlights: [
+      "En Movimientos, al entrar en modo selección desaparece la franja de la cabecera con la cuenta y Salir: el título del header pasa a mostrar el icono y la cuenta, y la cápsula del tab bar queda solo con los botones de acción.",
+      "En Planificación → Cobros el header muestra el icono, la cuenta y el pendiente total, y el tab bar concentra Compartir, Todos de … y la X para salir. En la cola de Revisión de Inteligencia el título también muestra el icono y la cuenta mientras seleccionas correos.",
+    ],
+  },
+  {
     version: "0.135.16",
     highlights: [
       "En Movimientos, al seleccionar varios movimientos la cuenta y su icono quedan centrados arriba, y las acciones ocupan botones más grandes, del mismo tamaño que la X para salir, con más espacio entre ellos y desde el borde.",
@@ -284,13 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     version: "0.124.1",
     highlights: [
       "Sin cambios visibles: esta versión aclara la regla de acciones de las hojas y del detalle.",
-    ],
-  },
-  {
-    version: "0.124.0",
-    highlights: [
-      "Suscripciones ahora abre con el calendario del mes: cada día muestra sus marcas y al tocarlo se abre una hoja con sus cobros, el total y el botón para agregar una suscripción con esa fecha.",
-      "Al cambiar de mes, la cabecera se actualiza con esa selección y el calendario muestra los días de los meses vecinos atenuados; cuando hay cobros dentro de tu ventana de aviso, también ves los próximos cobros. El atajo Calendario desaparece porque el calendario ya vive en la pantalla principal.",
     ],
   },
 ]

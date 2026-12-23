@@ -2,6 +2,18 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.17] - 2026-12-22
+
+### Cambiado
+
+- En Movimientos, al entrar en modo selección desaparece la franja de la cabecera con la cuenta y «Salir»; el título del header se reemplaza por la cuenta con su icono y la cápsula del tab bar muestra solo los botones de acción, sin repetir la cuenta.
+- En Planificación → Cobros el header reemplaza su título por el icono, la cuenta y el pendiente total, y el tab bar concentra las acciones «Compartir» y «Todos de …» más la X para salir.
+- En la cola de Revisión de Inteligencia el título del header muestra la cuenta con su icono mientras dura la selección de correos.
+
+### Eliminado
+
+- La franja de selección de la cabecera de Movimientos y la barra flotante de selección de Cobros; las acciones de selección viven en el tab bar compartido.
+
 ## [0.135.16] - 2026-12-22
 
 ### Cambiado

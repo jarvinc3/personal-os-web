@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.12",
+    highlights: [
+      "El carrusel de instituciones de Finanzas → Productos ya no deja un hueco vacío antes de los puntos de navegación.",
+      "En la tarjeta de una institución, cada cifra del patrimonio aparece junto a su moneda.",
+    ],
+  },
+  {
     version: "0.100.11",
     highlights: [
       "El detalle de un movimiento abre con su monto y su estado arriba, y las acciones de confirmar, marcar como pendiente y reversar viven en el menú ⋮.",
@@ -287,12 +294,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     version: "0.49.5",
     highlights: [
       "Sin cambios visibles: las pantallas de Planificación, Notificaciones, Suscripciones y el formulario de institución quedan iguales por dentro, ordenadas en piezas más pequeñas.",
-    ],
-  },
-  {
-    version: "0.49.4",
-    highlights: [
-      "Sin cambios visibles: los formularios de movimiento y de transferencia comparten internamente la fecha y su interruptor de estado.",
     ],
   },
 ]
