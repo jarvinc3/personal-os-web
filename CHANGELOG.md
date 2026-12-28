@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.136.0] - 2026-12-28
+
+### Agregado
+
+- El alta de institución consume el catálogo global del API con pestañas de Bancos, Cooperativas, Fondos e inversiones y Billeteras y fintech; incluye Alcanza y los fondos, y el buscador de marcas respeta el tipo de la entrada (Qik queda como banco y los fondos ya no nacen como banco).
+- El alta de cuenta se guía por el tipo de institución: un fondo o casa de bolsa abre una cuenta de inversión con «Referencia» opcional, y una billetera digital deja el número de cuenta opcional. Los bancos (incluido Qik) siguen pidiendo número en corriente y ahorros.
+- Desde la hoja de nueva meta se puede crear la institución y la cuenta sin abandonar la meta.
+
+### Cambiado
+
+- El tipo de institución `broker` se muestra como «Fondo o casa de bolsa», y al terminar de crear un fondo o casa de bolsa se ofrece agregar una inversión.
+- Los textos de institución y cuenta dejan de decir «bancaria».
+
 ## [0.135.20] - 2026-12-28
 
 ### Corregido
