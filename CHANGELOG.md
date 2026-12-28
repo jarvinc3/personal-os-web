@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.18] - 2026-12-28
+
+### Corregido
+
+- La confirmación de eliminar una meta de ahorro ya no dice que no se puede deshacer: ahora avisa que puedes deshacerlo después, tanto en el detalle como en Planificación.
+
 ## [0.135.17] - 2026-12-22
 
 ### Cambiado

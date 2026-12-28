@@ -2,7 +2,7 @@ import type { RecordOption } from "@/src/modules/finance/shared/components/recor
 import { BanknoteIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react"
 
 export const SAVINGS_GOAL_DELETE_DESCRIPTION =
-  "Se borran sus aportes. No se puede deshacer."
+  "Se borran sus aportes. Puedes deshacerlo después."
 
 export type SavingsGoalDetailOptionActions = {
   onAddContribution: () => void
