@@ -8,41 +8,66 @@ import { Button } from "@/src/shared/components/ui/button"
 import { IconBadge } from "@/src/shared/components/data-display/icon-badge"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
+import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
 import {
   CheckIcon,
   CreditCardIcon,
   HandCoinsIcon,
+  TrendingUpIcon,
   WalletIcon,
   XIcon,
+  type LucideIcon,
 } from "lucide-react"
 
-export type InstitutionProductChoice = "account" | "card" | "loan"
+export type InstitutionProductChoice =
+  "account" | "investment" | "card" | "loan"
 
-const PRODUCT_OPTIONS = [
-  {
-    id: "account" as const,
-    title: "Cuenta",
-    description: "Ahorros, corriente",
-    icon: WalletIcon,
-  },
-  {
-    id: "card" as const,
-    title: "Tarjeta",
-    description: "Crédito o débito",
-    icon: CreditCardIcon,
-  },
-  {
-    id: "loan" as const,
-    title: "Préstamo",
-    description: "Cuotas y saldo",
-    icon: HandCoinsIcon,
-  },
-]
+type ProductOption = {
+  id: InstitutionProductChoice
+  title: string
+  description: string
+  icon: LucideIcon
+}
+
+const ACCOUNT_OPTION: ProductOption = {
+  id: "account",
+  title: "Cuenta",
+  description: "Ahorros, corriente",
+  icon: WalletIcon,
+}
+const INVESTMENT_OPTION: ProductOption = {
+  id: "investment",
+  title: "Inversión",
+  description: "Fondos y valores",
+  icon: TrendingUpIcon,
+}
+const CARD_OPTION: ProductOption = {
+  id: "card",
+  title: "Tarjeta",
+  description: "Crédito o débito",
+  icon: CreditCardIcon,
+}
+const LOAN_OPTION: ProductOption = {
+  id: "loan",
+  title: "Préstamo",
+  description: "Cuotas y saldo",
+  icon: HandCoinsIcon,
+}
+
+function productOptions(
+  institutionType?: FinanceInstitutionType
+): ProductOption[] {
+  if (institutionType === "broker") {
+    return [ACCOUNT_OPTION, INVESTMENT_OPTION, CARD_OPTION, LOAN_OPTION]
+  }
+  return [ACCOUNT_OPTION, CARD_OPTION, LOAN_OPTION]
+}
 
 type InstitutionProductStepProps = {
   institutionId: string
   name: string
   card: InstitutionCardModel
+  institutionType?: FinanceInstitutionType
   onAddProduct?: (
     choice: InstitutionProductChoice,
     institutionId: string
@@ -54,6 +79,7 @@ export function InstitutionProductStep({
   institutionId,
   name,
   card,
+  institutionType,
   onAddProduct,
   onSkip,
 }: InstitutionProductStepProps) {
@@ -70,7 +96,7 @@ export function InstitutionProductStep({
         </p>
       </div>
       <SummarySection title="Agregar" icon={WalletIcon}>
-        {PRODUCT_OPTIONS.map((option) => (
+        {productOptions(institutionType).map((option) => (
           <button
             key={option.id}
             type="button"

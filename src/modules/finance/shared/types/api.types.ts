@@ -24,6 +24,10 @@ export const FINANCE_INSTITUTIONS_QUERY_KEY = [
   ...FINANCE_QUERY_KEY,
   "institutions",
 ] as const
+export const FINANCE_INSTITUTION_CATALOG_QUERY_KEY = [
+  ...FINANCE_QUERY_KEY,
+  "institution-catalog",
+] as const
 export const FINANCE_ACCOUNTS_QUERY_KEY = [
   ...FINANCE_QUERY_KEY,
   "accounts",

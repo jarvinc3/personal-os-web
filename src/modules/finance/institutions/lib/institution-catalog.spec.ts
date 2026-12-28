@@ -1,45 +1,167 @@
 import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
-import { filterCatalog, POPULAR_INSTITUTIONS } from "./institution-catalog.ts"
+import {
+  catalogEntryDisplayName,
+  filterCatalog,
+  findCatalogEntryByBrand,
+  type InstitutionCatalogEntry,
+} from "./institution-catalog.ts"
+
+function entry(
+  overrides: Partial<InstitutionCatalogEntry> &
+    Pick<InstitutionCatalogEntry, "id" | "name" | "shortName" | "type">
+): InstitutionCatalogEntry {
+  return {
+    subtype: "banco",
+    country: "DO",
+    domain: null,
+    emailDomains: [],
+    matchAliases: [],
+    emailSubdomains: true,
+    color: null,
+    simvRegistration: null,
+    notes: null,
+    ...overrides,
+  }
+}
+
+const ENTRIES: InstitutionCatalogEntry[] = [
+  entry({
+    id: "banreservas",
+    name: "Banco de Reservas de la República Dominicana",
+    shortName: "Banreservas",
+    type: "bank",
+    domain: "banreservas.com",
+    emailDomains: ["banreservas.com", "banreservas.com.do"],
+    color: "#C8102E",
+  }),
+  entry({
+    id: "qik",
+    name: "Qik Banco Digital Dominicano, S.A. – Banco Múltiple",
+    shortName: "Qik",
+    type: "bank",
+    subtype: "neobanco",
+    domain: "qik.do",
+    color: "#F26A1B",
+  }),
+  entry({
+    id: "coopsanjose",
+    name: "Cooperativa San José",
+    shortName: "Coop San José",
+    type: "credit_union",
+    subtype: "cooperativa",
+  }),
+  entry({
+    id: "alcanza",
+    name: "Alcanza",
+    shortName: "Alcanza",
+    type: "broker",
+    subtype: "fondo",
+    domain: "alcanza.com.do",
+  }),
+  entry({
+    id: "yappy",
+    name: "Yappy",
+    shortName: "Yappy",
+    type: "digital_wallet",
+    subtype: "billetera_digital",
+    country: "PA",
+  }),
+]
 
 describe("filterCatalog", () => {
-  it("filtra por el tipo elegido y conserva el orden del catálogo", () => {
-    const banks = filterCatalog(POPULAR_INSTITUTIONS, "bank")
-
-    assert.ok(banks.length > 0)
-    assert.ok(banks.every((entry) => entry.type === "bank"))
-    assert.equal(banks[0].name, "Banreservas")
-    assert.equal(banks.at(-1)?.name, "Banco Santa Cruz")
-  })
-
-  it("separa las billeteras digitales", () => {
-    const wallets = filterCatalog(POPULAR_INSTITUTIONS, "digital_wallet")
+  it("agrupa por tipo y conserva el orden del catálogo", () => {
+    const banks = filterCatalog(ENTRIES, "bank")
 
     assert.deepEqual(
-      wallets.map((entry) => entry.name),
-      ["Qik"]
+      banks.map((item) => item.shortName),
+      ["Banreservas", "Qik"]
     )
   })
 
-  it("sin coincidencias devuelve una lista vacía", () => {
-    assert.deepEqual(filterCatalog(POPULAR_INSTITUTIONS, "credit_union"), [])
+  it("incluye fondos e inversiones en su grupo y no en bancos", () => {
+    assert.deepEqual(
+      filterCatalog(ENTRIES, "broker").map((item) => item.name),
+      ["Alcanza"]
+    )
+    assert.equal(
+      filterCatalog(ENTRIES, "bank").some((item) => item.id === "alcanza"),
+      false
+    )
+  })
+
+  it("separa cooperativas y billeteras", () => {
+    assert.deepEqual(
+      filterCatalog(ENTRIES, "credit_union").map((item) => item.id),
+      ["coopsanjose"]
+    )
+    assert.deepEqual(
+      filterCatalog(ENTRIES, "digital_wallet").map((item) => item.id),
+      ["yappy"]
+    )
+  })
+
+  it("sin coincidencias devuelve una lista vacía y no muta la original", () => {
+    const before = ENTRIES.length
+
     assert.deepEqual(filterCatalog([], "bank"), [])
+    filterCatalog(ENTRIES, "bank")
+
+    assert.equal(ENTRIES.length, before)
+  })
+})
+
+describe("findCatalogEntryByBrand", () => {
+  it("reconoce la marca por dominio, sin importar mayúsculas ni www", () => {
+    const found = findCatalogEntryByBrand(ENTRIES, {
+      name: "Algo",
+      domain: "WWW.Alcanza.com.do",
+    })
+
+    assert.equal(found?.id, "alcanza")
+    assert.equal(found?.type, "broker")
   })
 
-  it("no muta la lista original", () => {
-    const before = POPULAR_INSTITUTIONS.length
+  it("reconoce un dominio de correo de la entrada", () => {
+    const found = findCatalogEntryByBrand(ENTRIES, {
+      name: "Otro nombre",
+      domain: "banreservas.com.do",
+    })
 
-    filterCatalog(POPULAR_INSTITUTIONS, "bank")
-
-    assert.equal(POPULAR_INSTITUTIONS.length, before)
+    assert.equal(found?.id, "banreservas")
   })
 
-  it("cada entrada trae nombre, dominio y color", () => {
-    for (const entry of POPULAR_INSTITUTIONS) {
-      assert.ok(entry.name.length > 0)
-      assert.ok(entry.domain.includes("."))
-      assert.match(entry.color, /^#[0-9A-Fa-f]{6}$/)
-    }
+  it("reconoce la marca por nombre corto cuando no coincide el dominio", () => {
+    const found = findCatalogEntryByBrand(ENTRIES, {
+      name: "Qik",
+      domain: "otro.do",
+    })
+
+    assert.equal(found?.id, "qik")
+    assert.equal(found?.type, "bank")
+  })
+
+  it("devuelve null si la marca no está en el catálogo", () => {
+    assert.equal(
+      findCatalogEntryByBrand(ENTRIES, {
+        name: "Marca nueva",
+        domain: "marcanueva.do",
+      }),
+      null
+    )
+  })
+})
+
+describe("catalogEntryDisplayName", () => {
+  it("prefiere el nombre corto y cae al nombre completo si falta", () => {
+    assert.equal(catalogEntryDisplayName(ENTRIES[0]), "Banreservas")
+    assert.equal(
+      catalogEntryDisplayName({
+        name: "Nombre completo",
+        shortName: "  ",
+      }),
+      "Nombre completo"
+    )
   })
 })

@@ -23,7 +23,7 @@ export const PRODUCTOS_TERMS: readonly HelpTerm[] = [
     term: "Institución",
     category: "productos",
     definition:
-      "El banco, cooperativa, billetera, casa de bolsa o el efectivo donde están tus cuentas y tarjetas.",
+      "El banco, cooperativa, billetera, fondo o casa de bolsa o el efectivo donde están tus cuentas y tarjetas.",
     aliases: ["banco"],
     related: ["cuenta", "tarjeta"],
   },

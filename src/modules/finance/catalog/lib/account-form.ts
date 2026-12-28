@@ -4,15 +4,18 @@ import {
   CATALOG_NONE,
   FINANCE_ACCOUNT_TYPES,
 } from "@/src/modules/finance/shared/constants/catalog"
-
-const ACCOUNT_NUMBER_REQUIRED = "Número de cuenta obligatorio (4 a 34 dígitos)"
-const ACCOUNT_NUMBER_DIGITS = "Número de cuenta: 4 a 34 dígitos"
+import { accountNumberPolicy } from "@/src/modules/finance/shared/lib/accounts/account-number-policy"
+import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
 
 /**
  * On edit the number is optional: empty keeps the stored one, because the API
- * never returns the full number (only `accountNumberLast4`).
+ * never returns the full number (only `accountNumberLast4`). On create the
+ * institution type decides whether a bank-style number is required.
  */
-export function accountSchemaFor(options: { isEdit: boolean }) {
+export function accountSchemaFor(options: {
+  isEdit: boolean
+  institutions?: readonly FinanceInstitution[]
+}) {
   return z
     .object({
       name: z.string().trim().min(1, "Nombre obligatorio").max(120),
@@ -38,13 +41,20 @@ export function accountSchemaFor(options: { isEdit: boolean }) {
       if (values.type === "CASH") {
         return
       }
+      const institution = options.institutions?.find(
+        (candidate) => candidate.id === values.institutionId
+      )
+      const policy = accountNumberPolicy({
+        accountType: values.type,
+        institutionType: institution?.type,
+      })
       const digits = values.accountNumber.replace(/\D/g, "")
       if (digits.length === 0) {
-        if (!options.isEdit) {
+        if (!options.isEdit && policy.requiredOnCreate) {
           ctx.addIssue({
             code: "custom",
             path: ["accountNumber"],
-            message: ACCOUNT_NUMBER_REQUIRED,
+            message: policy.requiredMessage,
           })
         }
         return
@@ -53,7 +63,7 @@ export function accountSchemaFor(options: { isEdit: boolean }) {
         ctx.addIssue({
           code: "custom",
           path: ["accountNumber"],
-          message: ACCOUNT_NUMBER_DIGITS,
+          message: policy.invalidMessage,
         })
       }
     })

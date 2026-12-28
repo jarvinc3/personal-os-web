@@ -21,6 +21,7 @@ type RowRemovalDialogs = Omit<RecordRemovalDialogsProps, "deleteDescription">
 type InstitutionDetailOverlaysProps = {
   institutionId: string
   isCash: boolean
+  institutionType?: FinanceInstitution["type"]
   busy: boolean
   institutions: FinanceInstitution[]
   accounts: FinanceAccount[]
@@ -37,6 +38,7 @@ type InstitutionDetailOverlaysProps = {
 export function InstitutionDetailOverlays({
   institutionId,
   isCash,
+  institutionType,
   busy,
   institutions,
   accounts,
@@ -78,6 +80,7 @@ export function InstitutionDetailOverlays({
         baseCurrency={baseCurrency}
         display={display}
         isCash={isCash}
+        institutionType={institutionType}
         cash={cash}
         sheets={sheets}
       />

@@ -1,4 +1,5 @@
 export { InstitutionForm } from "./components/institution-form"
+export { InstitutionFormSheet } from "./components/institution-form-sheet"
 export { InstitutionProductEmpty } from "./components/institution-product-lists"
 export { buildInstitutionOptions } from "@/src/modules/finance/institutions/components/institution-options"
 export type {

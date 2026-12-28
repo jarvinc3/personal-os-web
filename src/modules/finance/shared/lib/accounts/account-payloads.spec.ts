@@ -72,4 +72,71 @@ describe("buildCreateAccountBody", () => {
       }
     )
   })
+
+  it("crea una cuenta de inversión sin número", () => {
+    assert.deepEqual(
+      buildCreateAccountBody(
+        {
+          name: "Fondo Alcanza",
+          type: "INVESTMENT",
+          institutionId: "inst-broker",
+        },
+        { institutionType: "broker" }
+      ),
+      {
+        ok: true,
+        body: {
+          name: "Fondo Alcanza",
+          type: "INVESTMENT",
+          institutionId: "inst-broker",
+        },
+      }
+    )
+  })
+
+  it("crea una cuenta de billetera digital sin número", () => {
+    assert.deepEqual(
+      buildCreateAccountBody(
+        {
+          name: "Billetera",
+          type: "SAVINGS",
+          institutionId: "inst-wallet",
+        },
+        { institutionType: "digital_wallet" }
+      ),
+      {
+        ok: true,
+        body: {
+          name: "Billetera",
+          type: "SAVINGS",
+          institutionId: "inst-wallet",
+        },
+      }
+    )
+  })
+
+  it("sigue exigiendo número a corriente y ahorros de banco", () => {
+    for (const type of ["CHECKING", "SAVINGS"] as const) {
+      const result = buildCreateAccountBody(
+        { name: "Nómina", type, institutionId: "inst-bank" },
+        { institutionType: "bank" }
+      )
+      assert.equal(result.ok, false)
+    }
+  })
+
+  it("nombra como referencia el número corto de una inversión", () => {
+    assert.deepEqual(
+      buildCreateAccountBody(
+        {
+          name: "Fondo",
+          type: "INVESTMENT",
+          institutionId: "inst-broker",
+          accountNumber: "12",
+        },
+        { institutionType: "broker" }
+      ),
+      { ok: false, error: "Referencia: 4 a 34 dígitos" }
+    )
+  })
 })

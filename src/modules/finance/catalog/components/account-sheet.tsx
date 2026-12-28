@@ -1,5 +1,6 @@
 "use client"
 
+import { InstitutionFormSheet } from "@/src/modules/finance/institutions"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
 import { InstitutionPickerSheet } from "@/src/modules/finance/shared/components/pickers/institution-picker-sheet"
 import { AccountSheetAppearanceField } from "@/src/modules/finance/catalog/components/account-sheet-appearance-field"
@@ -30,6 +31,7 @@ export function AccountSheet(props: AccountSheetProps) {
     account: props.account,
     isEdit: sheet.isEdit,
     lastFourOnly: props.lastFourOnly ?? false,
+    institutionType: sheet.selectedInstitution?.type ?? null,
     onCreated: props.onCreated,
     onOpenChange: props.onOpenChange,
     handleSubmit: sheet.handleSubmit,
@@ -47,7 +49,7 @@ export function AccountSheet(props: AccountSheetProps) {
                 ? "El saldo se calcula con los movimientos."
                 : sheet.hasInstitutions
                   ? "Saldo inicial opcional; se ajusta después."
-                  : "Crea una institución bancaria primero."
+                  : "Crea una institución primero."
             }
             pending={props.pending ?? false}
             actions={<SheetHelpAction sheetKey={FINANCE_SHEET_KEYS.account} />}
@@ -70,7 +72,7 @@ export function AccountSheet(props: AccountSheetProps) {
               hasInstitutions={sheet.hasInstitutions}
               selectedInstitution={sheet.selectedInstitution}
               onChangeType={sheet.changeType}
-              onPickInstitution={() => sheet.openPicker("institution")}
+              onPickInstitution={sheet.openInstitutionPicker}
               onPickCurrency={() => sheet.openPicker("currency")}
             />
             <AccountSheetAppearanceField control={sheet.control} />
@@ -106,11 +108,11 @@ export function AccountSheet(props: AccountSheetProps) {
         <InstitutionPickerSheet
           open={sheet.picker === "institution"}
           onOpenChange={sheet.closeHandlerFor("institution")}
-          institutions={props.institutions}
+          institutions={sheet.institutions}
           value={sheet.institutionId}
-          onSelect={(next) =>
-            sheet.setValue("institutionId", next, { shouldValidate: true })
-          }
+          onSelect={sheet.selectInstitution}
+          onCreate={() => sheet.openPicker("institutionCreate")}
+          createLabel="Nueva institución"
         />
 
         <FinanceCurrencyPickerSheet
@@ -120,6 +122,12 @@ export function AccountSheet(props: AccountSheetProps) {
           onSelect={(next) =>
             sheet.setValue("currency", next, { shouldValidate: true })
           }
+        />
+
+        <InstitutionFormSheet
+          open={sheet.picker === "institutionCreate"}
+          onOpenChange={sheet.closeHandlerFor("institutionCreate")}
+          onCreated={sheet.handleInstitutionCreated}
         />
       </Drawer>
 

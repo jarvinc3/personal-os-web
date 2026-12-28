@@ -3,6 +3,7 @@ import assert from "node:assert/strict"
 import {
   accountsQuery,
   FINANCE_LOOKUP_PAGE_LIMIT,
+  institutionCatalogQuery,
 } from "./finance-query-options.ts"
 
 test("lookup query requests one page capped at the lookup limit", async () => {
@@ -38,4 +39,17 @@ test("lookup query returns an empty list on a malformed payload", async () => {
   const rows = await accountsQuery(get).queryFn()
 
   assert.deepEqual(rows, [])
+})
+
+test("institution catalog query reads the global catalog endpoint", async () => {
+  const calls: string[] = []
+  const get = async <T>(path: string): Promise<T> => {
+    calls.push(path)
+    return [{ id: "alcanza" }] as T
+  }
+
+  const rows = await institutionCatalogQuery(get).queryFn()
+
+  assert.deepEqual(calls, ["/finance/institution-catalog"])
+  assert.deepEqual(rows, [{ id: "alcanza" }])
 })

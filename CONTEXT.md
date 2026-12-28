@@ -56,7 +56,7 @@ Los activos y pasivos a una fecha, en moneda base: activos = cuentas; pasivos = 
 ## Catálogo
 
 **Institución** (`Institution`)
-El banco, cooperativa, billetera, casa de bolsa o efectivo donde vive el dinero. Tipos: `bank`, `credit_union`, `digital_wallet`, `broker`, `cash`, `other`.
+El banco, cooperativa, billetera, fondo o casa de bolsa o efectivo donde vive el dinero. Tipos: `bank`, `credit_union`, `digital_wallet`, `broker`, `cash`, `other`.
 
 **Cuenta** (`Account`)
 Un saldo de dinero, en una institución o en efectivo. Tipos: `CHECKING`, `SAVINGS`, `CASH`, `INVESTMENT`. _Avoid_: "cuenta" para el usuario.

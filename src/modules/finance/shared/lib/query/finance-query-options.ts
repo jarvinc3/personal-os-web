@@ -3,6 +3,7 @@ import {
   FINANCE_BUDGETS_QUERY_KEY,
   FINANCE_CARDS_QUERY_KEY,
   FINANCE_CATEGORIES_QUERY_KEY,
+  FINANCE_INSTITUTION_CATALOG_QUERY_KEY,
   FINANCE_INSTITUTIONS_QUERY_KEY,
   FINANCE_LOANS_QUERY_KEY,
   FINANCE_RECEIVABLES_QUERY_KEY,
@@ -15,6 +16,7 @@ import type {
   FinanceCard,
   FinanceCategory,
   FinanceInstitution,
+  FinanceInstitutionCatalogEntry,
   FinanceLoan,
   FinanceReceivable,
   FinanceSavingsGoal,
@@ -151,6 +153,18 @@ export function institutionsQuery(get: FinanceQueryGet = defaultFinanceGet) {
       financeLookupItems<FinanceInstitution>(
         API_ENDPOINTS.FINANCE.INSTITUTIONS,
         get
+      ),
+  }
+}
+
+export function institutionCatalogQuery(
+  get: FinanceQueryGet = defaultFinanceGet
+) {
+  return {
+    queryKey: FINANCE_INSTITUTION_CATALOG_QUERY_KEY,
+    queryFn: () =>
+      get<FinanceInstitutionCatalogEntry[]>(
+        API_ENDPOINTS.FINANCE.INSTITUTION_CATALOG
       ),
   }
 }

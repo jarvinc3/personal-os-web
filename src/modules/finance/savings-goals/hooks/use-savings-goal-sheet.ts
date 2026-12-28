@@ -18,7 +18,10 @@ import {
   monthlySavingsSuggestion,
 } from "@/src/modules/finance/shared/lib/planning/planning-lists"
 import { buildSavingsGoalBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
-import type { FinanceSavingsGoal } from "@/src/modules/finance/shared/types/entities.types"
+import type {
+  FinanceAccount,
+  FinanceSavingsGoal,
+} from "@/src/modules/finance/shared/types/entities.types"
 import {
   savingsGoalSchema,
   type SavingsGoalFormValues,
@@ -87,7 +90,7 @@ function useSavingsGoalForm({
     locale: formatLocale,
   }
   const { picker, openPicker, closeHandlerFor } = usePicker<
-    "none" | "currency" | "account"
+    "none" | "currency" | "account" | "accountCreate"
   >("none")
 
   useEffect(() => {
@@ -108,6 +111,11 @@ function useSavingsGoalForm({
     }
   }, [open, accountsQuery.data, getValues, setValue])
 
+  function selectCreatedAccount(account: FinanceAccount) {
+    setValue("accountId", account.id, { shouldValidate: true })
+    closeHandlerFor("accountCreate")(false)
+  }
+
   return {
     control,
     errors,
@@ -122,6 +130,7 @@ function useSavingsGoalForm({
     picker,
     openPicker,
     closeHandlerFor,
+    selectCreatedAccount,
     requestOpenChange,
     discardChangesDialog,
     isEdit: Boolean(goal),

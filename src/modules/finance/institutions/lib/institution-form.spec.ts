@@ -2,10 +2,29 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
+import type { InstitutionCatalogEntry } from "./institution-catalog.ts"
 import {
+  brandFormValues,
+  catalogEntryFormValues,
   institutionSchema,
   toInstitutionFormValues,
 } from "./institution-form.ts"
+
+const CATALOG_ENTRY: InstitutionCatalogEntry = {
+  id: "alcanza",
+  name: "Alcanza",
+  shortName: "Alcanza",
+  type: "broker",
+  subtype: "fondo",
+  country: "DO",
+  domain: "alcanza.com.do",
+  emailDomains: [],
+  matchAliases: ["alcanza"],
+  emailSubdomains: true,
+  color: null,
+  simvRegistration: null,
+  notes: null,
+}
 
 const validInstitution = {
   name: "Banco",
@@ -41,6 +60,67 @@ describe("institutionSchema", () => {
         .success,
       false
     )
+  })
+})
+
+describe("catalogEntryFormValues", () => {
+  it("prellena el tipo y el nombre corto del catálogo global", () => {
+    assert.deepEqual(catalogEntryFormValues(CATALOG_ENTRY), {
+      name: "Alcanza",
+      color: "",
+      country: "DO",
+      type: "broker",
+      shortName: "Alcanza",
+      sortOrder: "0",
+      domain: "alcanza.com.do",
+    })
+  })
+
+  it("usa el nombre corto de una entrada con nombre legal largo", () => {
+    const values = catalogEntryFormValues({
+      ...CATALOG_ENTRY,
+      id: "banreservas",
+      name: "Banco de Reservas de la República Dominicana",
+      shortName: "Banreservas",
+      type: "bank",
+      subtype: "banco",
+      color: "#C8102E",
+    })
+
+    assert.equal(values.name, "Banreservas")
+    assert.equal(values.shortName, "Banreservas")
+    assert.equal(values.color, "#C8102E")
+  })
+})
+
+describe("brandFormValues", () => {
+  it("respeta el tipo de la entrada del catálogo para una marca de fondos", () => {
+    const values = brandFormValues(
+      { name: "Alcanza", domain: "alcanza.com.do" },
+      CATALOG_ENTRY,
+      "bank"
+    )
+
+    assert.equal(values.type, "broker")
+    assert.equal(values.name, "Alcanza")
+  })
+
+  it("sin entrada usa el grupo abierto en vez de forzar banco", () => {
+    const values = brandFormValues(
+      { name: "Fondo nuevo", domain: "fondonuevo.do" },
+      null,
+      "broker"
+    )
+
+    assert.deepEqual(values, {
+      name: "Fondo nuevo",
+      color: "",
+      country: "DO",
+      type: "broker",
+      shortName: "",
+      sortOrder: "0",
+      domain: "fondonuevo.do",
+    })
   })
 })
 
