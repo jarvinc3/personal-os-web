@@ -120,6 +120,7 @@ function SavingsGoalDetailScreenBody({
         money={detail.money}
       />
       <SavingsGoalContributions
+        mode={goal.mode}
         money={detail.money}
         locale={detail.display.locale}
         accounts={detail.accounts}

@@ -5,7 +5,6 @@ import { SavingsGoalContributionSheet } from "@/src/modules/finance/savings-goal
 import {
   buildSavingsGoalDetailOptions,
   buildSavingsGoalDetailScreenActions,
-  SAVINGS_GOAL_DELETE_DESCRIPTION,
 } from "@/src/modules/finance/savings-goals/components/savings-goal-detail-options"
 import { SavingsGoalSheet } from "@/src/modules/finance/savings-goals/components/savings-goal-sheet"
 import type { SavingsGoalActions } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-actions"
@@ -31,7 +30,7 @@ type SavingsGoalDetailOverlaysProps = {
   formPending: boolean
   sheets: SavingsGoalSheetParams
   actions: SavingsGoalActions
-  dialogs: Omit<RecordRemovalDialogsProps, "deleteDescription">
+  dialogs: RecordRemovalDialogsProps
 }
 
 export function SavingsGoalDetailOverlays({
@@ -86,6 +85,7 @@ export function SavingsGoalDetailOverlays({
         description={goal.name}
         options={buildSavingsGoalDetailOptions({
           busy: actions.deletePending,
+          mode: goal.mode,
           actions: buildSavingsGoalDetailScreenActions({
             openGoal: () => sheets.goal.setOpen(true),
             openContribution: () => sheets.contribution.setOpen(true),
@@ -117,10 +117,7 @@ export function SavingsGoalDetailOverlays({
         ]}
       />
 
-      <RecordRemovalDialogs
-        {...dialogs}
-        deleteDescription={SAVINGS_GOAL_DELETE_DESCRIPTION}
-      />
+      <RecordRemovalDialogs {...dialogs} />
 
       <SavingsGoalContributionDeleteDialog
         money={money}

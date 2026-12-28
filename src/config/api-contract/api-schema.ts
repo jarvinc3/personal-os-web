@@ -1533,7 +1533,10 @@ export type paths = {
         };
         get?: never;
         put?: never;
-        /** Fija el saldo de una cuenta o tarjeta con un ajuste */
+        /**
+         * Fija el saldo de una cuenta o tarjeta con un ajuste
+         * @description En una cuenta INVESTMENT, kind RETURN marca la diferencia como Rendimiento y LOSS como Pérdida; sin kind es una corrección. El movimiento es ADJUSTMENT y no cuenta como ingreso ni gasto.
+         */
         post: operations["TransactionsController_adjust"];
         delete?: never;
         options?: never;
@@ -2443,7 +2446,10 @@ export type paths = {
             path?: never;
             cookie?: never;
         };
-        /** Asignaciones de una meta de ahorro, más recientes primero */
+        /**
+         * Asignaciones de una meta de ahorro, más recientes primero
+         * @description En una meta EARMARK devuelve aportes y retiros. En una meta DEDICATED devuelve el historial de rendimientos y pérdidas de la cuenta vinculada.
+         */
         get: operations["SavingsGoalsController_listAllocations"];
         put?: never;
         /**
@@ -3952,7 +3958,7 @@ export type components = {
             productType: "ACCOUNT" | "CARD";
             name: string;
             /** @example 5678 */
-            lastFour: string;
+            lastFour: string | null;
             currency: string;
             /** @enum {string|null} */
             accountType: "CHECKING" | "SAVINGS" | "INVESTMENT" | null;
@@ -5273,6 +5279,11 @@ export type components = {
             cardName: string | null;
             /** @enum {string} */
             type: "DEBIT" | "CREDIT" | "TRANSFER" | "ADJUSTMENT" | "CARD_PAYMENT";
+            /**
+             * @description En un ADJUSTMENT de cuenta INVESTMENT, RETURN es rendimiento y LOSS es pérdida; null en correcciones.
+             * @enum {string|null}
+             */
+            adjustmentKind?: "RETURN" | "LOSS" | null;
             /** @example 1500.00 */
             amount: string;
             /** @example 1500.00 */
@@ -5333,6 +5344,11 @@ export type components = {
             cardName: string | null;
             /** @enum {string} */
             type: "DEBIT" | "CREDIT" | "TRANSFER" | "ADJUSTMENT" | "CARD_PAYMENT";
+            /**
+             * @description En un ADJUSTMENT de cuenta INVESTMENT, RETURN es rendimiento y LOSS es pérdida; null en correcciones.
+             * @enum {string|null}
+             */
+            adjustmentKind?: "RETURN" | "LOSS" | null;
             /** @example 1500.00 */
             amount: string;
             /** @example 1500.00 */
@@ -5396,6 +5412,11 @@ export type components = {
             cardName: string | null;
             /** @enum {string} */
             type: "DEBIT" | "CREDIT" | "TRANSFER" | "ADJUSTMENT" | "CARD_PAYMENT";
+            /**
+             * @description En un ADJUSTMENT de cuenta INVESTMENT, RETURN es rendimiento y LOSS es pérdida; null en correcciones.
+             * @enum {string|null}
+             */
+            adjustmentKind?: "RETURN" | "LOSS" | null;
             /** @example 1500.00 */
             amount: string;
             /** @example 1500.00 */
@@ -5458,6 +5479,11 @@ export type components = {
             currency?: string;
             /** @description Target balance after the adjustment */
             balance: number;
+            /**
+             * @description Marca la diferencia como rendimiento (RETURN) o pérdida (LOSS). Solo en cuentas INVESTMENT; sin este campo es una corrección.
+             * @enum {string}
+             */
+            kind?: "RETURN" | "LOSS";
         };
         AdjustBalanceResponseDto: {
             adjusted: boolean;
@@ -6343,8 +6369,11 @@ export type components = {
             accountId: string | null;
             destinationAccountId: string | null;
             transactionId: string | null;
-            /** @enum {string} */
-            kind: "CONTRIBUTION" | "WITHDRAWAL";
+            /**
+             * @description En una meta EARMARK es CONTRIBUTION o WITHDRAWAL. En una meta DEDICATED, RETURN es rendimiento y LOSS es pérdida.
+             * @enum {string}
+             */
+            kind: "CONTRIBUTION" | "WITHDRAWAL" | "RETURN" | "LOSS";
             transferGroupId: string | null;
             notes: string | null;
             /** Format: date-time */

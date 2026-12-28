@@ -66,7 +66,7 @@ export function GoalCard({
       tone={model.tone}
       badge={model.badge}
       progress={model.progress}
-      currentHint="Ahorrado"
+      currentHint={goal.mode === "DEDICATED" ? "Saldo" : "Ahorrado"}
       currentLabel={<Money value={model.currentAmount} display={money} />}
       targetHint="Meta"
       targetLabel={<Money value={model.targetAmount} display={money} />}

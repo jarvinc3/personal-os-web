@@ -147,6 +147,7 @@ function debitTargets(input: PlanningCompatibilityInput): PlanningTarget[] {
     .filter(
       (goal) =>
         !goal.isCompleted &&
+        goal.mode !== "DEDICATED" &&
         (goal.accountId === null || goal.accountId === input.accountId)
     )
     .map(goalTarget)

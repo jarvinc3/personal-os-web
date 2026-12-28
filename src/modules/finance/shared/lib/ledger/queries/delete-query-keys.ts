@@ -34,6 +34,7 @@ export const FINANCE_POSITION_LIST_QUERY_KEYS: readonly DeletedEntityListQuery[]
     { queryKey: FINANCE_ANALYTICS_QUERY_KEY },
     { queryKey: FINANCE_ACCOUNTS_QUERY_KEY },
     { queryKey: FINANCE_CARDS_QUERY_KEY },
+    { queryKey: FINANCE_SAVINGS_GOALS_QUERY_KEY },
     ...FINANCE_TRANSACTION_LIST_QUERY_KEYS,
   ]
 

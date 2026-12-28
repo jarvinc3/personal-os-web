@@ -32,17 +32,25 @@ export type AccountSheetProps = AccountSheetFormInput & {
   onCreated?: (account: FinanceAccount) => void
   /** Una propuesta nunca crea la cuenta de Efectivo. */
   excludeCash?: boolean
+  /** Restringe los tipos de cuenta que se pueden crear (p. ej. solo inversión o ahorros). */
+  allowedTypes?: readonly AccountFormValues["type"][]
   /** Una hoja anidada en otra no puede pisar el `?picker=` del padre. */
   pickerMode?: "route" | "local"
 }
 
 export function accountTypeOptions(
-  excludeCash: boolean
+  excludeCash: boolean,
+  allowedTypes?: readonly AccountFormValues["type"][]
 ): { value: AccountFormValues["type"]; label: string }[] {
-  if (!excludeCash) {
-    return TYPE_OPTIONS
-  }
-  return TYPE_OPTIONS.filter((option) => option.value !== "CASH")
+  return TYPE_OPTIONS.filter((option) => {
+    if (excludeCash && option.value === "CASH") {
+      return false
+    }
+    if (allowedTypes && !allowedTypes.includes(option.value)) {
+      return false
+    }
+    return true
+  })
 }
 
 export function useAccountSheetController(props: AccountSheetProps) {

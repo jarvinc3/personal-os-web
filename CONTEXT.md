@@ -79,7 +79,7 @@ Archivar desactiva (`isActive: false`) institución, cuenta, tarjeta o préstamo
 Un tope de gasto de una categoría en un periodo (`MONTHLY`, `BIWEEKLY`, `CUSTOM`), con `amountLimit`, `amountSpent` y `alertThresholdPct`.
 
 **Meta de ahorro** (`SavingsGoal`)
-Un objetivo de dinero con `targetAmount`, `currentAmount` y fecha opcional. **Aporte** (`Contribution`) es cada monto apartado para la meta; se liga a una cuenta y a un movimiento, y su borrado lo revierte.
+Un objetivo de dinero con `targetAmount`, `currentAmount` y fecha opcional. En modo `EARMARK` aparta saldo de una cuenta compartida mediante aportes; en modo `DEDICATED` la cuenta de inversión o de ahorros completa es la meta y `currentAmount` sigue su saldo. **Aporte** (`Contribution`) es cada monto apartado para una meta EARMARK; se liga a una cuenta y a un movimiento, y su borrado lo revierte.
 
 **Préstamo** (`Loan`)
 Dinero que el usuario debe: `originalAmount`, `currentBalance`, `installmentAmount`, `installmentFreq` (`WEEKLY`, `BIWEEKLY`, `MONTHLY`), `totalInstallments`, `paidInstallments` e `interestRate` como fracción 0–1. **Cuota** (`Installment`) es cada pago programado.

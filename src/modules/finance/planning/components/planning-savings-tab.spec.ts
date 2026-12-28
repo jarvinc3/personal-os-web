@@ -41,6 +41,7 @@ const GOAL: FinanceSavingsGoal = {
 function goalOptions() {
   return buildOptions({
     busy: false,
+    mode: "EARMARK",
     actions: {
       onAddContribution: () => {},
       onWithdraw: () => {},

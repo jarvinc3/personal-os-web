@@ -8,6 +8,7 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceAccount,
   FinanceSavingsGoalContribution,
+  FinanceSavingsGoalMode,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { ErrorState } from "@/src/shared/components/feedback/error-state"
 import { InfiniteListSentinel } from "@/src/shared/components/feedback/infinite-list-sentinel"
@@ -28,7 +29,6 @@ import {
   ItemValue,
 } from "@/src/shared/components/ui/item"
 import { Skeleton } from "@/src/shared/components/ui/skeleton"
-import { cn } from "@/src/shared/lib/utils"
 import {
   BanknoteIcon,
   MoreVerticalIcon,
@@ -49,6 +49,7 @@ type SavingsGoalContributionsState = {
 }
 
 type SavingsGoalContributionsProps = {
+  mode: FinanceSavingsGoalMode
   money: FinanceMoneyDisplay
   locale: string
   accounts: readonly FinanceAccount[]
@@ -69,7 +70,72 @@ function accountName(
   return accounts.find((account) => account.id === accountId)?.name ?? null
 }
 
+function DedicatedGoalNote() {
+  return (
+    <div className="mx-4 rounded-3xl bg-background">
+      <p className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">
+        El avance sigue el saldo de la cuenta. Para mover dinero, usa una
+        transferencia o un movimiento.
+      </p>
+    </div>
+  )
+}
+
+function ContributionRow({
+  contribution,
+  accounts,
+  locale,
+  money,
+  menuPending,
+  onOpenContributionMenu,
+}: {
+  contribution: FinanceSavingsGoalContribution
+  accounts: readonly FinanceAccount[]
+  locale: string
+  money: FinanceMoneyDisplay
+  menuPending: boolean
+  onOpenContributionMenu: (contributionId: string) => void
+}) {
+  return (
+    <Item variant="plain" className="border-b border-border/60 last:border-b-0">
+      <ItemContent>
+        <ItemTitle>
+          <Money value={contribution.amount} display={money} />
+        </ItemTitle>
+        {contribution.notes ? (
+          <ItemDescription className="truncate text-xs">
+            {contribution.notes}
+          </ItemDescription>
+        ) : null}
+      </ItemContent>
+      <ItemActions>
+        <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
+          {[
+            contribution.kind === "WITHDRAWAL" ? "Retiro" : "Aporte",
+            formatCalendarDate(contribution.contributedAt, locale),
+            contribution.kind === "WITHDRAWAL"
+              ? accountName(accounts, contribution.destinationAccountId)
+              : null,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </ItemValue>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Opciones del aporte"
+          disabled={menuPending}
+          onClick={() => onOpenContributionMenu(contribution.id)}
+        >
+          <MoreVerticalIcon className="size-4" />
+        </Button>
+      </ItemActions>
+    </Item>
+  )
+}
+
 export function SavingsGoalContributions({
+  mode,
   money,
   locale,
   accounts,
@@ -79,6 +145,10 @@ export function SavingsGoalContributions({
   onOpenContributionMenu,
   menuPending,
 }: SavingsGoalContributionsProps) {
+  if (mode === "DEDICATED") {
+    return <DedicatedGoalNote />
+  }
+
   return (
     <div className="mx-4 flex flex-col gap-3 rounded-3xl bg-background">
       <div className="flex gap-2">
@@ -127,51 +197,16 @@ export function SavingsGoalContributions({
       >
         {contributions.items.length > 0 ? (
           <div className="rounded-2xl border border-border bg-card">
-            {contributions.items.map((contribution, index) => (
-              <Item
+            {contributions.items.map((contribution) => (
+              <ContributionRow
                 key={contribution.id}
-                variant="plain"
-                className={cn(
-                  index !== contributions.items.length - 1 &&
-                    "border-b border-border/60"
-                )}
-              >
-                <ItemContent>
-                  <ItemTitle>
-                    <Money value={contribution.amount} display={money} />
-                  </ItemTitle>
-                  {contribution.notes ? (
-                    <ItemDescription className="truncate text-xs">
-                      {contribution.notes}
-                    </ItemDescription>
-                  ) : null}
-                </ItemContent>
-                <ItemActions>
-                  <ItemValue className="max-w-[45vw] truncate text-xs md:max-w-[18rem] md:text-right">
-                    {[
-                      contribution.kind === "WITHDRAWAL" ? "Retiro" : "Aporte",
-                      formatCalendarDate(contribution.contributedAt, locale),
-                      contribution.kind === "WITHDRAWAL"
-                        ? accountName(
-                            accounts,
-                            contribution.destinationAccountId
-                          )
-                        : null,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </ItemValue>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label="Opciones del aporte"
-                    disabled={menuPending}
-                    onClick={() => onOpenContributionMenu(contribution.id)}
-                  >
-                    <MoreVerticalIcon className="size-4" />
-                  </Button>
-                </ItemActions>
-              </Item>
+                contribution={contribution}
+                accounts={accounts}
+                locale={locale}
+                money={money}
+                menuPending={menuPending}
+                onOpenContributionMenu={onOpenContributionMenu}
+              />
             ))}
           </div>
         ) : null}

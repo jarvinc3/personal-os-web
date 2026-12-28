@@ -27,6 +27,15 @@ const BACKEND_CODE_MESSAGE_ES: Record<string, string> = {
   LOAN_HAS_OVERDUE: "Paga primero las cuotas vencidas.",
   LOAN_NOT_FOUND: "No encontramos el préstamo.",
   GOAL_ACCOUNT_REQUIRED: "Elige la cuenta donde guardas este dinero.",
+  DEDICATED_ACCOUNT_TYPE_NOT_ALLOWED:
+    "Solo puedes dedicar una cuenta de inversión o de ahorros.",
+  ACCOUNT_HAS_DEDICATED_GOAL: "Esta cuenta ya tiene una meta dedicada.",
+  ACCOUNT_HAS_EARMARK_GOALS:
+    "Esta cuenta ya tiene metas de ahorro. Elimínalas antes de dedicarla.",
+  GOAL_MODE_NOT_CHANGEABLE:
+    "El modo de una meta no se cambia. Elimínala y crea una nueva.",
+  GOAL_DEDICATED_USES_ACCOUNT_BALANCE:
+    "Esta meta sigue el saldo de la cuenta. Mueve el dinero con una transferencia.",
   EARMARK_EXCEEDS_BALANCE: "No tienes suficiente saldo libre en la cuenta.",
   GOAL_NOT_FOUND: "No encontramos la meta.",
   GOAL_WITHDRAWAL_ACCOUNT_REQUIRED: "Elige la cuenta que recibe el dinero.",

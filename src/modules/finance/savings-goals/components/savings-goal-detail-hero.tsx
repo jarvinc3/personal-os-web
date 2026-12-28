@@ -56,6 +56,7 @@ export function SavingsGoalDetailHero({
   surplus,
   targetDateCaption,
 }: SavingsGoalDetailHeroProps) {
+  const isDedicated = goal.mode === "DEDICATED"
   const footnote = savingsGoalFootnote({
     money,
     remaining,
@@ -77,10 +78,14 @@ export function SavingsGoalDetailHero({
         variant: goal.isCompleted ? "success" : "info",
       }}
       subtitle={goal.description ?? undefined}
-      metricLabel="Ahorrado"
+      metricLabel={isDedicated ? "Saldo de la cuenta" : "Ahorrado"}
       metricValue={<Money value={goal.currentAmount} display={money} />}
       progress={progress}
-      progressLabel="Ahorrado de la meta"
+      progressLabel={
+        isDedicated
+          ? "Saldo de la cuenta frente a la meta"
+          : "Ahorrado de la meta"
+      }
       startCaption={`${Math.round(progress)}% de la meta`}
       endCaption={
         <>

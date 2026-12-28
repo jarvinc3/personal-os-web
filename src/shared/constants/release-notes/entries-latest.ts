@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.137.0",
+    highlights: [
+      "Ahora puedes usar una cuenta de inversión o de ahorros completa como meta de ahorro dedicada: el avance sigue el saldo de la cuenta y no tienes que apartar aportes a mano. Desde Nueva meta puedes crear la institución y la cuenta sin salir de la hoja. Al eliminar una meta dedicada te avisamos de que la cuenta y su dinero se conservan, y ese tipo de meta ya no ofrece agregar aportes ni retirar.",
+    ],
+  },
+  {
     version: "0.136.0",
     highlights: [
       "El alta de instituciones usa el catálogo completo de bancos, cooperativas, fondos y billeteras, con Alcanza entre los fondos; al elegir una marca se respeta su tipo.",
@@ -288,14 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
       "En el detalle de una institución, mantén presionada o desliza una cuenta o una tarjeta para editar, ajustar el saldo, pagar, archivar o eliminar al momento; archivar se puede deshacer desde el aviso.",
-    ],
-  },
-  {
-    version: "0.126.0",
-    highlights: [
-      "En Propuestas, Inteligencia y Notificaciones, mantén presionada una fila o haz clic derecho para abrir sus acciones; también puedes deslizarla hacia la izquierda para ver las acciones rápidas.",
-      "Las propuestas se revisan o descartan desde ese menú, las memorias del agente se editan o borran, la cola y los grupos de revisión se revisan o etiquetan, y las notificaciones sin leer se marcan como leídas. Los botones sueltos desaparecen de las filas.",
-      "En Roles, el menú contextual cambia el rol de una cuenta, y en Conocimiento permite promover o revertir. En la cola de revisión, Seleccionar está al final del menú.",
     ],
   },
 ]

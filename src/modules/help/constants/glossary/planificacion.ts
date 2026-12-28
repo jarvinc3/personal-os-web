@@ -23,9 +23,9 @@ export const PLANIFICACION_TERMS: readonly HelpTerm[] = [
     term: "Meta de ahorro",
     category: "planificacion",
     definition:
-      "Un objetivo de dinero, con fecha opcional, ligado a una [[cuenta|cuenta]]. Lo que apartas se registra como [[aporte|aporte]]. La meta se marca como completada cuando lo ahorrado alcanza el objetivo.",
+      "Un objetivo de dinero, con fecha opcional, ligado a una [[cuenta|cuenta]]. Puede ser apartada, con [[aportes|aporte]] en una cuenta compartida, o dedicada, cuando la cuenta de inversión o de ahorros completa es la meta y su [[saldo|saldo]] marca el progreso. La meta se marca como completada cuando lo ahorrado alcanza el objetivo.",
     aliases: ["meta", "ahorro"],
-    related: ["aporte", "cuenta"],
+    related: ["aporte", "cuenta", "saldo"],
   },
   {
     slug: "aporte",

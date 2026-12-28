@@ -62,7 +62,10 @@ export function AccountSheet(props: AccountSheetProps) {
               account={props.account}
               previewAccount={sheet.previewAccount}
               display={sheet.display}
-              typeOptions={accountTypeOptions(props.excludeCash ?? false)}
+              typeOptions={accountTypeOptions(
+                props.excludeCash ?? false,
+                props.allowedTypes
+              )}
               accountType={sheet.accountType}
               accountCurrency={sheet.accountCurrency}
               defaultCurrency={props.defaultCurrency}

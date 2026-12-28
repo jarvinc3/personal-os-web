@@ -2,6 +2,19 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.137.0] - 2026-12-28
+
+### Agregado
+
+- Las metas de ahorro admiten el modo dedicado: la cuenta de inversión o de ahorros completa es la meta y su progreso sigue el saldo de la cuenta, sin aportes ni retiros manuales.
+- La hoja de nueva meta permite elegir el modo y crear la institución y la cuenta de inversión o de ahorros sin salir de la hoja, dejando la cuenta seleccionada.
+
+### Cambiado
+
+- Las cuentas con meta dedicada no se ofrecen para metas apartadas (EARMARK) y el detalle de una meta dedicada no muestra agregar aporte ni retirar.
+- La confirmación de eliminar una meta dedicada aclara que la cuenta y su dinero se conservan.
+- Los conflictos de cuenta o de modo dedicado que rechaza el API se muestran con el mensaje traducido de Finanzas.
+
 ## [0.136.0] - 2026-12-28
 
 ### Agregado

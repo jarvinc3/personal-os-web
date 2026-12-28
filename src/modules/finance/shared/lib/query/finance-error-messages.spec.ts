@@ -21,6 +21,49 @@ describe("translateFinanceError", () => {
     )
   })
 
+  it("traduce los conflictos de meta dedicada", () => {
+    assert.equal(
+      translateFinanceError(
+        400,
+        "Dedicated account type not allowed",
+        "DEDICATED_ACCOUNT_TYPE_NOT_ALLOWED"
+      ),
+      "Solo puedes dedicar una cuenta de inversión o de ahorros."
+    )
+    assert.equal(
+      translateFinanceError(
+        409,
+        "Account has dedicated goal",
+        "ACCOUNT_HAS_DEDICATED_GOAL"
+      ),
+      "Esta cuenta ya tiene una meta dedicada."
+    )
+    assert.equal(
+      translateFinanceError(
+        409,
+        "Account has earmark goals",
+        "ACCOUNT_HAS_EARMARK_GOALS"
+      ),
+      "Esta cuenta ya tiene metas de ahorro. Elimínalas antes de dedicarla."
+    )
+    assert.equal(
+      translateFinanceError(
+        409,
+        "Goal mode not changeable",
+        "GOAL_MODE_NOT_CHANGEABLE"
+      ),
+      "El modo de una meta no se cambia. Elimínala y crea una nueva."
+    )
+    assert.equal(
+      translateFinanceError(
+        409,
+        "Goal dedicated uses account balance",
+        "GOAL_DEDICATED_USES_ACCOUNT_BALANCE"
+      ),
+      "Esta meta sigue el saldo de la cuenta. Mueve el dinero con una transferencia."
+    )
+  })
+
   it("traduce el mensaje del API cuando no hay código conocido", () => {
     assert.equal(
       translateFinanceError(404, "Card not found", "OTRO_CODIGO"),

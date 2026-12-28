@@ -7,10 +7,7 @@ import {
 import type { PlanningRowActionsState } from "@/src/modules/finance/planning/hooks/use-planning-row-actions"
 import type { PlanningSheetParams } from "@/src/modules/finance/planning/hooks/use-planning-sheets"
 import { RECEIVABLE_DELETE_DESCRIPTION } from "@/src/modules/finance/receivables"
-import {
-  SAVINGS_GOAL_DELETE_DESCRIPTION,
-  SavingsGoalContributionSheet,
-} from "@/src/modules/finance/savings-goals"
+import { SavingsGoalContributionSheet } from "@/src/modules/finance/savings-goals"
 import { RecordRemovalDialogs } from "@/src/modules/finance/shared/components/record-removal-dialogs"
 
 type PlanningRowOverlaysProps = {
@@ -70,10 +67,7 @@ export function PlanningRowOverlays({
         />
       ) : null}
 
-      <RecordRemovalDialogs
-        {...rowActions.goalDialogs}
-        deleteDescription={SAVINGS_GOAL_DELETE_DESCRIPTION}
-      />
+      <RecordRemovalDialogs {...rowActions.goalDialogs} />
       <RecordRemovalDialogs
         {...rowActions.receivableDialogs}
         deleteDescription={RECEIVABLE_DELETE_DESCRIPTION}

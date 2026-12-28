@@ -94,7 +94,9 @@ export function useTransactionLinkTargets({
     (receivable) =>
       receivable.status === "PENDING" || receivable.status === "PARTIAL"
   )
-  const goals = (goalsQuery.data ?? []).filter((goal) => !goal.isCompleted)
+  const goals = (goalsQuery.data ?? []).filter(
+    (goal) => !goal.isCompleted && goal.mode !== "DEDICATED"
+  )
 
   function submit(body: LinkTransactionBody) {
     link.mutate(

@@ -1,5 +1,6 @@
 "use client"
 
+import { savingsGoalProgressAmount } from "@/src/modules/finance/savings-goals/lib/savings-goal-accounts"
 import { buildSavingsGoalDetailView } from "@/src/modules/finance/savings-goals/lib/savings-goal-detail-view"
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
@@ -30,9 +31,26 @@ export function useSavingsGoalDetail(goalId: string) {
   const goalsQuery = useSavingsGoals(isEnabled)
   const accountsQuery = useAccounts(isEnabled)
   const contributionsQuery = useSavingsGoalContributions(isEnabled, goalId)
-  const goal =
+  const storedGoal =
     (goalsQuery.data ?? []).find((item) => item.id === goalId) ?? null
   const accounts = accountsQuery.data ?? []
+  const goalAccount = storedGoal
+    ? (accounts.find((account) => account.id === storedGoal.accountId) ?? null)
+    : null
+  const goalAccountBalance = goalAccount?.balance ?? null
+  const goal = useMemo(
+    () =>
+      storedGoal
+        ? {
+            ...storedGoal,
+            currentAmount: savingsGoalProgressAmount(
+              storedGoal,
+              goalAccountBalance
+            ),
+          }
+        : null,
+    [storedGoal, goalAccountBalance]
+  )
   const view = useMemo(
     () => buildSavingsGoalDetailView({ goal, display }),
     [goal, display]
@@ -43,9 +61,7 @@ export function useSavingsGoalDetail(goalId: string) {
     ...view,
     display,
     accounts,
-    goalAccount: goal
-      ? (accounts.find((account) => account.id === goal.accountId) ?? null)
-      : null,
+    goalAccount,
     contributions: {
       items: infiniteListItems(contributionsQuery.data),
       isPending: contributionsQuery.isPending,

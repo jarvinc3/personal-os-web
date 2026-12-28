@@ -1,6 +1,7 @@
 "use client"
 
 import type { RecordRemovalDialog } from "@/src/modules/finance/shared/components/record-removal-dialogs"
+import { savingsGoalDeleteDescription } from "@/src/modules/finance/savings-goals/components/savings-goal-detail-options"
 import { showUndoToast } from "@/src/shared/lib/feedback/undo-toast"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
 import {
@@ -106,7 +107,11 @@ export function useSavingsGoalActions({
   }
 
   return {
-    dialogs: { name: deleting?.name ?? "", deleteDialog },
+    dialogs: {
+      name: deleting?.name ?? "",
+      deleteDescription: savingsGoalDeleteDescription(deleting?.mode),
+      deleteDialog,
+    },
     requestGoalDelete(target?: FinanceSavingsGoal) {
       if (target) {
         setDeleteTarget(target)
