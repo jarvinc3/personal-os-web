@@ -1,5 +1,6 @@
 "use client"
 
+import { TransferGoalChoiceHost } from "@/src/modules/finance/transactions/components/transfer-goal/transfer-goal-choice-host"
 import { AgentChatHost } from "@/src/modules/intelligence"
 import { PendingAccountDeletionHandler } from "@/src/modules/settings/components/pending-account-deletion-handler"
 import { PendingDataWipeHandler } from "@/src/modules/settings/components/pending-data-wipe-handler"
@@ -55,6 +56,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   {/* La hoja lee la URL para abrirse por ruta; el resto del shell no espera por ella. */}
                   <Suspense fallback={null}>
                     <ReleaseNotes />
+                  </Suspense>
+                  <Suspense fallback={null}>
+                    <TransferGoalChoiceHost />
                   </Suspense>
                   {children}
                 </KeepAwakeProvider>

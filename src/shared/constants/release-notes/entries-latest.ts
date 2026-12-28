@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.20",
+    highlights: [
+      "Al crear una transferencia hacia una cuenta con metas de ahorro, el aviso ahora te dice el nombre de la meta si hay una sola y, si hay varias, te deja elegir en cuál contar el aporte.",
+    ],
+  },
+  {
     version: "0.135.19",
     highlights: [
       "Las secciones plegables del menú lateral, como Finanzas, y los demás paneles que se abren y cierran ahora se despliegan y se pliegan con una animación suave, con la flecha girando al mismo ritmo. Si tu dispositivo pide reducir el movimiento, el cambio se hace de inmediato.",

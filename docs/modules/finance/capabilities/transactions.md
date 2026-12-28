@@ -10,6 +10,8 @@ El detalle abre con su cabecera: logo del comercio o icono de la categoría, tí
 
 Alta guiada (solo en crear): la categoría abre primero; al elegirla, el monto toma el foco con el modo guardado en `module_config.finance.amountEntry` (teclado o calculadora persistente); al confirmar el monto abre el selector de cuenta o tarjeta. En una transferencia el orden es origen, destino y monto.
 
+Al crear una transferencia hacia una cuenta con metas de ahorro incompletas, el aviso «Transferencia creada» propone contar el movimiento como aporte. Con una sola meta (`suggestGoalId`) el aviso la nombra (o usa el texto general si no encuentra el nombre) y «Contar como aporte» registra el aporte en ella. Con varias (`suggestGoalIds`), el aviso ofrece «Elegir meta» y abre la hoja `transfer-goal-choice-sheet` con solo esas metas en el orden recibido, usando `LinkGoalsTab` (`GoalCard` compacta); al elegir una se registra el aporte con `fromTransferGroupId`. Sin sugerencia el aviso no muestra acción. Cerrar el aviso o la hoja no registra nada y los errores usan `financeErrorMessage`.
+
 Antes de guardar un gasto, `assessExpenseBalance` compara el monto con el saldo de la cuenta elegida. En efectivo, si quedaría negativo, se bloquea con el saldo disponible; en una cuenta bancaria, un `AlertDialog` muestra el saldo resultante y pide confirmación. Solo aplica a gastos en la misma moneda de la cuenta; la conversión la resuelve el back.
 
 Si la categoría tiene un presupuesto vigente en la fecha del movimiento y el gasto supera lo disponible, `budgetOverageForExpense` calcula el exceso y un `AlertDialog` pide confirmación antes de guardar. Cancelar conserva el formulario; registrar igual continúa. Solo compara importes en la moneda base, que es la de los presupuestos.

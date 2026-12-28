@@ -2397,6 +2397,10 @@ export type paths = {
         /** Lista las metas de ahorro (cursor) */
         get: operations["SavingsGoalsController_list"];
         put?: never;
+        /**
+         * Crea una meta de ahorro
+         * @description Con mode DEDICATED activa una cuenta INVESTMENT o SAVINGS sin metas como meta dedicada 1:1; su progreso es el saldo de la cuenta y currentAmount se toma de ese saldo. Rechaza cuentas CHECKING o CASH (400) y cuentas con metas EARMARK u otra dedicada (409).
+         */
         post: operations["SavingsGoalsController_create"];
         delete?: never;
         options?: never;
@@ -2411,13 +2415,24 @@ export type paths = {
             path?: never;
             cookie?: never;
         };
-        /** Obtiene una meta de ahorro por id */
+        /**
+         * Obtiene una meta de ahorro por id
+         * @description En mode DEDICATED, currentAmount es el saldo de la cuenta vinculada.
+         */
         get: operations["SavingsGoalsController_get"];
         put?: never;
         post?: never;
+        /**
+         * Elimina una meta de ahorro
+         * @description Si la meta es DEDICATED, desactiva el vínculo: la cuenta y su saldo permanecen. La meta y su historial se guardan en la papelera para restaurar.
+         */
         delete: operations["SavingsGoalsController_remove"];
         options?: never;
         head?: never;
+        /**
+         * Edita una meta de ahorro
+         * @description El modo no se puede cambiar (409 GOAL_MODE_NOT_CHANGEABLE). En una meta DEDICATED el progreso se recalcula con el saldo de la cuenta; al cambiar de cuenta la nueva debe ser INVESTMENT o SAVINGS y no tener otras metas.
+         */
         patch: operations["SavingsGoalsController_update"];
         trace?: never;
     };
@@ -2431,7 +2446,10 @@ export type paths = {
         /** Asignaciones de una meta de ahorro, más recientes primero */
         get: operations["SavingsGoalsController_listAllocations"];
         put?: never;
-        /** Reserva dinero para una meta; no mueve dinero */
+        /**
+         * Reserva dinero para una meta EARMARK; no mueve dinero
+         * @description Una meta DEDICATED no acepta aportes ni retiros manuales (409): su progreso sigue el saldo de la cuenta y el dinero se mueve con transferencias o movimientos.
+         */
         post: operations["SavingsGoalsController_addAllocation"];
         delete?: never;
         options?: never;
@@ -6264,7 +6282,10 @@ export type components = {
             description: string | null;
             /** @example 1500.00 */
             targetAmount: string;
-            /** @example 1500.00 */
+            /**
+             * @description En EARMARK es la suma de las asignaciones. En DEDICATED es el saldo actual de la cuenta vinculada.
+             * @example 1500.00
+             */
             currentAmount: string;
             /** @example DOP */
             currency: string;
@@ -6293,8 +6314,10 @@ export type components = {
             name: string;
             description?: string | null;
             targetAmount: number;
+            /** @description Cuenta que respalda la meta. En DEDICATED debe ser INVESTMENT o SAVINGS y no tener otra meta. */
             accountId: string;
             /**
+             * @description EARMARK aparta saldo dentro de una cuenta compartida. DEDICATED activa la cuenta INVESTMENT o SAVINGS como meta dedicada 1:1: su progreso es el saldo de la cuenta y no admite aportes manuales.
              * @default EARMARK
              * @enum {string}
              */
@@ -6305,6 +6328,7 @@ export type components = {
              */
             currency: string;
             targetDate?: string | null;
+            /** @description Saldo inicial solo para EARMARK. En DEDICATED se ignora: el progreso es el saldo actual de la cuenta. */
             currentAmount?: number;
             /** @default true */
             spendReducesProgress: boolean;
@@ -6351,8 +6375,10 @@ export type components = {
             name?: string;
             description?: string | null;
             targetAmount?: number;
+            /** @description Cuenta que respalda la meta. En DEDICATED debe ser INVESTMENT o SAVINGS y no tener otra meta. */
             accountId?: string;
             /**
+             * @description Debe coincidir con el modo actual. El modo no se cambia: para dedicar una cuenta crea una meta DEDICATED y para desactivarla elimínala.
              * @default EARMARK
              * @enum {string}
              */
