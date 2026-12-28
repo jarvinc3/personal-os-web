@@ -2,6 +2,13 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.138.0",
+    highlights: [
+      "Al ajustar el saldo de una cuenta de inversión ahora puedes marcar la diferencia como rendimiento o pérdida según el saldo suba o baje. Se actualiza la cuenta y su meta dedicada sin contarlo como ingreso ni gasto.",
+      "El historial de una meta dedicada muestra los rendimientos y pérdidas de la cuenta con su propia etiqueta, distinta de la de un aporte.",
+    ],
+  },
+  {
     version: "0.137.0",
     highlights: [
       "Ahora puedes usar una cuenta de inversión o de ahorros completa como meta de ahorro dedicada: el avance sigue el saldo de la cuenta y no tienes que apartar aportes a mano. Desde Nueva meta puedes crear la institución y la cuenta sin salir de la hoja. Al eliminar una meta dedicada te avisamos de que la cuenta y su dinero se conservan, y ese tipo de meta ya no ofrece agregar aportes ni retirar.",
@@ -287,13 +294,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
       "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
-    ],
-  },
-  {
-    version: "0.127.0",
-    highlights: [
-      "En Productos, mantén presionada o haz clic derecho en una institución para abrir sus acciones sin entrar a su detalle.",
-      "En el detalle de una institución, mantén presionada o desliza una cuenta o una tarjeta para editar, ajustar el saldo, pagar, archivar o eliminar al momento; archivar se puede deshacer desde el aviso.",
     ],
   },
 ]
