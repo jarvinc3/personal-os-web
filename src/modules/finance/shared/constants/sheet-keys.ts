@@ -23,6 +23,7 @@ export const FINANCE_SHEET_KEYS = {
   installmentDetail: "installment-detail-sheet",
   statementPassword: "statement-password-sheet",
   linkTransaction: "link-transaction-sheet",
+  transferGoalChoice: "transfer-goal-choice-sheet",
   instrumentMovementsFilters: "instrument-movements-filters",
   merchantMerge: "merchant-merge-sheet",
   balanceDrifts: "balance-drifts-sheet",

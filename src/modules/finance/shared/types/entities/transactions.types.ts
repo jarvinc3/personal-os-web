@@ -149,6 +149,7 @@ export type FinanceTransferResult = {
   debit: FinanceTransaction
   credit: FinanceTransaction
   suggestGoalId?: string
+  suggestGoalIds?: string[]
 }
 
 export type FinanceSpendingPoint = {

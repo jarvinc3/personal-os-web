@@ -61,7 +61,6 @@ export function useTransferForm({
   const destinationPendingId = useId()
   const { amountEntry, setAmountEntry } = useFinanceAmountEntry()
   const amountFieldRef = useRef<FinanceMoneyFieldHandle>(null)
-
   const {
     control,
     handleSubmit,
@@ -105,6 +104,7 @@ export function useTransferForm({
     timeZone,
     handleSubmit,
     onDone,
+    display,
   })
   const formIsValid = transferSchema.safeParse(fx.formValues).success
   const canSave =

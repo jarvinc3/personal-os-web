@@ -34,7 +34,7 @@ Contexto: bancos dominicanos (BHD, Popular, Qik), moneda principal DOP (RD$).
 
 ### Registrar un movimiento (flujo guiado)
 
-Categoría → monto → cuenta o tarjeta. El monto abre con teclado o calculadora según la preferencia `amountEntry` de la configuración, y la cuenta propuesta es `defaultAccountId`. La transferencia sigue el mismo patrón (`transfer-form.tsx`) y puede sugerir una meta de la cuenta destino (`suggestGoalId`).
+Categoría → monto → cuenta o tarjeta. El monto abre con teclado o calculadora según la preferencia `amountEntry` de la configuración, y la cuenta propuesta es `defaultAccountId`. La transferencia sigue el mismo patrón (`transfer-form.tsx`) y, al crearse hacia una cuenta con metas incompletas, puede sugerir aportes a esas metas: con una sola (`suggestGoalId`) el aviso nombra la meta y con varias (`suggestGoalIds`) deja elegir en cuál registrarlo.
 
 ### Vincular un movimiento
 

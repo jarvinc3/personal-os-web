@@ -2,21 +2,44 @@
 
 import type { UseFormHandleSubmit } from "react-hook-form"
 
-import { useCreateSavingsGoalContribution } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
+import {
+  useCreateSavingsGoalContribution,
+  useSavingsGoals,
+} from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
 import {
   useCreateTransfer,
   useUpdateTransfer,
 } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
-import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { wallClockToIso } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import {
   buildCreateTransferBody,
   splitLedgerTarget,
 } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import { buildSavingsGoalContributionBody } from "@/src/modules/finance/shared/lib/planning/planning-payloads"
-import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
+import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
+import type {
+  FinanceSavingsGoal,
+  FinanceTransaction,
+  FinanceTransferResult,
+} from "@/src/modules/finance/shared/types/entities.types"
+import {
+  useTransferGoalChoiceStore,
+  type TransferGoalChoiceRequest,
+} from "@/src/modules/finance/transactions/hooks/transfer/use-transfer-goal-choice-store"
 import type { TransferFormValues } from "@/src/modules/finance/transactions/lib/transfer/transfer-form"
+import {
+  TRANSFER_GOAL_CHOICE_ACTION,
+  TRANSFER_GOAL_CONTRIBUTION_ACTION,
+  TRANSFER_GOAL_MULTIPLE_PROMPT,
+  transferGoalContributionBody,
+  transferGoalSinglePrompt,
+  transferGoalSuggestion,
+} from "@/src/modules/finance/transactions/lib/transfer/transfer-goal-suggestion"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
+
+const TRANSFER_CREATED_TEXT = "Transferencia creada"
+
+type TransferPayment = { amount: string; transactionDate: string }
 
 type TransferSubmitInput = {
   isEdit: boolean
@@ -25,42 +48,33 @@ type TransferSubmitInput = {
   timeZone: string
   handleSubmit: UseFormHandleSubmit<TransferFormValues>
   onDone: () => void
+  display: FinanceMoneyDisplay
 }
 
-export function useTransferSubmit({
-  isEdit,
-  transfer,
-  isRateTouched,
-  timeZone,
-  handleSubmit,
-  onDone,
-}: TransferSubmitInput) {
-  const createMutation = useCreateTransfer()
-  const updateMutation = useUpdateTransfer()
+function useSingleGoalAllocationToast() {
   const addAllocation = useCreateSavingsGoalContribution()
-  const activeMutation = isEdit ? updateMutation : createMutation
 
-  function suggestGoalAllocation({
+  return function showSingleGoalAllocation({
     goalId,
+    goalName,
     transferGroupId,
     payment,
   }: {
     goalId: string
+    goalName?: string
     transferGroupId: string
-    payment: { amount: string; transactionDate: string }
+    payment: TransferPayment
   }) {
     appToast.success({
-      text1: "Transferencia creada",
-      text2: "¿Contar este movimiento como aporte a la meta?",
+      text1: TRANSFER_CREATED_TEXT,
+      text2: transferGoalSinglePrompt(goalName),
       duration: 8000,
       action: {
-        label: "Contar como aporte",
+        label: TRANSFER_GOAL_CONTRIBUTION_ACTION,
         onClick: () => {
-          const allocation = buildSavingsGoalContributionBody({
-            amount: payment.amount,
-            kind: "CONTRIBUTION",
-            date: wallClockToIso(payment.transactionDate, timeZone),
-            fromTransferGroupId: transferGroupId,
+          const allocation = transferGoalContributionBody({
+            transferGroupId,
+            payment,
           })
           if (!allocation.ok) {
             appToast.error({ text1: allocation.error })
@@ -79,6 +93,73 @@ export function useTransferSubmit({
       },
     })
   }
+}
+
+function showCreatedTransferToast({
+  createdTransfer,
+  payment,
+  goals,
+  display,
+  showSingleGoalAllocation,
+  requestTransferGoalChoice,
+}: {
+  createdTransfer: FinanceTransferResult
+  payment: TransferPayment
+  goals: readonly FinanceSavingsGoal[]
+  display: FinanceMoneyDisplay
+  showSingleGoalAllocation: ReturnType<typeof useSingleGoalAllocationToast>
+  requestTransferGoalChoice: (request: TransferGoalChoiceRequest) => void
+}) {
+  const suggestion = transferGoalSuggestion(createdTransfer)
+  if (suggestion.kind === "single") {
+    const goal = goals.find((item) => item.id === suggestion.goalId)
+    showSingleGoalAllocation({
+      goalId: suggestion.goalId,
+      goalName: goal?.name,
+      transferGroupId: createdTransfer.transferGroupId,
+      payment,
+    })
+    return
+  }
+  if (suggestion.kind === "multiple") {
+    appToast.success({
+      text1: TRANSFER_CREATED_TEXT,
+      text2: TRANSFER_GOAL_MULTIPLE_PROMPT,
+      duration: 8000,
+      action: {
+        label: TRANSFER_GOAL_CHOICE_ACTION,
+        onClick: () => {
+          requestTransferGoalChoice({
+            goalIds: suggestion.goalIds,
+            transferGroupId: createdTransfer.transferGroupId,
+            payment,
+            display,
+          })
+        },
+      },
+    })
+    return
+  }
+  appToast.success({ text1: TRANSFER_CREATED_TEXT })
+}
+
+export function useTransferSubmit({
+  isEdit,
+  transfer,
+  isRateTouched,
+  timeZone,
+  handleSubmit,
+  onDone,
+  display,
+}: TransferSubmitInput) {
+  const createMutation = useCreateTransfer()
+  const updateMutation = useUpdateTransfer()
+  const showSingleGoalAllocation = useSingleGoalAllocationToast()
+  const goalsQuery = useSavingsGoals(!isEdit)
+  const requestTransferGoalChoice = useTransferGoalChoiceStore(
+    (state) => state.requestChoice
+  )
+  const activeMutation = isEdit ? updateMutation : createMutation
 
   const onSubmit = handleSubmit(async (values) => {
     const from = splitLedgerTarget(values.fromTarget)
@@ -115,18 +196,17 @@ export function useTransferSubmit({
         appToast.success({ text1: "Transferencia actualizada" })
       } else {
         const createdTransfer = await createMutation.mutateAsync(payload.body)
-        if (createdTransfer.suggestGoalId) {
-          suggestGoalAllocation({
-            goalId: createdTransfer.suggestGoalId,
-            transferGroupId: createdTransfer.transferGroupId,
-            payment: {
-              amount: values.amount,
-              transactionDate: values.transactionDate,
-            },
-          })
-        } else {
-          appToast.success({ text1: "Transferencia creada" })
-        }
+        showCreatedTransferToast({
+          createdTransfer,
+          payment: {
+            amount: values.amount,
+            transactionDate: values.transactionDate,
+          },
+          goals: goalsQuery.data ?? [],
+          display,
+          showSingleGoalAllocation,
+          requestTransferGoalChoice,
+        })
       }
       onDone()
     } catch (error) {
