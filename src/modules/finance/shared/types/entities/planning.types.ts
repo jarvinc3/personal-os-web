@@ -1,4 +1,7 @@
-import type { FinanceCategoryType } from "./transactions.types.ts"
+import type {
+  FinanceCategoryType,
+  FinanceInvestmentAdjustmentKind,
+} from "./transactions.types.ts"
 
 export type FinanceCategory = {
   id: string
@@ -104,13 +107,24 @@ export const FINANCE_SAVINGS_CONTRIBUTION_KINDS = [
 export type FinanceSavingsContributionKind =
   (typeof FINANCE_SAVINGS_CONTRIBUTION_KINDS)[number]
 
-/** One amount set aside for a goal. The goal balance is the sum of them. */
+export const FINANCE_SAVINGS_ALLOCATION_KINDS = [
+  "CONTRIBUTION",
+  "WITHDRAWAL",
+  "RETURN",
+  "LOSS",
+] as const satisfies readonly (
+  FinanceSavingsContributionKind | FinanceInvestmentAdjustmentKind
+)[]
+export type FinanceSavingsAllocationKind =
+  (typeof FINANCE_SAVINGS_ALLOCATION_KINDS)[number]
+
+/** One allocation for a goal, or a return/loss in a dedicated goal's history. */
 export type FinanceSavingsGoalContribution = {
   id: string
   goalId: string
   amount: string
   contributedAt: string
-  kind: FinanceSavingsContributionKind
+  kind: FinanceSavingsAllocationKind
   accountId: string | null
   /** Account that received a withdrawal; null for a contribution. */
   destinationAccountId: string | null

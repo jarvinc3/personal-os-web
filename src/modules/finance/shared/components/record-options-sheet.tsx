@@ -1,6 +1,6 @@
 "use client"
 
-import { Fragment, type LucideIcon } from "react"
+import { Fragment } from "react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -22,7 +22,7 @@ import {
   ItemTitle,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
-import { ChevronRightIcon, XIcon } from "lucide-react"
+import { ChevronRightIcon, XIcon, type LucideIcon } from "lucide-react"
 
 export type RecordOption = {
   id: string

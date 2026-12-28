@@ -7,6 +7,10 @@ export const FINANCE_TRANSACTION_TYPES = [
 ] as const
 export type FinanceTransactionType = (typeof FINANCE_TRANSACTION_TYPES)[number]
 
+export const FINANCE_INVESTMENT_ADJUSTMENT_KINDS = ["RETURN", "LOSS"] as const
+export type FinanceInvestmentAdjustmentKind =
+  (typeof FINANCE_INVESTMENT_ADJUSTMENT_KINDS)[number]
+
 export const FINANCE_TRANSACTION_TYPE_LABEL: Record<
   FinanceTransactionType,
   string
@@ -91,6 +95,8 @@ export type FinanceTransactionPlanningLink = {
 export type FinanceTransaction = {
   id: string
   type: FinanceTransactionType
+  /** Present on an investment ADJUSTMENT marked as RETURN or LOSS. */
+  adjustmentKind?: FinanceInvestmentAdjustmentKind | null
   status: FinanceTransactionStatus
   editable: FinanceTransactionEditability
   amount: string

@@ -42,7 +42,7 @@ export const PLANNING_GUIDES: readonly HelpGuide[] = [
       },
       {
         title: "Registra un aporte",
-        body: "En una meta apartada, cada [[aporte|aporte]] elige la cuenta de origen y crea un [[movimiento|movimiento]]. El saldo de la cuenta baja y la meta sube. En una meta dedicada mueve dinero con una transferencia o un movimiento; eliminar la meta no borra la cuenta ni el dinero.",
+        body: "En una meta apartada, cada [[aporte|aporte]] elige la cuenta de origen y crea un [[movimiento|movimiento]]. El saldo de la cuenta baja y la meta sube. En una meta dedicada mueve dinero con una transferencia o un movimiento; en una cuenta de inversión puedes marcar un [[ajuste de saldo|ajuste-de-saldo]] como rendimiento o pérdida y el historial de la meta lo muestra así. Eliminar la meta no borra la cuenta ni el dinero.",
       },
       {
         title: "Sigue el progreso",
