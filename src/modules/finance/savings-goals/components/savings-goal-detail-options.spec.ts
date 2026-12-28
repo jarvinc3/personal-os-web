@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  SAVINGS_GOAL_DELETE_DESCRIPTION,
   buildSavingsGoalDetailOptions,
   buildSavingsGoalDetailScreenActions,
 } from "./savings-goal-detail-options.ts"
@@ -18,6 +19,16 @@ function actionsOf() {
     },
   }
 }
+
+describe("SAVINGS_GOAL_DELETE_DESCRIPTION", () => {
+  it("avisa que la meta se puede deshacer después", () => {
+    assert.match(SAVINGS_GOAL_DELETE_DESCRIPTION, /puedes deshacerlo/i)
+    assert.doesNotMatch(
+      SAVINGS_GOAL_DELETE_DESCRIPTION,
+      /no se puede deshacer/i
+    )
+  })
+})
 
 describe("buildSavingsGoalDetailOptions", () => {
   it("conserva el orden de aporte, retiro, editar y eliminar", () => {
