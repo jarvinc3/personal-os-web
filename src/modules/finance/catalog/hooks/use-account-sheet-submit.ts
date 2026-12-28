@@ -11,6 +11,7 @@ import {
 import { buildCreateAccountBody } from "@/src/modules/finance/shared/lib/catalog/catalog-payloads"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
 import { parseFinanceMoney } from "@/src/modules/finance/shared/lib/money/money"
+import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
 import type { FinanceAccount } from "@/src/modules/finance/shared/types/entities.types"
 import type { AccountFormValues } from "@/src/modules/finance/catalog/lib/account-form"
 import { appToast } from "@/src/shared/lib/feedback/app-toast"
@@ -20,6 +21,7 @@ export function useAccountSheetSubmit({
   account,
   isEdit,
   lastFourOnly,
+  institutionType,
   onCreated,
   onOpenChange,
   handleSubmit,
@@ -27,6 +29,7 @@ export function useAccountSheetSubmit({
   account: FinanceAccount | null
   isEdit: boolean
   lastFourOnly: boolean
+  institutionType: FinanceInstitutionType | null
   onCreated: ((account: FinanceAccount) => void) | undefined
   onOpenChange: (open: boolean) => void
   handleSubmit: UseFormHandleSubmit<AccountFormValues>
@@ -47,7 +50,7 @@ export function useAccountSheetSubmit({
         accountNumber:
           accountValues.type === "CASH" ? "" : accountValues.accountNumber,
       },
-      { isUpdate: isEdit, lastFourOnly }
+      { isUpdate: isEdit, lastFourOnly, institutionType }
     )
     if (!payload.ok) {
       appToast.error({ text1: payload.error })

@@ -5,7 +5,12 @@ import {
   type FinanceInstitutionType,
 } from "@/src/modules/finance/shared/constants/catalog"
 import type { FinanceInstitution } from "@/src/modules/finance/shared/types/entities.types"
-import type { InstitutionCatalogEntry } from "@/src/modules/finance/institutions/lib/institution-catalog"
+import {
+  catalogEntryDisplayName,
+  type InstitutionCatalogBrand,
+  type InstitutionCatalogEntry,
+  type InstitutionCatalogFilter,
+} from "@/src/modules/finance/institutions/lib/institution-catalog"
 
 export const DEFAULT_INSTITUTION_TYPE: FinanceInstitutionType = "bank"
 export const DEFAULT_INSTITUTION_COUNTRY = "DO"
@@ -61,14 +66,33 @@ export function catalogEntryFormValues(
   entry: InstitutionCatalogEntry
 ): InstitutionFormValues {
   return {
-    name: entry.name,
-    color: entry.color,
+    name: catalogEntryDisplayName(entry),
+    color: entry.color ?? "",
     country: entry.country,
     type: entry.type,
-    shortName: "",
+    shortName: entry.shortName,
     sortOrder: DEFAULT_INSTITUTION_SORT_ORDER,
-    domain: entry.domain,
+    domain: entry.domain ?? "",
   }
+}
+
+/**
+ * Marca del buscador: si está en el catálogo manda su tipo; si no, el grupo
+ * abierto en ese momento deja de forzar siempre banco.
+ */
+export function brandFormValues(
+  brand: InstitutionCatalogBrand,
+  entry: InstitutionCatalogEntry | null,
+  fallbackType: InstitutionCatalogFilter
+): InstitutionFormValues {
+  if (entry) {
+    return catalogEntryFormValues(entry)
+  }
+  return fromPrefill({
+    name: brand.name,
+    domain: brand.domain,
+    type: fallbackType,
+  })
 }
 
 /** La institución guardada manda; el correo solo rellena lo que le falta. */

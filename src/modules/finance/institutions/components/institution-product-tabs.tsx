@@ -201,7 +201,7 @@ export function InstitutionProductTabs({
               onCreate={isCash ? undefined : onCreate.loan}
               description={
                 isCash
-                  ? "Los préstamos sin institución bancaria aparecen aquí."
+                  ? "Los préstamos sin institución aparecen aquí."
                   : undefined
               }
             />

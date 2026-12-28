@@ -1,71 +1,74 @@
-import type { FinanceInstitutionType } from "@/src/modules/finance/shared/constants/catalog"
+import type { FinanceInstitutionCatalogEntry } from "@/src/modules/finance/shared/types/entities.types"
+import { foldSearchText } from "@/src/shared/lib/format/search-text"
 
-export type InstitutionCatalogEntry = {
-  name: string
-  domain: string
-  type: FinanceInstitutionType
-  country: string
-  color: string
-}
+export type InstitutionCatalogEntry = FinanceInstitutionCatalogEntry
 
 export const INSTITUTION_CATALOG_FILTERS = [
   { value: "bank", label: "Bancos" },
-  { value: "digital_wallet", label: "Fintech" },
   { value: "credit_union", label: "Cooperativas" },
+  { value: "broker", label: "Fondos e inversiones" },
+  { value: "digital_wallet", label: "Billeteras y fintech" },
 ] as const
 
 export type InstitutionCatalogFilter =
   (typeof INSTITUTION_CATALOG_FILTERS)[number]["value"]
 
-/** Curated starting point for Dominican users; the brand search covers the rest. */
-export const POPULAR_INSTITUTIONS: InstitutionCatalogEntry[] = [
-  {
-    name: "Banreservas",
-    domain: "banreservas.com",
-    type: "bank",
-    country: "DO",
-    color: "#C8102E",
-  },
-  {
-    name: "Banco Popular",
-    domain: "popular.com.do",
-    type: "bank",
-    country: "DO",
-    color: "#1B3A8C",
-  },
-  {
-    name: "Banco BHD",
-    domain: "bhd.com.do",
-    type: "bank",
-    country: "DO",
-    color: "#0F9D58",
-  },
-  {
-    name: "Qik",
-    domain: "qik.do",
-    type: "digital_wallet",
-    country: "DO",
-    color: "#F26A1B",
-  },
-  {
-    name: "Asociación Popular",
-    domain: "apap.com.do",
-    type: "bank",
-    country: "DO",
-    color: "#0066B3",
-  },
-  {
-    name: "Banco Santa Cruz",
-    domain: "bsc.com.do",
-    type: "bank",
-    country: "DO",
-    color: "#B71C1C",
-  },
-]
+export type InstitutionCatalogBrand = {
+  name: string
+  domain: string
+}
+
+export function catalogEntryDisplayName(
+  entry: Pick<InstitutionCatalogEntry, "name" | "shortName">
+): string {
+  return entry.shortName.trim() || entry.name
+}
 
 export function filterCatalog(
   entries: readonly InstitutionCatalogEntry[],
   filter: InstitutionCatalogFilter
 ): InstitutionCatalogEntry[] {
   return entries.filter((entry) => entry.type === filter)
+}
+
+function normalizeDomain(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, "")
+}
+
+function catalogDomains(entry: InstitutionCatalogEntry): string[] {
+  return [entry.domain, ...entry.emailDomains].filter(
+    (domain): domain is string => Boolean(domain && domain.trim())
+  )
+}
+
+/** Match del buscador de marcas contra la entrada del catálogo global. */
+export function findCatalogEntryByBrand(
+  entries: readonly InstitutionCatalogEntry[],
+  brand: InstitutionCatalogBrand
+): InstitutionCatalogEntry | null {
+  const domain = normalizeDomain(brand.domain)
+  if (domain) {
+    const byDomain = entries.find((entry) =>
+      catalogDomains(entry).some(
+        (candidate) => normalizeDomain(candidate) === domain
+      )
+    )
+    if (byDomain) {
+      return byDomain
+    }
+  }
+  const name = foldSearchText(brand.name)
+  if (!name) {
+    return null
+  }
+  return (
+    entries.find(
+      (entry) =>
+        foldSearchText(entry.shortName) === name ||
+        foldSearchText(entry.name) === name
+    ) ?? null
+  )
 }

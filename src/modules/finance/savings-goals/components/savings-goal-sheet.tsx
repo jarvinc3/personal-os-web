@@ -2,6 +2,7 @@
 
 import { XIcon } from "lucide-react"
 
+import { AccountSheet } from "@/src/modules/finance/catalog"
 import { FinanceCurrencyPickerSheet } from "@/src/modules/finance/shared/components/pickers/finance-currency-picker-sheet"
 import { DestinationPickerSheet } from "@/src/modules/finance/shared/components/pickers/destination-picker-sheet"
 import { FINANCE_SHEET_KEYS } from "@/src/modules/finance/shared/constants/sheet-keys"
@@ -109,6 +110,17 @@ export function SavingsGoalSheet({
               }
             )
           }
+        />
+
+        <AccountSheet
+          open={state.picker === "accountCreate"}
+          onOpenChange={state.closeHandlerFor("accountCreate")}
+          account={null}
+          institutions={state.institutions}
+          defaultCurrency={state.currency || defaultCurrency}
+          defaultType="SAVINGS"
+          pickerMode="local"
+          onCreated={state.selectCreatedAccount}
         />
       </Drawer>
 

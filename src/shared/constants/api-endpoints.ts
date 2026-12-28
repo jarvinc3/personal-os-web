@@ -93,6 +93,7 @@ export const API_ENDPOINTS = {
   },
   FINANCE: {
     INSTITUTIONS: "/finance/institutions",
+    INSTITUTION_CATALOG: "/finance/institution-catalog",
     INSTITUTION: (id: string) => `/finance/institutions/${id}`,
     INSTITUTION_RESTORE: (id: string) => `/finance/institutions/${id}/restore`,
     INSTITUTION_LOGO: (id: string) => `/finance/institutions/${id}/logo`,

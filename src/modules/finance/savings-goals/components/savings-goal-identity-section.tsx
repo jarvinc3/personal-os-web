@@ -1,6 +1,6 @@
 "use client"
 
-import { PiggyBankIcon, TargetIcon } from "lucide-react"
+import { PiggyBankIcon, PlusIcon, TargetIcon } from "lucide-react"
 import { Controller } from "react-hook-form"
 
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
@@ -9,6 +9,7 @@ import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
 import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
+import { Button } from "@/src/shared/components/ui/button"
 import {
   Field,
   FieldDescription,
@@ -102,6 +103,15 @@ export function SavingsGoalIdentitySection({
       <FieldDescription className="text-xs">
         Elige la cuenta donde guardas este dinero.
       </FieldDescription>
+      <Button
+        type="button"
+        variant="outline"
+        className="h-11 w-full"
+        onClick={() => state.openPicker("accountCreate")}
+      >
+        <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
+        Nueva cuenta
+      </Button>
     </SummarySection>
   )
 }

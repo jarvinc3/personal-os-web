@@ -1,4 +1,7 @@
-import type { operations } from "@/src/config/api-contract/api-schema"
+import type {
+  components,
+  operations,
+} from "@/src/config/api-contract/api-schema"
 import type {
   FinanceAccountType,
   FinanceCardNetwork,
@@ -230,3 +233,7 @@ export type FinanceInstitution = {
   isActive: boolean
   isSystem?: boolean
 }
+
+/** Entrada del catálogo global de instituciones que publica el API. */
+export type FinanceInstitutionCatalogEntry =
+  components["schemas"]["InstitutionCatalogEntryResponseDto"]

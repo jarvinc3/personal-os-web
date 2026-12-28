@@ -10,10 +10,15 @@ import {
   institutionPreviewLogo,
 } from "@/src/modules/finance/institutions/components/institution-preview-card"
 import { useInstitutionSave } from "@/src/modules/finance/institutions/hooks/use-institution-save"
-import type { InstitutionCatalogEntry } from "@/src/modules/finance/institutions/lib/institution-catalog"
+import type {
+  InstitutionCatalogBrand,
+  InstitutionCatalogEntry,
+  InstitutionCatalogFilter,
+} from "@/src/modules/finance/institutions/lib/institution-catalog"
 import {
   DEFAULT_INSTITUTION_COUNTRY,
   DEFAULT_INSTITUTION_TYPE,
+  brandFormValues,
   catalogEntryFormValues,
   institutionSchema,
   toInstitutionFormValues,
@@ -31,6 +36,8 @@ type UseInstitutionEditorInput = {
   onCreated?: (institution: FinanceInstitution) => void
   onDone: () => void
   onInstitutionCreated: (institutionId: string) => void
+  /** En una hoja anidada el país no puede pisar el `?picker=` del padre. */
+  pickerMode?: "route" | "local"
 }
 
 export function useInstitutionEditor({
@@ -39,11 +46,13 @@ export function useInstitutionEditor({
   onCreated,
   onDone,
   onInstitutionCreated,
+  pickerMode = "route",
 }: UseInstitutionEditorInput) {
   const isEdit = Boolean(institution)
   const [logoFile, setLogoFile] = useState<File | null>(null)
   const { picker, openPicker, closeHandlerFor } = usePicker<"none" | "country">(
-    "none"
+    "none",
+    { mode: pickerMode }
   )
   const { config, formatLocale } = useFinanceEnabled()
   const { isPending, save } = useInstitutionSave({
@@ -92,6 +101,14 @@ export function useInstitutionEditor({
     reset(catalogEntryFormValues(entry))
   }
 
+  function fillFromBrand(
+    brand: InstitutionCatalogBrand,
+    entry: InstitutionCatalogEntry | null,
+    fallbackType: InstitutionCatalogFilter
+  ) {
+    reset(brandFormValues(brand, entry, fallbackType))
+  }
+
   function resetToBlank() {
     reset(toInstitutionFormValues(null))
   }
@@ -125,8 +142,10 @@ export function useInstitutionEditor({
     previewCard,
     isPending,
     canSubmit,
+    isDirty,
     onSubmit,
     fillFromCatalog,
+    fillFromBrand,
     resetToBlank,
   }
 }

@@ -23,7 +23,7 @@ import {
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
 import { SHEET_FOOTER_CLASS } from "@/src/shared/components/sheets/sheet-layout"
-import { XIcon } from "lucide-react"
+import { PlusIcon, XIcon } from "lucide-react"
 
 const CATALOG_NONE_ACCENT = "var(--primary)"
 
@@ -35,6 +35,9 @@ type InstitutionPickerSheetProps = {
   onSelect: (institutionId: string) => void
   /** Fila para "sin institución" del catálogo, p. ej. un prestamista externo. */
   noneLabel?: string
+  /** Abre el alta de una institución desde el mismo selector. */
+  onCreate?: () => void
+  createLabel?: string
 }
 
 export function InstitutionPickerSheet({
@@ -44,6 +47,8 @@ export function InstitutionPickerSheet({
   value,
   onSelect,
   noneLabel,
+  onCreate,
+  createLabel = "Nueva institución",
 }: InstitutionPickerSheetProps) {
   function choose(institutionId: string) {
     onSelect(institutionId)
@@ -100,6 +105,12 @@ export function InstitutionPickerSheet({
             <XIcon className="size-4 shrink-0" aria-hidden="true" />
             Cancelar
           </Button>
+          {onCreate ? (
+            <Button type="button" className="flex-1" onClick={onCreate}>
+              <PlusIcon className="size-4 shrink-0" aria-hidden="true" />
+              {createLabel}
+            </Button>
+          ) : null}
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

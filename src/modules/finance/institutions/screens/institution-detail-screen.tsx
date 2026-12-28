@@ -131,6 +131,7 @@ function InstitutionDetailScreenBody({
       <InstitutionDetailOverlays
         institutionId={institutionId}
         isCash={detail.isCash}
+        institutionType={institution.type}
         busy={removal.busy}
         institutions={detail.institutions}
         accounts={detail.accounts}

@@ -11,7 +11,10 @@ import {
   invalidateFinanceBalanceSheet,
   invalidateFinancePositions,
 } from "./use-balance-sheet"
-import { institutionsQuery } from "@/src/modules/finance/shared/lib/query/finance-query-options"
+import {
+  institutionCatalogQuery,
+  institutionsQuery,
+} from "@/src/modules/finance/shared/lib/query/finance-query-options"
 import {
   type DeletionRequest,
   deletionPath,
@@ -38,6 +41,13 @@ function invalidateCatalog(queryClient: ReturnType<typeof useQueryClient>) {
 export function useInstitutions(enabled: boolean) {
   return useQuery({
     ...institutionsQuery(),
+    enabled,
+  })
+}
+
+export function useInstitutionCatalog(enabled: boolean) {
+  return useQuery({
+    ...institutionCatalogQuery(),
     enabled,
   })
 }

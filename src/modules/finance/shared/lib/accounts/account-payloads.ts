@@ -1,4 +1,8 @@
-import type { FinanceAccountType } from "@/src/modules/finance/shared/constants/catalog"
+import type {
+  FinanceAccountType,
+  FinanceInstitutionType,
+} from "@/src/modules/finance/shared/constants/catalog"
+import { accountNumberPolicy } from "@/src/modules/finance/shared/lib/accounts/account-number-policy.ts"
 import type { PayloadResult } from "@/src/modules/finance/shared/lib/catalog/catalog-fields.ts"
 import {
   digitsOnly,
@@ -45,8 +49,11 @@ function accountNumberFields(
     type: FinanceAccountType
     accountNumber?: string
   },
-  isUpdate: boolean,
-  lastFourOnly: boolean
+  options: {
+    isUpdate: boolean
+    lastFourOnly: boolean
+    institutionType?: FinanceInstitutionType | null
+  }
 ): PayloadResult<AccountNumberFields> {
   const accountNumber = digitsOnly(input.accountNumber)
   if (input.type === "CASH") {
@@ -54,18 +61,20 @@ function accountNumberFields(
       ? { ok: false, error: "El efectivo no usa número de cuenta" }
       : { ok: true, body: {} }
   }
+  const policy = accountNumberPolicy({
+    accountType: input.type,
+    institutionType: options.institutionType,
+  })
   if (accountNumber.length === 0) {
-    return isUpdate
-      ? { ok: true, body: {} }
-      : {
-          ok: false,
-          error: "Número de cuenta obligatorio (4 a 34 dígitos)",
-        }
+    if (options.isUpdate || !policy.requiredOnCreate) {
+      return { ok: true, body: {} }
+    }
+    return { ok: false, error: policy.requiredMessage }
   }
   if (accountNumber.length < 4 || accountNumber.length > 34) {
-    return { ok: false, error: "Número de cuenta: 4 a 34 dígitos" }
+    return { ok: false, error: policy.invalidMessage }
   }
-  if (accountNumber.length === 4 && lastFourOnly && !isUpdate) {
+  if (accountNumber.length === 4 && options.lastFourOnly && !options.isUpdate) {
     return { ok: true, body: { accountNumberLast4: accountNumber } }
   }
   return { ok: true, body: { accountNumber } }
@@ -113,7 +122,11 @@ export function buildCreateAccountBody(
     color?: string
     isDefaultForInstitution?: boolean
   },
-  options?: { isUpdate?: boolean; lastFourOnly?: boolean }
+  options?: {
+    isUpdate?: boolean
+    lastFourOnly?: boolean
+    institutionType?: FinanceInstitutionType | null
+  }
 ): PayloadResult<CreateAccountBody> {
   const name = input.name.trim()
   if (!name) {
@@ -126,11 +139,11 @@ export function buildCreateAccountBody(
   }
 
   const isUpdate = options?.isUpdate === true
-  const numbers = accountNumberFields(
-    input,
+  const numbers = accountNumberFields(input, {
     isUpdate,
-    options?.lastFourOnly === true
-  )
+    lastFourOnly: options?.lastFourOnly === true,
+    institutionType: options?.institutionType,
+  })
   if (!numbers.ok) {
     return numbers
   }

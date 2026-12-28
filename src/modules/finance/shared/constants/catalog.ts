@@ -55,7 +55,7 @@ export const FINANCE_INSTITUTION_TYPE_LABEL: Record<
   bank: "Banco",
   credit_union: "Cooperativa",
   digital_wallet: "Billetera digital",
-  broker: "Casa de bolsa",
+  broker: "Fondo o casa de bolsa",
   cash: "Efectivo",
   other: "Otro",
 }
