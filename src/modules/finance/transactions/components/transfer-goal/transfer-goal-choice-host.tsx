@@ -21,23 +21,22 @@ export function TransferGoalChoiceHost() {
   const request = useTransferGoalChoiceStore((state) => state.request)
   const requestId = useTransferGoalChoiceStore((state) => state.requestId)
   const clearChoice = useTransferGoalChoiceStore((state) => state.clearChoice)
-  const sheet = useEventSheet(FINANCE_SHEET_KEYS.transferGoalChoice)
-  const goalsQuery = useSavingsGoals(sheet.open && request !== null)
+  const {
+    open: sheetOpen,
+    openSheet,
+    closeSheet,
+  } = useEventSheet(FINANCE_SHEET_KEYS.transferGoalChoice)
+  const goalsQuery = useSavingsGoals(sheetOpen && request !== null)
   const addAllocation = useCreateSavingsGoalContribution()
-  const openSheetRef = useRef(sheet.openSheet)
   const openedRequestRef = useRef(0)
-
-  useEffect(() => {
-    openSheetRef.current = sheet.openSheet
-  }, [sheet.openSheet])
 
   useEffect(() => {
     if (!request || requestId === 0 || openedRequestRef.current === requestId) {
       return
     }
     openedRequestRef.current = requestId
-    openSheetRef.current()
-  }, [request, requestId])
+    openSheet()
+  }, [request, requestId, openSheet])
 
   useEffect(() => {
     return () => {
@@ -53,10 +52,10 @@ export function TransferGoalChoiceHost() {
 
   function onOpenChange(open: boolean) {
     if (open) {
-      sheet.openSheet()
+      openSheet()
       return
     }
-    sheet.closeSheet()
+    closeSheet()
   }
 
   function selectGoal(goalId: string) {
@@ -75,7 +74,7 @@ export function TransferGoalChoiceHost() {
       { goalId, body: allocation.body },
       {
         onSuccess: () => {
-          sheet.closeSheet()
+          closeSheet()
         },
         onError: (error) => {
           appToast.error({ text1: financeErrorMessage(error) })
@@ -86,11 +85,11 @@ export function TransferGoalChoiceHost() {
 
   return (
     <TransferGoalChoiceSheet
-      open={sheet.open}
+      open={sheetOpen}
       onOpenChange={onOpenChange}
       goals={goals}
       display={request.display}
-      pending={sheet.open && goalsQuery.isPending}
+      pending={sheetOpen && goalsQuery.isPending}
       onSelect={selectGoal}
     />
   )

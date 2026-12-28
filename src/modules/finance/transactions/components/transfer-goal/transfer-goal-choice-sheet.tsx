@@ -30,9 +30,12 @@ export function TransferGoalChoiceSheet({
     goals,
     display,
     onSelect: (body) => {
-      if (body.kind === "SAVINGS_CONTRIBUTION") {
-        onSelect(body.goalId)
+      if (body.kind !== "SAVINGS_CONTRIBUTION") {
+        throw new Error(
+          `Tipo de vínculo inesperado para una meta: ${body.kind}`
+        )
       }
+      onSelect(body.goalId)
     },
   }
 
