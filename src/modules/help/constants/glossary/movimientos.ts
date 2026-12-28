@@ -6,7 +6,7 @@ export const MOVIMIENTOS_TERMS: readonly HelpTerm[] = [
     term: "Movimiento",
     category: "movimientos",
     definition:
-      "Cada gasto, ingreso, transferencia o ajuste que cambia un [[saldo|saldo]]. Tiene fecha, monto, moneda y, si aplica, [[categoría|categoria]]. Vincularlo a una cuota, un cobro o una meta no crea dinero: solo registra su efecto en la planificación.",
+      "Cada gasto, ingreso, transferencia o ajuste que cambia un [[saldo|saldo]]. Tiene fecha, monto, moneda y, si aplica, [[categoría|categoria]]. No crea dinero: enlaza el movimiento a la planificación. Vincularlo a una cuota, un cobro o una meta solo registra su efecto.",
     aliases: ["transacción", "transaction"],
     related: ["transferencia", "ajuste-de-saldo", "estado-de-movimiento"],
   },

@@ -19,7 +19,7 @@ import {
 import { MovementTypeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-type-mark"
 import { transactionStatusMark } from "@/src/modules/finance/transactions/components/transaction-form/transaction-status-mark"
 import {
-  transactionDetailToneToken,
+  transactionDetailCardTone,
   transactionTypeLabel,
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Badge } from "@/src/shared/components/ui/badge"
@@ -170,7 +170,7 @@ export function TransactionDetailHeader({
   const amount = headerAmount(tx)
   const title = movementTitle(tx, isTransfer)
   const typeLabel = transactionTypeLabel(tx.type)
-  const toneToken = transactionDetailToneToken(tx)
+  const toneToken = transactionDetailCardTone(tx, categories)
   const statusMark = transactionStatusMark(tx.status)
   const StatusIcon = statusMark.icon
 

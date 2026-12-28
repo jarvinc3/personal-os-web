@@ -99,6 +99,15 @@ describe("TransactionDetailHeader", () => {
     assert.doesNotMatch(html, /Súper/)
   })
 
+  it("pinta el fondo de la card con el color de la categoría asignada", () => {
+    const html = renderHeader({ ...transaction, categoryId: category.id }, [
+      category,
+    ])
+
+    assert.match(html, /#16A34A/)
+    assert.doesNotMatch(html, /var\(--destructive\)/)
+  })
+
   it("un pago de tarjeta muestra la ruta, el tipo, el fondo azul y conserva Monto", () => {
     const html = renderHeader({
       ...transaction,

@@ -1,6 +1,6 @@
 "use client"
 
-import type { LucideIcon } from "lucide-react"
+import { Fragment, type LucideIcon } from "react"
 
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -18,6 +18,7 @@ import {
   ItemDescription,
   ItemGroup,
   ItemMedia,
+  ItemSeparator,
   ItemTitle,
 } from "@/src/shared/components/ui/item"
 import { cn } from "@/src/shared/lib/utils"
@@ -63,50 +64,54 @@ export function RecordOptionsSheet({
       <DrawerContent>
         <SheetHeader title={title} description={description} />
         <SheetBody>
-          {groups.map((group) => (
-            <ItemGroup key={group.key}>
-              {group.options.map((option, index) => {
-                const OptionIcon = option.icon
-                return (
-                  <Item
-                    key={option.id}
-                    variant={option.disabled ? "plain" : "default"}
-                    className={cn(
-                      "px-3",
-                      option.disabled &&
-                        index !== group.options.length - 1 &&
-                        "border-b border-border/60",
-                      group.destructive && "text-destructive",
-                      option.disabled && "opacity-50"
-                    )}
-                    aria-disabled={option.disabled || undefined}
-                    render={
-                      option.disabled ? undefined : (
-                        <button type="button" onClick={option.onPress} />
-                      )
-                    }
-                  >
-                    <ItemMedia variant="icon">
-                      <OptionIcon />
-                    </ItemMedia>
-                    <ItemContent>
-                      <ItemTitle>{option.title}</ItemTitle>
-                      <ItemDescription className="truncate text-xs">
-                        {option.description}
-                      </ItemDescription>
-                    </ItemContent>
-                    {!option.disabled && option.showChevron ? (
-                      <ItemActions>
-                        <ChevronRightIcon
-                          className="size-4 shrink-0 text-muted-foreground"
-                          aria-hidden="true"
-                        />
-                      </ItemActions>
-                    ) : null}
-                  </Item>
-                )
-              })}
-            </ItemGroup>
+          {groups.map((group, groupIndex) => (
+            <Fragment key={group.key}>
+              {groupIndex > 0 ? <ItemSeparator /> : null}
+              <ItemGroup>
+                {group.options.map((option, index) => {
+                  const OptionIcon = option.icon
+                  return (
+                    <Item
+                      key={option.id}
+                      variant={option.disabled ? "plain" : "default"}
+                      className={cn(
+                        "px-3",
+                        option.disabled &&
+                          index !== group.options.length - 1 &&
+                          "border-b border-border/60",
+                        group.destructive &&
+                          "border-destructive text-destructive",
+                        option.disabled && "opacity-50"
+                      )}
+                      aria-disabled={option.disabled || undefined}
+                      render={
+                        option.disabled ? undefined : (
+                          <button type="button" onClick={option.onPress} />
+                        )
+                      }
+                    >
+                      <ItemMedia variant="icon">
+                        <OptionIcon />
+                      </ItemMedia>
+                      <ItemContent>
+                        <ItemTitle>{option.title}</ItemTitle>
+                        <ItemDescription className="truncate text-xs">
+                          {option.description}
+                        </ItemDescription>
+                      </ItemContent>
+                      {!option.disabled && option.showChevron ? (
+                        <ItemActions>
+                          <ChevronRightIcon
+                            className="size-4 shrink-0 text-muted-foreground"
+                            aria-hidden="true"
+                          />
+                        </ItemActions>
+                      ) : null}
+                    </Item>
+                  )
+                })}
+              </ItemGroup>
+            </Fragment>
           ))}
         </SheetBody>
         <DrawerFooter className={SHEET_FOOTER_CLASS}>

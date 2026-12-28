@@ -14,7 +14,13 @@ import type {
 } from "@/src/modules/finance/shared/types/entities.types"
 import type { TransactionProduct } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
-import { ArrowLeftRightIcon, ReceiptIcon } from "lucide-react"
+import {
+  ArrowLeftRightIcon,
+  CalendarIcon,
+  FileTextIcon,
+  NotebookPenIcon,
+  ReceiptIcon,
+} from "lucide-react"
 
 type TransactionSummaryFactsProps = {
   transaction: FinanceTransaction
@@ -66,17 +72,17 @@ export function TransactionSummaryFacts({
           />
         )}
 
-        <DetailField label="Fecha" variant="boxed">
+        <DetailField label="Fecha" variant="boxed" icon={CalendarIcon}>
           <span className="text-sm">
             {formatTransactionDate(transaction.transactionDate, display.locale)}
           </span>
         </DetailField>
 
-        <DetailField label="Descripción" variant="boxed">
+        <DetailField label="Descripción" variant="boxed" icon={FileTextIcon}>
           <p className="text-sm break-words whitespace-normal">{description}</p>
         </DetailField>
 
-        <DetailField label="Notas" variant="boxed">
+        <DetailField label="Notas" variant="boxed" icon={NotebookPenIcon}>
           <p className="text-sm break-words whitespace-normal">{notes}</p>
         </DetailField>
       </div>

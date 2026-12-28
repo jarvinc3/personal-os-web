@@ -9,4 +9,4 @@ export const FLOATING_SHEET_CONTENT_CLASS =
   "mx-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-xl border data-[swipe-direction=down]:bottom-4 data-[swipe-direction=down]:rounded-xl"
 
 export const SHEET_FOOTER_CLASS =
-  "mt-4 flex w-full flex-row items-center justify-end gap-2 pt-4"
+  "flex w-full flex-row items-center justify-end gap-2"

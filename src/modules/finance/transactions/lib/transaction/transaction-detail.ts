@@ -6,6 +6,7 @@ import { FINANCE_TRANSACTION_TYPE_LABEL } from "@/src/modules/finance/shared/typ
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceCategory,
   FinanceTransaction,
   FinanceTransactionType,
 } from "@/src/modules/finance/shared/types/entities.types"
@@ -52,6 +53,43 @@ export function transactionDetailToneToken(
     TRANSACTION_DETAIL_TONE_TOKEN[transaction.type] ??
     TRANSACTION_DETAIL_FALLBACK_TOKEN
   )
+}
+
+function assignedCategoryColor(
+  transaction: Pick<FinanceTransaction, "categoryId">,
+  categories: readonly FinanceCategory[]
+): string | undefined {
+  if (!transaction.categoryId) {
+    return undefined
+  }
+  const category = categories.find((item) => item.id === transaction.categoryId)
+  if (!category) {
+    return undefined
+  }
+  const parent = category.parentId
+    ? categories.find((item) => item.id === category.parentId)
+    : undefined
+  return category.color?.trim() || parent?.color?.trim() || undefined
+}
+
+/**
+ * Fondo de la card principal del detalle: el color de la categoría asignada.
+ * Sin categoría, o en una transferencia, cae al tono del tipo de movimiento.
+ */
+export function transactionDetailCardTone(
+  transaction: Pick<
+    FinanceTransaction,
+    "type" | "categoryId" | "transferGroupId"
+  >,
+  categories: readonly FinanceCategory[]
+): string {
+  if (!isTransferTransaction(transaction)) {
+    const categoryColor = assignedCategoryColor(transaction, categories)
+    if (categoryColor) {
+      return categoryColor
+    }
+  }
+  return transactionDetailToneToken(transaction)
 }
 
 export function transactionTypeLabel(type: string): string {

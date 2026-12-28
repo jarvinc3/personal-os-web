@@ -108,7 +108,18 @@ describe("TransactionOptionsSheet", () => {
     await dom.waitForScreen(() => {
       assert.ok(findButton("Vincular planificación"))
       assert.ok(findButton("Confirmar"))
-      assert.ok(findButton("Eliminar"))
+      const remove = findButton("Eliminar")
+      assert.ok(remove)
+      assert.match(remove.className, /border-destructive/)
+      assert.match(remove.className, /text-destructive/)
+      assert.ok(
+        document.querySelector('[data-slot="item-separator"]'),
+        "falta el separador antes de Eliminar"
+      )
+      const footer = document.querySelector('[data-slot="drawer-footer"]')
+      assert.ok(footer, "falta el pie de la hoja")
+      assert.match(footer.className, /border-t/)
+      assert.match(footer.className, /pt-3/)
     })
     findButton("Vincular planificación")?.click()
 

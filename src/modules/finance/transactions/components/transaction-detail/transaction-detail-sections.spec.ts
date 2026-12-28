@@ -11,9 +11,11 @@ import type {
   FinanceCard,
   FinanceCategory,
   FinanceMerchant,
+  FinanceSavingsGoal,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionDetailSections } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-sections"
+import type { TransactionLinkedPlanning } from "@/src/modules/finance/transactions/hooks/use-transaction-detail"
 
 const display: FinanceMoneyDisplay = {
   currency: "DOP",
@@ -94,6 +96,29 @@ const merchant: FinanceMerchant = {
   monthMovements: 2,
 }
 
+const goal: FinanceSavingsGoal = {
+  id: "goal-1",
+  name: "Viaje",
+  description: null,
+  targetAmount: "1000.00",
+  currentAmount: "250.00",
+  currency: "DOP",
+  targetDate: null,
+  accountId: null,
+  mode: "EARMARK",
+  spendReducesProgress: false,
+  isCompleted: false,
+  completedAt: null,
+}
+
+const linkedGoal: TransactionLinkedPlanning = {
+  pending: false,
+  goal,
+  receivable: null,
+  loan: null,
+  institution: null,
+}
+
 function transaction(
   overrides: Partial<FinanceTransaction> = {}
 ): FinanceTransaction {
@@ -143,6 +168,7 @@ function renderSections(overrides: SectionsOverrides = {}): string {
     account: null,
     card: null,
     merchant: null,
+    linkedPlanning: null,
     unlinking: false,
     merging: false,
     markingNotDuplicate: false,
@@ -261,7 +287,7 @@ describe("TransactionDetailSections", () => {
     assert.doesNotMatch(html, /href="\/finance\//)
   })
 
-  it("ordena Comercio/Origen antes que Categoría y deja la planificación como botón al final, fuera de las secciones", () => {
+  it("ordena Comercio/Origen antes que Categoría y deja la planificación al final, fuera de las secciones", () => {
     const html = renderSections({
       transaction: transaction({
         cardId: card.id,
@@ -273,14 +299,15 @@ describe("TransactionDetailSections", () => {
         aiMetadata: { sourceEmailMessageId: "message-456" },
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
-          targetId: "goal-1",
-          label: "Meta viaje",
+          targetId: "alloc-1",
+          label: "Meta: Viaje",
         },
       }),
       card,
       cards: [card],
       categories: [category],
       merchant,
+      linkedPlanning: linkedGoal,
     })
 
     const labels = [
@@ -302,15 +329,16 @@ describe("TransactionDetailSections", () => {
     assert.match(html, /Súper Ejemplo/)
     assert.match(html, /href="\/finance\/merchants\/mer-1"/)
     assert.match(html, /data-slot="item"/)
-    assert.doesNotMatch(html, />Planificación</)
+    assert.match(html, />Planificación</)
     assert.doesNotMatch(html, /h-7 rounded-full/)
     assert.match(html, /Notas guardadas/)
     assert.match(html, /Compra de la semana/)
-    assert.match(html, /aria-label="Quitar vínculo de Meta viaje"/)
-    assert.match(html, /title="Quitar vínculo de Meta viaje"/)
+    assert.match(html, /Viaje/)
+    assert.match(html, /href="\/finance\/savings-goals\/goal-1"/)
     assert.match(html, /Quitar vínculo/)
-    assert.ok(html.indexOf("Quitar vínculo") > html.indexOf("Trazabilidad"))
-    assert.match(html, /<\/button><\/div>$/)
+    assert.match(html, /aria-label="Quitar vínculo de Meta: Viaje"/)
+    assert.ok(html.indexOf("Quitar vínculo") > html.indexOf("Planificación"))
+    assert.ok(html.indexOf("Planificación") > html.indexOf("Trazabilidad"))
     assert.doesNotMatch(html, /Detalles/)
     assert.doesNotMatch(html, />Tipo</)
     assert.doesNotMatch(html, /En moneda base/)
@@ -331,6 +359,20 @@ describe("TransactionDetailSections", () => {
       assert.match(classes, /bg-muted\/50/)
       assert.match(classes, /p-3/)
     }
+
+    assert.match(html, /lucide-calendar/)
+    assert.match(html, /lucide-file-text/)
+    assert.match(html, /lucide-notebook-pen/)
+  })
+
+  it("pinta el fondo de la card con el color de la categoría asignada", () => {
+    const html = renderSections({
+      transaction: transaction({ categoryId: category.id }),
+      categories: [category],
+    })
+
+    assert.match(html, /#16A34A/)
+    assert.doesNotMatch(html, /var\(--destructive\)/)
   })
 
   it("en un ingreso etiqueta Origen y muestra los textos de respaldo", () => {

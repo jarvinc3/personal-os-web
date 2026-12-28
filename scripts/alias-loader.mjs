@@ -98,7 +98,12 @@ export async function resolve(specifier, context, nextResolve) {
   const nextModule = resolveNextModule(specifier)
 
   if (nextModule) {
-    return { url: pathToFileURL(nextModule).href, shortCircuit: true }
+    // Un `file://` con shortCircuit rompe el default de CJS (`next/dynamic`).
+    // Pedirle a Node el mismo subpath con `.js` conserva el interop.
+    const nextSpecifier = nextModule.endsWith(`${path.sep}index${JS_EXTENSION}`)
+      ? `${specifier}/index${JS_EXTENSION}`
+      : `${specifier}${JS_EXTENSION}`
+    return nextResolve(nextSpecifier, context)
   }
 
   if (RELATIVE_PREFIXES.some((prefix) => specifier.startsWith(prefix))) {

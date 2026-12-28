@@ -3,11 +3,10 @@
 import { MoreVerticalIcon } from "lucide-react"
 import { useMemo } from "react"
 
-import { isTransferTransaction } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
 import {
   transactionDetailAccentColor,
-  transferOperationLabel,
+  transactionTypeLabel,
 } from "@/src/modules/finance/transactions/lib/transaction/transaction-detail"
 import { Button } from "@/src/shared/components/ui/button"
 import { APP_ROUTES } from "@/src/shared/constants/app-routes"
@@ -42,10 +41,9 @@ export function useTransactionDetailHeader({
   )
 
   const handleBack = useBackTo(APP_ROUTES.app.financeTransactions)
-  const title =
-    transaction && isTransferTransaction(transaction)
-      ? transferOperationLabel(transaction)
-      : "Movimiento"
+  const title = transaction
+    ? transactionTypeLabel(transaction.type)
+    : "Movimiento"
   const accentColor = transaction
     ? transactionDetailAccentColor(transaction)
     : ACCENT_FALLBACK_COLOR

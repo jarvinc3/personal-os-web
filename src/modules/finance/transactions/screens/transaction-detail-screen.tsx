@@ -53,14 +53,13 @@ function TransactionDetailScreenBody({
     account,
     card,
     merchant,
+    linkedPlanning,
   } = useTransactionDetail(transactionId)
   const { open: openOptionsSheet, setOpen: setOpenOptionsSheet } =
     useSheetParam(FINANCE_SHEET_KEYS.transactionOptions, {
       clearOnOpen: [TAB_QUERY_KEY],
     })
-  const { open: linkOpen, setOpen: setLinkOpen } = useSheetParam(
-    FINANCE_SHEET_KEYS.linkTransaction
-  )
+  const linkSheet = useSheetParam(FINANCE_SHEET_KEYS.linkTransaction)
   const [openDialog, setOpenDialog] = useState<TransactionDialogName | null>(
     null
   )
@@ -112,10 +111,11 @@ function TransactionDetailScreenBody({
         account={account}
         card={card}
         merchant={merchant}
+        linkedPlanning={linkedPlanning}
         unlinking={resolutionActions.pending.unlinking}
         merging={resolutionActions.pending.merging}
         markingNotDuplicate={resolutionActions.pending.markingNotDuplicate}
-        onOpenLink={() => setLinkOpen(true)}
+        onOpenLink={() => linkSheet.setOpen(true)}
         onOpenUnlink={() => setOpenDialog("unlink")}
         onOpenMerge={() => setOpenDialog("merge")}
         onMarkNotDuplicate={() => void resolutionActions.onNotDuplicate()}
@@ -135,7 +135,7 @@ function TransactionDetailScreenBody({
             router.push(href)
           }
         }}
-        onOpenLink={() => setLinkOpen(true)}
+        onOpenLink={() => linkSheet.setOpen(true)}
         onOpenUnlink={() => setOpenDialog("unlink")}
         onAskConfirmation={setOpenDialog}
       />
@@ -150,8 +150,8 @@ function TransactionDetailScreenBody({
       />
 
       <LinkTransactionSheet
-        open={linkOpen}
-        onOpenChange={setLinkOpen}
+        open={linkSheet.open}
+        onOpenChange={linkSheet.setOpen}
         transactionId={tx.id}
         display={display}
         onLinked={() => void detailQuery.refetch()}

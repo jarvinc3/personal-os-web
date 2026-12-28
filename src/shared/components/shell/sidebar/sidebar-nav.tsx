@@ -157,8 +157,6 @@ function SidebarNavCollapsibleItem({
             render={
               <SidebarMenuButton
                 isActive={isUnderRoot}
-                size="default"
-                className="h-9"
                 aria-label={item.title}
               />
             }
@@ -201,8 +199,6 @@ function SidebarNavCollapsibleItem({
       <Collapsible open={isOpen} onOpenChange={setIsOpen}>
         <SidebarMenuButton
           isActive={isUnderRoot}
-          size="default"
-          className="h-9"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((open) => !open)}
         >
@@ -222,6 +218,8 @@ function SidebarNavCollapsibleItem({
             {sections.map((section) => (
               <SidebarMenuSubItem key={section.href}>
                 <SidebarMenuSubButton
+                  className="h-9"
+                  size="lg"
                   render={
                     <Link
                       href={section.href}

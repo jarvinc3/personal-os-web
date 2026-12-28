@@ -238,6 +238,10 @@ describe("TransactionDetailScreen", () => {
       assert.match(dom.container.textContent ?? "", /Notas/)
       assert.match(dom.container.textContent ?? "", /Sin notas/)
       assert.equal(
+        document.querySelector('[data-test="page-title"]')?.textContent,
+        "Gasto"
+      )
+      assert.equal(
         document.querySelector('[data-test="page-accent"]')?.textContent,
         "#b91c1c"
       )
@@ -264,6 +268,10 @@ describe("TransactionDetailScreen", () => {
     await dom.waitForScreen(() => {
       assert.match(dom.container.textContent ?? "", /Ingreso/)
       assert.match(dom.container.textContent ?? "", /Origen/)
+      assert.equal(
+        document.querySelector('[data-test="page-title"]')?.textContent,
+        "Ingreso"
+      )
       assert.equal(
         document.querySelector('[data-test="page-accent"]')?.textContent,
         "#15803d"

@@ -7,9 +7,12 @@ import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money
 import type {
   FinanceCategory,
   FinanceMerchant,
+  FinanceReceivable,
+  FinanceSavingsGoal,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 import { TransactionPlanningField } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-detail-links"
+import type { TransactionLinkedPlanning } from "@/src/modules/finance/transactions/hooks/use-transaction-detail"
 import { installTestDom } from "@/src/shared/lib/fixtures/test-dom"
 
 type DetailsModule =
@@ -239,6 +242,48 @@ describe("TransactionDetailsFacts", () => {
   })
 })
 
+const goal: FinanceSavingsGoal = {
+  id: "goal-1",
+  name: "Viaje",
+  description: null,
+  targetAmount: "1000.00",
+  currentAmount: "250.00",
+  currency: "DOP",
+  targetDate: null,
+  accountId: null,
+  mode: "EARMARK",
+  spendReducesProgress: false,
+  isCompleted: false,
+  completedAt: null,
+}
+
+const receivable: FinanceReceivable = {
+  id: "rec-1",
+  debtorName: "Keury Collado",
+  description: null,
+  amount: "10000.00",
+  paidAmount: "5000.00",
+  creditBalance: "0",
+  writtenOffAmount: "0",
+  writtenOffAt: null,
+  currency: "DOP",
+  dueDate: null,
+  status: "PARTIAL",
+}
+
+function linkedPlanning(
+  overrides: Partial<TransactionLinkedPlanning> = {}
+): TransactionLinkedPlanning {
+  return {
+    pending: false,
+    goal: null,
+    receivable: null,
+    loan: null,
+    institution: null,
+    ...overrides,
+  }
+}
+
 type PlanningProps = Parameters<typeof TransactionPlanningField>[0]
 
 async function renderPlanning(
@@ -247,6 +292,8 @@ async function renderPlanning(
   await dom.render(
     createElement(TransactionPlanningField, {
       transaction: transaction(),
+      display,
+      linkedPlanning: null,
       unlinking: false,
       onOpenLink: () => {},
       onOpenUnlink: () => {},
@@ -275,35 +322,57 @@ describe("TransactionPlanningField", () => {
     assert.equal(linked, 1)
   })
 
-  it("con vínculo muestra solo el botón para quitarlo y nombra la etiqueta", async () => {
-    let unlinked = 0
+  it("con vínculo muestra la sección Planificación y la card de la meta", async () => {
     const container = await renderPlanning({
       transaction: transaction({
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
-          targetId: "goal-1",
-          label: "Meta viaje",
+          targetId: "alloc-1",
+          label: "Meta: Viaje",
         },
       }),
+      linkedPlanning: linkedPlanning({ goal }),
+    })
+
+    assert.match(container.textContent ?? "", /Planificación/)
+    assert.match(container.textContent ?? "", /Viaje/)
+    assert.ok(
+      container.querySelector('a[href="/finance/savings-goals/goal-1"]')
+    )
+    const unlink = [...container.querySelectorAll("button")].find((button) =>
+      /Quitar vínculo/.test(button.textContent ?? "")
+    )
+    assert.ok(unlink)
+    assert.match(unlink.getAttribute("aria-label") ?? "", /Meta: Viaje/)
+    assert.doesNotMatch(
+      container.textContent ?? "",
+      /Vincular a cuota, cobro o meta/
+    )
+  })
+
+  it("con vínculo el botón de la sección abre la confirmación para quitarlo", async () => {
+    let opened = 0
+    const container = await renderPlanning({
+      transaction: transaction({
+        planningLink: {
+          kind: "RECEIVABLE_PAYMENT",
+          targetId: "pay-1",
+          label: "Cobro: Keury Collado",
+        },
+      }),
+      linkedPlanning: linkedPlanning({ receivable }),
       onOpenUnlink: () => {
-        unlinked += 1
+        opened += 1
       },
     })
-    const button = container.querySelector("button")
+    const unlink = [...container.querySelectorAll("button")].find((button) =>
+      /Quitar vínculo/.test(button.textContent ?? "")
+    )
 
-    assert.ok(button)
-    assert.match(button.textContent ?? "", /Quitar vínculo/)
-    assert.ok(button.querySelector(".lucide-unlink"))
-    assert.match(button.className, /\bw-full\b/)
-    assert.match(button.className, /sm:w-fit/)
-    assert.match(button.className, /\bh-10\b/)
-    assert.doesNotMatch(button.className, /\bh-7\b/)
-    assert.match(button.getAttribute("aria-label") ?? "", /Meta viaje/)
-    assert.match(button.getAttribute("title") ?? "", /Meta viaje/)
-    assert.doesNotMatch(container.textContent ?? "", /Planificación/)
-    assert.equal(container.querySelector('[data-slot="card"]'), null)
-    button.click()
-    assert.equal(unlinked, 1)
+    assert.ok(unlink)
+    assert.ok(unlink.querySelector(".lucide-unlink"))
+    unlink.click()
+    assert.equal(opened, 1)
   })
 
   it("deshabilita Quitar vínculo mientras se está quitando", async () => {
@@ -311,15 +380,74 @@ describe("TransactionPlanningField", () => {
       transaction: transaction({
         planningLink: {
           kind: "SAVINGS_CONTRIBUTION",
-          targetId: "goal-1",
-          label: "Meta viaje",
+          targetId: "alloc-1",
+          label: "Meta: Viaje",
         },
       }),
+      linkedPlanning: linkedPlanning({ goal }),
       unlinking: true,
     })
-    const button = container.querySelector("button")
+    const unlink = [...container.querySelectorAll("button")].find((button) =>
+      /Quitar vínculo/.test(button.textContent ?? "")
+    )
 
-    assert.ok(button)
-    assert.equal(button.disabled, true)
+    assert.ok(unlink)
+    assert.equal(unlink.disabled, true)
+  })
+
+  it("con vínculo a un cobro muestra la card del deudor", async () => {
+    const container = await renderPlanning({
+      transaction: transaction({
+        type: "CREDIT",
+        planningLink: {
+          kind: "RECEIVABLE_PAYMENT",
+          targetId: "pay-1",
+          label: "Cobro: Keury Collado",
+        },
+      }),
+      linkedPlanning: linkedPlanning({ receivable }),
+    })
+
+    assert.match(container.textContent ?? "", /Planificación/)
+    assert.match(container.textContent ?? "", /Keury Collado/)
+    assert.ok(container.querySelector('a[href="/finance/receivables/rec-1"]'))
+    assert.match(container.textContent ?? "", /Quitar vínculo/)
+  })
+
+  it("mientras resuelve el vínculo muestra el esqueleto de la card", async () => {
+    const container = await renderPlanning({
+      transaction: transaction({
+        planningLink: {
+          kind: "SAVINGS_CONTRIBUTION",
+          targetId: "alloc-1",
+          label: "Meta: Viaje",
+        },
+      }),
+      linkedPlanning: linkedPlanning({ pending: true }),
+    })
+
+    assert.match(container.textContent ?? "", /Planificación/)
+    assert.ok(container.querySelector('[data-slot="skeleton"]'))
+    assert.equal(
+      container.querySelector('a[href="/finance/savings-goals/goal-1"]'),
+      null
+    )
+  })
+
+  it("si no encuentra la entidad vinculada muestra la etiqueta del vínculo", async () => {
+    const container = await renderPlanning({
+      transaction: transaction({
+        planningLink: {
+          kind: "RECEIVABLE_PAYMENT",
+          targetId: "pay-1",
+          label: "Cobro: Keury Collado",
+        },
+      }),
+      linkedPlanning: linkedPlanning(),
+    })
+
+    assert.match(container.textContent ?? "", /Planificación/)
+    assert.match(container.textContent ?? "", /Cobro: Keury Collado/)
+    assert.equal(container.querySelector("a[href^='/finance/']"), null)
   })
 })

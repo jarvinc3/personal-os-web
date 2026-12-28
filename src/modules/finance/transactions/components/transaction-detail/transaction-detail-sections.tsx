@@ -18,6 +18,7 @@ import type {
   FinanceMerchant,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
+import type { TransactionLinkedPlanning } from "@/src/modules/finance/transactions/hooks/use-transaction-detail"
 
 type TransactionDetailSectionsProps = {
   transaction: FinanceTransaction
@@ -28,6 +29,7 @@ type TransactionDetailSectionsProps = {
   account: FinanceAccount | null
   card: FinanceCard | null
   merchant: FinanceMerchant | null
+  linkedPlanning: TransactionLinkedPlanning | null
   unlinking: boolean
   merging: boolean
   markingNotDuplicate: boolean
@@ -47,6 +49,7 @@ export function TransactionDetailSections({
   account,
   card,
   merchant,
+  linkedPlanning,
   unlinking,
   merging,
   markingNotDuplicate,
@@ -100,6 +103,8 @@ export function TransactionDetailSections({
       {isTransferTransaction(transaction) ? null : (
         <TransactionPlanningField
           transaction={transaction}
+          display={display}
+          linkedPlanning={linkedPlanning}
           unlinking={unlinking}
           onOpenLink={onOpenLink}
           onOpenUnlink={onOpenUnlink}

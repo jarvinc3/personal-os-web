@@ -34,6 +34,15 @@ function drawerBody(): ReturnType<typeof createElement> {
   )
 }
 
+function drawerBodyWithFooter(): ReturnType<typeof createElement> {
+  return createElement(
+    "div",
+    null,
+    drawerBody(),
+    createElement(drawer.DrawerFooter, null, "Cancelar")
+  )
+}
+
 function popup(): HTMLElement | null {
   return window.document.querySelector<HTMLElement>(
     '[data-slot="drawer-popup"]'
@@ -117,6 +126,24 @@ describe("Drawer", () => {
 
     assert.equal(popup()?.hasAttribute("data-snap-points"), false)
     assert.equal(overlay()?.hasAttribute("data-snap-points"), false)
+  })
+
+  it("separa el pie con un borde y un padding superior corto", async () => {
+    await dom.render(
+      createElement(
+        drawer.Drawer,
+        { open: true, onOpenChange: () => {} },
+        createElement(drawer.DrawerContent, null, drawerBodyWithFooter())
+      )
+    )
+    await dom.waitForScreen(() => {
+      assert.ok(popup(), "el panel de la hoja no montó")
+    })
+
+    const footer = window.document.querySelector('[data-slot="drawer-footer"]')
+    assert.ok(footer, "falta el pie de la hoja")
+    assert.match(footer.className, /border-t/)
+    assert.match(footer.className, /pt-3/)
   })
 
   it("pinta el asa de arrastre solo cuando la pantalla la pide", async () => {

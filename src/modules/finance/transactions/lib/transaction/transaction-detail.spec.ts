@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import type {
   FinanceAccount,
   FinanceCard,
+  FinanceCategory,
   FinanceTransaction,
 } from "@/src/modules/finance/shared/types/entities.types"
 
@@ -12,6 +13,7 @@ import {
   canUnlockConfirmedTransaction,
   transactionDetailAccentColor,
   transactionDetailActions,
+  transactionDetailCardTone,
   transactionDetailToneToken,
   transactionEditHref,
   transactionProduct,
@@ -108,6 +110,67 @@ describe("transaction detail colors", () => {
         transaction({ type: "UNKNOWN" as FinanceTransaction["type"] })
       ),
       "var(--muted-foreground)"
+    )
+  })
+})
+
+const category: FinanceCategory = {
+  id: "cat-1",
+  name: "Súper",
+  icon: "🛒",
+  color: "#16A34A",
+  parentId: null,
+  isSystem: false,
+  type: "EXPENSE",
+  createdAt: "2026-10-01T00:00:00.000Z",
+}
+
+const subcategory: FinanceCategory = {
+  ...category,
+  id: "cat-child",
+  name: "Frutas",
+  color: null,
+  parentId: category.id,
+}
+
+describe("transactionDetailCardTone", () => {
+  it("usa el color de la categoría asignada", () => {
+    assert.equal(
+      transactionDetailCardTone(transaction({ categoryId: category.id }), [
+        category,
+      ]),
+      "#16A34A"
+    )
+  })
+
+  it("hereda el color del padre cuando la subcategoría no tiene color", () => {
+    assert.equal(
+      transactionDetailCardTone(transaction({ categoryId: subcategory.id }), [
+        category,
+        subcategory,
+      ]),
+      "#16A34A"
+    )
+  })
+
+  it("sin categoría cae al tono del tipo de movimiento", () => {
+    assert.equal(
+      transactionDetailCardTone(transaction({ type: "DEBIT" }), [category]),
+      "var(--destructive)"
+    )
+  })
+
+  it("una transferencia conserva el tono del tipo aunque tenga categoría", () => {
+    assert.equal(
+      transactionDetailCardTone(
+        transaction({
+          type: "TRANSFER",
+          transferGroupId: "tg-1",
+          categoryId: category.id,
+        }),
+        [category]
+      ),
+      "var(--info)"
     )
   })
 })

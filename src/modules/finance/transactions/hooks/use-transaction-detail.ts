@@ -7,6 +7,12 @@ import { useMerchant } from "@/src/modules/finance/shared/hooks/accounts/use-mer
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import { useTransaction } from "@/src/modules/finance/shared/hooks/transactions/use-transactions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
+import {
+  useTransactionPlanningLink,
+  type TransactionLinkedPlanning,
+} from "@/src/modules/finance/transactions/hooks/planning/use-transaction-planning-link"
+
+export type { TransactionLinkedPlanning }
 
 export function useTransactionDetail(transactionId: string) {
   const { isEnabled, config, formatLocale } = useFinanceEnabled()
@@ -23,6 +29,7 @@ export function useTransactionDetail(transactionId: string) {
   const cards = useCards(isEnabled).data ?? []
   const categories = useCategories(isEnabled).data ?? []
   const merchant = useMerchant(isEnabled, transaction?.merchantId ?? null).data
+  const linkedPlanning = useTransactionPlanningLink(isEnabled, transaction)
 
   return {
     detailQuery,
@@ -38,5 +45,6 @@ export function useTransactionDetail(transactionId: string) {
       ? (cards.find((item) => item.id === transaction.cardId) ?? null)
       : null,
     merchant: merchant ?? null,
+    linkedPlanning,
   }
 }

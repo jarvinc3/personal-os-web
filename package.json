@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "infisical run --env=local --path=/web -- next dev --turbopack",
     "env:pull": "infisical export --env=local --path=/web > .env",
