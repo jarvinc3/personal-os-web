@@ -5519,6 +5519,7 @@ export type components = {
             debit: components["schemas"]["TransactionResponseDto"];
             credit: components["schemas"]["TransactionResponseDto"];
             suggestGoalId?: string;
+            suggestGoalIds?: string[];
         };
         UpdateTransferDto: {
             fromAccountId?: string;
