@@ -1271,6 +1271,23 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    "/api/finance/institution-catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lista el catálogo global de instituciones financieras */
+        get: operations["InstitutionsController_listInstitutionCatalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/finance/institutions/{id}/logo": {
         parameters: {
             query?: never;
@@ -4911,15 +4928,15 @@ export type components = {
             /** @enum {string} */
             type: "CHECKING" | "SAVINGS" | "CASH" | "INVESTMENT";
             /**
-             * @description Optional full account number for CHECKING, SAVINGS, and INVESTMENT; when supplied it is encrypted at rest.
+             * @description Full account number (4 to 34 digits) encrypted at rest. Optional for INVESTMENT accounts and for accounts in digital_wallet institutions; CHECKING and SAVINGS in other institutions require accountNumber or accountNumberLast4. Send null to clear the stored full number; accountNumberLast4 is kept unless also cleared.
              * @example 001122335678
              */
-            accountNumber?: string;
+            accountNumber?: string | null;
             /**
-             * @description Last four digits for CHECKING, SAVINGS, and INVESTMENT accounts when the full number is unavailable. Must match accountNumber when both are supplied.
+             * @description Last four digits used when the full number is unavailable. Optional for INVESTMENT accounts and for accounts in digital_wallet institutions; CHECKING and SAVINGS in other institutions require accountNumber or accountNumberLast4. Must match accountNumber when both are supplied. Send null on update to clear the account number (also clears the full number).
              * @example 5678
              */
-            accountNumberLast4?: string;
+            accountNumberLast4?: string | null;
             /**
              * @default DOP
              * @example DOP
@@ -4953,15 +4970,15 @@ export type components = {
             /** @enum {string} */
             type?: "CHECKING" | "SAVINGS" | "CASH" | "INVESTMENT";
             /**
-             * @description Optional full account number for CHECKING, SAVINGS, and INVESTMENT; when supplied it is encrypted at rest.
+             * @description Full account number (4 to 34 digits) encrypted at rest. Optional for INVESTMENT accounts and for accounts in digital_wallet institutions; CHECKING and SAVINGS in other institutions require accountNumber or accountNumberLast4. Send null to clear the stored full number; accountNumberLast4 is kept unless also cleared.
              * @example 001122335678
              */
-            accountNumber?: string;
+            accountNumber?: string | null;
             /**
-             * @description Last four digits for CHECKING, SAVINGS, and INVESTMENT accounts when the full number is unavailable. Must match accountNumber when both are supplied.
+             * @description Last four digits used when the full number is unavailable. Optional for INVESTMENT accounts and for accounts in digital_wallet institutions; CHECKING and SAVINGS in other institutions require accountNumber or accountNumberLast4. Must match accountNumber when both are supplied. Send null on update to clear the account number (also clears the full number).
              * @example 5678
              */
-            accountNumberLast4?: string;
+            accountNumberLast4?: string | null;
             /**
              * @default DOP
              * @example DOP
@@ -4999,6 +5016,54 @@ export type components = {
             items: components["schemas"]["InstitutionResponseDto"][];
             nextCursor: string | null;
             hasMore: boolean;
+        };
+        InstitutionCatalogEntryResponseDto: {
+            /** @example banreservas */
+            id: string;
+            /** @example Banco de Reservas de la República Dominicana */
+            name: string;
+            /** @example Banreservas */
+            shortName: string;
+            /**
+             * @description Tipo de institución de la API (bank | credit_union | digital_wallet | broker).
+             * @example bank
+             * @enum {string}
+             */
+            type: "bank" | "credit_union" | "digital_wallet" | "broker";
+            /**
+             * @description Subtipo detallado del catálogo.
+             * @example banco
+             * @enum {string}
+             */
+            subtype: "banco" | "neobanco" | "microfinanza" | "asociacion_ahorro" | "cooperativa" | "fintech" | "billetera_digital" | "broker" | "broker_internacional" | "safi" | "fondo";
+            /** @example DO */
+            country: string;
+            /** @example banreservas.com */
+            domain: string | null;
+            /**
+             * @example [
+             *       "banreservas.com",
+             *       "banreservas.com.do"
+             *     ]
+             */
+            emailDomains: string[];
+            /**
+             * @example [
+             *       "banreservas",
+             *       "banco de reservas"
+             *     ]
+             */
+            matchAliases: string[];
+            /**
+             * @description Si emailDomains también reconoce subdominios. BHD solo acepta bhd.com.do exacto.
+             * @example true
+             */
+            emailSubdomains: boolean;
+            /** @example #C8102E */
+            color: string | null;
+            /** @example SIVAF-006 */
+            simvRegistration: string | null;
+            notes: string | null;
         };
         CreateInstitutionDto: {
             name: string;
@@ -9320,6 +9385,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InstitutionResponseDto"];
+                };
+            };
+        };
+    };
+    InstitutionsController_listInstitutionCatalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstitutionCatalogEntryResponseDto"][];
                 };
             };
         };
