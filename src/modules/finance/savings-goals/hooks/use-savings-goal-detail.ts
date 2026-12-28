@@ -45,9 +45,7 @@ export function useSavingsGoalDetail(goalId: string) {
             ...storedGoal,
             currentAmount: savingsGoalProgressAmount(
               storedGoal,
-              goalAccountBalance === null
-                ? null
-                : { balance: goalAccountBalance }
+              goalAccountBalance
             ),
           }
         : null,

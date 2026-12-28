@@ -8,10 +8,7 @@ import { DestinationTrigger } from "@/src/modules/finance/shared/components/pick
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
 import { FinanceToggleField } from "@/src/modules/finance/shared/components/forms/toggle-field"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
-import type {
-  FinanceSavingsGoal,
-  FinanceSavingsGoalMode,
-} from "@/src/modules/finance/shared/types/entities.types"
+import type { FinanceSavingsGoalMode } from "@/src/modules/finance/shared/types/entities.types"
 import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Button } from "@/src/shared/components/ui/button"
@@ -40,13 +37,13 @@ const MODE_OPTIONS: readonly {
 ]
 
 function modeDescription({
-  goal,
+  isEdit,
   isDedicated,
 }: {
-  goal: FinanceSavingsGoal | null
+  isEdit: boolean
   isDedicated: boolean
 }): string {
-  if (goal) {
+  if (isEdit) {
     return "El modo de una meta no se cambia. Para cambiarlo, elimínala y crea una nueva."
   }
   if (isDedicated) {
@@ -117,7 +114,10 @@ export function SavingsGoalIdentitySection({
         )}
       />
       <FieldDescription className="text-xs">
-        {modeDescription({ goal, isDedicated: state.isDedicated })}
+        {modeDescription({
+          isEdit: state.isEdit,
+          isDedicated: state.isDedicated,
+        })}
       </FieldDescription>
       <Controller
         control={control}

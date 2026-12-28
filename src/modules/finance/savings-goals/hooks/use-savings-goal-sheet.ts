@@ -60,7 +60,7 @@ type SavingsGoalSheetInput = {
   defaultCurrency: string
 }
 
-function useSavingsGoalAccounts({
+function useSavingsGoalAccountSelection({
   open,
   accountsData,
   accountsPending,
@@ -170,7 +170,7 @@ function useSavingsGoalForm({
   const { picker, openPicker, closeHandlerFor } = usePicker<
     "none" | "currency" | "account" | "accountCreate"
   >("none")
-  const { accounts, eligibleAccounts } = useSavingsGoalAccounts({
+  const { accounts, eligibleAccounts } = useSavingsGoalAccountSelection({
     open,
     accountsData: accountsQuery.data,
     accountsPending: accountsQuery.isPending,

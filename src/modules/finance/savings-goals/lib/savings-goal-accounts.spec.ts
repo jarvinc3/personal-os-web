@@ -143,23 +143,20 @@ describe("savingsGoalProgressAmount", () => {
       mode: "DEDICATED",
       currentAmount: "100",
     })
-    assert.equal(
-      savingsGoalProgressAmount(
-        dedicated,
-        account({ id: "acc-1", type: "INVESTMENT", balance: "2500" })
-      ),
-      "2500"
-    )
+    assert.equal(savingsGoalProgressAmount(dedicated, "2500"), "2500")
+  })
+
+  it("usa el monto de la meta cuando no hay saldo de cuenta", () => {
+    const dedicated = goal({
+      id: "dedicated",
+      mode: "DEDICATED",
+      currentAmount: "100",
+    })
+    assert.equal(savingsGoalProgressAmount(dedicated, null), "100")
   })
 
   it("conserva el monto de la meta en EARMARK", () => {
     const earmark = goal({ id: "earmark", currentAmount: "100" })
-    assert.equal(
-      savingsGoalProgressAmount(
-        earmark,
-        account({ id: "acc-1", type: "SAVINGS", balance: "2500" })
-      ),
-      "100"
-    )
+    assert.equal(savingsGoalProgressAmount(earmark, "2500"), "100")
   })
 })

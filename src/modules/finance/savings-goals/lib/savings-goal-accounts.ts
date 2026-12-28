@@ -30,8 +30,9 @@ export function eligibleGoalAccounts(input: {
   )
   const dedicatedAccountIds = new Set(
     otherGoals
-      .filter((goal) => goal.mode === "DEDICATED" && goal.accountId)
-      .map((goal) => goal.accountId as string)
+      .filter((goal) => goal.mode === "DEDICATED")
+      .map((goal) => goal.accountId)
+      .filter((accountId): accountId is string => Boolean(accountId))
   )
   const accountsWithGoals = new Set(
     otherGoals
@@ -58,10 +59,10 @@ export function eligibleGoalAccounts(input: {
 /** El saldo de la cuenta manda en una meta dedicada; en EARMARK manda la meta. */
 export function savingsGoalProgressAmount(
   goal: FinanceSavingsGoal,
-  account?: Pick<FinanceAccount, "balance"> | null
+  accountBalance?: string | null
 ): string {
-  if (goal.mode === "DEDICATED" && account) {
-    return account.balance
+  if (goal.mode === "DEDICATED" && typeof accountBalance === "string") {
+    return accountBalance
   }
   return goal.currentAmount
 }
