@@ -6,7 +6,12 @@ import { Controller } from "react-hook-form"
 import { formatCalendarDate } from "@/src/modules/finance/shared/lib/ledger/form/ledger-form"
 import { DestinationTrigger } from "@/src/modules/finance/shared/components/pickers/destination-trigger"
 import { CATALOG_NONE } from "@/src/modules/finance/shared/constants/catalog"
+import { FinanceToggleField } from "@/src/modules/finance/shared/components/forms/toggle-field"
 import { encodeLedgerTarget } from "@/src/modules/finance/shared/lib/ledger/ledger-payloads"
+import type {
+  FinanceSavingsGoal,
+  FinanceSavingsGoalMode,
+} from "@/src/modules/finance/shared/types/entities.types"
 import type { SavingsGoalSheetState } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
 import { SummarySection } from "@/src/shared/components/data-display/summary"
 import { Button } from "@/src/shared/components/ui/button"
@@ -24,6 +29,30 @@ import {
 
 type SavingsGoalIdentitySectionProps = {
   state: SavingsGoalSheetState
+}
+
+const MODE_OPTIONS: readonly {
+  value: FinanceSavingsGoalMode
+  label: string
+}[] = [
+  { value: "EARMARK", label: "Apartado" },
+  { value: "DEDICATED", label: "Dedicada" },
+]
+
+function modeDescription({
+  goal,
+  isDedicated,
+}: {
+  goal: FinanceSavingsGoal | null
+  isDedicated: boolean
+}): string {
+  if (goal) {
+    return "El modo de una meta no se cambia. Para cambiarlo, elimínala y crea una nueva."
+  }
+  if (isDedicated) {
+    return "La cuenta completa es la meta y su saldo marca el progreso."
+  }
+  return "El dinero apartado sigue en una cuenta compartida."
 }
 
 export function SavingsGoalIdentitySection({
@@ -76,11 +105,27 @@ export function SavingsGoalIdentitySection({
       />
       <Controller
         control={control}
+        name="mode"
+        render={({ field }) => (
+          <FinanceToggleField
+            label="Modo"
+            options={MODE_OPTIONS}
+            value={field.value}
+            onChange={field.onChange}
+            disabled={state.isEdit}
+          />
+        )}
+      />
+      <FieldDescription className="text-xs">
+        {modeDescription({ goal, isDedicated: state.isDedicated })}
+      </FieldDescription>
+      <Controller
+        control={control}
         name="accountId"
         render={({ field }) => (
           <Field className="gap-1">
             <FieldLabel className="text-sm text-muted-foreground">
-              Cuenta de ahorro
+              Cuenta de la meta
             </FieldLabel>
             <DestinationTrigger
               destination={
@@ -88,7 +133,7 @@ export function SavingsGoalIdentitySection({
                   ? encodeLedgerTarget("account", field.value)
                   : CATALOG_NONE
               }
-              accounts={state.activeAccounts}
+              accounts={state.eligibleAccounts}
               cards={[]}
               display={display}
               placeholder="Elige la cuenta"
@@ -101,7 +146,9 @@ export function SavingsGoalIdentitySection({
         )}
       />
       <FieldDescription className="text-xs">
-        Elige la cuenta donde guardas este dinero.
+        {state.isDedicated
+          ? "Solo cuentas de inversión o de ahorros sin otra meta."
+          : "Elige la cuenta donde guardas este dinero."}
       </FieldDescription>
       <Button
         type="button"

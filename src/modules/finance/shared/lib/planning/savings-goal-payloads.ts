@@ -34,9 +34,10 @@ export type CreateSavingsGoalContributionBody = {
 
 function savingsGoalCurrentAmount(
   value: string | undefined,
-  isUpdate: boolean
+  isUpdate: boolean,
+  mode: "EARMARK" | "DEDICATED" | undefined
 ): PayloadResult<number | undefined> {
-  if (isUpdate) {
+  if (isUpdate || mode === "DEDICATED") {
     return { ok: true, body: undefined }
   }
   const currentRaw = optionalTrimmed(value)
@@ -98,7 +99,8 @@ export function buildSavingsGoalBody(
   }
   const current = savingsGoalCurrentAmount(
     input.currentAmount,
-    options?.isUpdate === true
+    options?.isUpdate === true,
+    input.mode
   )
   if (!current.ok) {
     return current

@@ -35,6 +35,7 @@ export function usePlanningRowActions({ sheets }: PlanningRowActionsInput) {
   function goalOptions(goal: FinanceSavingsGoal) {
     return buildSavingsGoalDetailOptions({
       busy: goalActions.deletePending,
+      mode: goal.mode,
       actions: {
         onAddContribution: () => sheets.setOpenContributionSheet(true, goal.id),
         onWithdraw: () => sheets.setOpenWithdrawalSheet(true, goal.id),

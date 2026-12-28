@@ -32,13 +32,18 @@ export function SavingsGoalAccountSummary({
   display,
   money,
 }: SavingsGoalAccountSummaryProps) {
+  const isDedicated = goal.mode === "DEDICATED"
   return (
     <div className="mx-4 mt-3">
       <SummarySection
         title="Cuenta"
         icon={WalletIcon}
-        subtitle="Donde queda apartado el dinero de la meta"
-        right={<GlossaryHelpButton slug="apartado" />}
+        subtitle={
+          isDedicated
+            ? "Cuenta dedicada a esta meta"
+            : "Donde queda apartado el dinero de la meta"
+        }
+        right={isDedicated ? undefined : <GlossaryHelpButton slug="apartado" />}
       >
         {account ? (
           <AccountProductRow
@@ -66,9 +71,13 @@ export function SavingsGoalAccountSummary({
             <PiggyBankIcon />
           </ItemMedia>
           <ItemContent>
-            <ItemTitle>{"Apartado"}</ItemTitle>
+            <ItemTitle>
+              {isDedicated ? "Saldo de la cuenta" : "Apartado"}
+            </ItemTitle>
             <ItemDescription className="truncate text-xs">
-              {"Reservado para la meta; sigue dentro del saldo de la cuenta."}
+              {isDedicated
+                ? "El avance de la meta sigue el saldo de esta cuenta."
+                : "Reservado para la meta; sigue dentro del saldo de la cuenta."}
             </ItemDescription>
           </ItemContent>
           <ItemActions>

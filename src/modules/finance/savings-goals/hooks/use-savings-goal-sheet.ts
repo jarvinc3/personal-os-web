@@ -1,8 +1,13 @@
 "use client"
 
-import { useEffect, useMemo } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm, useWatch } from "react-hook-form"
+import {
+  useForm,
+  useWatch,
+  type UseFormGetValues,
+  type UseFormSetValue,
+} from "react-hook-form"
 
 import { useAccounts } from "@/src/modules/finance/shared/hooks/accounts/use-accounts"
 import { useInstitutions } from "@/src/modules/finance/shared/hooks/accounts/use-institutions"
@@ -10,6 +15,7 @@ import { useDiscardChanges } from "@/src/modules/finance/shared/hooks/forms/use-
 import { useFinanceEnabled } from "@/src/modules/finance/shared/hooks/query/use-finance-enabled"
 import {
   useCreateSavingsGoal,
+  useSavingsGoals,
   useUpdateSavingsGoal,
 } from "@/src/modules/finance/shared/hooks/planning/use-savings-goals"
 import { financeErrorMessage } from "@/src/modules/finance/shared/lib/query/finance-error"
@@ -22,6 +28,7 @@ import type {
   FinanceAccount,
   FinanceSavingsGoal,
 } from "@/src/modules/finance/shared/types/entities.types"
+import { eligibleGoalAccounts } from "@/src/modules/finance/savings-goals/lib/savings-goal-accounts"
 import {
   savingsGoalSchema,
   type SavingsGoalFormValues,
@@ -53,6 +60,74 @@ type SavingsGoalSheetInput = {
   defaultCurrency: string
 }
 
+function useSavingsGoalAccounts({
+  open,
+  accountsData,
+  accountsPending,
+  goalsData,
+  goalsPending,
+  mode,
+  currentGoalId,
+  createdAccounts,
+  getValues,
+  setValue,
+}: {
+  open: boolean
+  accountsData: readonly FinanceAccount[] | undefined
+  accountsPending: boolean
+  goalsData: readonly FinanceSavingsGoal[] | undefined
+  goalsPending: boolean
+  mode: SavingsGoalFormValues["mode"]
+  currentGoalId: string | null
+  createdAccounts: readonly FinanceAccount[]
+  getValues: UseFormGetValues<SavingsGoalFormValues>
+  setValue: UseFormSetValue<SavingsGoalFormValues>
+}) {
+  const accounts = useMemo(() => {
+    const loaded = accountsData ?? []
+    const extra = createdAccounts.filter(
+      (created) => !loaded.some((account) => account.id === created.id)
+    )
+    return [...loaded, ...extra]
+  }, [accountsData, createdAccounts])
+  const eligibleAccounts = useMemo(
+    () =>
+      eligibleGoalAccounts({
+        accounts,
+        goals: goalsData ?? [],
+        mode,
+        currentGoalId,
+      }),
+    [accounts, goalsData, mode, currentGoalId]
+  )
+
+  useEffect(() => {
+    if (!open || accountsPending || goalsPending) {
+      return
+    }
+    const current = getValues("accountId")
+    if (
+      current &&
+      (currentGoalId !== null ||
+        eligibleAccounts.some((account) => account.id === current))
+    ) {
+      return
+    }
+    const first = eligibleAccounts[0]
+    setValue("accountId", first?.id ?? "", { shouldValidate: true })
+  }, [
+    open,
+    accountsPending,
+    goalsPending,
+    currentGoalId,
+    eligibleAccounts,
+    getValues,
+    setValue,
+  ])
+
+  return { accounts, eligibleAccounts }
+}
+
 function useSavingsGoalForm({
   open,
   onOpenChange,
@@ -61,9 +136,8 @@ function useSavingsGoalForm({
 }: SavingsGoalSheetInput) {
   const accountsQuery = useAccounts(open)
   const institutionsQuery = useInstitutions(open)
-  const activeAccounts = (accountsQuery.data ?? []).filter(
-    (account) => account.isActive
-  )
+  const goalsQuery = useSavingsGoals(open)
+  const [createdAccounts, setCreatedAccounts] = useState<FinanceAccount[]>([])
   const {
     control,
     getValues,
@@ -73,6 +147,7 @@ function useSavingsGoalForm({
     trigger,
     formState: { errors, isDirty },
   } = useForm<SavingsGoalFormValues>({
+    mode: "onTouched",
     resolver: zodResolver(savingsGoalSchema),
     defaultValues: toFormValues(goal, defaultCurrency),
   })
@@ -82,6 +157,9 @@ function useSavingsGoalForm({
     onOpenChange,
   })
   const currency = useWatch({ control, name: "currency" })
+  const mode = useWatch({ control, name: "mode" })
+  const accountId = useWatch({ control, name: "accountId" })
+  const currentAmount = useWatch({ control, name: "currentAmount" })
   const { config, formatLocale } = useFinanceEnabled()
   const display = {
     currency: currency || defaultCurrency,
@@ -92,26 +170,39 @@ function useSavingsGoalForm({
   const { picker, openPicker, closeHandlerFor } = usePicker<
     "none" | "currency" | "account" | "accountCreate"
   >("none")
+  const { accounts, eligibleAccounts } = useSavingsGoalAccounts({
+    open,
+    accountsData: accountsQuery.data,
+    accountsPending: accountsQuery.isPending,
+    goalsData: goalsQuery.data,
+    goalsPending: goalsQuery.isPending,
+    mode,
+    currentGoalId: goal?.id ?? null,
+    createdAccounts,
+    getValues,
+    setValue,
+  })
+  const selectedAccount =
+    accounts.find((account) => account.id === accountId) ?? null
+  const isDedicated = mode === "DEDICATED"
+  const progressAmount = isDedicated
+    ? (selectedAccount?.balance ?? goal?.currentAmount ?? "")
+    : currentAmount
 
   useEffect(() => {
-    if (open) {
-      reset(toFormValues(goal, defaultCurrency))
-    }
-  }, [open, goal, defaultCurrency, reset])
-
-  useEffect(() => {
-    if (!open || getValues("accountId")) {
+    if (!open) {
       return
     }
-    const firstAccount = (accountsQuery.data ?? []).find(
-      (account) => account.isActive
-    )
-    if (firstAccount) {
-      setValue("accountId", firstAccount.id, { shouldValidate: true })
-    }
-  }, [open, accountsQuery.data, getValues, setValue])
+    reset(toFormValues(goal, defaultCurrency))
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setCreatedAccounts([])
+  }, [open, goal, defaultCurrency, reset])
 
   function selectCreatedAccount(account: FinanceAccount) {
+    setCreatedAccounts((previous) => [
+      ...previous.filter((item) => item.id !== account.id),
+      account,
+    ])
     setValue("accountId", account.id, { shouldValidate: true })
     closeHandlerFor("accountCreate")(false)
   }
@@ -124,7 +215,12 @@ function useSavingsGoalForm({
     setValue,
     trigger,
     display,
-    activeAccounts,
+    eligibleAccounts,
+    selectedAccount,
+    progressAmount,
+    isDedicated,
+    mode,
+    accountId,
     institutions: institutionsQuery.data ?? [],
     currency,
     picker,
@@ -137,16 +233,20 @@ function useSavingsGoalForm({
   }
 }
 
-function useSavingsGoalSuggestion(
+function useSavingsGoalSuggestion({
+  control,
+  currentAmountOverride,
+}: {
   control: ReturnType<typeof useSavingsGoalForm>["control"]
-) {
+  currentAmountOverride: string | null
+}) {
   const targetAmount = useWatch({ control, name: "targetAmount" })
   const currentAmount = useWatch({ control, name: "currentAmount" })
   const targetDate = useWatch({ control, name: "targetDate" })
 
   return monthlySavingsSuggestion({
     targetAmount,
-    currentAmount,
+    currentAmount: currentAmountOverride ?? currentAmount,
     targetDate,
     now: new Date(),
   })
@@ -196,7 +296,10 @@ function useSavingsGoalSubmit({
 
 export function useSavingsGoalSheet(input: SavingsGoalSheetInput) {
   const form = useSavingsGoalForm(input)
-  const suggestion = useSavingsGoalSuggestion(form.control)
+  const suggestion = useSavingsGoalSuggestion({
+    control: form.control,
+    currentAmountOverride: form.isDedicated ? form.progressAmount : null,
+  })
   const submit = useSavingsGoalSubmit({
     goal: input.goal,
     isEdit: form.isEdit,

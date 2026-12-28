@@ -6,6 +6,7 @@ import {
   FINANCE_ANALYTICS_QUERY_KEY,
   FINANCE_BALANCE_SHEET_QUERY_KEY,
   FINANCE_CARDS_QUERY_KEY,
+  FINANCE_SAVINGS_GOALS_QUERY_KEY,
   FINANCE_TRANSACTIONS_QUERY_KEY,
 } from "@/src/modules/finance/shared/types/api.types"
 import type { FinanceBalanceSheet } from "@/src/modules/finance/shared/types/entities.types"
@@ -28,6 +29,9 @@ export function invalidateFinancePositions(queryClient: QueryClient) {
   void queryClient.invalidateQueries({ queryKey: FINANCE_ANALYTICS_QUERY_KEY })
   void queryClient.invalidateQueries({ queryKey: FINANCE_ACCOUNTS_QUERY_KEY })
   void queryClient.invalidateQueries({ queryKey: FINANCE_CARDS_QUERY_KEY })
+  void queryClient.invalidateQueries({
+    queryKey: FINANCE_SAVINGS_GOALS_QUERY_KEY,
+  })
   void queryClient.invalidateQueries({
     queryKey: FINANCE_TRANSACTIONS_QUERY_KEY,
   })

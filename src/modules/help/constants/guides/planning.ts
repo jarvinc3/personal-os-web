@@ -38,11 +38,11 @@ export const PLANNING_GUIDES: readonly HelpGuide[] = [
     steps: [
       {
         title: "Crea la meta",
-        body: "En Finanzas → Planificación, pestaña Metas, define nombre, monto objetivo, fecha opcional y la cuenta de origen por defecto.",
+        body: "En Finanzas → Planificación, pestaña Metas, define nombre, monto objetivo, fecha opcional y el modo. En una meta dedicada eliges una cuenta de inversión o de ahorros completa y su [[saldo|saldo]] marca el avance; en una meta apartada eliges una cuenta compartida y registras [[aportes|aporte]]. Si no tienes la cuenta, créala desde la misma hoja.",
       },
       {
         title: "Registra un aporte",
-        body: "Cada [[aporte|aporte]] elige la cuenta de origen y crea un [[movimiento|movimiento]]. El saldo de la cuenta baja y la meta sube.",
+        body: "En una meta apartada, cada [[aporte|aporte]] elige la cuenta de origen y crea un [[movimiento|movimiento]]. El saldo de la cuenta baja y la meta sube. En una meta dedicada mueve dinero con una transferencia o un movimiento; eliminar la meta no borra la cuenta ni el dinero.",
       },
       {
         title: "Sigue el progreso",

@@ -12,6 +12,7 @@ import { SavingsGoalIdentitySection } from "@/src/modules/finance/savings-goals/
 import { SavingsGoalOptionalSection } from "@/src/modules/finance/savings-goals/components/savings-goal-optional-section"
 import { SavingsGoalProgressSection } from "@/src/modules/finance/savings-goals/components/savings-goal-progress-section"
 import { useSavingsGoalSheet } from "@/src/modules/finance/savings-goals/hooks/use-savings-goal-sheet"
+import { DEDICATED_GOAL_ACCOUNT_TYPES } from "@/src/modules/finance/savings-goals/lib/savings-goal-accounts"
 import { SheetHelpAction } from "@/src/modules/help"
 import { SheetBody } from "@/src/shared/components/sheets/sheet-body"
 import { SheetHeader } from "@/src/shared/components/sheets/sheet-header"
@@ -97,7 +98,7 @@ export function SavingsGoalSheet({
           open={state.picker === "account"}
           onOpenChange={state.closeHandlerFor("account")}
           institutions={state.institutions}
-          accounts={state.activeAccounts}
+          accounts={state.eligibleAccounts}
           cards={[]}
           display={state.display}
           accountsOnly
@@ -118,7 +119,10 @@ export function SavingsGoalSheet({
           account={null}
           institutions={state.institutions}
           defaultCurrency={state.currency || defaultCurrency}
-          defaultType="SAVINGS"
+          defaultType={state.isDedicated ? "INVESTMENT" : "SAVINGS"}
+          allowedTypes={
+            state.isDedicated ? DEDICATED_GOAL_ACCOUNT_TYPES : undefined
+          }
           pickerMode="local"
           onCreated={state.selectCreatedAccount}
         />

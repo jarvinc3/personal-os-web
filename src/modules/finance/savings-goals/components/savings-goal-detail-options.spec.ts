@@ -2,9 +2,11 @@ import assert from "node:assert/strict"
 import { describe, it } from "node:test"
 
 import {
+  SAVINGS_GOAL_DEDICATED_DELETE_DESCRIPTION,
   SAVINGS_GOAL_DELETE_DESCRIPTION,
   buildSavingsGoalDetailOptions,
   buildSavingsGoalDetailScreenActions,
+  savingsGoalDeleteDescription,
 } from "./savings-goal-detail-options.ts"
 
 function actionsOf() {
@@ -28,12 +30,28 @@ describe("SAVINGS_GOAL_DELETE_DESCRIPTION", () => {
       /no se puede deshacer/i
     )
   })
+
+  it("en una meta dedicada aclara que la cuenta y el dinero se conservan", () => {
+    assert.match(
+      SAVINGS_GOAL_DEDICATED_DELETE_DESCRIPTION,
+      /cuenta y su dinero se conservan/i
+    )
+    assert.equal(
+      savingsGoalDeleteDescription("DEDICATED"),
+      SAVINGS_GOAL_DEDICATED_DELETE_DESCRIPTION
+    )
+    assert.equal(
+      savingsGoalDeleteDescription("EARMARK"),
+      SAVINGS_GOAL_DELETE_DESCRIPTION
+    )
+  })
 })
 
 describe("buildSavingsGoalDetailOptions", () => {
-  it("conserva el orden de aporte, retiro, editar y eliminar", () => {
+  it("conserva el orden de aporte, retiro, editar y eliminar en EARMARK", () => {
     const options = buildSavingsGoalDetailOptions({
       busy: false,
+      mode: "EARMARK",
       actions: actionsOf().actions,
     })
 
@@ -44,9 +62,27 @@ describe("buildSavingsGoalDetailOptions", () => {
     assert.equal(options.at(-1)?.destructive, true)
   })
 
+  it("no ofrece aportes ni retiros en una meta dedicada", () => {
+    const options = buildSavingsGoalDetailOptions({
+      busy: false,
+      mode: "DEDICATED",
+      actions: actionsOf().actions,
+    })
+
+    assert.deepEqual(
+      options.map((option) => option.id),
+      ["edit", "delete"]
+    )
+    assert.equal(
+      options.some((option) => option.quickAction),
+      false
+    )
+  })
+
   it("marca agregar aporte y retirar dinero como acciones rápidas", () => {
     const options = buildSavingsGoalDetailOptions({
       busy: false,
+      mode: "EARMARK",
       actions: actionsOf().actions,
     })
 
@@ -59,6 +95,7 @@ describe("buildSavingsGoalDetailOptions", () => {
   it("deshabilita eliminar mientras hay trabajo en curso", () => {
     const options = buildSavingsGoalDetailOptions({
       busy: true,
+      mode: "EARMARK",
       actions: actionsOf().actions,
     })
 

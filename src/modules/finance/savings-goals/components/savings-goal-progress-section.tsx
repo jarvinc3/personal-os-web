@@ -46,26 +46,45 @@ export function SavingsGoalProgressSection({
       <FieldDescription className="text-xs">
         Se completa al alcanzar la meta.
       </FieldDescription>
-      <Controller
-        control={control}
-        name="currentAmount"
-        render={({ field }) => (
-          <FinanceMoneyField
-            calculatorKey="savings-goal-saved"
-            label="Ahorrado"
-            amount={field.value}
-            onAmountChange={field.onChange}
-            onAmountCommit={(next) => {
-              field.onChange(next)
-              void state.trigger("currentAmount")
-            }}
-            onAmountBlur={field.onBlur}
-            amountError={errors.currentAmount?.message}
-            currency={state.currency || state.defaultCurrency}
-            disabled={state.isEdit}
-          />
-        )}
-      />
+      {state.isDedicated && state.progressAmount ? (
+        <FinanceMoneyField
+          calculatorKey="savings-goal-saved"
+          label="Saldo de la cuenta"
+          amount={state.progressAmount}
+          onAmountChange={() => undefined}
+          onAmountCommit={() => undefined}
+          onAmountBlur={() => undefined}
+          currency={state.currency || state.defaultCurrency}
+          disabled
+        />
+      ) : null}
+      {!state.isDedicated ? (
+        <Controller
+          control={control}
+          name="currentAmount"
+          render={({ field }) => (
+            <FinanceMoneyField
+              calculatorKey="savings-goal-saved"
+              label="Ahorrado"
+              amount={field.value}
+              onAmountChange={field.onChange}
+              onAmountCommit={(next) => {
+                field.onChange(next)
+                void state.trigger("currentAmount")
+              }}
+              onAmountBlur={field.onBlur}
+              amountError={errors.currentAmount?.message}
+              currency={state.currency || state.defaultCurrency}
+              disabled={state.isEdit}
+            />
+          )}
+        />
+      ) : null}
+      {state.isDedicated ? (
+        <FieldDescription className="text-xs">
+          El avance de la meta sigue el saldo de la cuenta elegida.
+        </FieldDescription>
+      ) : null}
       <Controller
         control={control}
         name="targetDate"

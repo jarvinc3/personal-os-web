@@ -76,6 +76,20 @@ describe("buildSavingsGoalBody", () => {
     assert.equal("currentAmount" in updated.body, false)
   })
 
+  it("ignores the saved amount on a dedicated goal", () => {
+    const created = buildSavingsGoalBody({
+      ...goal,
+      mode: "DEDICATED",
+      currentAmount: "250",
+    })
+    assert.equal(created.ok, true)
+    if (!created.ok) {
+      return
+    }
+    assert.equal(created.body.mode, "DEDICATED")
+    assert.equal("currentAmount" in created.body, false)
+  })
+
   it("normalizes the mode, the description and the currency", () => {
     const built = buildSavingsGoalBody({
       ...goal,

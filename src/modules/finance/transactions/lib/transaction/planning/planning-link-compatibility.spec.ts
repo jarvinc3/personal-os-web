@@ -155,6 +155,22 @@ describe("planningCompatibility en gasto", () => {
     )
   })
 
+  it("no ofrece metas dedicadas ni completadas para apartar", () => {
+    const result = planningCompatibility(
+      baseInput({
+        goals: [
+          goal({ id: "goal-dedicated", name: "Alcanza", mode: "DEDICATED" }),
+          goal({ id: "goal-open", name: "Viaje" }),
+        ],
+      })
+    )
+
+    assert.deepEqual(
+      result.targets.map((target) => target.label),
+      ["Meta: Viaje"]
+    )
+  })
+
   it("en gasto solo ofrece cuotas de la misma moneda y que cubran el monto", () => {
     const installments = [
       candidate(
