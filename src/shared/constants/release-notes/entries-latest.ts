@@ -290,4 +290,12 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
       "En Roles, el menú contextual cambia el rol de una cuenta, y en Conocimiento permite promover o revertir. En la cola de revisión, Seleccionar está al final del menú.",
     ],
   },
+  {
+    version: "0.125.1",
+    highlights: [
+      "Las hojas de Ayuda, Keep Awake, Inteligencia y las novedades se cierran con la X o deslizando hacia abajo, sin el botón Cerrar al pie.",
+      "Las acciones que estaban sueltas pasan al menú de tres puntos: quitar el recordatorio de Keep Awake (con confirmación), iniciar un chat nuevo, marcar las novedades como vistas y limpiar los filtros de revisión.",
+      "La revisión por lote ya no tiene Cancelar al pie: se cierra con la X, y la hoja de resultado del lote ya no muestra Cerrar.",
+    ],
+  },
 ]
