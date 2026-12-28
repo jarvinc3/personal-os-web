@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.19] - 2026-12-28
+
+### Cambiado
+
+- Las secciones desplegables del menú lateral y los demás bloques plegables abren y cierran con una transición de altura de 200 ms; la flecha del disparador gira en sincronía y, con la preferencia de movimiento reducido, el cambio es inmediato.
+
 ## [0.135.18] - 2026-12-28
 
 ### Corregido

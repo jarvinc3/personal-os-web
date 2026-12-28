@@ -5,6 +5,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
 import { Field, FieldError, FieldLabel } from "@/src/shared/components/ui/field"
 import { cn, PRESSABLE_CLASS } from "@/src/shared/lib/utils"
@@ -119,7 +120,8 @@ export function WheelField({
             </span>
             <ChevronDownIcon
               className={cn(
-                "size-4 shrink-0 text-muted-foreground transition-transform duration-200",
+                "size-4 shrink-0 text-muted-foreground",
+                COLLAPSIBLE_CHEVRON_MOTION_CLASS,
                 open && "rotate-180"
               )}
               aria-hidden

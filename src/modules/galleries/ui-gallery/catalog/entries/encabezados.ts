@@ -162,7 +162,8 @@ import {
     name: "Collapsible",
     category: "encabezados",
     kind: "ui",
-    description: "Región que se abre y cierra desde un disparador.",
+    description:
+      "Región que se abre y se cierra con una transición de altura de 200 ms desde un disparador; con movimiento reducido cambia sin animación.",
     whenToUse: "Un bloque secundario o un detalle que se consulta a demanda.",
     whenNotToUse:
       "Varias preguntas plegables: Accordion. Un bloque con sección: SummarySection collapsible.",

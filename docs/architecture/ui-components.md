@@ -13,7 +13,7 @@ Inventario para agentes. Antes de inventar un control, buscar aquí y en `src/sh
 - `feedback/`: carga, placeholder de módulo y centinela de lista infinita.
 - `data-display/`: `SummarySection` y sus filas.
 
-`CollapsibleContent` (`ui/collapsible.tsx`) anima la apertura y el cierre con una transición de altura de 200 ms; con `prefers-reduced-motion` el panel cambia de estado sin animación. Aplica a todo bloque plegable que use `Collapsible`, incluido el menú lateral.
+`CollapsibleContent` (`ui/collapsible.tsx`) anima la apertura y el cierre con una transición de altura de 200 ms y el chevron de su disparador gira en el mismo tiempo; con `prefers-reduced-motion` el panel y el chevron cambian de estado sin animación. Aplica a todo bloque plegable que use `Collapsible`, incluido el menú lateral.
 
 ## Referencia viva
 
