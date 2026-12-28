@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.135.20] - 2026-12-28
+
+### Corregido
+
+- Al crear una transferencia hacia una cuenta con metas de ahorro incompletas, el aviso de aporte ahora nombra la meta cuando hay una sola y, cuando hay varias, ofrece «Elegir meta» para registrar el aporte en la meta que elijas.
+
 ## [0.135.19] - 2026-12-28
 
 ### Cambiado
