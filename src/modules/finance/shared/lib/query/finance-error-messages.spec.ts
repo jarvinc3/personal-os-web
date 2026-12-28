@@ -64,6 +64,25 @@ describe("translateFinanceError", () => {
     )
   })
 
+  it("traduce los rechazos del ajuste de inversión", () => {
+    assert.equal(
+      translateFinanceError(
+        400,
+        "Solo una cuenta de inversión puede marcar el ajuste como rendimiento o pérdida.",
+        "ADJUSTMENT_RETURN_NOT_ALLOWED"
+      ),
+      "Solo una cuenta de inversión puede marcar el ajuste como rendimiento o pérdida."
+    )
+    assert.equal(
+      translateFinanceError(
+        400,
+        "El rendimiento requiere un saldo mayor y la pérdida un saldo menor.",
+        "ADJUSTMENT_RETURN_SIGN_MISMATCH"
+      ),
+      "El rendimiento requiere un saldo mayor y la pérdida un saldo menor."
+    )
+  })
+
   it("traduce el mensaje del API cuando no hay código conocido", () => {
     assert.equal(
       translateFinanceError(404, "Card not found", "OTRO_CODIGO"),

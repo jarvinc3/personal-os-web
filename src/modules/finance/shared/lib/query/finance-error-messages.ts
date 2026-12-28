@@ -41,6 +41,10 @@ const BACKEND_CODE_MESSAGE_ES: Record<string, string> = {
   GOAL_WITHDRAWAL_ACCOUNT_REQUIRED: "Elige la cuenta que recibe el dinero.",
   GOAL_WITHDRAWAL_EXCEEDS_AVAILABLE:
     "Solo puedes retirar lo que está apartado en la meta.",
+  ADJUSTMENT_RETURN_NOT_ALLOWED:
+    "Solo una cuenta de inversión puede marcar el ajuste como rendimiento o pérdida.",
+  ADJUSTMENT_RETURN_SIGN_MISMATCH:
+    "El rendimiento requiere un saldo mayor y la pérdida un saldo menor.",
   ACCOUNT_HAS_GOAL_MONEY:
     "La cuenta tiene dinero apartado en una meta. Retíralo antes de archivarla.",
   RECEIVABLE_EXCESS_UNRESOLVED:

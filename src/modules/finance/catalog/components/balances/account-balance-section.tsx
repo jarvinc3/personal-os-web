@@ -8,7 +8,11 @@ import {
   type UseFormTrigger,
 } from "react-hook-form"
 
-import type { AccountBalanceFormValues } from "@/src/modules/finance/catalog/lib/account-balance-form"
+import { AccountBalancePerformanceField } from "@/src/modules/finance/catalog/components/balances/account-balance-performance-field"
+import {
+  accountBalanceInvestmentOption,
+  type AccountBalanceFormValues,
+} from "@/src/modules/finance/catalog/lib/account-balance-form"
 import { FinanceMoneyField } from "@/src/modules/finance/shared/components/forms/money-field"
 import { Money } from "@/src/modules/finance/shared/components/money"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -37,6 +41,10 @@ export function AccountBalanceSection({
     ...display,
     currency: account?.currency ?? display.currency,
   }
+  const investmentOption = accountBalanceInvestmentOption(
+    account?.type,
+    difference
+  )
   return (
     <SummarySection title="Saldo" icon={ScaleIcon}>
       <p className="px-1 text-sm text-muted-foreground">
@@ -78,6 +86,19 @@ export function AccountBalanceSection({
       <FieldDescription className="text-xs">
         No cuenta como ingreso ni gasto.
       </FieldDescription>
+      {investmentOption ? (
+        <Controller
+          control={control}
+          name="isReturnOrLoss"
+          render={({ field }) => (
+            <AccountBalancePerformanceField
+              option={investmentOption}
+              checked={field.value === true}
+              onCheckedChange={field.onChange}
+            />
+          )}
+        />
+      ) : null}
     </SummarySection>
   )
 }

@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.138.0] - 2026-12-28
+
+### Agregado
+
+- Al ajustar el saldo de una cuenta de inversión puedes marcar la diferencia como rendimiento o pérdida según el saldo suba o baje; la cuenta y su meta dedicada se actualizan sin contarlo como ingreso ni gasto.
+- El historial de una meta dedicada muestra los rendimientos y pérdidas de la cuenta con su etiqueta propia, distinta de aporte.
+
 ## [0.137.0] - 2026-12-28
 
 ### Agregado

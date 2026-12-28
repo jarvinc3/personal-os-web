@@ -23,7 +23,7 @@ export const MOVIMIENTOS_TERMS: readonly HelpTerm[] = [
     term: "Ajuste de saldo",
     category: "movimientos",
     definition:
-      "Un movimiento que corrige el [[saldo|saldo]] de una cuenta sin ser gasto ni ingreso. Aparece en el historial, pero no cuenta en [[presupuestos|presupuesto]] ni en el tablero.",
+      "Un movimiento que corrige el [[saldo|saldo]] de una cuenta sin ser gasto ni ingreso. En una cuenta de inversión puedes marcarlo como rendimiento o pérdida, y la meta dedicada lo muestra en su historial. No cuenta en [[presupuestos|presupuesto]] ni en el tablero.",
     aliases: ["adjustment"],
     related: ["movimiento", "conciliar"],
   },

@@ -5,7 +5,9 @@ import { useEffect, useMemo } from "react"
 import { useForm, useWatch } from "react-hook-form"
 
 import {
+  accountBalanceAdjustmentKind,
   accountBalanceSchema,
+  accountBalanceSuccessMessage,
   type AccountBalanceFormValues,
 } from "@/src/modules/finance/catalog/lib/account-balance-form"
 import { useAdjustBalance } from "@/src/modules/finance/shared/hooks/accounts/use-balance-adjustment"
@@ -39,14 +41,14 @@ export function useAccountBalanceForm({
     formState: { errors, isDirty },
   } = useForm<AccountBalanceFormValues>({
     resolver: zodResolver(accountBalanceSchema),
-    defaultValues: { balance: account?.balance ?? "" },
+    defaultValues: { balance: account?.balance ?? "", isReturnOrLoss: false },
   })
 
   useEffect(() => {
     if (!open) {
       return
     }
-    reset({ balance: account?.balance ?? "" })
+    reset({ balance: account?.balance ?? "", isReturnOrLoss: false })
   }, [open, account?.balance, reset])
 
   const { requestOpenChange, discardChangesDialog } = useDiscardChanges({
@@ -69,13 +71,26 @@ export function useAccountBalanceForm({
       appToast.error({ text1: "Saldo inválido" })
       return
     }
+    const submittedDifference = financeMoneyDifference(
+      account.balance,
+      values.balance
+    )
+    const kind = accountBalanceAdjustmentKind({
+      accountType: account.type,
+      difference: submittedDifference,
+      isReturnOrLoss: values.isReturnOrLoss === true,
+    })
     try {
       const adjustment = await mutation.mutateAsync({
         accountId: account.id,
         balance,
+        ...(kind ? { kind } : {}),
       })
       appToast.success({
-        text1: adjustment.adjusted ? "Saldo reajustado" : "El saldo no cambió",
+        text1: accountBalanceSuccessMessage({
+          adjusted: adjustment.adjusted,
+          kind: adjustment.transaction?.adjustmentKind ?? kind,
+        }),
       })
       onOpenChange(false)
     } catch (error) {
