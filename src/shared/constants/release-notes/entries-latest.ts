@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.135.18",
+    highlights: [
+      "Al eliminar una meta de ahorro, la confirmación ahora avisa que puedes deshacerlo después, en línea con el aviso de Deshacer que aparece al borrarla.",
+    ],
+  },
+  {
     version: "0.135.17",
     highlights: [
       "En Movimientos, al entrar en modo selección desaparece la franja de la cabecera con la cuenta y Salir: el título del header pasa a mostrar el icono y la cuenta, y la cápsula del tab bar queda solo con los botones de acción.",
@@ -285,12 +291,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Las hojas de Finanzas que solo muestran información ya no tienen un pie con Cerrar: se cierran con la X o deslizando hacia abajo, y sus acciones pasan al menú de tres puntos del encabezado.",
       "La cuota del préstamo ofrece Pagar cuota y Ver movimiento en ese menú, y el filtro de movimientos de un producto deja Aplicar en el pie y Limpiar en el menú.",
-    ],
-  },
-  {
-    version: "0.124.1",
-    highlights: [
-      "Sin cambios visibles: esta versión aclara la regla de acciones de las hojas y del detalle.",
     ],
   },
 ]
