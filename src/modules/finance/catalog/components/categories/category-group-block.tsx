@@ -23,7 +23,9 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
+import { cn } from "@/src/shared/lib/utils"
 
 type CategoryGroupBlockProps = {
   group: CategoryGroup<FinanceCategory> & { id: string }
@@ -92,7 +94,12 @@ export function CategoryGroupBlock({
               className="flex size-8 shrink-0 items-center justify-center text-muted-foreground"
               aria-label={`Expandir ${category.name}`}
             >
-              <ChevronDownIcon className="size-4.5 transition-transform group-data-open/category:rotate-180" />
+              <ChevronDownIcon
+                className={cn(
+                  "size-4.5 group-data-open/category:rotate-180",
+                  COLLAPSIBLE_CHEVRON_MOTION_CLASS
+                )}
+              />
             </CollapsibleTrigger>
             <CategoryDragHandle
               onPointerDown={(event) => controls.start(event)}

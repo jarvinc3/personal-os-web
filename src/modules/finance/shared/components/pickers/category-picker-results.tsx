@@ -10,6 +10,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
 import {
   EMPTY_COMPACT_CLASS_NAME,
@@ -107,7 +108,8 @@ export function CategoryPickerResults({
                 >
                   <ChevronDownIcon
                     className={cn(
-                      "size-5 transition-transform",
+                      "size-5",
+                      COLLAPSIBLE_CHEVRON_MOTION_CLASS,
                       open && "rotate-180"
                     )}
                     aria-hidden="true"

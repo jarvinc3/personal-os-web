@@ -9,6 +9,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
 import { cn } from "@/src/shared/lib/utils"
 
@@ -55,7 +56,10 @@ function SourcesTrigger({
       </span>
       <ChevronDownIcon
         aria-hidden="true"
-        className="size-4 shrink-0 transition-transform group-data-[panel-open]/sources-trigger:rotate-180 motion-reduce:transition-none"
+        className={cn(
+          "size-4 shrink-0 group-data-[panel-open]/sources-trigger:rotate-180",
+          COLLAPSIBLE_CHEVRON_MOTION_CLASS
+        )}
       />
     </CollapsibleTrigger>
   )
@@ -69,7 +73,7 @@ function SourcesContent({
   return (
     <CollapsibleContent
       data-slot="sources-content"
-      className="h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none"
+      className="min-w-0"
       {...props}
     >
       <div

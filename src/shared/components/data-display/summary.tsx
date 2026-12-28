@@ -7,6 +7,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
 import { Marker, MarkerContent } from "@/src/shared/components/ui/marker"
 
@@ -61,7 +62,12 @@ export function SummarySection({
       {collapsible ? (
         <CollapsibleTrigger className="flex min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-left">
           {titleContent}
-          <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-data-open/summary:rotate-180" />
+          <ChevronDownIcon
+            className={cn(
+              "size-4 shrink-0 text-muted-foreground group-data-open/summary:rotate-180",
+              COLLAPSIBLE_CHEVRON_MOTION_CLASS
+            )}
+          />
         </CollapsibleTrigger>
       ) : (
         titleContent

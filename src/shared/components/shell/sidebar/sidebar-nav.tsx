@@ -5,6 +5,7 @@ import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pen
 import {
   Collapsible,
   CollapsibleContent,
+  COLLAPSIBLE_CHEVRON_MOTION_CLASS,
 } from "@/src/shared/components/ui/collapsible"
 import {
   DropdownMenu,
@@ -209,7 +210,8 @@ function SidebarNavCollapsibleItem({
           <span>{item.title}</span>
           <ChevronRight
             className={cn(
-              "ml-auto size-4 transition-transform group-data-[collapsible=icon]:hidden",
+              "ml-auto size-4 group-data-[collapsible=icon]:hidden",
+              COLLAPSIBLE_CHEVRON_MOTION_CLASS,
               isOpen && "rotate-90"
             )}
           />
