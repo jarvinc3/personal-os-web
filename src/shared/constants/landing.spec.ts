@@ -13,7 +13,7 @@ describe("resolveLandingUrl", () => {
   it("uses the published landing when there is no configured origin", () => {
     assert.equal(
       resolveLandingUrl(undefined),
-      "https://personal-os-landing-six.vercel.app"
+      "https://www.personalos.colladostudio.dev"
     )
     assert.equal(resolveLandingUrl(""), resolveLandingUrl(undefined))
     assert.equal(resolveLandingUrl("   "), resolveLandingUrl(undefined))

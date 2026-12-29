@@ -3,7 +3,7 @@
  * (Astro). Este módulo es `.mjs` porque `next.config.mjs` lo importa sin
  * transpilar para declarar las redirecciones permanentes.
  */
-const FALLBACK_LANDING_URL = "https://personal-os-landing-six.vercel.app"
+const FALLBACK_LANDING_URL = "https://www.personalos.colladostudio.dev"
 
 /**
  * Normaliza el origen configurado en `NEXT_PUBLIC_LANDING_URL`. Sin valor usa
