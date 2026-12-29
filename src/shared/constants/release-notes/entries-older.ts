@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.100.18",
+    highlights: [
+      "Sin cambios visibles: esta versión ordena los ejemplos de la galería de componentes en archivos más pequeños.",
+    ],
+  },
+  {
     version: "0.100.17",
     highlights: [
       "Sin cambios visibles: esta versión quita dos comentarios internos que repetían el nombre de su función.",
@@ -286,13 +292,6 @@ export const RELEASE_NOTES_OLDER: readonly ReleaseNotesEntry[] = [
     highlights: [
       "Ajustes ahora es una lista de secciones: Perfil y cuenta, Preferencias regionales, Apariencia, Asistente IA, Notificaciones, Privacidad y datos, y Módulos.",
       "Cada sección abre su propia pantalla y puedes volver con la flecha; la zona horaria, el idioma y la moneda quedan juntos en Preferencias regionales.",
-    ],
-  },
-  {
-    version: "0.51.1",
-    highlights: [
-      "En Productos, la gráfica ya no se rompe con saldos negativos: lo que tienes va a un lado y lo que debes al otro, cada grupo con su porcentaje.",
-      "El centro sigue mostrando el patrimonio neto con su signo, y si todo está en cero aparece un estado vacío.",
     ],
   },
 ]

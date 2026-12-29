@@ -2,6 +2,12 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y [SemVer](https://semver.org/lang/es/). Reglas y ejemplo en [docs/reference/changelog-guide.md](./docs/reference/changelog-guide.md).
 
+## [0.138.1] - 2026-12-29
+
+### Cambiado
+
+- La dirección por defecto de la landing ahora es `https://www.personalos.colladostudio.dev`.
+
 ## [0.138.0] - 2026-12-28
 
 ### Agregado
