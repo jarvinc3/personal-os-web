@@ -2,6 +2,12 @@ import type { ReleaseNotesEntry } from "./release-notes-entry"
 
 export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
   {
+    version: "0.138.1",
+    highlights: [
+      "Sin cambios visibles: esta versión actualiza la dirección de la landing que enlaza la app.",
+    ],
+  },
+  {
     version: "0.138.0",
     highlights: [
       "Al ajustar el saldo de una cuenta de inversión ahora puedes marcar la diferencia como rendimiento o pérdida según el saldo suba o baje. Se actualiza la cuenta y su meta dedicada sin contarlo como ingreso ni gasto.",
@@ -287,13 +293,6 @@ export const RELEASE_NOTES_LATEST: readonly ReleaseNotesEntry[] = [
     highlights: [
       "En Planificación, mantén presionada o haz clic derecho en un presupuesto, una meta, un cobro o un préstamo para abrir sus acciones sin entrar a su detalle; también puedes deslizarlos para ver las dos acciones más usadas.",
       "Cobros mantiene «Seleccionar» al final del menú; archivar se puede deshacer desde el aviso y eliminar pide confirmación.",
-    ],
-  },
-  {
-    version: "0.128.0",
-    highlights: [
-      "Las hojas explican en una línea qué hacen y guardan el detalle en su glosario; las advertencias de acciones irreversibles o que cambian totales siguen junto al campo o botón.",
-      "El glosario de las hojas suma conceptos de notificaciones y de la importación de Gmail, y ahora también explica Unir comercio, Vincular movimiento, Conectar Gmail, Horario silencioso y Configuración de notificaciones.",
     ],
   },
 ]
