@@ -1,12 +1,13 @@
 "use client"
 
-import { Badge } from "@/src/shared/components/ui/badge"
+import { CopyIcon, Undo2Icon } from "lucide-react"
+
 import { Money } from "@/src/modules/finance/shared/components/money"
+import { MovementNoticeMark } from "@/src/modules/finance/transactions/components/transaction-detail/movement/movement-notice-mark"
 import { TransactionStatusMark } from "@/src/modules/finance/transactions/components/transaction-form/transaction-status-mark"
 import { FINANCE_REVERSAL_PARTIAL_LABEL } from "@/src/modules/finance/transactions/lib/transaction/group-reversals"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import { FINANCE_TRANSACTION_STATUS_LABEL } from "@/src/modules/finance/shared/types/entities.types"
 import { cn } from "@/src/shared/lib/utils"
 
 type MovementValueProps = {
@@ -15,7 +16,9 @@ type MovementValueProps = {
   amount: string
   currency: string
   sign: "+" | "−" | null
+  isTransfer: boolean
   rateLabel: string | null
+  timeLabel: string | null
   partial: boolean
   paired: boolean
   isInactive: boolean
@@ -28,18 +31,14 @@ export function MovementValue({
   amount,
   currency,
   sign,
+  isTransfer,
   rateLabel,
+  timeLabel,
   partial,
   paired,
   isInactive,
   isReversed,
 }: MovementValueProps) {
-  const hasStatusBadge =
-    Boolean(transaction.possibleDuplicateOfId) ||
-    partial ||
-    paired ||
-    isReversed
-
   return (
     <div className="flex items-center justify-end gap-1">
       <div className="flex flex-col items-end">
@@ -53,6 +52,7 @@ export function MovementValue({
             display={{ ...display, currency }}
             sign={sign ?? undefined}
             tone="auto"
+            className={isTransfer ? "text-info" : undefined}
           />
         </span>
         {rateLabel ? (
@@ -60,24 +60,30 @@ export function MovementValue({
             {rateLabel}
           </span>
         ) : null}
-        {hasStatusBadge ? (
-          <span className="flex flex-col items-end gap-1 font-normal">
-            {transaction.possibleDuplicateOfId ? (
-              <Badge variant="warning">¿Duplicado?</Badge>
-            ) : null}
-            {partial ? (
-              <Badge variant="warning">{FINANCE_REVERSAL_PARTIAL_LABEL}</Badge>
-            ) : paired || isReversed ? (
-              <Badge variant="info">
-                {FINANCE_TRANSACTION_STATUS_LABEL.REVERSED}
-              </Badge>
-            ) : null}
+        {timeLabel ? (
+          <span
+            className={cn(
+              "text-xs whitespace-nowrap text-muted-foreground tabular-nums",
+              isInactive && "opacity-50"
+            )}
+          >
+            {timeLabel}
           </span>
         ) : null}
       </div>
-      <TransactionStatusMark
-        status={isReversed || paired ? "REVERSED" : transaction.status}
-      />
+      {transaction.possibleDuplicateOfId ? (
+        <MovementNoticeMark icon={CopyIcon} label="¿Duplicado?" />
+      ) : null}
+      {partial ? (
+        <MovementNoticeMark
+          icon={Undo2Icon}
+          label={FINANCE_REVERSAL_PARTIAL_LABEL}
+        />
+      ) : (
+        <TransactionStatusMark
+          status={isReversed || paired ? "REVERSED" : transaction.status}
+        />
+      )}
     </div>
   )
 }

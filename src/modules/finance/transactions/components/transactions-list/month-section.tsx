@@ -68,11 +68,11 @@ export function FinanceMonthSection({
           aria-label={week.label}
           data-week-start={format(week.start, "yyyy-MM-dd")}
           data-week-end={format(week.end, "yyyy-MM-dd")}
-          className="flex flex-col gap-2"
+          className="flex flex-col border-b"
         >
           <h3
             className={cn(
-              "bg-input/30 py-2 text-center text-sm text-muted-foreground"
+              "text-center text-sm text-muted-foreground py-2 border-b"
             )}
           >
             {week.label}

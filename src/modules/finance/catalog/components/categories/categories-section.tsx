@@ -24,9 +24,10 @@ export function FinanceCategoriesSection({
 
   return (
     <>
-      <div className="flex flex-col gap-3">
-        <CategoriesTypeTabs tabsBehavior={list.tabsBehavior} />
-        <CategoriesList list={list} editable={Boolean(editable)} />
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
+        <CategoriesTypeTabs tabsBehavior={list.tabsBehavior}>
+          <CategoriesList list={list} editable={Boolean(editable)} />
+        </CategoriesTypeTabs>
       </div>
 
       <Fab

@@ -85,11 +85,35 @@ describe("MovementRow", () => {
         leading,
         value,
         accentColor: "#ABC123",
-        tintRow: true,
       })
     )
 
     assert.match(html, /color-mix\(in srgb, #ABC123 32%, var\(--card\)\)/)
+    assert.doesNotMatch(html, /border-left/)
+  })
+
+  it("sin acento la superficie neutra contrasta con el fondo de la pagina", () => {
+    const neutral = renderToStaticMarkup(
+      createElement(MovementRow, {
+        title: "Compra",
+        leading,
+        value,
+        fallbackSurface: "neutral",
+      })
+    )
+    const tinted = renderToStaticMarkup(
+      createElement(MovementRow, {
+        title: "Compra",
+        leading,
+        value,
+        accentColor: "#ABC123",
+        fallbackSurface: "neutral",
+      })
+    )
+
+    assert.match(neutral, /var\(--foreground\) 12%, var\(--card\)/)
+    assert.match(tinted, /#ABC123 32%/)
+    assert.doesNotMatch(tinted, /--foreground/)
   })
 
   it("el trailing suelto no arrastra el chevron", () => {

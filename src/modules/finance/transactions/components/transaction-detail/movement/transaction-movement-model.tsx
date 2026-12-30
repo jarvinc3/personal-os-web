@@ -24,10 +24,6 @@ import {
   transferRateLabel,
 } from "@/src/modules/finance/transactions/lib/transfer/transfer-fx"
 
-const TRANSFER_COLOR = "var(--info)"
-const EXPENSE_COLOR = "var(--destructive)"
-const INCOME_COLOR = "var(--success)"
-const FALLBACK_COLOR = "var(--muted-foreground)"
 const FALLBACK_TITLE = "Movimiento"
 
 type TransactionMovementModel = {
@@ -35,10 +31,11 @@ type TransactionMovementModel = {
   isInactive: boolean
   isReversed: boolean
   icon: string | undefined
-  color: string
+  categoryColor: string | undefined
   sign: "+" | "−" | null
   side: { amount: string; currency: string }
   rateLabel: string | null
+  timeLabel: string | null
   title: string
   description: ReactNode
 }
@@ -48,33 +45,6 @@ type TransactionMovementModelInput = {
   categories: readonly FinanceCategory[]
   display: FinanceMoneyDisplay
   instrument?: FinanceInstrumentRef
-}
-
-function movementColor({
-  transaction,
-  categoryColor,
-  isTransfer,
-}: {
-  transaction: Pick<FinanceTransaction, "type" | "categoryId">
-  categoryColor: string | undefined
-  isTransfer: boolean
-}): string {
-  if (isTransfer) {
-    return TRANSFER_COLOR
-  }
-  if (categoryColor) {
-    return categoryColor
-  }
-  if (transaction.categoryId) {
-    return FALLBACK_COLOR
-  }
-  if (transaction.type === "DEBIT") {
-    return EXPENSE_COLOR
-  }
-  if (transaction.type === "CREDIT") {
-    return INCOME_COLOR
-  }
-  return FALLBACK_COLOR
 }
 
 export function transactionMovementModel({
@@ -96,8 +66,9 @@ export function transactionMovementModel({
   const icon = isTransfer
     ? undefined
     : category?.icon?.trim() || parent?.icon?.trim()
-  const categoryColor = category?.color?.trim() || parent?.color?.trim()
-  const color = movementColor({ transaction, categoryColor, isTransfer })
+  const categoryColor = isTransfer
+    ? undefined
+    : category?.color?.trim() || parent?.color?.trim() || undefined
   const crossRate =
     isTransfer && instrument ? crossCurrencyRate(transaction) : null
   const title = isTransfer
@@ -113,12 +84,16 @@ export function transactionMovementModel({
     isInactive: isInactiveTransactionStatus(transaction.status),
     isReversed: transaction.status === "REVERSED",
     icon,
-    color,
+    categoryColor,
     sign: displayedMovementSign(transaction, instrument),
     side: movementSideMoney(transaction, instrument),
     rateLabel: crossRate
       ? transferRateLabel({ ...crossRate, locale: display.locale })
       : null,
+    timeLabel: formatFinanceTimeLabel(
+      transaction.transactionDate,
+      display.locale
+    ),
     title,
     description: movementDescription({ transaction, display }),
   }
@@ -136,13 +111,7 @@ function movementDescription({
   )
   const instrumentLine =
     transaction.accountName || transaction.cardName ? (
-      <TransactionInstrument
-        transaction={transaction}
-        suffix={formatFinanceTimeLabel(
-          transaction.transactionDate,
-          display.locale
-        )}
-      />
+      <TransactionInstrument transaction={transaction} />
     ) : null
   if (!instrumentLine && !feeLeg) {
     return undefined

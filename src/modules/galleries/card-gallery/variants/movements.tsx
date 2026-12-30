@@ -99,7 +99,7 @@ export const movementVariants: readonly GalleryVariant[] = [
     id: "movimiento-duplicado",
     label: "Con ¿Duplicado?",
     propLabel: "possibleDuplicateOfId",
-    height: "≈ 76 px",
+    height: "≈ 64 px",
     render: ({ display, notifyTap }) => (
       <TransactionMovementRow
         transaction={galleryDuplicateMovement}
@@ -113,7 +113,7 @@ export const movementVariants: readonly GalleryVariant[] = [
     id: "movimiento-parcial",
     label: "Parcial",
     propLabel: "partial",
-    height: "≈ 76 px",
+    height: "≈ 64 px",
     render: ({ display, notifyTap }) => (
       <TransactionMovementRow
         transaction={galleryPartialMovement}

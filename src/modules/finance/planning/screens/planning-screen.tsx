@@ -37,7 +37,7 @@ function PlanningScreenBody() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex min-h-0 flex-1 flex-col gap-8">
       <FinancePlanningHeroSection activeTab={tab} />
       <FinancePlanningList
         tab={tab}

@@ -51,7 +51,9 @@ function transaction(
 function render(input: {
   item?: FinanceTransaction
   sign?: "+" | "−" | null
+  isTransfer?: boolean
   rateLabel?: string | null
+  timeLabel?: string | null
   partial?: boolean
   paired?: boolean
   isInactive?: boolean
@@ -64,7 +66,9 @@ function render(input: {
       amount: "10",
       currency: "DOP",
       sign: input.sign ?? null,
+      isTransfer: input.isTransfer ?? false,
       rateLabel: input.rateLabel ?? null,
+      timeLabel: input.timeLabel ?? null,
       partial: input.partial ?? false,
       paired: input.paired ?? false,
       isInactive: input.isInactive ?? false,
@@ -84,22 +88,53 @@ describe("MovementValue", () => {
     assert.match(render({ sign: "+" }), /\+/)
   })
 
+  it("el monto de una transferencia lleva el color de transferencia", () => {
+    assert.match(render({ isTransfer: true }), /text-info/)
+
+    const signed = render({ isTransfer: true, sign: "−" })
+    assert.match(signed, /text-info/)
+    assert.match(signed, /−/)
+    assert.doesNotMatch(signed, /text-destructive/)
+  })
+
+  it("el monto de un gasto conserva el color de su signo", () => {
+    const html = render({ sign: "−" })
+
+    assert.match(html, /text-destructive/)
+    assert.doesNotMatch(html, /text-info/)
+  })
+
   it("muestra la tasa del cambio cuando la operacion la trae", () => {
     assert.match(render({ rateLabel: "1 DOP = 0.017 USD" }), /0\.017 USD/)
   })
 
-  it("avisa del posible duplicado", () => {
+  it("muestra la hora despues del monto", () => {
+    const html = render({ timeLabel: "14:30" })
+
+    assert.ok(html.indexOf("10.00") < html.indexOf("14:30"))
+    assert.doesNotMatch(render({}), /14:30/)
+  })
+
+  it("avisa del posible duplicado con un icono junto al estado", () => {
     const html = render({
       item: transaction({ possibleDuplicateOfId: "tx-0" }),
     })
 
-    assert.match(html, /Duplicado/)
+    assert.match(html, /role="img"[^>]*aria-label="¿Duplicado\?"/)
+    assert.match(html, /lucide-copy/)
+    assert.match(html, /aria-label="Completado"/)
+    assert.doesNotMatch(html, /data-slot="badge"/)
   })
 
-  it("distingue la reversa parcial de la reversa completa", () => {
-    assert.match(render({ partial: true }), /Reversa parcial/)
-    assert.match(render({ paired: true }), /Revertido/)
-    assert.match(render({ isReversed: true }), /Revertido/)
+  it("distingue la reversa parcial de la reversa completa solo con iconos", () => {
+    const partial = render({ partial: true, isReversed: true })
+
+    assert.match(partial, /aria-label="Reversa parcial"/)
+    assert.doesNotMatch(partial, /Revertido/)
+    assert.match(render({ paired: true }), /aria-label="Revertido"/)
+    assert.match(render({ isReversed: true }), /aria-label="Revertido"/)
+    assert.doesNotMatch(partial, /data-slot="badge"/)
+    assert.doesNotMatch(render({ paired: true }), /data-slot="badge"/)
   })
 
   it("un movimiento inactivo se tacha", () => {

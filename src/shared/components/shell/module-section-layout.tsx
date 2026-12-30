@@ -86,12 +86,12 @@ function ModuleSectionContent({
   return (
     <div
       className={cn(
-        "mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:pb-16",
+        "mx-auto flex min-h-full w-full max-w-5xl flex-col gap-6 p-4 md:pb-16",
         hasFab ? "md:pr-20 md:pl-6" : "md:px-6",
         contentBottomPadding({ hideTabBar, needsMobileFabSpace })
       )}
     >
-      {children}
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
       {hideTabBar ? null : (
         <div
           aria-hidden

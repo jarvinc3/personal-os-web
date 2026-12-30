@@ -251,6 +251,32 @@ describe("PlanningReceivablesTab", () => {
     assert.deepEqual(toggled, [RECEIVABLE_OTHER_DEBTOR.id])
   })
 
+  it("no pinta la tira de totales encima de la lista", async () => {
+    await dom.render(
+      createElement(
+        TestNextRouter,
+        { initialPath: "/finance/planning" },
+        createElement(tab.PlanningReceivablesTab, {
+          receivables: [RECEIVABLE],
+          pending: false,
+          display: DISPLAY,
+          share: shareMode(() => {}),
+          shareDebtor: null,
+          onCreate: () => {},
+          receivableOptions,
+        })
+      )
+    )
+
+    assert.equal(
+      Array.from(dom.container.querySelectorAll("span")).some(
+        (node) => (node.textContent ?? "").trim() === "Pendiente"
+      ),
+      false,
+      "la tira de totales ya no debe aparecer sobre la lista"
+    )
+  })
+
   it("sin cobros muestra el estado vacío y deja crear uno", async () => {
     let created = 0
     await dom.render(

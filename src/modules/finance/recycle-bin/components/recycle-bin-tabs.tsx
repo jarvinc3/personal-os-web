@@ -51,7 +51,7 @@ export function RecycleBinTabs({
   const tabsBehavior = useTabsBehavior({ defaultValue: "archived" })
 
   return (
-    <Tabs {...tabsBehavior} className="flex flex-col gap-4">
+    <Tabs {...tabsBehavior} className="flex min-h-0 flex-1 flex-col gap-4">
       <TabsList className="w-full rounded-2xl bg-muted">
         <TabsTrigger value="archived" className="rounded-2xl py-3">
           <ArchiveIcon className="size-4 shrink-0" />

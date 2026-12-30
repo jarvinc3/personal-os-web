@@ -112,6 +112,7 @@ export const estadosDocs: readonly GalleryComponentMeta[] = [
       },
       { name: "color", values: "acento de una entidad o categoría" },
       { name: "size", values: "número en px (48 por defecto)" },
+      { name: "variant", values: "soft, strong" },
     ],
     props: [
       {
@@ -133,6 +134,12 @@ export const estadosDocs: readonly GalleryComponentMeta[] = [
         name: "size",
         type: "number",
         description: "Diámetro en px.",
+      },
+      {
+        name: "variant",
+        type: '"soft" | "strong"',
+        description:
+          "Con color, strong da un fondo opaco y un borde sólido para fondos tintados.",
       },
     ],
   },

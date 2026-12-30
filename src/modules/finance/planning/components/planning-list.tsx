@@ -56,8 +56,8 @@ export function FinancePlanningList({
         {...planning.tabsBehavior}
         className={
           share.shareMode.active
-            ? "w-full gap-6 pb-32 md:pb-24"
-            : "w-full gap-6"
+            ? "w-full flex-1 gap-6 pb-32 md:pb-24"
+            : "w-full flex-1 gap-6"
         }
       >
         <PlanningTabsList tab={tab} />

@@ -40,18 +40,15 @@ function transaction(
   }
 }
 
-function render(item: FinanceTransaction, suffix?: string): string {
+function render(item: FinanceTransaction): string {
   return renderToStaticMarkup(
-    createElement(TransactionInstrument, { transaction: item, suffix })
+    createElement(TransactionInstrument, { transaction: item })
   )
 }
 
 describe("TransactionInstrument", () => {
-  it("nombra la cuenta y agrega el sufijo que le pasan", () => {
-    const html = render(transaction(), "14:30")
-
-    assert.match(html, /Cuenta sueldo/)
-    assert.match(html, /14:30/)
+  it("nombra la cuenta", () => {
+    assert.match(render(transaction()), /Cuenta sueldo/)
   })
 
   it("un movimiento sin cuenta ni tarjeta no pinta nada", () => {
@@ -98,10 +95,5 @@ describe("TransactionInstrument", () => {
     assert.equal(html.match(/data-slot="avatar"/g)?.length, 1)
     assert.doesNotMatch(html, /margin-left:/)
     assert.doesNotMatch(html, /aria-label="Visa"/)
-  })
-
-  it("sin sufijo no agrega texto extra", () => {
-    assert.doesNotMatch(render(transaction()), /<span class="shrink-0">/)
-    assert.match(render(transaction(), "14:30"), /<span class="shrink-0">14:30/)
   })
 })

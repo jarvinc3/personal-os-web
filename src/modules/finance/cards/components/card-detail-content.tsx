@@ -110,7 +110,10 @@ export function CardDetailContent({
         onRecalculate={onRecalculate}
       />
       {isCredit ? (
-        <Tabs {...tabsBehavior} className="flex w-full flex-col gap-4 p-1.5">
+        <Tabs
+          {...tabsBehavior}
+          className="flex min-h-0 w-full flex-1 flex-col gap-4 p-1.5"
+        >
           <TabsList className="w-full rounded-2xl bg-background">
             <TabsTrigger
               value={CARD_DETAIL_TABS.statements}

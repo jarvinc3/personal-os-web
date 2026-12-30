@@ -7,10 +7,7 @@ import type { RecordOption } from "@/src/modules/finance/shared/components/recor
 import { recordOptionsToRowActions } from "@/src/modules/finance/shared/lib/actions/record-option-actions"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type { FinanceReceivable } from "@/src/modules/finance/shared/types/entities.types"
-import {
-  ReceivableCard,
-  ReceivableTotalsStrip,
-} from "@/src/modules/finance/receivables"
+import { ReceivableCard } from "@/src/modules/finance/receivables"
 import type { useReceivableShareMode } from "@/src/modules/finance/planning/hooks/use-receivable-share-mode"
 import { RowActionSurface } from "@/src/shared/components/lists/row-actions"
 import { Button } from "@/src/shared/components/ui/button"
@@ -47,9 +44,6 @@ export function PlanningReceivablesTab({
 }: PlanningReceivablesTabProps) {
   return (
     <div className="flex flex-col gap-2">
-      {receivables.length === 0 ? null : (
-        <ReceivableTotalsStrip receivables={receivables} display={display} />
-      )}
       <AsyncRegion
         pending={pending}
         pendingFallback={

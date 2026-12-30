@@ -36,7 +36,7 @@ export function IntelligenceTabs({
   }
 
   return (
-    <Tabs {...tabsBehavior} className="flex flex-col gap-3">
+    <Tabs {...tabsBehavior} className="flex min-h-0 flex-1 flex-col gap-3">
       <TabsList className="w-full rounded-2xl bg-muted">
         <TabsTrigger value="messages" className="rounded-2xl py-3">
           <Mail aria-hidden="true" /> Correos

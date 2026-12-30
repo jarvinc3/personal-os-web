@@ -4,12 +4,9 @@ import {
 } from "@/src/modules/finance/shared/components/brand-logo-stack"
 import { transactionInstrumentLabel } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceTransaction } from "@/src/modules/finance/shared/types/entities.types"
-import type { ReactNode } from "react"
 
 type TransactionInstrumentProps = {
   transaction: FinanceTransaction
-  /** Small text after the instrument name, such as the hour. */
-  suffix?: ReactNode
 }
 
 /** Logos del instrumento: la institución detrás y, si es tarjeta, la red encima. */
@@ -37,7 +34,6 @@ function instrumentStackLogos(
 
 export function TransactionInstrument({
   transaction,
-  suffix,
 }: TransactionInstrumentProps) {
   const label = transactionInstrumentLabel(transaction)
   if (!label) {
@@ -54,7 +50,6 @@ export function TransactionInstrument({
         logoClassName="text-[0.5rem]"
       />
       <span className="min-w-0 truncate">{label}</span>
-      {suffix ? <span className="shrink-0">{suffix}</span> : null}
     </span>
   )
 }

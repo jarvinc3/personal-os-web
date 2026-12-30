@@ -11,6 +11,7 @@ function mark(input: {
   type: FinanceTransactionType
   size?: number
   sign?: "+" | "−" | null
+  variant?: "plain" | "surface"
 }): string {
   return renderToStaticMarkup(
     createElement(MovementTypeMark, {
@@ -18,6 +19,7 @@ function mark(input: {
       isTransfer: input.type === "TRANSFER",
       sign: input.sign ?? null,
       size: input.size,
+      variant: input.variant,
     })
   )
 }
@@ -46,6 +48,23 @@ describe("MovementTypeMark", () => {
     )
 
     assert.equal(html, "")
+  })
+
+  it("la variante con fondo pinta el circulo y su borde con el color del tipo", () => {
+    const variant = "surface"
+    const cases = [
+      [{ type: "TRANSFER" }, "info"],
+      [{ type: "DEBIT" }, "destructive"],
+      [{ type: "CREDIT" }, "success"],
+      [{ type: "ADJUSTMENT", sign: "−" }, "destructive"],
+      [{ type: "ADJUSTMENT", sign: "+" }, "success"],
+    ] as const
+
+    for (const [input, token] of cases) {
+      const html = mark({ ...input, variant })
+      assert.match(html, new RegExp(`var\\(--${token}\\) 22%`))
+      assert.match(html, new RegExp(`border-color:var\\(--${token}\\)`))
+    }
   })
 
   it("el reajuste se tine segun el signo", () => {

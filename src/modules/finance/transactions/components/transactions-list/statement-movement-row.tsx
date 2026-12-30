@@ -31,6 +31,11 @@ export function StatementMovementRow({
           ledgerAmount: movement.amount,
         })
 
+  const isTransfer = isTransferTransaction({
+    type: movement.type,
+    transferGroupId: null,
+  })
+
   return (
     <MovementRow
       title={movement.title}
@@ -38,11 +43,9 @@ export function StatementMovementRow({
       leading={
         <MovementTypeMark
           type={movement.type}
-          isTransfer={isTransferTransaction({
-            type: movement.type,
-            transferGroupId: null,
-          })}
+          isTransfer={isTransfer}
           sign={sign}
+          variant="surface"
         />
       }
       value={
@@ -51,6 +54,7 @@ export function StatementMovementRow({
           display={{ ...display, currency: movement.currency }}
           sign={sign ?? undefined}
           tone="auto"
+          className={isTransfer ? "text-info" : undefined}
         />
       }
       isLast={isLast}

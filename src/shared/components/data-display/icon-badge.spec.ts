@@ -40,6 +40,19 @@ describe("IconBadge", () => {
     assert.doesNotMatch(markup, /bg-warning\/15/)
   })
 
+  it("la variante fuerte da un fondo opaco y un borde solido", () => {
+    const markup = renderToStaticMarkup(
+      createElement(IconBadge, {
+        icon: TagIcon,
+        color: "#AA0000",
+        variant: "strong",
+      })
+    )
+    assert.match(markup, /color-mix\(in srgb, #AA0000 22%, var\(--card\)\)/)
+    assert.match(markup, /border-2/)
+    assert.match(markup, /border-color:#AA0000/)
+  })
+
   it("acepta un color que no sea hexadecimal de seis dígitos", () => {
     const markup = renderToStaticMarkup(
       createElement(IconBadge, {

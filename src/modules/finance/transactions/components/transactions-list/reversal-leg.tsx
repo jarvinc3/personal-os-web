@@ -7,6 +7,7 @@ import { formatFinanceDateTimeLabel } from "@/src/modules/finance/shared/lib/led
 import {
   displayedMovementSign,
   isInactiveTransactionStatus,
+  isTransferTransaction,
   movementSideMoney,
 } from "@/src/modules/finance/shared/lib/ledger/transactions/transactions-query"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
@@ -76,6 +77,7 @@ export function ReversalLeg({
               display={{ ...display, currency: side.currency }}
               sign={sign ?? undefined}
               tone="auto"
+              className={isTransferTransaction(leg) ? "text-info" : undefined}
             />
           </span>
         </span>

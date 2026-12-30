@@ -75,8 +75,8 @@ export function TransactionMovementRow({
 
   return (
     <MovementRow
-      accentColor={model.color}
-      tintRow={Boolean(model.color)}
+      accentColor={model.categoryColor}
+      fallbackSurface="neutral"
       title={
         model.isInactive ? (
           <span className="opacity-50">{model.title}</span>
@@ -106,6 +106,7 @@ export function TransactionMovementRow({
             sign={model.sign}
             title={model.title}
             size={variant === "compact" ? 22 : 28}
+            variant="surface"
           />
         </span>
       }
@@ -117,7 +118,9 @@ export function TransactionMovementRow({
           amount={model.side.amount}
           currency={model.side.currency}
           sign={model.sign}
+          isTransfer={model.isTransfer}
           rateLabel={model.rateLabel}
+          timeLabel={variant === "compact" ? null : model.timeLabel}
           partial={partial}
           paired={paired}
           isInactive={model.isInactive}

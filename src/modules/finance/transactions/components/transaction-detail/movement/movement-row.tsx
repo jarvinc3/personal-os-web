@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { ChevronRightIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 import { PlanningProgressSelectionMark } from "@/src/modules/finance/shared/components/planning-progress/planning-progress-selection-mark"
 import { LinkPendingOverlay } from "@/src/shared/components/shell/navigation-pending"
@@ -21,8 +21,10 @@ type MovementRowProps = {
   description?: ReactNode
   leading: ReactNode
   value: ReactNode
+  /** Color de la categoría: tiñe el fondo de la fila. */
   accentColor?: string
-  tintRow?: boolean
+  /** `neutral` da a la fila sin acento un fondo que contrasta con la página. */
+  fallbackSurface?: "none" | "neutral"
   className?: string
   trailing?: ReactNode
   showChevron?: boolean
@@ -33,6 +35,25 @@ type MovementRowProps = {
   selection?: { selected: boolean }
 }
 
+const MEDIA_CLASS =
+  "h-10 w-max min-w-10 rounded-full group-has-data-[slot=item-description]/item:translate-y-0 group-has-data-[slot=item-description]/item:self-center"
+
+const NEUTRAL_SURFACE = "color-mix(in srgb, var(--foreground) 12%, var(--card))"
+
+function movementRowStyle(
+  accentColor: string | undefined,
+  fallbackSurface: MovementRowProps["fallbackSurface"]
+): CSSProperties | undefined {
+  if (accentColor) {
+    return {
+      backgroundColor: `color-mix(in srgb, ${accentColor} 32%, var(--card))`,
+    }
+  }
+  return fallbackSurface === "neutral"
+    ? { backgroundColor: NEUTRAL_SURFACE }
+    : undefined
+}
+
 /** Fila canónica de un movimiento; recibe el modelo ya calculado. */
 export function MovementRow({
   title,
@@ -40,7 +61,7 @@ export function MovementRow({
   leading,
   value,
   accentColor,
-  tintRow,
+  fallbackSurface,
   className,
   trailing,
   showChevron,
@@ -59,13 +80,7 @@ export function MovementRow({
         "gap-2",
         !interactive && !isLast && "border-b border-border/60"
       )}
-      style={
-        tintRow && accentColor
-          ? {
-              backgroundColor: `color-mix(in srgb, ${accentColor} 32%, var(--card))`,
-            }
-          : undefined
-      }
+      style={movementRowStyle(accentColor, fallbackSurface)}
       render={
         onPress ? (
           <button
@@ -79,13 +94,11 @@ export function MovementRow({
       }
     >
       {selection ? (
-        <ItemMedia className="h-10 w-max min-w-10 rounded-full px-1">
+        <ItemMedia className={MEDIA_CLASS}>
           <PlanningProgressSelectionMark selected={selection.selected} />
         </ItemMedia>
       ) : leading ? (
-        <ItemMedia className="h-10 w-max min-w-10 rounded-full px-1">
-          {leading}
-        </ItemMedia>
+        <ItemMedia className={MEDIA_CLASS}>{leading}</ItemMedia>
       ) : null}
       <ItemContent>
         <ItemTitle>{title}</ItemTitle>

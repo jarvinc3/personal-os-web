@@ -4,6 +4,7 @@ import { describe, it } from "node:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
+import { TransactionMovementRow } from "@/src/modules/finance/transactions/components/transaction-detail/transaction-movement-row"
 import { transactionMovementModel } from "@/src/modules/finance/transactions/components/transaction-detail/movement/transaction-movement-model"
 import type { FinanceMoneyDisplay } from "@/src/modules/finance/shared/lib/money/money"
 import type {
@@ -17,11 +18,6 @@ const DISPLAY: FinanceMoneyDisplay = {
   compactNumbers: false,
   locale: "en-US",
 }
-
-const FALLBACK_COLOR = "var(--muted-foreground)"
-const TRANSFER_COLOR = "var(--info)"
-const EXPENSE_COLOR = "var(--destructive)"
-const INCOME_COLOR = "var(--success)"
 
 function category(overrides: Partial<FinanceCategory> = {}): FinanceCategory {
   return {
@@ -98,7 +94,7 @@ describe("transactionMovementModel", () => {
     ])
 
     assert.equal(movement.icon, "comida")
-    assert.equal(movement.color, "#AA0000")
+    assert.equal(movement.categoryColor, "#AA0000")
   })
 
   it("hereda icono y color del padre cuando la hija no los trae", () => {
@@ -108,35 +104,29 @@ describe("transactionMovementModel", () => {
     ])
 
     assert.equal(movement.icon, "pizza")
-    assert.equal(movement.color, "#00AA00")
+    assert.equal(movement.categoryColor, "#00AA00")
   })
 
-  it("sin color ni icono usa el color de reserva", () => {
+  it("sin color ni icono se queda sin color de categoria", () => {
     const movement = model(transaction({ categoryId: "cat-1" }), [
       category({ icon: "   ", color: "  " }),
     ])
 
     assert.equal(movement.icon, undefined)
-    assert.equal(movement.color, FALLBACK_COLOR)
+    assert.equal(movement.categoryColor, undefined)
   })
 
-  it("un movimiento sin categoria se queda sin icono y usa el color de su tipo", () => {
+  it("un movimiento sin categoria se queda sin icono ni color", () => {
     const debit = model(transaction({ categoryId: null, type: "DEBIT" }), [
       category(),
     ])
     const credit = model(transaction({ categoryId: null, type: "CREDIT" }), [
       category(),
     ])
-    const adjustment = model(
-      transaction({ categoryId: null, type: "ADJUSTMENT" }),
-      [category()]
-    )
 
     assert.equal(debit.icon, undefined)
-    assert.equal(debit.color, EXPENSE_COLOR)
     assert.equal(credit.icon, undefined)
-    assert.equal(credit.color, INCOME_COLOR)
-    assert.equal(adjustment.color, FALLBACK_COLOR)
+    assert.equal(debit.categoryColor, undefined)
   })
 
   it("con categoria conserva el color aunque el tipo sea gasto o ingreso", () => {
@@ -145,10 +135,10 @@ describe("transactionMovementModel", () => {
       [category({ color: "#00AA00", type: "INCOME" })]
     )
 
-    assert.equal(movement.color, "#00AA00")
+    assert.equal(movement.categoryColor, "#00AA00")
   })
 
-  it("una transferencia sin categoria sigue usando el color de transferencia", () => {
+  it("una transferencia sin categoria se queda sin color de categoria", () => {
     const movement = model(
       transaction({
         type: "TRANSFER",
@@ -157,10 +147,10 @@ describe("transactionMovementModel", () => {
       })
     )
 
-    assert.equal(movement.color, TRANSFER_COLOR)
+    assert.equal(movement.categoryColor, undefined)
   })
 
-  it("la transferencia usa su color y el sentido origen destino", () => {
+  it("la transferencia ignora la categoria y usa el sentido origen destino", () => {
     const movement = model(
       transaction({
         type: "TRANSFER",
@@ -174,11 +164,11 @@ describe("transactionMovementModel", () => {
 
     assert.equal(movement.isTransfer, true)
     assert.equal(movement.icon, undefined)
-    assert.equal(movement.color, TRANSFER_COLOR)
+    assert.equal(movement.categoryColor, undefined)
     assert.equal(movement.title, "Ahorro → Corriente")
   })
 
-  it("un pago de tarjeta usa la ruta de la cuenta a la tarjeta y el color de transferencia", () => {
+  it("un pago de tarjeta usa la ruta de la cuenta a la tarjeta e ignora la categoria", () => {
     const movement = model(
       transaction({
         type: "CARD_PAYMENT",
@@ -193,7 +183,7 @@ describe("transactionMovementModel", () => {
 
     assert.equal(movement.isTransfer, true)
     assert.equal(movement.icon, undefined)
-    assert.equal(movement.color, TRANSFER_COLOR)
+    assert.equal(movement.categoryColor, undefined)
     assert.equal(movement.title, "Cuenta BHD ****0016 → Visa Premia ****0016")
   })
 
@@ -264,6 +254,26 @@ describe("transactionMovementModel", () => {
     assert.match(html, /Cuenta sueldo/)
   })
 
+  it("entrega la hora aparte y ya no la suma a la descripcion", () => {
+    const item = transaction({
+      accountName: "Cuenta sueldo",
+      transactionDate: "2026-10-20T14:30:00.000Z",
+    })
+    const { timeLabel } = model(item)
+
+    assert.ok(timeLabel)
+    assert.match(timeLabel, /2:30/)
+    assert.doesNotMatch(descriptionHtml(item) ?? "", /2:30/)
+  })
+
+  it("sin hora registrada no hay etiqueta de hora", () => {
+    const movement = model(
+      transaction({ transactionDate: "2026-10-20T00:00:00.000Z" })
+    )
+
+    assert.equal(movement.timeLabel, null)
+  })
+
   it("suma la comision a la descripcion cuando la operacion la trae", () => {
     const html = descriptionHtml(
       transaction({
@@ -292,5 +302,56 @@ describe("transactionMovementModel", () => {
 
     assert.ok(html)
     assert.match(html, /Visa/)
+  })
+})
+
+function render(variant: "default" | "compact"): string {
+  return renderToStaticMarkup(
+    createElement(TransactionMovementRow, {
+      transaction: transaction({
+        categoryId: "cat-1",
+        accountName: "Cuenta sueldo",
+        merchant: "Colmado",
+      }),
+      categories: [category({ icon: "comida", color: "#00AA00" })],
+      display: DISPLAY,
+      variant,
+    })
+  )
+}
+
+describe("TransactionMovementRow", () => {
+  it("tine el fondo con la categoria y el circulo del icono con el tipo", () => {
+    const html = render("default")
+
+    assert.match(html, /background-color:color-mix\(in srgb, #00AA00 32%/)
+    assert.match(html, /border-color:var\(--destructive\)/)
+    assert.doesNotMatch(html, /border-left/)
+  })
+
+  it("una transferencia sin categoria usa el fondo neutro y el monto azul", () => {
+    const html = renderToStaticMarkup(
+      createElement(TransactionMovementRow, {
+        transaction: transaction({ type: "TRANSFER", transferGroupId: "g-1" }),
+        categories: [],
+        display: DISPLAY,
+      })
+    )
+
+    assert.match(html, /var\(--foreground\) 12%, var\(--card\)/)
+    assert.match(html, /tabular-nums text-info/)
+  })
+
+  it("la hora va en la columna del monto", () => {
+    const [content, actions] = render("default").split(
+      'data-slot="item-actions"'
+    )
+
+    assert.doesNotMatch(content ?? "", /12:00/)
+    assert.match(actions ?? "", /12:00/)
+  })
+
+  it("la variante compacta no muestra la hora", () => {
+    assert.doesNotMatch(render("compact"), /12:00/)
   })
 })

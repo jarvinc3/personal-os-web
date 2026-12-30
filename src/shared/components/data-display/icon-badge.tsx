@@ -2,7 +2,7 @@
 
 import { cn } from "@/src/shared/lib/utils"
 import type { LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 
 export type IconBadgeTone =
   "primary" | "success" | "warning" | "info" | "destructive" | "muted"
@@ -26,7 +26,30 @@ type IconBadgeProps = {
   tone?: IconBadgeTone
   /** Entity or category accent: tinted circle, soft border and colored icon. */
   color?: string
+  /** `strong` makes the accent fill opaque and the border solid, for tinted surfaces. */
+  variant?: IconBadgeVariant
   className?: string
+}
+
+type IconBadgeVariant = "soft" | "strong"
+
+function accentStyle(
+  color: string | undefined,
+  variant: IconBadgeVariant
+): CSSProperties {
+  if (!color) {
+    return {}
+  }
+  if (variant === "strong") {
+    return {
+      backgroundColor: `color-mix(in srgb, ${color} 22%, var(--card))`,
+      borderColor: color,
+    }
+  }
+  return {
+    backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)`,
+    borderColor: `color-mix(in srgb, ${color} 20%, transparent)`,
+  }
 }
 
 /** Circle with an icon and a tone, instead of a ring drawn by hand. */
@@ -36,6 +59,7 @@ export function IconBadge({
   size = 48,
   tone,
   color,
+  variant = "soft",
   className,
 }: IconBadgeProps) {
   return (
@@ -49,12 +73,7 @@ export function IconBadge({
       style={{
         width: size,
         height: size,
-        backgroundColor: color
-          ? `color-mix(in srgb, ${color} 10%, transparent)`
-          : undefined,
-        borderColor: color
-          ? `color-mix(in srgb, ${color} 20%, transparent)`
-          : undefined,
+        ...accentStyle(color, variant),
       }}
     >
       {children ??

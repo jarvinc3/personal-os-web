@@ -7,7 +7,7 @@ export type ReversalGroup = {
   original: FinanceTransaction
   /** The reversal leg when the pair was grouped as a total reversal. */
   reversal?: FinanceTransaction
-  /** Amounts differ, so both legs stay as separate rows with the partial badge. */
+  /** Amounts differ, so both legs stay as separate rows with the partial reversal mark. */
   isPartial: boolean
   /** A reversal whose original is not among the loaded movements. */
   isOrphan: boolean

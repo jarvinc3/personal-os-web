@@ -48,44 +48,46 @@ export function RecycleBinView() {
   }
 
   return (
-    <AsyncRegion
-      pending={recycleBinQuery.isPending}
-      pendingFallback={
-        <div className="flex flex-col gap-2">
-          <Skeleton
-            className="h-16 border border-border bg-muted/40"
-            aria-hidden
+    <div className="flex min-h-0 flex-1 flex-col">
+      <AsyncRegion
+        pending={recycleBinQuery.isPending}
+        pendingFallback={
+          <div className="flex flex-col gap-2">
+            <Skeleton
+              className="h-16 border border-border bg-muted/40"
+              aria-hidden
+            />
+            <Skeleton
+              className="h-16 border border-border bg-muted/40"
+              aria-hidden
+            />
+            <Skeleton
+              className="h-16 border border-border bg-muted/40"
+              aria-hidden
+            />
+          </div>
+        }
+        empty={archived.length === 0 && deleted.length === 0}
+        emptyFallback={
+          <RecycleBinEmpty
+            title="No hay nada archivado ni eliminado"
+            description="Lo que archives o elimines aparecerá aquí para restaurarlo."
           />
-          <Skeleton
-            className="h-16 border border-border bg-muted/40"
-            aria-hidden
-          />
-          <Skeleton
-            className="h-16 border border-border bg-muted/40"
-            aria-hidden
-          />
-        </div>
-      }
-      empty={archived.length === 0 && deleted.length === 0}
-      emptyFallback={
-        <RecycleBinEmpty
-          title="No hay nada archivado ni eliminado"
-          description="Lo que archives o elimines aparecerá aquí para restaurarlo."
+        }
+      >
+        <RecycleBinTabs
+          archived={archived}
+          deleted={deleted}
+          locale={formatLocale}
+          restore={{ disabled: restore.isPending, onRestore }}
+          pagination={{
+            hasNextPage: recycleBinQuery.hasNextPage,
+            isFetchingNextPage: recycleBinQuery.isFetchingNextPage,
+            errorState,
+            onLoadMore: () => void recycleBinQuery.fetchNextPage(),
+          }}
         />
-      }
-    >
-      <RecycleBinTabs
-        archived={archived}
-        deleted={deleted}
-        locale={formatLocale}
-        restore={{ disabled: restore.isPending, onRestore }}
-        pagination={{
-          hasNextPage: recycleBinQuery.hasNextPage,
-          isFetchingNextPage: recycleBinQuery.isFetchingNextPage,
-          errorState,
-          onLoadMore: () => void recycleBinQuery.fetchNextPage(),
-        }}
-      />
-    </AsyncRegion>
+      </AsyncRegion>
+    </div>
   )
 }

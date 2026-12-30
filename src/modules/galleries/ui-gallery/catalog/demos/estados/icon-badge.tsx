@@ -76,4 +76,14 @@ export const iconBadgeVariantDemos: GalleryVariantGroupDemos = {
       node: <IconBadge icon={WalletIcon} tone="primary" size={32} />,
     },
   ],
+  variant: [
+    {
+      label: "soft",
+      node: <IconBadge icon={WalletIcon} color="#0f766e" />,
+    },
+    {
+      label: "strong",
+      node: <IconBadge icon={WalletIcon} color="#0f766e" variant="strong" />,
+    },
+  ],
 }

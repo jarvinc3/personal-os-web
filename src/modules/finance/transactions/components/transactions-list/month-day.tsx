@@ -170,7 +170,7 @@ export function MonthDay({
     <section
       data-day-key={day.dateKey}
       aria-label={day.label}
-      className="flex flex-col gap-2 px-2 pb-3 md:px-0"
+      className="flex flex-col gap-2 px-2 pb-3 md:px-0 bg-input/30 py-2"
     >
       <h4 className="flex items-center justify-between gap-3 px-2">
         <span className="text-xs text-muted-foreground">{day.label}</span>

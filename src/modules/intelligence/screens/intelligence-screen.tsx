@@ -77,7 +77,7 @@ function IntelligenceScreenBody() {
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 pb-10 md:px-6">
+    <main className="mx-auto flex min-h-full w-full max-w-4xl flex-col gap-5 p-4 pb-10 md:px-6">
       <IntelligenceGmailSection
         gmail={gmail}
         emailSocketStatus={screen.emailSocketStatus}

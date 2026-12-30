@@ -44,6 +44,7 @@ describe("StatementMovementRow", () => {
 
     assert.match(html, /Comercio Ejemplo/)
     assert.match(html, /lucide-arrow-down-left/)
+    assert.match(html, /border-color:var\(--destructive\)/)
     assert.match(html, /1,200\.00/)
   })
 
@@ -58,6 +59,13 @@ describe("StatementMovementRow", () => {
     assert.match(
       render(movement({ type: "TRANSFER" })),
       /lucide-arrow-left-right/
+    )
+  })
+
+  it("el monto de una transferencia lleva el color de transferencia", () => {
+    assert.match(
+      render(movement({ type: "TRANSFER" })),
+      /tabular-nums text-info/
     )
   })
 
